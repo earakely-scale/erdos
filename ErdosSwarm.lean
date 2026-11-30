@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos859
+import ErdosSwarm.Erdos945
 import ErdosSwarm.Results
 
 /-!

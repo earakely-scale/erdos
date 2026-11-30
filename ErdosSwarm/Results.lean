@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos859
+import ErdosSwarm.Erdos945
 
 /-!
 # Results
@@ -36,5 +37,8 @@ theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :
 
 theorem erdos_859_variants_positive_density : type_of% @Erdos859.erdos_859.variants.positive_density :=
   ErdosSwarm.Erdos859.positive_density
+
+theorem erdos_945_variants_equivalence : type_of% @Erdos945.erdos_945.variants.equivalence :=
+  ErdosSwarm.Erdos945.equivalence
 
 end ErdosSwarm.Results
