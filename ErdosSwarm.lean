@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
+import ErdosSwarm.Erdos1070
 import ErdosSwarm.Statements.Erdos112
 import ErdosSwarm.Erdos252
 import ErdosSwarm.Statements.Erdos62
