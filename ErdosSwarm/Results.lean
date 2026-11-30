@@ -1,3 +1,5 @@
+import ErdosSwarm.Erdos770
+
 /-!
 # Results
 
@@ -11,5 +13,8 @@ Put helper lemmas in their own files under `ErdosSwarm/`, import them here, and 
 -/
 
 namespace ErdosSwarm.Results
+
+theorem erdos_770_Nat_Prime_h_eq_add_one : type_of% @Erdos770.Nat.Prime.h_eq_add_one :=
+  @ErdosSwarm.Erdos770.h_eq_add_one
 
 end ErdosSwarm.Results
