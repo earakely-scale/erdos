@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos311
+import ErdosSwarm.Erdos929
 
 /-!
 # Results
@@ -20,5 +21,8 @@ theorem erdos_770_Nat_Prime_h_eq_add_one : type_of% @Erdos770.Nat.Prime.h_eq_add
 
 theorem erdos_311_delta_ge_inv_lcm : type_of% @Erdos311.delta_ge_inv_lcm :=
   ErdosSwarm.Erdos311.delta_ge_inv_lcm
+
+theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
+  @ErdosSwarm.Erdos929.trivial_upper
 
 end ErdosSwarm.Results
