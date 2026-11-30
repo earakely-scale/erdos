@@ -5,6 +5,7 @@ import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos945
+import ErdosSwarm.Erdos1055
 
 /-!
 # Results
@@ -40,5 +41,8 @@ theorem erdos_859_variants_positive_density : type_of% @Erdos859.erdos_859.varia
 
 theorem erdos_945_variants_equivalence : type_of% @Erdos945.erdos_945.variants.equivalence :=
   ErdosSwarm.Erdos945.equivalence
+
+theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
+  ErdosSwarm.Erdos1055.exists_prime_of_class
 
 end ErdosSwarm.Results
