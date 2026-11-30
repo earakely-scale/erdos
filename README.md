@@ -15,8 +15,9 @@ A change is accepted only when `scripts/check.sh` passes in the reviewer's check
 2. Every theorem in `ErdosSwarm/Results.lean` takes its statement from Formal Conjectures verbatim, as
    `type_of% @<upstream name>` for a proof or `¬ (type_of% @<upstream name>)` for a disproof, so no result proves an
    easier statement than the one it claims. (Formal Conjectures states each question as its conjectured answer.)
-3. Every theorem under `ErdosSwarm` uses only `propext`, `Classical.choice` and `Quot.sound`. A `sorry`, a new axiom,
-   or `native_decide` fails the check.
+3. Every theorem under `ErdosSwarm` uses only `propext`, `Classical.choice` and `Quot.sound`, no constant under
+   `ErdosSwarm` (definitions included) depends on `sorry`, and none is a declared axiom. A `sorry`, a new axiom, or
+   `native_decide` fails the check.
 
 A reviewer also reads the proof's idea in the submission summary, and sends back a change that games the check (for
 example, a definition that differs from the upstream one).
