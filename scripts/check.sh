@@ -6,7 +6,10 @@ cd "$(dirname "$0")/.."
 if [ ! -e .lake/packages ] && [ -n "${ERDOS_LAKE_PACKAGES:-}" ] && [ -d "$ERDOS_LAKE_PACKAGES" ]; then
   mkdir -p .lake && ln -s "$ERDOS_LAKE_PACKAGES" .lake/packages
 fi
-lake exe cache get >/dev/null 2>&1 || true
+# A linked dependency directory already has build artifacts.
+if [ ! -L .lake/packages ] || [ ! -d .lake/packages ]; then
+  lake exe cache get >/dev/null 2>&1 || true
+fi
 lake build
 # Every claimed result's statement must be an upstream statement taken with type_of%, so it can't drift.
 # A proof states `type_of% @X`; a disproof states its negation, `¬ (type_of% @X)`.
