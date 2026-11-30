@@ -1,6 +1,7 @@
 import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
+import ErdosSwarm.Erdos91
 
 /-!
 # Results
@@ -24,5 +25,8 @@ theorem erdos_311_delta_ge_inv_lcm : type_of% @Erdos311.delta_ge_inv_lcm :=
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper
+
+theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitSquare_optimal :=
+  ErdosSwarm.Erdos91.unitSquare_optimal
 
 end ErdosSwarm.Results
