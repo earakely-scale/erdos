@@ -1,6 +1,6 @@
 import Mathlib.Data.Fin.Basic
 import Mathlib.Logic.Embedding.Basic
-import Mathlib.Order.Bounds.Defs
+import Mathlib.Order.Lattice.Nat
 
 /-!
 # Erdős Problem 112
@@ -23,8 +23,10 @@ def erdos112Property (n m k : ℕ) : Prop :=
       (∃ e : Fin n ↪ Fin k, ∀ i j, ¬ arc (e i) (e j)) ∨
       (∃ e : Fin m ↪ Fin k, ∀ i j, i < j → arc (e i) (e j))
 
-/-- The unknown answer function for Erdős Problem 112. -/
-def erdos_112.answer : ℕ → ℕ → ℕ := by sorry
+/-- The threshold for Erdős Problem 112, given by the infimum of the vertex counts
+that force either configuration. -/
+noncomputable def erdos_112.answer (n m : ℕ) : ℕ :=
+  sInf {k | erdos112Property n m k}
 
 /--
 Erdős Problem 112 asks to “Determine $k(n,m)$,” the least number of vertices that forces
@@ -40,19 +42,19 @@ def erdos_112 : Prop :=
 
 /-- The known general upper bound quoted on the problem page, due to Erdős and Rado.
 For $n \ge 2$ and $m \ge 1$, $k(n,m) \le (2^{m-1}(n-1)^m+n-2)/(2n-3)$.
-The natural-number quotient rounds the bound down. -/
+The quotient is an integer under these hypotheses. -/
 def erdos112ErdosRadoUpperBound : Prop :=
   ∀ n m, 2 ≤ n → 1 ≤ m →
-    erdos112Property n m ((2 ^ (m - 1) * (n - 1) ^ m + (n - 2)) / (2 * n - 3))
+    erdos_112.answer n m ≤ (2 ^ (m - 1) * (n - 1) ^ m + (n - 2)) / (2 * n - 3)
 
 /-- The known upper bound $k(n,3) \le n^2$ attributed to Larson and Mitchell on the
 problem page. -/
 def erdos112TransitiveTriangleUpperBound : Prop :=
-  ∀ n, erdos112Property n 3 (n ^ 2)
+  ∀ n, erdos_112.answer n 3 ≤ n ^ 2
 
 /-- The known exponential upper bound quoted on the problem page, obtained from
 Zach Hunter's comparison with three-colour Ramsey numbers. -/
 def erdos112ExponentialUpperBound : Prop :=
-  ∀ n m, erdos112Property n m (3 ^ (n + 2 * m))
+  ∀ n m, erdos_112.answer n m ≤ 3 ^ (n + 2 * m)
 
 end ErdosSwarm.Statements
