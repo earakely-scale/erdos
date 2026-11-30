@@ -1,0 +1,8 @@
+import ErdosSwarm.Results
+
+/-!
+# The erdos swarm's proofs
+
+Every file under `ErdosSwarm/` is imported here, so `lake build` checks it all. Results are in
+`ErdosSwarm/Results.lean`; `scripts/check.sh` is what a reviewer runs.
+-/

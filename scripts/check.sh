@@ -1,0 +1,19 @@
+#!/bin/sh
+# What a reviewer runs before accepting a change: the build, the house style, and the axioms.
+set -eu
+cd "$(dirname "$0")/.."
+# A fresh checkout can reuse dependencies already built elsewhere on the machine instead of rebuilding them.
+if [ ! -e .lake/packages ] && [ -n "${ERDOS_LAKE_PACKAGES:-}" ] && [ -d "$ERDOS_LAKE_PACKAGES" ]; then
+  mkdir -p .lake && ln -s "$ERDOS_LAKE_PACKAGES" .lake/packages
+fi
+lake exe cache get >/dev/null 2>&1 || true
+lake build
+# Every claimed result's statement must be an upstream statement taken with type_of%, so it can't drift.
+# A proof states `type_of% @X`; a disproof states its negation, `¬ (type_of% @X)`.
+bad=$(grep -nE '^[[:space:]]*(theorem|lemma)[[:space:]]' ErdosSwarm/Results.lean | grep -vE ': (¬ \()?type_of% @' || true)
+if [ -n "$bad" ]; then
+  echo "These results don't take their statement from Formal Conjectures with type_of% @...:" >&2
+  echo "$bad" >&2
+  exit 1
+fi
+lake env lean scripts/AxiomCheck.lean

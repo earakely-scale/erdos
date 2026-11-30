@@ -1,0 +1,15 @@
+name = "erdos_swarm"
+defaultTargets = ["ErdosSwarm"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Statements come from Formal Conjectures at one pinned commit, which brings its pinned Mathlib.
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "d0fda0934a9d758a213534fe0c14936c4386f777"
+
+[[lean_lib]]
+name = "ErdosSwarm"
