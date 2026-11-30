@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos954
+import ErdosSwarm.Erdos859
 
 /-!
 # Results
@@ -32,5 +33,8 @@ theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitS
 
 theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :=
   ErdosSwarm.Erdos954.lower
+
+theorem erdos_859_variants_positive_density : type_of% @Erdos859.erdos_859.variants.positive_density :=
+  ErdosSwarm.Erdos859.positive_density
 
 end ErdosSwarm.Results
