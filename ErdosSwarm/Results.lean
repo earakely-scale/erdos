@@ -2,6 +2,7 @@ import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos91
+import ErdosSwarm.Erdos954
 
 /-!
 # Results
@@ -28,5 +29,8 @@ theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants
 
 theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitSquare_optimal :=
   ErdosSwarm.Erdos91.unitSquare_optimal
+
+theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :=
+  ErdosSwarm.Erdos954.lower
 
 end ErdosSwarm.Results
