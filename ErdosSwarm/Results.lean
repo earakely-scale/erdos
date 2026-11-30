@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos770
+import ErdosSwarm.Erdos311
 
 /-!
 # Results
@@ -16,5 +17,8 @@ namespace ErdosSwarm.Results
 
 theorem erdos_770_Nat_Prime_h_eq_add_one : type_of% @Erdos770.Nat.Prime.h_eq_add_one :=
   @ErdosSwarm.Erdos770.h_eq_add_one
+
+theorem erdos_311_delta_ge_inv_lcm : type_of% @Erdos311.delta_ge_inv_lcm :=
+  ErdosSwarm.Erdos311.delta_ge_inv_lcm
 
 end ErdosSwarm.Results
