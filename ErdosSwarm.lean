@@ -27,6 +27,7 @@ import ErdosSwarm.Erdos5Asym
 import ErdosSwarm.Erdos627
 import ErdosSwarm.Erdos627Count
 import ErdosSwarm.Erdos627Limit
+import ErdosSwarm.Erdos627Lower
 import ErdosSwarm.Erdos627Ramsey
 import ErdosSwarm.Erdos252Tail
 import ErdosSwarm.Erdos252K0

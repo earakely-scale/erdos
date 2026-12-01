@@ -14,6 +14,7 @@ import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos30ThreeEntry
+import ErdosSwarm.Erdos627Lower
 
 /-!
 # Results
@@ -92,5 +93,8 @@ theorem erdos_30_carter_hunter_obryant : type_of% @Erdos30.erdos_30.variants.car
   refine ⟨C, ?_⟩
   filter_upwards [hC] with N hN
   exact hN.trans (by gcongr; norm_num)
+
+theorem erdos_627_variants_lower : type_of% @Erdos627.erdos_627.variants.lower :=
+  ErdosSwarm.Erdos627.lower
 
 end ErdosSwarm.Results
