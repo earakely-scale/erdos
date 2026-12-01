@@ -1,3 +1,4 @@
+import Mathlib.NumberTheory.Bertrand
 import Mathlib.NumberTheory.Chebyshev
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.NumberTheory.SumPrimeReciprocals
@@ -13,6 +14,15 @@ import FormalConjecturesForMathlib.NumberTheory.PrimeGap
 open Real Filter
 
 namespace ErdosSwarm.Erdos5
+
+/-- Bertrand's postulate gives a factor-two bound for consecutive primes. -/
+theorem nth_prime_succ_le_two_mul (n : ℕ) :
+    Nat.nth Nat.Prime (n + 1) ≤ 2 * Nat.nth Nat.Prime n := by
+  obtain ⟨p, hp, hlt, hle⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul _ (Nat.prime_nth_prime n).ne_zero
+  obtain ⟨k, rfl⟩ := Nat.subset_range_nth (show p ∈ Set.ofPred Nat.Prime from hp)
+  have hnk := (Nat.nth_lt_nth Nat.infinite_setOfPred_prime).mp hlt
+  exact ((Nat.nth_le_nth Nat.infinite_setOfPred_prime).mpr (Nat.succ_le_of_lt hnk)).trans hle
 
 /-- `π (p_N) = N + 1` (with `nth` 0-indexed, `p_0 = 2`). -/
 theorem primeCounting_nth_prime (N : ℕ) : Nat.primeCounting (Nat.nth Nat.Prime N) = N + 1 := by
