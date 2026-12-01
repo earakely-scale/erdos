@@ -1,0 +1,167 @@
+# A random phase in the Sidon subset bound for Erdős #530
+
+A set is Sidon if $a+b=c+d$ within the set forces the two unordered
+pairs, counted with multiplicity, to agree. Let $\ell(n)$ be the minimum,
+over all $n$-element subsets of $\mathbb R$, of the size of a largest
+Sidon subset. [Erdős #530](https://www.erdosproblems.com/530) asks whether
+$\ell(n)\sim\sqrt n$. The interval $\{1,\ldots,n\}$ gives the upper
+bound $(1+o(1))\sqrt n$ by the Erdős–Turán bound.
+
+Komlós, Sulyok and Szemerédi obtained a lower bound of the correct order
+in 1975, with constant about $0.0000305$. Abbott raised it to $0.0805$
+in 1990. Bailleul and Riblet obtained $1/(3\sqrt3)\approx0.19245$ by
+compressing a subset into a cyclic group with a map that preserves
+two-term sum equalities, then using a cyclic Sidon set. This note follows
+their construction and sharpens the collision estimate in their
+compression argument by adding an independent random phase.
+[Komlós–Sulyok–Szemerédi (1975)](https://doi.org/10.1007/BF01895954),
+[Abbott (1990)](https://doi.org/10.4153/CMB-1990-056-6),
+[Bailleul–Riblet (arXiv:2605.03181, Eur. J. Combin. 139 (2027), 104443)](https://arxiv.org/html/2605.03181v1).
+
+**Theorem.** As $n\to\infty$,
+$$
+\ell(n)\ge \left(\frac{2}{3\sqrt3}+o(1)\right)\sqrt n.
+$$
+
+## Compression and the collision probability
+
+First take $A\subset\mathbb Z$ with $|A|=n$. For an integer $m\ge1$,
+choose $\theta,\eta$ independently and uniformly on $[0,1)$. Write
+$$
+x_a=am\theta+\eta,\qquad
+B=\{a\in A:\{x_a\}<1/2\},\qquad
+\phi(a)=\lfloor x_a\rfloor\bmod m.
+$$
+Here $\{x\}$ denotes fractional part. For each fixed $\theta$, the
+fractional part of $x_a$ is uniform because $\eta$ is uniform, so
+$\Pr(a\in B)=1/2$ for every $a$.
+
+If $a+b=c+d$ with all four terms in $B$, then $x_a+x_b=x_c+x_d$.
+The two sums of fractional parts each lie in $[0,1)$. Their difference
+is an integer, since it equals the difference of the corresponding sums
+of floors up to sign. It is therefore zero. Reducing the equal sums of
+floors modulo $m$ proves that $\phi$ is a Freiman $2$-morphism on $B$.
+
+**Collision lemma.** For every distinct $a,a'\in A$,
+$$
+\Pr(a,a'\in B,\ \phi(a)=\phi(a'))=\frac1{4m}.
+$$
+
+Set $v=\{x_{a'}\}$, which is uniform on $[0,1)$ conditional on
+$\theta$, hence independent of $\theta$. Write
+$x_a-x_{a'}=(a-a')m\theta=mk+e$ with $k\in\mathbb Z$ and
+$e\in[-m/2,m/2)$. The difference ranges over $|a-a'|$ whole periods
+of length $m$, so $e$ is uniform on this interval and independent
+of $v$.
+
+A collision means the floors differ by a multiple of $m$.
+When both points are retained, their fractional parts differ by a
+number in $(-1/2,1/2)$. Under a collision that number is congruent
+to $e$ modulo $m$ and lies in the centered representative interval
+$[-m/2,m/2)$. It must equal $e$. Consequently a collision occurs
+exactly when both $v$ and $v+e$ lie in $[0,1/2)$. Indeed, in this
+case the fractional part of $x_a$ is $v+e$ and the floors differ by
+$mk$. The allowed interval for $v$ has length
+$\max(1/2-|e|,0)$. Integrating gives
+$$
+\Pr(\text{collision})
+=\frac1m\int_{-1/2}^{1/2}(1/2-|e|)\,de
+=\frac1{4m}.
+$$
+
+In Bailleul and Riblet's construction ($\eta=0$), a collision implies
+$\operatorname{dist}((a-a')\theta,\mathbb Z)<1/(2m)$.
+This necessary condition alone has probability $1/m$. Using it to
+bound collisions discards the requirement that both fractional parts
+lie in the retained half-interval. With only $\theta$ random, the
+exact collision probability varies by pair. For instance, with $m=5$
+the exact arithmetic checker gives the following values.
+
+| Pair $(a,a')$ | Collision probability without the phase |
+| --- | ---: |
+| $(1,0)$ | $1/(2m)$ |
+| $(1,3)$ | $1/(3m)$ |
+| $(3,5)$ | $4/(15m)$ |
+| $(6,1)$ | $5/(12m)$ |
+
+The phase makes the overlap calculation uniform over all pairs.
+[Bailleul–Riblet, proof of Lemma 2.3](https://arxiv.org/html/2605.03181v1).
+
+## Extraction and optimization
+
+Let $S\subset\mathbb Z/m\mathbb Z$ be Sidon for sums modulo $m$.
+Choose an independent uniform translate $t+S$. For each residue
+$s\in t+S$ with $N_s=|B\cap\phi^{-1}(s)|>0$, keep one element
+from that fibre. The resulting set $K$ is Sidon. An equality of sums
+in $K$ maps to an equality in $t+S$ by the Freiman property.
+Subtract $2t$ and apply the Sidon property of $S$ to get equality
+of the unordered pairs of labels. The map is injective on $K$, so
+the original pairs agree.
+
+Since $\mathbf{1}_{N_s\ge1}\ge N_s-\binom{N_s}{2}$, we can count
+retained elements and subtract unordered collisions. Each label lies in
+$t+S$ with probability $|S|/m$. The expected number of retained
+elements is $n/2$, and the expected number of colliding pairs is
+$\binom n2/(4m)$. Thus some choice of $(\theta,\eta,t)$ gives
+$$
+|K|\ge \frac{|S|}{m}
+\left(\frac n2-\frac{n(n-1)}{8m}\right). \tag{1}
+$$
+
+Use Singer's cyclic difference set for a prime $q$, with
+$m=q^2+q+1$ and $|S|=q+1$. Each nonzero residue occurs exactly once
+as an ordered difference of distinct elements of $S$, which implies
+the modular Sidon property by rearranging a sum equality as a
+difference equality. [Bailleul–Riblet, Lemma 2.5 and its reference to Singer](https://arxiv.org/html/2605.03181v1).
+
+Since $|S|/\sqrt m\to1$, if $m/n\to c>0$ the right side of (1) divided
+by $\sqrt n$ tends to
+$$
+g(c)=\frac1{2\sqrt c}-\frac1{8c^{3/2}}.
+$$
+Its derivative is $(3-4c)/(16c^{5/2})$, so its maximum is attained at
+$c=3/4$, where $g(c)=2/(3\sqrt3)$. The prime number theorem gives
+primes $q\sim\sqrt{3n/4}$, allowing $m/n\to3/4$. For comparison,
+using the $1/m$ collision estimate in the same count gives
+$1/(2\sqrt c)-1/(2c^{3/2})$, maximized at $c=3$ with value
+$1/(3\sqrt3)$.
+
+## From integers to reals
+
+Here is the Dirichlet approximation argument of Bailleul and Riblet's
+Lemma 2.7. For a real $n$-point set $\{a_1,\ldots,a_n\}$ with
+$n\ge2$, let $\Delta=\min_{i\ne j}|a_i-a_j|>0$ and take an integer
+$M>\max(4,2/\Delta)$. The $M^n+1$ vectors
+$(\{ka_i\})_{i=1}^n$, $0\le k\le M^n$, occupy $M^n$ cubes of
+side $1/M$. Subtract two vectors in the same cube to find an integer
+$r\ge1$ and integers $z_i$ with $|ra_i-z_i|<1/M$. The $z_i$
+are distinct, since $r\Delta>2/M$. Every equality $a_i+a_j=a_k+a_l$
+makes the integer $z_i+z_j-z_k-z_l$ have absolute value less than
+$4/M<1$. The map $a_i\mapsto z_i$ is therefore an injective
+Freiman $2$-morphism, which suffices to pull a Sidon subset back with
+the same size. If a Freiman $2$-isomorphism is desired, also take
+$4/M$ smaller than the least nonzero absolute two-sum difference in
+the original set. The one-point case is immediate. For a finite set
+in higher-dimensional real space, Lemma 2.6 first projects injectively
+to a line by choosing a direction nonorthogonal to every pair
+difference. [Bailleul–Riblet, Lemmas 2.6–2.7](https://arxiv.org/html/2605.03181v1).
+
+## Scope and checks
+
+The constant $2/(3\sqrt3)$ is the maximum provided by (1).
+The collision probability is exact, and the fractional-part threshold
+$1/2$ guarantees that the sum of two retained fractional parts stays
+below one. A larger threshold loses that guarantee. A stronger count
+of occupied fibres would require information beyond the pair
+calculation used here.
+
+The argument above is a paper proof. The companion Python checker
+uses exact rational arithmetic to integrate collision probabilities
+for selected pairs with and without the phase, and tests the floor
+identity on sampled inputs. It also constructs finite Singer sets,
+tests the extraction on several families of inputs, and checks each
+sampled output for the Sidon property. The universal probability
+formula and asymptotic theorem are established by the proof above.
+The repo's Lean lemmas cover related finite label and extraction
+steps. A Lean formalization of the full theorem is pending.
+[Checker](check.py), [experiment log](check.log), [accepted proof draft](NOTES.md).
