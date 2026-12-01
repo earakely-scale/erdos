@@ -1,0 +1,17 @@
+⚠ [9020/9039] Replayed ErdosSwarm.Erdos30Energy
+warning: ErdosSwarm/Erdos30Energy.lean:17:76: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9032/9039] Built ErdosSwarm.Erdos30Lower (22s)
+⚠ [9033/9039] Replayed ErdosSwarm.Erdos252K0
+warning: ErdosSwarm/Erdos252K0.lean:5:0: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+✔ [9036/9039] Built ErdosSwarm.Erdos627 (32s)
+✔ [9037/9039] Built ErdosSwarm.Results (18s)
+✔ [9038/9039] Built ErdosSwarm (16s)
+Build completed successfully (9039 jobs).
+458 theorems use only propext, Classical.choice and Quot.sound; none of the 506 constants under ErdosSwarm uses sorry

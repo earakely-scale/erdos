@@ -12,6 +12,7 @@ import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
+import ErdosSwarm.Erdos30Turan
 
 /-!
 # Results
@@ -68,5 +69,10 @@ theorem erdos_252_variants_k_eq_one : type_of% @Erdos252.erdos_252.variants.k_eq
 
 theorem erdos_252_variants_k_eq_two : type_of% @Erdos252.erdos_252.variants.k_eq_two :=
   ErdosSwarm.Erdos252.k_eq_two
+
+theorem erdos_30_erdos_turan : type_of% @Erdos30.erdos_30.variants.erdos_turan := by
+  refine ⟨3, ?_⟩
+  filter_upwards [Filter.eventually_ge_atTop 1] with N hN
+  exact ErdosSwarm.Erdos30.h_le_sqrt_add N hN
 
 end ErdosSwarm.Results
