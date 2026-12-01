@@ -42,15 +42,28 @@ $B_2[1]$ set. For positive integers $d,g$, define
 F_{g,d}(n)=\min_{\substack{A\subseteq\R^d\\|A|=n}}
    \max\{\,|K|:K\subseteq A,\ K\text{ is }B_2[g]\,\}.
 \]
-Erd\H{o}s's problem on Sidon subsets asks whether
-$F_{1,1}(n)\sim\sqrt n$ \cite{erdos530}. Koml\'os, Sulyok and
-Szemer\'edi obtained the order of growth by comparing arbitrary sets
-with integer intervals, and Abbott gave explicit constants
-\cite{kss,abbott}. Bailleul and Riblet
+Write $\ell(n)=F_{1,1}(n)$. Erd\H{o}s's problem on Sidon subsets asks
+whether $\ell(n)\sim\sqrt n$ \cite{erdos530}. Koml\'os, Sulyok and
+Szemer\'edi established the order of growth $\ell(n)\asymp\sqrt n$
+by comparing arbitrary sets with integer intervals, and Abbott gave
+explicit constants \cite{kss,abbott}. In an unrefereed preprint with
+a Lean formalization, Phal and Gemini \cite{phal-gemini} prove that
+\[
+\ell(n)<(1-2^{-1050004})\sqrt n\qquad(n\ge 2^{29400300}),
+\]
+disproving the proposed asymptotic equivalence. The sharp asymptotic
+constant remains open.
+
+Bailleul and Riblet
 \cite[Theorem~2.1]{bailleul-riblet} obtained
 $F_{1,d}(n)\ge (1/(3\sqrt 3)+o(1))\sqrt n$ by compressing part of an
 arbitrary integer set into a cyclic group and using Singer's
 construction there \cite{singer}. We sharpen the compression estimate.
+The coefficient $2/(3\sqrt 3)$ below is the best lower-bound coefficient
+for $\ell(n)$ known to us. Separately, the Erd\H{o}s Swarm Lean theorem
+\texttt{exists\_sidon\_subset\_sqrt} in \texttt{ErdosSwarm/Erdos530.lean}
+gives a Sidon subset of size at least $\tfrac{7}{32}(\sqrt n-1)$
+in every $n$-element set of integers.
 
 \begin{theorem}\label{thm:sidon}
 As $n\to\infty$, uniformly over positive integers $d$,

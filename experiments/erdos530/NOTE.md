@@ -4,11 +4,16 @@ A set is Sidon if $a+b=c+d$ within the set forces the two unordered
 pairs, counted with multiplicity, to agree. Let $\ell(n)$ be the minimum,
 over all $n$-element subsets of $\mathbb R$, of the size of a largest
 Sidon subset. [Erdős #530](https://www.erdosproblems.com/530) asks whether
-$\ell(n)\sim\sqrt n$. The interval $\{1,\ldots,n\}$ gives the upper
-bound $(1+o(1))\sqrt n$ by the Erdős–Turán bound.
+$\ell(n)\sim\sqrt n$. Komlós, Sulyok and Szemerédi established the order
+of growth $\ell(n)\asymp\sqrt n$. Shubham Phal and Gemini give a Lean
+disproof of the proposed equivalence in an unrefereed preprint and
+repository. They prove $\ell(n)<(1-2^{-1050004})\sqrt n$ for
+$n\ge 2^{29400300}$. The sharp asymptotic constant remains open.
+[Preprint and Lean code at commit `42a01f6`](https://github.com/shubhamphal/erdos-530/tree/42a01f6),
+[Formal Conjectures PR #8984](https://github.com/google-deepmind/formal-conjectures/pull/8984).
 
-Komlós, Sulyok and Szemerédi obtained a lower bound of the correct order
-in 1975, with constant about $0.0000305$. Abbott raised it to $0.0805$
+The 1975 lower bound of Komlós, Sulyok and Szemerédi had constant about
+$0.0000305$. Abbott raised it to $0.0805$
 in 1990. Bailleul and Riblet obtained $1/(3\sqrt3)\approx0.19245$ by
 compressing a subset into a cyclic group with a map that preserves
 two-term sum equalities, then using a cyclic Sidon set. This note follows
@@ -22,6 +27,9 @@ compression argument by adding an independent random phase.
 $$
 \ell(n)\ge \left(\frac{2}{3\sqrt3}+o(1)\right)\sqrt n.
 $$
+
+The coefficient $2/(3\sqrt3)$ is the best lower-bound coefficient for
+$\ell(n)$ known to us.
 
 ## Compression and the collision probability
 
@@ -201,6 +209,8 @@ identity on sampled inputs. It also constructs finite Singer sets,
 tests the extraction on several families of inputs, and checks each
 sampled output for the Sidon property. The universal probability
 formula and asymptotic theorem are established by the proof above.
-The repo's Lean lemmas cover related finite label and extraction
-steps. A Lean formalization of the full theorem is pending.
+The accepted Lean theorem `exists_sidon_subset_sqrt` gives a Sidon
+subset of size at least $(7/32)(\sqrt n-1)$ in every $n$-element set of
+integers. The stronger asymptotic bound above is proved on paper.
+[Lean source](../../ErdosSwarm/Erdos530.lean).
 [Checker](check.py), [experiment log](check.log), [accepted proof draft](NOTES.md).
