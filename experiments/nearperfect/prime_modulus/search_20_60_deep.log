@@ -1,0 +1,7 @@
+k=20..60 q=1000000001..100000000000
+k=20 n=383 no certificate (10646360 primes)
+k=23 n=509 no certificate (8006576 primes)
+k=26 n=653 no certificate (6237188 primes)
+k=35 n=1193 no certificate (3413164 primes)
+k=38 n=1409 no certificate (2887414 primes)
+k=56 n=3083 no certificate (1319618 primes)

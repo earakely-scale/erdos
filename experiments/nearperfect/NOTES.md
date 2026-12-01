@@ -399,3 +399,6 @@ for the Python scripts, since they import each other):
 python3 obstruct.py 6 1000 200000 > /tmp/o.log && diff obstruct_6_1000.log /tmp/o.log
 python3 combine.py 6 60 25 100000 > /tmp/c.log && diff combine_6_60.log /tmp/c.log
 ```
+
+The [prime-modulus follow-up](prime_modulus/NOTES.md) gives a faster
+certificate search and records 13 additional prime-modulus exclusions.

@@ -1,0 +1,91 @@
+k=6..1000 q=2..1000000000
+k=8 n=59 q=353 v=1
+k=11 n=113 no certificate (454330 primes)
+k=20 n=383 no certificate (133042 primes)
+k=23 n=509 no certificate (99951 primes)
+k=26 n=653 q=15671 v=1
+k=35 n=1193 no certificate (42597 primes)
+k=38 n=1409 no certificate (36121 primes)
+k=56 n=3083 no certificate (16420 primes)
+k=71 n=4973 no certificate (10173 primes)
+k=80 n=6323 no certificate (8039 primes)
+k=95 n=8933 no certificate (5595 primes)
+k=101 n=10103 no certificate (5014 primes)
+k=113 n=12659 no certificate (4016 primes)
+k=131 n=17033 q=102197 v=1
+k=140 n=19463 q=311407 v=1
+k=155 n=23873 no certificate (2138 primes)
+k=158 n=24809 no certificate (2046 primes)
+k=161 n=25763 no certificate (1947 primes)
+k=173 n=29759 no certificate (1645 primes)
+k=176 n=30803 no certificate (1605 primes)
+k=188 n=35159 no certificate (1474 primes)
+k=191 n=36293 no certificate (1449 primes)
+k=218 n=47309 no certificate (1051 primes)
+k=221 n=48623 q=10988797 v=1
+k=230 n=52673 no certificate (911 primes)
+k=233 n=54059 no certificate (931 primes)
+k=251 n=62753 no certificate (775 primes)
+k=260 n=67343 no certificate (759 primes)
+k=263 n=68909 q=689089 v=1
+k=275 n=75353 no certificate (690 primes)
+k=290 n=83813 no certificate (605 primes)
+k=296 n=87323 no certificate (582 primes)
+k=305 n=92723 no certificate (520 primes)
+k=308 n=94559 no certificate (522 primes)
+k=323 n=104009 no certificate (508 primes)
+k=326 n=105953 no certificate (481 primes)
+k=335 n=111893 no certificate (479 primes)
+k=338 n=113909 no certificate (458 primes)
+k=365 n=132863 no certificate (402 primes)
+k=368 n=135059 no certificate (376 primes)
+k=371 n=137273 q=434606317 v=1
+k=383 n=146309 q=1463089 v=1
+k=398 n=158009 no certificate (325 primes)
+k=401 n=160403 no certificate (323 primes)
+k=416 n=172643 no certificate (275 primes)
+k=440 n=193163 no certificate (252 primes)
+k=443 n=195809 no certificate (264 primes)
+k=473 n=223259 q=22772417 v=1
+k=476 n=226103 no certificate (210 primes)
+k=485 n=234743 no certificate (212 primes)
+k=500 n=249503 no certificate (202 primes)
+k=503 n=252509 no certificate (212 primes)
+k=521 n=270923 no certificate (195 primes)
+k=530 n=280373 q=1682237 v=1
+k=536 n=286763 no certificate (181 primes)
+k=551 n=303053 no certificate (178 primes)
+k=575 n=330053 q=3300529 v=1
+k=581 n=336983 no certificate (133 primes)
+k=590 n=347513 no certificate (149 primes)
+k=593 n=351059 q=2106353 v=1
+k=605 n=365423 no certificate (132 primes)
+k=623 n=387509 no certificate (134 primes)
+k=635 n=402593 q=188413523 v=1
+k=641 n=410243 no certificate (124 primes)
+k=656 n=429683 no certificate (114 primes)
+k=665 n=441563 q=1766251 v=1
+k=683 n=465809 no certificate (107 primes)
+k=698 n=486509 q=685977689 v=1
+k=728 n=529259 no certificate (94 primes)
+k=731 n=533633 no certificate (91 primes)
+k=740 n=546863 no certificate (106 primes)
+k=758 n=573809 no certificate (90 primes)
+k=761 n=578363 no certificate (82 primes)
+k=770 n=592133 no certificate (76 primes)
+k=788 n=620159 no certificate (82 primes)
+k=803 n=644009 no certificate (78 primes)
+k=821 n=673223 no certificate (70 primes)
+k=830 n=688073 no certificate (65 primes)
+k=845 n=713183 no certificate (86 primes)
+k=848 n=718259 no certificate (63 primes)
+k=851 n=723353 no certificate (61 primes)
+k=860 n=738743 no certificate (69 primes)
+k=866 n=749093 no certificate (64 primes)
+k=905 n=818123 no certificate (64 primes)
+k=911 n=829013 no certificate (63 primes)
+k=923 n=851009 no certificate (63 primes)
+k=926 n=856553 no certificate (54 primes)
+k=935 n=873293 no certificate (52 primes)
+k=953 n=907259 no certificate (60 primes)
+k=998 n=995009 q=5970053 v=1
