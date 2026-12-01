@@ -1,11 +1,13 @@
 import FormalConjectures.ErdosProblems.«955»
 import Mathlib.Analysis.PSeries
+import Mathlib.NumberTheory.Chebyshev
 
 /-!
 # Proper divisor sums for Erdős problem 955
 
 A composite natural number has a proper divisor at least as large as its square root.
 Together with the divisor `1`, this bounds the composite preimages of bounded sets.
+Chebyshev's prime-counting bound then gives natural density zero for finite-target preimages.
 Counting multiples bounds the tail of the normalized proper-divisor sum.
 -/
 
@@ -86,6 +88,56 @@ theorem preimage_subset_primes_union_Iic {A : Set ℕ} {M : ℕ} (hA : A ⊆ Set
 theorem preimage_subset_primes_union_Iic_sq {A : Set ℕ} {M : ℕ} (hM : 0 < M)
     (hA : A ⊆ Set.Iic M) : {n | s n ∈ A} ⊆ {n | n.Prime} ∪ Set.Iic (M ^ 2) := by
   simpa only [max_eq_right (Nat.one_le_pow 2 M hM)] using preimage_subset_primes_union_Iic hA
+
+open Filter
+open scoped Topology
+
+/-- The primes have natural density zero by Chebyshev's upper bound. -/
+theorem primes_hasDensity_zero : {n : ℕ | n.Prime}.HasDensity 0 := by
+  have hlog : Tendsto (fun n : ℕ => Real.log n) atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  have hbound := tendsto_natCast_atTop_atTop.eventually
+    (Chebyshev.eventually_primeCounting_le (ε := 1) one_pos)
+  refine tendsto_const_nhds.squeeze' (hlog.const_div_atTop (Real.log 4 + 1))
+    (.of_forall fun n => by positivity) ?_
+  filter_upwards [hbound, eventually_gt_atTop (1 : ℕ)] with n hn hn1
+  have hcount : ({p : ℕ | p.Prime} ∩ Set.Iio n).ncard = Nat.primeCounting' n := by
+    rw [← Nat.primesBelow_card_eq_primeCounting', ← Set.ncard_coe_finset]
+    congr 1
+    ext p
+    simp [Nat.mem_primesBelow, and_comm]
+  have hnpos : 0 < (n : ℝ) := by exact_mod_cast (zero_lt_one.trans hn1)
+  simp only [Set.partialDensity, Set.inter_univ, Set.univ_inter, Set.ncard_Iio_nat, hcount]
+  calc
+    (Nat.primeCounting' n : ℝ) / n ≤ Nat.primeCounting n / (n : ℝ) := by
+      apply div_le_div_of_nonneg_right _ hnpos.le
+      exact_mod_cast Nat.monotone_primeCounting' (Nat.le_succ n)
+    _ ≤ ((Real.log 4 + 1) * n / Real.log n) / n := by
+      apply div_le_div_of_nonneg_right _ hnpos.le
+      simpa using hn
+    _ = (Real.log 4 + 1) / Real.log n := by
+      rw [mul_div_right_comm, mul_div_cancel_right₀ _ hnpos.ne']
+
+/-- The aliquot preimage of a finite target set has natural density zero. -/
+theorem preimage_hasDensity_zero_of_finite {A : Set ℕ} (hA : A.Finite) :
+    {n | s n ∈ A}.HasDensity 0 := by
+  obtain ⟨M, hM⟩ := Set.finite_iff_bddAbove.mp hA
+  let B : Set ℕ := Set.Iic (max 1 (M ^ 2))
+  have hsub : {n | s n ∈ A} ⊆ {n | n.Prime} ∪ B :=
+    preimage_subset_primes_union_Iic hM
+  have hB : B.HasDensity 0 := Nat.hasDensity_zero_of_finite (Set.finite_Iic _)
+  have hsum : Tendsto (fun n : ℕ =>
+      {p : ℕ | p.Prime}.partialDensity Set.univ n + B.partialDensity Set.univ n)
+      atTop (𝓝 0) := by
+    simpa using primes_hasDensity_zero.add hB
+  refine tendsto_const_nhds.squeeze hsum (fun n => by positivity) fun n => ?_
+  simp only [Set.partialDensity, Set.inter_univ, Set.univ_inter, Set.ncard_Iio_nat, ← add_div]
+  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
+  rw [← Nat.cast_add, Nat.cast_le]
+  exact (Set.ncard_le_ncard (Set.inter_subset_inter_left _ hsub)
+    ((Set.finite_Iio n).inter_of_right _)).trans (by
+      rw [Set.union_inter_distrib_right]
+      exact Set.ncard_union_le _ _)
 
 open Finset
 
