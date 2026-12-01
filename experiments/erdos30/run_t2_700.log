@@ -1,0 +1,3 @@
+# N  k_LP  k_star  (k_star-sqrtN)/N^(1/4)  (k_LP-sqrtN)/N^(1/4)  min_P/k  cuts  secs  k_grid4N  k_certified_low
+  700    31    31.52386   0.98496   0.88312  -9.72e-07  287   187.0         nan    31.52383
+# 2*sqrt(2)/3 = 0.94281

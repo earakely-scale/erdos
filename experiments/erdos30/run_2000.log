@@ -1,0 +1,4 @@
+# N  k_LP  k_star  (k_star-sqrtN)/N^(1/4)  (k_LP-sqrtN)/N^(1/4)  min_P/k  cuts  secs  k_grid4N  k_est_low
+# N=2000 finer-grid check: min_P/k on 128N grid -8.751e-07, on 512N grid -8.751e-07
+ 2000    51    51.27201   0.97955   0.93888  -8.75e-07  384   311.9         nan    51.27196
+# 2*sqrt(2)/3 = 0.94281
