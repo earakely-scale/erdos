@@ -32,6 +32,21 @@ theorem h_mono : Monotone h := by
   rw [← hc]
   exact card_le_h hS (hF.trans (Finset.Icc_subset_Icc_right hMN))
 
+theorem h_zero : h 0 = 0 := by
+  obtain ⟨F, hF, _, hc⟩ := exists_eq_h 0
+  apply Nat.eq_zero_of_le_zero
+  rw [← hc]
+  simpa using Finset.card_le_card hF
+
+theorem h_one : h 1 = 1 := by
+  apply le_antisymm
+  · obtain ⟨F, hF, _, hc⟩ := exists_eq_h 1
+    rw [← hc]
+    simpa using Finset.card_le_card hF
+  · have hS : IsSidon (({1} : Finset ℕ) : Set ℕ) := by simp [IsSidon]
+    have hF : ({1} : Finset ℕ) ⊆ Finset.Icc 1 1 := by simp
+    simpa using card_le_h hS hF
+
 theorem h_le_two_sqrt (N : ℕ) : (h N : ℝ) ≤ 2 * Real.sqrt N := by
   obtain ⟨F, hF, hS, hc⟩ := exists_eq_h N
   have hsq := ErdosSwarm.Erdos329.sidon_card_sq hS (fun x hx => hF hx)
