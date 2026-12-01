@@ -11,6 +11,7 @@ import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
+import ErdosSwarm.Erdos252K2
 
 /-!
 # Results
@@ -64,5 +65,8 @@ theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_e
 
 theorem erdos_252_variants_k_eq_one : type_of% @Erdos252.erdos_252.variants.k_eq_one :=
   ErdosSwarm.Erdos252.k_eq_one
+
+theorem erdos_252_variants_k_eq_two : type_of% @Erdos252.erdos_252.variants.k_eq_two :=
+  ErdosSwarm.Erdos252.k_eq_two
 
 end ErdosSwarm.Results
