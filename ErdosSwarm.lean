@@ -47,6 +47,7 @@ import ErdosSwarm.SidonCounting
 import ErdosSwarm.Erdos530Label
 import ErdosSwarm.Erdos530Extract
 import ErdosSwarm.Erdos530Grid
+import ErdosSwarm.Erdos530
 import ErdosSwarm.Results
 
 /-!
