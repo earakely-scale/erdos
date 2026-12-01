@@ -44,7 +44,9 @@ theorem h_le_two_sqrt (N : ℕ) : (h N : ℝ) ≤ 2 * Real.sqrt N := by
   nlinarith
 
 open ErdosSwarm.Erdos329 in
-/-- The Erdős–Turán set `{2pk + (k² mod p) : k < p}` is Sidon for an odd prime `p`. -/
+/-- The Erdős–Turán set `{2pk + (k² mod p) : k < p}` is Sidon for an odd prime `p`.
+The arithmetic lemma `et_sidon` recovers the sum of the indices by division by `2 * p`
+and uses the sum of their squares modulo `p` to recover the unordered pair. -/
 theorem isSidon_erdosTuran (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
     IsSidon (((Finset.range p).image fun k => 2 * p * k + k ^ 2 % p : Finset ℕ) : Set ℕ) := by
   intro x₁ hx₁ y₁ hy₁ x₂ hx₂ y₂ hy₂ hsum
