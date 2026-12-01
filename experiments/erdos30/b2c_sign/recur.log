@@ -1,0 +1,6 @@
+5 err(i) 3.5e-46 err(ii) 2.64e-46 nu>0 True nu incr True nu_1*m^2 5.95817
+7 err(i) 3.04e-46 err(ii) 2.06e-47 nu>0 True nu incr True nu_1*m^2 5.62156
+15 err(i) 1.12e-53 err(ii) 8.41e-55 nu>0 True nu incr True nu_1*m^2 5.52858
+31 err(i) 6.85e-69 err(ii) 4.28e-67 nu>0 True nu incr True nu_1*m^2 5.60681
+63 err(i) 1.32e-99 err(ii) 9.26e-91 nu>0 True nu incr True nu_1*m^2 5.67192
+127 err(i) 1.03e-162 err(ii) 5.79e-139 nu>0 True nu incr True nu_1*m^2 5.71071
