@@ -23,6 +23,7 @@ import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Lower
 import ErdosSwarm.Erdos5Freq
 import ErdosSwarm.Erdos5Limit
+import ErdosSwarm.Erdos5Asym
 import ErdosSwarm.Erdos627
 import ErdosSwarm.Erdos627Count
 import ErdosSwarm.Erdos627Limit
