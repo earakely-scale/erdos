@@ -71,8 +71,8 @@ theorem erdos_252_variants_k_eq_two : type_of% @Erdos252.erdos_252.variants.k_eq
   ErdosSwarm.Erdos252.k_eq_two
 
 theorem erdos_30_erdos_turan : type_of% @Erdos30.erdos_30.variants.erdos_turan := by
-  refine ⟨3, ?_⟩
+  refine ⟨2, ?_⟩
   filter_upwards [Filter.eventually_ge_atTop 1] with N hN
-  exact ErdosSwarm.Erdos30.h_le_sqrt_add N hN
+  exact ErdosSwarm.Erdos30.h_le_sqrt_add_two_mul N hN
 
 end ErdosSwarm.Results
