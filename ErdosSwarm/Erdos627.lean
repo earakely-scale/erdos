@@ -1,4 +1,5 @@
 import Mathlib
+import FormalConjectures.ErdosProblems.«627»
 
 /-!
 # Erdős Problem 627: basic facts about chromatic number and independence number
@@ -397,5 +398,59 @@ theorem exists_t_m : ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in Filter.atTop, ∀ 
     linarith
 
 end binomial_choice
+
+open Filter
+open scoped Asymptotics
+
+/-- The maximum chromatic-to-clique ratio is `O(n / (log₂ n)^2)`. -/
+theorem isBigO_upper :
+    (fun n : ℕ ↦ _root_.Erdos627.maxChromaticCliqueRatio n) =O[atTop]
+      (fun n : ℕ ↦ (n : ℝ) / Real.logb 2 n ^ 2) := by
+  classical
+  obtain ⟨C, hC, hchoice⟩ := exists_t_m
+  refine Asymptotics.IsBigO.of_bound C ?_
+  filter_upwards [hchoice] with n hn
+  have hscale : 0 ≤ (n : ℝ) / Real.logb 2 n ^ 2 := by positivity
+  let ratio (G : SimpleGraph (Fin n)) : ℝ :=
+    (G.chromaticNumber.toNat : ℝ) / (G.cliqueNum : ℝ)
+  have hratio : 0 ≤ ⨆ G, ratio G :=
+    (by positivity : 0 ≤ ratio ⊥).trans (le_ciSup (Finite.bddAbove_range ratio) ⊥)
+  change ‖⨆ G, ratio G‖ ≤ _
+  rw [Real.norm_of_nonneg hscale, Real.norm_of_nonneg hratio]
+  refine ciSup_le fun G => ?_
+  change (G.chromaticNumber.toNat : ℝ) / (G.cliqueNum : ℝ) ≤ _
+  by_cases hk : G.cliqueNum = 0
+  · simpa [hk] using mul_nonneg hC.le hscale
+  have hkpos : 0 < G.cliqueNum := Nat.pos_of_ne_zero hk
+  obtain ⟨t, m, ht, hm, hbound⟩ := hn G.cliqueNum hkpos
+  have hcolor : G.Colorable (n / t + m) := by
+    have hset : ∀ s : Finset (Fin n), m ≤ s.card →
+        ∃ u ⊆ s, G.IsIndepSet (u : Set (Fin n)) ∧ t ≤ u.card := by
+      intro s hs
+      have hchoose : (G.cliqueNum + (t - 1)).choose G.cliqueNum ≤ Fintype.card s := by
+        have heq : G.cliqueNum + (t - 1) = G.cliqueNum + t - 1 := by omega
+        rw [heq, Fintype.card_coe]
+        exact hm.trans hs
+      have hind := indepNum_ge_of_cliqueNum_le (G.induce (s : Set (Fin n)))
+        (G.cliqueNum_induce_le _) hchoose
+      obtain ⟨u, hu, hcard⟩ := (G.induce (s : Set (Fin n))).exists_isNIndepSet_indepNum
+      refine ⟨u.map ⟨Subtype.val, Subtype.val_injective⟩, ?_, ?_, ?_⟩
+      · intro x hx
+        obtain ⟨v, _, rfl⟩ := Finset.mem_map.mp hx
+        exact v.property
+      · intro x hx y hy hxy
+        obtain ⟨v, hv, rfl⟩ := Finset.mem_map.mp hx
+        obtain ⟨w, hw, rfl⟩ := Finset.mem_map.mp hy
+        exact hu hv hw (fun h => hxy (congrArg Subtype.val h))
+      · rw [Finset.card_map, hcard]
+        exact (Nat.sub_add_cancel ht).symm.le.trans hind
+    simpa only [Fintype.card_fin] using colorable_of_large_indep G ht hset
+  have hχ : G.chromaticNumber.toNat ≤ n / t + m := by
+    exact ENat.toNat_le_of_le_natCast (chromaticNumber_le_iff_colorable.mpr hcolor)
+  apply (div_le_iff₀ (by exact_mod_cast hkpos : (0 : ℝ) < G.cliqueNum)).2
+  calc
+    (G.chromaticNumber.toNat : ℝ) ≤ ((n / t + m : ℕ) : ℝ) := by exact_mod_cast hχ
+    _ ≤ C * G.cliqueNum * ((n : ℝ) / Real.logb 2 n ^ 2) := hbound
+    _ = (C * ((n : ℝ) / Real.logb 2 n ^ 2)) * G.cliqueNum := by ring
 
 end ErdosSwarm.Erdos627
