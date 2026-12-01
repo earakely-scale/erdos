@@ -1,0 +1,35 @@
+Odd prime moduli through 10000000
+Cosets: 1
+(p, subgroup_size) candidates without and with zero: [174327, 174642]
+p size subgroup_size generator second_coset
+5 3 2 4 0
+13 5 4 8 0
+17 5 4 13 0
+19 6 6 8 0
+71 10 10 14 0
+71 11 10 14 0
+97 12 12 6 0
+181 18 18 119 0
+409 24 24 371 0
+617 29 28 305 0
+769 33 32 251 0
+Cosets: 2
+(p, subgroup_size) candidates without and with zero: [173998, 174110]
+p size subgroup_size generator second_coset
+11 4 2 10 2
+13 5 2 12 8
+17 5 2 16 10
+17 5 2 16 13
+41 8 4 9 25
+53 9 4 30 4
+79 12 6 24 6
+97 12 6 36 5
+97 12 6 36 6
+103 12 6 57 22
+103 12 6 57 25
+271 20 10 261 39
+271 21 10 261 39
+409 24 12 217 183
+617 29 14 475 305
+769 33 16 712 304
+883 36 18 597 8
