@@ -9,6 +9,7 @@ import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
+import ErdosSwarm.Erdos252K0
 
 /-!
 # Results
@@ -56,5 +57,8 @@ theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.varia
 
 theorem erdos_329_exists_sidon_pos_density : type_of% @Erdos329.exists_sidon_pos_density :=
   ErdosSwarm.Erdos329.exists_sidon_pos_density
+
+theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
+  ErdosSwarm.Erdos252.k_eq_zero
 
 end ErdosSwarm.Results
