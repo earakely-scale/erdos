@@ -15,6 +15,7 @@ import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos627Lower
+import ErdosSwarm.Erdos5Westzynthius
 
 /-!
 # Results
@@ -96,5 +97,10 @@ theorem erdos_30_carter_hunter_obryant : type_of% @Erdos30.erdos_30.variants.car
 
 theorem erdos_627_variants_lower : type_of% @Erdos627.erdos_627.variants.lower :=
   ErdosSwarm.Erdos627.lower
+
+theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
+  obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
+    ErdosSwarm.Erdos5.frequently_large_normalizedGap
+  exact ⟨n, hn, Filter.tendsto_atTop_mono hgap tendsto_natCast_atTop_atTop⟩
 
 end ErdosSwarm.Results
