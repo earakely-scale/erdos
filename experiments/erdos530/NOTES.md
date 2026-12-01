@@ -148,3 +148,115 @@ the argument above.
     Poisson heuristic. That is maximized near m ≈ 0.4n, at ≈ 0.451√n. Proving it would need
     higher-order correlations of the fibre sizes for adversarial A, which I have not done.
 * The upper bound is still ℓ(N) ≤ (1+o(1))√N.
+
+## Beyond 2/(3√3)? (task t-125e63bb52)
+
+**Result: no new constant.** Below are three exact statements showing where each proposed
+direction stops for the single phased map. Checks are in `check_beyond.py` (stdlib only,
+about 5 s, log in `check_beyond.log`).
+
+Notation as above: B, φ, a Singer set S ⊂ ℤ_m, a translate t, and fibres
+N_s = |B ∩ φ⁻¹(s)|.
+
+### 0. The pair count is optimal among two-moment arguments
+
+The proof uses only the exact values of E Σ_s N_s and E Σ_s C(N_s,2). For a uniformly
+sampled label these are exactly μ₁ = n/(2m) and μ₂ = C(n,2)·(1/(4m))/m = n(n−1)/(8m²)
+(pair collision probability 1/(4m), the case L = 2 of the AP formula in §2). With m = cn
+these tend to 1/(2c) and 1/(8c²); the values below in terms of c are these limits.
+
+**Proposition 0.** Consider the LP min Σ_k p_k·1{k≥1} over distributions p on ℕ subject to
+Σ k p_k = μ₁ and Σ C(k,2) p_k = μ₂. If μ₂ ≥ 0, μ₁ ≥ 2μ₂ and μ₁ − μ₂ ≤ 1, the LP is
+feasible and its value is μ₁ − μ₂.
+*Proof.* Dual feasibility: k − C(k,2) ≤ 1{k≥1} for every k ∈ ℕ, because
+k − C(k,2) = 1 − C(k−1,2) for k ≥ 1. So every feasible p gives at least μ₁ − μ₂.
+The point p₂ = μ₂, p₁ = μ₁ − 2μ₂, p₀ = 1 − μ₁ + μ₂ is a probability distribution exactly
+under the three hypotheses (p₂ ≥ 0, p₁ ≥ 0, p₀ ≥ 0), and it attains μ₁ − μ₂. ∎
+
+For the exact moments μ₂ ≥ 0 is automatic and the others read 2m ≥ n − 1 and n/(2m) − n(n−1)/(8m²) ≤ 1;
+all hold when m ≥ n/2 (then μ₁ ≤ 1). For m = ⌊3n/4⌋ and n ≥ 4 they hold, and the exact
+LP value is n/(2m) − n(n−1)/(8m²), which is the per-label factor in (★). Its limit at
+c = 3/4 is μ₁ = 2/3, μ₂ = 2/9, value 4/9, which gives exactly 2/(3√3) (Part A checks the
+exact moments and hypotheses for many n, and the limiting values). So any improvement must
+use information beyond the pair statistics: the distribution of the N_s, or other choices
+than one per fibre.
+
+### 1. Keeping more than one element per fibre: gain ≤ #colliding differences
+
+**Lemma 1.** Let K ⊂ B be Sidon. Let F(K) be the set of labels φ(K), and let D_θ be the
+set of positive differences a − a′ over pairs a, a′ ∈ B with φ(a) = φ(a′) (colliding pairs).
+Then |K| − |F(K)| ≤ |D_θ|.
+*Proof.* In each fibre that meets K, list the kept elements x₁ < … < x_r. Map each
+x_j with j ≥ 2 to x_j − x₁ ∈ D_θ. This map is injective. Suppose
+x_j − x₁ = y_k − y₁, with y from another fibre, or from the same fibre with k ≠ j. Then
+x_j + y₁ = y_k + x₁, and Sidon gives {x_j, y₁} = {y_k, x₁}. Since x_j ≠ x₁, this forces
+x_j = y_k and y₁ = x₁, so the same fibre and j = k, a contradiction. ∎
+
+**Corollary.** E|D_θ| ≤ |(A−A)₊|/m, where (A−A)₊ is the set of positive differences. A
+difference d can collide only if the centred residue e(d) of dmθ mod m has |e(d)| < 1/2
+(Lemma 3 above). That has probability exactly 1/m, because dmθ mod m is uniform. For
+A = {1,…,n} this gives E|D_θ| ≤ (n−1)/m → 4/3 at c = 3/4. So **in expectation over the phases, direction 1 adds O(1)
+elements on intervals, APs and every set with |A−A| = O(n)**. This is an average
+statement, not a pointwise one: on the event of Proposition 2 (probability 1/(16mn)),
+A = [n] is a single fibre, so D_θ = {1,…,n−1} and a Sidon subset of powers of two
+keeps about log₂ n elements of that one fibre. In expectation it can add order √n
+elements only if |A−A| ≳ n^{3/2}. Part C checks this: intervals with n = 60 and 200 have
+means 1.00 and 1.17 against the bound 1.31 and 1.33, and a brute force on 300 tiny
+instances finds no case with extra > |D_θ|.
+
+### 2. Higher Bonferroni fails on intervals
+
+For N ≥ 1, Σ_{j=1}^{2k} (−1)^{j+1} C(N,j) = 1 − C(N−1,2k) (Part D checks this). So the
+truncated Bonferroni bound after the 2k-th term equals #nonempty fibres minus
+Σ_s C(N_s−1, 2k).
+
+**Proposition 2.** Let A = {1,…,n}, m ≥ 1 and k ≥ 2. Then
+E[Σ_{s∈t+S} (1 − C(N_s−1,2k))·1{N_s≥1}] ≤ |S|·(1 − C(n−1,2k)/(16m²n)).
+For k = 2 and m = ⌊3n/4⌋, the right side is negative for every n ≥ 225 (and it is
+positive at n = 224; at n = 217, m = 162 the subtracted ratio is 1633355/1687392 < 1).
+Asymptotically it is |S|(1 − n/216 + O(1)).
+*Proof.* If θ < 1/(4mn) and {η} < 1/4, all x_a = amθ + η lie in [η, η + 1/4) ⊂ [0, 1/2)
+with the same floor. So A is one fibre of size n, whose label is in t+S with probability
+|S|/m (t is independent). This event has probability 1/(16mn) and contributes
+−C(n−1,2k) there. The number of nonempty fibres in t+S is at most |S|. ∎
+
+*Threshold for m = ⌊3n/4⌋.* Since m ≤ 3n/4, 16m²n ≤ 9n³, so
+C(n−1,4)/(16m²n) ≥ f(n) := (n−1)(n−2)(n−3)(n−4)/(216n³). f(n) = n·∏_{i=1}^{4}(1 − i/n)/216
+is increasing for n ≥ 4, and f(226) > 1, so the bound is negative for all n ≥ 226. Part D
+checks exactly that the ratio exceeds 1 at n = 225 and is ≤ 1 at n = 224.
+
+*Moment form.* The same event shows that for a uniformly sampled label,
+E C(N_s,4) ≥ C(n,4)/(16m²n) (the label is the giant fibre with probability 1/m). For
+m ~ 3n/4 this grows linearly in n, whereas a Poisson fibre with mean μ₁ = O(1) has
+E C(N,4) = μ₁⁴/24 = O(1). So the fibre counts are not approximately Poisson in the
+fourth factorial moment.
+
+The same chain effect is behind the k-point collision probabilities. For an L-term AP
+{0, d, …, (L−1)d}, P(collision) = 1/(4(L−1)m) exactly. *Proof:* collision means
+v + e·i ∈ [0, 1/2) for i < L, where e = e(d) and v = {x₀}. That needs |e| < 1/(2(L−1)),
+so the centred residue of i·d·mθ is i·e. The measure is
+(1/m)∫(1/2 − (L−1)|e|)₊ de = 1/(4(L−1)m). Part B confirms this in exact arithmetic for
+L ≤ 4, d ≤ 3 and m ∈ {2,3,5}.
+
+Other triples are also of order 1/m, not 1/m². Exact values of m·P at m = 5:
+{0,1,3} → 1/12, {0,1,4} → 1/16, {0,2,5} → 1/20 and {0,3,7} → 1/28, which is 1/(4·diam).
+At m = 3, however, {0,3,7} → 13/336. So T and Q are dominated by short structures, they
+depend on the additive structure of A, and they admit no uniform formula like the pair
+lemma.
+
+### 3. The Poisson ceiling
+
+The heuristic max_y (1 − e^{−y})/√(2y) ≈ 0.4513 assumes Poisson fibres. Section 2 shows
+that intervals are as far from Poisson as possible: chains of length about 1/(2|e(d)|).
+There the true count of nonempty fibres is large, because a chain costs one label and not
+C(L,2) collisions. A dichotomy would need two ingredients:
+(i) for |A−A| ≳ n^{3/2}, which is the regime where Lemma 1 allows gains, a bound on chain
+lengths, or on Σ C(N_s−1,2k), in terms of the additive energy;
+(ii) for small-doubling A, a separate Sidon construction. Freiman puts A in a
+bounded-dimension GAP, but A may be a sparse subset of it, so this is not immediate.
+I did not prove either part.
+
+**Status.** Proposition 0, Lemma 1 with its corollary, Proposition 2 and the AP formula
+are proved above and checked in exact arithmetic. The 1/(4·diam·m) pattern for other
+triples is an observation from the exact values at m = 5, and it fails at small m. No
+constant above 2/(3√3) is claimed.
