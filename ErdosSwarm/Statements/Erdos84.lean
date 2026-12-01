@@ -8,8 +8,7 @@ import Mathlib.Data.Set.Card
 
 *Reference:* [erdosproblems.com/84](https://www.erdosproblems.com/84)
 
-The problem text in the docstring of `erdos_84` is quoted verbatim from erdosproblems.com/84 (as
-relayed in the task thread). The problem has two parts, stated separately as
+The problem has two parts, stated separately as
 `erdos_84.parts.i` and `erdos_84.parts.ii`; `erdos_84` is their conjunction.
 -/
 
@@ -27,18 +26,17 @@ def erdos84CycleSet {n : ℕ} (G : SimpleGraph (Fin n)) : Set ℕ := G.cycleLeng
 noncomputable def erdos84F (n : ℕ) : ℕ :=
   Set.ncard {A : Set ℕ | ∃ G : SimpleGraph (Fin n), erdos84CycleSet G = A}
 
-/-- First part of Erdős #84: $f(n) = o(2^n)$. -/
+/-- Verstraëte [Ve04] proved that $f(n) = o(2^n)$, the first part of Erdős #84. -/
 def erdos_84.parts.i : Prop :=
   (fun n : ℕ ↦ (erdos84F n : ℝ)) =o[atTop] (fun n : ℕ ↦ (2 : ℝ) ^ n)
 
-/-- Second part of Erdős #84: $f(n) / 2^{n/2} \to \infty$. -/
+/-- The open second part of Erdős #84 asks whether $f(n) / 2^{n/2} \to \infty$. -/
 def erdos_84.parts.ii : Prop :=
   Tendsto (fun n : ℕ ↦ (erdos84F n : ℝ) / (2 : ℝ) ^ ((n : ℝ) / 2)) atTop atTop
 
 /--
-The cycle set of a graph $G$ on $n$ vertices is a set $A\subseteq \{3,\ldots,n\}$ such that
-there is a cycle in $G$ of length $\ell$ if and only if $\ell \in A$. Let $f(n)$ count the number
-of possible such $A$. Prove that $f(n)=o(2^n)$. Prove that $f(n)/2^{n/2}\to \infty$.
+Let $f(n)$ count the distinct sets of cycle lengths realized by graphs on $n$ vertices.
+Verstraëte [Ve04] proved that $f(n) = o(2^n)$. Whether $f(n) / 2^{n/2} \to \infty$ remains open.
 
 Here "graph" is a simple graph, the vertex set is `Fin n`, a cycle of length `ℓ` is a closed walk
 `w` with `w.IsCycle` and `w.length = ℓ` (Mathlib cycles have length `≥ 3`), and `2^{n/2}` is the
