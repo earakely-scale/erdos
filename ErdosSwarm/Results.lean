@@ -18,6 +18,7 @@ import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos627Lower
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos588
+import ErdosSwarm.Erdos69Irrationality
 
 /-!
 # Results
@@ -121,5 +122,9 @@ theorem erdos_588_variants_trivial_upper : type_of% @Erdos588.erdos_588.variants
   rintro _ ⟨S, rfl, hS, -, rfl⟩
   rw [Nat.le_div_iff_mul_le hpos]
   exact ErdosSwarm.Erdos588.ncard_linesWithPointsFor_mul_le k hS
+
+/-- Irrationality of the binary series of distinct prime-factor counts. -/
+theorem erdos_69_main : type_of% @Erdos69.erdos_69 :=
+  ErdosSwarm.Erdos69.omega_series_irrational
 
 end ErdosSwarm.Results

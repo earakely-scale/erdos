@@ -51,6 +51,29 @@ import ErdosSwarm.Erdos530Grid
 import ErdosSwarm.Erdos530
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Uniform
+import ErdosSwarm.Erdos69
+import ErdosSwarm.Erdos69AffineAverage
+import ErdosSwarm.Erdos69AffineModel
+import ErdosSwarm.Erdos69CRT
+import ErdosSwarm.Erdos69Comparison
+import ErdosSwarm.Erdos69Construction
+import ErdosSwarm.Erdos69CorrectionMean
+import ErdosSwarm.Erdos69Irrationality
+import ErdosSwarm.Erdos69Labels
+import ErdosSwarm.Erdos69LargePrimes
+import ErdosSwarm.Erdos69Model
+import ErdosSwarm.Erdos69Moments
+import ErdosSwarm.Erdos69Pattern
+import ErdosSwarm.Erdos69PrimeHarmonic
+import ErdosSwarm.Erdos69RationalPhase
+import ErdosSwarm.Erdos69Reduction
+import ErdosSwarm.Erdos69ResidueCount
+import ErdosSwarm.Erdos69ResidueModel
+import ErdosSwarm.Erdos69Rough
+import ErdosSwarm.Erdos69ScaleLimits
+import ErdosSwarm.Erdos69Scales
+import ErdosSwarm.Erdos69SurvivingTail
+import ErdosSwarm.Erdos69Truncation
 import ErdosSwarm.Results
 
 /-!
