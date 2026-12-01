@@ -1,3 +1,4 @@
+import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -78,5 +79,63 @@ theorem summable_sigma_div_factorial (k : ℕ) :
     (summable_pow_div_factorial (k + 1))
   gcongr
   exact_mod_cast sigma_le_pow k n
+
+/-- `σ₁(n) ≤ n (n + 1) / 2`: the divisors of `n` lie in `[1, n]`. -/
+theorem two_mul_sigma_one_le (n : ℕ) : 2 * σ 1 n ≤ n * (n + 1) := by
+  rw [ArithmeticFunction.sigma_one_apply]
+  have hsub : n.divisors ⊆ Finset.range (n + 1) := fun d hd =>
+    Finset.mem_range.mpr (Nat.lt_succ_of_le (Nat.divisor_le hd))
+  have h1 : ∑ d ∈ n.divisors, d ≤ ∑ d ∈ Finset.range (n + 1), d :=
+    Finset.sum_le_sum_of_subset hsub
+  have h2 := Finset.sum_range_id_mul_two (n + 1)
+  simp only [Nat.add_sub_cancel] at h2
+  nlinarith [h1, h2]
+
+/-- `∑_{d ≤ N} 1 / d² ≤ 7 / 4`: `1 + 1/4 + ∑_{d ≥ 3} 1 / (d (d - 1))`. -/
+theorem sum_inv_sq_le (N : ℕ) : ∑ d ∈ Finset.Icc 1 N, (1 : ℝ) / (d : ℝ) ^ 2 ≤ 7 / 4 := by
+  have key : ∀ N : ℕ, 2 ≤ N →
+      ∑ d ∈ Finset.Icc 1 N, (1 : ℝ) / (d : ℝ) ^ 2 ≤ 7 / 4 - 1 / (N : ℝ) := by
+    intro N hN
+    induction N, hN using Nat.le_induction with
+    | base => norm_num [Finset.sum_Icc_succ_top]
+    | succ N hN ih =>
+      rw [Finset.sum_Icc_succ_top (by omega)]
+      have hN0 : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+      have hstep : (1 : ℝ) / ((N : ℝ) + 1) ^ 2 ≤ 1 / (N : ℝ) - 1 / ((N : ℝ) + 1) := by
+        rw [div_sub_div _ _ hN0.ne' (by positivity), div_le_div_iff₀ (by positivity) (by positivity)]
+        nlinarith
+      push_cast
+      linarith
+  rcases N with _ | _ | N
+  · norm_num
+  · norm_num
+  · have := key (N + 2) (by omega)
+    have h0 : (0 : ℝ) ≤ 1 / ((N + 2 : ℕ) : ℝ) := by positivity
+    linarith
+
+/-- `σ₂(n) ≤ 7 n² / 4`: `σ₂(n) = ∑_{d ∣ n} (n / d)² = n² ∑_{d ∣ n} 1 / d²`. -/
+theorem sigma_two_le (n : ℕ) : (σ 2 n : ℝ) ≤ 7 / 4 * (n : ℝ) ^ 2 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp
+  have hsig : (σ 2 n : ℝ) = ∑ d ∈ n.divisors, ((n / d : ℕ) : ℝ) ^ 2 := by
+    rw [ArithmeticFunction.sigma_apply]
+    push_cast
+    exact (Nat.sum_div_divisors n (fun d : ℕ => (d : ℝ) ^ 2)).symm
+  have hterm : ∀ d ∈ n.divisors,
+      ((n / d : ℕ) : ℝ) ^ 2 = (n : ℝ) ^ 2 * (1 / (d : ℝ) ^ 2) := by
+    intro d hd
+    have hdn : d ∣ n := Nat.dvd_of_mem_divisors hd
+    have hd0 : (d : ℝ) ≠ 0 := by exact_mod_cast (Nat.pos_of_mem_divisors hd).ne'
+    rw [Nat.cast_div hdn hd0]
+    field_simp
+  have hsub : n.divisors ⊆ Finset.Icc 1 n := fun d hd =>
+    Finset.mem_Icc.mpr ⟨Nat.pos_of_mem_divisors hd, Nat.divisor_le hd⟩
+  rw [hsig, Finset.sum_congr rfl hterm, ← Finset.mul_sum]
+  calc (n : ℝ) ^ 2 * ∑ d ∈ n.divisors, (1 : ℝ) / (d : ℝ) ^ 2
+      ≤ (n : ℝ) ^ 2 * ∑ d ∈ Finset.Icc 1 n, (1 : ℝ) / (d : ℝ) ^ 2 :=
+        mul_le_mul_of_nonneg_left
+          (Finset.sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ => by positivity) (by positivity)
+    _ ≤ (n : ℝ) ^ 2 * (7 / 4) := mul_le_mul_of_nonneg_left (sum_inv_sq_le n) (by positivity)
+    _ = 7 / 4 * (n : ℝ) ^ 2 := by ring
 
 end ErdosSwarm.Erdos252
