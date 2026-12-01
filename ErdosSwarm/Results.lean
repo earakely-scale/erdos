@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos1070
+import ErdosSwarm.Erdos329
 
 /-!
 # Results
@@ -48,5 +49,8 @@ theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
 
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
+
+theorem erdos_329_exists_sidon_pos_density : type_of% @Erdos329.exists_sidon_pos_density :=
+  ErdosSwarm.Erdos329.exists_sidon_pos_density
 
 end ErdosSwarm.Results
