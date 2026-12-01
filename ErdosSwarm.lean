@@ -42,6 +42,7 @@ import ErdosSwarm.Erdos30SmoothedEnergy
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30ThreeEntry
+import ErdosSwarm.Erdos530Label
 import ErdosSwarm.Results
 
 /-!
