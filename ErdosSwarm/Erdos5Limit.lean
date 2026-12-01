@@ -3,11 +3,14 @@ import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Telescope
 
 /-!
-# Erdős #5: the set of finite limit points is nonempty
+# Erdős #5: finite limit points
 
 The gaps over `[N, 2N)` sum to at most `p_{2N} ≤ C · 2N · log (2N)`, so some gap there is at most
 `C' · log n`. Hence `normalizedGap n ≤ C'` infinitely often, and since `normalizedGap ≥ 0`, a
 compactness argument on `[0, C']` gives a finite limit point.
+
+Closedness and nonnegativity give equivalent formulations of the conjecture and reduce it
+to membership in the limit-point set for nonnegative rationals.
 -/
 
 open Real Filter Topology Erdos5
@@ -73,15 +76,47 @@ theorem frequently_normalizedGap_le : ∃ C : ℝ, ∃ᶠ n : ℕ in atTop, norm
 
 theorem limitPointSet_nonempty : limitPointSet.Nonempty := by
   obtain ⟨C, hC⟩ := frequently_normalizedGap_le
-  have hnn : ∀ n, 0 ≤ normalizedGap n := fun n => by
-    unfold normalizedGap
-    exact div_nonneg (by positivity) (Real.log_natCast_nonneg n)
   set S : Set ℕ := {n | normalizedGap n ≤ C}
   have : (atTop ⊓ 𝓟 S).NeBot := frequently_mem_iff_neBot.1 hC
   have hle : map normalizedGap (atTop ⊓ 𝓟 S) ≤ 𝓟 (Set.Icc 0 C) := by
     rw [le_principal_iff, mem_map]
-    exact mem_inf_of_right (fun n hn => ⟨hnn n, hn⟩)
+    exact mem_inf_of_right (fun n hn => ⟨normalizedGap_nonneg n, hn⟩)
   obtain ⟨x, -, hx⟩ := isCompact_Icc.exists_clusterPt hle
   exact ⟨x, hx.mono (map_mono inf_le_left)⟩
+
+theorem isClosed_limitPointSet : IsClosed limitPointSet :=
+  _root_.Erdos5.isClosed_limitPointSet
+
+theorem limitPointSet_subset_Ici : limitPointSet ⊆ Set.Ici 0 :=
+  _root_.Erdos5.limitPointSet_subset_Ici
+
+theorem erdos_5_iff_limit_point_set :
+    (type_of% @_root_.Erdos5.erdos_5) ↔
+      (type_of% @_root_.Erdos5.erdos_5.variants.limit_point_set) := by
+  rw [← _root_.Erdos5.erdos_5_iff_limit_point_set]
+  simp only [mem_limitPointSet_iff]
+
+theorem limit_point_set_iff_dense :
+    (type_of% @_root_.Erdos5.erdos_5.variants.limit_point_set) ↔
+      (type_of% @_root_.Erdos5.erdos_5.variants.dense) :=
+  _root_.Erdos5.dense_iff_limit_point_set.symm
+
+theorem erdos_5_iff_dense :
+    (type_of% @_root_.Erdos5.erdos_5) ↔
+      (type_of% @_root_.Erdos5.erdos_5.variants.dense) :=
+  erdos_5_iff_limit_point_set.trans limit_point_set_iff_dense
+
+/-- It suffices to exhibit each nonnegative rational as a limit point. -/
+theorem erdos_5_iff_nonneg_rat_mem :
+    (type_of% @_root_.Erdos5.erdos_5) ↔
+      ∀ q : ℚ, 0 ≤ q → (q : ℝ) ∈ limitPointSet := by
+  rw [erdos_5_iff_limit_point_set, ← _root_.Erdos5.erdos_5_iff_limit_point_set]
+  constructor
+  · intro h q hq
+    exact h q (by exact_mod_cast hq)
+  · intro h x hx
+    obtain ⟨q, -, hqx, hq⟩ := Real.exists_seq_rat_strictAnti_tendsto x
+    refine isClosed_limitPointSet.mem_of_tendsto hq (Eventually.of_forall fun n => h (q n) ?_)
+    exact_mod_cast hx.trans (hqx n).le
 
 end ErdosSwarm.Erdos5
