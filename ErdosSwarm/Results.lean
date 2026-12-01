@@ -10,6 +10,7 @@ import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos252K0
+import ErdosSwarm.Erdos252K1
 
 /-!
 # Results
@@ -60,5 +61,8 @@ theorem erdos_329_exists_sidon_pos_density : type_of% @Erdos329.exists_sidon_pos
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
+
+theorem erdos_252_variants_k_eq_one : type_of% @Erdos252.erdos_252.variants.k_eq_one :=
+  ErdosSwarm.Erdos252.k_eq_one
 
 end ErdosSwarm.Results
