@@ -30,6 +30,7 @@ import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos30Lower
 import ErdosSwarm.Erdos30Windows
+import ErdosSwarm.Erdos30Energy
 import ErdosSwarm.Results
 
 /-!
