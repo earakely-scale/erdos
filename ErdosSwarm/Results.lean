@@ -13,6 +13,7 @@ import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos30Turan
+import ErdosSwarm.Erdos30ThreeEntry
 
 /-!
 # Results
@@ -74,5 +75,22 @@ theorem erdos_30_erdos_turan : type_of% @Erdos30.erdos_30.variants.erdos_turan :
   refine ⟨2, ?_⟩
   filter_upwards [Filter.eventually_ge_atTop 1] with N hN
   exact ErdosSwarm.Erdos30.h_le_sqrt_add_two_mul N hN
+
+/-- The Balogh–Füredi–Roy bound follows from the Hou–Zhao three-entry certificate
+(arXiv:2607.01169). -/
+theorem erdos_30_balogh_furedi_roy : type_of% @Erdos30.erdos_30.variants.balogh_furedi_roy :=
+  ErdosSwarm.Erdos30.eventually_h_le_sqrt_add_of_threeEntry (by norm_num)
+
+/-- O'Bryant's bound follows from the Hou–Zhao three-entry certificate (arXiv:2607.01169). -/
+theorem erdos_30_obryant : type_of% @Erdos30.erdos_30.variants.obryant :=
+  ErdosSwarm.Erdos30.eventually_h_le_sqrt_add_of_threeEntry (by norm_num)
+
+/-- The Carter–Hunter–O'Bryant bound follows from the Hou–Zhao three-entry certificate
+(arXiv:2607.01169). -/
+theorem erdos_30_carter_hunter_obryant : type_of% @Erdos30.erdos_30.variants.carter_hunter_obryant := by
+  obtain ⟨C, hC⟩ := ErdosSwarm.Erdos30.h_le_sqrt_add_threeEntry
+  refine ⟨C, ?_⟩
+  filter_upwards [hC] with N hN
+  exact hN.trans (by gcongr; norm_num)
 
 end ErdosSwarm.Results
