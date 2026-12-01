@@ -1,0 +1,233 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+
+\begin{document}
+
+\title{A random phase in the Sidon subset bound}
+\author{Edgar Arakelyan}
+\subjclass[2020]{Primary 11B13; Secondary 05D99}
+
+\begin{abstract}
+Every $n$-element subset of $\R^d$ contains a Sidon subset of size at least
+$(2/(3\sqrt{3})+o(1))\sqrt n$, uniformly in $d$. The constant doubles the
+bound of Bailleul and Riblet. An independent random phase in their cyclic
+compression gives collision probability exactly $1/(4m)$ for every
+distinct pair, where $m$ is the modulus. With the same estimate, for
+fixed $g\ge 1$ the lower bound for a $B_2[g]$ subset becomes
+$(2\sqrt g/(3\sqrt{3})+o(1))\sqrt n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A subset of an abelian group is $B_2[g]$ if each group element has at
+most $g$ representations as a sum of two elements of the subset,
+counted as unordered pairs with repetition allowed. A Sidon set is a
+$B_2[1]$ set. For positive integers $d,g$, define
+\[
+F_{g,d}(n)=\min_{\substack{A\subseteq\R^d\\|A|=n}}
+   \max\{\,|K|:K\subseteq A,\ K\text{ is }B_2[g]\,\}.
+\]
+Erd\H{o}s's problem on Sidon subsets asks whether
+$F_{1,1}(n)\sim\sqrt n$ \cite{erdos530}. Bailleul and Riblet
+\cite[Theorem~2.1]{bailleul-riblet} obtained
+$F_{1,d}(n)\ge (1/(3\sqrt 3)+o(1))\sqrt n$ by compressing part of an
+arbitrary integer set into a cyclic group and using Singer's
+construction there. We sharpen the compression estimate.
+
+\begin{theorem}\label{thm:sidon}
+As $n\to\infty$, uniformly over positive integers $d$,
+\[
+F_{1,d}(n)\ge \left(\frac{2}{3\sqrt 3}+o(1)\right)\sqrt n .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:bg}
+For each fixed positive integer $g$, as $n\to\infty$, uniformly over
+positive integers $d$,
+\[
+F_{g,d}(n)\ge \left(\frac{2\sqrt g}{3\sqrt 3}+o(1)\right)\sqrt n .
+\]
+\end{corollary}
+
+A map $f$ on a subset of an abelian group is a Freiman $2$-morphism
+if every equality $a+b=c+d$ in its domain implies
+$f(a)+f(b)=f(c)+f(d)$. We will use the following pullback property.
+Suppose $f$ is injective on $K$ and $f(K)$ is $B_2[g]$. For a fixed
+sum $u$ with a representation $u=a+b$ in $K$, every representation
+of $u$ in $K$ maps to a representation of $f(a)+f(b)$ in $f(K)$.
+Distinct unordered pairs, including repeated pairs, have distinct
+image pairs by injectivity. There are at most $g$ image pairs for
+that sum, so $K$ is $B_2[g]$.
+
+\section{Compression with a random phase}
+
+Let $A\subseteq\Z$ have $n$ elements, and let $m\ge 1$ be an integer.
+Choose $\theta,\eta$ independently and uniformly in $[0,1)$. For
+$a\in A$ write
+\[
+x_a=am\theta+\eta,\qquad
+B=\{a\in A:\{x_a\}<1/2\},\qquad
+\phi(a)=\lfloor x_a\rfloor\pmod m ,
+\]
+where $\{x\}$ is the fractional part of $x$. Conditional on $\theta$,
+the fractional part $\{x_a\}$ is uniform in $[0,1)$ for every $a$, so
+$\Prob(a\in B)=1/2$.
+
+The map $\phi$ is a Freiman $2$-morphism on $B$. Indeed,
+$a+b=c+d$ implies $x_a+x_b=x_c+x_d$. If all four elements are in
+$B$, each sum of two fractional parts belongs to $[0,1)$. The
+difference between these sums is an integer because the sums of the
+$x$'s are equal. This difference is zero, so the sums of the floors
+are equal as integers and hence modulo $m$.
+
+\begin{lemma}[Exact collision probability]\label{lem:collision}
+For distinct integers $a,a'\in A$,
+\[
+\Prob(a,a'\in B,\ \phi(a)=\phi(a'))=\frac{1}{4m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $v=\{x_{a'}\}$ and write
+$x_a-x_{a'}=(a-a')m\theta=mk+e$ with $k\in\Z$ and
+$e\in[-m/2,m/2)$. The difference ranges over an interval of length
+$|a-a'|m$ as $\theta$ varies. This gives a uniform distribution for
+$e$ on $[-m/2,m/2)$. Since $v$ is uniform on $[0,1)$ conditional on
+$\theta$, it is independent of $e$.
+
+If both points are retained and their labels agree, the difference of
+their fractional parts belongs to $(-1/2,1/2)$ and is congruent to $e$
+modulo $m$. It must be $e$, since $m\ge 1$ and the centered interval
+contains a unique representative. Conversely, if $v$ and $v+e$ both
+lie in $[0,1/2)$, then
+$x_a=\lfloor x_{a'}\rfloor+mk+(v+e)$, which gives membership in $B$
+and equality of the labels. Thus for fixed $e$ the allowed $v$ form
+an interval of length $\max(1/2-|e|,0)$. Integrating yields
+\[
+\frac1m\int_{-1/2}^{1/2}(1/2-|e|)\,de=\frac1{4m}.
+\]
+\end{proof}
+
+\begin{lemma}[Extraction]\label{lem:extract}
+If $S\subseteq\Z/m\Z$ is $B_2[g]$, then $A$ contains a $B_2[g]$
+subset $K$ with
+\begin{equation}\label{eq:finite}
+|K|\ge \frac{|S|}{m}\left(\frac n2-\frac{n(n-1)}{8m}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a uniform $t\in\Z/m\Z$ independent of $\theta,\eta$. Write
+$N_s=|B\cap\phi^{-1}(s)|$. For each $s\in t+S$ with $N_s\ge 1$,
+keep the least integer in that fibre to form $K$. The restriction of $\phi$
+to $K$ is injective. Translation by $t$ shifts all pair sums by
+$2t$, so $t+S$ is $B_2[g]$. The pullback property shows that $K$
+is $B_2[g]$.
+
+For every nonnegative integer $N$,
+$\mathbf 1_{\{N\ge 1\}}\ge N-\binom N2$. Each label lies in $t+S$
+with probability $|S|/m$, so
+\[
+\E|K|\ge \frac{|S|}{m}
+    \left(\E\sum_s N_s-\E\sum_s\binom{N_s}{2}\right).
+\]
+The first sum counts elements of $B$ and has expectation $n/2$.
+The second counts unordered colliding pairs of distinct elements,
+so its expectation is $\binom n2/(4m)$ by Lemma~\ref{lem:collision}.
+Some choice has size at least the resulting lower bound.
+\end{proof}
+
+The same count, keeping one point for every occupied label, gives a
+subset of size at least $n/2-n(n-1)/(8m)$ with an injective
+Freiman $2$-morphism into $\Z/m\Z$.
+
+\section{Cyclic sets and the real case}
+
+For each prime power $q$, Singer's construction gives a Sidon set of
+size $q+1$ in $\Z/(q^2+q+1)\Z$
+\cite[Lemma~2.5]{bailleul-riblet}. The construction gives every
+nonzero residue exactly once as an ordered difference, which implies
+the Sidon property by rearranging any equality of pair sums.
+
+For general $g$, we use Bailleul and Riblet's preimage construction
+\cite[Lemma~3.1]{bailleul-riblet}. Put $M=q^2+q+1$
+and let $\pi\colon\Z/gM\Z\to\Z/M\Z$ be reduction modulo $M$. The
+preimage $S$ of a Singer set has size $g(q+1)$. To see that $S$ is
+$B_2[g]$, fix a sum $u\in\Z/gM\Z$. All its representations by
+elements of $S$ project to the same unordered pair of residues, if
+any, by the Sidon property. Fix one member of that pair. Each
+representation has at least one summand above this residue. There
+are $g$ possible first summands above it, and a first summand $a$
+forces the other to be $u-a$. Every unordered representation is
+therefore among at most $g$ pairs. This argument also covers the
+case when the two projected residues coincide. Taking the preimage
+of a single Singer set suffices for Lemma~\ref{lem:extract}.
+
+Fix $g$. If $m=g(q^2+q+1)$ and $m/n\to c>0$, then
+$|S|/\sqrt m\to\sqrt g$. The right-hand side of \eqref{eq:finite},
+divided by $\sqrt n$, tends to
+\[
+\sqrt g\,h(c),\qquad h(c)=\frac{1}{2\sqrt c}-\frac{1}{8c^{3/2}}.
+\]
+Since $h'(c)=(3-4c)/(16c^{5/2})$, the maximum occurs at $c=3/4$
+and equals $2/(3\sqrt 3)$. Take $q$ to be the least prime at least
+$\sqrt{3n/(4g)}$. The prime number theorem implies that consecutive
+primes have ratio tending to one, so $q\sim\sqrt{3n/(4g)}$
+and $m/n\to3/4$. This proves the
+bounds for integer sets, with $g=1$ giving the Sidon case.
+
+For $A\subseteq\R^d$, the projection and simultaneous approximation
+arguments of \cite[Lemmas~2.6--2.7]{bailleul-riblet} give an
+injective Freiman $2$-morphism from $A$ into $\Z$. In the projection
+step the linear map to $\R$ is injective on $A$. In the approximation
+step the integers approximating a common dilation of the projected
+points are distinct, and equal pair sums stay equal since the error
+in their integer difference is less than one. Apply the integer
+bound to the image and pull back through the injection by the
+pullback property above. Both estimates are uniform in $d$ because
+the integer bound depends only on $n$ and $g$.
+
+\section{The collision estimate and the scope of the bound}
+
+With $\eta=0$, a collision implies
+$\operatorname{dist}((a-a')\theta,\Z)<1/(2m)$. This necessary
+condition has probability $1/m$, which is the estimate used in
+\cite[Lemma~2.3]{bailleul-riblet}. It omits the overlap restriction
+on the two fractional parts. Replacing $1/(4m)$ by $1/m$ in
+\eqref{eq:finite} replaces $h(c)$ by
+$1/(2\sqrt c)-1/(2c^{3/2})$, whose maximum is $1/(3\sqrt 3)$
+at $c=3$.
+
+For a uniform label $s$, the first two binomial moments of $N_s$ are
+$\mu_1=n/(2m)$ and $\mu_2=n(n-1)/(8m^2)$. At the optimizing scale
+$m/n\to3/4$, these moments alone give a sharp lower estimate
+$\mu_1-\mu_2$ for the probability of a nonempty fibre. Indeed, for
+large $n$ the distribution with probabilities
+$1-\mu_1+\mu_2$, $\mu_1-2\mu_2$, and $\mu_2$ at $0,1,2$,
+respectively, has those moments and attains the estimate.
+Improvements within this construction would need more information
+on the fibres or a different extraction.
+
+\section*{Acknowledgements}
+
+This proof builds on Bailleul and Riblet's cyclic compression and
+covering argument \cite{bailleul-riblet}. AI agents of the erdos swarm
+(OpenAgentSwarm) found and checked the refinement, using Claude
+models in Claude Code and GPT models in Codex.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

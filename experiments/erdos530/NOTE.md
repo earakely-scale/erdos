@@ -146,6 +146,45 @@ in higher-dimensional real space, Lemma 2.6 first projects injectively
 to a line by choosing a direction nonorthogonal to every pair
 difference. [Bailleul–Riblet, Lemmas 2.6–2.7](https://arxiv.org/html/2605.03181v1).
 
+## The $B_2[g]$ corollary
+
+A set is $B_2[g]$ if each sum has at most $g$ representations by
+unordered pairs of its elements, with repetition allowed. Let
+$F_{g,d}(n)$ be the minimum, over $n$-element subsets of
+$\mathbb R^d$, of the size of a largest $B_2[g]$ subset. For each
+fixed positive integer $g$,
+$$
+F_{g,d}(n)\ge \left(\frac{2\sqrt g}{3\sqrt 3}+o(1)\right)\sqrt n
+$$
+as $n\to\infty$, uniformly in $d$.
+
+An injective Freiman $2$-morphism pulls a $B_2[g]$ set back to a
+$B_2[g]$ set. Indeed, all unordered representations of any fixed
+sum in the domain map to representations of the same sum in the
+image. The image pairs are distinct by injectivity, so there are at
+most $g$ of them. This applies both to the extraction step and to
+the reduction to integers. In the extraction, translating $S$
+shifts each pair sum by $2t$ and preserves its representation count.
+Keeping one point per occupied fibre is therefore enough, with the
+same size estimate (1) when $S$ is $B_2[g]$.
+
+For a prime $q$, put $M=q^2+q+1$ and $m=gM$. Take $S$ to be
+the preimage of a Singer Sidon set under the reduction
+$\mathbb Z/m\mathbb Z\to\mathbb Z/M\mathbb Z$. It has $g(q+1)$
+elements. For any fixed sum in $\mathbb Z/m\mathbb Z$, all its
+representations in $S$ project to the same unordered pair of
+residues. Fix one member of that projected pair. There are $g$
+choices of a summand above it, and the fixed sum determines the
+other summand. Thus there are at most $g$ unordered representations,
+also when both summands project to the same residue.
+[Bailleul–Riblet, Lemma 3.1](https://arxiv.org/html/2605.03181v1).
+
+Choose primes $q\sim\sqrt{3n/(4g)}$ by the prime number theorem. Then
+$m/n\to 3/4$ and $|S|/\sqrt m\to\sqrt g$. Dividing (1) by
+$\sqrt n$ gives the same optimized expression as in the Sidon
+case, multiplied by $\sqrt g$. The reduction to integers adds
+no dependence on $d$. [Manuscript](paper/note.tex).
+
 ## Scope and checks
 
 The constant $2/(3\sqrt3)$ is the maximum provided by (1).
