@@ -22,6 +22,7 @@ import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Lower
 import ErdosSwarm.Erdos627
 import ErdosSwarm.Erdos627Count
+import ErdosSwarm.Erdos252Tail
 import ErdosSwarm.Results
 
 /-!
