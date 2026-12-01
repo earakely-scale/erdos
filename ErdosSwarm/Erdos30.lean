@@ -1,5 +1,6 @@
 import FormalConjectures.ErdosProblems.«30»
 import ErdosSwarm.Erdos329
+import ErdosSwarm.Erdos30Energy
 
 /-!
 # Erdős Problem 30: bounds about `h N`, the largest Sidon subset size of `[1, N]`
@@ -127,5 +128,56 @@ theorem h_ge_sqrt : ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in Filter.atTop, c * R
     apply (Real.sqrt_le_left (by positivity)).2
     nlinarith [sq_nonneg (h N : ℝ)]
   linarith
+
+/-- Erdős–Turán window inequality: for a Sidon `A ⊆ [1, N]` and `u ≥ 1`,
+`|A|² u ≤ (N + u - 1)(|A| + u - 1)`. -/
+theorem window_bound {A : Finset ℕ} {N u : ℕ} (hS : IsSidon (A : Set ℕ))
+    (hA : A ⊆ Finset.Icc 1 N) (hu : 1 ≤ u) :
+    A.card ^ 2 * u ≤ (N + u - 1) * (A.card + u - 1) := by
+  rcases A.eq_empty_or_nonempty with rfl | hne
+  · simp
+  set M := A.sup id with hM
+  have hMN : M ≤ N := Finset.sup_le fun a ha => (Finset.mem_Icc.mp (hA ha)).2
+  have hM1 : 1 ≤ M := by
+    obtain ⟨a, ha⟩ := hne
+    exact le_trans (Finset.mem_Icc.mp (hA ha)).1 (Finset.le_sup (f := id) ha)
+  set c : ℤ → ℤ := fun x => ((A.filter fun a : ℕ => x < a ∧ (a : ℤ) ≤ x + u).card : ℤ) with hc
+  set W := Finset.Icc (-(u : ℤ)) (M : ℤ) with hW
+  set S := Finset.Icc (1 - (u : ℤ)) ((M : ℤ) - 1) with hSdef
+  have hSW : S ⊆ W := by
+    intro x hx; simp only [hSdef, hW, Finset.mem_Icc] at hx ⊢; omega
+  have hzero : ∀ x ∈ W, x ∉ S → c x = 0 := by
+    intro x hx hxS
+    simp only [hSdef, hW, Finset.mem_Icc] at hx hxS
+    simp only [hc, Nat.cast_eq_zero, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    intro a ha
+    have h1 := (Finset.mem_Icc.mp (hA ha)).1
+    have h2 : a ≤ M := Finset.le_sup (f := id) ha
+    omega
+  have hsum : ∑ x ∈ S, c x = A.card * u := by
+    rw [Finset.sum_subset hSW hzero]; exact sum_window_card A u
+  have hen : ∑ x ∈ S, c x ^ 2 ≤ A.card * u + u * (u - 1) := by
+    refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg hSW (fun _ _ _ => sq_nonneg _)) ?_
+    exact window_energy_le A hS u hu
+  have hcs := sq_sum_le_card_mul_sum_sq (s := S) (f := c)
+  rw [hsum, hSdef, Int.card_Icc] at hcs
+  have hcard : (((M : ℤ) - 1 + 1 - (1 - (u : ℤ))).toNat : ℤ) = M + u - 1 := by omega
+  rw [hcard] at hcs
+  have hk : (0:ℤ) ≤ A.card := by positivity
+  have hmul : ((M:ℤ) + u - 1) * (∑ x ∈ S, c x ^ 2) ≤ ((N:ℤ) + u - 1) * (A.card * u + u * (u - 1)) := by
+    have h1 : (0:ℤ) ≤ (M:ℤ) + u - 1 := by omega
+    have h2 : (0:ℤ) ≤ A.card * u + u * (u - 1) := by
+      have : (1:ℤ) ≤ u := by exact_mod_cast hu
+      nlinarith
+    calc _ ≤ ((M:ℤ) + u - 1) * (A.card * u + u * (u - 1)) := mul_le_mul_of_nonneg_left hen h1
+      _ ≤ _ := mul_le_mul_of_nonneg_right (by omega) h2
+  have key : ((A.card : ℤ) ^ 2 * u) * u ≤ (((N:ℤ) + u - 1) * (A.card + u - 1)) * u := by
+    nlinarith
+  have hu0 : (0:ℤ) < u := by exact_mod_cast hu
+  have := le_of_mul_le_mul_right key hu0
+  have e1 : ((N + u - 1 : ℕ) : ℤ) = N + u - 1 := by omega
+  have e2 : ((A.card + u - 1 : ℕ) : ℤ) = A.card + u - 1 := by omega
+  zify [e1, e2]
+  · exact this
 
 end ErdosSwarm.Erdos30
