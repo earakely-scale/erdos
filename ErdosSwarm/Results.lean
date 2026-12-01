@@ -17,6 +17,7 @@ import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos627Lower
 import ErdosSwarm.Erdos5Westzynthius
+import ErdosSwarm.Erdos588
 
 /-!
 # Results
@@ -111,5 +112,14 @@ theorem erdos_939_variants_infinite_of_six_le : type_of% @Erdos939.erdos_939.var
 /-- Powerful-sum witnesses cannot be finite at every exponent at least four. -/
 theorem erdos_939_variants_finite : type_of% @Erdos939.erdos_939.variants.finite :=
   fun h => ErdosSwarm.Erdos939.infinite_of_six_le 6 le_rfl (h 6 (by decide))
+
+theorem erdos_588_variants_trivial_upper : type_of% @Erdos588.erdos_588.variants.trivial_upper := by
+  intro k n hk
+  have hpos : 0 < k * (k - 1) := Nat.mul_pos (by omega) (by omega)
+  rw [← Nat.le_div_iff_mul_le hpos]
+  apply csSup_le'
+  rintro _ ⟨S, rfl, hS, -, rfl⟩
+  rw [Nat.le_div_iff_mul_le hpos]
+  exact ErdosSwarm.Erdos588.ncard_linesWithPointsFor_mul_le k hS
 
 end ErdosSwarm.Results
