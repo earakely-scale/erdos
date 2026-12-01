@@ -1,6 +1,7 @@
 import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
+import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos859
@@ -102,5 +103,13 @@ theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius :=
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
     ErdosSwarm.Erdos5.frequently_large_normalizedGap
   exact ⟨n, hn, Filter.tendsto_atTop_mono hgap tendsto_natCast_atTop_atTop⟩
+
+/-- For every exponent at least six there are infinitely many powerful-sum witnesses. -/
+theorem erdos_939_variants_infinite_of_six_le : type_of% @Erdos939.erdos_939.variants.infinite_of_six_le :=
+  ErdosSwarm.Erdos939.infinite_of_six_le
+
+/-- Powerful-sum witnesses cannot be finite at every exponent at least four. -/
+theorem erdos_939_variants_finite : type_of% @Erdos939.erdos_939.variants.finite :=
+  fun h => ErdosSwarm.Erdos939.infinite_of_six_le 6 le_rfl (h 6 (by decide))
 
 end ErdosSwarm.Results
