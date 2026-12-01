@@ -156,4 +156,91 @@ theorem colorable_of_large_indep {V : Type*} [Fintype V] [DecidableEq V] (G : Si
   exact ⟨SimpleGraph.Coloring.mk (fun x => ⟨f x, hb x (Finset.mem_univ x)⟩)
     (fun {x y} hxy heq => hp x (Finset.mem_univ x) y (Finset.mem_univ y) hxy (Fin.mk.inj heq))⟩
 
+section ramsey
+
+open Classical in
+/-- Finset form of the Erdős–Szekeres bound. -/
+theorem exists_indep_aux {V : Type*} (G : SimpleGraph V) : ∀ (k t : ℕ) (s : Finset V),
+    (∀ T ⊆ s, G.IsClique (T : Set V) → T.card ≤ k) → (k + t).choose k ≤ s.card →
+    ∃ I ⊆ s, G.IsIndepSet (I : Set V) ∧ t + 1 ≤ I.card := by
+  intro k
+  induction k with
+  | zero =>
+    intro t s hcl hc
+    simp only [Nat.zero_add, Nat.choose_zero_right] at hc
+    obtain ⟨v, hv⟩ := Finset.card_pos.mp hc
+    have := hcl {v} (by simpa using hv) (by simp)
+    simp at this
+  | succ k ihk =>
+    intro t
+    induction t with
+    | zero =>
+      intro s hcl hc
+      have : 0 < s.card := lt_of_lt_of_le (Nat.choose_pos (by omega)) hc
+      obtain ⟨v, hv⟩ := Finset.card_pos.mp this
+      exact ⟨{v}, by simpa using hv, by simp, by simp⟩
+    | succ t iht =>
+      intro s hcl hc
+      have : 0 < s.card := lt_of_lt_of_le (Nat.choose_pos (by omega)) hc
+      obtain ⟨v, hv⟩ := Finset.card_pos.mp this
+      set N := s.filter (fun w => G.Adj v w) with hN
+      set M := (s.erase v).filter (fun w => ¬ G.Adj v w) with hM
+      have hcard : N.card + M.card = s.card - 1 := by
+        have h1 : N.card + M.card = (s.erase v).card := by
+          have hN' : N = (s.erase v).filter (fun w => G.Adj v w) := by
+            ext w; simp only [hN, Finset.mem_filter, Finset.mem_erase]
+            constructor
+            · rintro ⟨h1, h2⟩; exact ⟨⟨(G.ne_of_adj h2).symm, h1⟩, h2⟩
+            · rintro ⟨⟨_, h1⟩, h2⟩; exact ⟨h1, h2⟩
+          rw [hN', hM]; exact Finset.card_filter_add_card_filter_not _
+        rw [h1, Finset.card_erase_of_mem hv]
+      have hsplit : (k + 1 + (t + 1)).choose (k + 1) =
+          (k + (t + 1)).choose k + (k + 1 + t).choose (k + 1) := by
+        have : k + 1 + (t + 1) = (k + (t + 1)) + 1 := by omega
+        rw [this, Nat.choose_succ_succ]
+        congr 2; omega
+      by_cases h : (k + (t + 1)).choose k ≤ N.card
+      · obtain ⟨I, hI, hIi, hIc⟩ := ihk (t + 1) N (by
+          intro T hT hTc
+          have hvT : v ∉ T := fun hvT => by
+            have := hT hvT
+            simp [hN] at this
+          have hcl' := hcl (insert v T) (by
+            intro x hx
+            rcases Finset.mem_insert.mp hx with rfl | hx
+            · exact hv
+            · exact (Finset.mem_filter.mp (hT hx)).1) (by
+            rw [Finset.coe_insert]
+            refine hTc.insert fun b hb _ => ?_
+            exact (Finset.mem_filter.mp (hT hb)).2)
+          rw [Finset.card_insert_of_notMem hvT] at hcl'
+          omega) h
+        exact ⟨I, hI.trans (Finset.filter_subset _ _), hIi, hIc⟩
+      · have h2 : (k + 1 + t).choose (k + 1) ≤ M.card := by omega
+        obtain ⟨I, hI, hIi, hIc⟩ := iht M (fun T hT hTc =>
+          hcl T (hT.trans ((Finset.filter_subset _ _).trans (Finset.erase_subset _ _))) hTc) h2
+        have hvI : v ∉ I := fun hvI => by
+          have := hI hvI
+          simp [hM] at this
+        refine ⟨insert v I, ?_, ?_, ?_⟩
+        · intro x hx
+          rcases Finset.mem_insert.mp hx with rfl | hx
+          · exact hv
+          · exact (Finset.mem_erase.mp ((Finset.mem_filter.mp (hI hx)).1)).2
+        · rw [Finset.coe_insert]
+          refine hIi.insert fun b hb _ => ?_
+          have := (Finset.mem_filter.mp (hI hb)).2
+          exact ⟨this, fun h' => this h'.symm⟩
+        · rw [Finset.card_insert_of_notMem hvI]; omega
+
+/-- Erdős–Szekeres: `R(k+1, t+1) ≤ C(k+t, k)`. -/
+theorem indepNum_ge_of_cliqueNum_le {V : Type*} [Fintype V] (G : SimpleGraph V) {k t : ℕ}
+    (hω : G.cliqueNum ≤ k) (hn : Nat.choose (k + t) k ≤ Fintype.card V) : t + 1 ≤ G.indepNum := by
+  classical
+  obtain ⟨I, -, hI, hc⟩ := exists_indep_aux G k t Finset.univ
+    (fun T _ hT => (hT.card_le_cliqueNum (t := T)).trans hω) (by simpa using hn)
+  exact hc.trans (hI.card_le_indepNum)
+
+end ramsey
+
 end ErdosSwarm.Erdos627
