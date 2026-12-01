@@ -98,4 +98,62 @@ theorem two_mul_choose_lt (n k : ℕ) (hk : 3 ≤ k) (hn : n ^ 2 ≤ 2 ^ k) :
 
 end binomial_estimate
 
+/-- Greedy colouring: if every set of at least `m` vertices contains an independent set of size `t`, remove
+independent sets of size `t` one colour at a time; fewer than `m` vertices remain, and each takes its own colour. -/
+theorem colorable_of_large_indep {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {t m : ℕ}
+    (ht : 0 < t)
+    (h : ∀ s : Finset V, m ≤ s.card → ∃ u ⊆ s, G.IsIndepSet (u : Set V) ∧ t ≤ u.card) :
+    G.Colorable (Fintype.card V / t + m) := by
+  have key : ∀ n : ℕ, ∀ S : Finset V, S.card = n →
+      ∃ f : V → ℕ, (∀ x ∈ S, f x < S.card / t + m) ∧
+        ∀ x ∈ S, ∀ y ∈ S, G.Adj x y → f x ≠ f y := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      intro S hS
+      by_cases hm : S.card < m
+      · refine ⟨fun x => if hx : x ∈ S then (S.equivFin ⟨x, hx⟩ : ℕ) else 0, ?_, ?_⟩
+        · intro x hx
+          simp only [hx, dite_true]
+          have := (S.equivFin ⟨x, hx⟩).isLt
+          have := Nat.zero_le (S.card / t)
+          omega
+        · intro x hx y hy hxy heq
+          simp only [hx, hy, dite_true] at heq
+          have := S.equivFin.injective (Fin.ext heq)
+          exact G.ne_of_adj hxy (congrArg Subtype.val this)
+      · have hm' : m ≤ S.card := not_lt.mp hm
+        obtain ⟨u, huS, hind, htu⟩ := h S hm'
+        have hupos : 0 < u.card := lt_of_lt_of_le ht htu
+        have hule : u.card ≤ S.card := Finset.card_le_card huS
+        have hsd : (S \ u).card = S.card - u.card := Finset.card_sdiff_of_subset huS
+        have hlt : (S \ u).card < n := by omega
+        obtain ⟨f', hf'b, hf'p⟩ := ih _ hlt (S \ u) rfl
+        have hcard : (S \ u).card + t ≤ S.card := by omega
+        have hdiv : (S \ u).card / t + 1 ≤ S.card / t := by
+          calc (S \ u).card / t + 1 = ((S \ u).card + t) / t := (Nat.add_div_right _ ht).symm
+            _ ≤ S.card / t := Nat.div_le_div_right hcard
+        refine ⟨fun x => if x ∈ u then (S \ u).card / t + m else f' x, ?_, ?_⟩
+        · intro x hx
+          by_cases hxu : x ∈ u
+          · simp only [hxu, if_true]; omega
+          · simp only [hxu, if_false]
+            have := hf'b x (Finset.mem_sdiff.mpr ⟨hx, hxu⟩)
+            omega
+        · intro x hx y hy hxy
+          by_cases hxu : x ∈ u <;> by_cases hyu : y ∈ u
+          · exact absurd hxy (hind (Finset.mem_coe.mpr hxu) (Finset.mem_coe.mpr hyu) (G.ne_of_adj hxy))
+          · have := hf'b y (Finset.mem_sdiff.mpr ⟨hy, hyu⟩)
+            simp only [hxu, hyu, if_true, if_false]
+            omega
+          · have := hf'b x (Finset.mem_sdiff.mpr ⟨hx, hxu⟩)
+            simp only [hxu, hyu, if_true, if_false]
+            omega
+          · simp only [hxu, hyu, if_false]
+            exact hf'p x (Finset.mem_sdiff.mpr ⟨hx, hxu⟩) y (Finset.mem_sdiff.mpr ⟨hy, hyu⟩) hxy
+  obtain ⟨f, hb, hp⟩ := key _ Finset.univ rfl
+  rw [Finset.card_univ] at hb
+  exact ⟨SimpleGraph.Coloring.mk (fun x => ⟨f x, hb x (Finset.mem_univ x)⟩)
+    (fun {x y} hxy heq => hp x (Finset.mem_univ x) y (Finset.mem_univ y) hxy (Fin.mk.inj heq))⟩
+
 end ErdosSwarm.Erdos627
