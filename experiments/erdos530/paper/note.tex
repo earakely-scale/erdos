@@ -13,7 +13,7 @@
 
 \begin{document}
 
-\title{A random phase in the Sidon subset bound}
+\title{A random phase in Sidon and $B_h$ subset bounds}
 \author{Edgar Arakelyan}
 \subjclass[2020]{Primary 11B13; Secondary 05D99}
 
@@ -24,7 +24,10 @@ bound of Bailleul and Riblet. An independent random phase in their cyclic
 compression gives collision probability exactly $1/(4m)$ for every
 distinct pair, where $m$ is the modulus. With the same estimate, for
 fixed $g\ge 1$ the lower bound for a $B_2[g]$ subset becomes
-$(2\sqrt g/(3\sqrt{3})+o(1))\sqrt n$.
+$(2\sqrt g/(3\sqrt{3})+o(1))\sqrt n$. For each fixed $h\ge2$,
+every $n$-element real set has a $B_h$ subset of size at least
+$(c_h+o(1))n^{1/h}$, with an explicit $c_h$ from the same phase
+average and the Bose--Chowla construction.
 \end{abstract}
 
 \maketitle
@@ -40,11 +43,14 @@ F_{g,d}(n)=\min_{\substack{A\subseteq\R^d\\|A|=n}}
    \max\{\,|K|:K\subseteq A,\ K\text{ is }B_2[g]\,\}.
 \]
 Erd\H{o}s's problem on Sidon subsets asks whether
-$F_{1,1}(n)\sim\sqrt n$ \cite{erdos530}. Bailleul and Riblet
+$F_{1,1}(n)\sim\sqrt n$ \cite{erdos530}. Koml\'os, Sulyok and
+Szemer\'edi obtained the order of growth by comparing arbitrary sets
+with integer intervals, and Abbott gave explicit constants
+\cite{kss,abbott}. Bailleul and Riblet
 \cite[Theorem~2.1]{bailleul-riblet} obtained
 $F_{1,d}(n)\ge (1/(3\sqrt 3)+o(1))\sqrt n$ by compressing part of an
 arbitrary integer set into a cyclic group and using Singer's
-construction there. We sharpen the compression estimate.
+construction there \cite{singer}. We sharpen the compression estimate.
 
 \begin{theorem}\label{thm:sidon}
 As $n\to\infty$, uniformly over positive integers $d$,
@@ -74,16 +80,16 @@ that sum, so $K$ is $B_2[g]$.
 \section{Compression with a random phase}
 
 Let $A\subseteq\Z$ have $n$ elements, and let $m\ge 1$ be an integer.
-Choose $\theta,\eta$ independently and uniformly in $[0,1)$. For
-$a\in A$ write
+Choose $\theta,\eta$ independently and uniformly in $[0,1)$ and
+let $0<w\le 1/2$. For $a\in A$ write
 \[
 x_a=am\theta+\eta,\qquad
-B=\{a\in A:\{x_a\}<1/2\},\qquad
+B=\{a\in A:\{x_a\}<w\},\qquad
 \phi(a)=\lfloor x_a\rfloor\pmod m ,
 \]
 where $\{x\}$ is the fractional part of $x$. Conditional on $\theta$,
 the fractional part $\{x_a\}$ is uniform in $[0,1)$ for every $a$, so
-$\Prob(a\in B)=1/2$.
+$\Prob(a\in B)=w$.
 
 The map $\phi$ is a Freiman $2$-morphism on $B$. Indeed,
 $a+b=c+d$ implies $x_a+x_b=x_c+x_d$. If all four elements are in
@@ -95,7 +101,7 @@ are equal as integers and hence modulo $m$.
 \begin{lemma}[Exact collision probability]\label{lem:collision}
 For distinct integers $a,a'\in A$,
 \[
-\Prob(a,a'\in B,\ \phi(a)=\phi(a'))=\frac{1}{4m}.
+\Prob(a,a'\in B,\ \phi(a)=\phi(a'))=\frac{w^2}{m}.
 \]
 \end{lemma}
 
@@ -108,17 +114,24 @@ $e$ on $[-m/2,m/2)$. Since $v$ is uniform on $[0,1)$ conditional on
 $\theta$, it is independent of $e$.
 
 If both points are retained and their labels agree, the difference of
-their fractional parts belongs to $(-1/2,1/2)$ and is congruent to $e$
+their fractional parts belongs to $(-w,w)$ and is congruent to $e$
 modulo $m$. It must be $e$, since $m\ge 1$ and the centered interval
 contains a unique representative. Conversely, if $v$ and $v+e$ both
-lie in $[0,1/2)$, then
+lie in $[0,w)$, then
 $x_a=\lfloor x_{a'}\rfloor+mk+(v+e)$, which gives membership in $B$
 and equality of the labels. Thus for fixed $e$ the allowed $v$ form
-an interval of length $\max(1/2-|e|,0)$. Integrating yields
+an interval of length $\max(w-|e|,0)$. Integrating yields
 \[
-\frac1m\int_{-1/2}^{1/2}(1/2-|e|)\,de=\frac1{4m}.
+\frac1m\int_{-w}^{w}(w-|e|)\,de=\frac{w^2}{m}.
 \]
 \end{proof}
+
+The independent phase is what makes this probability exact for
+every distinct pair. With $\eta=0$ and $w=1/h$, the pair $(b,0)$
+for $b\ne0$ collides exactly when $bm\theta\bmod m$ lies in
+$[0,1/h)$, an event of probability $1/(hm)$.
+
+For the Sidon and $B_2[g]$ bounds take $w=1/2$.
 
 \begin{lemma}[Extraction]\label{lem:extract}
 If $S\subseteq\Z/m\Z$ is $B_2[g]$, then $A$ contains a $B_2[g]$
@@ -162,7 +175,7 @@ nonzero residue exactly once as an ordered difference, which implies
 the Sidon property by rearranging any equality of pair sums.
 
 For general $g$, we use Bailleul and Riblet's preimage construction
-\cite[Lemma~3.1]{bailleul-riblet}. Put $M=q^2+q+1$
+\cite[Proposition~3.1]{bailleul-riblet}. Put $M=q^2+q+1$
 and let $\pi\colon\Z/gM\Z\to\Z/M\Z$ be reduction modulo $M$. The
 preimage $S$ of a Singer set has size $g(q+1)$. To see that $S$ is
 $B_2[g]$, fix a sum $u\in\Z/gM\Z$. All its representations by
@@ -219,6 +232,117 @@ $1-\mu_1+\mu_2$, $\mu_1-2\mu_2$, and $\mu_2$ at $0,1,2$,
 respectively, has those moments and attains the estimate.
 Improvements within this construction would need more information
 on the fibres or a different extraction.
+
+\section{Subsets with distinct \texorpdfstring{$h$}{h}-term sums}
+
+A set is $B_h$ if its sums of exactly $h$ terms distinguish all
+multisets of size $h$, with repetitions allowed. Let $\ell_h(N)$ be
+the minimum, over $N$-element real sets, of the size of a largest
+$B_h$ subset.
+
+\begin{theorem}\label{thm:bh}
+For each fixed integer $h\ge2$, as $N\to\infty$,
+\[
+\ell_h(N)\ge (c_h+o(1))N^{1/h},
+\qquad
+c_h=\frac{1}{2h-1}
+  \left(\frac{2h(h-1)}{2h-1}\right)^{(h-1)/h}.
+\]
+\end{theorem}
+
+The compression and cyclic translation scheme is that of Bailleul
+and Riblet \cite[\S3.2]{bailleul-riblet}, where the constants for
+general balanced equations are left unoptimized. Here the phase
+gives an exact collision probability, and the modulus is chosen to
+maximize the resulting coefficient.
+
+\begin{proof}
+First let $A\subseteq\Z$ have size $N$. Use the compression above
+with $w=1/h$. If two $h$-term sums of elements of $B$ agree, the
+corresponding sums of the $x_a$ agree because both receive the same
+phase $h\eta$. Each sum of fractional parts lies in $[0,1)$.
+Their difference is an integer, so the sums of floors agree,
+and therefore the sums of labels agree modulo $m$.
+
+For a cyclic $B_h$ set $S\subseteq\Z/m\Z$, choose an independent
+uniform translate $t+S$ and take one point from each nonempty
+retained fibre whose label belongs to $t+S$. An equality of
+$h$-term sums of chosen points gives an equality of label sums.
+Subtracting $ht$ gives an equality of sums in $S$, so the two
+label multisets agree. The labels are injective on the chosen
+points, so the original multisets agree. Each fibre of size $N_s$
+contributes at least $N_s-\binom{N_s}{2}$ if selected. Using
+retention probability $1/h$ and collision probability $1/(h^2m)$
+in the averaging argument of Lemma~\ref{lem:extract} gives a
+$B_h$ subset of size at least
+\begin{equation}\label{eq:bh-finite}
+\frac{|S|}{m}\left(\frac Nh-\frac{N(N-1)}{2h^2m}\right).
+\end{equation}
+
+For each prime power $q$, the Bose--Chowla construction
+\cite{bose-chowla} gives such an $S$ with $m=q^h-1$ and $|S|=q$.
+Indeed, let $\gamma$ generate $\mathbb F_{q^h}^{\times}$ and take
+the logarithms to base $\gamma$ of $\gamma+a$ for
+$a\in\mathbb F_q$. The minimal polynomial of $\gamma$ over
+$\mathbb F_q$ has degree $h$, since its powers include every nonzero
+field element. In particular the logarithms are defined. Equal
+$h$-term sums of these labels give
+$\prod_{i=1}^h(\gamma+a_i)=\prod_{i=1}^h(\gamma+b_i)$.
+The difference of the corresponding monic product polynomials
+has degree at most $h-1$ and vanishes at $\gamma$, so it is zero.
+Unique factorization equates the multisets of the $a_i$ and $b_i$.
+
+Put $\alpha=(h-1)/h$. For $r>0$, choose the least prime $q$ at
+least $(rN)^{1/h}$. By the prime number theorem,
+$m/N\to r$ and $|S|/m^{1/h}\to1$. Dividing \eqref{eq:bh-finite}
+by $N^{1/h}$ gives the limiting coefficient
+\[
+r^{-\alpha}\left(\frac1h-\frac{1}{2h^2r}\right).
+\]
+Its derivative has the sign of $(\alpha+1)/(2h^2)-\alpha r/h$.
+Thus the maximum is at $r=(2h-1)/(2h(h-1))$, where the coefficient
+is $c_h$.
+
+For a finite real set $A=\{a_1,\ldots,a_N\}$ with $N\ge2$, let
+$\Delta$ be the least distance between distinct points and choose
+an integer $M>\max(2h,2/\Delta)$. Partition $[0,1)^N$ into $M^N$
+cubes of side $1/M$. Two of the $M^N+1$ vectors
+$(\{ka_i\})_{i=1}^N$ for $0\le k\le M^N$ lie in the same cube.
+Subtracting gives an integer $d\ge1$ and integers $z_i$ with
+$|da_i-z_i|<1/M$. The $z_i$ are distinct because
+$d|a_i-a_j|\ge\Delta>2/M$ for $i\ne j$. An equality of $h$-term
+sums of the $a_i$ gives a difference of the corresponding
+$z_i$-sums of absolute value less than $2h/M<1$, so the
+integer difference vanishes. Apply the integer bound to
+$\{z_1,\ldots,z_N\}$ and pull its $B_h$ subset back through
+the injection. Equality of image multisets then gives equality
+of the original multisets.
+\end{proof}
+
+Abbott's general comparison \cite[p.~341]{abbott}, with coefficient
+sum $2h$, gives the benchmark
+\[
+\frac{1}{2(2h)^2}\left(1-\frac{2}{(2h)^3}
+                 -\frac{4\log(2h)}{(2h)^4}\right).
+\]
+Here the extremal size in an integer interval is at least
+$(1+o(1))N^{1/h}$ by Bose--Chowla. Abbott's criterion in this
+comparison rules out equal $h$-term sums with disjoint supports,
+while the $B_h$ property also rules out unequal multisets with
+common summands. For $h=3,4,5$, respectively, the comparison
+coefficients are approximately $0.0137$, $0.0078$, and $0.0050$,
+and Theorem~\ref{thm:bh} gives $0.3585$, $0.3599$, and $0.3664$
+for the full $B_h$ property.
+
+\section{Formalization and finite checks}
+
+The finite Sidon inequality \eqref{eq:finite} is formalized in Lean~4
+as a prime-field grid average in the theorem \texttt{exists\_sidon\_subset\_grid},
+with explicit error $O(1/P)$ for fixed $A,S,m$, in
+\href{https://github.com/earakely-scale/erdos/blob/main/ErdosSwarm/Erdos530.lean}{\texttt{ErdosSwarm/Erdos530.lean}}.
+Exact-arithmetic Python checks of finite examples are in
+\path{experiments/erdos530/check.py} and
+\path{experiments/erdos530/bh/check.py}.
 
 \section*{Acknowledgements}
 
