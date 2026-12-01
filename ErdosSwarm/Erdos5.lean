@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Chebyshev
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.NumberTheory.SumPrimeReciprocals
 import Mathlib.NumberTheory.Primorial
+import FormalConjecturesForMathlib.NumberTheory.PrimeGap
 
 /-!
 # Erdős Problem 5: elementary bounds on the primes
@@ -17,6 +18,34 @@ namespace ErdosSwarm.Erdos5
 theorem primeCounting_nth_prime (N : ℕ) : Nat.primeCounting (Nat.nth Nat.Prime N) = N + 1 := by
   rw [Nat.primeCounting_eq_primeCounting'_succ, Nat.primeCounting', Nat.count_succ,
     ← Nat.primeCounting', Nat.primeCounting'_nth_eq, if_pos (Nat.prime_nth_prime N)]
+
+/-- A run of `L` nonprimes immediately after `m ≥ 3` lies in a prime gap exceeding `L`. -/
+theorem primeGap_of_composite_run {m L : ℕ} (hm : 3 ≤ m)
+    (h : ∀ i ∈ Finset.Icc 1 L, ¬ (m + i).Prime) :
+    ∃ n : ℕ, 1 ≤ n ∧ n.nth Nat.Prime ≤ m ∧
+      m + L < (n + 1).nth Nat.Prime ∧ L < primeGap n := by
+  let k := Nat.count Nat.Prime (m + 1)
+  have hk : 1 < k :=
+    (Nat.lt_nth_iff_count_lt Nat.infinite_setOfPred_prime).mpr (by
+      rw [Nat.nth_prime_one_eq_three]
+      omega)
+  let n := k - 1
+  have hn : n + 1 = k := by omega
+  have hprev : n.nth Nat.Prime ≤ m := by
+    have hlt : n.nth Nat.Prime < m + 1 := Nat.nth_lt_of_lt_count (show n < k by omega)
+    omega
+  have hnext : m + 1 ≤ (n + 1).nth Nat.Prime := by
+    rw [hn]
+    exact Nat.le_nth_count Nat.infinite_setOfPred_prime _
+  have hend : m + L < (n + 1).nth Nat.Prime := by
+    by_contra! hle
+    let i := (n + 1).nth Nat.Prime - m
+    have hi : i ∈ Finset.Icc 1 L := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+    have heq : m + i = (n + 1).nth Nat.Prime := by omega
+    exact h i hi (heq ▸ Nat.prime_nth_prime (n + 1))
+  refine ⟨n, by omega, hprev, hend, ?_⟩
+  unfold primeGap
+  omega
 
 /-- The `N`-th prime is at most `C · N · log N` for large `N`. -/
 theorem nth_prime_le : ∃ C : ℝ, ∀ᶠ N : ℕ in atTop,
