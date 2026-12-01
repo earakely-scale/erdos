@@ -1,5 +1,7 @@
 import Mathlib.NumberTheory.Chebyshev
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.NumberTheory.SumPrimeReciprocals
+import Mathlib.NumberTheory.Primorial
 
 /-!
 # Erdős Problem 5: elementary bounds on the primes
@@ -64,6 +66,104 @@ theorem nth_prime_le : ∃ C : ℝ, ∀ᶠ N : ℕ in atTop,
     rw [log_mul (by norm_num) (by positivity), log_pow, log_pow] at this
     push_cast at this
     linarith
+  nlinarith
+
+open Finset in
+theorem exists_primorial_totient_le {ε : ℝ} (hε : 0 < ε) :
+    ∃ z : ℕ, ((primorial z).totient : ℝ) ≤ ε * primorial z := by
+  have hns := not_summable_one_div_on_primes
+  have hnn : ∀ n : ℕ, 0 ≤ Set.indicator {p | p.Prime} (fun n : ℕ ↦ (1 : ℝ) / n) n := fun n =>
+    Set.indicator_nonneg (fun p _ => by positivity) n
+  have ht := (not_summable_iff_tendsto_nat_atTop_of_nonneg hnn).1 hns
+  have hev := ht.eventually_ge_atTop (-Real.log ε)
+  obtain ⟨z, hz⟩ := hev.exists
+  have hsum : ∑ i ∈ range z, Set.indicator {p | p.Prime} (fun n : ℕ ↦ (1 : ℝ) / n) i
+      = ∑ p ∈ (range z).filter Nat.Prime, (1 : ℝ) / p := by
+    rw [Finset.sum_filter]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    by_cases h : i.Prime <;> simp [Set.indicator, h]
+  rw [hsum] at hz
+  refine ⟨z, ?_⟩
+  have hsub : (range z).filter Nat.Prime ⊆ (primorial z).primeFactors := by
+    intro p hp
+    rw [mem_filter, mem_range] at hp
+    rw [primeFactors_primorial]
+    show p ∈ (range (z + 1)).filter Nat.Prime
+    rw [mem_filter, mem_range]
+    exact ⟨by omega, hp.2⟩
+  have hq := Nat.totient_eq_mul_prod_factors (primorial z)
+  have hR : ((primorial z).totient : ℝ) = (primorial z : ℝ) *
+      ∏ p ∈ (primorial z).primeFactors, (1 - (p : ℝ)⁻¹) := by
+    have := congrArg (fun q : ℚ => (q : ℝ)) hq
+    simpa using this
+  rw [hR, mul_comm ε]
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  have h1 : ∏ p ∈ (primorial z).primeFactors, (1 - (p : ℝ)⁻¹) ≤
+      ∏ p ∈ (primorial z).primeFactors, Real.exp (-(p : ℝ)⁻¹) := by
+    refine Finset.prod_le_prod (fun p hp => ?_) (fun p hp => ?_)
+    · have := (Nat.prime_of_mem_primeFactors hp).two_le
+      have : (2 : ℝ) ≤ p := by exact_mod_cast this
+      have : (p : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+      linarith
+    · have := Real.add_one_le_exp (-(p : ℝ)⁻¹)
+      linarith
+  refine h1.trans ?_
+  rw [← Real.exp_sum, Finset.sum_neg_distrib]
+  have h2 : ∑ p ∈ (range z).filter Nat.Prime, (1 : ℝ) / p ≤ ∑ p ∈ (primorial z).primeFactors, (p : ℝ)⁻¹ := by
+    simp only [one_div]
+    exact Finset.sum_le_sum_of_subset_of_nonneg hsub (fun p _ _ => by positivity)
+  calc Real.exp (-∑ p ∈ (primorial z).primeFactors, (p : ℝ)⁻¹)
+      ≤ Real.exp (Real.log ε) := Real.exp_le_exp.2 (by linarith)
+    _ = ε := Real.exp_log hε
+
+open Finset in
+theorem exists_shift_few_coprime {P : ℕ} (hP : 0 < P) (S : Finset ℕ) :
+    ∃ m₀ < P, ((S.filter fun n => Nat.Coprime (m₀ + n) P).card : ℝ) * P ≤ P.totient * S.card := by
+  have hco : ∀ m : ℕ, Nat.Coprime (m % P) P ↔ Nat.Coprime P m := by
+    intro m
+    simp only [Nat.Coprime]
+    rw [← Nat.gcd_rec P m]
+  have hcard : ∀ n : ℕ, ((range P).filter fun m₀ => Nat.Coprime (m₀ + n) P).card = P.totient := by
+    intro n
+    rw [Nat.totient]
+    refine Finset.card_nbij (fun m => (m + n) % P) ?_ ?_ ?_
+    · intro m hm
+      simp only [mem_filter, mem_range, mem_coe] at hm ⊢
+      refine ⟨Nat.mod_lt _ hP, ?_⟩
+      rw [Nat.coprime_comm, hco]; exact hm.2.symm
+    · intro a ha b hb hab
+      simp only [mem_coe, mem_filter, mem_range] at ha hb
+      have := Nat.ModEq.add_right_cancel' n hab
+      exact (Nat.ModEq.eq_of_lt_of_lt this ha.1 hb.1)
+    · intro b hb
+      simp only [mem_coe, mem_filter, mem_range] at hb
+      have key : b + (P - n % P) + n = b + P * (n / P + 1) := by
+        have := Nat.div_add_mod n P
+        have := Nat.mod_lt n hP
+        rw [Nat.mul_add]; omega
+      have hmod : ((b + (P - n % P)) % P + n) % P = b := by
+        rw [Nat.mod_add_mod, key, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hb.1]
+      refine ⟨(b + (P - n % P)) % P, ?_, hmod⟩
+      simp only [mem_coe, mem_filter, mem_range]
+      refine ⟨Nat.mod_lt _ hP, ?_⟩
+      have h3 := hb.2
+      rw [← hmod, Nat.coprime_comm, hco] at h3
+      exact h3.symm
+  by_contra hcon
+  simp only [not_exists, not_and, not_le] at hcon
+  have hsum : ∑ m₀ ∈ range P, (S.filter fun n => Nat.Coprime (m₀ + n) P).card
+      = ∑ n ∈ S, ((range P).filter fun m₀ => Nat.Coprime (m₀ + n) P).card := by
+    simp only [Finset.card_filter]
+    exact Finset.sum_comm
+  simp only [hcard, Finset.sum_const, smul_eq_mul] at hsum
+  have hne : (range P).Nonempty := ⟨0, by simp [hP]⟩
+  have hlt : ∑ m₀ ∈ range P, (P.totient : ℝ) * S.card <
+      ∑ m₀ ∈ range P, ((S.filter fun n => Nat.Coprime (m₀ + n) P).card : ℝ) * P :=
+    Finset.sum_lt_sum_of_nonempty hne (fun m₀ hm => hcon m₀ (mem_range.1 hm))
+  have hs' : (∑ m₀ ∈ range P, ((S.filter fun n => Nat.Coprime (m₀ + n) P).card : ℝ))
+      = S.card * P.totient := by exact_mod_cast hsum
+  rw [← Finset.sum_mul (f := fun m₀ => ((S.filter fun n => Nat.Coprime (m₀ + n) P).card : ℝ)), hs'] at hlt
+  simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hlt
   nlinarith
 
 end ErdosSwarm.Erdos5
