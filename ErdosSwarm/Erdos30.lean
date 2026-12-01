@@ -60,7 +60,9 @@ theorem isSidon_erdosTuran (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
   · exact .inr ⟨rfl, rfl⟩
 
 open ErdosSwarm.Erdos329 in
-/-- `h (2p²) ≥ p` for an odd prime `p`. -/
+/-- `h (2p²) ≥ p` for an odd prime `p`.
+The Erdős–Turán construction has `p` distinct elements below `2p²`.
+Translating each element by one preserves the Sidon property and places the set in `[1, 2p²]`. -/
 theorem le_h_two_mul_sq (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) : p ≤ h (2 * p ^ 2) := by
   classical
   have hp0 : 0 < p := hp.pos
