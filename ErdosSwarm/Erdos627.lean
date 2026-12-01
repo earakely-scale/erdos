@@ -243,4 +243,159 @@ theorem indepNum_ge_of_cliqueNum_le {V : Type*} [Fintype V] (G : SimpleGraph V) 
 
 end ramsey
 
+
+section binomial_choice
+
+open Nat
+
+/-! ## Choosing `t` and `m`: `C(k+t-1,k) ≤ exp(5√(k(t-1)))`, then the estimate. -/
+
+theorem choose_add_le_exp_aux (a b : ℕ) (h : a ≤ b) :
+    (((a + b).choose a : ℕ) : ℝ) ≤ Real.exp (5 * √((a : ℝ) * b)) := by
+  rcases Nat.eq_zero_or_pos a with rfl | ha
+  · simp
+  have haR : (0 : ℝ) < a := by exact_mod_cast ha
+  have hbR : (a : ℝ) ≤ b := by exact_mod_cast h
+  set y : ℝ := 2 * b / a with hy
+  have hbpos : (0 : ℝ) < b := lt_of_lt_of_le haR hbR
+  have hy0 : 0 < y := by positivity
+  have h1 : (((a + b).choose a : ℕ) : ℝ) ≤ ((a + b : ℕ) : ℝ) ^ a / (a ! : ℝ) :=
+    Nat.choose_le_pow_div a (a + b)
+  have h2 := Real.pow_div_factorial_le_exp (a : ℝ) haR.le a
+  have hfac : (0 : ℝ) < (a ! : ℝ) := by exact_mod_cast Nat.factorial_pos a
+  have h3 : ((a + b : ℕ) : ℝ) ^ a / (a ! : ℝ) ≤ y ^ a * Real.exp a := by
+    have e1 : (a : ℝ) ^ a / (a ! : ℝ) ≤ Real.exp a := h2
+    rw [div_le_iff₀ hfac] at e1
+    have hap : (0 : ℝ) < (a : ℝ) ^ a := by positivity
+    have : ((a + b : ℕ) : ℝ) ^ a ≤ (2 * b : ℝ) ^ a := by
+      apply pow_le_pow_left₀ (by positivity)
+      push_cast; linarith
+    rw [div_le_iff₀ hfac]
+    calc ((a + b : ℕ) : ℝ) ^ a ≤ (2 * b : ℝ) ^ a := this
+      _ = y ^ a * (a : ℝ) ^ a := by rw [hy, div_pow, div_mul_cancel₀ _ hap.ne']
+      _ ≤ y ^ a * (Real.exp a * (a ! : ℝ)) := by gcongr
+      _ = y ^ a * Real.exp a * (a ! : ℝ) := by ring
+  have hs : Real.sqrt y ≤ Real.exp (Real.sqrt y - 1) := by
+    have := Real.add_one_le_exp (Real.sqrt y - 1); linarith
+  have hy1 : y ≤ Real.exp (2 * (Real.sqrt y - 1)) := by
+    have hsq : y = Real.sqrt y ^ 2 := (Real.sq_sqrt hy0.le).symm
+    calc y = Real.sqrt y ^ 2 := hsq
+      _ ≤ Real.exp (Real.sqrt y - 1) ^ 2 := by gcongr
+      _ = Real.exp (2 * (Real.sqrt y - 1)) := by rw [← Real.exp_nat_mul]; push_cast; ring_nf
+  have h4 : y ^ a ≤ Real.exp (a * (2 * (Real.sqrt y - 1))) := by
+    rw [Real.exp_nat_mul]; exact pow_le_pow_left₀ hy0.le hy1 a
+  have h5 : (a : ℝ) * Real.sqrt y ≤ 2 * √((a : ℝ) * b) := by
+    have : (a : ℝ) * Real.sqrt y = Real.sqrt (2 * ((a : ℝ) * b)) := by
+      have : 2 * ((a : ℝ) * b) = (a : ℝ) ^ 2 * y := by rw [hy]; field_simp
+      rw [this, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq haR.le]
+    rw [this, Real.sqrt_mul (by norm_num)]
+    have : Real.sqrt 2 ≤ 2 := by
+      rw [Real.sqrt_le_left (by norm_num)]; norm_num
+    gcongr
+  calc (((a + b).choose a : ℕ) : ℝ) ≤ y ^ a * Real.exp a := h1.trans h3
+    _ ≤ Real.exp (a * (2 * (Real.sqrt y - 1))) * Real.exp a := by gcongr
+    _ = Real.exp (a * (2 * (Real.sqrt y - 1)) + a) := (Real.exp_add _ _).symm
+    _ ≤ Real.exp (5 * √((a : ℝ) * b)) := by
+      apply Real.exp_le_exp.mpr
+      nlinarith [Real.sqrt_nonneg ((a : ℝ) * b)]
+
+theorem choose_add_le_exp (a b : ℕ) :
+    (((a + b).choose a : ℕ) : ℝ) ≤ Real.exp (5 * √((a : ℝ) * b)) := by
+  rcases le_total a b with h | h
+  · exact choose_add_le_exp_aux a b h
+  · have := choose_add_le_exp_aux b a h
+    rw [add_comm b a, mul_comm (b : ℝ) a] at this
+    rwa [Nat.choose_symm_add]
+
+theorem exists_t_m : ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in Filter.atTop, ∀ k : ℕ, 1 ≤ k →
+    ∃ t m : ℕ, 0 < t ∧ Nat.choose (k + t - 1) k ≤ m ∧
+      ((n / t + m : ℕ) : ℝ) ≤ C * k * ((n : ℝ) / Real.logb 2 n ^ 2) := by
+  refine ⟨1024, by norm_num, ?_⟩
+  filter_upwards [Filter.eventually_ge_atTop 2] with n hn k hk
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hnpos : (0 : ℝ) < n := by linarith
+  set L : ℝ := Real.logb 2 n with hLdef
+  have hL1 : 1 ≤ L := by
+    have := Real.logb_le_logb_of_le (b := 2) (by norm_num) (by norm_num) hn2
+    simpa [hLdef] using this
+  have hL0 : 0 < L := by linarith
+  have hnexp : (n : ℝ) = Real.exp (Real.log 2 * L) := by
+    have h := Real.rpow_logb (b := 2) (x := n) (by norm_num) (by norm_num) hnpos
+    rw [← h, Real.rpow_def_of_pos (by norm_num)]
+  have hl2 := Real.log_two_gt_d9
+  -- key estimate
+  have hkey : Real.exp (5 * L / 16) * L ^ 2 ≤ 256 * n := by
+    have h1 : Real.exp (Real.log 2 * L) = Real.exp (5 * L / 16) * Real.exp (L * (Real.log 2 - 5 / 16)) := by
+      rw [← Real.exp_add]; ring_nf
+    have hd : 0 ≤ Real.log 2 - 5 / 16 - 0.38 := by linarith
+    have hmd := mul_nonneg hL0.le hd
+    have hxn : 0 ≤ L * (Real.log 2 - 5 / 16) := by linarith
+    have h2 := Real.quadratic_le_exp_of_nonneg hxn
+    have h3 : L ^ 2 ≤ 256 * Real.exp (L * (Real.log 2 - 5 / 16)) := by
+      have hx : 0.38 * L ≤ L * (Real.log 2 - 5 / 16) := by linarith
+      have hx2 : (0.38 * L) ^ 2 ≤ (L * (Real.log 2 - 5 / 16)) ^ 2 :=
+        pow_le_pow_left₀ (by positivity) hx 2
+      nlinarith [mul_pos hL0 hL0]
+    rw [hnexp, h1]
+    have := mul_le_mul_of_nonneg_left h3 (Real.exp_pos (5 * L / 16)).le
+    linarith
+  have hexp1 : 1 ≤ Real.exp (5 * L / 16) := Real.one_le_exp (by linarith)
+  have hL2n : L ^ 2 ≤ 256 * n := by
+    have := mul_le_mul_of_nonneg_right hexp1 (sq_nonneg L)
+    linarith
+  set Q : ℝ := (n : ℝ) / L ^ 2 with hQ
+  have hL2pos : 0 < L ^ 2 := by positivity
+  have hQpos : 0 < Q := by positivity
+  have hQ1 : 1 ≤ 256 * Q := by
+    rw [hQ, mul_div_assoc', le_div_iff₀ hL2pos]; linarith
+  have hQexp : Real.exp (5 * L / 16) ≤ 256 * Q := by
+    rw [hQ, mul_div_assoc', le_div_iff₀ hL2pos]; exact hkey
+  have hkR : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hk0 : (0 : ℝ) < k := by linarith
+  set s : ℝ := L ^ 2 / (256 * k) with hs
+  have hs0 : 0 < s := by positivity
+  have hns : (n : ℝ) / s = 256 * k * Q := by
+    rw [hs, hQ]; field_simp
+  set t : ℕ := max 1 ⌈s⌉₊ with ht
+  have ht1 : 1 ≤ t := le_max_left _ _
+  have hst : s ≤ t := (Nat.le_ceil s).trans (by exact_mod_cast le_max_right _ _)
+  have hy : ((t - 1 : ℕ) : ℝ) ≤ s := by
+    rw [Nat.cast_sub ht1]
+    have := Nat.ceil_lt_add_one hs0.le
+    rcases max_cases 1 ⌈s⌉₊ with ⟨h, _⟩ | ⟨h, _⟩
+    · rw [ht, h]; simp; exact hs0.le
+    · rw [ht, h]; push_cast; linarith
+  set m : ℕ := ⌈(n : ℝ) / s⌉₊ with hm
+  refine ⟨t, m, by omega, ?_, ?_⟩
+  · have hkt : k + t - 1 = k + (t - 1) := by omega
+    rw [hkt]
+    have hc := choose_add_le_exp k (t - 1)
+    have hky : (k : ℝ) * ((t - 1 : ℕ) : ℝ) ≤ L ^ 2 / 256 := by
+      have := mul_le_mul_of_nonneg_left hy hk0.le
+      have e : (k : ℝ) * s = L ^ 2 / 256 := by rw [hs]; field_simp
+      linarith
+    have hsq : √((k : ℝ) * ((t - 1 : ℕ) : ℝ)) ≤ L / 16 := by
+      rw [Real.sqrt_le_iff]
+      refine ⟨by positivity, ?_⟩
+      have : (L / 16) ^ 2 = L ^ 2 / 256 := by ring
+      linarith
+    have h5 : (((k + (t - 1)).choose k : ℕ) : ℝ) ≤ (m : ℝ) := by
+      calc (((k + (t - 1)).choose k : ℕ) : ℝ) ≤ Real.exp (5 * √((k : ℝ) * ((t - 1 : ℕ) : ℝ))) := hc
+        _ ≤ Real.exp (5 * L / 16) := Real.exp_le_exp.mpr (by linarith)
+        _ ≤ 256 * Q := hQexp
+        _ ≤ 256 * k * Q := by nlinarith
+        _ = (n : ℝ) / s := hns.symm
+        _ ≤ m := Nat.le_ceil _
+    exact_mod_cast h5
+  · have h1 : ((n / t : ℕ) : ℝ) ≤ (n : ℝ) / s := by
+      calc ((n / t : ℕ) : ℝ) ≤ (n : ℝ) / (t : ℝ) := Nat.cast_div_le
+        _ ≤ (n : ℝ) / s := div_le_div_of_nonneg_left hnpos.le hs0 hst
+    have h2 : (m : ℝ) < (n : ℝ) / s + 1 := Nat.ceil_lt_add_one (by positivity)
+    have h3 := mul_le_mul_of_nonneg_right hkR hQpos.le
+    push_cast
+    rw [hns] at h1 h2
+    linarith
+
+end binomial_choice
+
 end ErdosSwarm.Erdos627
