@@ -44,6 +44,7 @@ import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.SidonCounting
 import ErdosSwarm.Erdos530Label
+import ErdosSwarm.Erdos530Extract
 import ErdosSwarm.Results
 
 /-!
