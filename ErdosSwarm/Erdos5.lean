@@ -195,4 +195,156 @@ theorem exists_shift_few_coprime {P : ℕ} (hP : 0 < P) (S : Finset ℕ) :
   simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hlt
   nlinarith
 
+open Classical in
+theorem card_smooth_le (z L : ℕ) :
+    ((Finset.Icc 1 L).filter (fun n => ∀ p, p.Prime → p ∣ n → p ≤ z)).card
+      ≤ (Nat.log 2 L + 1) ^ z := by
+  classical
+  set S := (Finset.Icc 1 L).filter (fun n => ∀ p, p.Prime → p ∣ n → p ≤ z)
+  let T : Finset (ℕ → ℕ) := (Fintype.piFinset (fun _ : Finset.Icc 2 z => Finset.range (Nat.log 2 L + 1))).image
+    (fun g => fun p => if h : p ∈ Finset.Icc 2 z then g ⟨p, h⟩ else 0)
+  have hmem : ∀ n ∈ S, (fun p : ℕ => if p ∈ Finset.Icc 2 z then n.factorization p else 0) ∈ T := by
+    intro n hn
+    simp only [S, Finset.mem_filter, Finset.mem_Icc] at hn
+    refine Finset.mem_image.2 ⟨fun p => n.factorization p.1, ?_, ?_⟩
+    · simp only [Fintype.mem_piFinset, Finset.mem_range, Nat.lt_succ_iff]
+      intro p
+      have hp2 : 2 ≤ p.1 := (Finset.mem_Icc.1 p.2).1
+      exact Nat.le_log_of_pow_le (by norm_num)
+        (le_trans (Nat.pow_le_pow_left hp2 _) (le_trans (Nat.ordProj_le _ (by omega)) hn.1.2))
+    · funext p
+      by_cases h : p ∈ Finset.Icc 2 z <;> simp [h]
+  have hfact0 : ∀ n ∈ S, ∀ p, p ∉ Finset.Icc 2 z → n.factorization p = 0 := by
+    intro n hn p hp
+    simp only [S, Finset.mem_filter, Finset.mem_Icc] at hn
+    by_contra h
+    have hpp : p.Prime := Nat.prime_of_mem_primeFactors (Finsupp.mem_support_iff.2 h)
+    have := hn.2 p hpp (Nat.dvd_of_mem_primeFactors (Finsupp.mem_support_iff.2 h))
+    exact hp (Finset.mem_Icc.2 ⟨hpp.two_le, this⟩)
+  have hinj : Set.InjOn (fun n : ℕ => fun p : ℕ => if p ∈ Finset.Icc 2 z then n.factorization p else 0) S := by
+    intro a ha b hb hab
+    have ha' := ha; have hb' := hb
+    simp only [S, Finset.coe_filter, Finset.mem_Icc, Set.mem_ofPred_eq] at ha' hb'
+    apply Nat.eq_of_factorization_eq (by omega) (by omega)
+    intro p
+    by_cases hp : p ∈ Finset.Icc 2 z
+    · have := congrFun hab p
+      simpa [hp] using this
+    · rw [hfact0 a ha p hp, hfact0 b hb p hp]
+  calc S.card ≤ T.card := Finset.card_le_card_of_injOn _ (fun n hn => hmem n hn) hinj
+    _ ≤ (Fintype.piFinset (fun _ : Finset.Icc 2 z => Finset.range (Nat.log 2 L + 1))).card :=
+        Finset.card_image_le
+    _ = (Nat.log 2 L + 1) ^ (z + 1 - 2) := by
+        simp [Fintype.card_piFinset]
+    _ ≤ (Nat.log 2 L + 1) ^ z := Nat.pow_le_pow_right (by omega) (by omega)
+
+
+open Classical in
+theorem card_candidates_le (z K u x : ℕ) (hK : 1 ≤ K) :
+    ((Finset.Icc 1 (u * x)).filter
+        (fun n => ∀ p, p.Prime → p ∣ n → p ≤ z ∨ x / K < p)).card
+      ≤ (Nat.log 2 (u * x) + 1) ^ z + u * K * Nat.primeCounting (u * x) := by
+  set L := u * x with hL
+  set R : Finset ℕ := (Finset.range (L + 1)).filter Nat.Prime with hR
+  have hRc : R.card = Nat.primeCounting L := by
+    rw [hR, ← Nat.count_eq_card_filter_range]; rfl
+  have hsub : ((Finset.Icc 1 L).filter
+        (fun n => ∀ p, p.Prime → p ∣ n → p ≤ z ∨ x / K < p)) ⊆
+      ((Finset.Icc 1 L).filter (fun n => ∀ p, p.Prime → p ∣ n → p ≤ z)) ∪
+      R.biUnion (fun q => (Finset.Icc 1 (u * K)).image (fun k => q * k)) := by
+    intro n hn
+    simp only [Finset.mem_filter, Finset.mem_Icc] at hn
+    by_cases hs : ∀ p, p.Prime → p ∣ n → p ≤ z
+    · exact Finset.mem_union_left _ (by simp only [Finset.mem_filter, Finset.mem_Icc]; exact ⟨hn.1, hs⟩)
+    · push Not at hs
+      obtain ⟨p, hp, hpn, hpz⟩ := hs
+      have hxp : x / K < p := (hn.2 p hp hpn).resolve_left (by omega)
+      obtain ⟨k, hk⟩ := hpn
+      have hp0 : 0 < p := hp.pos
+      have hk1 : 1 ≤ k := by
+        rcases Nat.eq_zero_or_pos k with h | h
+        · subst h; simp at hk; omega
+        · exact h
+      have hpL : p ≤ L := by
+        have : p ≤ n := Nat.le_of_dvd (by omega) ⟨k, hk⟩
+        omega
+      have h1 : x < K * p := by
+        have := Nat.lt_mul_div_succ x (show 0 < K by omega)
+        calc x < K * (x / K + 1) := this
+          _ ≤ K * p := Nat.mul_le_mul_left _ hxp
+      have h2 : k ≤ u * K := by
+        have h3 : k * p ≤ u * K * p := by
+          calc k * p = n := by rw [hk]; ring
+            _ ≤ u * x := hn.1.2
+            _ ≤ u * (K * p) := Nat.mul_le_mul_left _ h1.le
+            _ = u * K * p := by ring
+        exact Nat.le_of_mul_le_mul_right h3 hp0
+      refine Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨p, ?_, ?_⟩)
+      · simp [hR, hp, hpL]
+      · exact Finset.mem_image.2 ⟨k, Finset.mem_Icc.2 ⟨hk1, h2⟩, hk.symm⟩
+  calc _ ≤ _ := Finset.card_le_card hsub
+    _ ≤ _ := Finset.card_union_le _ _
+    _ ≤ _ := by
+        gcongr
+        · exact card_smooth_le z L
+        · calc _ ≤ ∑ q ∈ R, ((Finset.Icc 1 (u * K)).image (fun k => q * k)).card :=
+                Finset.card_biUnion_le
+            _ ≤ ∑ q ∈ R, (u * K) := Finset.sum_le_sum fun q _ => by
+                refine Finset.card_image_le.trans ?_; simp
+            _ = u * K * Nat.primeCounting L := by
+                rw [Finset.sum_const, hRc, smul_eq_mul, mul_comm]
+
+
+open Classical in
+theorem eventually_card_primes_Ioc : ∀ᶠ x : ℕ in Filter.atTop,
+    (x : ℝ) / (4 * Real.log x) ≤ ((Finset.Ioc (x / 4) x).filter Nat.Prime).card := by
+  -- error terms are eventually small
+  have hlog : ∀ᶠ y : ℝ in atTop, Real.log y ≤ (1 / 100) * y ^ (1 / 2 : ℝ) := by
+    have := (isLittleO_log_rpow_atTop (r := (1 / 2 : ℝ)) (by norm_num)).bound
+      (show (0 : ℝ) < 1 / 100 by norm_num)
+    filter_upwards [this, eventually_gt_atTop (1 : ℝ)] with y hy hy1
+    have hy0 : 0 < y := by linarith
+    simpa [Real.norm_eq_abs, abs_of_pos (Real.log_pos hy1), abs_of_pos (Real.rpow_pos_of_pos hy0 _)] using hy
+  have hlogN : ∀ᶠ x : ℕ in atTop, Real.log x ≤ (1 / 100) * (x : ℝ) ^ (1 / 2 : ℝ) :=
+    tendsto_natCast_atTop_atTop.eventually hlog
+  filter_upwards [hlogN, eventually_ge_atTop 4] with x hx hx4
+  have hxr : (4 : ℝ) ≤ x := by exact_mod_cast hx4
+  have hx0 : (0 : ℝ) < x := by linarith
+  have hlogpos : 0 < Real.log x := Real.log_pos (by linarith)
+  set c := ((Finset.Ioc (x / 4) x).filter Nat.Prime).card with hc
+  have hsq : (x : ℝ) ^ (1 / 2 : ℝ) = √x := by rw [Real.sqrt_eq_rpow]
+  rw [hsq] at hx
+  have hsqx : √(x : ℝ) * √(x : ℝ) = x := Real.mul_self_sqrt hx0.le
+  have hsq1 : 1 ≤ √(x : ℝ) := by rw [Real.one_le_sqrt]; linarith
+  -- theta difference
+  have hdiff : Chebyshev.theta (x : ℝ) - Chebyshev.theta ((x / 4 : ℕ) : ℝ) ≤ c * Real.log x := by
+    have hsplit : Chebyshev.theta (x : ℝ) = Chebyshev.theta ((x / 4 : ℕ) : ℝ) +
+        ∑ p ∈ (Finset.Ioc (x / 4) x).filter Nat.Prime, Real.log p := by
+      simp only [Chebyshev.theta, Nat.floor_natCast, Finset.sum_filter]
+      rw [Finset.sum_Ioc_consecutive _ (Nat.zero_le _) (Nat.div_le_self _ _)]
+    rw [hsplit, add_sub_cancel_left]
+    calc _ ≤ ∑ p ∈ (Finset.Ioc (x / 4) x).filter Nat.Prime, Real.log x :=
+          Finset.sum_le_sum fun p hp => by
+            simp only [Finset.mem_filter, Finset.mem_Ioc] at hp
+            exact Real.log_le_log (by exact_mod_cast hp.2.pos) (by exact_mod_cast hp.1.2)
+      _ = c * Real.log x := by simp [hc]
+  have hlow := Chebyshev.theta_ge x
+  have hup : Chebyshev.theta ((x / 4 : ℕ) : ℝ) ≤ Real.log 4 * ((x : ℝ) / 4) :=
+    (Chebyshev.theta_le_log4_mul_x (by positivity)).trans
+      (mul_le_mul_of_nonneg_left (Nat.cast_div_le) (Real.log_nonneg (by norm_num)))
+  have hl4 : Real.log 4 = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num
+  have hl1 : Real.log ((x : ℝ) + 1) ≤ 3 * Real.log x := by
+    have h2 : (4 : ℝ) * x ≤ (x : ℝ) ^ 2 := by nlinarith
+    have h3 : (x : ℝ) + 1 ≤ (x : ℝ) ^ 3 := by nlinarith [mul_le_mul_of_nonneg_left h2 hx0.le]
+    calc Real.log ((x : ℝ) + 1) ≤ Real.log ((x : ℝ) ^ 3) := Real.log_le_log (by positivity) h3
+      _ = 3 * Real.log x := by rw [Real.log_pow]; norm_num
+  have hl2 := Real.log_two_gt_d9
+  have hs1 : Real.log x * √(x : ℝ) ≤ x / 100 := by nlinarith
+  have hs2 : Real.log x ≤ x / 100 := by
+    have : √(x : ℝ) ≤ x := by nlinarith
+    nlinarith
+  rw [div_le_iff₀ (by positivity)]
+  nlinarith
+
 end ErdosSwarm.Erdos5
