@@ -1,0 +1,7 @@
+q=3 modulus=13 mode=canonical nodes=1 leaves=2 anchored_total=8 anchored_extendible=8
+q=4 modulus=21 mode=canonical nodes=7 leaves=11 anchored_total=60 anchored_extendible=6 counterexample=0,1,3,7
+q=5 modulus=31 mode=canonical nodes=21 leaves=19 anchored_total=364 anchored_extendible=40 counterexample=0,1,3,7,12
+q=7 modulus=57 mode=canonical nodes=896 leaves=130 anchored_total=3464 anchored_extendible=72 counterexample=0,1,3,7,12,20,34
+q=8 modulus=73 mode=canonical nodes=3300 leaves=78 anchored_total=4368 anchored_extendible=56 counterexample=0,1,3,7,12,20,35,49
+q=9 modulus=91 mode=canonical nodes=23769 leaves=65 anchored_total=3252 anchored_extendible=96 counterexample=0,1,3,7,12,20,30,51,66
+q=11 modulus=133 mode=canonical nodes=995439 leaves=4 anchored_total=360 anchored_extendible=360

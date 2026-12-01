@@ -1,0 +1,7 @@
+marks=0,1,3,16,23,28,42,76,82,86,119,137,154 anchored_images=106 extension=175
+marks=0,1,3,16,23,28,42,76,82,86,119,154,175 anchored_images=34 extension=137
+marks=0,1,3,16,23,28,42,76,82,86,137,154,175 anchored_images=100 extension=119
+marks=0,1,3,16,23,28,42,82,86,119,137,154,175 anchored_images=36 extension=76
+marks=0,1,3,16,23,28,76,82,86,119,137,154,175 anchored_images=98 extension=42
+marks=0,1,3,16,23,42,76,82,86,119,137,154,175 anchored_images=106 extension=28
+q=13 modulus=183 mode=canonical nodes=61431278 leaves=6 anchored_total=480 anchored_extendible=480
