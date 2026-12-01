@@ -49,3 +49,9 @@ scripts/check.sh
 
 To check another checkout on the same machine without rebuilding the dependencies, point `ERDOS_LAKE_PACKAGES` at
 a built checkout's `.lake/packages`.
+
+## License
+
+This repository is licensed under the Apache License 2.0 (see `LICENSE`), with DCO-1.1 terms for contributions. The
+statements proved here come from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), also
+Apache-2.0.
