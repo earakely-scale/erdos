@@ -1,0 +1,126 @@
+{"N": 16, "family": "interval", "s": 5, "ratio": 1.25, "secs": 0.0, "witness": [5, 6, 9, 14, 16]}
+{"N": 16, "family": "two_intervals_gap4", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [3, 4, 7, 13, 15, 20]}
+{"N": 16, "family": "two_intervals_gap8", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [5, 8, 17, 18, 22, 24]}
+{"N": 16, "family": "two_intervals_gap32", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [5, 8, 41, 42, 46, 48]}
+{"N": 16, "family": "two_intervals_gap160", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [5, 8, 169, 170, 174, 176]}
+{"N": 16, "family": "three_intervals_gap_len", "s": 6, "ratio": 1.5, "secs": 0.01, "witness": [5, 11, 12, 14, 22, 26]}
+{"N": 16, "family": "AP1_then_AP2", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [4, 5, 7, 12, 16, 22]}
+{"N": 16, "family": "AP2_U_AP3", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [3, 4, 8, 10, 18, 21]}
+{"N": 16, "family": "grid_4x4", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [3, 8, 9, 16, 25, 27]}
+{"N": 16, "family": "grid_2x8", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [1, 4, 5, 12, 24, 29]}
+{"N": 16, "family": "squares", "s": 12, "ratio": 3.0, "secs": 0.0, "witness": [9, 16, 25, 36, 49, 64, 81, 100, 144, 196, 225, 256]}
+{"N": 16, "family": "random_density0.80_#0", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [3, 4, 7, 13, 18, 20]}
+{"N": 16, "family": "random_density0.80_#1", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [2, 3, 6, 12, 14, 19]}
+{"N": 16, "family": "random_density0.80_#2", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [1, 2, 4, 9, 13, 19]}
+{"N": 16, "family": "random_density0.67_#0", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [5, 9, 11, 14, 21, 22]}
+{"N": 16, "family": "random_density0.67_#1", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [6, 10, 12, 15, 22, 23]}
+{"N": 16, "family": "random_density0.67_#2", "s": 6, "ratio": 1.5, "secs": 0.0, "witness": [4, 5, 8, 14, 16, 21]}
+{"N": 16, "family": "random_density0.50_#0", "s": 7, "ratio": 1.75, "secs": 0.0, "witness": [3, 5, 11, 14, 24, 28, 29]}
+{"N": 16, "family": "random_density0.50_#1", "s": 7, "ratio": 1.75, "secs": 0.0, "witness": [4, 13, 16, 24, 26, 30, 31]}
+{"N": 16, "family": "random_density0.50_#2", "s": 7, "ratio": 1.75, "secs": 0.0, "witness": [5, 7, 14, 17, 25, 30, 31]}
+{"N": 16, "family": "random_density0.25_#0", "s": 8, "ratio": 2.0, "secs": 0.0, "witness": [18, 20, 23, 32, 39, 40, 50, 63]}
+{"N": 16, "family": "random_density0.25_#1", "s": 8, "ratio": 2.0, "secs": 0.0, "witness": [16, 18, 26, 39, 42, 51, 56, 57]}
+{"N": 16, "family": "random_density0.25_#2", "s": 9, "ratio": 2.25, "secs": 0.0, "witness": [3, 7, 9, 24, 31, 47, 50, 60, 61]}
+{"N": 25, "family": "interval", "s": 6, "ratio": 1.2, "secs": 0.0, "witness": [8, 9, 12, 18, 20, 25]}
+{"N": 25, "family": "two_intervals_gap6", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [6, 8, 11, 20, 24, 30, 31]}
+{"N": 25, "family": "two_intervals_gap12", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [8, 12, 25, 26, 32, 34, 37]}
+{"N": 25, "family": "two_intervals_gap50", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [8, 12, 63, 64, 70, 72, 75]}
+{"N": 25, "family": "two_intervals_gap250", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [8, 12, 263, 264, 270, 272, 275]}
+{"N": 25, "family": "three_intervals_gap_len", "s": 8, "ratio": 1.6, "secs": 0.0, "witness": [4, 7, 8, 17, 22, 33, 39, 41]}
+{"N": 25, "family": "AP1_then_AP2", "s": 8, "ratio": 1.6, "secs": 0.0, "witness": [1, 2, 7, 11, 14, 22, 36, 38]}
+{"N": 25, "family": "AP2_U_AP3", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [10, 12, 20, 27, 32, 33, 36]}
+{"N": 25, "family": "grid_5x5", "s": 8, "ratio": 1.6, "secs": 0.0, "witness": [3, 4, 10, 21, 30, 34, 42, 44]}
+{"N": 25, "family": "squares", "s": 16, "ratio": 3.2, "secs": 0.01, "witness": [16, 25, 36, 49, 64, 100, 144, 169, 225, 256, 324, 441, 484, 529, 576, 625]}
+{"N": 25, "family": "random_density0.80_#0", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [5, 6, 12, 16, 25, 28, 30]}
+{"N": 25, "family": "random_density0.80_#1", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [5, 6, 12, 16, 25, 28, 30]}
+{"N": 25, "family": "random_density0.80_#2", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [6, 7, 17, 22, 25, 29, 31]}
+{"N": 25, "family": "random_density0.67_#0", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [10, 11, 15, 25, 27, 33, 36]}
+{"N": 25, "family": "random_density0.67_#1", "s": 7, "ratio": 1.4, "secs": 0.0, "witness": [11, 13, 17, 20, 25, 35, 36]}
+{"N": 25, "family": "random_density0.67_#2", "s": 8, "ratio": 1.6, "secs": 0.0, "witness": [3, 4, 7, 12, 18, 25, 35, 37]}
+{"N": 25, "family": "random_density0.50_#0", "s": 8, "ratio": 1.6, "secs": 0.0, "witness": [13, 14, 21, 25, 31, 45, 47, 50]}
+{"N": 25, "family": "random_density0.50_#1", "s": 8, "ratio": 1.6, "secs": 0.0, "witness": [12, 13, 16, 23, 28, 41, 47, 49]}
+{"N": 25, "family": "random_density0.50_#2", "s": 8, "ratio": 1.6, "secs": 0.0, "witness": [10, 12, 20, 21, 26, 41, 44, 48]}
+{"N": 25, "family": "random_density0.25_#0", "s": 11, "ratio": 2.2, "secs": 0.01, "witness": [1, 8, 10, 14, 34, 51, 52, 79, 82, 87, 98]}
+{"N": 25, "family": "random_density0.25_#1", "s": 10, "ratio": 2.0, "secs": 0.01, "witness": [19, 21, 22, 27, 40, 47, 62, 85, 95, 99]}
+{"N": 25, "family": "random_density0.25_#2", "s": 10, "ratio": 2.0, "secs": 0.0, "witness": [11, 15, 16, 28, 59, 66, 69, 75, 77, 96]}
+{"N": 36, "family": "interval", "s": 8, "ratio": 1.3333333333333333, "secs": 0.01, "witness": [2, 3, 6, 11, 17, 24, 34, 36]}
+{"N": 36, "family": "two_intervals_gap9", "s": 8, "ratio": 1.3333333333333333, "secs": 0.02, "witness": [10, 11, 18, 30, 32, 35, 41, 45]}
+{"N": 36, "family": "two_intervals_gap18", "s": 9, "ratio": 1.5, "secs": 0.01, "witness": [2, 3, 9, 18, 37, 40, 42, 50, 54]}
+{"N": 36, "family": "two_intervals_gap72", "s": 9, "ratio": 1.5, "secs": 0.01, "witness": [2, 3, 9, 18, 91, 94, 96, 104, 108]}
+{"N": 36, "family": "two_intervals_gap360", "s": 9, "ratio": 1.5, "secs": 0.01, "witness": [2, 3, 9, 18, 379, 382, 384, 392, 396]}
+{"N": 36, "family": "three_intervals_gap_len", "s": 9, "ratio": 1.5, "secs": 0.01, "witness": [9, 12, 25, 26, 34, 49, 53, 55, 60]}
+{"N": 36, "family": "AP1_then_AP2", "s": 9, "ratio": 1.5, "secs": 0.01, "witness": [3, 4, 9, 17, 20, 24, 42, 52, 54]}
+{"N": 36, "family": "AP2_U_AP3", "s": 9, "ratio": 1.5, "secs": 0.01, "witness": [3, 4, 8, 15, 30, 32, 38, 48, 51]}
+{"N": 36, "family": "grid_6x6", "s": 9, "ratio": 1.5, "secs": 0.02, "witness": [5, 12, 13, 17, 27, 36, 52, 63, 65]}
+{"N": 36, "family": "grid_2x18", "s": 9, "ratio": 1.5, "secs": 0.02, "witness": [1, 4, 8, 13, 21, 32, 53, 68, 69]}
+{"N": 36, "family": "squares", "s": 20, "ratio": 3.3333333333333335, "secs": 0.76, "witness": [49, 64, 81, 100, 121, 144, 196, 225, 256, 324, 361, 484, 529, 729, 784, 900, 961, 1156, 1225, 1296]}
+{"N": 36, "family": "random_density0.80_#0", "s": 8, "ratio": 1.3333333333333333, "secs": 0.01, "witness": [9, 11, 12, 19, 25, 36, 40, 45]}
+{"N": 36, "family": "random_density0.80_#1", "s": 8, "ratio": 1.3333333333333333, "secs": 0.02, "witness": [9, 11, 16, 24, 35, 41, 44, 45]}
+{"N": 36, "family": "random_density0.80_#2", "s": 8, "ratio": 1.3333333333333333, "secs": 0.01, "witness": [10, 11, 18, 30, 32, 35, 41, 45]}
+{"N": 36, "family": "random_density0.67_#0", "s": 9, "ratio": 1.5, "secs": 0.01, "witness": [6, 8, 17, 24, 27, 39, 47, 52, 53]}
+{"N": 36, "family": "random_density0.67_#1", "s": 9, "ratio": 1.5, "secs": 0.01, "witness": [7, 9, 12, 20, 24, 38, 47, 48, 54]}
+{"N": 36, "family": "random_density0.67_#2", "s": 9, "ratio": 1.5, "secs": 0.02, "witness": [5, 7, 8, 15, 21, 33, 38, 42, 53]}
+{"N": 36, "family": "random_density0.50_#0", "s": 10, "ratio": 1.6666666666666667, "secs": 0.02, "witness": [9, 10, 16, 18, 38, 42, 54, 59, 69, 72]}
+{"N": 36, "family": "random_density0.50_#1", "s": 10, "ratio": 1.6666666666666667, "secs": 0.01, "witness": [3, 6, 8, 18, 27, 31, 47, 58, 64, 65]}
+{"N": 36, "family": "random_density0.50_#2", "s": 10, "ratio": 1.6666666666666667, "secs": 0.02, "witness": [5, 15, 23, 32, 37, 48, 60, 61, 63, 67]}
+{"N": 36, "family": "random_density0.25_#0", "s": 13, "ratio": 2.1666666666666665, "secs": 0.08, "witness": [11, 20, 21, 45, 47, 58, 75, 80, 121, 124, 128, 136, 142]}
+{"N": 36, "family": "random_density0.25_#1", "s": 13, "ratio": 2.1666666666666665, "secs": 0.03, "witness": [3, 5, 6, 22, 52, 76, 80, 88, 102, 109, 115, 120, 140]}
+{"N": 36, "family": "random_density0.25_#2", "s": 13, "ratio": 2.1666666666666665, "secs": 0.04, "witness": [3, 8, 12, 14, 41, 65, 73, 80, 93, 96, 114, 115, 140]}
+{"N": 49, "family": "interval", "s": 9, "ratio": 1.2857142857142858, "secs": 0.05, "witness": [5, 6, 10, 17, 30, 32, 40, 46, 49]}
+{"N": 49, "family": "two_intervals_gap12", "s": 10, "ratio": 1.4285714285714286, "secs": 0.13, "witness": [2, 5, 9, 21, 38, 39, 48, 53, 59, 61]}
+{"N": 49, "family": "two_intervals_gap24", "s": 10, "ratio": 1.4285714285714286, "secs": 0.11, "witness": [7, 11, 18, 24, 49, 50, 58, 68, 70, 73]}
+{"N": 49, "family": "two_intervals_gap98", "s": 10, "ratio": 1.4285714285714286, "secs": 0.11, "witness": [7, 11, 18, 24, 123, 124, 132, 142, 144, 147]}
+{"N": 49, "family": "two_intervals_gap490", "s": 10, "ratio": 1.4285714285714286, "secs": 0.11, "witness": [7, 11, 18, 24, 515, 516, 524, 534, 536, 539]}
+{"N": 49, "family": "three_intervals_gap_len", "s": 10, "ratio": 1.4285714285714286, "secs": 0.19, "witness": [13, 14, 16, 34, 40, 48, 65, 70, 77, 81]}
+{"N": 49, "family": "AP1_then_AP2", "s": 10, "ratio": 1.4285714285714286, "secs": 0.06, "witness": [9, 10, 14, 17, 23, 34, 46, 56, 72, 74]}
+{"N": 49, "family": "AP2_U_AP3", "s": 10, "ratio": 1.4285714285714286, "secs": 0.14, "witness": [12, 14, 18, 26, 27, 46, 51, 62, 69, 72]}
+{"N": 49, "family": "grid_7x7", "s": 11, "ratio": 1.5714285714285714, "secs": 0.16, "witness": [4, 6, 14, 19, 28, 44, 56, 62, 85, 88, 89]}
+{"N": 49, "family": "squares", "s": null, "ratio": null, "secs": 60.06, "witness": null}
+{"N": 49, "family": "random_density0.80_#0", "s": 10, "ratio": 1.4285714285714286, "secs": 0.1, "witness": [6, 7, 12, 16, 29, 32, 40, 47, 59, 61]}
+{"N": 49, "family": "random_density0.80_#1", "s": 10, "ratio": 1.4285714285714286, "secs": 0.07, "witness": [1, 4, 9, 13, 27, 37, 38, 44, 57, 59]}
+{"N": 49, "family": "random_density0.80_#2", "s": 10, "ratio": 1.4285714285714286, "secs": 0.09, "witness": [6, 8, 20, 27, 35, 38, 51, 55, 60, 61]}
+{"N": 49, "family": "random_density0.67_#0", "s": 10, "ratio": 1.4285714285714286, "secs": 0.29, "witness": [13, 15, 21, 28, 31, 40, 51, 68, 72, 73]}
+{"N": 49, "family": "random_density0.67_#1", "s": 10, "ratio": 1.4285714285714286, "secs": 0.21, "witness": [11, 12, 17, 19, 29, 45, 48, 59, 68, 72]}
+{"N": 49, "family": "random_density0.67_#2", "s": 10, "ratio": 1.4285714285714286, "secs": 0.29, "witness": [13, 16, 23, 34, 39, 58, 59, 67, 71, 73]}
+{"N": 49, "family": "random_density0.50_#0", "s": 11, "ratio": 1.5714285714285714, "secs": 0.5, "witness": [12, 13, 16, 18, 33, 43, 56, 65, 72, 84, 98]}
+{"N": 49, "family": "random_density0.50_#1", "s": 11, "ratio": 1.5714285714285714, "secs": 0.45, "witness": [13, 16, 23, 39, 53, 61, 73, 86, 88, 92, 97]}
+{"N": 49, "family": "random_density0.50_#2", "s": 11, "ratio": 1.5714285714285714, "secs": 0.46, "witness": [20, 22, 30, 36, 49, 60, 72, 75, 92, 93, 97]}
+{"N": 49, "family": "random_density0.25_#0", "s": 14, "ratio": 2.0, "secs": 4.97, "witness": [20, 23, 29, 50, 57, 68, 92, 100, 125, 138, 174, 179, 189, 191]}
+{"N": 49, "family": "random_density0.25_#1", "s": 15, "ratio": 2.142857142857143, "secs": 1.56, "witness": [6, 17, 18, 35, 44, 59, 63, 96, 118, 132, 167, 180, 183, 188, 190]}
+{"N": 49, "family": "random_density0.25_#2", "s": 15, "ratio": 2.142857142857143, "secs": 3.02, "witness": [4, 5, 17, 28, 32, 42, 72, 78, 113, 129, 162, 171, 188, 191, 193]}
+{"N": 64, "family": "interval", "s": 10, "ratio": 1.25, "secs": 0.72, "witness": [9, 10, 15, 19, 32, 35, 43, 50, 62, 64]}
+{"N": 64, "family": "two_intervals_gap16", "s": 11, "ratio": 1.375, "secs": 1.57, "witness": [8, 11, 22, 24, 28, 49, 56, 61, 71, 79, 80]}
+{"N": 64, "family": "two_intervals_gap32", "s": 11, "ratio": 1.375, "secs": 3.03, "witness": [12, 15, 26, 28, 32, 65, 66, 74, 84, 89, 96]}
+{"N": 64, "family": "two_intervals_gap128", "s": 11, "ratio": 1.375, "secs": 3.22, "witness": [12, 15, 26, 28, 32, 161, 162, 170, 180, 185, 192]}
+{"N": 64, "family": "two_intervals_gap640", "s": 11, "ratio": 1.375, "secs": 3.1, "witness": [12, 15, 26, 28, 32, 673, 674, 682, 692, 697, 704]}
+{"N": 64, "family": "three_intervals_gap_len", "s": 12, "ratio": 1.5, "secs": 2.64, "witness": [4, 8, 11, 21, 44, 60, 62, 86, 91, 97, 105, 106]}
+{"N": 64, "family": "AP1_then_AP2", "s": 11, "ratio": 1.375, "secs": 1.95, "witness": [11, 12, 18, 23, 31, 48, 52, 70, 80, 94, 96]}
+{"N": 64, "family": "AP2_U_AP3", "s": 12, "ratio": 1.5, "secs": 3.68, "witness": [0, 2, 12, 16, 27, 34, 51, 64, 84, 87, 92, 93]}
+{"N": 64, "family": "grid_8x8", "s": 12, "ratio": 1.5, "secs": 6.21, "witness": [7, 16, 19, 32, 38, 55, 82, 84, 102, 112, 116, 117]}
+{"N": 64, "family": "grid_2x32", "s": 11, "ratio": 1.375, "secs": 4.83, "witness": [13, 16, 20, 25, 48, 61, 81, 100, 108, 124, 125]}
+{"N": 64, "family": "squares", "s": null, "ratio": null, "secs": 60.06, "witness": null}
+{"N": 64, "family": "random_density0.80_#0", "s": 11, "ratio": 1.375, "secs": 1.22, "witness": [6, 8, 11, 15, 30, 38, 51, 63, 69, 79, 80]}
+{"N": 64, "family": "random_density0.80_#1", "s": 11, "ratio": 1.375, "secs": 1.44, "witness": [7, 8, 16, 26, 31, 38, 59, 63, 65, 76, 79]}
+{"N": 64, "family": "random_density0.80_#2", "s": 11, "ratio": 1.375, "secs": 0.98, "witness": [8, 9, 17, 27, 32, 39, 60, 64, 66, 77, 80]}
+{"N": 64, "family": "random_density0.67_#0", "s": 12, "ratio": 1.5, "secs": 2.96, "witness": [4, 16, 22, 26, 45, 58, 65, 66, 82, 91, 93, 96]}
+{"N": 64, "family": "random_density0.67_#1", "s": 12, "ratio": 1.5, "secs": 1.05, "witness": [11, 13, 17, 35, 40, 51, 54, 66, 79, 86, 87, 96]}
+{"N": 64, "family": "random_density0.67_#2", "s": 11, "ratio": 1.375, "secs": 2.82, "witness": [19, 20, 23, 34, 47, 56, 63, 68, 86, 88, 94]}
+{"N": 64, "family": "random_density0.50_#0", "s": 13, "ratio": 1.625, "secs": 4.16, "witness": [10, 11, 18, 30, 61, 64, 82, 87, 96, 109, 120, 124, 126]}
+{"N": 64, "family": "random_density0.50_#1", "s": 13, "ratio": 1.625, "secs": 11.63, "witness": [1, 6, 9, 16, 30, 32, 72, 73, 84, 90, 109, 118, 122]}
+{"N": 64, "family": "random_density0.50_#2", "s": 13, "ratio": 1.625, "secs": 6.33, "witness": [4, 10, 21, 25, 39, 55, 65, 92, 93, 112, 115, 117, 124]}
+{"N": 64, "family": "random_density0.25_#0", "s": 16, "ratio": 2.0, "secs": 45.82, "witness": [29, 37, 42, 56, 99, 101, 133, 172, 181, 182, 212, 228, 232, 235, 250, 256]}
+{"N": 64, "family": "random_density0.25_#1", "s": null, "ratio": null, "secs": 60.06, "witness": null}
+{"N": 64, "family": "random_density0.25_#2", "s": 16, "ratio": 2.0, "secs": 52.38, "witness": [32, 33, 48, 50, 70, 76, 115, 123, 128, 155, 179, 215, 225, 229, 236, 248]}
+{"N": 81, "family": "interval", "s": 11, "ratio": 1.2222222222222223, "secs": 8.39, "witness": [9, 10, 13, 22, 37, 42, 56, 63, 73, 79, 81]}
+{"N": 81, "family": "two_intervals_gap20", "s": 12, "ratio": 1.3333333333333333, "secs": 32.45, "witness": [11, 18, 24, 34, 39, 63, 64, 66, 75, 83, 97, 101]}
+{"N": 81, "family": "two_intervals_gap40", "s": 12, "ratio": 1.3333333333333333, "secs": 48.16, "witness": [15, 18, 30, 40, 81, 82, 86, 95, 102, 113, 119, 121]}
+{"N": 81, "family": "two_intervals_gap162", "s": 12, "ratio": 1.3333333333333333, "secs": 34.63, "witness": [15, 18, 30, 40, 203, 204, 208, 217, 224, 235, 241, 243]}
+{"N": 81, "family": "two_intervals_gap810", "s": 12, "ratio": 1.3333333333333333, "secs": 43.0, "witness": [15, 18, 30, 40, 851, 852, 856, 865, 872, 883, 889, 891]}
+{"N": 81, "family": "three_intervals_gap_len", "s": 13, "ratio": 1.4444444444444444, "secs": 32.19, "witness": [11, 12, 17, 24, 55, 57, 72, 81, 109, 113, 123, 131, 134]}
+{"N": 81, "family": "AP1_then_AP2", "s": 12, "ratio": 1.3333333333333333, "secs": 37.96, "witness": [16, 17, 26, 31, 39, 42, 60, 80, 92, 116, 120, 122]}
+{"N": 81, "family": "AP2_U_AP3", "s": 13, "ratio": 1.4444444444444444, "secs": 46.93, "witness": [4, 6, 14, 20, 21, 40, 52, 63, 87, 92, 96, 114, 117]}
+{"N": 81, "family": "grid_9x9", "s": null, "ratio": null, "secs": 60.06, "witness": null}
+{"N": 81, "family": "squares", "s": null, "ratio": null, "secs": 60.07, "witness": null}
+{"N": 81, "family": "random_density0.80_#0", "s": 12, "ratio": 1.3333333333333333, "secs": 27.24, "witness": [9, 13, 27, 35, 44, 46, 47, 71, 76, 86, 92, 99]}
+{"N": 81, "family": "random_density0.80_#1", "s": 12, "ratio": 1.3333333333333333, "secs": 26.13, "witness": [11, 18, 24, 34, 39, 63, 64, 66, 75, 83, 97, 101]}
+{"N": 81, "family": "random_density0.80_#2", "s": 12, "ratio": 1.3333333333333333, "secs": 26.89, "witness": [13, 15, 19, 37, 42, 53, 56, 68, 81, 88, 89, 98]}
