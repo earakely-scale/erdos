@@ -1,0 +1,8 @@
+k=1 independently checked, sets containing 0=1
+k=2 independently checked, sets containing 0=4
+k=3 independently checked, sets containing 0=18
+k=4 independently checked, sets containing 0=56
+k=5 independently checked, sets containing 0=110
+k=6 independently checked, sets containing 0=0
+All logged witnesses verified.
+k=26, m=653, p=15671, trace polynomial modulo p^2=3525975
