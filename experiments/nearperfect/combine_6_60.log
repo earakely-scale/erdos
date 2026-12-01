@@ -1,0 +1,56 @@
+k=6 n=33 EXCLUDED | g=1:T1(w=3,u=3,p=2,v=1) g=3:T2(w=11) g=11:T1(w=3,u=3,p=2,v=1)
+k=7 n=45 open_g=1,5 | g=1:OPEN g=3:T2(w=9) g=5:OPEN g=9:T2(w=9) g=15:T2(w=9)
+k=8 n=59 EXCLUDED | g=1:T1(w=59,u=59,p=353,v=1)
+k=9 n=75 EXCLUDED | g=1:T1(w=25,u=25,p=449,v=1) g=3:T1(w=3,u=1,p=2,v=1) g=5:T1(w=5,u=1,p=2,v=1) g=15:T1(w=3,u=1,p=2,v=1) g=25:T1(w=5,u=1,p=2,v=1)
+k=10 n=93 open_g=3 | g=1:T1(w=3,u=3,p=2,v=1) g=3:OPEN g=31:T1(w=3,u=3,p=2,v=1)
+k=11 n=113 open_g=1 | g=1:OPEN
+k=12 n=135 open_g=1,3,5,9,15,27,45 | g=1:OPEN g=3:OPEN g=5:OPEN g=9:OPEN g=15:OPEN g=27:OPEN g=45:OPEN
+k=13 n=159 EXCLUDED | g=1:T1(w=159,u=159,p=953,v=1) g=3:T1(w=3,u=1,p=2,v=1) g=53:T1(w=53,u=1,p=2,v=1)
+k=14 n=185 open_g=1,5 | g=1:OPEN g=5:OPEN g=37:T1(w=37,u=1,p=11,v=1)
+k=15 n=213 EXCLUDED | g=1:T1(w=3,u=3,p=5,v=1) g=3:T1(w=71,u=71,p=283,v=1) g=71:T1(w=3,u=3,p=5,v=1)
+k=16 n=243 open_g=3,9,27,81 | g=1:T2(w=9) g=3:OPEN g=9:OPEN g=27:OPEN g=81:OPEN
+k=17 n=275 EXCLUDED | g=1:T1(w=55,u=55,p=1759,v=1) g=5:T1(w=5,u=1,p=2,v=1) g=11:T1(w=11,u=1,p=2,v=1) g=25:T1(w=5,u=1,p=2,v=1) g=55:T1(w=5,u=1,p=2,v=1)
+k=18 n=309 EXCLUDED | g=1:T1(w=3,u=3,p=2,v=1) g=3:T1(w=3,u=1,p=5,v=1) g=103:T1(w=3,u=3,p=2,v=1)
+k=19 n=345 open_g=1,3,5,15,23,69,115 | g=1:OPEN g=3:OPEN g=5:OPEN g=15:OPEN g=23:OPEN g=69:OPEN g=115:OPEN
+k=20 n=383 open_g=1 | g=1:OPEN
+k=21 n=423 open_g=47 | g=1:T1(w=141,u=141,p=3947,v=1) g=3:T1(w=3,u=1,p=2,v=1) g=9:T1(w=3,u=1,p=2,v=1) g=47:OPEN g=141:T1(w=3,u=1,p=2,v=1)
+k=22 n=465 open_g=93 | g=1:T1(w=3,u=3,p=2,v=1) g=3:T1(w=155,u=155,p=1549,v=1) g=5:T1(w=3,u=3,p=2,v=1) g=15:T1(w=5,u=1,p=19,v=1) g=31:T1(w=3,u=3,p=2,v=1) g=93:OPEN g=155:T1(w=3,u=3,p=2,v=1)
+k=23 n=509 open_g=1 | g=1:OPEN
+k=24 n=555 EXCLUDED | g=1:T1(w=3,u=3,p=2,v=3) g=3:T1(w=5,u=5,p=19,v=1) g=5:T1(w=3,u=3,p=2,v=3) g=15:T1(w=5,u=1,p=3,v=1) g=37:T1(w=3,u=3,p=2,v=3) g=111:T1(w=5,u=5,p=19,v=1) g=185:T1(w=3,u=3,p=2,v=3)
+k=25 n=603 EXCLUDED | g=1:T1(w=9,u=9,p=17,v=1) g=3:T1(w=3,u=1,p=2,v=1) g=9:T1(w=3,u=1,p=2,v=1) g=67:T1(w=9,u=9,p=17,v=1) g=201:T1(w=3,u=1,p=2,v=1)
+k=26 n=653 EXCLUDED | g=1:T1(w=653,u=653,p=15671,v=1)
+k=27 n=705 open_g=47 | g=1:T1(w=141,u=141,p=281,v=1) g=3:T1(w=3,u=1,p=2,v=3) g=5:T1(w=5,u=1,p=2,v=3) g=15:T1(w=3,u=1,p=2,v=3) g=47:OPEN g=141:T1(w=3,u=1,p=2,v=3) g=235:T1(w=5,u=1,p=2,v=3)
+k=28 n=759 open_g=1,3,11,23,33,69,253 | g=1:OPEN g=3:OPEN g=11:OPEN g=23:OPEN g=33:OPEN g=69:OPEN g=253:OPEN
+k=29 n=815 open_g=1 | g=1:OPEN g=5:T1(w=5,u=1,p=2,v=1) g=163:T1(w=163,u=1,p=2,v=1)
+k=30 n=873 open_g=9 | g=1:T1(w=3,u=3,p=2,v=1) g=3:T1(w=9,u=3,p=2,v=1) g=9:OPEN g=97:T1(w=3,u=3,p=2,v=1) g=291:T1(w=9,u=3,p=2,v=1)
+k=31 n=933 open_g=1,3,311 | g=1:OPEN g=3:OPEN g=311:OPEN
+k=32 n=995 open_g=199 | g=1:T1(w=199,u=199,p=33829,v=1) g=5:T1(w=5,u=1,p=29,v=1) g=199:OPEN
+k=33 n=1059 EXCLUDED | g=1:T1(w=3,u=3,p=11,v=1) g=3:T1(w=3,u=1,p=2,v=1) g=353:T1(w=3,u=3,p=11,v=1)
+k=34 n=1125 EXCLUDED | g=1:T1(w=3,u=3,p=2,v=1) g=3:T1(w=5,u=5,p=19,v=1) g=5:T1(w=3,u=3,p=2,v=1) g=9:T1(w=5,u=5,p=19,v=1) g=15:T1(w=9,u=3,p=2,v=1) g=25:T1(w=3,u=3,p=2,v=1) g=45:T1(w=25,u=5,p=19,v=1) g=75:T1(w=9,u=3,p=2,v=1) g=125:T1(w=3,u=3,p=2,v=1) g=225:T1(w=125,u=5,p=19,v=1) g=375:T1(w=9,u=3,p=2,v=1)
+k=35 n=1193 open_g=1 | g=1:OPEN
+k=36 n=1263 open_g=1,421 | g=1:OPEN g=3:T1(w=3,u=1,p=11,v=1) g=421:OPEN
+k=37 n=1335 EXCLUDED | g=1:T1(w=89,u=89,p=24029,v=1) g=3:T1(w=3,u=1,p=2,v=1) g=5:T1(w=5,u=1,p=2,v=1) g=15:T1(w=3,u=1,p=2,v=1) g=89:T1(w=89,u=1,p=17,v=1) g=267:T1(w=3,u=1,p=2,v=1) g=445:T1(w=5,u=1,p=2,v=1)
+k=38 n=1409 open_g=1 | g=1:OPEN
+k=39 n=1485 open_g=1,3,5,9,11,15,27,33,45,55,99,135,165,297,495 | g=1:OPEN g=3:OPEN g=5:OPEN g=9:OPEN g=11:OPEN g=15:OPEN g=27:OPEN g=33:OPEN g=45:OPEN g=55:OPEN g=99:OPEN g=135:OPEN g=165:OPEN g=297:OPEN g=495:OPEN
+k=40 n=1563 open_g=3 | g=1:T1(w=3,u=3,p=2,v=3) g=3:OPEN g=521:T1(w=3,u=3,p=2,v=3)
+k=41 n=1643 open_g=31 | g=1:T1(w=31,u=31,p=61,v=1) g=31:OPEN g=53:T1(w=31,u=31,p=61,v=1)
+k=42 n=1725 open_g=69 | g=1:T1(w=3,u=3,p=2,v=1) g=3:T1(w=115,u=115,p=229,v=1) g=5:T1(w=3,u=3,p=2,v=1) g=15:T1(w=5,u=1,p=3,v=1) g=23:T1(w=3,u=3,p=2,v=1) g=25:T1(w=3,u=3,p=2,v=1) g=69:OPEN g=75:T1(w=5,u=1,p=3,v=1) g=115:T1(w=3,u=3,p=2,v=1) g=345:T1(w=5,u=1,p=3,v=1) g=575:T1(w=3,u=3,p=2,v=1)
+k=43 n=1809 EXCLUDED | g=1:T1(w=67,u=67,p=170447,v=1) g=3:T1(w=3,u=1,p=2,v=3) g=9:T1(w=3,u=1,p=2,v=3) g=27:T1(w=3,u=1,p=2,v=3) g=67:T1(w=67,u=1,p=2,v=3) g=201:T1(w=3,u=1,p=2,v=3) g=603:T1(w=3,u=1,p=2,v=3)
+k=44 n=1895 open_g=1,5,379 | g=1:OPEN g=5:OPEN g=379:OPEN
+k=45 n=1983 EXCLUDED | g=1:T1(w=3,u=3,p=5,v=1) g=3:T1(w=3,u=1,p=2,v=1) g=661:T1(w=3,u=3,p=5,v=1)
+k=46 n=2073 EXCLUDED | g=1:T1(w=3,u=3,p=2,v=1) g=3:T1(w=691,u=691,p=1381,v=1) g=691:T1(w=3,u=3,p=2,v=1)
+k=47 n=2165 open_g=1,5 | g=1:OPEN g=5:OPEN g=433:T1(w=433,u=1,p=11,v=1)
+k=48 n=2259 EXCLUDED | g=1:T1(w=9,u=9,p=17,v=1) g=3:T1(w=3,u=1,p=5,v=1) g=9:T1(w=3,u=1,p=5,v=1) g=251:T1(w=9,u=9,p=17,v=1) g=753:T1(w=3,u=1,p=5,v=1)
+k=49 n=2355 EXCLUDED | g=1:T1(w=157,u=157,p=313,v=1) g=3:T1(w=3,u=1,p=2,v=1) g=5:T1(w=5,u=1,p=2,v=1) g=15:T1(w=3,u=1,p=2,v=1) g=157:T1(w=157,u=1,p=2,v=1) g=471:T1(w=3,u=1,p=2,v=1) g=785:T1(w=5,u=1,p=2,v=1)
+k=50 n=2453 open_g=1,11,223 | g=1:OPEN g=11:OPEN g=223:OPEN
+k=51 n=2553 open_g=3,69 | g=1:T1(w=3,u=3,p=17,v=1) g=3:OPEN g=23:T1(w=3,u=3,p=17,v=1) g=37:T1(w=3,u=3,p=17,v=1) g=69:OPEN g=111:T1(w=37,u=1,p=3,v=1) g=851:T1(w=3,u=3,p=17,v=1)
+k=52 n=2655 open_g=1,3,5,9,15,45,59,177,295,531,885 | g=1:OPEN g=3:OPEN g=5:OPEN g=9:OPEN g=15:OPEN g=45:OPEN g=59:OPEN g=177:OPEN g=295:OPEN g=531:OPEN g=885:OPEN
+k=53 n=2759 open_g=1,31,89 | g=1:OPEN g=31:OPEN g=89:OPEN
+k=54 n=2865 EXCLUDED | g=1:T1(w=3,u=3,p=2,v=1) g=3:T1(w=3,u=1,p=17,v=1) g=5:T1(w=3,u=3,p=2,v=1) g=15:T1(w=3,u=1,p=17,v=1) g=191:T1(w=3,u=3,p=2,v=1) g=573:T1(w=3,u=1,p=17,v=1) g=955:T1(w=3,u=3,p=2,v=1)
+k=55 n=2973 open_g=3 | g=1:T1(w=3,u=3,p=5,v=1) g=3:OPEN g=991:T1(w=3,u=3,p=5,v=1)
+k=56 n=3083 open_g=1 | g=1:OPEN
+k=57 n=3195 EXCLUDED | g=1:T1(w=9,u=9,p=233,v=1) g=3:T1(w=3,u=1,p=2,v=1) g=5:T1(w=5,u=1,p=2,v=1) g=9:T1(w=3,u=1,p=2,v=1) g=15:T1(w=3,u=1,p=2,v=1) g=45:T1(w=3,u=1,p=2,v=1) g=71:T1(w=9,u=9,p=233,v=1) g=213:T1(w=3,u=1,p=2,v=1) g=355:T1(w=5,u=1,p=2,v=1) g=639:T1(w=3,u=1,p=2,v=1) g=1065:T1(w=3,u=1,p=2,v=1)
+k=58 n=3309 EXCLUDED | g=1:T1(w=3,u=3,p=2,v=1) g=3:T1(w=3,u=1,p=5,v=1) g=1103:T1(w=3,u=3,p=2,v=1)
+k=59 n=3425 EXCLUDED | g=1:T1(w=25,u=25,p=599,v=1) g=5:T1(w=5,u=1,p=2,v=3) g=25:T1(w=5,u=1,p=2,v=3) g=137:T1(w=25,u=25,p=599,v=1) g=685:T1(w=5,u=1,p=2,v=3)
+k=60 n=3543 open_g=3 | g=1:T1(w=3,u=3,p=5,v=1) g=3:OPEN g=1181:T1(w=3,u=3,p=5,v=1)
+# excluded 22 of 55 values of k in [6,60] (wmax=25, node budget 100000 per projection search)

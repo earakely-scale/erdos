@@ -1,0 +1,7 @@
+k=13 n=159 d=1 nodes=452106482 anchored_sets=0
+k=13 n=159 d=3 nodes=417590360 anchored_sets=0
+k=13 n=159 d=53 nodes=393189851 anchored_sets=0
+
+real	13m49.939s
+user	4m15.756s
+sys	0m1.258s

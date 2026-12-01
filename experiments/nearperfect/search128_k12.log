@@ -1,0 +1,11 @@
+k=12 n=135 d=1 nodes=54902270 anchored_sets=0
+k=12 n=135 d=3 nodes=50223984 anchored_sets=0
+k=12 n=135 d=5 nodes=50832855 anchored_sets=0
+k=12 n=135 d=9 nodes=50111039 anchored_sets=0
+k=12 n=135 d=15 nodes=49819516 anchored_sets=0
+k=12 n=135 d=27 nodes=49945906 anchored_sets=0
+k=12 n=135 d=45 nodes=46961819 anchored_sets=0
+
+real	0m50.988s
+user	0m50.174s
+sys	0m0.054s
