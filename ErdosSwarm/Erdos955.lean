@@ -1,10 +1,12 @@
 import FormalConjectures.ErdosProblems.«955»
+import Mathlib.Analysis.PSeries
 
 /-!
 # Proper divisor sums for Erdős problem 955
 
 A composite natural number has a proper divisor at least as large as its square root.
 Together with the divisor `1`, this bounds the composite preimages of bounded sets.
+Counting multiples bounds the tail of the normalized proper-divisor sum.
 -/
 
 namespace ErdosSwarm.Erdos955
@@ -84,5 +86,81 @@ theorem preimage_subset_primes_union_Iic {A : Set ℕ} {M : ℕ} (hA : A ⊆ Set
 theorem preimage_subset_primes_union_Iic_sq {A : Set ℕ} {M : ℕ} (hM : 0 < M)
     (hA : A ⊆ Set.Iic M) : {n | s n ∈ A} ⊆ {n | n.Prime} ∪ Set.Iic (M ^ 2) := by
   simpa only [max_eq_right (Nat.one_le_pow 2 M hM)] using preimage_subset_primes_union_Iic hA
+
+open Finset
+
+private theorem sigma_div_eq_sum_inv {n : ℕ} (hn : 0 < n) :
+    (σ 1 n : ℝ) / n = ∑ d ∈ n.divisors, (d : ℝ)⁻¹ := by
+  rw [ArithmeticFunction.sigma_one_apply, Nat.cast_sum, sum_div,
+    ← Nat.sum_div_divisors n (fun d => (d : ℝ) / n)]
+  apply sum_congr rfl
+  intro d hd
+  have hn0 : (n : ℝ) ≠ 0 := by positivity
+  have hd0 : (d : ℝ) ≠ 0 := by exact_mod_cast (Nat.pos_of_mem_divisors hd).ne'
+  rw [Nat.cast_div (Nat.dvd_of_mem_divisors hd) hd0]
+  field_simp
+
+private theorem sum_inv_sq_le_two (X : ℕ) :
+    ∑ d ∈ Ioc 0 X, (d : ℝ)⁻¹ ^ 2 ≤ 2 := by
+  have hinterval : Ioc 0 X = Ioo 0 (X + 1) := by
+    ext d
+    simp
+  simpa [hinterval, inv_pow] using (sum_Ioo_inv_sq_le (α := ℝ) 0 (X + 1))
+
+private theorem sum_sigma_div_le (X : ℕ) :
+    ∑ n ∈ Ioc 0 X, (σ 1 n : ℝ) / n ≤ 2 * X := by
+  calc
+    _ = ∑ n ∈ Ioc 0 X, ∑ d ∈ Ioc 0 X, if d ∣ n then (d : ℝ)⁻¹ else 0 := by
+      apply sum_congr rfl
+      intro n hn
+      obtain ⟨hn0, hnX⟩ := mem_Ioc.mp hn
+      rw [sigma_div_eq_sum_inv hn0, ← sum_filter]
+      congr 1
+      ext d
+      simp only [Nat.mem_divisors, mem_filter, mem_Ioc]
+      exact ⟨fun ⟨hd, _⟩ => ⟨⟨Nat.pos_of_mem_divisors
+        (Nat.mem_divisors.mpr ⟨hd, hn0.ne'⟩), (Nat.le_of_dvd hn0 hd).trans hnX⟩, hd⟩,
+        fun ⟨_, hd⟩ => ⟨hd, hn0.ne'⟩⟩
+    _ = ∑ d ∈ Ioc 0 X, (↑(X / d : ℕ) : ℝ) * (d : ℝ)⁻¹ := by
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro d _
+      rw [← sum_filter, sum_const, nsmul_eq_mul, Nat.Ioc_filter_dvd_card_eq_div]
+    _ ≤ ∑ d ∈ Ioc 0 X, (X : ℝ) * (d : ℝ)⁻¹ ^ 2 := by
+      apply sum_le_sum
+      intro d hd
+      have hd0 : 0 < (d : ℝ) := by exact_mod_cast (mem_Ioc.mp hd).1
+      have hquot : (↑(X / d : ℕ) : ℝ) ≤ (X : ℝ) / d := by
+        apply (le_div_iff₀ hd0).2
+        exact_mod_cast Nat.div_mul_le_self X d
+      calc
+        _ ≤ (X : ℝ) / d * (d : ℝ)⁻¹ :=
+          mul_le_mul_of_nonneg_right hquot (inv_nonneg.mpr hd0.le)
+        _ = _ := by ring
+    _ ≤ 2 * X := by
+      rw [← mul_sum, mul_comm (2 : ℝ)]
+      exact mul_le_mul_of_nonneg_left
+        (sum_inv_sq_le_two X) (by positivity)
+
+/-- At most `2 * X / C` integers in `(0, X]` have proper-divisor sum exceeding `C * n`. -/
+theorem card_tail_le (X : ℕ) {C : ℝ} (hC : 0 < C) :
+    (↑((Ioc 0 X).filter (fun n => C * n < (s n : ℝ))).card : ℝ) ≤
+      2 * X / C := by
+  classical
+  let tail := (Ioc 0 X).filter (fun n => C * n < (s n : ℝ))
+  change (tail.card : ℝ) ≤ _
+  apply (le_div_iff₀ hC).2
+  calc
+    _ = ∑ _ ∈ tail, C := by rw [sum_const, nsmul_eq_mul]
+    _ ≤ ∑ n ∈ tail, (σ 1 n : ℝ) / n := by
+      apply sum_le_sum
+      intro n hn
+      obtain ⟨hnI, htail⟩ := mem_filter.mp hn
+      have hn0 : 0 < (n : ℝ) := by exact_mod_cast (mem_Ioc.mp hnI).1
+      apply (le_div_iff₀ hn0).2
+      exact htail.le.trans (by exact_mod_cast Nat.sub_le (σ 1 n) n)
+    _ ≤ ∑ n ∈ Ioc 0 X, (σ 1 n : ℝ) / n :=
+      sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => by positivity)
+    _ ≤ 2 * X := sum_sigma_div_le X
 
 end ErdosSwarm.Erdos955
