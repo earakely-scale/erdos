@@ -74,6 +74,7 @@ import ErdosSwarm.Erdos69ScaleLimits
 import ErdosSwarm.Erdos69Scales
 import ErdosSwarm.Erdos69SurvivingTail
 import ErdosSwarm.Erdos69Truncation
+import ErdosSwarm.Erdos955
 import ErdosSwarm.Results
 
 /-!
