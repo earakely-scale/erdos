@@ -14,6 +14,7 @@ import ErdosSwarm.Erdos252
 import ErdosSwarm.Statements.Erdos62
 import ErdosSwarm.Statements.Erdos117
 import ErdosSwarm.Statements.Erdos84
+import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos5
 import ErdosSwarm.Results

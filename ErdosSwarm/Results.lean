@@ -6,6 +6,7 @@ import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
+import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
 
@@ -46,6 +47,9 @@ theorem erdos_945_variants_equivalence : type_of% @Erdos945.erdos_945.variants.e
 
 theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
   ErdosSwarm.Erdos1055.exists_prime_of_class
+
+theorem erdos_1088_f_isLeast : type_of% @Erdos1088.f_isLeast :=
+  ErdosSwarm.Erdos1088.f_isLeast
 
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
