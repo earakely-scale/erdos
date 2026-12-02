@@ -98,6 +98,28 @@ theorem h_succ_le (N : ℕ) : h (N + 1) ≤ h N + 1 := by
 theorem one_le_h (N : ℕ) (hN : 1 ≤ N) : 1 ≤ h N := by
   simpa only [h_one] using h_mono hN
 
+/-- The collision `1 + 3 = 2 + 2` prevents all three points from lying in a Sidon set. -/
+theorem h_three : h 3 = 2 := by
+  apply le_antisymm
+  · by_contra! hlarge
+    obtain ⟨F, hF, hS, hc⟩ := exists_eq_h 3
+    have hfull : F = Finset.Icc 1 3 :=
+      Finset.eq_of_subset_of_card_le hF (by rw [Nat.card_Icc, hc]; exact hlarge)
+    subst F
+    have hcollision := hS 1 (by decide) 2 (by decide) 3 (by decide) 2 (by decide) rfl
+    norm_num at hcollision
+  · simpa only [h_two] using h_mono (show 2 ≤ 3 by decide)
+
+/-- The Sidon set `{1, 2, 4}` attains the one-point extension bound at four. -/
+theorem h_four : h 4 = 3 := by
+  apply le_antisymm
+  · simpa only [h_three] using h_succ_le 3
+  · have hS : IsSidon (({1, 2, 4} : Finset ℕ) : Set ℕ) := by
+      simp only [IsSidon, Finset.mem_coe]
+      decide
+    have hF : ({1, 2, 4} : Finset ℕ) ⊆ Finset.Icc 1 4 := by decide
+    simpa using card_le_h hS hF
+
 theorem h_le_two_sqrt (N : ℕ) : (h N : ℝ) ≤ 2 * Real.sqrt N := by
   obtain ⟨F, hF, hS, hc⟩ := exists_eq_h N
   have hsq := ErdosSwarm.Erdos329.sidon_card_sq hS (fun x hx => hF hx)
