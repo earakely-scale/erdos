@@ -32,16 +32,34 @@ theorem h_mono : Monotone h := by
   rw [← hc]
   exact card_le_h hS (hF.trans (Finset.Icc_subset_Icc_right hMN))
 
-/-- Enlarging the interval by one point raises `h` by at most one. -/
-theorem h_succ_le (N : ℕ) : h (N + 1) ≤ h N + 1 := by
-  obtain ⟨F, hF, hS, hcard⟩ := exists_eq_h (N + 1)
-  have hsub : F.erase (N + 1) ⊆ Finset.Icc 1 N := by
-    simpa only [Finset.Icc_erase_right, Finset.Ico_add_one_right_eq_Icc] using
-      Finset.erase_subset_erase (N + 1) hF
-  have hSidon : IsSidon (F.erase (N + 1) : Set ℕ) :=
-    Set.IsSidon.subset hS (Finset.erase_subset _ _)
-  rw [← hcard, ← tsub_le_iff_right]
-  exact Finset.pred_card_le_card_erase.trans (card_le_h hSidon hsub)
+/-- Splitting an interval into two consecutive intervals of lengths `N` and `M`
+gives subadditivity of the maximum Sidon subset size. -/
+theorem h_add_le (N M : ℕ) : h (N + M) ≤ h N + h M := by
+  obtain ⟨F, hF, hS, hcard⟩ := exists_eq_h (N + M)
+  have hleft : (F.filter (· ≤ N)).card ≤ h N := by
+    refine card_le_h (Set.IsSidon.subset hS (Finset.filter_subset _ _)) ?_
+    intro x hx
+    obtain ⟨hxF, hxN⟩ := Finset.mem_filter.mp hx
+    exact Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp (hF hxF)).1, hxN⟩
+  let B := (Finset.Icc 1 M).filter fun x => N + x ∈ F
+  have hright : B.card ≤ h M := by
+    refine card_le_h ?_ (Finset.filter_subset _ _)
+    have mem_add {x : ℕ} (hx : x ∈ B) : N + x ∈ F := (Finset.mem_filter.mp hx).2
+    intro a ha b hb c hc d hd hsum
+    simpa only [add_right_inj] using
+      hS _ (mem_add ha) _ (mem_add hb) _ (mem_add hc) _ (mem_add hd) (by omega)
+  have hmap : B.map (addLeftEmbedding N) = F.filter (fun x => ¬ x ≤ N) := by
+    calc
+      _ = ((Finset.Icc 1 M).map (addLeftEmbedding N)).filter (· ∈ F) :=
+        Finset.filter_map.symm
+      _ = _ := by
+        rw [Finset.map_add_left_Icc]
+        ext x
+        simp only [Finset.mem_filter, Finset.mem_Icc, not_le]
+        exact ⟨fun ⟨⟨hx, _⟩, hxF⟩ => ⟨hxF, hx⟩,
+          fun ⟨hxF, hx⟩ => ⟨⟨hx, (Finset.mem_Icc.mp (hF hxF)).2⟩, hxF⟩⟩
+  rw [← hcard, ← Finset.card_filter_add_card_filter_not (· ≤ N), ← hmap, Finset.card_map]
+  exact Nat.add_le_add hleft hright
 
 theorem h_zero : h 0 = 0 := by
   obtain ⟨F, hF, _, hc⟩ := exists_eq_h 0
@@ -71,6 +89,10 @@ theorem h_one : h 1 = 1 := by
   · have hS : IsSidon (({1} : Finset ℕ) : Set ℕ) := by simp [IsSidon]
     have hF : ({1} : Finset ℕ) ⊆ Finset.Icc 1 1 := by simp
     simpa using card_le_h hS hF
+
+/-- Enlarging the interval by one point raises `h` by at most one. -/
+theorem h_succ_le (N : ℕ) : h (N + 1) ≤ h N + 1 := by
+  simpa only [h_one] using h_add_le N 1
 
 /-- For positive `N`, the largest Sidon subset of `[1, N]` has at least one element. -/
 theorem one_le_h (N : ℕ) (hN : 1 ≤ N) : 1 ≤ h N := by
