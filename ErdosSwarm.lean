@@ -24,6 +24,7 @@ import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Lower
+import ErdosSwarm.Erdos5Normalization
 import ErdosSwarm.Erdos5Freq
 import ErdosSwarm.Erdos5Limit
 import ErdosSwarm.Erdos5Asym
