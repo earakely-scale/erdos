@@ -24,6 +24,18 @@ theorem primeGap_pos (n : ℕ) : 0 < primeGap n := by
 theorem primeGap_zero : primeGap 0 = 1 := by
   simp [primeGap, Nat.nth_prime_zero_eq_two, Nat.nth_prime_one_eq_three]
 
+/-- The gap from the prime `3` to the next prime `5` is `2`. -/
+theorem primeGap_one : primeGap 1 = 2 := by
+  simp [primeGap]
+
+/-- The gap from the prime `5` to the next prime `7` is `2`. -/
+theorem primeGap_two : primeGap 2 = 2 := by
+  simp [primeGap]
+
+/-- The gap from the prime `7` to the next prime `11` is `4`. -/
+theorem primeGap_three : primeGap 3 = 4 := by
+  simp [primeGap]
+
 /-- Every gap after the first is even because both endpoint primes are odd. -/
 theorem primeGap_even {n : ℕ} (hn : 1 ≤ n) : Even (primeGap n) := by
   have nth_odd (k : ℕ) (hk : 0 < k) : Odd (Nat.nth Nat.Prime k) := by
