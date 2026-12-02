@@ -86,6 +86,7 @@ import ErdosSwarm.Erdos530Lift
 import ErdosSwarm.Erdos530Fibre
 import ErdosSwarm.Erdos530Interval
 import ErdosSwarm.Erdos530Chernoff
+import ErdosSwarm.Erdos530Gap.Kernel
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Uniform
 import ErdosSwarm.Erdos707
