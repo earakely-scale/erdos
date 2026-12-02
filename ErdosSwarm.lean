@@ -54,6 +54,7 @@ import ErdosSwarm.Erdos530Grid
 import ErdosSwarm.Erdos530
 import ErdosSwarm.Erdos530Real
 import ErdosSwarm.Erdos530Mono
+import ErdosSwarm.Erdos530Bertrand
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Uniform
 import ErdosSwarm.Erdos69
