@@ -139,4 +139,13 @@ theorem singer_of_relative_prime_intervals
     _ ≤ (_root_.Erdos30.h N : ℝ) := by
       exact_mod_cast (pred_prime_le_h_sq p hp).trans (h_mono hsq)
 
+/-- The largest Sidon subset of `[1, N]` has at least `Nat.sqrt (N / 2)` elements. -/
+theorem sqrt_div_two_le_h (N : ℕ) : Nat.sqrt (N / 2) ≤ _root_.Erdos30.h N := by
+  apply Nat.lt_succ_iff.mp
+  apply Nat.sqrt_lt.mpr
+  calc
+    N / 2 ≤ _root_.Erdos30.h N * (_root_.Erdos30.h N + 1) :=
+      Nat.div_le_of_le_mul (by simpa only [Nat.mul_assoc] using le_two_mul_h_mul_succ N)
+    _ < _ := Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self _) (Nat.succ_pos _)
+
 end ErdosSwarm.Erdos30
