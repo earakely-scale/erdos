@@ -3,6 +3,12 @@ import ErdosSwarm.Erdos530Mono
 /-!
 # An all-size Sidon subset bound from Bertrand's postulate
 
+Dohyun Park obtained the coefficient `6√7/49 = 6/(7√7)` with additive loss
+`4` in Theorem 2 of *Sidon subsets of finite real sets*
+(https://doi.org/10.5281/zenodo.24528338, `paper/main.tex`) and formalized it
+in Lean (`StrongBertrand.lean` and `Peak.lean`). The bound here gives the
+smaller additive loss `64/49` for Formal Conjectures' `ell` on real sets.
+
 For a prime near `x * √N`, the leading coefficient in `ell_ge_prime` is
 `1 / (2 * x) - 1 / (8 * x^3)`. On the Bertrand interval `[a, 2*a]`, the best
 guarantee from this leading term is obtained at `a = √7/4`. The two endpoints

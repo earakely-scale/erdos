@@ -15,6 +15,16 @@ probability is also checked on examples in exact arithmetic.
 
 This is twice the Bailleul–Riblet constant.
 
+### All-size Bertrand bound
+
+Dohyun Park previously proved `H(n) ≥ ⌈(6/(7√7))√n − 4⌉` in Theorem 2
+of *Sidon subsets of finite real sets* (`paper/main.tex`) and formalized the
+coefficient `6/(7√7) = 6√7/49` in Lean (`StrongBertrand.lean` and `Peak.lean`).
+The theorem `ell_ge_bertrand` in `ErdosSwarm/Erdos530Bertrand.lean` gives
+the smaller additive loss `64/49` for Formal Conjectures’ `ell` on real sets.
+[Park’s archive](https://doi.org/10.5281/zenodo.24528338),
+[Theorem 2](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/blob/main/paper/main.tex#L50-L55).
+
 ## Where their argument loses
 
 Their map is x_a = a·m·θ. A pair a ≠ a′ "collides" when both lie in B = {a : {x_a} < 1/2}
