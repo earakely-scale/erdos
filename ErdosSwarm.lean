@@ -50,6 +50,7 @@ import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Sidon
 import ErdosSwarm.SidonCounting
+import ErdosSwarm.WeakSidon
 import ErdosSwarm.Erdos39
 import ErdosSwarm.Erdos530ZModCount
 import ErdosSwarm.Erdos530Label
