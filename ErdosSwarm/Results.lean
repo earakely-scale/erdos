@@ -81,6 +81,14 @@ theorem erdos_30_erdos_turan : type_of% @Erdos30.erdos_30.variants.erdos_turan :
   filter_upwards [Filter.eventually_ge_atTop 1] with N hN
   exact ErdosSwarm.Erdos30.h_le_sqrt_add_two_mul N hN
 
+/-- Lindström's upper bound for the largest Sidon subset of `[1, N]`, for every `N`. -/
+theorem erdos_30_lindstrom : type_of% @Erdos30.erdos_30.variants.lindstrom := by
+  intro N
+  obtain rfl | hN := Nat.eq_zero_or_pos N
+  · norm_num [ErdosSwarm.Erdos30.h_zero]
+  · obtain ⟨A, hA, hS, hcard⟩ := ErdosSwarm.Erdos30.exists_eq_h N
+    simpa only [hcard] using ErdosSwarm.Erdos30.card_le_sqrt_add_quarter_of_pos hN hA hS
+
 /-- The Balogh–Füredi–Roy bound follows from the Hou–Zhao three-entry certificate
 (arXiv:2607.01169). -/
 theorem erdos_30_balogh_furedi_roy : type_of% @Erdos30.erdos_30.variants.balogh_furedi_roy :=
