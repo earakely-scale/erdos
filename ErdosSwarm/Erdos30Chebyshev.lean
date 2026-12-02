@@ -98,4 +98,14 @@ theorem chebyshevLogRatio_le_psi (n : ℕ) :
   have h : (weight (30 * n / d) : ℝ) ≤ 1 := by exact_mod_cast (weight_bounds _).2
   simpa only [mul_one] using mul_le_mul_of_nonneg_left h (vonMangoldt_nonneg (n := d))
 
+/-- The logarithm of Chebyshev's factorial ratio is nonnegative at every scale. -/
+theorem chebyshevLogRatio_nonneg (n : ℕ) : 0 ≤ chebyshevLogRatio n := by
+  have h : 5 * (n : ℝ) ≤ 30 * (n : ℝ) :=
+    mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg n)
+  exact (sub_nonneg.mpr (Chebyshev.psi_mono h)).trans (psi_sub_le_chebyshevLogRatio n)
+
+/-- At zero, all five factorials in Chebyshev's ratio equal one. -/
+@[simp] theorem chebyshevLogRatio_zero : chebyshevLogRatio 0 = 0 := by
+  simp [chebyshevLogRatio]
+
 end ErdosSwarm.Erdos30
