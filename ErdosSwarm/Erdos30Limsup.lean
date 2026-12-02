@@ -83,4 +83,26 @@ theorem limsup_h_div_sqrt :
     rw [hf, le_div_iff₀ hsqrt_pos]
     linarith
 
+/-- The Erdős–Turán upper bound makes Singer's lower bound equivalent to `h N ~ √N`. -/
+theorem singer_iff_isEquivalent_sqrt :
+    (type_of% @_root_.Erdos30.erdos_30.variants.singer) ↔
+      (type_of% @_root_.Erdos30.erdos_30.variants.isEquivalent_sqrt) := by
+  rw [Asymptotics.IsEquivalent, Asymptotics.isLittleO_iff]
+  simp only [Pi.sub_apply, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), abs_le]
+  constructor
+  · intro hsinger ε hε
+    have hdecay : Tendsto (fun N : ℕ => (N : ℝ) ^ (-(4⁻¹ : ℝ))) atTop (nhds 0) :=
+      (tendsto_rpow_neg_atTop (by norm_num)).comp tendsto_natCast_atTop_atTop
+    filter_upwards [hsinger ε hε, eventually_ge_atTop 1,
+      hdecay.eventually_le_const (half_pos hε)] with N hlower hN hsmall
+    have hsqrt : 0 < Real.sqrt N := Real.sqrt_pos.mpr (by exact_mod_cast hN)
+    have hupper : (h N : ℝ) / Real.sqrt N ≤ 1 + ε :=
+      (h_div_sqrt_le N hN).trans (by linarith only [hsmall])
+    constructor
+    · linarith only [hlower]
+    · linarith only [(div_le_iff₀ hsqrt).mp hupper]
+  · intro hequiv ε hε
+    filter_upwards [hequiv hε] with N hbound
+    linarith only [hbound.1]
+
 end ErdosSwarm.Erdos30
