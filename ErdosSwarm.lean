@@ -23,6 +23,7 @@ import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos20
 import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos28
+import ErdosSwarm.Erdos28Tail
 import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Lower
 import ErdosSwarm.Erdos5Normalization
