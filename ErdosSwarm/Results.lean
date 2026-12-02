@@ -19,6 +19,9 @@ import ErdosSwarm.Erdos627Lower
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos69Irrationality
+import ErdosSwarm.Singer
+import ErdosSwarm.Erdos707
+import FormalConjectures.ErdosProblems.«707»
 
 /-!
 # Results
@@ -134,5 +137,14 @@ theorem erdos_588_variants_trivial_upper : type_of% @Erdos588.erdos_588.variants
 /-- Irrationality of the binary series of distinct prime-factor counts. -/
 theorem erdos_69_main : type_of% @Erdos69.erdos_69 :=
   ErdosSwarm.Erdos69.omega_series_irrational
+
+/-- Singer's classical perfect difference sets, the textbook construction in Erdős #707. -/
+theorem erdos_707_singer_construction : type_of% @Erdos707.erdos_707.variants.singer_construction := by
+  intro q hq
+  obtain ⟨S, hcard, hSidon⟩ := ErdosSwarm.Erdos30.exists_singer_sidon q hq
+  have hcount : S.card * (S.card - 1) = (q ^ 2 + q + 1) - 1 := by
+    simp only [hcard, Nat.add_sub_cancel, Nat.add_mul, one_mul, sq]
+  obtain ⟨hperfect, hsize⟩ := ErdosSwarm.Erdos707.isPerfectDifferenceSet_of_sidon_card_eq S hSidon hcount
+  exact ⟨_, hperfect, hsize.trans hcard⟩
 
 end ErdosSwarm.Results

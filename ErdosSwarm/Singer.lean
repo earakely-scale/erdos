@@ -1,5 +1,6 @@
 import FormalConjecturesForMathlib.Combinatorics.Basic
-import Mathlib.FieldTheory.Finite.GaloisField
+import Mathlib.Algebra.IsPrimePow
+import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.FieldTheory.PrimitiveElement
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
@@ -11,8 +12,9 @@ groups is cyclic of order `q² + q + 1`. The projective line spanned by `1` and 
 primitive element supplies `q + 1` Sidon points. We represent its points by the
 monic polynomials `1` and `X - a` and compare their products before evaluation.
 
-This is Singer's 1938 construction, also used in the Singer covering lemma of
-Bailleul and Riblet (arXiv:2605.03181).
+Taking the cubic extension of the field with `q` elements gives the construction for
+every prime power `q`. This is Singer's 1938 construction, also used in the Singer
+covering lemma of Bailleul and Riblet (arXiv:2605.03181).
 -/
 
 namespace ErdosSwarm.Erdos30
@@ -137,5 +139,24 @@ theorem exists_singer_sidon_of_finrank_three (F E : Type*) [Field F] [Field E]
     obtain ⟨c, _, rfl⟩ := mem_image.mp hz
     obtain ⟨d, _, rfl⟩ := mem_image.mp hw
     rcases hpair a c b d h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp
+
+/-- For every prime power `q`, Singer's construction gives a cyclic Sidon set of size
+`q + 1` modulo `q^2 + q + 1`. -/
+theorem exists_singer_sidon (q : ℕ) (hq : IsPrimePow q) :
+    ∃ S : Finset (ZMod (q ^ 2 + q + 1)),
+      S.card = q + 1 ∧ IsSidon (S : Set (ZMod (q ^ 2 + q + 1))) := by
+  obtain ⟨p, r, hp, hr, rfl⟩ := (isPrimePow_nat_iff q).mp hq
+  let : Fact p.Prime := ⟨hp⟩
+  let F := GaloisField p r
+  have hF : Nat.card F = p ^ r := GaloisField.card p r hr.ne'
+  rw [← hF]
+  exact exists_singer_sidon_of_finrank_three F
+    (FiniteField.Extension F p 3) (FiniteField.finrank_extension F p 3)
+
+example : ∃ S : Finset (ZMod 7), S.card = 3 ∧ IsSidon (S : Set (ZMod 7)) :=
+  exists_singer_sidon 2 (by decide)
+
+example : ∃ S : Finset (ZMod 21), S.card = 5 ∧ IsSidon (S : Set (ZMod 21)) :=
+  exists_singer_sidon 4 (by decide)
 
 end ErdosSwarm.Erdos30
