@@ -3,14 +3,13 @@ import ErdosSwarm.Erdos30SingerIntervals
 /-!
 # Erdős #30: a prime-power interval of ratio `r` gives the lower coefficient `√r`
 
-Both results here are **conditional**. They assume, for one fixed `r > 0`, that every
-sufficiently large real `x` has a prime power `q` with `r * x ≤ q ≤ x`. That hypothesis is
-an assumption about the distribution of prime powers: it is not proved in this repository.
+For one fixed `r > 0`, assume that every sufficiently large real `x` has a prime
+power `q` with `r * x ≤ q ≤ x`.
 
 Under it, the finite Singer alternative `q + 1 ≤ h N ∨ N ≤ q * h N`, applied at
 `x = √N / √r`, gives `√r * √N ≤ h N` for all large `N`, with no additive error, and hence
-`√r ≤ liminf h(N) / √N`. Neither statement is an upstream Formal Conjectures result, so
-nothing here belongs in `Results.lean`.
+`√r ≤ liminf h(N) / √N`. If the interval hypothesis holds for every `0 < r < R`
+with `R > 0`, taking the limit from the left gives the lower bound `√R`.
 -/
 
 namespace ErdosSwarm.Erdos30
@@ -60,5 +59,15 @@ theorem sqrt_le_liminf_h_div_sqrt_of_primePow_intervals (r : ℝ) (hr : 0 < r)
   filter_upwards [eventually_sqrt_mul_sqrt_le_h_of_primePow_intervals r hr hpp,
     eventually_gt_atTop 0] with N hN hpos
   exact (le_div_iff₀ (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hpos))).mpr hN
+
+/-- If prime powers eventually occur in `[r * x, x]` for each `0 < r < R`, then
+`√R ≤ liminf h(N) / √N`. The threshold for `x` may depend on `r`. -/
+theorem sqrt_le_liminf_h_div_sqrt_of_primePow_intervals_lt {R : ℝ} (hR : 0 < R)
+    (hpp : ∀ r : ℝ, 0 < r → r < R →
+      ∀ᶠ x : ℝ in atTop, ∃ q : ℕ, IsPrimePow q ∧ r * x ≤ (q : ℝ) ∧ (q : ℝ) ≤ x) :
+    Real.sqrt R ≤ liminf (fun N : ℕ => (h N : ℝ) / Real.sqrt N) atTop := by
+  apply le_of_tendsto (Real.continuous_sqrt.continuousWithinAt (s := Set.Iio R) (x := R))
+  filter_upwards [Ioo_mem_nhdsLT hR] with r hr
+  exact sqrt_le_liminf_h_div_sqrt_of_primePow_intervals r hr.1 (hpp r hr.1 hr.2)
 
 end ErdosSwarm.Erdos30
