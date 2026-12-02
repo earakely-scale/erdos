@@ -6,7 +6,8 @@ import Mathlib.NumberTheory.Chebyshev
 
 The logarithm of `(30n)! n! / ((15n)! (10n)! (6n)!)` counts the von Mangoldt
 weight of a subset of the integers up to `30n`. This subset includes every
-integer in `(5n, 30n]`. The bounds give a finite input to the prime-power
+integer in `(5n, 30n]`. At the scale `210n`, it also includes `(21n, 30n]`.
+The bounds give a finite input to the prime-power
 interval argument for the Sidon lower bound.
 -/
 
@@ -68,26 +69,63 @@ private theorem chebyshevLogRatio_eq_sum (n : ℕ) :
     show 30 * n / 5 = 6 * n by omega]
   ring
 
+private theorem psi_sub_eq_sum_Ioc {a b : ℕ} (hab : a ≤ b) :
+    Chebyshev.psi (b : ℝ) - Chebyshev.psi (a : ℝ) = ∑ d ∈ Ioc a b, Λ d := by
+  simp only [Chebyshev.psi, Nat.floor_natCast]
+  rw [← sum_Ioc_consecutive (fun d => Λ d) (Nat.zero_le _) hab, add_sub_cancel_left]
+
+private theorem sum_le_chebyshevLogRatio {n : ℕ} {s : Finset ℕ}
+    (hs : s ⊆ Ioc 0 (30 * n)) (hw : ∀ d ∈ s, weight (30 * n / d) = 1) :
+    ∑ d ∈ s, Λ d ≤ chebyshevLogRatio n := by
+  rw [chebyshevLogRatio_eq_sum]
+  calc
+    _ = ∑ d ∈ s, Λ d * (weight (30 * n / d) : ℝ) := by
+      exact sum_congr rfl fun d hd => by simp [hw d hd]
+    _ ≤ _ := by
+      refine sum_le_sum_of_subset_of_nonneg hs fun d _ _ => ?_
+      exact mul_nonneg vonMangoldt_nonneg (by exact_mod_cast (weight_bounds (30 * n / d)).1)
+
+private theorem weight_eq_one_of_mem_top {n d : ℕ} (hd : d ∈ Ioc (5 * n) (30 * n)) :
+    weight (30 * n / d) = 1 := by
+  obtain ⟨hsmall, hlarge⟩ := mem_Ioc.mp hd
+  have hdpos : 0 < d := by omega
+  exact weight_eq_one (Nat.div_pos hlarge hdpos) ((Nat.div_lt_iff_lt_mul hdpos).mpr (by omega))
+
 /-- All von Mangoldt weight in `(5n, 30n]` occurs in the log factorial ratio. -/
 theorem psi_sub_le_chebyshevLogRatio (n : ℕ) :
     Chebyshev.psi (30 * (n : ℝ)) - Chebyshev.psi (5 * (n : ℝ)) ≤ chebyshevLogRatio n := by
-  have hle : 5 * n ≤ 30 * n := by omega
-  calc
-    _ = ∑ d ∈ Ioc (5 * n) (30 * n), Λ d := by
-      norm_cast
-      simp only [Chebyshev.psi, Nat.floor_natCast]
-      rw [← sum_Ioc_consecutive (fun d => Λ d) (Nat.zero_le _) hle, add_sub_cancel_left]
-    _ = ∑ d ∈ Ioc (5 * n) (30 * n), Λ d * (weight (30 * n / d) : ℝ) := by
-      refine sum_congr rfl fun d hd => ?_
-      obtain ⟨hsmall, hlarge⟩ := mem_Ioc.mp hd
+  norm_cast
+  rw [psi_sub_eq_sum_Ioc (show 5 * n ≤ 30 * n by omega)]
+  exact sum_le_chebyshevLogRatio (Ioc_subset_Ioc_left (Nat.zero_le _))
+    fun _ hd => weight_eq_one_of_mem_top hd
+
+open Chebyshev in
+/-- At scale `210n`, both `(35n, 210n]` and `(21n, 30n]` contribute their full von Mangoldt
+weight. On the second interval the integer quotient is `7`, `8`, or `9`. -/
+theorem psi_sub_add_psi_sub_le_chebyshevLogRatio (n : ℕ) :
+    ψ (210 * (n : ℝ)) - ψ (35 * (n : ℝ)) + (ψ (30 * (n : ℝ)) - ψ (21 * (n : ℝ))) ≤
+      chebyshevLogRatio (7 * n) := by
+  have hdis : Disjoint (Ioc (35 * n) (210 * n)) (Ioc (21 * n) (30 * n)) := by
+    refine disjoint_left.mpr fun d hd₁ hd₂ => ?_
+    obtain ⟨h₁, -⟩ := mem_Ioc.mp hd₁
+    obtain ⟨-, h₂⟩ := mem_Ioc.mp hd₂
+    omega
+  norm_cast
+  rw [psi_sub_eq_sum_Ioc (show 35 * n ≤ 210 * n by omega),
+    psi_sub_eq_sum_Ioc (show 21 * n ≤ 30 * n by omega), ← sum_union hdis]
+  apply sum_le_chebyshevLogRatio
+  · intro d hd
+    rcases mem_union.mp hd with h | h <;> obtain ⟨hl, hu⟩ := mem_Ioc.mp h <;>
+      exact mem_Ioc.mpr ⟨by omega, by omega⟩
+  · intro d hd
+    rcases mem_union.mp hd with h | h
+    · apply weight_eq_one_of_mem_top
+      simpa only [← Nat.mul_assoc] using h
+    · obtain ⟨hl, hu⟩ := mem_Ioc.mp h
       have hdpos : 0 < d := by omega
-      have hpos := Nat.div_pos hlarge hdpos
-      have hlt : 30 * n / d < 6 := (Nat.div_lt_iff_lt_mul hdpos).mpr (by omega)
-      simp [weight_eq_one hpos hlt]
-    _ ≤ ∑ d ∈ Ioc 0 (30 * n), Λ d * (weight (30 * n / d) : ℝ) := by
-      refine sum_le_sum_of_subset_of_nonneg (Ioc_subset_Ioc_left (Nat.zero_le _)) fun d _ _ => ?_
-      exact mul_nonneg vonMangoldt_nonneg (by exact_mod_cast (weight_bounds (30 * n / d)).1)
-    _ = _ := (chebyshevLogRatio_eq_sum n).symm
+      have h₇ : 7 ≤ 30 * (7 * n) / d := (Nat.le_div_iff_mul_le hdpos).mpr (by omega)
+      have h₁₀ : 30 * (7 * n) / d < 10 := (Nat.div_lt_iff_lt_mul hdpos).mpr (by omega)
+      exact (show ∀ k : Fin 10, 7 ≤ k.val → weight k.val = 1 by decide) ⟨_, h₁₀⟩ h₇
 
 /-- Each von Mangoldt weight up to `30n` occurs at most once in the log factorial ratio. -/
 theorem chebyshevLogRatio_le_psi (n : ℕ) :
