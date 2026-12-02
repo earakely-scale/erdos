@@ -1,0 +1,4 @@
+100 46 FAIL R=100 s=46 at t in [49.99993896484375, 50.0]
+100 47 R= 100 s=  47 ok: 65 cells, min squared margin 7.596 at t~0.0000, g*=19.6400, E0=2.915e-03
+79 47 R=  79 s=  47 ok: 45 cells, min squared margin 2.878 at t~0.2500, g*=20.0182, E0=2.920e-03
+25/2 2300 R=25/2 s=2300 ok: 55 cells, min squared margin 741.599 at t~6.2461, g*=866.1435, E0=1.307e

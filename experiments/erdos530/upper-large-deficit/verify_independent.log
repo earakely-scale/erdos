@@ -1,0 +1,48 @@
+R= 100 s=  48 ok: 55 cells, min squared margin 1.166 at t~2.0000, g*=19.6400, E0=2.903e-03
+R=  80 s=  50 ok: 46 cells, min squared margin 0.383 at t~1.0000, g*=19.3700, E0=2.864e-03
+R=  79 s=  49 ok: 42 cells, min squared margin 29.363 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  78 s=  49 ok: 41 cells, min squared margin 30.076 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  77 s=  49 ok: 41 cells, min squared margin 30.817 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  76 s=  49 ok: 40 cells, min squared margin 31.593 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  75 s=  49 ok: 40 cells, min squared margin 32.411 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  74 s=  49 ok: 39 cells, min squared margin 33.284 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  73 s=  49 ok: 39 cells, min squared margin 34.223 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  72 s=  49 ok: 38 cells, min squared margin 35.241 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  71 s=  49 ok: 38 cells, min squared margin 36.355 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  70 s=  49 ok: 37 cells, min squared margin 37.580 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  69 s=  49 ok: 37 cells, min squared margin 38.936 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  68 s=  49 ok: 36 cells, min squared margin 40.441 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  67 s=  49 ok: 36 cells, min squared margin 42.118 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  66 s=  49 ok: 35 cells, min squared margin 43.989 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  65 s=  49 ok: 35 cells, min squared margin 46.078 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  64 s=  49 ok: 34 cells, min squared margin 48.407 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  63 s=  49 ok: 34 cells, min squared margin 51.001 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  62 s=  49 ok: 33 cells, min squared margin 53.884 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  61 s=  49 ok: 33 cells, min squared margin 57.082 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  60 s=  49 ok: 32 cells, min squared margin 60.619 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  59 s=  49 ok: 32 cells, min squared margin 64.520 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  58 s=  49 ok: 31 cells, min squared margin 68.813 at t~1.0000, g*=20.0182, E0=2.899e-03
+R=  57 s=  49 ok: 30 cells, min squared margin 2.754 at t~0.0000, g*=20.0182, E0=2.899e-03
+R=  56 s=  49 ok: 29 cells, min squared margin 7.229 at t~0.0000, g*=20.0182, E0=2.899e-03
+R=  55 s=  49 ok: 29 cells, min squared margin 12.161 at t~0.0000, g*=20.0182, E0=2.899e-03
+R=  54 s=  49 ok: 28 cells, min squared margin 17.609 at t~0.0000, g*=20.0182, E0=2.899e-03
+R=  53 s=  49 ok: 32 cells, min squared margin 21.637 at t~0.2500, g*=20.7182, E0=3.056e-03
+R=  52 s=  49 ok: 31 cells, min squared margin 29.915 at t~0.2500, g*=20.7182, E0=3.056e-03
+R=  51 s=  49 ok: 31 cells, min squared margin 39.160 at t~0.2500, g*=20.7182, E0=3.056e-03
+R=  50 s=  49 ok: 28 cells, min squared margin 0.160 at t~0.0000, g*=20.7182, E0=3.056e-03
+R=  45 s=  51 ok: 24 cells, min squared margin 7.725 at t~0.0000, g*=20.2909, E0=3.016e-03
+R=  40 s=  55 ok: 21 cells, min squared margin 139.493 at t~0.0000, g*=21.1409, E0=3.141e-03
+R=  32 s=  62 ok: 16 cells, min squared margin 5.932 at t~0.0000, g*=23.4333, E0=3.482e-03
+R=  25 s=  70 ok: 15 cells, min squared margin 68.565 at t~0.0000, g*=23.8750, E0=3.582e-03
+R=  20 s= 105 ok: 18 cells, min squared margin 212.422 at t~9.7500, g*=37.3053, E0=5.670e-03
+R=  18 s= 145 ok: 20 cells, min squared margin 18.737 at t~3.0000, g*=47.8250, E0=7.246e-03
+R=  16 s= 250 ok: 25 cells, min squared margin 439.707 at t~7.8750, g*=83.5952, E0=1.250e-02
+R=  15 s= 280 ok: 21 cells, min squared margin 332.350 at t~7.0000, g*=97.0000, E0=1.469e-02
+R=  14 s= 600 ok: 20 cells, min squared margin 748.361 at t~5.5000, g*=225.0973, E0=3.352e-02
+R=  13 s= 720 ok: 30 cells, min squared margin 1027.202 at t~0.1250, g*=254.9219, E0=3.825e-02
+R=25/2 s=2400 ok: 42 cells, min squared margin 1594.321 at t~6.2188, g*=866.1435, E0=1.296e-01
+uniform K through tau=1/100: 96 = 96.000
+uniform K through tau=1/50: 100 = 100.000
+uniform K through tau=1/25: 896/5 = 179.200
+uniform K through tau=1/25/2: 4992 = 4992.000
+rows checked: 43 failures: 0
