@@ -1,0 +1,112 @@
+Part A: constants
+  (71/50)^2 - 2.012                                              0.0044
+  (3) upper bound                                                0.1888139361
+  (3) without 1/(1-tau), approx                                  0.1887938331
+  (4) lower bound                                                0.4622800373
+  1000*beta*a/(a^2-beta)                                         3572.164948
+  sup of p^3 over admissible (tau, M), approx                    0.003286117068
+  explicit container exponent constant 4*(3240000/499)^(1/3)     74.62336225
+  4000*119/256 - B0                                              3.125
+  2^8000*12000*delta*2^6                                         0.732421875
+Part B: true floors (tau, bits of M, V/(L^2 tau) bound, (3) rhs, (4) lhs)
+  tau=0.000999001  bits(M)=74      2.009980  0.188790  0.462317
+  tau=0.000999001  bits(M)=74      2.009980  0.188790  0.462317
+  tau=0.000999001  bits(M)=75      2.009558  0.188790  0.462317
+  tau=0.000999001  bits(M)=94      2.008982  0.188790  0.462317
+  tau=0.000666667  bits(M)=76      2.010319  0.188783  0.462649
+  tau=0.000666667  bits(M)=76      2.010319  0.188783  0.462649
+  tau=0.000666667  bits(M)=78      2.009897  0.188783  0.462649
+  tau=0.000666667  bits(M)=96      2.009321  0.188783  0.462649
+  tau=0.0001       bits(M)=87      2.010898  0.188772  0.463216
+  tau=0.0001       bits(M)=87      2.010898  0.188772  0.463216
+  tau=0.0001       bits(M)=88      2.010475  0.188772  0.463216
+  tau=0.0001       bits(M)=107     2.009899  0.188772  0.463216
+  tau=1e-09        bits(M)=153     2.011000  0.188770  0.463316
+  tau=1e-09        bits(M)=153     2.011000  0.188770  0.463316
+  tau=1e-09        bits(M)=155     2.010577  0.188770  0.463316
+  tau=1e-09        bits(M)=173     2.010001  0.188770  0.463316
+  tau=0            bits(M)=32118   2.011000  0.188770  0.463316
+  tau=0            bits(M)=32118   2.011000  0.188770  0.463316
+  tau=0            bits(M)=32119   2.010577  0.188770  0.463316
+  tau=0            bits(M)=32137   2.010001  0.188770  0.463316
+Part C: identities and inequalities on explicit Sidon sets
+  Ruzsa p=31                           M=930 k=30 L=3 h=116
+      m/(h^2/M) 0.1966178400098405 bound 4.267813850194432
+      min over x of F_x - lower bound 16.957419290503807
+  Ruzsa p=31                           M=930 k=30 L=9 h=310
+      m/(h^2/M) 0.1432882414151925 bound 1.424448873599657
+      min over x of F_x - lower bound 15.993355536133691
+  Ruzsa p=31                           M=930 k=30 L=1 h=46
+      m/(h^2/M) 0.29619051532834717 bound 15.036888708164271
+      min over x of F_x - lower bound 20.028719576006615
+  Ruzsa p=31                           M=930 k=30 L=23 h=186
+      m/(h^2/M) 0.14654873395768298 bound 1.7797618999482492
+      min over x of F_x - lower bound 5.974145330769752
+  Ruzsa p=31 minus 3 random points     M=930 k=27 L=3 h=116
+      m/(h^2/M) 0.7048451658534586 bound 4.461412062641574
+      min over x of F_x - lower bound 16.32995081144214
+  Ruzsa p=31 minus 3 random points     M=930 k=27 L=9 h=310
+      m/(h^2/M) 0.3860353798126951 bound 1.5236524978083137
+      min over x of F_x - lower bound 15.427250077689147
+  Ruzsa p=31 minus 3 random points     M=930 k=27 L=1 h=46
+      m/(h^2/M) 1.1274348647982246 bound 15.052872264212487
+      min over x of F_x - lower bound 19.069034880901544
+  Ruzsa p=31 minus 3 random points     M=930 k=27 L=23 h=186
+      m/(h^2/M) 0.5041045207538444 bound 2.044255065329198
+      min over x of F_x - lower bound 6.120057156605109
+  Ruzsa p=47                           M=2162 k=46 L=7 h=270
+      m/(h^2/M) 0.5457998272621044 bound 3.345860870749577
+      min over x of F_x - lower bound 21.145955615639494
+  Ruzsa p=47                           M=2162 k=46 L=21 h=720
+      m/(h^2/M) 0.3467385813185871 bound 1.166006150597798
+      min over x of F_x - lower bound 19.312353912997747
+  Ruzsa p=47                           M=2162 k=46 L=1 h=108
+      m/(h^2/M) 1.0469218361022201 bound 14.255239434522457
+      min over x of F_x - lower bound 38.84075659906539
+  Ruzsa p=47                           M=2162 k=46 L=54 h=432
+      m/(h^2/M) 0.45279905744328863 bound 1.4108745217622571
+      min over x of F_x - lower bound 7.768409396356075
+  Ruzsa p=47 minus 3 random points     M=2162 k=43 L=7 h=270
+      m/(h^2/M) 1.0238277701569882 bound 3.5334914806999067
+      min over x of F_x - lower bound 20.464194460039845
+  Ruzsa p=47 minus 3 random points     M=2162 k=43 L=21 h=720
+      m/(h^2/M) 0.5053459522890946 bound 1.2308382638654485
+      min over x of F_x - lower bound 18.225399275365564
+  Ruzsa p=47 minus 3 random points     M=2162 k=43 L=1 h=108
+      m/(h^2/M) 2.196819590509577 bound 14.273432563450102
+      min over x of F_x - lower bound 37.616741579797
+  Ruzsa p=47 minus 3 random points     M=2162 k=43 L=54 h=432
+      m/(h^2/M) 0.7340788509595844 bound 1.5741940729125172
+      min over x of F_x - lower bound 7.301527424260811
+  Erdos-Turan p=23                     M=1058 k=23 L=3 h=132
+      m/(h^2/M) 2.708057677324206 bound 4.5853286593697575
+      min over x of F_x - lower bound 16.650956650072683
+  Erdos-Turan p=23                     M=1058 k=23 L=10 h=352
+      m/(h^2/M) 0.9264672649793388 bound 1.5036277978016162
+      min over x of F_x - lower bound 13.549043956516464
+  Erdos-Turan p=23                     M=1058 k=23 L=1 h=52
+      m/(h^2/M) 8.788575329995448 bound 14.688203763637473
+      min over x of F_x - lower bound 18.909005312173043
+  Erdos-Turan p=23                     M=1058 k=23 L=26 h=211
+      m/(h^2/M) 1.586110649524677 bound 2.0724316987946048
+      min over x of F_x - lower bound 4.259275060230415
+  Mian-Chowla greedy                   M=1500 k=31 L=5 h=187
+      m/(h^2/M) 0.6493910649355893 bound 4.1550579471988005
+      min over x of F_x - lower bound 17.902493427200756
+  Mian-Chowla greedy                   M=1500 k=31 L=15 h=500
+      m/(h^2/M) 0.530664 bound 1.4810426245563233
+      min over x of F_x - lower bound 16.799019905810404
+  Mian-Chowla greedy                   M=1500 k=31 L=1 h=75
+      m/(h^2/M) 0.544 bound 14.283583457810355
+      min over x of F_x - lower bound 26.50933435723615
+  Mian-Chowla greedy                   M=1500 k=31 L=37 h=300
+      m/(h^2/M) 0.6155555555555555 bound 2.123957240834196
+      min over x of F_x - lower bound 7.847135754087075
+Part D: sanity probe (no assertion): m/(h^2/M) for Ruzsa sets
+  p=211 M=44310 k=210 h=2215  m/(h^2/M)=0.2331
+  p=211 M=44310 k=210 h=8862  m/(h^2/M)=0.1611
+  p=211 M=44310 k=210 h=14770  m/(h^2/M)=0.1506
+  p=499 M=248502 k=498 h=12425  m/(h^2/M)=0.2366
+  p=499 M=248502 k=498 h=49700  m/(h^2/M)=0.1566
+  p=499 M=248502 k=498 h=82834  m/(h^2/M)=0.1549
+All independent checks passed.
