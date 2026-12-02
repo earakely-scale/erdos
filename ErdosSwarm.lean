@@ -48,6 +48,7 @@ import ErdosSwarm.Erdos30CyclicGap
 import ErdosSwarm.Erdos30RuzsaGap
 import ErdosSwarm.Erdos30SingerGap
 import ErdosSwarm.Erdos30SingerIntervals
+import ErdosSwarm.Erdos30PrimePowerIntervals
 import ErdosSwarm.Erdos30Windows
 import ErdosSwarm.Erdos30Energy
 import ErdosSwarm.Erdos30HZ
