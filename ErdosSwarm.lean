@@ -52,6 +52,7 @@ import ErdosSwarm.Erdos39
 import ErdosSwarm.Erdos530Label
 import ErdosSwarm.Erdos530Extract
 import ErdosSwarm.Erdos530Grid
+import ErdosSwarm.Erdos530Box
 import ErdosSwarm.Erdos530
 import ErdosSwarm.Erdos530Real
 import ErdosSwarm.Erdos530Mono
