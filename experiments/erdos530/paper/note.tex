@@ -13,16 +13,17 @@
 
 \begin{document}
 
-\title{A random phase in Sidon and $B_h$ subset bounds}
+\title[Park's Sidon bound and extensions]{Park's $0.385$ Sidon subset bound:
+an independent derivation and extensions}
 \author{Edgar Arakelyan}
 \subjclass[2020]{Primary 11B13; Secondary 05D99}
 
 \begin{abstract}
-Every $n$-element subset of $\R^d$ contains a Sidon subset of size at least
-$(2/(3\sqrt{3})+o(1))\sqrt n$, uniformly in $d$. The constant doubles the
-bound of Bailleul and Riblet. An independent random phase in their cyclic
-compression gives collision probability exactly $1/(4m)$ for every
-distinct pair, where $m$ is the modulus. With the same estimate, for
+Dohyun Park proved that every $n$-element real set contains a Sidon subset
+of size at least $(2/(3\sqrt{3})+o(1))\sqrt n$. We independently rederive
+this bound using a continuous random phase in Bailleul and Riblet's
+cyclic compression and give an explicit statement uniform in $d$ for
+subsets of $\R^d$. With the same collision estimate, for
 fixed $g\ge 1$ the lower bound for a $B_2[g]$ subset becomes
 $(2\sqrt g/(3\sqrt{3})+o(1))\sqrt n$. For each fixed $h\ge2$,
 every $n$-element real set has a $B_h$ subset of size at least
@@ -58,9 +59,34 @@ Bailleul and Riblet
 \cite[Theorem~2.1]{bailleul-riblet} obtained
 $F_{1,d}(n)\ge (1/(3\sqrt 3)+o(1))\sqrt n$ by compressing part of an
 arbitrary integer set into a cyclic group and using Singer's
-construction there \cite{singer}. We sharpen the compression estimate.
-The coefficient $2/(3\sqrt 3)$ below is the best lower-bound coefficient
-for $\ell(n)$ known to us. Separately, the Erd\H{o}s Swarm Lean theorem
+construction there \cite{singer}. An August 2026 SciNet posting reported
+the coefficient $\sqrt6/9$ using reflection \cite{scinet}. Park
+\cite{park} subsequently proved the coefficient $2/(3\sqrt 3)$ for
+real sets and formalized the asymptotic bound in Lean.
+
+In Park's proof, a random affine map $a\mapsto ua+v$ into $\mathbb F_P$
+makes each pair of evaluations jointly uniform. Park restricts the
+integer representatives to the lower half of the field and counts
+occupied residue classes indexed by a cyclic Sidon set. We use real
+parameters $\theta,\eta$, retaining fractional parts below $1/2$.
+Both arguments subtract the expected number of colliding pairs from
+the expected number of retained points and select one representative
+per occupied class. Park uses Ruzsa's cyclic sets and we use Singer's.
+
+The explicit coefficient for $B_2[g]$ with $g>1$, the coefficient
+$c_h$ for $B_h$ with $h>2$, and the explicit uniform statement in
+$\R^d$ for $d>1$ each appear new, pending expert check. They extend
+Park's estimate and the scheme of Bailleul and Riblet
+\cite[\S\S3.1--3.2]{bailleul-riblet}. Bailleul and Riblet already
+treat $\R^d$ and $B_2[g]$ with a smaller coefficient. For $g=1$,
+the uniform statement follows directly from Park's real bound by
+injective linear projection on the finite input set. Jing and Mudgal
+\cite{jing-mudgal} record the order $n^{1/h}$ for additive $B_h$
+subsets of arbitrary finite integer sets with an implicit constant.
+Our literature search found no earlier explicit statement of these
+extension coefficients in the same setting.
+
+Separately, the Erd\H{o}s Swarm Lean theorem
 \texttt{exists\_sidon\_subset\_sqrt} in \texttt{ErdosSwarm/Erdos530.lean}
 gives a Sidon subset of size at least $\tfrac{7}{32}(\sqrt n-1)$
 in every $n$-element set of integers.

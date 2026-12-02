@@ -5,7 +5,12 @@ with repetitions allowed, distinguish all multisets of size $h$.
 Let $\ell_h(N)$ be the minimum, over real sets of size $N$, of the size
 of a largest $B_h$ subset. The results below are paper proofs. The
 companion checker verifies finite examples with exact arithmetic.
-The argument extends the [random-phase proof for Erdős #530](../NOTE.md).
+The argument extends the occupancy estimate in Park’s proof of Erdős
+#530 and the balanced-equation compression of Bailleul and Riblet.
+The case $h=2$ recovers Park’s coefficient. The explicit coefficients
+for $h>2$ appear new, pending expert check.
+[Park’s release](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/releases/tag/v1.0),
+[Bailleul–Riblet, §3.2](https://arxiv.org/html/2605.03181v1#S3.SS2).
 
 **Theorem.** For each fixed integer $h\ge 2$,
 $$

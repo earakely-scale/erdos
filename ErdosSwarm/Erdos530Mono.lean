@@ -1,7 +1,11 @@
 import ErdosSwarm.Erdos530Real
 
 /-!
-# Erdős Problem 530: monotonicity of `ell` and the constant `2/(3√3)` along a sequence
+# Erdős Problem 530: monotonicity of `ell` and Park’s constant `2/(3√3)` along a sequence
+
+Dohyun Park proved and formalized the asymptotic lower bound for real sets in
+*Sidon subsets of finite real sets* (https://doi.org/10.5281/zenodo.24528338).
+This file derives the bound along a subsequence using the prime-field grid.
 
 * `ell_mono` : `ell` is monotone.
 * `ell_ge_prime` : for every prime `p` and every `N`,

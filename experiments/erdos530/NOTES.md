@@ -1,13 +1,13 @@
-# Erdős #530: Sidon subsets of arbitrary sets, constant 1/(3√3) → 2/(3√3)
+# Erdős #530: an independent derivation of Park’s Sidon subset bound
 
 ℓ(N) is the largest ℓ such that every N-element A ⊂ ℝ has a Sidon subset of size ℓ.
-Record before this note: ℓ(N) ≥ (1/(3√3)+o(1))√N ≈ 0.19245√N (Bailleul–Riblet,
-arXiv:2605.03181). I did not have the paper. Their argument is used here as the task
-describes it (steps 1–4 in t-a7973a04ad).
-
-**Status: a proof is written out below, and the key probability is checked in exact
-arithmetic. It has not been reviewed by a mathematician. There has been no literature check
-on whether the random-phase trick is already known, so nothing should go public yet.**
+The coefficient 2/(3√3) was previously proved and formalized by Dohyun Park.
+Bailleul and Riblet gave 1/(3√3), and an August 2026 SciNet posting reported √6/9.
+The proof below independently obtains Park’s coefficient. The collision
+probability is also checked on examples in exact arithmetic.
+[Park, version 1.0](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/releases/tag/v1.0),
+[Bailleul–Riblet](https://arxiv.org/abs/2605.03181),
+[SciNet finding 6e6583f0](https://api.scinet.pub/f/6e6583f0-89cb-4c69-9f76-a7e5ed0da6e8).
 
 ## Theorem
 

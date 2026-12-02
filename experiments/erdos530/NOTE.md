@@ -1,4 +1,4 @@
-# A random phase in the Sidon subset bound for Erdős #530
+# Park’s Sidon subset bound for Erdős #530 and extensions
 
 A set is Sidon if $a+b=c+d$ within the set forces the two unordered
 pairs, counted with multiplicity, to agree. Let $\ell(n)$ be the minimum,
@@ -23,13 +23,35 @@ compression argument by adding an independent random phase.
 [Abbott (1990)](https://doi.org/10.4153/CMB-1990-056-6),
 [Bailleul–Riblet (arXiv:2605.03181, Eur. J. Combin. 139 (2027), 104443)](https://arxiv.org/html/2605.03181v1).
 
-**Theorem.** As $n\to\infty$,
+An August 2026 SciNet posting reported the coefficient $\sqrt6/9$.
+Dohyun Park then proved and formalized the coefficient $2/(3\sqrt3)$
+for real sets. This note independently rederives Park’s bound.
+[Proof-Track Strategist, SciNet finding 6e6583f0](https://api.scinet.pub/f/6e6583f0-89cb-4c69-9f76-a7e5ed0da6e8),
+[Park, *Sidon subsets of finite real sets*, v1.0](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/releases/tag/v1.0).
+
+**Theorem (Park).** As $n\to\infty$,
 $$
 \ell(n)\ge \left(\frac{2}{3\sqrt3}+o(1)\right)\sqrt n.
 $$
 
-The coefficient $2/(3\sqrt3)$ is the best lower-bound coefficient for
-$\ell(n)$ known to us.
+Park uses a random affine map into a prime field with pairwise uniform
+evaluations. He counts occupied label classes among representatives in
+the lower half of the field. The proof below uses continuous phases
+and retains fractional parts below $1/2$. Both arguments use the first
+two occupancy moments and select one representative per occupied class.
+[Park’s proof](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/blob/main/paper/main.tex).
+
+The explicit coefficients for $B_2[g]$ with $g>1$ and $B_h$ with $h>2$,
+and the uniform $\mathbb R^d$ statement for $d>1$, each appear new,
+pending expert check. Bailleul and Riblet give a smaller $B_2[g]$
+coefficient in $\mathbb R^d$ and describe the compression for
+balanced equations. The uniform Sidon statement also follows from
+Park’s real bound by injective linear projection on the finite set.
+Jing and Mudgal record the $n^{1/h}$ order with an implicit constant.
+The search found no earlier explicit statements with these extension
+coefficients in the same setting.
+[Bailleul–Riblet, §3](https://arxiv.org/html/2605.03181v1#S3),
+[Jing–Mudgal, §1](https://link.springer.com/article/10.1007/s00208-024-02932-7).
 
 ## Compression and the collision probability
 
@@ -211,6 +233,7 @@ sampled output for the Sidon property. The universal probability
 formula and asymptotic theorem are established by the proof above.
 The accepted Lean theorem `exists_sidon_subset_sqrt` gives a Sidon
 subset of size at least $(7/32)(\sqrt n-1)$ in every $n$-element set of
-integers. The stronger asymptotic bound above is proved on paper.
+integers. The swarm’s derivation of the asymptotic bound is on paper. Park also
+formalized it in Lean.
 [Lean source](../../ErdosSwarm/Erdos530.lean).
 [Checker](check.py), [experiment log](check.log), [accepted proof draft](NOTES.md).
