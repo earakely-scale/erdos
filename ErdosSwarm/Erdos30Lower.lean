@@ -7,7 +7,8 @@ import ErdosSwarm.Erdos530Spread
 
 Averaging translates of a cyclic Sidon set against an initial interval gives
 a lower bound for the largest Sidon subset of that interval. With Ruzsa's set
-modulo `p * (p - 1)`, this gives `h ((p - 1) ^ 2) ≥ p - 1` for every prime `p`.
+modulo `p * (p - 1)`, this gives `h ((p - 1) ^ 2) ≥ p - 1` for every prime `p`, and with
+Bertrand's postulate, `N ≤ 2 * h N * (h N + 1)` for every `N`.
 -/
 
 namespace ErdosSwarm.Erdos30
@@ -81,5 +82,34 @@ theorem pred_prime_le_h_sq (p : ℕ) (hp : p.Prime) :
   -- If h + 1 ≤ q, then (q + 1) * h ≤ q² - 1, contradicting the interval bound.
   have hstep := Nat.mul_le_mul_left (q + 1) (Nat.succ_le_of_lt hlt)
   nlinarith only [hbound, hstep]
+
+/-- For every `N`, a prime `p` from Bertrand's postulate in `(h N + 1, 2 * (h N + 1)]` gives
+`N ≤ p * h N`, hence `N ≤ 2 * h N * (h N + 1)`. -/
+theorem le_two_mul_h_mul_succ (N : ℕ) :
+    N ≤ 2 * _root_.Erdos30.h N * (_root_.Erdos30.h N + 1) := by
+  obtain ⟨p, hp, hlt, hle⟩ :=
+    Nat.exists_prime_lt_and_le_two_mul (_root_.Erdos30.h N + 1) (Nat.succ_ne_zero _)
+  have hbound := min_le_prime_mul_h p hp N
+  have hpH : p * _root_.Erdos30.h N < p * (p - 1) :=
+    Nat.mul_lt_mul_of_pos_left (by omega) hp.pos
+  have hN : N ≤ p * _root_.Erdos30.h N := by
+    rcases le_total N (p * (p - 1)) with h | h
+    · rwa [min_eq_left h] at hbound
+    · rw [min_eq_right h] at hbound
+      omega
+  calc N ≤ p * _root_.Erdos30.h N := hN
+    _ ≤ (2 * (_root_.Erdos30.h N + 1)) * _root_.Erdos30.h N := Nat.mul_le_mul_right _ hle
+    _ = 2 * _root_.Erdos30.h N * (_root_.Erdos30.h N + 1) := by ring
+
+/-- Real form of `le_two_mul_h_mul_succ`: `h N ≥ (√(2N + 1) - 1) / 2` for every `N`. -/
+theorem sqrt_two_mul_add_one_le_h (N : ℕ) :
+    (Real.sqrt (2 * N + 1) - 1) / 2 ≤ (_root_.Erdos30.h N : ℝ) := by
+  have hN : (N : ℝ) ≤ 2 * _root_.Erdos30.h N * (_root_.Erdos30.h N + 1) := by
+    exact_mod_cast le_two_mul_h_mul_succ N
+  have hH : (0 : ℝ) ≤ _root_.Erdos30.h N := Nat.cast_nonneg _
+  have hsq : Real.sqrt (2 * N + 1) ≤ 2 * _root_.Erdos30.h N + 1 := by
+    rw [Real.sqrt_le_left (by positivity)]
+    nlinarith
+  linarith
 
 end ErdosSwarm.Erdos30
