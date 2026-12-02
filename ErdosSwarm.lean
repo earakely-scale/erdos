@@ -46,6 +46,7 @@ import ErdosSwarm.Erdos30SmoothedEnergy
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30ThreeEntry
+import ErdosSwarm.Sidon
 import ErdosSwarm.SidonCounting
 import ErdosSwarm.Erdos39
 import ErdosSwarm.Erdos530Label
