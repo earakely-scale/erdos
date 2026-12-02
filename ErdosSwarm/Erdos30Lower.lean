@@ -85,6 +85,11 @@ theorem pred_prime_le_h_sq (p : ℕ) (hp : p.Prime) :
   have hstep := Nat.mul_le_mul_left (q + 1) (Nat.succ_le_of_lt hlt)
   nlinarith only [hbound, hstep]
 
+/-- The lower bound `p - 1 ≤ h N` for prime `p` holds for every `N ≥ (p - 1) ^ 2`. -/
+theorem pred_prime_le_h_of_sq_le (p N : ℕ) (hp : p.Prime) (hN : (p - 1) ^ 2 ≤ N) :
+    p - 1 ≤ _root_.Erdos30.h N :=
+  (pred_prime_le_h_sq p hp).trans (h_mono hN)
+
 /-- For every `N`, a prime `p` from Bertrand's postulate in `(h N + 1, 2 * (h N + 1)]` gives
 `N ≤ p * h N`, hence `N ≤ 2 * h N * (h N + 1)`. -/
 theorem le_two_mul_h_mul_succ (N : ℕ) :
