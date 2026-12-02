@@ -50,6 +50,28 @@ def check_constants(k, deficit_limit, minimum_host_factor):
           f"  N>=2^512  trimming slack={trimming_slack}")
 
 
+def check_sharper_threshold():
+    """Check the K=96 endpoint used in the paper, using only rational bounds."""
+    m0 = 2**181
+    delta, sigma = Q(1, 240), Q(1, 340)
+    gap = delta - sigma - 96 * sigma * delta
+    assert gap == Q(1, 20400) and m0 * sigma**2 >= 10**14
+
+    log_two_bound = Q(7, 10)
+    assert 1 + log_two_bound + log_two_bound**2 / 2 + log_two_bound**3 / 6 > 2
+    assert 362 * log_two_bound < 256
+    assert 3240000 / sigma < (2**11)**3 and 256**4 < (2**11)**3
+    assert (2**60)**3 < m0 and (2**22)**8 < m0
+    assert Q(19, 16)**4 < 2 and m0 == 2 * (2**45)**4
+    cover_count = Q(2 * 2**11 * 2**11, 2**60) + Q(256, m0)
+    graph_count = 96 * 181 * log_two_bound * Q(16, 19 * 2**45)
+    assert cover_count + graph_count < gap**2 / 8
+    assert Q(52, 2**22) + Q(64, 2**45) < gap / 2
+    assert gap**2 * m0 / 8 > 2
+    assert delta**2 * m0**2 > 2 and delta**3 * m0**2 > 32
+    print("K=96  N>=2^362  both entropy terms and both probability bounds pass.")
+
+
 def check_difference_counts():
     host = range(1, 13)
     for subset in range(1 << len(host)):
@@ -174,13 +196,13 @@ def refine(n, quadruples, target, level, observed):
         graph = {p for p in graph | new_pairs if inside(p, vertices)}
         triples = {t for t in triples | new_triples if inside(t, vertices)
                    and not any(inside(p, t) for p in graph)}
-        assert not first_query(graph, 1, 3 * level + 1)
+        assert not first_query(graph, 1, 2 * level)
         assert not first_query(triples, 1, 2 * level**2 + 1)
         assert not first_query(triples, 2, 2 * level + 1)
     assert steps <= n + comb(n, 2)
-    assert graph_insertions <= 3 * n * level
-    assert triple_insertions <= 8 * n * level**2
-    assert level * yes_steps <= 16 * n and level * recorded.bit_count() <= 32 * n
+    assert graph_insertions <= 2 * n * level
+    assert triple_insertions <= 6 * n * level**2
+    assert level * yes_steps <= 12 * n and level * recorded.bit_count() <= 24 * n
     independent_quads = sum(inside(q, vertices) and not any(inside(p, q) for p in graph)
                             for q in quadruples)
     assert 4 * independent_quads <= n * (level**3 + 8 * level**2)
@@ -250,6 +272,7 @@ def check_after_deletion():
 if __name__ == "__main__":
     check_constants(96, Q(1, 100), 10**14)
     check_constants(3600, Q(1, 1001), 10**5)
+    check_sharper_threshold()
     check_difference_counts()
     check_graph_cores()
     check_refinements()

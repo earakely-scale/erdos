@@ -7,20 +7,27 @@ independently verified container coefficient \(3600\) gives
 \((44999/45000)\sqrt N\) at the same threshold.
 
 These are paper proofs with exact arithmetic checks. The first bound uses
-the accepted \(K=96\) covering theorem for deficits at most one percent.
-Its separate independent verification is pending at the time of writing.
+the independently verified \(K=96\) covering theorem for deficits at most
+one percent. The estimates in §4 give this bound already for \(N\ge2^{362}\).
 The second bound uses the verified \(K=3600\) covering theorem. Both
 use the deletion argument below. A Sidon set has distinct sums for
 distinct unordered pairs, including pairs with a repeated summand.
 An integer example is also a real example, so these upper bounds apply
 to the guaranteed size \(\ell(N)\).
 [Large-deficit covering, §§1–5](../upper-large-deficit/NOTES.md) ·
+[Independent verification of the 96 covering](../upper-large-deficit/VERIFY.md) ·
 [Independent verification of the 3600 covering](../upper-stability/VERIFY.md)
 
 Phal and Gemini cover the large Sidon subsets of an interval by one-step
 extensions \(C_1(T)=\{x:T\cup\{x\}\text{ is Sidon}\}\). Their deletion
 transcript gives a saving \(2^{-1050004}\). Here we refine each small
-container into graphs. A Sidon set follows one sequence of choices in
+container into graphs by querying vertices and pairs of high degree in
+the current constraints. We defer three-term progressions to the
+difference count in §2. Yang uses deferred constraints to count the
+Sidon subsets of an interval, deferring quadruples with a frequently
+represented sum or difference. [Yang, Theorem 1.3 and §4](https://arxiv.org/abs/2611.39808)
+
+A Sidon set follows one sequence of choices in
 the refinement. In each resulting graph, *every* independent set has
 few additive quadruples, so an interval difference count bounds its
 size. A graph has a small induced subgraph with the same minimum
@@ -86,14 +93,14 @@ A graph edge disappears only when an endpoint is removed. Thus at
 most \(n+\binom n2\) steps occur.
 
 Here are the bounds on the total insertions, including constraints
-later discarded. The maximum degree of \(G\) never exceeds \(3L\).
+later discarded. The maximum degree of \(G\) stays strictly below \(2L\).
 Before any insertion its degrees are below \(L\), by rule 1. A batch
 from rule 3 adds fewer than \(L\) edges at each vertex, by rule 2
 applied to the queried vertex and that vertex. A batch from rule 4
 adds at most three at each vertex by the triple completion count.
 The other insertions add a single edge. A graph edge can be charged
 to its first removed endpoint or counted in the final graph, so the
-total number of graph edges inserted is at most \(3nL\).
+total number of graph edges inserted is at most \(2nL\).
 
 At every stage a vertex belongs to at most \(2L^2\) stored triples
 and a pair to at most \(2L\). Only rule 5 inserts triples. Before it,
@@ -104,13 +111,13 @@ Triples which disappear on a vertex removal, together with those at
 termination, total at most \(2nL^2\), by charging at the time of
 removal or counting degrees in the final set of vertices. Each graph
 edge inserted can discard at most \(2L\) more triples. Consequently
-at most \(8nL^2\) triples are inserted over the entire run. Every batch
+at most \(6nL^2\) triples are inserted over the entire run. Every batch
 in rules 3–5 consists of distinct, previously absent constraints. For
 rule 3 this uses the exclusion of graph edges from stored triples,
 and for rules 4 and 5 it uses activity of the queried quadruples.
 
 The yes counts in rules 1 through 5 are bounded, respectively, by
-\(n/L,n/L,3n/L,3n/L,8n/L\). In the first two rules at least \(L\)
+\(n/L,n/L,2n/L,2n/L,6n/L\). In the first two rules at least \(L\)
 vertices are removed on each yes. For the other three rules divide
 the respective insertion bound by the minimum batch size. There are
 at most \(16n/L\) yes steps and at most \(32n/L\) recorded vertices.
@@ -178,6 +185,13 @@ verified weak-Sidon argument.
 cover size \(t\) has \(W\subseteq U\) with \(|W|\le2t\) and induced
 cover number \(t\).
 
+This is the Erdős–Gallai vertex-cover witness theorem (apply their
+Theorem 3.5 with \(p=t-1\) when \(t>0\)). The proof uses the exchange
+along a crown. A related \(2k\) kernel follows from Nemhauser–Trotter.
+[Erdős–Gallai](https://real.mtak.hu/201132/) ·
+[Abu-Khzam, Fellows, Langston and Suters](https://doi.org/10.1007/s00224-007-1328-0) ·
+[Nemhauser–Trotter](https://doi.org/10.1007/BF01580444)
+
 *Proof.* When \(|U|>2t\), a maximum independent set \(J\) is larger
 than its complement. Choose an inclusion-minimal \(A\subseteq J\)
 whose external neighborhood \(B\) satisfies \(|B|<|A|\). Such a set
@@ -222,7 +236,8 @@ Also
 
 *Proof.* The preceding estimate and §§1–2 give
 \(\mathbb E Y\le (1-2\delta)m+\delta n+e_m m\).
-For a sum of independent Bernoulli variables with either sign,
+Hoeffding's lemma gives the following estimate. For a sum of
+independent Bernoulli variables with either sign,
 the centered log moment generating function is at most \(n\lambda^2/8\)
 when the sum has at most \(n\) terms. Indeed each summand's centered
 log moment generating function and its derivative vanish at zero.
@@ -234,6 +249,7 @@ Use \(n\le2m\), Markov's inequality and \(\lambda=2s\) for (1).
 Jensen's inequality bounds the expected maximum above its largest
 mean by \(P_m/\lambda+m\lambda/4\). Taking
 \(\lambda=2\sqrt{P_m/m}\) gives (2). \(\square\)
+[Hoeffding, §4](https://doi.org/10.1080/01621459.1963.10500830)
 
 For \(K,\sigma>0\) and \(n\le (1+K\sigma)m\le2m\), (2) reads
 \[
@@ -325,6 +341,27 @@ Here \(\delta\le1/240\). Since \(M(1-\delta-\delta^2)\le N\), trimming to any \(
 survivors gives maximum Sidon size at most
 \(k_0-1<(1-\sigma)m<(1-c)\sqrt N\), as claimed. \(\square\)
 
+**Smaller threshold for \(K=96\).** Take \(N\ge2^{362}\) and
+\(m_*=2^{181}\). Now \(m\ge m_*\), \(g=1/20400\), and the host-size
+and survivor-size conditions still hold at these lower endpoints.
+Use the same monotonicity test above. At \(m_*\),
+\(\log 2<7/10\) (the cubic Taylor sum for \(\exp(7/10)\) exceeds 2),
+\(\log M<256\), and \((3240000/\sigma)^{1/3}<2^{11}\).
+Consequently \(B_{m_*}\le2^{-37}+256\,2^{-181}\), using
+\(256^{4/3}<2^{11}\) and \(m_*^{-1/3}<2^{-60}\).
+Since \((19/16)^4<2\), direct rational comparisons give
+\[
+ B_m+P_m/m\le 2^{-37}+256\,2^{-181}
+      +\frac{96\cdot181\cdot7\cdot16}{10\cdot19\cdot2^{45}}
+      <\frac1{3329280000}=\frac{g^2}{8},
+ \qquad
+ e_m\le52\,2^{-22}+64\,2^{-45}<\frac1{40800}=\frac g2 .
+\]
+Also \(g^2m_*/8>2\), \(\delta^2 2^{362}>2\), and
+\(\delta^3 2^{362}>32\). The two probability bounds and trimming
+argument therefore give the same strict coefficient \(1199/1200\).
+[Paper and proof of the covering estimate](../paper/gap.pdf)
+
 ## 5. The transversal question
 
 Let \(H\) be the conflict hypergraph of \(C\), let
@@ -353,9 +390,9 @@ The interval supplies the difference estimate in §2. The rank-four
 counterexamples in the earlier deletion notes have exponentially long
 integer realizations. On the lower side Park proves
 \(\ell(N)\ge(2/(3\sqrt3)-o(1))\sqrt N\), improving the
-\(1/(3\sqrt3)\) coefficient of Bailleul and Riblet. The three cited
-papers were available in the offline reference collection. A broader
-literature and priority check remains open.
+\(1/(3\sqrt3)\) coefficient of Bailleul and Riblet. The offline
+collection includes the Phal–Gemini, Park and Bailleul–Riblet papers.
+A broader literature and priority check remains open.
 [Integer obstruction](../hypergraph-deletion/NOTES.md) ·
 [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338) ·
 [Bailleul and Riblet](https://arxiv.org/abs/2605.03181)
@@ -366,7 +403,8 @@ From the repository root run
 
     python3 -B experiments/erdos530/upper-canonical-deletion/check.py
 
-The checker uses rational arithmetic for both rows, checks the exact
+The checker uses rational arithmetic for both rows and the
+\(N\ge2^{362}\) threshold for \(K=96\), checks the exact
 short-difference counts on small integer sets, and exercises the graph
 refinement and vertex-cover statements on finite examples. These are
 checks of the paper argument. The repository Lean check covers its
