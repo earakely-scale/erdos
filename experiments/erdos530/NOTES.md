@@ -2,11 +2,18 @@
 
 ℓ(N) is the largest ℓ such that every N-element A ⊂ ℝ has a Sidon subset of size ℓ.
 The coefficient 2/(3√3) was previously proved and formalized by Dohyun Park.
-Bailleul and Riblet gave 1/(3√3), and an August 2026 SciNet posting reported √6/9.
+Bailleul and Riblet gave 1/(3√3). A July 2026 GitHub write-up by PatoLocos
+(CarryCompression.md, 2026-07-14) already reached 2/(3√3) with a common phase
+u(a) = ⌊maθ + τ⌋, a triangular collision kernel of mean 1/m, and both carry
+classes kept through a parity lift (u mod 2, u mod s); it is unformalized and
+not peer reviewed except for a Lean-checked finite core (CompressionRoute.lean),
+and treats only h = 2. Our η plays the role of τ; we keep one carry class
+(fractional parts below 1/2). An August 2026 SciNet posting reported √6/9.
 The proof below independently obtains Park’s coefficient. The collision
 probability is also checked on examples in exact arithmetic.
 [Park, version 1.0](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/releases/tag/v1.0),
 [Bailleul–Riblet](https://arxiv.org/abs/2605.03181),
+[PatoLocos/Erdos530](https://github.com/PatoLocos/Erdos530),
 [SciNet finding 6e6583f0](https://api.scinet.pub/f/6e6583f0-89cb-4c69-9f76-a7e5ed0da6e8).
 
 ## Theorem

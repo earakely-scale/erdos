@@ -23,6 +23,19 @@ compression argument by adding an independent random phase.
 [Abbott (1990)](https://doi.org/10.4153/CMB-1990-056-6),
 [Bailleul–Riblet (arXiv:2605.03181, Eur. J. Combin. 139 (2027), 104443)](https://arxiv.org/html/2605.03181v1).
 
+A July 2026 GitHub write-up by PatoLocos (`CarryCompression.md`,
+commit of 2026-07-14) already used a common phase: it sets
+$u(a)=\lfloor ma\theta+\tau\rfloor$, with $\tau$ cancelling in every
+two-sum relation, averages the pair collision over $\tau$ to a
+triangular kernel with mean $1/m$, keeps both carry classes through a
+parity lift $(u \bmod 2, u \bmod s)$, and reaches $2/(3\sqrt3)$ for
+$h=2$. By its own account it is a complete written argument, not yet
+formalized in Lean or independently peer reviewed; its finite core and
+constant optimization are checked in `CompressionRoute.lean`. Our phase
+$\eta$ plays the role of $\tau$; it keeps both carry classes, whereas
+we keep only fractional parts below $w\le1/2$, one carry class.
+[PatoLocos/Erdos530](https://github.com/PatoLocos/Erdos530).
+
 An August 2026 SciNet posting reported the coefficient $\sqrt6/9$.
 Dohyun Park then proved and formalized the coefficient $2/(3\sqrt3)$
 for real sets. This note independently rederives Park’s bound.
@@ -48,8 +61,9 @@ coefficient in $\mathbb R^d$ and describe the compression for
 balanced equations. The uniform Sidon statement also follows from
 Park’s real bound by injective linear projection on the finite set.
 Jing and Mudgal record the $n^{1/h}$ order with an implicit constant.
-The search found no earlier explicit statements with these extension
-coefficients in the same setting.
+The operator searched GitHub, Zenodo, arXiv and the web and found no
+earlier explicit $B_2[g]$, $B_h$ or $\mathbb R^d$ coefficient of this
+kind; PatoLocos treats only $h=2$ in $\mathbb R$.
 [Bailleul–Riblet, §3](https://arxiv.org/html/2605.03181v1#S3),
 [Jing–Mudgal, §1](https://link.springer.com/article/10.1007/s00208-024-02932-7).
 
