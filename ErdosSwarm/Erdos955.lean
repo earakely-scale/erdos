@@ -10,6 +10,8 @@ Together with the divisor `1`, this bounds the composite preimages of bounded se
 Chebyshev's prime-counting bound then gives natural density zero for finite-target preimages.
 Counting multiples bounds the tail of the normalized proper-divisor sum.
 Cauchy–Schwarz over the outputs above `1` bounds a finite preimage count by squared fibre sizes.
+The tail bound and the finite-target case reduce density zero to counts with outputs in
+`(1, C * X]` for each fixed positive `C`.
 -/
 
 namespace ErdosSwarm.Erdos955
@@ -255,5 +257,146 @@ theorem card_preimage_sq_le_card_mul_sum_fiber_sq (X Y : ℕ) (A : Set ℕ) [Dec
       refine Nat.mul_le_mul_left _ (sum_le_sum_of_subset fun y hy => ?_)
       obtain ⟨hyY, h1, -⟩ := mem_filter.mp hy
       exact mem_filter.mpr ⟨hyY, h1⟩
+
+open scoped Classical
+
+private theorem partialDensity_eq_filter (A : Set ℕ) (X : ℕ) :
+    A.partialDensity Set.univ X = (((range X).filter (· ∈ A)).card : ℝ) / X := by
+  have heq : A ∩ Set.Iio X = (↑((range X).filter (· ∈ A)) : Set ℕ) := by
+    ext n
+    simp [and_comm]
+  simp only [Set.partialDensity, Set.inter_univ, Set.univ_inter, heq,
+    Set.ncard_coe_finset, Set.ncard_Iio_nat]
+
+/-- Inputs below `X` whose aliquot sums belong to `A` and lie strictly between 1 and `Y`. -/
+private noncomputable def middleInputs (A : Set ℕ) (X Y : ℕ) : Finset ℕ :=
+  (range X).filter (fun n => 1 < s n ∧ s n < Y ∧ s n ∈ A)
+
+private theorem preimage_density_le_parts (A : Set ℕ) {C X : ℕ} (hC : 0 < C) (hX : 0 < X) :
+    {n | s n ∈ A}.partialDensity Set.univ X ≤
+      {n | s n ∈ Set.Iic 1}.partialDensity Set.univ X +
+        ((middleInputs A X (C * X + 1)).card : ℝ) / X + 2 / C := by
+  let low := (range X).filter (fun n => s n ∈ Set.Iic 1)
+  let middle := middleInputs A X (C * X + 1)
+  let tail := (Ioc 0 X).filter (fun n => (C : ℝ) * n < s n)
+  have hcover : (range X).filter (fun n => s n ∈ A) ⊆ low ∪ middle ∪ tail := by
+    intro n hn
+    obtain ⟨hnX, hnA⟩ := mem_filter.mp hn
+    by_cases hlo : s n ≤ 1
+    · exact mem_union_left _ (mem_union_left _ (mem_filter.mpr ⟨hnX, hlo⟩))
+    have hnlt := mem_range.mp hnX
+    by_cases hmid : s n < C * X + 1
+    · exact mem_union_left _ (mem_union_right _ (mem_filter.mpr ⟨hnX, by omega, hmid, hnA⟩))
+    · have hnpos : 0 < n := by
+        by_contra! hn0
+        have : n = 0 := by omega
+        simp [this, _root_.Erdos955.s] at hlo
+      apply mem_union_right
+      refine mem_filter.mpr ⟨mem_Ioc.mpr ⟨hnpos, hnlt.le⟩, ?_⟩
+      exact_mod_cast (Nat.mul_le_mul_left C hnlt.le).trans_lt (by omega : C * X < s n)
+  have hcount : ((range X).filter (fun n => s n ∈ A)).card ≤
+      low.card + middle.card + tail.card :=
+    (card_le_card hcover).trans ((card_union_le _ _).trans
+      (Nat.add_le_add_right (card_union_le _ _) _))
+  have htail : (tail.card : ℝ) / X ≤ 2 / C := by
+    apply (div_le_iff₀ (by exact_mod_cast hX : 0 < (X : ℝ))).2
+    simpa only [tail, div_mul_eq_mul_div] using
+      card_tail_le X (C := (C : ℝ)) (by exact_mod_cast hC)
+  simp only [partialDensity_eq_filter, Set.mem_ofPred_eq]
+  change _ ≤ (low.card : ℝ) / X + (middle.card : ℝ) / X + 2 / C
+  calc
+    _ ≤ ((low.card : ℝ) + middle.card + tail.card) / X :=
+      div_le_div_of_nonneg_right (by exact_mod_cast hcount) (Nat.cast_nonneg X)
+    _ = (low.card : ℝ) / X + (middle.card : ℝ) / X + (tail.card : ℝ) / X := by
+      rw [add_div, add_div]
+    _ ≤ _ := by linarith
+
+private theorem middleInputs_tendsto_zero {A : Set ℕ} (hA : A.HasDensity 0) {C : ℕ} (hC : 0 < C)
+    {K : ℝ} (hK : ∀ᶠ X : ℕ in atTop,
+      (∑ y ∈ (range (C * X + 1)).filter (fun y => 1 < y),
+        (((range X).filter (fun n => s n = y)).card : ℝ) ^ 2) ≤ K * X) :
+    Tendsto (fun X : ℕ => ((middleInputs A X (C * X + 1)).card : ℝ) / X) atTop (𝓝 0) := by
+  let Y (X : ℕ) := C * X + 1
+  have hY : Tendsto Y atTop atTop := by
+    apply tendsto_atTop_mono (f := id) _ tendsto_id
+    intro X
+    dsimp [Y]
+    have := Nat.mul_le_mul_right X hC
+    omega
+  have hbound : Tendsto (fun X => A.partialDensity Set.univ (Y X) * (C + 1 : ℝ) * max K 0)
+      atTop (𝓝 0) := by
+    simpa using ((hA.comp hY).mul_const (C + 1 : ℝ)).mul_const (max K 0)
+  refine tendsto_const_nhds.squeeze' (by simpa only [Real.sqrt_zero] using hbound.sqrt)
+    (.of_forall fun X => by positivity) ?_
+  filter_upwards [hK, eventually_gt_atTop (0 : ℕ)] with X hKX hX
+  have hX' : 0 < (X : ℝ) := by exact_mod_cast hX
+  let B := (range (Y X)).filter (fun y => 1 < y ∧ y ∈ A)
+  let E : ℝ := ∑ y ∈ (range (Y X)).filter (fun y => 1 < y),
+    (((range X).filter (fun n => s n = y)).card : ℝ) ^ 2
+  have hcs : ((middleInputs A X (Y X)).card : ℝ) ^ 2 ≤ (B.card : ℝ) * E := by
+    dsimp only [middleInputs, B, E]
+    exact_mod_cast card_preimage_sq_le_card_mul_sum_fiber_sq X (Y X) A
+  have hB : (B.card : ℝ) ≤ A.partialDensity Set.univ (Y X) * ((C + 1 : ℝ) * X) := by
+    calc
+      _ ≤ (((range (Y X)).filter (· ∈ A)).card : ℝ) := by
+        exact Nat.cast_le.mpr (card_le_card (monotone_filter_right _
+          (p := fun y => 1 < y ∧ y ∈ A) (fun _ _ hy => hy.2)))
+      _ = A.partialDensity Set.univ (Y X) * (Y X : ℝ) := by
+        rw [partialDensity_eq_filter, div_mul_cancel₀]
+        exact_mod_cast (Nat.succ_ne_zero (C * X))
+      _ ≤ _ := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        dsimp [Y]
+        push_cast
+        have : (1 : ℝ) ≤ X := by exact_mod_cast hX
+        linarith
+  have hE : E ≤ max K 0 * X :=
+    hKX.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hX'.le)
+  apply Real.le_sqrt_of_sq_le
+  rw [div_pow, div_le_iff₀ (sq_pos_of_pos hX')]
+  calc
+    _ ≤ (B.card : ℝ) * E := hcs
+    _ ≤ _ := mul_le_mul hB hE (by dsimp [E]; positivity) (by positivity)
+    _ = _ := by ring
+
+/-- To prove density zero for an aliquot preimage, it suffices to control the inputs
+with outputs in `(1, C * X]` for each fixed positive `C`. -/
+theorem preimage_hasDensity_zero_of_truncated_counts {A : Set ℕ}
+    (hmiddle : ∀ C : ℕ, 0 < C → Tendsto (fun X : ℕ =>
+      (((range X).filter (fun n => 1 < s n ∧ s n < C * X + 1 ∧ s n ∈ A)).card : ℝ) / X)
+      atTop (𝓝 0)) : {n | s n ∈ A}.HasDensity 0 := by
+  have hlow := preimage_hasDensity_zero_of_finite (Set.finite_Iic (1 : ℕ))
+  refine tendsto_order.2 ⟨fun a ha => .of_forall (fun X => ha.trans_le (by positivity)), ?_⟩
+  intro ε hε
+  obtain ⟨C, hC⟩ := exists_nat_gt (4 / ε)
+  have hC' : 0 < (C : ℝ) := (by positivity : 0 < 4 / ε).trans hC
+  have hCnat : 0 < C := by exact_mod_cast hC'
+  have htail : (2 : ℝ) / C < ε / 2 := by
+    apply (div_lt_iff₀ hC').2
+    have := (div_lt_iff₀ hε).1 hC
+    linarith [mul_comm (C : ℝ) ε]
+  filter_upwards [(hlow.add (hmiddle C hCnat)).eventually_lt_const (by linarith : 0 + 0 < ε / 2),
+    eventually_gt_atTop (0 : ℕ)] with X hsum hX
+  change _ + ((middleInputs A X (C * X + 1)).card : ℝ) / X < ε / 2 at hsum
+  exact (preimage_density_le_parts A hCnat hX).trans_lt (by linarith)
+
+/-- A linear second-moment bound on fibres with `1 < y ≤ C * X` would imply the
+Erdős–Granville–Pomerance–Spiro conjecture.
+
+The hypothesis fails already at `C = 1` by a paper counting argument.
+Products of two distinct primes up to `T` give `π(T) * (π(T) - 1) / 2` distinct inputs
+below `X = T² + 1`. Their outputs are at most `2 * T + 1` by `s_mul_prime`. Cauchy–Schwarz
+and Chebyshev's lower bound give a second moment at least a positive constant times
+`T³ / (log T)⁴` for large `T`. -/
+theorem erdos_955_of_truncated_second_moment
+    (hmoment : ∀ C : ℕ, 0 < C → ∃ K : ℝ, ∀ᶠ X : ℕ in atTop,
+      (∑ y ∈ (range (C * X + 1)).filter (fun y => 1 < y),
+        (((range X).filter (fun n => s n = y)).card : ℝ) ^ 2) ≤ K * X) :
+    type_of% @_root_.Erdos955.erdos_955 := by
+  intro A hA
+  apply preimage_hasDensity_zero_of_truncated_counts
+  intro C hC
+  obtain ⟨K, hK⟩ := hmoment C hC
+  exact middleInputs_tendsto_zero hA hC hK
 
 end ErdosSwarm.Erdos955
