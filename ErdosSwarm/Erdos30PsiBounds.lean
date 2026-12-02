@@ -1,9 +1,13 @@
 import ErdosSwarm.Erdos30Chebyshev
 
 /-!
-# Chebyshev bounds from the factorial ratio
+# Chebyshev bounds from factorial sums
 
-Suppose the log factorial ratio `T(n)` at scale `30n`, divided by `n`, tends to `C`.
+Suppose `F(n)/n → E`. If `F(n) ≤ s*ψ(Dn)`, then `L*x ≤ ψ x` eventually for every
+`L < E/(sD)`. If `s*(ψ(Dn) - ψ((D/K)n)) ≤ F(n)`, then `ψ x ≤ U*x` eventually for
+every `U > K*E/((K-1)*s*D)`.
+
+For Chebyshev's log factorial ratio `T(n)` at scale `30n`, suppose `T(n)/n → C`.
 Rounding `x/30` down gives the eventual lower bound `L*x ≤ ψ x` for every `L < C/30`.
 Rounding up in the recurrence `ψ (30n) ≤ T(n) + ψ (5n)` bounds the limit superior
 `S` of `ψ x / x` by `C/30 + S/6`. This gives the upper slope `C/25`.
@@ -17,33 +21,43 @@ namespace ErdosSwarm.Erdos30
 
 open Chebyshev Filter
 
-/-- Transfer the limit from the integer index to the real argument after rounding. -/
-private theorem tendsto_chebyshevLogRatio_rounded {C : ℝ} {n : ℝ → ℕ}
-    (hT : Tendsto (fun k : ℕ => chebyshevLogRatio k / (k : ℝ)) atTop (nhds C))
+/-- Transfer the scaled sequence limit to a rounded real argument. -/
+private theorem tendsto_scaled_div_rounded {F : ℕ → ℝ} {E s D : ℝ} {n : ℝ → ℕ}
+    (hF : Tendsto (fun k : ℕ => F k / k) atTop (nhds E))
     (hn : Tendsto n atTop atTop)
-    (hscale : Tendsto (fun x => (n x : ℝ) / x) atTop (nhds (1 / 30))) :
-    Tendsto (fun x => chebyshevLogRatio (n x) / x) atTop (nhds (C / 30)) := by
-  rw [div_eq_mul_one_div C 30]
-  refine ((hT.comp hn).mul hscale).congr' ?_
+    (hscale : Tendsto (fun x => (n x : ℝ) / x) atTop (nhds (1 / D))) :
+    Tendsto (fun x => F (n x) / s / x) atTop (nhds (E / (s * D))) := by
+  rw [div_mul_eq_div_div_swap, div_eq_mul_one_div E D]
+  refine (((hF.comp hn).mul hscale).div_const s).congr' ?_
   filter_upwards [hn.eventually (eventually_gt_atTop 0)] with x hx
-  exact div_mul_div_cancel₀ (Nat.cast_ne_zero.mpr hx.ne')
+  change (F (n x) / (n x : ℝ) * ((n x : ℝ) / x)) / s = F (n x) / s / x
+  rw [div_mul_div_cancel₀ (Nat.cast_ne_zero.mpr hx.ne'), div_right_comm]
+
+/-- Rounding down transfers `F(n) ≤ s ψ(Dn)` to every lower slope below `E/(sD)`. -/
+theorem eventually_mul_le_psi_of_le_mul_psi {D : ℕ} {s E L : ℝ} {F : ℕ → ℝ}
+    (hD : 0 < D) (hs : 0 < s) (hF : Tendsto (fun n : ℕ => F n / n) atTop (nhds E))
+    (hbound : ∀ n : ℕ, F n ≤ s * ψ ((D : ℝ) * n)) (hL : L < E / (s * D)) :
+    ∀ᶠ x : ℝ in atTop, L * x ≤ ψ x := by
+  have hD' : (0 : ℝ) < D := by exact_mod_cast hD
+  have hinv := one_div_pos.mpr hD'
+  let n (x : ℝ) := ⌊(1 / (D : ℝ)) * x⌋₊
+  have hn : Tendsto n atTop atTop :=
+    tendsto_nat_floor_atTop.comp (tendsto_id.const_mul_atTop hinv)
+  have hlim := tendsto_scaled_div_rounded (s := s) hF hn (tendsto_nat_floor_mul_div_atTop hinv.le)
+  filter_upwards [hlim.eventually_const_lt hL, eventually_gt_atTop (0 : ℝ)] with x hlow hx
+  have hfloor : (n x : ℝ) ≤ x / D := by
+    simpa only [n, div_mul_eq_mul_div, one_mul] using
+      Nat.floor_le (show 0 ≤ 1 / (D : ℝ) * x from mul_nonneg hinv.le hx.le)
+  calc L * x ≤ F (n x) / s := ((lt_div_iff₀ hx).mp hlow).le
+    _ ≤ ψ ((D : ℝ) * n x) := (div_le_iff₀' hs).mpr (hbound (n x))
+    _ ≤ ψ x := psi_mono ((le_div_iff₀' hD').mp hfloor)
 
 /-- Every slope below `C/30` is an eventual lower bound for `ψ` on the real line. -/
 theorem eventually_mul_le_psi {C L : ℝ}
     (hT : Tendsto (fun n : ℕ => chebyshevLogRatio n / (n : ℝ)) atTop (nhds C))
     (hL : L < C / 30) : ∀ᶠ x : ℝ in atTop, L * x ≤ ψ x := by
-  let n (x : ℝ) := ⌊(1 / 30 : ℝ) * x⌋₊
-  have hn : Tendsto n atTop atTop :=
-    tendsto_nat_floor_atTop.comp (tendsto_id.const_mul_atTop (by norm_num : (0 : ℝ) < 1 / 30))
-  have hlim := tendsto_chebyshevLogRatio_rounded hT hn
-    (tendsto_nat_floor_mul_div_atTop (by norm_num : (0 : ℝ) ≤ 1 / 30))
-  filter_upwards [hlim.eventually_const_lt hL, eventually_gt_atTop 0] with x hlow hx
-  have hfloor : 30 * (n x : ℝ) ≤ x := by
-    have h := Nat.floor_le (show 0 ≤ (1 / 30 : ℝ) * x by positivity)
-    dsimp [n]
-    linarith only [h]
-  exact ((lt_div_iff₀ hx).mp hlow).le.trans
-    ((chebyshevLogRatio_le_psi (n x)).trans (psi_mono hfloor))
+  exact eventually_mul_le_psi_of_le_mul_psi (D := 30) (s := 1) (by decide) zero_lt_one hT
+    (by simpa using chebyshevLogRatio_le_psi) (by simpa using hL)
 
 private theorem eventually_psi_le_mul_of_limsup_lt {V : ℝ}
     (hV : limsup (fun x : ℝ => ψ x / x) atTop < V) : ∀ᶠ x : ℝ in atTop, ψ x ≤ V * x := by
@@ -60,43 +74,70 @@ private theorem isCoboundedUnder_psi_div :
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with x hx
   exact div_nonneg (psi_nonneg x) hx
 
+/-- Rounding up in `s (ψ(Dn) - ψ((D/K)n)) ≤ F(n)` gives the eventual upper slope
+`U` whenever `K E / ((K-1)sD) < U`. -/
+theorem eventually_psi_le_mul_of_mul_psi_sub_le {D K : ℕ} {s E U : ℝ} {F : ℕ → ℝ}
+    (hK : 1 < K) (hKD : K ≤ D) (hdvd : K ∣ D) (hs : 0 < s)
+    (hF : Tendsto (fun n : ℕ => F n / n) atTop (nhds E))
+    (hbound : ∀ n : ℕ, s * (ψ ((D : ℝ) * n) - ψ ((D / K : ℕ) * (n : ℝ))) ≤ F n)
+    (hU : (K : ℝ) * E / (((K : ℝ) - 1) * s * D) < U) :
+    ∀ᶠ x : ℝ in atTop, ψ x ≤ U * x := by
+  have hK' : (1 : ℝ) < K := by exact_mod_cast hK
+  have hKpos : (0 : ℝ) < K := zero_lt_one.trans hK'
+  have hD : (0 : ℝ) < D := hKpos.trans_le (by exact_mod_cast hKD)
+  have hinv := one_div_pos.mpr hD
+  let f (x : ℝ) := ψ x / x
+  let S := limsup f atTop
+  let n (x : ℝ) := ⌈(1 / (D : ℝ)) * x⌉₊
+  have hn : Tendsto n atTop atTop :=
+    tendsto_nat_ceil_atTop.comp (tendsto_id.const_mul_atTop hinv)
+  have hscale : Tendsto (fun x => (n x : ℝ) / x) atTop (nhds (1 / (D : ℝ))) :=
+    tendsto_nat_ceil_mul_div_atTop hinv.le
+  have hsmallArg : Tendsto (fun x => (D / K : ℕ) * (n x : ℝ)) atTop atTop := by
+    have hpos := Nat.div_pos hKD (zero_lt_one.trans hK)
+    exact (tendsto_natCast_atTop_atTop.comp hn).const_mul_atTop (by exact_mod_cast hpos)
+  have step (V : ℝ) (hV : S < V) : S ≤ E / (s * D) + V / K := by
+    have hlim := (tendsto_scaled_div_rounded (s := s) hF hn hscale).add
+      (hscale.const_mul (V * (D / K : ℕ)))
+    have hle : f ≤ᶠ[atTop] (fun x =>
+        F (n x) / s / x + (V * (D / K : ℕ)) * ((n x : ℝ) / x)) := by
+      filter_upwards [hsmallArg.eventually (eventually_psi_le_mul_of_limsup_lt hV),
+        eventually_gt_atTop (0 : ℝ)] with x hsmall hx
+      have hceil : x / D ≤ (n x : ℝ) := by
+        simpa only [n, div_mul_eq_mul_div, one_mul] using Nat.le_ceil (1 / (D : ℝ) * x)
+      have hrec := (le_div_iff₀' hs).mpr (hbound (n x))
+      dsimp [f]
+      rw [← mul_div_assoc, ← add_div, div_le_div_iff_of_pos_right hx]
+      linarith only [psi_mono ((div_le_iff₀' hD).mp hceil), hrec, hsmall]
+    calc S ≤ _ := limsup_le_limsup hle isCoboundedUnder_psi_div hlim.isBoundedUnder_le
+      _ = E / (s * D) + (V * (D / K : ℕ)) * (1 / (D : ℝ)) := hlim.limsup_eq
+      _ = _ := by
+        rw [Nat.cast_div hdvd hKpos.ne']
+        field_simp
+  have hfixed : (K : ℝ) * (S - E / (s * D)) ≤ S := by
+    apply le_of_forall_gt_imp_ge_of_dense
+    intro V hV
+    apply (le_div_iff₀' hKpos).mp
+    linarith only [step V hV]
+  have hS : S ≤ (K : ℝ) * E / (((K : ℝ) - 1) * s * D) := calc
+    S ≤ ((K : ℝ) * (E / (s * D))) / ((K : ℝ) - 1) := by
+      apply (le_div_iff₀ (sub_pos.mpr hK')).mpr
+      linarith only [hfixed]
+    _ = _ := by
+      rw [← mul_div_assoc, div_div]
+      ring_nf
+  exact eventually_psi_le_mul_of_limsup_lt (hS.trans_lt hU)
+
 /-- Every slope above `C/25` is an eventual upper bound for `ψ` on the real line. -/
 theorem eventually_psi_le_mul {C U : ℝ}
     (hT : Tendsto (fun n : ℕ => chebyshevLogRatio n / (n : ℝ)) atTop (nhds C))
     (hU : C / 25 < U) : ∀ᶠ x : ℝ in atTop, ψ x ≤ U * x := by
-  let f (x : ℝ) := ψ x / x
-  let S := limsup f atTop
-  let n (x : ℝ) := ⌈(1 / 30 : ℝ) * x⌉₊
-  have hn : Tendsto n atTop atTop :=
-    tendsto_nat_ceil_atTop.comp (tendsto_id.const_mul_atTop (by norm_num : (0 : ℝ) < 1 / 30))
-  have hscale : Tendsto (fun x => (n x : ℝ) / x) atTop (nhds (1 / 30)) :=
-    tendsto_nat_ceil_mul_div_atTop (by norm_num)
-  have hfive : Tendsto (fun x => 5 * (n x : ℝ)) atTop atTop :=
-    (tendsto_natCast_atTop_atTop.comp hn).const_mul_atTop (by norm_num)
-  have step (V : ℝ) (hV : S < V) : S ≤ C / 30 + V / 6 := by
-    have hlim := (tendsto_chebyshevLogRatio_rounded hT hn hscale).add
-      (hscale.const_mul (5 * V))
-    have hle : f ≤ᶠ[atTop] (fun x => chebyshevLogRatio (n x) / x + 5 * V * ((n x : ℝ) / x)) := by
-      filter_upwards [hfive.eventually (eventually_psi_le_mul_of_limsup_lt hV),
-        eventually_gt_atTop (0 : ℝ)] with x hsmall hx
-      have harg : x ≤ 30 * (n x : ℝ) := by
-        have h := Nat.le_ceil ((1 / 30 : ℝ) * x)
-        dsimp [n]
-        linarith only [h]
-      have hrec := psi_sub_le_chebyshevLogRatio (n x)
-      dsimp [f]
-      rw [← mul_div_assoc, ← add_div, div_le_div_iff_of_pos_right hx]
-      linarith only [psi_mono harg, hrec, hsmall]
-    calc S ≤ _ := limsup_le_limsup hle isCoboundedUnder_psi_div hlim.isBoundedUnder_le
-      _ = C / 30 + 5 * V * (1 / 30) := hlim.limsup_eq
-      _ = _ := by ring
-  have hS : S ≤ C / 25 := by
-    have : 6 * (S - C / 30) ≤ S := by
-      apply le_of_forall_gt_imp_ge_of_dense
-      intro V hV
-      linarith only [step V hV]
-    linarith only [this]
-  exact eventually_psi_le_mul_of_limsup_lt (hS.trans_lt hU)
+  apply eventually_psi_le_mul_of_mul_psi_sub_le (D := 30) (K := 6) (s := 1)
+    (by decide) (by decide) (by decide) zero_lt_one hT
+  · simpa using psi_sub_le_chebyshevLogRatio
+  · convert hU using 1
+    norm_num
+    ring
 
 /-- Counting both intervals in the factorial ratio makes every slope above `3C/77`
 an eventual upper bound for `ψ`. -/
@@ -118,7 +159,8 @@ theorem eventually_psi_le_mul_of_two_intervals {C U : ℝ}
       push_cast
       ring
     · norm_num
-  have hratio := tendsto_chebyshevLogRatio_rounded hT hseven hsevenScale
+  have hratio := tendsto_scaled_div_rounded (s := 1) hT hseven hsevenScale
+  simp only [div_one, one_mul] at hratio
   have harg (a : ℝ) (ha : 0 < a) : Tendsto (fun x => a * (n x : ℝ)) atTop atTop :=
     (tendsto_natCast_atTop_atTop.comp hn).const_mul_atTop ha
   have step (V L : ℝ) (hV : S < V) (hL : L < C / 30) :
@@ -144,5 +186,19 @@ theorem eventually_psi_le_mul_of_two_intervals {C U : ℝ}
     refine le_of_forall_pos_le_add fun ε hε => ?_
     linarith only [step (S + ε) (C / 30 - ε) (lt_add_of_pos_right _ hε) (sub_lt_self _ hε), hε]
   exact eventually_psi_le_mul_of_limsup_lt (hS.trans_lt hU)
+
+/- The two real-argument estimates for the factorial certificate at scale 27720. -/
+example {F : ℕ → ℝ} {E L : ℝ} (hF : Tendsto (fun n : ℕ => F n / n) atTop (nhds E))
+    (hbound : ∀ n : ℕ, F n ≤ 15 * ψ (27720 * (n : ℝ))) (hL : L < E / (15 * 27720)) :
+    ∀ᶠ x : ℝ in atTop, L * x ≤ ψ x :=
+  eventually_mul_le_psi_of_le_mul_psi (D := 27720) (s := 15) (by decide) (by norm_num)
+    hF hbound hL
+
+example {F : ℕ → ℝ} {E U : ℝ} (hF : Tendsto (fun n : ℕ => F n / n) atTop (nhds E))
+    (hbound : ∀ n : ℕ, 58 * (ψ (27720 * (n : ℝ)) - ψ (308 * (n : ℝ))) ≤ F n)
+    (hU : 90 * E / (89 * 58 * 27720) < U) : ∀ᶠ x : ℝ in atTop, ψ x ≤ U * x := by
+  apply eventually_psi_le_mul_of_mul_psi_sub_le (D := 27720) (K := 90) (s := 58)
+    (by decide) (by decide) (by decide) (by norm_num) hF hbound
+  simpa only [Nat.cast_ofNat, show (90 : ℝ) - 1 = 89 by norm_num] using hU
 
 end ErdosSwarm.Erdos30

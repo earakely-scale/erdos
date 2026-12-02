@@ -81,6 +81,33 @@ theorem log_factorial_mul_div (a n : ℕ) (ha : 0 < a) (hn : n ≠ 0) :
   rw [Real.log_mul ha'.ne' hn'.ne']
   field_simp
 
+/-- For a balanced integer row on the divisors of `D`, the normalized sum of log factorials
+converges to the sum of the terms `c d * (D/d) * log (D/d)`. -/
+theorem tendsto_balanced_log_factorial_sum_div {D : ℕ} (hD : 0 < D) (c : ℕ → ℤ)
+    (hb : ∑ d ∈ D.divisors, c d * (↑(D / d) : ℤ) = 0) :
+    Tendsto (fun n : ℕ =>
+      (∑ d ∈ D.divisors, (c d : ℝ) * Real.log (((D / d) * n).factorial : ℝ)) / n)
+      atTop (𝓝 (∑ d ∈ D.divisors, (c d : ℝ) * (D / d : ℕ) * Real.log (D / d : ℕ))) := by
+  let t (d : ℕ) := D / d
+  have hbalance : ∑ d ∈ D.divisors, (c d : ℝ) * (t d : ℝ) = 0 := by
+    simpa only [t, Int.cast_sum, Int.cast_mul, Int.cast_natCast, Int.cast_zero] using
+      congrArg (fun z : ℤ => (z : ℝ)) hb
+  have hterm (d : ℕ) (hd : d ∈ D.divisors) :
+      Tendsto (fun n : ℕ => (c d : ℝ) * Real.log ((t d * n).factorial : ℝ) / n -
+        ((c d : ℝ) * t d) * (Real.log n - 1))
+        atTop (𝓝 ((c d : ℝ) * t d * Real.log (t d))) := by
+    have ht : 0 < t d := Nat.div_pos (Nat.le_of_dvd hD (Nat.mem_divisors.mp hd).1)
+      (Nat.pos_of_mem_divisors hd)
+    have h := ((tendsto_stirlingErr_mul_div (t d) ht).const_mul ((c d : ℝ) * t d)).const_add
+      ((c d : ℝ) * t d * Real.log (t d))
+    simp only [mul_zero, add_zero] at h
+    refine h.congr' ?_
+    filter_upwards [eventually_ne_atTop 0] with n hn
+    rw [mul_div_assoc, log_factorial_mul_div _ _ ht hn]
+    ring
+  refine (tendsto_finsetSum D.divisors hterm).congr fun n => ?_
+  rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hbalance, zero_mul, sub_zero, Finset.sum_div]
+
 /-- The limit constant `30 log 30 - 15 log 15 - 10 log 10 - 6 log 6`. -/
 theorem chebyshev_const_pos :
     0 < 14 * Real.log 2 + 9 * Real.log 3 + 5 * Real.log 5 := by
