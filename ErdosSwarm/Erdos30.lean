@@ -133,6 +133,21 @@ theorem h_four : h 4 = 3 := by
     have hF : ({1, 2, 4} : Finset ℕ) ⊆ Finset.Icc 1 4 := by decide
     simpa using card_le_h hS hF
 
+/-- The Sidon triple in `[1, 4]` stays maximal in size in `[1, 5]`,
+where every four-element subset has a repeated pair sum. -/
+theorem h_five : h 5 = 3 := by
+  apply le_antisymm
+  · by_contra! hlarge
+    obtain ⟨F, hF, hS, hcard⟩ := exists_eq_h 5
+    obtain ⟨G, hGF, hGcard⟩ := Finset.exists_subset_card_eq (show 4 ≤ F.card by omega)
+    have hcollision : ∀ G ∈ (Finset.Icc 1 5 : Finset ℕ).powersetCard 4,
+        ¬ IsSidon (G : Set ℕ) := by
+      simp only [IsSidon, Finset.mem_coe]
+      decide
+    exact hcollision G (Finset.mem_powersetCard.mpr ⟨hGF.trans hF, hGcard⟩)
+      (Set.IsSidon.subset hS hGF)
+  · simpa only [h_four] using h_mono (show 4 ≤ 5 by decide)
+
 theorem h_le_two_sqrt (N : ℕ) : (h N : ℝ) ≤ 2 * Real.sqrt N := by
   obtain ⟨F, hF, hS, hc⟩ := exists_eq_h N
   have hsq := ErdosSwarm.Erdos329.sidon_card_sq hS (fun x hx => hF hx)
