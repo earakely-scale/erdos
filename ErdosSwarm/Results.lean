@@ -23,6 +23,7 @@ import ErdosSwarm.Erdos69Irrationality
 import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
 import FormalConjectures.ErdosProblems.«707»
+import ErdosSwarm.Erdos91Three
 
 /-!
 # Results
@@ -152,5 +153,13 @@ theorem erdos_707_singer_construction : type_of% @Erdos707.erdos_707.variants.si
     simp only [hcard, Nat.add_sub_cancel, Nat.add_mul, one_mul, sq]
   obtain ⟨hperfect, hsize⟩ := ErdosSwarm.Erdos707.isPerfectDifferenceSet_of_sidon_card_eq S hSidon hcount
   exact ⟨_, hperfect, hsize.trans hcard⟩
+
+/-- The equilateral triangle is the unique optimal three-point configuration up to similarity. -/
+theorem erdos_91_variants_three : type_of% @Erdos91.erdos_91.variants.three :=
+  ErdosSwarm.Erdos91.uniqueMinimizer_three
+
+/-- Every optimal three-point set is similar to the reference unit equilateral triangle. -/
+theorem erdos_91_test_equiTriangle_unique_optimal : type_of% @Erdos91.erdos_91.test.equiTriangle_unique_optimal :=
+  ErdosSwarm.Erdos91.equiTriangle_unique_optimal
 
 end ErdosSwarm.Results

@@ -113,6 +113,7 @@ import ErdosSwarm.Erdos69SurvivingTail
 import ErdosSwarm.Erdos69Truncation
 import ErdosSwarm.Erdos955
 import ErdosSwarm.Results
+import ErdosSwarm.Erdos91Three
 
 /-!
 # The erdos swarm's proofs
