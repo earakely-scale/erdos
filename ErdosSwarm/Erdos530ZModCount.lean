@@ -24,4 +24,13 @@ theorem sidon_zmod_card_mul_pred_le {m : ℕ} [NeZero m] (S : Finset (ZMod m))
         · exact (hne h.1).elim
     _ = m - 1 := by rw [card_erase_of_mem (mem_univ _), card_univ, ZMod.card]
 
+/-- The square of the predecessor of a cyclic Sidon set's cardinality is below the modulus. -/
+theorem sidon_zmod_pred_card_sq_lt {m : ℕ} [NeZero m] (S : Finset (ZMod m))
+    (hS : IsSidon (S : Set (ZMod m))) : (S.card - 1) ^ 2 < m := by
+  calc
+    (S.card - 1) ^ 2 ≤ S.card * (S.card - 1) := by
+      simpa only [pow_two] using Nat.mul_le_mul_right (S.card - 1) (Nat.sub_le S.card 1)
+    _ ≤ m - 1 := sidon_zmod_card_mul_pred_le S hS
+    _ < m := Nat.sub_lt (NeZero.pos m) Nat.zero_lt_one
+
 end ErdosSwarm.Erdos530
