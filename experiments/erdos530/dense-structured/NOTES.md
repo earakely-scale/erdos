@@ -27,7 +27,7 @@ The order-two difference cap alone is insufficient. In Z_8, U={0,1,2,5} has at m
 
 ## 2. Short quotient intervals
 
-**Theorem.** Let a cyclic interval I of length d in Z_q satisfy 2(d−1)<q, and set D=π⁻¹(R). For any integer 1≤w≤d, if Z_{Lw} has a Sidon set of size b, then any subinterval J ⊆ I of length w gives
+**Theorem.** Let R ⊆ Z_q be arbitrary, let a cyclic interval I of length d in Z_q satisfy 2(d−1)<q, and set D=π⁻¹(R). For any integer 1≤w≤d, if Z_{Lw} has a Sidon set of size b, then any subinterval J ⊆ I of length w gives
 
     F_m(D) ≥ (|R∩J|/w) b.
 
@@ -113,4 +113,4 @@ Observed ranges across four uniform quotients of each size, always with density 
 | 45 | 6 | 9 |
 | 54 | 7 | 9 |
 
-All 20 samples gain at least one point over arbitrary lifts of quotient Sidon sets. The observed normalized maxima in the ambient group range from 5/6 to 7/√54. The group sizes are too small to distinguish a constant gain over 4/9 from finite-size effects.
+All 20 samples gain at least one point over arbitrary lifts of quotient Sidon sets. The observed normalized maxima in the ambient group range from 5/6 to 1, with both endpoints attained at q = 18. The group sizes are too small to distinguish a constant gain over 4/9 from finite-size effects.
