@@ -80,6 +80,7 @@ import ErdosSwarm.Erdos530Interval
 import ErdosSwarm.Erdos530Chernoff
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Uniform
+import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos69
 import ErdosSwarm.Erdos69AffineAverage
 import ErdosSwarm.Erdos69AffineModel
