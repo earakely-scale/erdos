@@ -38,6 +38,20 @@ theorem box_sum_modEq {q w L x₁ x₂ x₃ x₄ e₁ e₂ e₃ e₄ : ℕ} (hw 
 def boxPoint {w L : ℕ} (k : ℕ) (p : Fin w × Fin L) : ZMod (L * k) :=
   (p.1.val + p.2.val * k : ℕ)
 
+/-- If the box width is at most the sheet spacing, each point determines both coordinates. -/
+theorem boxPoint_injective {w L k : ℕ} (hk : w ≤ k) :
+    Function.Injective (boxPoint k : Fin w × Fin L → ZMod (L * k)) := by
+  rintro ⟨x, e⟩ ⟨y, f⟩ h
+  simp only [boxPoint, ZMod.natCast_eq_natCast_iff] at h
+  have hx := x.isLt.trans_le hk
+  have hxy : x = y := by
+    apply Fin.ext
+    simpa using box_modEq_change_width (t := 0) hx (y.isLt.trans_le hk) h
+  subst y
+  have hef : e.val ≡ f.val [MOD L] :=
+    Nat.ModEq.mul_right_cancel' (Nat.ne_zero_of_lt hx) (Nat.ModEq.add_left_cancel' x.val h)
+  exact Prod.ext rfl (Fin.ext (hef.eq_of_lt_of_lt e.isLt f.isLt))
+
 /-- The points `x + e*q` in the box for which `x + e*w` belongs to `B`. -/
 def boxPreimage {L w : ℕ} (q : ℕ) (B : Finset (ZMod (L * w))) : Finset (ZMod (L * q)) :=
   ((Finset.univ : Finset (Fin w × Fin L)).filter fun p => boxPoint w p ∈ B).image (boxPoint q)
