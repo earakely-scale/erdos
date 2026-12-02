@@ -32,6 +32,17 @@ theorem h_mono : Monotone h := by
   rw [← hc]
   exact card_le_h hS (hF.trans (Finset.Icc_subset_Icc_right hMN))
 
+/-- Enlarging the interval by one point raises `h` by at most one. -/
+theorem h_succ_le (N : ℕ) : h (N + 1) ≤ h N + 1 := by
+  obtain ⟨F, hF, hS, hcard⟩ := exists_eq_h (N + 1)
+  have hsub : F.erase (N + 1) ⊆ Finset.Icc 1 N := by
+    simpa only [Finset.Icc_erase_right, Finset.Ico_add_one_right_eq_Icc] using
+      Finset.erase_subset_erase (N + 1) hF
+  have hSidon : IsSidon (F.erase (N + 1) : Set ℕ) :=
+    Set.IsSidon.subset hS (Finset.erase_subset _ _)
+  rw [← hcard, ← tsub_le_iff_right]
+  exact Finset.pred_card_le_card_erase.trans (card_le_h hSidon hsub)
+
 theorem h_zero : h 0 = 0 := by
   obtain ⟨F, hF, _, hc⟩ := exists_eq_h 0
   apply Nat.eq_zero_of_le_zero
