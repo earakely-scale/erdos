@@ -24,6 +24,7 @@ import ErdosSwarm.Erdos20
 import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28Tail
+import ErdosSwarm.Erdos28WeakTail
 import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Lower
 import ErdosSwarm.Erdos5Normalization
