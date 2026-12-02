@@ -216,7 +216,9 @@ theorem ruzsa_sidon {p : ℕ} [Fact p.Prime] {g : ZMod p}
       have hkj : g ^ k = g ^ j := by rw [hil, add_comm] at hadd; exact add_right_cancel hadd
       exact Or.inr ⟨congrArg f (hinj hi hl hil), congrArg f (hinj hk' hj hkj)⟩
 
-private theorem exists_ruzsa_sidon {p : ℕ} [Fact p.Prime] :
+/-- Ruzsa's construction gives a Sidon set of size `p - 1` modulo `p * (p - 1)` for every
+prime `p` (Ruzsa, *Solving a linear equation in a set of integers I*, Theorem 4.4). -/
+theorem exists_ruzsa_sidon {p : ℕ} [Fact p.Prime] :
     ∃ S : Finset (ZMod (p * (p - 1))), S.card = p - 1 ∧ IsSidon (S : Set (ZMod (p * (p - 1)))) := by
   obtain ⟨u, hu⟩ := isCyclic_iff_exists_orderOf_eq_natCard.mp
     (inferInstance : IsCyclic (ZMod p)ˣ)

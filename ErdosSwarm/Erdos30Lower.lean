@@ -1,11 +1,13 @@
 import ErdosSwarm.Erdos30
+import ErdosSwarm.Erdos530
 import ErdosSwarm.Erdos530Spread
 
 /-!
 # Erdős Problem 30 lower bounds
 
 Averaging translates of a cyclic Sidon set against an initial interval gives
-a lower bound for the largest Sidon subset of that interval.
+a lower bound for the largest Sidon subset of that interval. With Ruzsa's set
+modulo `p * (p - 1)`, this gives `h ((p - 1) ^ 2) ≥ p - 1` for every prime `p`.
 -/
 
 namespace ErdosSwarm.Erdos30
@@ -53,5 +55,31 @@ theorem min_mul_card_le_mul_h_of_isSidon (N : ℕ) {m : ℕ} [NeZero m]
   rw [card_image_of_injective _ hinj] at hcard
   rw [ZMod.card, hI] at havg
   exact havg.trans (Nat.mul_le_mul_left m hcard)
+
+/-- Averaging Ruzsa's set of density `1 / p` over intervals of length at most `p * (p - 1)`
+gives an interval lower bound for every prime `p`. -/
+theorem min_le_prime_mul_h (p : ℕ) (hp : p.Prime) (N : ℕ) :
+    min N (p * (p - 1)) ≤ p * _root_.Erdos30.h N := by
+  have : Fact p.Prime := ⟨hp⟩
+  have hpos := Nat.sub_pos_of_lt hp.one_lt
+  have : NeZero (p * (p - 1)) := ⟨(Nat.mul_pos hp.pos hpos).ne'⟩
+  obtain ⟨S, hcard, hS⟩ := exists_ruzsa_sidon (p := p)
+  have hbound := min_mul_card_le_mul_h_of_isSidon N S hS
+  rw [hcard, mul_right_comm p (p - 1) (_root_.Erdos30.h N)] at hbound
+  exact Nat.le_of_mul_le_mul_right hbound hpos
+
+/-- The interval of length `(p - 1) ^ 2` contains a Sidon set of at least `p - 1` elements. -/
+theorem pred_prime_le_h_sq (p : ℕ) (hp : p.Prime) :
+    p - 1 ≤ _root_.Erdos30.h ((p - 1) ^ 2) := by
+  obtain ⟨q, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne_zero
+  simp only [Nat.succ_sub_one]
+  have hbound := min_le_prime_mul_h (q + 1) hp (q ^ 2)
+  rw [Nat.succ_sub_one, min_eq_left (by
+    rw [sq]
+    exact Nat.mul_le_mul_right q (Nat.le_succ q))] at hbound
+  by_contra! hlt
+  -- If h + 1 ≤ q, then (q + 1) * h ≤ q² - 1, contradicting the interval bound.
+  have hstep := Nat.mul_le_mul_left (q + 1) (Nat.succ_le_of_lt hlt)
+  nlinarith only [hbound, hstep]
 
 end ErdosSwarm.Erdos30
