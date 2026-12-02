@@ -9,6 +9,7 @@ A composite natural number has a proper divisor at least as large as its square 
 Together with the divisor `1`, this bounds the composite preimages of bounded sets.
 Chebyshev's prime-counting bound then gives natural density zero for finite-target preimages.
 Counting multiples bounds the tail of the normalized proper-divisor sum.
+Cauchy–Schwarz over the outputs above `1` bounds a finite preimage count by squared fibre sizes.
 -/
 
 namespace ErdosSwarm.Erdos955
@@ -214,5 +215,45 @@ theorem card_tail_le (X : ℕ) {C : ℝ} (hC : 0 < C) :
     _ ≤ ∑ n ∈ Ioc 0 X, (σ 1 n : ℝ) / n :=
       sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => by positivity)
     _ ≤ 2 * X := sum_sigma_div_le X
+
+/-- Finite collision inequality away from the outputs `0` and `1`.
+
+Among `n < X`, the number whose aliquot sum lies in `A ∩ (1, Y)`, squared, is at most the size of
+`A ∩ (1, Y)` times the sum over `1 < y < Y` of the squared fibre sizes `#{n < X | s n = y}`.
+The outputs `0` and `1` are left out because the fibre over `1` contains every prime below `X`.
+Nothing is assumed about `X`, `Y` or `A`. -/
+theorem card_preimage_sq_le_card_mul_sum_fiber_sq (X Y : ℕ) (A : Set ℕ) [DecidablePred (· ∈ A)] :
+    ((range X).filter (fun n => 1 < s n ∧ s n < Y ∧ s n ∈ A)).card ^ 2 ≤
+      ((range Y).filter (fun y => 1 < y ∧ y ∈ A)).card *
+        ∑ y ∈ (range Y).filter (fun y => 1 < y),
+          ((range X).filter (fun n => s n = y)).card ^ 2 := by
+  set D := (range X).filter (fun n => 1 < s n ∧ s n < Y ∧ s n ∈ A) with hD
+  set B := (range Y).filter (fun y => 1 < y ∧ y ∈ A) with hB
+  have hmaps : (D : Set ℕ).MapsTo s B := by
+    intro n hn
+    obtain ⟨-, h1, hY, hA⟩ := mem_filter.mp (mem_coe.mp hn)
+    exact mem_coe.mpr (mem_filter.mpr ⟨mem_range.mpr hY, h1, hA⟩)
+  have hfiber : ∀ y ∈ B,
+      (D.filter (fun n => s n = y)).card = ((range X).filter (fun n => s n = y)).card := by
+    intro y hy
+    obtain ⟨hyY, h1, hA⟩ := mem_filter.mp hy
+    congr 1
+    ext n
+    simp only [hD, mem_filter]
+    constructor
+    · rintro ⟨⟨hn, -⟩, rfl⟩
+      exact ⟨hn, rfl⟩
+    · rintro ⟨hn, rfl⟩
+      exact ⟨⟨hn, h1, mem_range.mp hyY, hA⟩, rfl⟩
+  calc
+    D.card ^ 2 = (∑ y ∈ B, ((range X).filter (fun n => s n = y)).card) ^ 2 := by
+      rw [card_eq_sum_card_fiberwise hmaps, sum_congr rfl hfiber]
+    _ ≤ B.card * ∑ y ∈ B, ((range X).filter (fun n => s n = y)).card ^ 2 :=
+      sq_sum_le_card_mul_sum_sq
+    _ ≤ B.card * ∑ y ∈ (range Y).filter (fun y => 1 < y),
+          ((range X).filter (fun n => s n = y)).card ^ 2 := by
+      refine Nat.mul_le_mul_left _ (sum_le_sum_of_subset fun y hy => ?_)
+      obtain ⟨hyY, h1, -⟩ := mem_filter.mp hy
+      exact mem_filter.mpr ⟨hyY, h1⟩
 
 end ErdosSwarm.Erdos955
