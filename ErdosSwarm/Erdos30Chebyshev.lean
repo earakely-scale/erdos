@@ -22,7 +22,7 @@ noncomputable def chebyshevLogRatio (n : ℕ) : ℝ :=
     Real.log ((6 * n).factorial : ℝ)
 
 /-- Expand a log factorial on any common summation interval ending at or above `m`. -/
-private theorem log_factorial_eq_sum {m M : ℕ} (hm : m ≤ M) :
+theorem log_factorial_eq_sum {m M : ℕ} (hm : m ≤ M) :
     Real.log (m.factorial : ℝ) = ∑ d ∈ Ioc 0 M, Λ d * (↑(m / d) : ℝ) := by
   calc
     Real.log (m.factorial : ℝ) = ∑ i ∈ Ioc 0 m, Real.log (i : ℝ) := by
@@ -69,7 +69,9 @@ private theorem chebyshevLogRatio_eq_sum (n : ℕ) :
     show 30 * n / 5 = 6 * n by omega]
   ring
 
-private theorem psi_sub_eq_sum_Ioc {a b : ℕ} (hab : a ≤ b) :
+/-- The increment of Chebyshev's `ψ` between natural endpoints is the von Mangoldt sum on
+the left-open interval. -/
+theorem psi_sub_eq_sum_Ioc {a b : ℕ} (hab : a ≤ b) :
     Chebyshev.psi (b : ℝ) - Chebyshev.psi (a : ℝ) = ∑ d ∈ Ioc a b, Λ d := by
   simp only [Chebyshev.psi, Nat.floor_natCast]
   rw [← sum_Ioc_consecutive (fun d => Λ d) (Nat.zero_le _) hab, add_sub_cancel_left]
