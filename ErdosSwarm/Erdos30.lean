@@ -38,6 +38,20 @@ theorem h_zero : h 0 = 0 := by
   rw [← hc]
   simpa using Finset.card_le_card hF
 
+/-- The whole interval `{1, 2}` is Sidon, so its maximum Sidon subset has size two. -/
+theorem h_two : h 2 = 2 := by
+  apply le_antisymm
+  · obtain ⟨F, hF, _, hc⟩ := exists_eq_h 2
+    rw [← hc]
+    simpa using Finset.card_le_card hF
+  · have hS : IsSidon (({1, 2} : Finset ℕ) : Set ℕ) := by
+      intro a ha b hb c hc d hd hsum
+      simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
+        Set.mem_singleton_iff] at ha hb hc hd
+      omega
+    have hF : ({1, 2} : Finset ℕ) ⊆ Finset.Icc 1 2 := by decide
+    simpa using card_le_h hS hF
+
 theorem h_one : h 1 = 1 := by
   apply le_antisymm
   · obtain ⟨F, hF, _, hc⟩ := exists_eq_h 1
