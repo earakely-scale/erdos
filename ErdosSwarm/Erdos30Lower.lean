@@ -153,4 +153,11 @@ theorem sqrt_div_two_le_h (N : ℕ) : Nat.sqrt (N / 2) ≤ _root_.Erdos30.h N :=
       Nat.div_le_of_le_mul (by simpa only [Nat.mul_assoc] using le_two_mul_h_mul_succ N)
     _ < _ := Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self _) (Nat.succ_pos _)
 
+open Filter in
+/-- The maximum size of a Sidon subset of `[1, N]` tends to infinity as `N` grows. -/
+theorem tendsto_h_atTop : Tendsto _root_.Erdos30.h atTop atTop := by
+  refine tendsto_atTop_atTop.mpr fun b => ⟨b ^ 2 * 2, fun N hN => ?_⟩
+  have hsq : b ^ 2 ≤ N / 2 := (Nat.le_div_iff_mul_le (by decide)).2 hN
+  exact (Nat.le_sqrt'.2 hsq).trans (sqrt_div_two_le_h N)
+
 end ErdosSwarm.Erdos30
