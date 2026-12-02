@@ -15,6 +15,27 @@ open Real Filter
 
 namespace ErdosSwarm.Erdos5
 
+/-- Consecutive primes are strictly increasing, so their gap is positive. -/
+theorem primeGap_pos (n : ℕ) : 0 < primeGap n := by
+  unfold primeGap
+  exact Nat.sub_pos_of_lt ((Nat.nth_strictMono Nat.infinite_setOfPred_prime) (Nat.lt_succ_self n))
+
+/-- The primes are zero-indexed, with `p_0 = 2` and `p_1 = 3`. -/
+theorem primeGap_zero : primeGap 0 = 1 := by
+  simp [primeGap, Nat.nth_prime_zero_eq_two, Nat.nth_prime_one_eq_three]
+
+/-- Every gap after the first is even because both endpoint primes are odd. -/
+theorem primeGap_even {n : ℕ} (hn : 1 ≤ n) : Even (primeGap n) := by
+  have nth_odd (k : ℕ) (hk : 0 < k) : Odd (Nat.nth Nat.Prime k) := by
+    have hlt := (Nat.nth_strictMono Nat.infinite_setOfPred_prime) hk
+    rw [Nat.nth_prime_zero_eq_two] at hlt
+    exact (Nat.prime_nth_prime k).odd_of_ne_two hlt.ne'
+  obtain ⟨a, ha⟩ := nth_odd n hn
+  obtain ⟨b, hb⟩ := nth_odd (n + 1) (Nat.succ_pos n)
+  refine ⟨b - a, ?_⟩
+  unfold primeGap
+  omega
+
 /-- Bertrand's postulate gives a factor-two bound for consecutive primes. -/
 theorem nth_prime_succ_le_two_mul (n : ℕ) :
     Nat.nth Nat.Prime (n + 1) ≤ 2 * Nat.nth Nat.Prime n := by
