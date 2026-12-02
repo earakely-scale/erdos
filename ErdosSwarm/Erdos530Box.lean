@@ -56,6 +56,19 @@ theorem boxPoint_injective {w L k : ℕ} (hk : w ≤ k) :
 def boxPreimage {L w : ℕ} (q : ℕ) (B : Finset (ZMod (L * w))) : Finset (ZMod (L * q)) :=
   ((Finset.univ : Finset (Fin w × Fin L)).filter fun p => boxPoint w p ∈ B).image (boxPoint q)
 
+/-- With sheet spacing equal to the width, the box coordinates enumerate every residue once. -/
+theorem boxPoint_bijective {w L : ℕ} (hL : 0 < L) (hw : 0 < w) :
+    Function.Bijective (boxPoint w : Fin w × Fin L → ZMod (L * w)) := by
+  have : NeZero (L * w) := ⟨(Nat.mul_pos hL hw).ne'⟩
+  refine (Fintype.bijective_iff_injective_and_card _).2 ⟨boxPoint_injective le_rfl, ?_⟩
+  simp [ZMod.card, Nat.mul_comm]
+
+/-- Pulling a set back into a box with sheet spacing at least its width preserves its size. -/
+theorem card_boxPreimage {q w L : ℕ} (hL : 0 < L) (hw : 0 < w) (hwq : w ≤ q)
+    (B : Finset (ZMod (L * w))) : (boxPreimage q B).card = B.card := by
+  rw [boxPreimage, Finset.card_image_of_injective _ (boxPoint_injective hwq)]
+  exact Finset.card_bijective (boxPoint w) (boxPoint_bijective hL hw) (by simp)
+
 /-- The preimage in a short box of a Sidon set modulo `L*w` is Sidon modulo `L*q`. -/
 theorem isSidon_boxPreimage {q w L : ℕ} (hw : 2 * (w - 1) < q)
     (B : Finset (ZMod (L * w))) (hB : IsSidon (B : Set (ZMod (L * w)))) :
