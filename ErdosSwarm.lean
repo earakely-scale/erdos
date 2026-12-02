@@ -58,6 +58,7 @@ import ErdosSwarm.Erdos530Label
 import ErdosSwarm.Erdos530Extract
 import ErdosSwarm.Erdos530Grid
 import ErdosSwarm.Erdos530Box
+import ErdosSwarm.Erdos530BoxCount
 import ErdosSwarm.Erdos530BoxAverage
 import ErdosSwarm.Erdos530BoxRuzsa
 import ErdosSwarm.Erdos530
