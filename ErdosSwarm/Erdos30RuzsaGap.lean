@@ -18,7 +18,7 @@ open Finset Filter ErdosSwarm.Erdos530
 local notation "h" => _root_.Erdos30.h
 
 /-- Lift a translated cyclic Sidon set with representatives below `L` into `[1, L]`. -/
-private theorem card_le_h_of_translate_val_lt {m L : ℕ} [NeZero m] (S : Finset (ZMod m))
+theorem card_le_h_of_translate_val_lt {m L : ℕ} [NeZero m] (S : Finset (ZMod m))
     (hS : IsSidon (S : Set (ZMod m))) (t : ZMod m) (hval : ∀ x ∈ S, (x + t).val < L) :
     S.card ≤ h L := by
   classical
