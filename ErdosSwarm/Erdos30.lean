@@ -133,6 +133,22 @@ theorem h_four : h 4 = 3 := by
     have hF : ({1, 2, 4} : Finset ℕ) ⊆ Finset.Icc 1 4 := by decide
     simpa using card_le_h hS hF
 
+/-- The Sidon set `{1, 2, 5, 7}` gives a four-element witness in `[1, 7]`. -/
+theorem four_le_h_seven : 4 ≤ h 7 := by
+  change ({1, 2, 5, 7} : Finset ℕ).card ≤ h 7
+  apply card_le_h
+  · simp only [IsSidon, Finset.mem_coe]
+    decide
+  · decide
+
+/-- The Sidon set `{1, 2, 5, 10, 12}` gives a five-element witness in `[1, 12]`. -/
+theorem five_le_h_twelve : 5 ≤ h 12 := by
+  change ({1, 2, 5, 10, 12} : Finset ℕ).card ≤ h 12
+  apply card_le_h
+  · simp only [IsSidon, Finset.mem_coe]
+    decide
+  · decide
+
 /-- The Sidon triple in `[1, 4]` stays maximal in size in `[1, 5]`,
 where every four-element subset has a repeated pair sum. -/
 theorem h_five : h 5 = 3 := by
