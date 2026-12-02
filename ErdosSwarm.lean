@@ -55,6 +55,7 @@ import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Sidon
 import ErdosSwarm.SidonCounting
+import ErdosSwarm.Singer
 import ErdosSwarm.WeakSidon
 import ErdosSwarm.WeakSidonEnergy
 import ErdosSwarm.WeakSidonTuran
