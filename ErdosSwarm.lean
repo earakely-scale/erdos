@@ -49,6 +49,7 @@ import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Sidon
 import ErdosSwarm.SidonCounting
 import ErdosSwarm.Erdos39
+import ErdosSwarm.Erdos530ZModCount
 import ErdosSwarm.Erdos530Label
 import ErdosSwarm.Erdos530Extract
 import ErdosSwarm.Erdos530Grid
