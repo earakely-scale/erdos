@@ -61,6 +61,10 @@ theorem h_one : h 1 = 1 := by
     have hF : ({1} : Finset ℕ) ⊆ Finset.Icc 1 1 := by simp
     simpa using card_le_h hS hF
 
+/-- For positive `N`, the largest Sidon subset of `[1, N]` has at least one element. -/
+theorem one_le_h (N : ℕ) (hN : 1 ≤ N) : 1 ≤ h N := by
+  simpa only [h_one] using h_mono hN
+
 theorem h_le_two_sqrt (N : ℕ) : (h N : ℝ) ≤ 2 * Real.sqrt N := by
   obtain ⟨F, hF, hS, hc⟩ := exists_eq_h N
   have hsq := ErdosSwarm.Erdos329.sidon_card_sq hS (fun x hx => hF hx)
