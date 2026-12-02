@@ -7,6 +7,8 @@ import Mathlib.Order.Interval.Set.Nat
 
 An eventual upper bound of two ordered representations gives a Sidon tail,
 so the Erdős–Turán estimate bounds the size of each initial segment.
+For a cofinite additive basis, counting unordered pairs in a sufficiently long initial
+segment rules out this eventual upper bound.
 -/
 
 namespace ErdosSwarm.Erdos28
@@ -64,5 +66,50 @@ theorem initialSegment_le_of_sumRep_le_two {A : Set ℕ} {M : ℕ}
   have hcount_real : ((A ∩ Set.Iic N).ncard : ℝ) ≤ M + 1 + (S.card : ℝ) := by
     exact_mod_cast hcount
   linarith [Erdos30.card_le_sqrt_add_quarter_of_pos hN hinterval hsidon]
+
+open Filter
+open scoped Pointwise
+
+/-- A cofinite additive basis has arbitrarily large sums with at least three
+ordered representations. -/
+theorem three_le_limsup_sumRep (A : Set ℕ) (h : (A + A)ᶜ.Finite) :
+    3 ≤ limsup (fun n : ℕ ↦ (sumRep A n : ℕ∞)) atTop := by
+  apply le_limsup_of_frequently_le'
+  rw [frequently_atTop]
+  intro M
+  by_contra! hsmall
+  have htwo (n : ℕ) (hn : M ≤ n) : sumRep A n ≤ 2 := by
+    have hlt : sumRep A n < 3 := by exact_mod_cast hsmall n hn
+    omega
+  let e := (A + A)ᶜ.ncard
+  let q := M + e + 8
+  let m := (A ∩ Set.Iic (q ^ 4)).ncard
+  let b := q ^ 2 + q + M + 2
+  -- At the fourth power the two root terms in the Sidon estimate are integers.
+  have hq : 0 < q := by
+    dsimp only [q]
+    omega
+  have hupper := initialSegment_le_of_sumRep_le_two htwo (q ^ 4) (pow_pos hq 4)
+  have hsqrt : Real.sqrt ((q ^ 4 : ℕ) : ℝ) = (q : ℝ) ^ 2 := by
+    rw [Nat.cast_pow, show (q : ℝ) ^ 4 = ((q : ℝ) ^ 2) ^ 2 by ring,
+      Real.sqrt_sq (by positivity)]
+  have hquarter : ((q ^ 4 : ℕ) : ℝ) ^ (4⁻¹ : ℝ) = q := by
+    rw [Nat.cast_pow, ← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg _)]
+    norm_num
+  rw [hsqrt, hquarter] at hupper
+  have hm : m ≤ b := by exact_mod_cast hupper
+  -- Covering the initial segment requires more unordered pairs than this bound permits.
+  have hcount : q ^ 4 + 1 ≤ (m + 1) * m / 2 + e := by
+    simpa only [Nat.choose_two_right, Nat.add_sub_cancel] using
+      initialSegment_choose_bound A h (q ^ 4)
+  have hpairs : (m + 1) * m ≤ (b + 1) * b := Nat.mul_le_mul (Nat.succ_le_succ hm) hm
+  have hgap : (b + 1) * b + 2 * e < 2 * (q ^ 4 + 1) := by
+    -- The expanded difference has nonnegative coefficients and a positive constant.
+    dsimp only [b, q]
+    zify
+    rw [← sub_pos]
+    ring_nf
+    positivity
+  omega
 
 end ErdosSwarm.Erdos28
