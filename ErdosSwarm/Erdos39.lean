@@ -1,6 +1,8 @@
 import FormalConjecturesForMathlib.Combinatorics.Basic
+import Mathlib.Analysis.Asymptotics.Defs
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Set.Card
+import Mathlib.Order.Interval.Set.Nat
 
 /-! # Forbidden extensions and greedy Sidon stages for Erdős Problem 39 -/
 
@@ -162,5 +164,110 @@ theorem greedySidonStage_mem_forbiddenExtensions {n x : ℕ} (hx : x ∈ Finset.
     (hskip : x ∉ greedySidonStage n) :
     x ∈ forbiddenExtensions (greedySidonStage n) :=
   ⟨(Finset.mem_Icc.mp hx).1, hskip, greedySidonStage_skipped hx hskip⟩
+
+/-- The set of all positive integers accepted by the greedy Sidon construction. -/
+def greedySidonSet : Set ℕ := ⋃ n, (greedySidonStage n : Set ℕ)
+
+theorem greedySidonSet_isSidon : IsSidon greedySidonSet := by
+  intro a ha b hb c hc d hd heq
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp ha
+  obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hb
+  obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hc
+  obtain ⟨l, hl⟩ := Set.mem_iUnion.mp hd
+  exact greedySidonStage_isSidon (max (max i j) (max k l))
+    a (greedySidonStage_mono (le_trans (le_max_left i j) (le_max_left _ _)) hi)
+    b (greedySidonStage_mono (le_trans (le_max_right i j) (le_max_left _ _)) hj)
+    c (greedySidonStage_mono (le_trans (le_max_left k l) (le_max_right _ _)) hk)
+    d (greedySidonStage_mono (le_trans (le_max_right k l) (le_max_right _ _)) hl) heq
+
+theorem greedySidonSet_count (n : ℕ) :
+    (Set.Icc 1 n ∩ greedySidonSet).ncard = (greedySidonStage n).card := by
+  rw [← Set.ncard_coe_finset]
+  congr 1
+  ext x
+  constructor
+  · rintro ⟨hx, hmem⟩
+    obtain ⟨m, hm⟩ := Set.mem_iUnion.mp hmem
+    change x ∈ greedySidonStage m at hm
+    change x ∈ greedySidonStage n
+    by_cases h : m ≤ n
+    · exact greedySidonStage_mono h hm
+    · rw [greedySidonStage_restrict (Nat.le_of_not_ge h)]
+      exact Finset.mem_inter.mpr ⟨hm, Finset.mem_Icc.mpr hx⟩
+  · intro hx
+    exact ⟨Finset.mem_Icc.mp (greedySidonStage_subset_Icc n hx), Set.mem_iUnion.mpr ⟨n, hx⟩⟩
+
+theorem greedySidonStage_card_bound (n : ℕ) :
+    n ≤ (greedySidonStage n).card + (greedySidonStage n).card ^ 2 +
+      (greedySidonStage n).card ^ 3 := by
+  let S := greedySidonStage n
+  obtain ⟨hfinite, hcard⟩ := forbiddenExtensions_finite_ncard_le (greedySidonStage_isSidon n)
+  have hcover : Set.Icc 1 n ⊆ (S : Set ℕ) ∪ forbiddenExtensions S := by
+    intro x hx
+    by_cases h : x ∈ S
+    · exact Or.inl h
+    · exact Or.inr (greedySidonStage_mem_forbiddenExtensions (Finset.mem_Icc.mpr hx) h)
+  calc
+    n = (Set.Icc 1 n).ncard := by simp
+    _ ≤ ((S : Set ℕ) ∪ forbiddenExtensions S).ncard :=
+      Set.ncard_le_ncard hcover (S.finite_toSet.union hfinite)
+    _ ≤ (S : Set ℕ).ncard + (forbiddenExtensions S).ncard := Set.ncard_union_le _ _
+    _ ≤ S.card + S.card ^ 2 + S.card ^ 3 := by
+      rw [Set.ncard_coe_finset, Nat.add_assoc, Nat.add_comm (S.card ^ 2)]
+      exact Nat.add_le_add_left hcard _
+
+theorem greedySidonStage_card_cube_bound (n : ℕ) : n ≤ 3 * (greedySidonStage n).card ^ 3 := by
+  set k := (greedySidonStage n).card
+  apply (greedySidonStage_card_bound n).trans
+  change k + k ^ 2 + k ^ 3 ≤ 3 * k ^ 3
+  by_cases hk : k = 0
+  · simp [hk]
+  · have hk₁ : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk
+    have h₁ : k ≤ k ^ 2 := by
+      simpa [pow_two] using Nat.mul_le_mul_left k hk₁
+    have h₂ : k ^ 2 ≤ k ^ 3 := by
+      rw [pow_succ k 2]
+      simpa only [Nat.mul_one] using Nat.mul_le_mul_left (k ^ 2) hk₁
+    omega
+
+theorem greedySidonSet_infinite : greedySidonSet.Infinite := by
+  intro hfinite
+  let n := 3 * greedySidonSet.ncard ^ 3 + 1
+  have hcard : (greedySidonStage n).card ≤ greedySidonSet.ncard := by
+    rw [← greedySidonSet_count]
+    exact Set.ncard_le_ncard Set.inter_subset_right hfinite
+  have h := (greedySidonStage_card_cube_bound n).trans
+    (Nat.mul_le_mul_left 3 (Nat.pow_le_pow_left hcard 3))
+  omega
+
+open Filter Asymptotics
+
+/-- The greedy Sidon set has at least `(n / 3)^(1/3)` elements in `[1, n]`. -/
+theorem greedySidonSet_count_lower_bound (n : ℕ) :
+    (n : ℝ) ^ (1 / 3 : ℝ) ≤
+      (3 : ℝ) ^ (1 / 3 : ℝ) * ((Set.Icc 1 n ∩ greedySidonSet).ncard : ℝ) := by
+  rw [greedySidonSet_count]
+  let k : ℝ := (greedySidonStage n).card
+  have hk : 0 ≤ k := Nat.cast_nonneg _
+  have hn : (n : ℝ) ≤ 3 * k ^ (3 : ℕ) := by
+    dsimp [k]
+    exact_mod_cast greedySidonStage_card_cube_bound n
+  calc
+    (n : ℝ) ^ (1 / 3 : ℝ) ≤ (3 * k ^ (3 : ℕ)) ^ (1 / 3 : ℝ) :=
+      Real.rpow_le_rpow (Nat.cast_nonneg _) hn (by norm_num)
+    _ = (3 : ℝ) ^ (1 / 3 : ℝ) * k := by
+      rw [Real.mul_rpow (by norm_num) (pow_nonneg hk _), ← Real.rpow_natCast_mul hk]
+      norm_num
+
+theorem exists_infinite_sidon_cube_root :
+    ∃ A : Set ℕ, A.Infinite ∧ IsSidon A ∧
+      (fun n : ℕ => (n : ℝ) ^ (1 / 3 : ℝ)) =O[atTop]
+        fun n => (((Set.Icc 1 n) ∩ A).ncard : ℝ) := by
+  refine ⟨greedySidonSet, greedySidonSet_infinite, greedySidonSet_isSidon,
+    Asymptotics.isBigO_iff.mpr ⟨(3 : ℝ) ^ (1 / 3 : ℝ), Eventually.of_forall ?_⟩⟩
+  intro n
+  rw [Real.norm_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _),
+    Real.norm_of_nonneg (Nat.cast_nonneg _)]
+  exact greedySidonSet_count_lower_bound n
 
 end ErdosSwarm.Erdos39
