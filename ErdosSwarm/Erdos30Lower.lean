@@ -9,6 +9,8 @@ Averaging translates of a cyclic Sidon set against an initial interval gives
 a lower bound for the largest Sidon subset of that interval. With Ruzsa's set
 modulo `p * (p - 1)`, this gives `h ((p - 1) ^ 2) ≥ p - 1` for every prime `p`, and with
 Bertrand's postulate, `N ≤ 2 * h N * (h N + 1)` for every `N`.
+Primes in every sufficiently large relative interval would give Singer's lower bound
+`h N ≥ (1 - ε) * √N` for all sufficiently large `N`.
 -/
 
 namespace ErdosSwarm.Erdos30
@@ -111,5 +113,30 @@ theorem sqrt_two_mul_add_one_le_h (N : ℕ) :
     rw [Real.sqrt_le_left (by positivity)]
     nlinarith
   linarith
+
+open Filter in
+/-- Primes in all sufficiently large intervals `[(1 - δ) * x, x]` for each `δ > 0`
+give Singer's asymptotic lower bound for the largest Sidon subset of `[1, N]`. -/
+theorem singer_of_relative_prime_intervals
+    (hprimes : ∀ δ > (0 : ℝ), ∀ᶠ x : ℝ in atTop,
+      ∃ p : ℕ, p.Prime ∧ (1 - δ) * x ≤ (p : ℝ) ∧ (p : ℝ) ≤ x) :
+    type_of% @_root_.Erdos30.erdos_30.variants.singer := by
+  intro ε hε
+  have hhalf : 0 < ε / 2 := half_pos hε
+  have hsqrt : Tendsto (fun N : ℕ => Real.sqrt N) atTop atTop :=
+    Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
+  have hround : ∀ᶠ N : ℕ in atTop, 1 ≤ (ε / 2) * Real.sqrt N :=
+    (hsqrt.const_mul_atTop hhalf).eventually_ge_atTop 1
+  filter_upwards [hsqrt.eventually (hprimes (ε / 2) hhalf), hround] with N hprime hlarge
+  obtain ⟨p, hp, hlower, hupper⟩ := hprime
+  have hpsq : p ^ 2 ≤ N := by
+    exact_mod_cast (Real.le_sqrt (Nat.cast_nonneg p) (Nat.cast_nonneg N)).mp hupper
+  have hsq : (p - 1) ^ 2 ≤ N := (Nat.pow_le_pow_left (Nat.sub_le p 1) 2).trans hpsq
+  calc
+    (1 - ε) * Real.sqrt N ≤ ((p - 1 : ℕ) : ℝ) := by
+      rw [Nat.cast_sub hp.one_lt.le, Nat.cast_one]
+      linarith only [hlower, hlarge]
+    _ ≤ (_root_.Erdos30.h N : ℝ) := by
+      exact_mod_cast (pred_prime_le_h_sq p hp).trans (h_mono hsq)
 
 end ErdosSwarm.Erdos30
