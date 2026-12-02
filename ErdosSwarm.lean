@@ -53,6 +53,7 @@ import ErdosSwarm.Erdos530Extract
 import ErdosSwarm.Erdos530Grid
 import ErdosSwarm.Erdos530
 import ErdosSwarm.Erdos530Real
+import ErdosSwarm.Erdos530Mono
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Uniform
 import ErdosSwarm.Erdos69
