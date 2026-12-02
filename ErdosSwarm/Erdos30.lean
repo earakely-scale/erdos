@@ -1,6 +1,7 @@
 import FormalConjectures.ErdosProblems.«30»
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos30Energy
+import ErdosSwarm.Sidon
 
 /-!
 # Erdős Problem 30: bounds about `h N`, the largest Sidon subset size of `[1, N]`
@@ -93,6 +94,18 @@ theorem h_one : h 1 = 1 := by
 /-- Enlarging the interval by one point raises `h` by at most one. -/
 theorem h_succ_le (N : ℕ) : h (N + 1) ≤ h N + 1 := by
   simpa only [h_one] using h_add_le N 1
+
+/-- A Sidon subset of `[1, N]` has at most `N` elements. -/
+theorem h_le_self (N : ℕ) : h N ≤ N := by
+  obtain ⟨F, hF, _, hcard⟩ := exists_eq_h N
+  simpa only [hcard] using card_le_of_subset_Icc_one hF
+
+/-- Extending `[1, N]` to `[1, M]` raises the maximum Sidon subset size by at most `M - N`. -/
+theorem h_le_h_add_sub {N M : ℕ} (hNM : N ≤ M) : h M ≤ h N + (M - N) := by
+  calc
+    h M = h (N + (M - N)) := by rw [add_tsub_cancel_of_le hNM]
+    _ ≤ h N + h (M - N) := h_add_le N (M - N)
+    _ ≤ h N + (M - N) := Nat.add_le_add_left (h_le_self (M - N)) (h N)
 
 /-- For positive `N`, the largest Sidon subset of `[1, N]` has at least one element. -/
 theorem one_le_h (N : ℕ) (hN : 1 ≤ N) : 1 ≤ h N := by
