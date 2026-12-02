@@ -48,6 +48,7 @@ import ErdosSwarm.Erdos30Energy
 import ErdosSwarm.Erdos30HZ
 import ErdosSwarm.Erdos30SmoothedEnergy
 import ErdosSwarm.Erdos30Turan
+import ErdosSwarm.Erdos30Limsup
 import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Sidon
