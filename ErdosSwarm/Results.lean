@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos91
+import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos945
@@ -48,6 +49,11 @@ theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants
 
 theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitSquare_optimal :=
   ErdosSwarm.Erdos91.unitSquare_optimal
+
+/-- Erdős #91 for `n = 4`: the unit square and the `60°` rhombus are optimal and not similar.
+A solved small case, not the open problem. -/
+theorem erdos_91_variants_four : type_of% @Erdos91.erdos_91.variants.four :=
+  ErdosSwarm.Erdos91.not_uniqueMinimizer_four
 
 theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :=
   ErdosSwarm.Erdos954.lower
