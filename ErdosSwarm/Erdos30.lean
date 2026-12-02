@@ -59,6 +59,13 @@ theorem h_le_two_sqrt (N : ℕ) : (h N : ℝ) ≤ 2 * Real.sqrt N := by
   rw [not_le] at hlt
   nlinarith
 
+/-- Every Sidon subset of `[1, N]` has at most `2 * Nat.sqrt N + 1` elements. -/
+theorem h_le_two_mul_nat_sqrt_add_one (N : ℕ) : h N ≤ 2 * Nat.sqrt N + 1 := by
+  apply Nat.lt_succ_iff.mp
+  apply (Nat.cast_lt (α := ℝ)).mp
+  push_cast
+  linarith [h_le_two_sqrt N, Real.real_sqrt_lt_nat_sqrt_succ (a := N)]
+
 open ErdosSwarm.Erdos329 in
 /-- The Erdős–Turán set `{2pk + (k² mod p) : k < p}` is Sidon for an odd prime `p`.
 The arithmetic lemma `et_sidon` recovers the sum of the indices by division by `2 * p`
