@@ -131,6 +131,16 @@ theorem erdos_30_carter_hunter_obryant : type_of% @Erdos30.erdos_30.variants.car
   filter_upwards [hC] with N hN
   exact hN.trans (by gcongr; norm_num)
 
+/-- The maximum chromatic-to-clique ratio on `n` vertices has order `n / (log₂ n)^2`. -/
+theorem erdos_627_variants_theta : type_of% @Erdos627.erdos_627.variants.theta := by
+  refine ⟨ErdosSwarm.Erdos627.isBigO_upper, Asymptotics.IsBigO.of_bound 4 ?_⟩
+  filter_upwards [Filter.eventually_ge_atTop 3] with n hn
+  have hlower := ErdosSwarm.Erdos627.lower_pointwise n hn
+  have hscale : 0 ≤ (n : ℝ) / Real.logb 2 n ^ 2 := by positivity
+  have hratio : 0 ≤ _root_.Erdos627.maxChromaticCliqueRatio n := le_trans (by positivity) hlower
+  rw [Real.norm_of_nonneg hscale, Real.norm_of_nonneg hratio]
+  linarith only [hlower]
+
 theorem erdos_627_variants_lower : type_of% @Erdos627.erdos_627.variants.lower :=
   ErdosSwarm.Erdos627.lower
 
