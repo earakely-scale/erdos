@@ -18,7 +18,9 @@ import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos30ThreeEntry
+import ErdosSwarm.Erdos627Limit
 import ErdosSwarm.Erdos627Lower
+import ErdosSwarm.Erdos627Parameters
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos69Irrationality
@@ -131,6 +133,16 @@ theorem erdos_30_carter_hunter_obryant : type_of% @Erdos30.erdos_30.variants.car
 
 theorem erdos_627_variants_lower : type_of% @Erdos627.erdos_627.variants.lower :=
   ErdosSwarm.Erdos627.lower
+
+theorem erdos_627_variants_upper : type_of% @Erdos627.erdos_627.variants.upper := by
+  intro ε hε
+  filter_upwards [ErdosSwarm.Erdos627.exists_t_m_sharp ε hε] with n hn
+  refine ErdosSwarm.Erdos627.maxChromaticCliqueRatio_le_of_parameters (by positivity) ?_
+  simpa only [mul_right_comm (4 + ε)] using hn
+
+/-- If the normalized maximum chromatic-to-clique ratio converges, its limit lies in `[1/4, 4]`. -/
+theorem erdos_627_variants_limit_bounds : type_of% @Erdos627.erdos_627.variants.limit_bounds :=
+  (ErdosSwarm.Erdos627.bounds_of_lower_upper erdos_627_variants_lower erdos_627_variants_upper).1
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently

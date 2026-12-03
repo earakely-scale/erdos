@@ -402,27 +402,19 @@ end binomial_choice
 open Filter
 open scoped Asymptotics
 
-/-- The maximum chromatic-to-clique ratio is `O(n / (log₂ n)^2)`. -/
-theorem isBigO_upper :
-    (fun n : ℕ ↦ _root_.Erdos627.maxChromaticCliqueRatio n) =O[atTop]
-      (fun n : ℕ ↦ (n : ℝ) / Real.logb 2 n ^ 2) := by
+/-- If the Ramsey and greedy colouring parameters give at most `B * k` colours
+for every positive clique size `k`, the maximum chromatic-to-clique ratio is at most `B`. -/
+theorem maxChromaticCliqueRatio_le_of_parameters {n : ℕ} {B : ℝ} (hB : 0 ≤ B)
+    (hchoice : ∀ k : ℕ, 1 ≤ k → ∃ t m : ℕ, 0 < t ∧ Nat.choose (k + t - 1) k ≤ m ∧
+      ((n / t + m : ℕ) : ℝ) ≤ B * k) :
+    _root_.Erdos627.maxChromaticCliqueRatio n ≤ B := by
   classical
-  obtain ⟨C, hC, hchoice⟩ := exists_t_m
-  refine Asymptotics.IsBigO.of_bound C ?_
-  filter_upwards [hchoice] with n hn
-  have hscale : 0 ≤ (n : ℝ) / Real.logb 2 n ^ 2 := by positivity
-  let ratio (G : SimpleGraph (Fin n)) : ℝ :=
-    (G.chromaticNumber.toNat : ℝ) / (G.cliqueNum : ℝ)
-  have hratio : 0 ≤ ⨆ G, ratio G :=
-    (by positivity : 0 ≤ ratio ⊥).trans (le_ciSup (Finite.bddAbove_range ratio) ⊥)
-  change ‖⨆ G, ratio G‖ ≤ _
-  rw [Real.norm_of_nonneg hscale, Real.norm_of_nonneg hratio]
+  unfold _root_.Erdos627.maxChromaticCliqueRatio
   refine ciSup_le fun G => ?_
-  change (G.chromaticNumber.toNat : ℝ) / (G.cliqueNum : ℝ) ≤ _
   by_cases hk : G.cliqueNum = 0
-  · simpa [hk] using mul_nonneg hC.le hscale
+  · simpa [hk] using hB
   have hkpos : 0 < G.cliqueNum := Nat.pos_of_ne_zero hk
-  obtain ⟨t, m, ht, hm, hbound⟩ := hn G.cliqueNum hkpos
+  obtain ⟨t, m, ht, hm, hbound⟩ := hchoice G.cliqueNum hkpos
   have hcolor : G.Colorable (n / t + m) := by
     have hset : ∀ s : Finset (Fin n), m ≤ s.card →
         ∃ u ⊆ s, G.IsIndepSet (u : Set (Fin n)) ∧ t ≤ u.card := by
@@ -448,9 +440,24 @@ theorem isBigO_upper :
   have hχ : G.chromaticNumber.toNat ≤ n / t + m := by
     exact ENat.toNat_le_of_le_natCast (chromaticNumber_le_iff_colorable.mpr hcolor)
   apply (div_le_iff₀ (by exact_mod_cast hkpos : (0 : ℝ) < G.cliqueNum)).2
-  calc
-    (G.chromaticNumber.toNat : ℝ) ≤ ((n / t + m : ℕ) : ℝ) := by exact_mod_cast hχ
-    _ ≤ C * G.cliqueNum * ((n : ℝ) / Real.logb 2 n ^ 2) := hbound
-    _ = (C * ((n : ℝ) / Real.logb 2 n ^ 2)) * G.cliqueNum := by ring
+  exact (Nat.cast_le.mpr hχ).trans hbound
+
+/-- The maximum chromatic-to-clique ratio is `O(n / (log₂ n)^2)`. -/
+theorem isBigO_upper :
+    (fun n : ℕ ↦ _root_.Erdos627.maxChromaticCliqueRatio n) =O[atTop]
+      (fun n : ℕ ↦ (n : ℝ) / Real.logb 2 n ^ 2) := by
+  classical
+  obtain ⟨C, hC, hchoice⟩ := exists_t_m
+  refine Asymptotics.IsBigO.of_bound C ?_
+  filter_upwards [hchoice] with n hn
+  have hscale : 0 ≤ (n : ℝ) / Real.logb 2 n ^ 2 := by positivity
+  let ratio (G : SimpleGraph (Fin n)) : ℝ :=
+    (G.chromaticNumber.toNat : ℝ) / (G.cliqueNum : ℝ)
+  have hratio : 0 ≤ ⨆ G, ratio G :=
+    (by positivity : 0 ≤ ratio ⊥).trans (le_ciSup (Finite.bddAbove_range ratio) ⊥)
+  change ‖⨆ G, ratio G‖ ≤ _
+  rw [Real.norm_of_nonneg hscale, Real.norm_of_nonneg hratio]
+  refine maxChromaticCliqueRatio_le_of_parameters (mul_nonneg hC.le hscale) ?_
+  simpa only [mul_right_comm C] using hn
 
 end ErdosSwarm.Erdos627
