@@ -92,6 +92,7 @@ import ErdosSwarm.Erdos530Gap.DeletionKernel
 import ErdosSwarm.Erdos530Gap.Interval
 import ErdosSwarm.Erdos530Gap.Kernel
 import ErdosSwarm.Erdos530Gap.RefinementPath
+import ErdosSwarm.Erdos530Gap.SignedCount
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Uniform
 import ErdosSwarm.Erdos707
