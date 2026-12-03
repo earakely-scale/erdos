@@ -89,6 +89,7 @@ import ErdosSwarm.Erdos530Fibre
 import ErdosSwarm.Erdos530Interval
 import ErdosSwarm.Erdos530Chernoff
 import ErdosSwarm.Erdos530Gap.DeletionKernel
+import ErdosSwarm.Erdos530Gap.Fingerprint
 import ErdosSwarm.Erdos530Gap.Interval
 import ErdosSwarm.Erdos530Gap.Kernel
 import ErdosSwarm.Erdos530Gap.RefinementPath
