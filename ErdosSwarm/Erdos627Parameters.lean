@@ -3,9 +3,10 @@ import ErdosSwarm.Erdos627Binomial
 /-!
 # Uniform Ramsey and colouring parameters for Erdős problem 627
 
-Write `L = log₂ n` and `C = 4 + ε / 2`. Rounding `L² / (C k)` up to `t`
-gives `n / t ≤ C k n / L²` and `k (t - 1) ≤ L² / C`. The sharp binomial
-estimate then bounds the Ramsey threshold by `n ^ (2 / √C)` for every `k ≥ 1`.
+Write `L = log₂ n`. Rounding `L² / (C k)` up to `t` gives
+`n / t ≤ C k n / L²` and `k (t - 1) ≤ L² / C`. Thus a Ramsey threshold
+bounded by `A 2 ^ (c √(k (t-1)))` contributes at most `A n ^ (c / √C)`.
+The binomial estimate uses `A = 1`, `c = 2` and `C = 4 + ε / 2`.
 -/
 
 namespace ErdosSwarm.Erdos627
@@ -28,21 +29,17 @@ private lemma eventually_rpow_le_logb_scale {β δ : ℝ} (hβ : β < 1) (hδ : 
   rw [logb, div_pow, div_div_eq_mul_div, ← mul_div_assoc, le_div_iff₀ (pow_pos (log_pos hn1) 2)]
   linarith only [h]
 
-/-- For every `ε > 0`, one threshold in `n` gives the coefficient `4 + ε`
-in the Ramsey and greedy colouring bounds for every clique size `k ≥ 1`. -/
-theorem exists_t_m_sharp (ε : ℝ) (hε : 0 < ε) :
+/-- For `c < √C`, a threshold of size at most `A 2 ^ (c √(k (t-1)))` gives
+the greedy colour bound with coefficient `C + δ`, uniformly in the clique size. -/
+theorem exists_t_of_threshold_le_rpow {M : ℕ → ℕ → ℕ} {A c C δ : ℝ}
+    (hA : 0 < A) (hc : 0 ≤ c) (hC : 0 < C) (hcC : c < √C) (hδ : 0 < δ)
+    (hM : ∀ k t : ℕ, 0 < t →
+      (M k t : ℝ) ≤ A * (2 : ℝ) ^ (c * √((k : ℝ) * ((t - 1 : ℕ) : ℝ)))) :
     ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 1 ≤ k →
-      ∃ t m : ℕ, 0 < t ∧ Nat.choose (k + t - 1) k ≤ m ∧
-        ((n / t + m : ℕ) : ℝ) ≤ (4 + ε) * k * ((n : ℝ) / logb 2 n ^ 2) := by
-  let C := 4 + ε / 2
-  let β := 2 / √C
-  have hC : 0 < C := by dsimp [C]; positivity
-  have hβ : β < 1 := by
-    change 2 / √C < 1
-    rw [div_lt_one (sqrt_pos.mpr hC), lt_sqrt (by norm_num)]
-    dsimp [C]
-    linarith
-  filter_upwards [eventually_rpow_le_logb_scale hβ (half_pos hε), eventually_gt_atTop (1 : ℕ)]
+      ∃ t : ℕ, 0 < t ∧ ((n / t + M k t : ℕ) : ℝ) ≤ (C + δ) * k * ((n : ℝ) / logb 2 n ^ 2) := by
+  let β := c / √C
+  have hβ : β < 1 := (div_lt_one (sqrt_pos.mpr hC)).2 hcC
+  filter_upwards [eventually_rpow_le_logb_scale hβ (div_pos hδ hA), eventually_gt_atTop (1 : ℕ)]
     with n hsmall hn k hk
   let L := logb 2 n
   have hn1 : (1 : ℝ) < n := by exact_mod_cast hn
@@ -53,7 +50,7 @@ theorem exists_t_m_sharp (ε : ℝ) (hε : 0 < ε) :
   have hs : 0 < s := by dsimp [s]; positivity
   let t := ⌈s⌉₊
   have ht : 0 < t := Nat.ceil_pos.mpr hs
-  refine ⟨t, (k + t - 1).choose k, ht, le_rfl, ?_⟩
+  refine ⟨t, ht, ?_⟩
   have hgreedy : ((n / t : ℕ) : ℝ) ≤ C * k * ((n : ℝ) / L ^ 2) := calc
     _ ≤ (n : ℝ) / t := Nat.cast_div_le
     _ ≤ (n : ℝ) / s := div_le_div_of_nonneg_left (by positivity) hs (Nat.le_ceil s)
@@ -67,21 +64,37 @@ theorem exists_t_m_sharp (ε : ℝ) (hε : 0 < ε) :
     calc
       _ ≤ (k : ℝ) * s := mul_le_mul_of_nonneg_left hpred hk0.le
       _ = L ^ 2 / C := by dsimp [s]; field_simp
-  have hramsey : (((k + t - 1).choose k : ℕ) : ℝ) ≤ ε / 2 * k * ((n : ℝ) / L ^ 2) := calc
+  have hexp : (2 : ℝ) ^ (c * √((k : ℝ) * ((t - 1 : ℕ) : ℝ))) ≤ (n : ℝ) ^ β := calc
     _ ≤ (2 : ℝ) ^ (L * β) := by
-      apply choose_add_sub_one_le_two_rpow k t ht
-      calc
-        _ ≤ 2 * (L / √C) := by gcongr
-        _ = L * β := by dsimp [β]; ring
-    _ = (n : ℝ) ^ β := by
+      apply rpow_le_rpow_of_exponent_le (by norm_num)
+      calc _ ≤ c * (L / √C) := mul_le_mul_of_nonneg_left hsqrt hc
+           _ = L * β := by dsimp [β]; ring
+    _ = _ := by
       rw [rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
       exact congrArg (· ^ β) (rpow_logb (by norm_num) (by norm_num) (zero_lt_one.trans hn1))
-    _ ≤ ε / 2 * ((n : ℝ) / L ^ 2) := hsmall
+  have hramsey : (M k t : ℝ) ≤ δ * k * ((n : ℝ) / L ^ 2) := calc
+    _ ≤ A * (n : ℝ) ^ β := (hM k t ht).trans (mul_le_mul_of_nonneg_left hexp hA.le)
+    _ ≤ A * (δ / A * ((n : ℝ) / L ^ 2)) := mul_le_mul_of_nonneg_left hsmall hA.le
+    _ = δ * ((n : ℝ) / L ^ 2) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_right
-      (le_mul_of_one_le_right (half_pos hε).le hk1) (by positivity)
+      (le_mul_of_one_le_right hδ.le hk1) (by positivity)
   rw [Nat.cast_add]
   calc
-    _ ≤ C * k * ((n : ℝ) / L ^ 2) + ε / 2 * k * ((n : ℝ) / L ^ 2) := add_le_add hgreedy hramsey
-    _ = _ := by dsimp [C, L]; ring
+    _ ≤ C * k * ((n : ℝ) / L ^ 2) + δ * k * ((n : ℝ) / L ^ 2) := add_le_add hgreedy hramsey
+    _ = _ := by rw [add_mul, add_mul]
+
+/-- For every `ε > 0`, one threshold in `n` gives the coefficient `4 + ε`
+in the Ramsey and greedy colouring bounds for every clique size `k ≥ 1`. -/
+theorem exists_t_m_sharp (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 1 ≤ k →
+      ∃ t m : ℕ, 0 < t ∧ Nat.choose (k + t - 1) k ≤ m ∧
+        ((n / t + m : ℕ) : ℝ) ≤ (4 + ε) * k * ((n : ℝ) / logb 2 n ^ 2) := by
+  have h := exists_t_of_threshold_le_rpow (M := fun k t => (k + t - 1).choose k)
+    (A := 1) (c := 2) (C := 4 + ε / 2) one_pos (by norm_num) (by positivity)
+    (lt_sqrt_of_sq_lt (by linarith)) (half_pos hε) fun k t ht => by
+      simpa only [one_mul] using choose_add_sub_one_le_two_rpow k t ht _ le_rfl
+  filter_upwards [h] with n hn k hk
+  obtain ⟨t, ht, hbound⟩ := hn k hk
+  exact ⟨t, _, ht, le_rfl, by simpa only [add_assoc, add_halves] using hbound⟩
 
 end ErdosSwarm.Erdos627

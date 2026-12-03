@@ -50,6 +50,19 @@ theorem classicalRamsey_le_iff (s t n : ℕ) :
   · intro hn
     exact Nat.sInf_le (s := {m : ℕ | IsGraphRamsey m s t}) hn
 
+/-- The finite Ramsey threshold applies on any finite vertex type, including induced subgraphs. -/
+theorem cliqueNum_or_indepNum_of_classicalRamsey_le_card {V : Type*} [Fintype V]
+    (G : SimpleGraph V) {s t : ℕ} (hn : classicalRamsey s t ≤ Fintype.card V) :
+    s ≤ G.cliqueNum ∨ t ≤ G.indepNum := by
+  classical
+  let e := (Fintype.equivFin V).symm.toEmbedding
+  let f := Embedding.comap e G
+  have h := (classicalRamsey_le_iff s t _).1 hn (G.comap e)
+  rw [← cliqueNum_compl] at h ⊢
+  simp only [← not_cliqueFree_iff_le_cliqueNum] at h ⊢
+  exact h.imp (mt (CliqueFree.comap f.isContained))
+    (mt (CliqueFree.comap (Embedding.complEquiv f).isContained))
+
 /-- A graph whose clique and independence numbers are at most `K` gives `f(n) ≥ n/K²`. -/
 theorem div_sq_le_maxChromaticCliqueRatio_of_graph {n : ℕ} (G : SimpleGraph (Fin n)) {K : ℝ}
     (hω : (G.cliqueNum : ℝ) ≤ K) (hα : (G.indepNum : ℝ) ≤ K) :

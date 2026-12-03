@@ -402,11 +402,12 @@ end binomial_choice
 open Filter
 open scoped Asymptotics
 
-/-- If the Ramsey and greedy colouring parameters give at most `B * k` colours
-for every positive clique size `k`, the maximum chromatic-to-clique ratio is at most `B`. -/
-theorem maxChromaticCliqueRatio_le_of_parameters {n : ℕ} {B : ℝ} (hB : 0 ≤ B)
-    (hchoice : ∀ k : ℕ, 1 ≤ k → ∃ t m : ℕ, 0 < t ∧ Nat.choose (k + t - 1) k ≤ m ∧
-      ((n / t + m : ℕ) : ℝ) ≤ B * k) :
+/-- Greedy colouring bounds the maximum ratio if each graph admits parameters
+`t,m` for which every induced subgraph on at least `m` vertices has independence number ≥ `t`. -/
+theorem maxChromaticCliqueRatio_le_of_induced_indepNum {n : ℕ} {B : ℝ} (hB : 0 ≤ B)
+    (hchoice : ∀ G : SimpleGraph (Fin n), 0 < G.cliqueNum → ∃ t m : ℕ, 0 < t ∧
+      (∀ s : Finset (Fin n), m ≤ s.card → t ≤ (G.induce (s : Set (Fin n))).indepNum) ∧
+      ((n / t + m : ℕ) : ℝ) ≤ B * G.cliqueNum) :
     _root_.Erdos627.maxChromaticCliqueRatio n ≤ B := by
   classical
   unfold _root_.Erdos627.maxChromaticCliqueRatio
@@ -414,17 +415,11 @@ theorem maxChromaticCliqueRatio_le_of_parameters {n : ℕ} {B : ℝ} (hB : 0 ≤
   by_cases hk : G.cliqueNum = 0
   · simpa [hk] using hB
   have hkpos : 0 < G.cliqueNum := Nat.pos_of_ne_zero hk
-  obtain ⟨t, m, ht, hm, hbound⟩ := hchoice G.cliqueNum hkpos
+  obtain ⟨t, m, ht, hind, hbound⟩ := hchoice G hkpos
   have hcolor : G.Colorable (n / t + m) := by
     have hset : ∀ s : Finset (Fin n), m ≤ s.card →
         ∃ u ⊆ s, G.IsIndepSet (u : Set (Fin n)) ∧ t ≤ u.card := by
       intro s hs
-      have hchoose : (G.cliqueNum + (t - 1)).choose G.cliqueNum ≤ Fintype.card s := by
-        have heq : G.cliqueNum + (t - 1) = G.cliqueNum + t - 1 := by omega
-        rw [heq, Fintype.card_coe]
-        exact hm.trans hs
-      have hind := indepNum_ge_of_cliqueNum_le (G.induce (s : Set (Fin n)))
-        (G.cliqueNum_induce_le _) hchoose
       obtain ⟨u, hu, hcard⟩ := (G.induce (s : Set (Fin n))).exists_isNIndepSet_indepNum
       refine ⟨u.map ⟨Subtype.val, Subtype.val_injective⟩, ?_, ?_, ?_⟩
       · intro x hx
@@ -435,12 +430,28 @@ theorem maxChromaticCliqueRatio_le_of_parameters {n : ℕ} {B : ℝ} (hB : 0 ≤
         obtain ⟨w, hw, rfl⟩ := Finset.mem_map.mp hy
         exact hu hv hw (fun h => hxy (congrArg Subtype.val h))
       · rw [Finset.card_map, hcard]
-        exact (Nat.sub_add_cancel ht).symm.le.trans hind
+        exact hind s hs
     simpa only [Fintype.card_fin] using colorable_of_large_indep G ht hset
   have hχ : G.chromaticNumber.toNat ≤ n / t + m := by
     exact ENat.toNat_le_of_le_natCast (chromaticNumber_le_iff_colorable.mpr hcolor)
   apply (div_le_iff₀ (by exact_mod_cast hkpos : (0 : ℝ) < G.cliqueNum)).2
   exact (Nat.cast_le.mpr hχ).trans hbound
+
+/-- If the Ramsey and greedy colouring parameters give at most `B * k` colours
+for every positive clique size `k`, the maximum chromatic-to-clique ratio is at most `B`. -/
+theorem maxChromaticCliqueRatio_le_of_parameters {n : ℕ} {B : ℝ} (hB : 0 ≤ B)
+    (hchoice : ∀ k : ℕ, 1 ≤ k → ∃ t m : ℕ, 0 < t ∧ Nat.choose (k + t - 1) k ≤ m ∧
+      ((n / t + m : ℕ) : ℝ) ≤ B * k) :
+    _root_.Erdos627.maxChromaticCliqueRatio n ≤ B := by
+  refine maxChromaticCliqueRatio_le_of_induced_indepNum hB fun G hk => ?_
+  obtain ⟨t, m, ht, hm, hbound⟩ := hchoice G.cliqueNum hk
+  refine ⟨t, m, ht, ?_, hbound⟩
+  intro s hs
+  have hchoose : (G.cliqueNum + (t - 1)).choose G.cliqueNum ≤ Fintype.card s := by
+    rw [← Nat.add_sub_assoc ht, Fintype.card_coe]
+    exact hm.trans hs
+  simpa only [Nat.sub_add_cancel ht] using
+    indepNum_ge_of_cliqueNum_le (G.induce (s : Set (Fin n))) (G.cliqueNum_induce_le _) hchoose
 
 /-- The maximum chromatic-to-clique ratio is `O(n / (log₂ n)^2)`. -/
 theorem isBigO_upper :

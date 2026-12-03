@@ -18,6 +18,7 @@ import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos30ThreeEntry
+import ErdosSwarm.Erdos627Conditional
 import ErdosSwarm.Erdos627Limit
 import ErdosSwarm.Erdos627Lower
 import ErdosSwarm.Erdos627Parameters
@@ -153,6 +154,17 @@ theorem erdos_627_variants_upper : type_of% @Erdos627.erdos_627.variants.upper :
 /-- If the normalized maximum chromatic-to-clique ratio converges, its limit lies in `[1/4, 4]`. -/
 theorem erdos_627_variants_limit_bounds : type_of% @Erdos627.erdos_627.variants.limit_bounds :=
   (ErdosSwarm.Erdos627.bounds_of_lower_upper erdos_627_variants_lower erdos_627_variants_upper).1
+
+/-- Assuming the Ramsey product comparison and the diagonal growth limit `ℓ`,
+the normalized maximum chromatic-to-clique ratio converges to `ℓ²`. -/
+theorem erdos_627_variants_conditional : type_of% @Erdos627.erdos_627.variants.conditional := by
+  intro ℓ hR hlim
+  refine Metric.tendsto_nhds.2 fun ε hε => ?_
+  filter_upwards [ErdosSwarm.Erdos627.lower_of_tendsto_logb_diagonalRamsey hlim _ (half_pos hε),
+    ErdosSwarm.Erdos627.upper_of_tendsto_logb_diagonalRamsey hR hlim _ (half_pos hε),
+    ErdosSwarm.Erdos627.eventually_pos_div_logb_sq] with n hl hu hscale
+  rw [Real.dist_eq, abs_lt]
+  constructor <;> linarith only [(le_div_iff₀ hscale).2 hl, (div_le_iff₀ hscale).2 hu, hε]
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
