@@ -38,6 +38,7 @@ import ErdosSwarm.Erdos5Limit
 import ErdosSwarm.Erdos5Asym
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos627
+import ErdosSwarm.Erdos627Binomial
 import ErdosSwarm.Erdos627Count
 import ErdosSwarm.Erdos627Limit
 import ErdosSwarm.Erdos627Lower
