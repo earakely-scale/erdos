@@ -96,6 +96,7 @@ import ErdosSwarm.Erdos530Gap.RefinementCounts
 import ErdosSwarm.Erdos530Gap.RefinementPath
 import ErdosSwarm.Erdos530Gap.SignedCount
 import ErdosSwarm.Erdos530Gap.WindowCertificate
+import ErdosSwarm.Erdos530Gap.WindowComparison
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Uniform
 import ErdosSwarm.Erdos707
