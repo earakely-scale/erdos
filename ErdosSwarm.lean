@@ -12,6 +12,7 @@ import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
+import ErdosSwarm.Erdos329Spacing
 import ErdosSwarm.Erdos5Telescope
 import ErdosSwarm.Statements.Erdos112
 import ErdosSwarm.Erdos252
