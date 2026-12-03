@@ -4,7 +4,7 @@ import FormalConjectures.ErdosProblems.«329»
 # Erdős Problem 329: a Sidon set with positive `√N`-density
 
 Blocks of the Erdős–Turán Sidon set `{2pk + (k² mod p) : k < p}` (for an odd prime `p`), shifted far
-apart, give an infinite Sidon set `A` with `|A ∩ [1, N]| ≥ √N / 3` for infinitely many `N`.
+apart, give an infinite Sidon set `A` with `|A ∩ [1, N]| ≥ √N / 2` for infinitely many `N`.
 A Sidon set also has `|A ∩ [1, N]|² ≤ 4N`, so the `limsup` is of a bounded sequence.
 -/
 
@@ -279,19 +279,21 @@ theorem sidon_density_le {B : Set ℕ} (hB : IsSidon B) (N : ℕ) :
       Real.mul_self_sqrt (by positivity)]
   nlinarith [Nat.cast_nonneg (α := ℝ) F.card]
 
+private theorem block_subset_A_inter_Icc (n : ℕ) :
+    (block (T n) : Set ℕ) ⊆ A ∩ Set.Icc 1 (T (n + 1)) := by
+  intro x hx
+  obtain ⟨hlo, hhi⟩ := block_bounds hx
+  have hp := (P_prime (T n)).pos
+  have hshift : 0 < shift (T n) := by unfold shift; positivity
+  exact ⟨⟨n, hx⟩, hshift.trans_le hlo, (T_succ n).symm ▸ hhi.le⟩
+
 theorem A_density_ge (n : ℕ) : 1 / 3 ≤ _root_.Erdos329.sqrtPartialDensity A (T (n + 1)) := by
   unfold _root_.Erdos329.sqrtPartialDensity
   set p := P (T n)
   have hp := P_ge (T n)
-  have hsub : (block (T n) : Set ℕ) ⊆ A ∩ Set.Icc 1 (T (n + 1)) := by
-    intro x hx
-    have := block_bounds hx
-    refine ⟨⟨n, hx⟩, ?_, ?_⟩
-    · have : 1 ≤ shift (T n) := by unfold shift; nlinarith
-      omega
-    · rw [T_succ]; omega
   have hc : (p : ℝ) ≤ (A ∩ Set.Icc 1 (T (n + 1))).ncard := by
-    have := Set.ncard_le_ncard hsub ((Set.finite_Icc _ _).subset Set.inter_subset_right)
+    have := Set.ncard_le_ncard (block_subset_A_inter_Icc n)
+      ((Set.finite_Icc _ _).subset Set.inter_subset_right)
     rw [Set.ncard_coe_finset, card_block] at this
     exact_mod_cast this
   have hN : (T (n + 1) : ℝ) ≤ (3 * p) * (3 * p) := by
@@ -307,17 +309,50 @@ theorem A_density_ge (n : ℕ) : 1 / 3 ≤ _root_.Erdos329.sqrtPartialDensity A 
   rw [le_div_iff₀ hs0]
   nlinarith
 
-theorem exists_sidon_pos_density :
-    ∃ (A : Set ℕ), IsSidon A ∧ 0 < _root_.Erdos329.sidonUpperDensity A := by
-  refine ⟨A, A_sidon, ?_⟩
-  have hb : IsBoundedUnder (· ≤ ·) atTop (fun N => _root_.Erdos329.sqrtPartialDensity A N) :=
-    isBoundedUnder_of_eventually_le (a := 2) (Eventually.of_forall (sidon_density_le A_sidon))
-  have hf : ∃ᶠ N in atTop, (1 / 3 : ℝ) ≤ _root_.Erdos329.sqrtPartialDensity A N := by
-    rw [frequently_atTop]
-    intro m
-    exact ⟨T (m + 1), (le_T _).trans' (by omega), A_density_ge m⟩
-  have := le_limsup_of_frequently_le hf hb
-  unfold _root_.Erdos329.sidonUpperDensity
+/-- At each block endpoint after the first, one earlier point and the entire
+new block give Erdős' one-half lower bound for the square-root density. -/
+theorem half_le_A_density (n : ℕ) (hn : 1 ≤ n) :
+    1 / 2 ≤ _root_.Erdos329.sqrtPartialDensity A (T (n + 1)) := by
+  obtain ⟨x, hx⟩ : (block (T 0)).Nonempty := by
+    rw [← Finset.card_pos, card_block]
+    exact (P_prime _).pos
+  have hxold := stage_lt n x (block_subset_stage hn hx)
+  have hxout : x ∉ block (T n) := by
+    intro h
+    have hlo := (block_bounds h).1
+    unfold shift at hlo
+    omega
+  have hsub : (↑(insert x (block (T n))) : Set ℕ) ⊆ A ∩ Set.Icc 1 (T (n + 1)) := by
+    intro y hy
+    rcases Finset.mem_insert.mp hy with rfl | hy
+    · have hxfirst := block_subset_A_inter_Icc 0 hx
+      exact ⟨hxfirst.1, hxfirst.2.1, hxold.le.trans (by have := T_le_succ n; omega)⟩
+    · exact block_subset_A_inter_Icc n hy
+  have hcard := Set.ncard_le_ncard hsub ((Set.finite_Icc _ _).subset Set.inter_subset_right)
+  rw [Set.ncard_coe_finset, Finset.card_insert_of_notMem hxout, card_block] at hcard
+  have hc : (P (T n) : ℝ) + 1 ≤ (A ∩ Set.Icc 1 (T (n + 1))).ncard := by
+    exact_mod_cast hcard
+  have hsqrt : Real.sqrt (T (n + 1)) ≤ 2 * ((P (T n) : ℝ) + 1) := by
+    apply (Real.sqrt_le_left (by positivity)).2
+    rw [T_succ]
+    push_cast
+    have hp : (T n : ℝ) + 3 ≤ P (T n) := by exact_mod_cast P_ge (T n)
+    nlinarith
+  have hpos : (0 : ℝ) < T (n + 1) := by
+    exact_mod_cast (Nat.zero_lt_of_lt (T_le_succ n))
+  rw [_root_.Erdos329.sqrtPartialDensity, le_div_iff₀ (Real.sqrt_pos.mpr hpos)]
   linarith
+
+/-- The Erdős–Turán block construction attains upper square-root density at least one half. -/
+theorem half_le_A_sidonUpperDensity : 1 / 2 ≤ _root_.Erdos329.sidonUpperDensity A := by
+  apply le_limsup_of_frequently_le _ (isBoundedUnder_of_eventually_le (a := 2)
+    (Eventually.of_forall (sidon_density_le A_sidon)))
+  rw [frequently_atTop]
+  intro m
+  exact ⟨T (m + 1 + 1), (le_T _).trans' (by omega), half_le_A_density (m + 1) (by omega)⟩
+
+theorem exists_sidon_pos_density :
+    ∃ (A : Set ℕ), IsSidon A ∧ 0 < _root_.Erdos329.sidonUpperDensity A :=
+  ⟨A, A_sidon, lt_of_lt_of_le (by norm_num) half_le_A_sidonUpperDensity⟩
 
 end ErdosSwarm.Erdos329

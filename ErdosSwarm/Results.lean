@@ -77,6 +77,10 @@ theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.varia
 theorem erdos_329_exists_sidon_pos_density : type_of% @Erdos329.exists_sidon_pos_density :=
   ErdosSwarm.Erdos329.exists_sidon_pos_density
 
+/-- Erdős' classical lower bound for the upper square-root density of a Sidon set. -/
+theorem erdos_329_variants_lower_bound : type_of% @Erdos329.erdos_329.variants.lower_bound :=
+  ⟨ErdosSwarm.Erdos329.A, ErdosSwarm.Erdos329.A_sidon, ErdosSwarm.Erdos329.half_le_A_sidonUpperDensity⟩
+
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
 
