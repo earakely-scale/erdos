@@ -32,6 +32,29 @@ private theorem exists_prime_of_theta_lt {a b : ℝ} (ha : 0 ≤ a) (h : θ a < 
   refine ⟨p, hp, lt_of_not_ge ?_, (Nat.le_floor_iff (ha.trans hab.le)).mp hpb⟩
   exact fun hle => hpa (Nat.mem_primesLE.mpr ⟨Nat.le_floor hle, hp⟩)
 
+/-- Eventual slopes below `A` and above `B` for `ψ` give a prime in `(r*x, x]`
+whenever `r * B < A`. The strict margin absorbs the contribution of higher prime powers. -/
+theorem eventually_exists_prime_of_psi_slopes {r A B : ℝ} (hr : 0 < r) (hgap : r * B < A)
+    (hlower : ∀ L < A, ∀ᶠ x : ℝ in atTop, L * x ≤ ψ x)
+    (hupper : ∀ U > B, ∀ᶠ x : ℝ in atTop, ψ x ≤ U * x) :
+    ∀ᶠ x : ℝ in atTop, ∃ p : ℕ, p.Prime ∧ r * x < (p : ℝ) ∧ (p : ℝ) ≤ x := by
+  obtain ⟨U, hU, hrU⟩ := exists_between ((lt_div_iff₀' hr).mpr hgap)
+  obtain ⟨L, hrL, hL⟩ := exists_between ((lt_div_iff₀' hr).mp hrU)
+  have hrx : Tendsto (fun x : ℝ => r * x) atTop atTop := tendsto_id.const_mul_atTop hr
+  obtain ⟨K, hK⟩ := psi_sub_theta_le_mul_sqrt
+  filter_upwards [hlower L hL, hrx.eventually (hupper U hU), eventually_gt_atTop (0 : ℝ),
+    Real.tendsto_sqrt_atTop.eventually (eventually_gt_atTop (K / (L - r * U)))]
+    with x hl hu hx hsqrt
+  have herr : K * Real.sqrt x < (L - r * U) * x := calc
+    K * Real.sqrt x < ((L - r * U) * Real.sqrt x) * Real.sqrt x :=
+      mul_lt_mul_of_pos_right ((div_lt_iff₀' (sub_pos.mpr hrL)).mp hsqrt) (Real.sqrt_pos.mpr hx)
+    _ = _ := by rw [mul_assoc, Real.mul_self_sqrt hx.le]
+  have hjump : θ (r * x) < θ x := calc
+    θ (r * x) ≤ ψ (r * x) := theta_le_psi _
+    _ ≤ U * (r * x) := hu
+    _ < θ x := by linarith only [hl, herr, hK x]
+  exact exists_prime_of_theta_lt (mul_nonneg hr.le hx.le) hjump
+
 /-- For every fixed `0 < r < 77/90`, each sufficiently large real `x` has a prime power
 in `[r*x, x]`. -/
 theorem eventually_exists_isPrimePow_mul_le_of_two_intervals {r : ℝ}
@@ -43,24 +66,10 @@ theorem eventually_exists_isPrimePow_mul_le_of_two_intervals {r : ℝ}
     r * (3 * C / 77) < (77 / 90) * (3 * C / 77) :=
       mul_lt_mul_of_pos_right hr' (by positivity)
     _ = C / 30 := by ring
-  obtain ⟨U, hU, hrU⟩ := exists_between ((lt_div_iff₀' hr).mpr hgap)
-  obtain ⟨L, hrL, hL⟩ := exists_between ((lt_div_iff₀' hr).mp hrU)
-  have hlower := eventually_mul_le_psi tendsto_chebyshevLogRatio_div hL
-  have hupper := eventually_psi_le_mul_of_two_intervals tendsto_chebyshevLogRatio_div hU
-  have hrx : Tendsto (fun x : ℝ => r * x) atTop atTop := tendsto_id.const_mul_atTop hr
-  obtain ⟨K, hK⟩ := psi_sub_theta_le_mul_sqrt
-  filter_upwards [hlower, hrx.eventually hupper, eventually_gt_atTop (0 : ℝ),
-    Real.tendsto_sqrt_atTop.eventually (eventually_gt_atTop (K / (L - r * U)))]
-    with x hl hu hx hsqrt
-  have herr : K * Real.sqrt x < (L - r * U) * x := calc
-    K * Real.sqrt x < ((L - r * U) * Real.sqrt x) * Real.sqrt x :=
-      mul_lt_mul_of_pos_right ((div_lt_iff₀' (sub_pos.mpr hrL)).mp hsqrt) (Real.sqrt_pos.mpr hx)
-    _ = _ := by rw [mul_assoc, Real.mul_self_sqrt hx.le]
-  have hjump : θ (r * x) < θ x := calc
-    θ (r * x) ≤ ψ (r * x) := theta_le_psi _
-    _ ≤ U * (r * x) := hu
-    _ < θ x := by linarith only [hl, herr, hK x]
-  obtain ⟨p, hp, hlo, hhi⟩ := exists_prime_of_theta_lt (mul_nonneg hr.le hx.le) hjump
+  filter_upwards [eventually_exists_prime_of_psi_slopes hr hgap
+    (fun _ => eventually_mul_le_psi tendsto_chebyshevLogRatio_div)
+    (fun _ => eventually_psi_le_mul_of_two_intervals tendsto_chebyshevLogRatio_div)]
+    with x ⟨p, hp, hlo, hhi⟩
   exact ⟨p, hp.isPrimePow, hlo.le, hhi⟩
 
 /-- Unconditional lower bound for the normalized Sidon maximum in Erdős #30. -/

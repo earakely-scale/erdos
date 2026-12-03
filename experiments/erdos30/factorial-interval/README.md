@@ -183,11 +183,12 @@ and gives $\liminf_{N\to\infty}h(N)/\sqrt N\ge\sqrt r$.
 ## Verification scope
 
 The Python check exhausts the residue tables and proves the integer
-comparisons behind the logarithm bounds. The argument from those data to
-the $457/500$ prime interval and Sidon bound is a paper proof. The
-standalone Lean proof of the strict logarithm comparison in task
-`t-68020f239f`, entry 6668, also checks with `propext`,
-`Classical.choice` and `Quot.sound`.
+comparisons behind the logarithm bounds. Lean verifies the table bounds
+and the strict comparison for the two rows. It proves the prime interval in
+`ErdosSwarm.Erdos30.eventually_exists_prime_457_div_500` and the eventual
+Sidon bound in `ErdosSwarm.Erdos30.eventually_sqrt_457_div_500_mul_sqrt_le_h`.
+Both statements use only `propext`, `Classical.choice` and `Quot.sound`.
+[Lean proof of both bounds](../../../ErdosSwarm/Erdos30FactorialPrimeInterval.lean)
 
 The accepted Lean work contains the common-interval factorial expansion
 (`t-043e1fcd56`), the Stirling error at each fixed scale
