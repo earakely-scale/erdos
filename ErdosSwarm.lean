@@ -42,6 +42,7 @@ import ErdosSwarm.Erdos627Binomial
 import ErdosSwarm.Erdos627Count
 import ErdosSwarm.Erdos627Limit
 import ErdosSwarm.Erdos627Lower
+import ErdosSwarm.Erdos627Parameters
 import ErdosSwarm.Erdos627Ramsey
 import ErdosSwarm.Erdos252Tail
 import ErdosSwarm.Erdos252K0
