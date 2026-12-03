@@ -11,6 +11,8 @@ import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
+import ErdosSwarm.Erdos329PrimeBlocks
+import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
@@ -80,6 +82,13 @@ theorem erdos_329_exists_sidon_pos_density : type_of% @Erdos329.exists_sidon_pos
 /-- Erdős' classical lower bound for the upper square-root density of a Sidon set. -/
 theorem erdos_329_variants_lower_bound : type_of% @Erdos329.erdos_329.variants.lower_bound :=
   ⟨ErdosSwarm.Erdos329.A, ErdosSwarm.Erdos329.A_sidon, ErdosSwarm.Erdos329.half_le_A_sidonUpperDensity⟩
+
+/-- Krückeberg's Sidon set of upper square-root density exactly `1 / √2`. -/
+theorem erdos_329_variants_kruckeberg_1961 : type_of% @Erdos329.erdos_329.variants.kruckeberg_1961 := by
+  obtain ⟨A, _, hA, hlower⟩ := ErdosSwarm.Erdos329.exists_infinite_sidon_one_div_sqrt_two_le
+  obtain ⟨B, hBA, hdensity⟩ := ErdosSwarm.Erdos329.exists_subset_sidonUpperDensity_eq hA
+    (by positivity) hlower
+  exact ⟨B, Set.IsSidon.subset hA hBA, hdensity⟩
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
