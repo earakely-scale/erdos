@@ -70,4 +70,12 @@ theorem sqrt_77_div_90_le_liminf_h_div_sqrt :
   sqrt_le_liminf_h_div_sqrt_of_primePow_intervals_lt (by norm_num)
     fun _ hr hr' => eventually_exists_isPrimePow_mul_le_of_two_intervals hr hr'
 
+/-- An unconditional partial lower bound for Erdős #30, below the known liminf of one.
+The prime-power interval theorem applies at `5/6` itself since `5/6 < 77/90`. -/
+theorem sqrt_five_sixths_le_liminf_h_div_sqrt :
+    Real.sqrt (5 / 6 : ℝ) ≤
+      liminf (fun N : ℕ => (_root_.Erdos30.h N : ℝ) / Real.sqrt N) atTop :=
+  sqrt_le_liminf_h_div_sqrt_of_primePow_intervals (5 / 6) (by norm_num)
+    (eventually_exists_isPrimePow_mul_le_of_two_intervals (by norm_num) (by norm_num))
+
 end ErdosSwarm.Erdos30
