@@ -17,8 +17,8 @@ every `D ⊆ ZMod (L * q)` has a Sidon subset `T` with `|π(D)| * b ≤ q * |T|`
   at least the average number of points, then lift each of those points to a member of `D`. The
   lifts form a Sidon set by `isSidon_image_of_section`.
 
-The first two are stated for a general commutative group because the short-box bound of §2 of
-the same notes uses the same two steps.
+The short-box bound in §2 of the same notes also uses translation and averaging.
+Translation requires only a cancellative commutative monoid.
 -/
 
 namespace ErdosSwarm.Erdos530
@@ -26,7 +26,7 @@ namespace ErdosSwarm.Erdos530
 open Finset
 
 /-- A translate of a Sidon set is Sidon. -/
-theorem isSidon_image_add_left {G : Type*} [AddCommGroup G] (t : G) {A : Set G}
+theorem isSidon_image_add_left {G : Type*} [AddCancelCommMonoid G] (t : G) {A : Set G}
     (hA : IsSidon A) : IsSidon ((fun x => t + x) '' A) := by
   rintro _ ⟨a, ha, rfl⟩ _ ⟨c, hc, rfl⟩ _ ⟨b, hb, rfl⟩ _ ⟨d, hd, rfl⟩ h
   have h' : a + b = c + d := by
