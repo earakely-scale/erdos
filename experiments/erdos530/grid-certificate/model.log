@@ -1,0 +1,7 @@
+negative charges: 0 least 0 largest 373759843
+bits=32 crude=False: least margin 0.004274 at centre 12
+bits=32 crude=True: least margin -0.112793 at centre 36
+bits=24 crude=False: least margin 0.004274 at centre 12
+bits=20 crude=False: least margin 0.004272 at centre 12
+bits=16 crude=False: least margin 0.004242 at centre 12
+exit 0
