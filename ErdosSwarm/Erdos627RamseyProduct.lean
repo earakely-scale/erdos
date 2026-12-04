@@ -124,4 +124,28 @@ theorem maxChromaticCliqueRatio_le_div_ramseyProduct_add (n m : ℕ) (hm : 0 < m
     · exact (le_div_iff₀ (Nat.cast_pos.mpr hp)).mpr (by exact_mod_cast hquot)
     · exact_mod_cast Nat.le_mul_of_pos_right m hk
 
+/-- If the clique number or the independence number is one, the other counts all
+vertices. If both are at least two, their product is at least four. -/
+private theorem ramseyProduct_succ_eq_self_of_le_four {n : ℕ} (hn : n + 1 ≤ 4) :
+    ramseyProduct (n + 1) = n + 1 := by
+  apply (ramseyProduct_le_self _).antisymm
+  obtain ⟨G, hG⟩ := (isLeast_cliqueNum_mul_indepNum (n + 1)).1
+  have hpos := ramseyProduct_pos (Nat.zero_lt_succ n)
+  rw [← hG] at hpos ⊢
+  have hsmall (H : SimpleGraph (Fin (n + 1))) (hH : H.cliqueNum ≤ 1) : n + 1 ≤ H.indepNum :=
+    indepNum_ge_of_cliqueNum_le H hH (by simp [Nat.add_comm])
+  by_cases hω : G.cliqueNum ≤ 1
+  · exact (hsmall G hω).trans (Nat.le_mul_of_pos_left _ (Nat.pos_of_mul_pos_right hpos))
+  by_cases hα : G.indepNum ≤ 1
+  · have hcl : n + 1 ≤ G.cliqueNum := by
+      simpa only [indepNum_compl] using hsmall Gᶜ (by simpa only [cliqueNum_compl] using hα)
+    exact hcl.trans (Nat.le_mul_of_pos_right _ (Nat.pos_of_mul_pos_left hpos))
+  exact hn.trans (Nat.mul_le_mul (by omega : 2 ≤ G.cliqueNum) (by omega : 2 ≤ G.indepNum))
+
+@[simp] theorem ramseyProduct_two : ramseyProduct 2 = 2 :=
+  ramseyProduct_succ_eq_self_of_le_four (n := 1) (by decide)
+
+@[simp] theorem ramseyProduct_three : ramseyProduct 3 = 3 :=
+  ramseyProduct_succ_eq_self_of_le_four (n := 2) (by decide)
+
 end ErdosSwarm.Erdos627
