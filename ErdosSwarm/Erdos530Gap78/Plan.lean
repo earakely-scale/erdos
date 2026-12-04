@@ -1,3 +1,4 @@
+import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap103.Main
 import ErdosSwarm.Erdos530Gap78.Rounding
 
