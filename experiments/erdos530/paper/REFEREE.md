@@ -1,14 +1,18 @@
 # Referee report on the visible Sidon gap
 
+## Version 5 author’s note
+
+The title page reads “4 December 2026, version 5”. The abstract now gives the Lean-checked bound $\ell(N)<(77/78)\sqrt N$ for every $N\ge2^{720}$. The table in “Lean formalization” links all five unconditional bounds to their declarations at commit `915a04a`. The new rows give $77/78$ (`visible_gap_78`) and $88/89$ (`visible_gap_89`) at that threshold. Both proofs use only `propext`, `Classical.choice` and `Quot.sound`. [Rebuilt paper](gap.pdf) · [77/78 declaration](https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap78/Main78.lean#L58) · [88/89 declaration](https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap78/Main89.lean#L46)
+
+The revised section identifies the $R=32$ case of the $K=7$ cover used for $77/78$, the box-witness certificate checked by the Lean kernel, and the graph exponential moment used for the deletion tail. Theorem A, the $R=100$ case of that cover, the shorter cutoffs in Corollary 1.1 and the limiting estimate in Corollary 1.2 remain paper results with exact finite checks. [Lean proof plan](../../../ErdosSwarm/Erdos530Gap78/PLAN.md) · [Cover and deletion estimates](../upper-smaller-k2/NOTES.md)
+
 ## Version 4 author’s note
 
 Theorem A gives an $N$-point subset of $[2N]$ with largest Sidon subset strictly smaller than $0.986629\sqrt N<(74/75)\sqrt N$ for every $N\ge2^{512}$. Corollary 1.1 includes the earlier $77/78$ row. Corollary 1.2 gives a limiting upper coefficient below $0.98662345$. The new covering theorem pairs a grid shift with the shift for the inverse isometry. Its width is $(1+5.998/R)\sqrt M$ at $R=32,100$. [Paper](gap.pdf) · [Source theorems and allocation tables](../upper-smaller-k3/NOTES.md)
 
-At $m=2^{256}$ the smaller deletion rate lies between $1.40947$ and $1.40948$ in units of $10^{-9}$, above the normalized count bound of $1.4012$ in those units. The paper checker encloses both rates and the limiting root with rational arithmetic. I wrote the coupled-shift note and assembled v4. The independent audit of the source note covered every center/overlap pair at $R=32$ and sampled $R=100$. The primary checker exhausts both rows. The $88/89$ Lean declaration still takes the covering theorem as a hypothesis. [Arithmetic](check.py) · [Independent audit](../upper-smaller-k3/VERIFY.md) · [Exhaustive checker](../upper-smaller-k3/check.py)
+At $m=2^{256}$ the smaller deletion rate lies between $1.40947$ and $1.40948$ in units of $10^{-9}$, above the normalized count bound of $1.4012$ in those units. The paper checker encloses both rates and the limiting root with rational arithmetic. I wrote the coupled-shift note and assembled v4. The independent audit of the source note covered every center/overlap pair at $R=32$ and sampled $R=100$. The primary checker exhausts both rows. [Arithmetic](check.py) · [Independent audit](../upper-smaller-k3/VERIFY.md) · [Exhaustive checker](../upper-smaller-k3/check.py)
 
 The finite $77/78$ proof now gives the partner-map identities that make the profile differences cancel, and the PDF preserves the spaces in `import ErdosSwarm` and `python3 -B`.
-
-Lean status after v4: the library now proves both bounds of the $R=32$ row for $N\ge2^{720}$ with no hypothesis, as `Erdos530Gap78.visible_gap_89` ($88/89$) and `Erdos530Gap78.visible_gap_78` ($77/78$). Each is available through `import ErdosSwarm` and depends only on `propext`, `Classical.choice` and `Quot.sound`. The sentence above about the $88/89$ declaration, and the abstract and Section "Lean formalization" of `gap.tex`, describe the earlier state; the PDF has not been rebuilt for this. [Lean theorem](../../../ErdosSwarm/Erdos530Gap78/Main78.lean) · [Lean plan](../../../ErdosSwarm/Erdos530Gap78/PLAN.md)
 
 The accepted v3 for the manuscript comparison is commit `331a140`. Its referee report follows with the original section and equation numbers. [Accepted v3 source](https://github.com/earakely-scale/erdos/blob/331a14097c9f7e2c57f923088d4543cd7da29743/experiments/erdos530/paper/gap.tex)
 

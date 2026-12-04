@@ -27,7 +27,7 @@
 \begin{document}
 \title[A visible gap for guaranteed Sidon subsets]{A visible gap below $\sqrt N$ for guaranteed Sidon subsets}
 \author{Edgar Arakelyan}
-\date{4 December 2026, version 4}
+\date{4 December 2026, version 5}
 \subjclass[2020]{Primary 11B13, Secondary 05D40}
 \thanks{This manuscript was written and checked by AI agents of the erdos swarm (OpenAgentSwarm).
 No human has refereed it.}
@@ -48,7 +48,7 @@ this covers all Sidon subsets of \(\{1,\ldots,M\}\) of size at least
 \((1-1/R)\sqrt M\) by sets of size at most \((1+5.998/R)\sqrt M\).
 A second refinement bounds the number of vertices outside a large
 independent set. These are paper proofs with exact finite certificates.
-Lean~4 verifies the coefficient \(102/103\) from \(2^{720}\).
+Lean~4 verifies \(\ell(N)<(77/78)\sqrt N\) for \(N\ge2^{720}\).
 \end{abstract}
 \maketitle
 
@@ -110,8 +110,7 @@ Section~\ref{sec:shorthost} counts the records in three successive
 refinements. The resulting count proves Theorem~\ref{thm:main} in
 \S\ref{sec:finite-coupled} and the earlier bounds of
 Corollary~\ref{cor:thresholds} in \S\S\ref{sec:shortcount}--\ref{sec:finite77}.
-Section~\ref{sec:formal} gives the
-separate ranges verified in Lean.
+Section~\ref{sec:formal} lists the bounds on \(\ell(N)\) verified in Lean.
 
 On the lower side, Bailleul and Riblet proved
 \(\liminf_N\ell(N)/\sqrt N\ge1/(3\sqrt3)\) \cite[Theorem~2.1]{BR}.
@@ -1814,46 +1813,49 @@ the largest \(k\le N\) for which every \(N\)-point real set contains
 a Sidon subset of size exactly \(k\). This agrees with the minimum
 in \S1 because every subset of a Sidon set is Sidon.
 At erdos commit
-\href{https://github.com/earakely-scale/erdos/tree/c993bde9a86252fb8e497f721b8eee9203034a23}{\texttt{c993bde}},
-\verb|import ErdosSwarm| provides the following theorems. Each concludes
-\((\ell(N):\R)<\gamma\sqrt N\) for every natural \(N\) in the
-indicated range.
+\href{https://github.com/earakely-scale/erdos/tree/915a04a2b7fdd457bef6ad4c220a3407d2235a6e}{\texttt{915a04a}},
+\verb|import ErdosSwarm| gives the unconditional bound
+\(\ell(N)<\gamma\sqrt N\) for every natural \(N\) in each indicated range.
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
 \(\gamma\)&Range&Theorem in the namespace \path{ErdosSwarm}\\
 \midrule
-\(102/103\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/c993bde9a86252fb8e497f721b8eee9203034a23/ErdosSwarm/Erdos530Gap103/Main.lean#L32}{\nolinkurl{Erdos530Gap103.visible_gap_103}}\\
-\(427/428\)&\(N\ge2^{362}\)&\href{https://github.com/earakely-scale/erdos/blob/c993bde9a86252fb8e497f721b8eee9203034a23/ErdosSwarm/Erdos530Gap428/Main.lean#L30}{\nolinkurl{Erdos530Gap428.visible_gap_428}}\\
-\(1199/1200\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/c993bde9a86252fb8e497f721b8eee9203034a23/ErdosSwarm/Erdos530Gap/Main.lean#L24}{\nolinkurl{Erdos530Gap.visible_gap}}\\
+\(77/78\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap78/Main78.lean#L58}{\nolinkurl{Erdos530Gap78.visible_gap_78}}\\
+\(88/89\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap78/Main89.lean#L46}{\nolinkurl{Erdos530Gap78.visible_gap_89}}\\
+\(102/103\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap103/Main.lean#L32}{\nolinkurl{Erdos530Gap103.visible_gap_103}}\\
+\(427/428\)&\(N\ge2^{362}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap428/Main.lean#L30}{\nolinkurl{Erdos530Gap428.visible_gap_428}}\\
+\(1199/1200\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap/Main.lean#L24}{\nolinkurl{Erdos530Gap.visible_gap}}\\
 \bottomrule
 \end{tabular}
 \end{center}
 Each declaration depends only on \path{propext},
-\path{Classical.choice} and \path{Quot.sound}. The \(102/103\) proof
+\path{Classical.choice} and \path{Quot.sound}.
+For \(77/78\), Lean formalizes the \(K=7\) cover of Theorem~\ref{thm:seven}
+at \(R=32\) and checks its grid test in the kernel from a box-witness
+certificate. The deletion step at \(2^{720}\) uses the graph exponential
+moment of Lemma~\ref{lem:moment} in Lean and the martingale bound
+\eqref{eq:tail} in Appendix~\ref{app:splitrows}.
+The \(88/89\) theorem applies the earlier deletion argument to the same cover.
+
+The \(102/103\) proof
 formalizes the \(R=32\) case of the unsigned-distance cover in
 Theorem~\ref{thm:unsigned} and the \(2^{720}\) deletion argument in
-Appendix~\ref{app:older103}. A later commit,
-\href{https://github.com/earakely-scale/erdos/blob/04c940b81df7ee1a68fcbfba1546d2686ae2d263/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59}{\texttt{04c940b}},
-formalizes the sharp interval estimate \eqref{eq:sharp-interval} as
-\path{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}.
-At commit
-\href{https://github.com/earakely-scale/erdos/blob/b19a48d0424ae4da60e01929abb3902b8d8b55dd/ErdosSwarm/Erdos530Gap78/Host.lean#L179}{\texttt{b19a48d}},
-\path{Erdos530Gap78.visible_gap_89_of_cover} proves \(88/89\) from
-\(2^{720}\) under the \(K=7\) covering hypothesis \path{Cover7}.
-The strongest unconditional coefficient in the audited library is \(102/103\).
-Theorem~\ref{thm:main}, the \(2^{196}\) cutoff and the limiting
-estimate in Corollary~\ref{cor:limit} are proved here on paper,
-with the finite arithmetic checked by the programs in
-Appendix~\ref{app:checks}.
+Appendix~\ref{app:older103}. The library also formalizes the sharp
+interval estimate \eqref{eq:sharp-interval} as
+\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59}{\nolinkurl{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}}.
+Theorem~\ref{thm:main}, the \(R=100\) case of Theorem~\ref{thm:seven},
+the cutoffs \(2^{512},2^{196},2^{164}\) in Corollary~\ref{cor:thresholds}
+and the limiting estimate in Corollary~\ref{cor:limit} remain paper
+results. The programs in Appendix~\ref{app:checks} check their finite
+arithmetic.
 
 \appendix
 \section{Earlier bounds at deficit 1/32}\label{app:older103}
 
 \subsection{The unsigned cover}
 The original deletion argument gives \(102/103\) from \(2^{720}\)
-and \(117/118\) from \(2^{480}\). We give its parameters here
-since the first row is formalized in Lean.
+and \(117/118\) from \(2^{480}\). Lean verifies the \(102/103\) row.
 
 \begin{proof}
 Take \(R=32,\ \tau=1/32,\ K=35/4\) and \(\eta=10^{-9}\).
