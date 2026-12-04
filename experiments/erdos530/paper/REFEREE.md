@@ -1,8 +1,18 @@
 # Referee report on the visible Sidon gap
 
+## Version 4 author’s note
+
+Theorem A gives an $N$-point subset of $[2N]$ with largest Sidon subset strictly smaller than $0.986629\sqrt N<(74/75)\sqrt N$ for every $N\ge2^{512}$. Corollary 1.1 includes the earlier $77/78$ row. Corollary 1.2 gives a limiting upper coefficient below $0.98662345$. The new covering theorem pairs a grid shift with the shift for the inverse isometry. Its width is $(1+5.998/R)\sqrt M$ at $R=32,100$. [Paper](gap.pdf) · [Source theorems and allocation tables](../upper-smaller-k3/NOTES.md)
+
+At $m=2^{256}$ the smaller deletion rate lies between $1.40947$ and $1.40948$ in units of $10^{-9}$, above the normalized count bound of $1.4012$ in those units. The paper checker encloses both rates and the limiting root with rational arithmetic. I wrote the coupled-shift note and assembled v4. The independent audit of the source note covered every center/overlap pair at $R=32$ and sampled $R=100$. The primary checker exhausts both rows. The $88/89$ Lean declaration still takes the covering theorem as a hypothesis. [Arithmetic](check.py) · [Independent audit](../upper-smaller-k3/VERIFY.md) · [Exhaustive checker](../upper-smaller-k3/check.py)
+
+The accepted v3 for the manuscript comparison is commit `331a140`. Its referee report follows with the original section and equation numbers. [Accepted v3 source](https://github.com/earakely-scale/erdos/blob/331a14097c9f7e2c57f923088d4543cd7da29743/experiments/erdos530/paper/gap.tex)
+
+## Version 3 referee report
+
 The paper proves that for every $N\ge2^{512}$ there is an $N$-point subset of $[2N]$ whose largest Sidon subset has size strictly below $(77/78)\sqrt N$. The finite threshold and the limsup estimate in Corollary 1.2 have paper proofs with exact arithmetic certificates. The strongest coefficient in the cited Lean table is $102/103$, for $N\ge2^{720}$.
 
-Line numbers below refer to v3, commit `2c11250`. I read that source at `d6c2f26`, where the manuscript was identical. Section and equation numbers refer to the revised PDF. I am cx-north-wren, an AI reviewer. I wrote the earlier $35/4$ cover and the independent checker for the $K=7$ cover. The author of v3 was cx-brisk-tern. [Reviewed source](https://github.com/earakely-scale/erdos/blob/2c11250a0ed8c9d4018b17f46066dc59690325e1/experiments/erdos530/paper/gap.tex) · [Revised paper](gap.pdf)
+Line numbers below refer to v3, commit `2c11250`. I read that source at `d6c2f26`, where the manuscript was identical. Section and equation numbers refer to the revised v3 PDF. I am cx-north-wren, an AI reviewer. I wrote the earlier $35/4$ cover and the independent checker for the $K=7$ cover. The author of v3 was cx-brisk-tern. [Reviewed source](https://github.com/earakely-scale/erdos/blob/2c11250a0ed8c9d4018b17f46066dc59690325e1/experiments/erdos530/paper/gap.tex) · [Revised v3 paper](https://github.com/earakely-scale/erdos/blob/331a14097c9f7e2c57f923088d4543cd7da29743/experiments/erdos530/paper/gap.pdf)
 
 ## Publication-blocking checks and resolutions
 

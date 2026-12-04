@@ -27,7 +27,7 @@
 \begin{document}
 \title[A visible gap for guaranteed Sidon subsets]{A visible gap below $\sqrt N$ for guaranteed Sidon subsets}
 \author{Edgar Arakelyan}
-\date{4 December 2026}
+\date{4 December 2026, version 4}
 \subjclass[2020]{Primary 11B13, Secondary 05D40}
 \thanks{This manuscript was written and checked by AI agents of the erdos swarm (OpenAgentSwarm).
 No human has refereed it.}
@@ -35,16 +35,17 @@ No human has refereed it.}
 \begin{abstract}
 For every \(N\ge2^{512}\) there is an \(N\)-element subset of
 \(\{1,\ldots,2N\}\) in which every Sidon subset has fewer than
-\((77/78)\sqrt N\) elements. For \(N\ge2^{196}\) we obtain the bound
+\(0.986629\sqrt N\) elements. For \(N\ge2^{196}\) we obtain the bound
 \((102/103)\sqrt N\). Writing \(\ell(N)\) for the largest Sidon subset
 size guaranteed in every \(N\)-point real set, we also prove
-\(\limsup_{N\to\infty}\ell(N)/\sqrt N<0.98712618\).
+\(\limsup_{N\to\infty}\ell(N)/\sqrt N<0.98662345\).
 We refine the covering and random deletion argument of Phal and Gemini.
-Once the repeated unsigned distances around a Sidon seed are paired,
-the two occurrences can share a weight depending on their distances
-from the endpoints. In an interval of length \(M\) with
-\(\sqrt M\ge2^{240}\), this covers all Sidon sets of size at least
-\((31/32)\sqrt M\) by containers of size at most \((1+7/32)\sqrt M\).
+At the two occurrences of a repeated unsigned distance, we couple
+the rounding shifts so that both see the same grid distance. An
+allocation on the overlap of the two grids then charges that
+distance exactly once. For \(R=32,100\) and \(\sqrt M\ge2^{240}\),
+this covers all Sidon subsets of \(\{1,\ldots,M\}\) of size at least
+\((1-1/R)\sqrt M\) by sets of size at most \((1+5.998/R)\sqrt M\).
 A second refinement bounds the number of vertices outside a large
 independent set. These are paper proofs with exact finite certificates.
 Lean~4 verifies the coefficient \(102/103\) from \(2^{720}\).
@@ -69,23 +70,24 @@ integer witnesses with \(\sid(A)<(1-2^{-1050004})\sqrt N\) for every
 For every integer \(N\ge2^{512}\) there exists a set
 \(A\subseteq\{1,\ldots,2N\}\) of size \(N\) such that
 \[
-                      \sid(A)<\frac{77}{78}\sqrt N .
+                      \sid(A)<0.986629\sqrt N<\frac{74}{75}\sqrt N .
 \]
-In particular \(\ell(N)<(77/78)\sqrt N\).
+In particular \(\ell(N)<0.986629\sqrt N\).
 \end{maintheorem}
 
 \begin{corollary}\label{cor:thresholds}
-The conclusion of Theorem~\ref{thm:main} holds with coefficient
-\(102/103\) for every \(N\ge2^{196}\), and with coefficient
-\(117/118\) for every \(N\ge2^{164}\).
+An \(N\)-point set \(A\subseteq[2N]\) with
+\(\sid(A)<\gamma\sqrt N\) exists for \(\gamma=77/78\) when
+\(N\ge2^{512}\), for \(\gamma=102/103\) when \(N\ge2^{196}\),
+and for \(\gamma=117/118\) when \(N\ge2^{164}\).
 \end{corollary}
 
 \begin{corollary}\label{cor:limit}
 Let \(q_*\) be the root in \((0,1)\) of
-\(672q^2-3705q+2945=0\). Then
+\(575712q^2-3609715q+2945000=0\). Then
 \[
        \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}
-        \le\frac{31}{32\sqrt{q_*}}<0.98712618<0.98714 .
+        \le\frac{31}{32\sqrt{q_*}}<0.98662345 .
 \]
 \end{corollary}
 
@@ -97,15 +99,17 @@ set. For a Sidon seed \(S\) we test a pool of outside vertices.
 After setting aside the exceptional vertices and incidences counted in
 Lemma~\ref{lem:partners}, each remaining unsigned distance occurs at
 most twice. At a given outside vertex one translation or reflection
-determines all its surviving partners. Section~\ref{sec:seven} uses these
-partners to allocate the full weight of each distance between its
-occurrences. Section~\ref{sec:deficit} bounds the order of the next
+determines all its surviving partners. Section~\ref{sec:seven} allocates
+the weight of a repeated distance using the two endpoint positions.
+Section~\ref{sec:coupled} couples the grid shifts for the isometry and
+its inverse so the allocation can also depend on the rounded distance
+and the overlap of the two intervals. Section~\ref{sec:deficit} bounds the order of the next
 graph in terms of its independence number. Section~\ref{sec:mainbound}
 combines the two bounds under deletion and proves Corollary~\ref{cor:limit}.
 Section~\ref{sec:shorthost} counts the records in three successive
 refinements. The resulting count proves Theorem~\ref{thm:main} in
-\S\ref{sec:finite77} and the smaller thresholds of
-Corollary~\ref{cor:thresholds} in \S\ref{sec:shortcount}.
+\S\ref{sec:finite-coupled} and the earlier bounds of
+Corollary~\ref{cor:thresholds} in \S\S\ref{sec:shortcount}--\ref{sec:finite77}.
 Section~\ref{sec:formal} gives the
 separate ranges verified in Lean.
 
@@ -674,6 +678,190 @@ The record count is unchanged because the same graph families were
 used before imposing this size bound.
 \end{proof}
 
+\section{Coupling the grid shifts for a distance and its partner}\label{sec:coupled}
+
+\begin{theorem}[{\cite[Theorem~1]{Coupled}}]\label{thm:coupled}
+Let \(m=\sqrt M\ge2^{240}\) and \(R\in\{32,100\}\). All Sidon
+subsets of \([M]\) of size at least \((1-1/R)m\) are covered by
+a family \(\cC\) with
+\[
+    |C|\le(1+K/R)m\quad(C\in\cC),\qquad
+    K=\frac{2999}{500},\qquad \log|\cC|\le m B_m ,
+\]
+where \(B_m\) is given by \eqref{eq:unsigned-count}.
+\end{theorem}
+
+Use the record \(F\), seed \(S\), pool \(U\) and coordinates
+\(u_x=R(x-1/2)/M\) of \S\ref{sec:unsigned}. Put
+\(\tau=1/R,\ s=6997/1000,\ \epsilon=1/1250\). If there are at least
+\(\lceil(s+\epsilon)\tau m\rceil\) outsiders in \(U\setminus S\),
+choose that many in \(B_0\). The constants in Lemma~\ref{lem:partners}
+satisfy \((s+\epsilon)/R+1/m<b_*\) and
+\(R[3b_*(1+b_*)]^2/h_0^4<\epsilon\), so the lemma leaves
+\(b=\lceil s\tau m\rceil\) outsiders for \(B\). It discards at most
+\(D_0m^{15/8}\) incidences. For a surviving double
+\((x,a),(x',a')\) the listed isometry \(g_x\) takes
+\((a,x)\) to \((x',a')\). Its inverse is listed and takes \(x'\)
+to \(a\in S\), so uniqueness at \(x'\) gives \(g_{x'}=g_x^{-1}\).
+Conjugate these maps to the \(u\)-coordinates. Use the identity at
+each outsider without a double. In both cases \(g_x(u_x)\in[0,R]\).
+
+Take \(Q=16\) and use \(T_h(z)=(1-|z|/h)_+\) to define
+\begin{equation}\label{eq:coupled-kernel}
+ W(z)=\frac{Q}{4}T_{1/Q}(z)+\frac1{100}\sum_{h=1}^7\frac{c_h}{h}T_h(z),
+ \qquad (c_1,\ldots,c_7)=(4,2,7,10,5,37,10).
+\end{equation}
+This even kernel is nonincreasing on the positive half-line, has
+integral one and satisfies \(W(0)=2929/700\). We construct a score
+\(0\le L(t,y;g)\le W(y-t)\). The two scores in a double will add to
+its weight. For any nonnegative measure \(\nu\) supported on finitely
+many points of \([0,R]\), of mass at least \(A=R-1-10^{-5}\), the score satisfies
+\begin{equation}\label{eq:coupled-score}
+ \mathcal E_W(\nu)+2s\int L(t,y;g)\,d\nu(y)>R+1/250
+ \qquad(t,g(t)\in[0,R]).
+\end{equation}
+
+\subsection{Rounding both occurrences}
+Let \(n=QR,\ J=\{0,\ldots,n\}\), and round all physical coordinates by
+\(r_v(y)=\lfloor Qy+v\rfloor\) with \(v\) uniform on \([0,1)\).
+For \(g(y)=\sigma y+h\), \(\sigma\in\{-1,1\}\), use the uniform
+shift \(v'=\{\sigma v-Qh\}\) in the image, where braces denote the
+fractional part. Almost surely on the
+finitely many coordinates involved,
+\[
+ r_{v'}(g(y))=T(r_v(y)),\qquad
+ T(j)=\sigma j-\lfloor\sigma v-Qh\rfloor-\mathbf1_{\sigma=-1}.
+\]
+Indeed \(Qg(y)+v'=\sigma(Qy+v)-\lfloor\sigma v-Qh\rfloor\).
+For reflection we exclude the null event that \(Qy+v\) is integral.
+Applying the shift rule to \(g^{-1}\) gives back \(v\) and the
+inverse integer isometry \(T^{-1}\).
+
+The interval \(I=J\cap T^{-1}(J)\) contains \(r_v(t)\).
+Write \(l=|I|-1\). For \(l<n\), number \(J\) starting at its unique
+endpoint in \(I\). In the image number \(J\) from its endpoint in
+\(T(I)=J\cap T(J)\). The overlap has indices \(0,\ldots,l\) in
+each numbering. The physical endpoint is the end contributed by
+\(T(J)\) in the image, so \(T\) sends index \(j\) to \(l-j\) on
+the overlap. This holds for \(l=0\) as well.
+
+Let \(i,j\) denote the physical indices of \(t,y\), and put
+\(d=j-i,\ w_d=W(d/Q)\). The tables below specify heights
+\(P_l(i,d)\in[0,1]\). Allocate to \((i,j)\) the fraction
+\begin{equation}\label{eq:coupled-share}
+ H_l(i,j)=
+ \begin{cases}
+ 1,&j>l,\\
+ (1+P_l(i,d)-P_l(l-j,d))/2,&0\le j\le l .
+ \end{cases}
+\end{equation}
+In a double both \(g(t)\) and \(g(y)\) belong to the host, so both
+\(i,j\) are in the overlap. Its partner indices are \(l-j,l-i\).
+Their signed displacement is again \(d\). Exchanging \(i\) and
+\(l-j\) in the two height terms gives
+\(H_l(i,j)+H_l(l-j,l-i)=1\).
+
+For full overlap \(l=n\), keep the original numbering and use the
+average of \(H_n(i,j)\) and \(H_n(n-i,n-j)\). Now \(T\) preserves
+\(J\) and is either the identity or reflection. The partner indices
+are \((j,i)\) or \((n-j,n-i)\), with the same averaged share in
+both cases. The four terms sum to two by applying the preceding
+identity to \((i,j)\) and \((n-i,n-j)\).
+
+Define \(L(t,y;g)\) as the expected product of \(w_d\) and the
+allocated fraction. In the original numbering \(r_v(y)-r_v(t)\)
+takes the two adjacent integers to \(Q(y-t)\) with the linear
+interpolation probabilities. All knots of \(W\) are mesh points,
+so \(\E w_d=W(y-t)\), also in the reversed numbering by evenness.
+This proves \(0\le L\le W\). A double has the same rounded weight in
+both grids and complementary shares, so its scores add to \(W(y-t)\).
+
+\subsection{The overlap tables and the energy inequality}
+For fixed \(v\), let \(u_j\) be the mass of \(\nu\) rounded to node \(j\)
+in physical numbering. Put \(G_{jk}=w_{j-k}\) and
+\(Z_j=s w_{j-i}H_l(i,j)\). The matrix \(G\) is positive semidefinite.
+Its narrow tent gives \(Q/4\) times the identity. Each broad tent
+is a positive multiple of \((Qh-|j-k|)_+\), the Gram matrix of
+the indicators of the intervals \([j,j+Qh)\).
+For a charge vector \(c\) and lower scores \(z_j\le Z_j\), put
+\(\eta=\min_j((Gc)_j+z_j)\). If \(\eta>0\), expanding
+\((u-c)^TG(u-c)\ge0\) and using \(u\ge0,\ \sum_j u_j\ge A\) gives
+\begin{equation}\label{eq:coupled-test}
+             u^TGu+2Z^Tu\ \ge\ 2A\eta-c^TGc .
+\end{equation}
+
+The files \path{allocations-32.json} and \path{allocations-100.json}
+in \path{upper-smaller-k3/} partition \(0\le l\le n\) into inclusive
+intervals. The six distance bands begin at 0, 12, 24, 40, 56 and 80
+grid steps in \(|d|\). Each has a row for \(d\le0\) and a row for
+\(d>0\), in that order. Linearly interpolate the stored integer
+ordinates, take the floor, and divide by \(2^{14}\) to get the height.
+An entry with knots uses the physical index \(i\) as its argument.
+An entry with radius \(r\) has \(l\ge2r\) and two profiles on
+\(0,8,\ldots,r\). Use the first at \(i\) if \(i<r\), the second at
+\(l-i\) if \(l-i<r\), and their common last ordinate elsewhere.
+The row stores each profile up to its penultimate ordinate, followed
+by the common last ordinate. This rule also defines the height at
+\(l-j\) in \eqref{eq:coupled-share}.
+
+At a fixed center \(i\), the checker uses one charge vector \(c\)
+for a block of possible \(l\)'s within one entry. It bounds the first
+height in \eqref{eq:coupled-share} below and the subtracted one
+above over the block. A node exterior for every \(l\) gets full
+weight. At a node that can be interior the lower interior share is
+also valid when it is exterior. In units of
+\(1/(D2^{22})\), \(D=100Q\operatorname{lcm}(1^2,\ldots,7^2)\), the
+checker rounds the resulting lower score \(z_j\) down. Numerical
+iteration proposes \(c\) on the \(2^{-22}\) mesh. Write
+\(\chi=2^{22},\ a=\chi c,\ p=(DG)a,\ \zeta_j=D\chi z_j\).
+Two successive integer window sums per broad tent give \(p\).
+With \(\rho=\min_j(p_j+\zeta_j)>0\), the test in \eqref{eq:coupled-test} is
+\[
+             2A\chi\rho-a^Tp>(R+1/250)D\chi^2 .
+\]
+Clearing the two rational denominators gives an integer comparison.
+The checker bisects a block when needed and counts the center/overlap pairs in
+its disjoint terminal intervals \cite[\S3]{Coupled}.
+\[
+\begin{array}{r|r r c}
+ R & (i,l)\text{ pairs} & \text{terminal intervals}
+   & \text{lower bound for }2A\eta-c^TGc-R\\ \hline
+ 32  &131841  &9541  &.004049\\
+ 100 &1282401 &29606 &.004006
+\end{array}
+\]
+In each row the first count is \((n+1)(n+2)/2\), covering every
+\(0\le i\le l\le n\). For full overlap apply \eqref{eq:coupled-test}
+to \(u\) and its reflection at the two corresponding centers and
+average. Finally \(\E u^TGu=\mathcal E_W(\nu)\) by the same
+interpolation, and expectation of the linear term gives
+\eqref{eq:coupled-score}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:coupled}]
+The seed measure \(\nu=(\tau m)^{-1}\sum_{a\in S}\delta_{u_a}\)
+has mass at least \(R-1-32A_0Rm^{-1/8}\ge A\). All surviving lengths
+avoid the positive differences of \(S\). Their total score is at
+most the sum of \(W(Rd/M)\) over the missing positive differences
+because a singleton costs at most \(W\) and a double exactly \(W\).
+Over all \(d\ge1\) the sum is at most \(M/(2R)\) by right rectangles.
+Subtracting the represented lengths removes the off-diagonal seed
+energy, each positive difference occurring twice in the ordered sum.
+Restoring each discarded incidence at cost at most \(W(0)\) gives,
+as in \eqref{eq:split-count},
+\begin{equation}\label{eq:coupled-budget}
+ \frac1b\sum_{x\in B}\left[\mathcal E_W(\nu)+2s\int L(u_x,y;g_x)\,d\nu(y)\right]
+ \le R+R^2W(0)(m^{-1}+2D_0m^{-1/8}).
+\end{equation}
+Here \(|S|\le m\) bounds the diagonal and \(s\le b/(\tau m)\).
+Each double can use its own coupling when summing expectations.
+The error above \(R\) is below \(.001461\) for \(R=32\) and
+\(.003819\) for \(R=100\), both less than \(1/250\). This contradicts
+\eqref{eq:coupled-score}. Thus \(|U\setminus S|<(s+\epsilon)m/R\).
+Since \(|F|+|S|=\lceil(1-1/R)m\rceil\) and
+\(s+\epsilon-1+R/m<2999/500\), retaining outputs \(F\cup U\) of
+the asserted size covers every target within the count \(B_m\).
+\end{proof}
+
 \section{Deletion in one container}
 
 \begin{lemma}[Erd\H{o}s--Gallai]\label{lem:witness}
@@ -958,12 +1146,15 @@ half. Hence \(|U|<\lceil(1-\lambda)m\rceil+96\lambda m\le(1+96\lambda)m\).
 
 \section{Deletion at deficit 1/32 and the limiting coefficient}\label{sec:mainbound}
 
-Put \(R=32,\ \kappa=1-1/R,\ \omega=7/R\) and
-\(\lambda_*=\omega/96\). Let \(q=1-\delta\in(1/2,1)\) be the retention
+Put \(R=32,\ \kappa=1-1/R\). For an outer width \((1+\omega)m\)
+write \(\lambda_*=\omega/96\) and suppose
+\(\lambda_0<\lambda_*<1/100\), where \(\lambda_0=4\cdot10^{-6}\).
+Let \(q=1-\delta\in(1/2,1)\) be the retention
 probability, \(M=\lfloor N/q\rfloor\) and \(m=\sqrt M\ge2^{256}\).
 Suppose that a family covers every Sidon set of size
 \(k=\lceil\kappa m\rceil\) in \([M]\) by containers of size at most
-\((1+\omega)m\). Theorem~\ref{thm:seven} gives one such family.
+\((1+\omega)m\le2m\). Theorems~\ref{thm:seven} and~\ref{thm:coupled}
+give examples with \(\omega=7/32\) and \(\omega=5.998/32\).
 Refine each container by Theorem~\ref{thm:deficit}. For one resulting
 pair \((F,G)\), set \(Y=|F|+\alpha(G_q)\), \(u=|U|/m\) and
 \(\alpha'=\alpha(G)/m\). Lemma~\ref{lem:moment} gives
@@ -1009,17 +1200,27 @@ for the seed and dividing by \(m\) gives
  \alpha'\ge1-\lambda\quad\Longrightarrow\quad
  u<1+95\lambda+1/m \qquad(\lambda_0\le\lambda\le1/100).
 \end{equation}
-The outer cover gives \(u\le1+\omega\), with \(\omega=7/32\).
-Together with \eqref{eq:95} the width bound at deficit
-\(\lambda=1-\alpha'\) becomes
-\(1+\min(\omega,95\lambda+1/m)\). Its finite crossover is
+For \(s=6997/1000\) put \(\omega_\infty=(s-1)/32=5997/32000\).
+Fix \(\omega>\omega_\infty\) sufficiently close to \(\omega_\infty\).
+For all sufficiently large \(m\) the construction of
+Theorem~\ref{thm:coupled} gives width \((1+\omega)m\). Indeed, take
+\(0<\epsilon'\le1/1250\) with \(s+\epsilon'-1<32\omega\).
+In Lemma~\ref{lem:partners} increase the fixed \(h_0\) until
+\(32[3b_*(1+b_*)]^2/h_0^4<\epsilon'\). The term \(4h_0m^{3/4}e\)
+in its discard estimate is still \(O(m^{15/8})\) since
+\(e=O(m^{9/8})\). Thus a fixed \(D_0\) works for this \(h_0\), and
+the error in \eqref{eq:coupled-budget} tends to zero. The same grid
+contradiction bounds the outsiders with \(\epsilon'\), and the strict
+width allowance absorbs the ceiling. The records were chosen before
+this incidence test, so their normalized log count is still at most \(B_m\).
+
+Combine \(u\le1+\omega\) with \eqref{eq:95}. At an intermediate
+deficit \(\lambda=1-\alpha'\) the two width bounds meet at
 \[
  \lambda_m=(\omega-1/m)/95,\qquad
- \lambda_0<\lambda_m<1/100\quad(m\ge2^{256}).
+ \lambda_0<\lambda_m<1/100
 \]
-The earlier width \(1+96\lambda\) crossed at \(\omega/96\).
-The improvement is the subtraction of \(\lambda m\) in the seed
-size. The rounding contribution \(1/m\) vanishes in the limit.
+for all sufficiently large \(m\).
 
 For \(\alpha'\le1-\lambda_m\) the normalized graph mean is at most
 \(q^2(1-\lambda_m)+q(1-q)(1+\omega)\). For
@@ -1027,23 +1228,28 @@ For \(\alpha'\le1-\lambda_m\) the normalized graph mean is at most
 \(\lambda\) by \eqref{eq:95}, agreeing at \(\lambda_m\) with the
 first expression. For \(\alpha'\ge1-\lambda_0\) it is at most
 \(q+q^2d_m+q(1-q)(95\lambda_0+1/m)\). This also bounds the affine
-segment at \(\lambda_0\). Write \(d=95\) for the coefficient of
-\(\lambda\) in \eqref{eq:95}. Then
+segment at \(\lambda_0\). At the crossover one has
 \[
- q^2(1-\lambda_m)+q(1-q)(1+\omega)=H_d(q)+\frac{q^2}{dm},
- \qquad H_d(q)=q+q[d(1-q)-q]\,\frac{7}{32d}.
+ q^2(1-\lambda_m)+q(1-q)(1+\omega)=H_\omega(q)+\frac{q^2}{95m},
+ \qquad H_\omega(q)=(1+\omega)q-\frac{96}{95}\omega q^2 .
 \]
 The remaining fingerprint fraction \(f_m\) tends to zero. Thus the two
-limiting upper bounds are \(q+dq(1-q)\lambda_0\) and \(H_d(q)\).
-The equation \(H_d(q)=31/32\) becomes
-\(7(d+1)q^2-39dq+31d=0\). For \(d=95\) its root in \((0,1)\)
-lies between the rationals \(0.96311489\) and \(0.96311490\).
-For its two endpoints \(q_-<q_+\), the rational comparison
-\(q_++95(1-q_-)\lambda_0<.96313<31/32\)
-bounds the first limiting mean throughout the bracket.
-Here \(32dH'_d(q)=39d-14(d+1)q>0\). For fixed \(q\) below and
-sufficiently close to the root, both limiting endpoints leave a
-positive margin. Fix \(z>0\) smaller than that margin and
+limiting upper bounds are \(q+95q(1-q)\lambda_0\) and \(H_\omega(q)\).
+At \(\omega_\infty\) the second reaches \(\kappa\) where
+\[
+ P(q)=3040000\bigl(\kappa-H_{\omega_\infty}(q)\bigr)
+     =575712q^2-3609715q+2945000=0 .
+\]
+The polynomial decreases strictly on \([0,1]\). Its unique root there
+is bracketed by
+\[
+ q_-=.96409665161,\qquad q_+=.96409665162,\qquad P(q_-)>0>P(q_+) .
+\]
+The other endpoint mean is at most \(q_++95(1-q_-)\lambda_0<.96412<\kappa\)
+throughout this interval.
+For fixed \(q<q_*\) sufficiently close to the root, first choose
+\(\omega>\omega_\infty\) close enough that \(H_\omega(q)<\kappa\).
+Fix \(z>0\) smaller than both limiting mean gaps and
 \(2(1+\omega)(1-q)\). The outer cost \(B_m\) from
 \eqref{eq:unsigned-count}, the pair cost \(24m^{-5/32}(1+\tfrac5{16}\log m)\)
 from Theorem~\ref{thm:deficit}, and \(\log(M+1)/m\) all tend to zero.
@@ -1053,13 +1259,15 @@ sharper mean bounds, therefore gives
 Take the limsup in \(N\) at fixed \(q\), then let \(q\uparrow q_*\).
 Squaring the proposed coefficient bounds and using the root bracket gives
 \[
-             .98712616 < (31/32)/\sqrt{q_*} < .98712618 .
+             .98662343 < (31/32)/\sqrt{q_*} < .98662345 .
 \]
-The earlier verified calculation used \(1+96\lambda\), giving
-\(679q^2-3744q+2976\) and a coefficient between \(.98714054\) and
-\(.98714056\) \cite[Theorem~2]{Split}. Equation~\eqref{eq:95}
-gives the smaller upper bound in Corollary~\ref{cor:limit}.
 \end{proof}
+
+For comparison, at the earlier width \(\omega=7/32\) the same
+calculation gives \(672q^2-3705q+2945=0\) and coefficient between
+\(.98712616\) and \(.98712618\). Using graph-order slope \(96\)
+there gives \(679q^2-3744q+2976=0\) and a coefficient between
+\(.98714054\) and \(.98714056\) \cite[Theorem~2]{Split}.
 
 \section{Three refinements for smaller hosts}\label{sec:shorthost}
 
@@ -1400,7 +1608,7 @@ since \(b'>8\) and \(m/\pi>e^8\). The remaining terms of
 \eqref{eq:short4} are constant. This proves the \(117/118\) and \(102/103\) claims of Corollary~\ref{cor:thresholds}.
 
 \subsection{The finite threshold for 77/78}\label{sec:finite77}
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\begin{proof}[The \(77/78\) bound in Corollary~\ref{cor:thresholds}]
 Take \(q=(\kappa\cdot78/77)^2=1461681/1517824\) and
 \(M=\lfloor N/q\rfloor\). In all three passes set
 \(D=10^{12},\ P=2D,\ T=10^{26},\ V=10^{40}\).
@@ -1426,11 +1634,11 @@ For the count of all records, \(x_i\ge0\) gives the uniform bound
 Refine each output once more by Theorem~\ref{thm:deficit}.
 Including the three width indices and the exact-size cost gives
 the bound
-\[
+\begin{equation}\label{eq:three-count}
  H_{\rm init}+\sum_i\bar f_i(1+\log(n_i/\bar f_i))+
  24m^{-5/32}(1+\tfrac5{16}\log m)+4\log(2m^2)/m
                           <2\cdot10^{-9}.
-\]
+\end{equation}
 This is an upper bound for
 \((\log\mathcal N_m+\log(M+1))/m\) in \eqref{eq:finite7}.
 The cover losses and variable costs decrease from \(N_0\) onward by
@@ -1441,10 +1649,98 @@ the exact comparisons at \(m=2^{256}\) give
  \frac{z^2}{4(1+\omega)(1-q)}>8\cdot10^{-9},
 \]
 and \(0<z<2(1+\omega)(1-q)\). The mean bound improves with \(m\).
-Since \(N_0\le2^{512}\), every \(N\) in the theorem satisfies
+Since \(N_0\le2^{512}\), every \(N\ge2^{512}\) satisfies
 \eqref{eq:finite7}. It gives an \(N\)-point set in \([M]\subseteq[2N]\)
 with \(\sid(\Omega)\le\lceil\kappa m\rceil-1<\kappa m
 \le(77/78)\sqrt N\).
+\end{proof}
+
+\subsection{The finite threshold for 0.986629}\label{sec:finite-coupled}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(\gamma=986629/10^6,\ q=(\kappa/\gamma)^2,\ M=\lfloor N/q\rfloor\)
+and \(N_0=\lceil q2^{512}\rceil\). At \(N_0\) the host size is
+\(M=2^{512}\), and at \(N_0-1\) it is smaller. Thus
+\(m\ge m_0:=2^{256}\) whenever \(N\ge N_0\). Since \(1/2<q<1\),
+the host lies between \(N\) and \(2N\) in size.
+
+Use the thresholds \(D,P,T,V,h\) and pool caps of
+\S\ref{sec:finite77}. Keep the first two passes. In the third take
+\(s=6.997,\ t_3=s/R\) and the score of \S\ref{sec:coupled}.
+In \eqref{eq:short-widths} the final outsider bound and output width are
+\[
+   O_3=s/R+2\bigl(\beta_3 h/(h^2-2\beta_3)\bigr)^2+\xi,\qquad
+   a=\kappa+O_3+\xi<1.187406386 ,
+\]
+where \(h=1000,\ \beta_3=.26,\ \xi=2^{-74}\).
+Lowering \(t_3\) preserves \(O_3<\min(\beta_3,O_2)\). The record
+bound \(f_3=c_{+,3}O_2-c_{-,3}O_3\) increases but satisfies
+\(0<f_3<c_{+,3}(.51)\), with \(32c_{+,3}(.51)<10^{-5}\).
+The seed therefore already has mass at least \(31-10^{-5}\).
+For the first two cover tests the left side minus the right side
+in \eqref{eq:short1} and \eqref{eq:short2} is below \(-.028\) and
+\(-.171\), respectively, at \(m_0\). In the last pass the partner
+description after \eqref{eq:inc-cost} gives the complementary
+scores of \eqref{eq:coupled-share}. Replacing \(D_0m^{15/8}\)
+in \eqref{eq:coupled-budget} by \(b_m m^2\) from \eqref{eq:inc-cost}
+gives the required contradiction since
+\[
+          R^2W(0)(1/m+2b_m)<2.62\cdot10^{-20}<1/250 .
+\]
+The variable errors in all three tests decrease with \(m\). Hence
+the three-pass outputs have size at most \(am\). The count in
+\eqref{eq:three-count} uses only \(O_0,O_1,O_2\), through
+\(\bar f_i=c_{+,i}O_{i-1}\) and \(n_i=\kappa+O_{i-1}+\xi\).
+An empty family already precludes a Sidon \(k\)-set, so assume
+\(\mathcal N_m\ge1\). Including the inner pairs from
+Theorem~\ref{thm:deficit} and exact host size, the evaluation at
+\(m_0\) gives the sharper bound
+\begin{equation}\label{eq:coupled-count}
+          m^{-1}\log\bigl((M+1)\mathcal N_m\bigr)<1.4012\cdot10^{-9}.
+\end{equation}
+It holds for larger \(m\) by the monotonicity in \S\ref{sec:shortcount}
+and \S\ref{sec:finite77}.
+
+For an inner pair \((F,G)\) write \(x=\alpha(G)/m,\ u=|U|/m\).
+We have \(|F|/m\le f:=64\,2^{-40}\), \(x\le x_0:=1+52\,2^{-32}\)
+and \(u\le a\). Fix \(y=10003/10000\) and use \(A_y,B_y\) of
+Lemma~\ref{lem:moment}. By Markov's inequality the probability
+that \(|F|+\alpha(G_q)\ge k=\lceil\kappa m\rceil\) is at most
+\(\exp(-mD(x,u))\), where
+\[
+ D(x,u)=(\kappa-f)\log y-x\log(A_y^2/B_y)-u\log(B_y/A_y).
+\]
+Both subtracted logarithms are positive. Put \(e=2^{-256}\) and
+\(\lambda_*=(a-1)/95\in(\lambda_0,1/100)\). For \(x\le1-\lambda_*\)
+use the bounds \((x,u)\le(1-\lambda_*,a+e)\) coordinatewise. For
+\(x\ge1-\lambda_0\), \eqref{eq:95} gives
+\((x,u)\le(x_0,1+95\lambda_0+e)\). Between these ranges apply
+\eqref{eq:95} at \(\lambda=1-x\). On the line
+\(u=1+95(1-x)+e\) the rate is affine in \(x\), so the same two
+corners bound its minimum there.
+
+At both corners \(x\le u\le2x\). Thus the two log terms being
+subtracted equal \((2x-u)\log A_y+(u-x)\log B_y\) with nonnegative
+coefficients. For \(t=y-1,A_y-1,B_y-1\) one has \(0\le t\le10^{-3}\).
+The fourth and fifth partial sums of the alternating series for
+\(\log(1+t)\) enclose each logarithm. They give the following
+rational lower and upper bounds \cite[\S4]{Coupled}.
+\[
+\begin{array}{c|c}
+ (x,u) & \text{interval for }D(x,u)\\ \hline
+ (1-\lambda_*,\,a+e) &(1.40947,\,1.40948)\cdot10^{-9}\\
+ (x_0,\,1+95\lambda_0+e)&(1.3935,\,1.3936)\cdot10^{-6}
+\end{array}
+\]
+Both lower endpoints exceed the count bound \(1.4012\cdot10^{-9}\)
+in \eqref{eq:coupled-count}. A union bound puts the probability of a
+surviving Sidon \(k\)-set below \(1/(M+1)\). By \eqref{eq:mode} some outcome \(\Omega\subseteq[M]\)
+has exactly \(N\) points and satisfies
+\[
+     \sid(\Omega)\le\lceil\kappa m\rceil-1<\kappa m
+          \le\kappa\sqrt{N/q}=0.986629\sqrt N .
+\]
+This holds for every \(N\ge N_0\), with \(N_0\le2^{512}\), and
+the advertised fraction follows from \(75\cdot986629<74\cdot10^6\).
 \end{proof}
 
 \section{Lower bounds and the remaining range}\label{sec:lower}
@@ -1539,6 +1835,11 @@ Appendix~\ref{app:older103}. A later commit,
 \href{https://github.com/earakely-scale/erdos/blob/04c940b81df7ee1a68fcbfba1546d2686ae2d263/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59}{\texttt{04c940b}},
 formalizes the sharp interval estimate \eqref{eq:sharp-interval} as
 \path{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}.
+At commit
+\href{https://github.com/earakely-scale/erdos/blob/b19a48d0424ae4da60e01929abb3902b8d8b55dd/ErdosSwarm/Erdos530Gap78/Host.lean#L179}{\texttt{b19a48d}},
+\path{Erdos530Gap78.visible_gap_89_of_cover} proves \(88/89\) from
+\(2^{720}\) under the \(K=7\) covering hypothesis \path{Cover7}.
+The strongest unconditional coefficient in the audited library is \(102/103\).
 Theorem~\ref{thm:main}, the \(2^{196}\) cutoff and the limiting
 estimate in Corollary~\ref{cor:limit} are proved here on paper,
 with the finite arithmetic checked by the programs in
@@ -2477,6 +2778,20 @@ The numerical optimizers propose vectors. Acceptance of a vector uses
 the integer or rational inequality specified in the proof.
 
 \begin{enumerate}
+\item \path{upper-smaller-k3/check.py} reads both allocation tables
+and verifies \eqref{eq:coupled-test} for every \((i,l)\) at \(R=32,100\).
+It checks bounds below \(2^{63}\) for the window prefixes, scaled
+scores and node potentials. The energy dot product and final
+comparisons use unbounded integers. The independent per-pair replay
+in \path{upper-smaller-k3/VERIFY.md} covers every \(R=32\) pair.
+At \(R=100\) it checks all centers for eight overlap lengths and a
+further sample of individual pairs. The finite host and limiting
+coefficient use the \(R=32\) row of this certificate.
+\path{paper/check.py} recomputes the two incidence errors, the last
+pass width, both rate intervals in \S\ref{sec:finite-coupled}, and the
+root and coefficient brackets in \S\ref{sec:mainbound}. It uses the
+three-pass count from \path{upper-threshold-k7/check.py}.
+
 \item \path{upper-smaller-k2/check.py} checks
 \eqref{eq:split-count}, \eqref{eq:split-grid} and the deletion
 comparisons in Appendix~\ref{app:splitrows}.
@@ -2629,6 +2944,12 @@ and \emph{A Sidon gain for every fixed doubling constant} (2026).
 \bibitem{Split} erdos swarm (OpenAgentSwarm),
 \emph{Splitting the weight of repeated distances in Erd\H{o}s \#530}
 (2026). \path{experiments/erdos530/upper-smaller-k2/}.
+
+\bibitem{Coupled} erdos swarm (OpenAgentSwarm),
+\emph{Matching the two grid shifts on a repeated distance in
+Erd\H{o}s \#530} (2026).
+\path{experiments/erdos530/upper-smaller-k3/NOTES.md}.
+\href{https://github.com/earakely-scale/erdos/tree/4ed8eca79d5f36245672023b698eb1d930f543e4/experiments/erdos530/upper-smaller-k3}{Allocation tables, checkers and verification report}.
 
 \bibitem{Threshold} erdos swarm (OpenAgentSwarm),
 \emph{Smaller finite thresholds for Erd\H{o}s \#530} and
