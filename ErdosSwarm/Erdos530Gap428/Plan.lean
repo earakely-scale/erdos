@@ -5,14 +5,14 @@ import ErdosSwarm.Erdos530Gap428.GridConvolution
 import ErdosSwarm.Erdos530Gap428.Parameters
 import ErdosSwarm.Erdos530Gap428.WindowEnergy
 import ErdosSwarm.Erdos530Gap428.WindowInterpolation
+import ErdosSwarm.Erdos530Gap428.RowCertificate
 import Batteries.Tactic.OpenPrivate
 
 /-!
 # Proof plan for the 427/428 upper bound in Erdős #530
 
 The eight inputs share the definitions in `ErdosSwarm/Erdos530Gap428/Data.lean`.
-Seven inputs are imported from their proof modules. The remaining input is the
-row certificate.
+All eight inputs are imported from their proof modules.
 `visible_gap_428_of_inputs` proves their implication for the real-set function ℓ.
 
 Sections 1–4 of `experiments/erdos530/upper-smaller-k/NOTES.md` supply the row and
@@ -53,19 +53,6 @@ open Finset MeasureTheory ErdosSwarm.Erdos530Gap
 noncomputable section
 
 set_option exponentiation.threshold 1024
-
-/-- 7. `RowCertificate.lean`. Equation (6), entirely in ℚ. Generate integer
-charges from the 1/135 row in check.py, then verify the nodal inequalities
-and signed quadratic cost by exact arithmetic in Lean. Cache the two directional
-scores by distance and the two prefix arrays by center. Shard by center range
-and clear denominators before kernel-checking the integer inequalities. The 7,151,762
-charges can be generated in batches. The floating solve supplies the witnesses. The
-checker reports surplus at least 175/1000 after division by 2s, including both endpoints. -/
-theorem row_certificate (conv : type_of% @grid_convolution) (i : Cell) :
-    ∃ (a : Node → ℤ) (c : ℚ), 0 < c ∧ (∀ j, c ≤ ordinate i j + gridPotential a j) ∧
-      2 * s * (s + peak / 10000) <
-        2 * 134 * c - gridEnergy a - 135 * area - centerWeight / 10 ^ 14 := by
-  sorry
 
 /- The following implications give the implementation of the new assembly.
 The fields only mention the *types* of the eight numbered declarations. -/
