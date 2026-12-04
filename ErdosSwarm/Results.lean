@@ -25,6 +25,7 @@ import ErdosSwarm.Erdos627Parameters
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Cubic
+import ErdosSwarm.Erdos588Sylvester
 import ErdosSwarm.Erdos69Irrationality
 import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
@@ -191,6 +192,17 @@ theorem erdos_588_variants_trivial_upper : type_of% @Erdos588.erdos_588.variants
 `y = x³` with `|x| ≤ 3k` have no four on a line and span at least `k²` three-point lines. -/
 theorem erdos_588_variants_three_not_isLittleO : type_of% @Erdos588.erdos_588.variants.three_not_isLittleO :=
   ErdosSwarm.Erdos588.not_isLittleO_numLinesWithPointsMax_three
+
+/-- Sylvester: `f₃(n) = n²/6 + O(n)`. In fact `n² - 3n ≤ 6 f₃(n) ≤ n² - n` for every `n`: the
+lower bound from `n` points `(1 + t², t (1 + t²))`, `t = tan θ_j` with equally spaced angles, on
+the acnodal cubic, the upper bound from counting pairs. -/
+theorem erdos_588_variants_sylvester : type_of% @Erdos588.erdos_588.variants.sylvester :=
+  ErdosSwarm.Erdos588.sylvester_isBigO
+
+/-- `f₃(n) ≥ (1/6 - ε) n²` for all large `n` (Burr–Grünbaum–Sloane, Füredi–Palásti), from the
+finite bound `n² - 3n ≤ 6 f₃(n)`. -/
+theorem erdos_588_variants_three_lower : type_of% @Erdos588.erdos_588.variants.three_lower :=
+  ErdosSwarm.Erdos588.three_lower_eventually
 
 /-- Irrationality of the binary series of distinct prime-factor counts. -/
 theorem erdos_69_main : type_of% @Erdos69.erdos_69 :=

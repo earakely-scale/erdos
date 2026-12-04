@@ -132,6 +132,7 @@ import ErdosSwarm.Erdos588Monotone
 import ErdosSwarm.Erdos588Tangent
 import ErdosSwarm.Erdos588Uniform
 import ErdosSwarm.Erdos588Cubic
+import ErdosSwarm.Erdos588Sylvester
 import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos69
 import ErdosSwarm.Erdos69AffineAverage
