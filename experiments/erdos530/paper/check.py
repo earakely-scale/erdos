@@ -39,7 +39,11 @@ def check_finite_host():
     delta = 1 - q
     minimum_m = 2**256
     minimum_n = ceil(q * minimum_m**2)
-    assert (minimum_n - 1) / q < minimum_m**2 <= minimum_n / q
+    host = minimum_n // q
+    assert Fraction(1, 2) < q < 1 and q * Fraction(77, 78)**2 == KAPPA**2
+    assert (minimum_n - 1) // q < minimum_m**2 <= host
+    assert minimum_n <= 2**512 and minimum_n <= host <= 2 * minimum_n
+    assert q * host <= minimum_n < q * (host + 1) < minimum_n + 1
     residuals, count, width, record, independence = threshold["costs"](minimum_n, q)
     assert all(value < 0 for value in residuals)
     assert width < Fraction("1.21872") < 1 + OUTER_EXCESS

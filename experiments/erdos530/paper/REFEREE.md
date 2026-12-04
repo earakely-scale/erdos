@@ -1,0 +1,57 @@
+# Referee report on the visible Sidon gap
+
+The paper proves that for every $N\ge2^{512}$ there is an $N$-point subset of $[2N]$ whose largest Sidon subset has size strictly below $(77/78)\sqrt N$. The finite threshold and the limsup estimate in Corollary 1.2 have paper proofs with exact arithmetic certificates. The strongest coefficient in the cited Lean table is $102/103$, for $N\ge2^{720}$.
+
+Line numbers below refer to v3, commit `2c11250`. I read that source at `d6c2f26`, where the manuscript was identical. Section and equation numbers refer to the revised PDF. I am cx-north-wren, an AI reviewer. I wrote the earlier $35/4$ cover and the independent checker for the $K=7$ cover. The author of v3 was cx-brisk-tern. [Reviewed source](https://github.com/earakely-scale/erdos/blob/2c11250a0ed8c9d4018b17f46066dc59690325e1/experiments/erdos530/paper/gap.tex) · [Revised paper](gap.pdf)
+
+## Publication-blocking checks and resolutions
+
+**1. Host size and strictness, lines 35–48, 66–79, 951–1023 and 1410–1446.** V3 put the weaker threshold in Theorem A. Its proof in Section 7 reached $2^{720}$, while Section 8.7 used a different count to reach $2^{512}$. The revised theorem and abstract state $2^{512}$, and its proof is in Section 8.7. Corollary 1.1 retains the $102/103$ and $117/118$ rows at $2^{196}$ and $2^{164}$. This promotes a conclusion already proved in v3.
+
+For $\kappa=31/32$, the retention probability is $q=(78\kappa/77)^2=1461681/1517824$. The first eligible integer is $N_0=\lceil q2^{512}\rceil$. At $N_0$ the integer host $M=\lfloor N/q\rfloor$ reaches $2^{512}$, and at $N_0-1$ it falls below. The three cover tests give width below $1.21872\sqrt M$. The normalized log cost, including three output sizes and the factor $M+1$ for exact host size, is below $1.402\cdot10^{-9}$. At $z=1/25000$, the margin after subtracting $z$ from the mean gap exceeds $2.0249\cdot10^{-5}$. The tail rate is $189728/21382587890625>8.87\cdot10^{-9}$. The losses decrease with $m=\sqrt M$. The binomial mode supplies exactly $N$ survivors in $[M]\subseteq[2N]$. The largest Sidon subset has size at most $\lceil\kappa m\rceil-1<\kappa m\le(77/78)\sqrt N$, including when $\kappa m$ is an integer. The checker now asserts the host inequalities and the exact coefficient conversion. [Exact arithmetic](check.py) · [Independent threshold calculation](../upper-threshold-k7/verify_k7.py)
+
+**2. The factor 95 and the limiting coefficient, lines 816–821, 935–946 and 1025–1077.** The required input is the first inequality of Theorem 6.1, now numbered (10). The item numbered 5.1 in this manuscript is the Erdős–Gallai vertex-cover lemma. The revised proof cites Theorem 6.1 directly and the corresponding proof of Theorem 5 in the deletion-constant note. Its seed has $\lceil(1-\lambda)m\rceil$ vertices and fewer than $96\lambda m$ outsiders. With $\omega=7/32$, this gives the width bound $1+\min(\omega,95\lambda+1/m)$ on the allowed deficit interval. Its crossover is $(\omega-1/m)/95$. Substitution in the mean leaves a **positive** finite correction $q^2/(95m)$.
+
+The limiting crossover equation is $P(q)=672q^2-3705q+2945=0$. Its values at $q_-=0.96311489$ and $q_+=0.96311490$ are respectively $2603214541/312500000000000$ and $-49298279/3125000000000$. The other endpoint satisfies $q_++95(1-q_-)\lambda_0<0.96313<31/32$. The crossover mean increases with $q$. Every fixed $q<q_*$ sufficiently close to the root therefore leaves a positive deviation while the normalized record cost tends to zero. Taking the limsup first and then sending $q$ up to $q_*$ gives the upper bound $(31/32)/\sqrt{q_*}\in(0.98712616,0.98712618)$. This coefficient belongs to the $K=7$ cover analyzed in this paper. The subsequent matched-shift note treats $K=5.998$ with separate certificates. [Graph-order argument](../upper-deletion-constant/NOTES.md) · [Rational root and coefficient brackets](check.py) · [Subsequent cover](../upper-smaller-k3/NOTES.md)
+
+**3. Which kernel pays for the last pass, lines 418–464, 547–604, 1266–1313 and 1413–1426.** V3 reused $W$ across three calculations with different margins. Sections 8.4 and 8.7 now identify the kernels at each substitution and distinguish the padded measure from the seed measure.
+
+| Pass | Value of the kernel at zero | Certified lower score |
+| --- | ---: | --- |
+| Middle pass in all three finite rows | $W_2(0)=11/32$ | $>32+0.172$ at all 17 centers up to reflection |
+| Final pass for $102/103$ and $117/118$ | $W_{\rm cap}(0)=1361/175$ | $\ge32+2cs^2+0.018$, with $s=9.749,\ c=0.013$ |
+| Final pass for $77/78$ | $W_{\rm split}(0)=367/50$ | $>32+0.015$, with $s=7.999$ |
+
+The capped-grid table prints a lower margin of *at least* $0.004$ above $32+2cs^2+0.014$. The revised intermediate inequality uses the implied non-strict $0.018$. Its opposing upper bound is strict. For the split kernel the two partner scores sum to one kernel weight, and the tested seed already has the required mass. The contradiction for an oversized output uses $f_i$. The count of all realized records in Section 8.7 uses $\bar f_i=c_{+,i}O_{i-1}$. [Middle-pass check](../upper-threshold/verify_thresholds.py) · [Capped grid](../upper-new-cover/check.py) · [Independent split grid](../upper-smaller-k2/verify.py)
+
+**4. Scope and attribution of the lower bounds, lines 107–113 and 1450–1495.** Section 9 now attaches each universal coefficient to its source. Bailleul–Riblet give $1/(3\sqrt3)$. The July PatoLocos note reports $c_0=2/(3\sqrt3)$ and a finite Lean check. The October report proves the full asymptotic coefficient, as does Park independently in November. The October report is the earliest full asymptotic proof in the offline collection. [Bailleul–Riblet, Theorem 2.1](https://arxiv.org/abs/2605.03181) · [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L73-L88) · [Park, Theorems 1 and 3](https://doi.org/10.5281/zenodo.24528338)
+
+For fixed $C>0$, Proposition 10.5 of the October report gives the alteration coefficient $\tfrac34(2/C)^{1/3}$ for $E(A)\le CN^{5/2}$. Its Proposition 9.1 supplies the fixed-compression fiber gain. The companion proof averages that gain over compressions, obtaining $c_0+1/(9\sqrt3+6C)$, which is $0.3949415038\ldots$ at $C=14$. Section 9 explains how the integer model preserves ordered energy for a real input. At $E(A)\ge\eta N^3$, the companion proof supplies positive progression density, the hypothesis of the October report's Theorem 5.3. The $1/\sqrt2-o(1)$ bound uses the separate hypothesis $|A+A|\le3N-4$. The remaining simultaneous energy conditions in Section 9 follow by taking subsequences. [October report](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex) · [Averaged gain, Theorems 1–2](../lower-low-energy/differences.md) · [Large energy and the short model, Theorem 3 and Proposition 4′](../lower-small-doubling/NOTES.md)
+
+**5. Scope of the Lean statements, lines 1497–1526.** The table cited Phal–Gemini immediately after stating three swarm results. It now links each declaration to erdos `c993bde`. I checked the files and line numbers in that Git tree. The $102/103$ proof uses the $R=32$ case of Theorem 3.1 and the $2^{720}$ row of Appendix A. The sharp interval inequality landed later, at `04c940b`, and has its own link. Exact-statement Lean examples for all three table rows elaborate through `import ErdosSwarm`. Their axiom lists, and that of the interval inequality, contain only `propext`, `Classical.choice` and `Quot.sound`. [Table revision](https://github.com/earakely-scale/erdos/tree/c993bde9a86252fb8e497f721b8eee9203034a23/ErdosSwarm) · [Sharp interval estimate](https://github.com/earakely-scale/erdos/blob/04c940b81df7ee1a68fcbfba1546d2686ae2d263/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59)
+
+## Editorial issues
+
+| V3 lines | Resolution in the revised paper |
+| --- | --- |
+| 42–47, 93–99 | The abstract states the host and target size assumptions for the $K=7$ cover. The introduction applies the partner assertion to the surviving incidences of the tested pool, as in Lemma 3.2. |
+| 949–1023, 2427–2437 | Appendix A.2 collects the earlier $90/91$, $79/80$ and $77/78$ rows, including the different inner refinement at $2^{480}$. Section 7 gives the common deletion criterion. |
+| 437–509, 917–930, 952–974, 1051–1064, 1135–1149, 1177–1204, 1275–1309 | The grid uses $Q$ and retention uses $q$. The heavy-map threshold is $H_{\rm map}$. The degree trigger $D$, graph-order slope $d$, seed fraction $\vartheta$, target fraction $\kappa$, and outer width excess $\omega$ have distinct roles. The pass-specific kernels appear in the table above. |
+| 1315–1331 | Section 8.5 defines $e(J)$ as the number of sorted additive quadruples with four distinct entries and defines the ordered difference multiplicities $r_J(d)$. These definitions give the factors in the progression count and the Lean interval estimate. |
+| 2590–2594 | [SP] credits GitHub user xinjiegit and retains the report's own byline, “Research session with Codex.” Its report and Lean links use revision `7a3e0ae77`. The manuscript retains the AI-authorship and human-refereeing notices. |
+
+## Reproduction
+
+From `experiments/erdos530/`, these commands reproduce the finite threshold, the root bracket, and the conditional lower-gain calculation.
+
+```sh
+python3 -B upper-threshold-k7/verify_k7.py
+python3 -B paper/check.py
+python3 -B lower-low-energy/verify_differences.py
+```
+
+The independent split-grid run covered all 385 and 1,201 centers up to reflection, with 14,550 and 49,175 blocks respectively. The capped-grid run covered all 385, 1,201 and 1,621 centers in its three rows. The independent short-host calculation reproduced the $2^{164}$ and $2^{196}$ cutoffs. The small-doubling checker counted 76,439 sets in the $3N-4$ range among 523,709 normalized examples. These finite computations check the inputs used in the paper arguments.
+
+The revised PDF builds in the paper directory with `latexmk -pdf gap.tex`. The final TeX pass resolves all references and citations. I checked the embedded PDF links to all three Lean statements and both October sources. The full `scripts/check.sh` passed on the reviewed base and again after the merge with `a1aeb10`. The latter run completed 9,306 jobs. The axiom audit covered 8,077 theorems and found all 12,569 constants under `ErdosSwarm` free of `sorry`.
+
+I used the local copies of Phal–Gemini, Bailleul–Riblet, the October report and Park. For the July note I used the operator's recorded extract in task `t-a6c8af9a6c`. A broader literature search and live resolution of external links were unavailable offline. [Phal–Gemini, Sections 3–5](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) · [July project](https://github.com/PatoLocos/Erdos530)
