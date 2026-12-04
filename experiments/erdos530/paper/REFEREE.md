@@ -8,6 +8,8 @@ At $m=2^{256}$ the smaller deletion rate lies between $1.40947$ and $1.40948$ in
 
 The finite $77/78$ proof now gives the partner-map identities that make the profile differences cancel, and the PDF preserves the spaces in `import ErdosSwarm` and `python3 -B`.
 
+Lean status after v4: the library now proves both bounds of the $R=32$ row for $N\ge2^{720}$ with no hypothesis, as `Erdos530Gap78.visible_gap_89` ($88/89$) and `Erdos530Gap78.visible_gap_78` ($77/78$). Each is available through `import ErdosSwarm` and depends only on `propext`, `Classical.choice` and `Quot.sound`. The sentence above about the $88/89$ declaration, and the abstract and Section "Lean formalization" of `gap.tex`, describe the earlier state; the PDF has not been rebuilt for this. [Lean theorem](../../../ErdosSwarm/Erdos530Gap78/Main78.lean) · [Lean plan](../../../ErdosSwarm/Erdos530Gap78/PLAN.md)
+
 The accepted v3 for the manuscript comparison is commit `331a140`. Its referee report follows with the original section and equation numbers. [Accepted v3 source](https://github.com/earakely-scale/erdos/blob/331a14097c9f7e2c57f923088d4543cd7da29743/experiments/erdos530/paper/gap.tex)
 
 ## Version 3 referee report

@@ -1,173 +1,30 @@
-import ErdosSwarm.Erdos530Gap78.Data
-import ErdosSwarm.Erdos530Gap78.Charging
-import ErdosSwarm.Erdos530Gap78.Refined
-import ErdosSwarm.Erdos530Gap103.Main
-import ErdosSwarm.Erdos530Gap78.Energy
-import ErdosSwarm.Erdos530Gap78.Host
-import ErdosSwarm.Erdos530Gap78.Parameters
-import ErdosSwarm.Erdos530Gap78.Rounding
-import ErdosSwarm.Erdos530Gap78.Main89
-import ErdosSwarm.Erdos530Gap78.Cover
-import ErdosSwarm.Erdos530Gap78.Constants
-import ErdosSwarm.Erdos530Gap78.Assembly
-import ErdosSwarm.Erdos530Gap78.Selection
-import ErdosSwarm.Erdos530Gap78.WindowTransfer
+import ErdosSwarm.Erdos530Gap78.Main78
 
 /-!
-# Proof plan for the 77/78 upper bound in Erdős #530
+# Former proof plan for the 77/78 upper bound in Erdős #530
 
-Target: `visible_gap_78 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (77/78)·√N`, against the Formal
-Conjectures function `Erdos530FC.ell` (the same function as `visible_gap_103`).
+Every lemma of the plan is proved, and the unconditional theorem
+`visible_gap_78 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (77/78)·√N` is in `Main78.lean`, which the library
+root imports (as is the stage-1 bound `visible_gap_89` of `Main89.lean`). `PLAN.md` maps
+each brief to its module. The plan's names remain available, with their statements
+unchanged, for checks that import this module.
 
-Source: `experiments/erdos530/upper-smaller-k2/NOTES.md` (Theorems 1–2, the `R = 32` row),
-which uses the cover machinery of `upper-new-cover/` and the graph estimates of
-`upper-deletion-constant/` (Lemma 3, Theorem 5). The tail is taken from the graph
-exponential moment of `upper-threshold/NOTES.md` §5 (Lemma 2), the statement of the
-claimed task t-74d6da052f, instead of the martingale Lemma 4; see `PLAN.md` for the check
-that the `77/78` row closes with it.
+Three wiring declarations of the plan have no copy, because the proved modules state the
+same thing without the `Inputs` structure:
 
-The library root imports the modules containing the completed proofs.
-Each remaining `sorry` marks a proof task listed in `PLAN.md`.
-
-* Stage 1 (`K = 7` cover): `score`, `second_occurrence`, `missing_energy`, `rounding`,
-  `grid_lower`, `seed_lower`, then `few_outsiders_of_inputs`, `cover_7_of_inputs`. With
-  the accepted canonical `container_tail` and the accepted `entropy_and_error_103` this
-  already gives `visible_gap_89_of_inputs` (`88/89` at `2^720`).
-* Stage 2 (`77/78`): `indep_tail`, `refined_count`, `refined_leaf`, `graph_size_96`,
-  `pair_tail_78`, then `visible_gap_78_of_inputs`.
-
-Reused unchanged (accepted, imported): `Erdos530Gap103.incidence`, `exceptional_card_32`,
-`leaf_census`, `leaf_count`, `initialFamily`, `entropy_and_error_103`, `tau`, `coord`,
-`iso`, `isoR`, `adjacentPairs`, `edgeFreeQuadruples`, `leaves`, `recordLog`, and from
-`Erdos530Gap`: `container_tail`, `bernoulli_card_hoeffding`, `trim_survivors`,
-`ell_lt_of_host`, `deletionLaw`, `deleted`, `containsSidon`, `seedSize`, `coverLog`,
-`additiveQuadruples`, `card_le_of_few_additiveQuadruples`.
+* `visible_gap_89_of_inputs` is `visible_gap_89_of_cover` (`Host.lean`) applied to
+  `cover_7_of_inputs`; `visible_gap_89` (`Main89.lean`) is that with `coverInputs`.
+* `visible_gap_78_of_inputs`, `Inputs` and `inputs` are `visible_gap_78_of_parts`
+  (`Assembly.lean`) applied to the theorems listed in the header of `Main78.lean`.
+* `window_transfer` is `windowTransfer_holds` (`WindowTransfer.lean`).
 -/
 
-namespace ErdosSwarm.Erdos530Gap78
+namespace ErdosSwarm.Erdos530Gap78.Plan
 
-open Finset MeasureTheory ErdosSwarm.Erdos530Gap
+export ErdosSwarm.Erdos530Gap78
+  (second_occurrence missing_energy rounding grid_lower seed_lower CoverInputs coverInputs
+   few_outsiders_of_inputs cover_7_of_inputs visible_gap_89_of_cover visible_gap_89
+   indep_tail refined_count refined_leaf windowTransfer_holds graph_size_96 pair_tail_78
+   visible_gap_78_of_parts visible_gap_78)
 
-noncomputable section
-
-set_option exponentiation.threshold 1024
-
-/- The definitions and the charging inequality (A1) are in `Data.lean` and `Charging.lean`. -/
-
-/- ## Stage 1, lemma 2: the missing energy (§1, the display before (2))
-
-**Brief A2, proved:** `missing_energy` (this statement, unchanged) is in
-`ErdosSwarm/Erdos530Gap78/Energy.lean`, from `missing_energy_of_kernel`, the proof of
-`Erdos530Gap103.missing_energy` generalised over an even kernel. -/
-
-/- ## Stage 1, lemma 3: the lower bound at every centre (§2)
-
-The grid definitions and the proof of `rounding` (A3a) are in `Rounding.lean`. -/
-
-/- **Briefs A3b and A3c, proved.** `grid_lower` (inequality (3) at every centre, for every
-admissible peak and every nonnegative grid mass of total at least `31 − 10⁻⁵`; this
-statement, unchanged) is in `GridLower.lean`: the kernel-checked certificate
-`GridData78/` with `grid_cells78` (A3b-1, A3b-3), the soundness of the test
-`grid_lower_of_check78` (A3b-2, `GridBridge.lean`) and the reflection `j ↦ 768 − j` for the
-centres `i > 384` (A3b-4, `SeedLower.lean`). `seed_lower` (this statement, unchanged) is in
-`Main89.lean`, from `rounding` and `grid_lower` (`seed_lower_of_grid` in `SeedLower.lean`). -/
-
-/- The conditional outsider bound and cover (A4) are proved in `Cover.lean`. -/
-
-/- ## Stage 1 milestone: `88/89` with the canonical deletion -/
-
-/-- **Brief A5.** With the `K = 7` cover, the accepted canonical `container_tail` and the
-accepted `entropy_and_error_103` (same `gap`, `tail`, `reserve`), at
-`δ = (τ + g)/(1 − 7τ) = 31263/781250`, `η = 10⁻⁹`, `M = ⌊N/(1 − δ − η)⌋`:
-`(31/32)² < (1 − δ − η)(88/89)²`. A copy of the host part of
-`Erdos530Gap103.visible_gap_103_of_inputs` with `K = 7`. -/
-theorem visible_gap_89_of_inputs (inputs : CoverInputs) (N : ℕ) (hN : 2 ^ 720 ≤ N) :
-    (Erdos530FC.ell N : ℝ) < (88 / 89) * Real.sqrt N :=
-  -- Proved in `Host.lean` from the cover (`cover_7_of_inputs`, `Cover.lean`).
-  visible_gap_89_of_cover (fun hm => cover_7_of_inputs inputs hm) N hN
-
-/- ## Stage 2: the doubled deletion (`upper-deletion-constant/` Lemma 3 and Theorem 5) -/
-
-/- **Brief B1** (`indep_tail`) is proved in `IndepTail.lean` (t-ca2a676774, imported through
-`Assembly.lean`). -/
-
-/- The refined count and leaf bounds (B2) are proved in `Refined.lean`. -/
-
-/-- **Brief B3d (window transfer).** (12) of `upper-deletion-constant/NOTES.md` §4: for an
-independent seed of size `⌈(1 − λ)m⌉` and every left-half point `x ∈ U ∖ S`,
-`F_x − Q₀/b₀ > (48 + g_*/100) λ m`. The statement `WindowTransfer` is in `Selection.lean`;
-it is **proved** in `WindowTransfer.lean` (`windowTransfer_holds`), from the window identity
-with multiplicities (`WindowSigned.lean`, `WindowSignedComparison.lean`) and the row
-certificate with allowance `1/100` (`WindowMargin.lean`). -/
-theorem window_transfer : WindowTransfer :=
-  windowTransfer_holds
-
-/-- **Brief B3.** Theorem 5 (7) of `upper-deletion-constant/NOTES.md`: a large independent
-set forces a small vertex set. The hypotheses are the conclusions of the accepted
-`leaf_census` at level `L = ⌈m^(5/32)⌉` for a container of size at most `2m`. Split into
-B3a–B3e in `PLAN.md`. B3a–B3c ((8)–(10), the signed count (11)), B3d (the uniform window
-transfer (12), `WindowTransfer.lean`) and B3e (the selection and the reflection,
-`graph_size_96_of_transfer` in `Selection.lean`) are proved, so no `sorry` is left under
-this theorem. -/
-theorem graph_size_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
-    (hm : (2 : ℝ) ^ 256 ≤ Real.sqrt M) (hU : U ⊆ host M)
-    (hn : (U.card : ℝ) ≤ 2 * Real.sqrt M)
-    (hedges : ((Erdos530Gap103.adjacentPairs G U).card : ℝ) ≤
-      2 * Real.sqrt M * level532 (Real.sqrt M))
-    (hquads : 4 * ((Erdos530Gap103.edgeFreeQuadruples G U).card : ℝ) ≤
-      2 * Real.sqrt M * ((level532 (Real.sqrt M) : ℝ) ^ 3 + 8 * level532 (Real.sqrt M) ^ 2))
-    {lam : ℝ} (hlam0 : 4 / 10 ^ 6 ≤ lam) (hlam1 : lam ≤ 1 / 100)
-    (hα : (1 - lam) * Real.sqrt M ≤ (G.induce (U : Set ℕ)).indepNum) :
-    (U.card : ℝ) < (1 + 96 * lam) * Real.sqrt M :=
-  graph_size_96_of_transfer window_transfer hm hU hn hedges hquads hlam0 hlam1 hα
-
-/- ## Stage 2: the final estimate (`upper-smaller-k2/NOTES.md` §3)
-
-The constants `eta`, `host78` are in `Constants.lean`; `refinedLog`, `delta`, `tilt`,
-`level532` are in `Data.lean`. -/
-
-/- Brief B4, `pair_tail_78`, is proved in `Parameters.lean`. -/
-
-/-- The new inputs of the 77/78 bound. -/
-structure Inputs : Prop extends CoverInputs where
-  tail : type_of% @indep_tail
-  count : type_of% @refined_count
-  leaf : type_of% @refined_leaf
-  size : type_of% @graph_size_96
-  estimate : type_of% @pair_tail_78
-
-/-- **Brief B5.** The assembly: cover by `cover_7_of_inputs`; inside each member refine at
-level `⌈m^(5/32)⌉` (`refined_leaf`, `refined_count`, `leaf_census`); `α(G)` by
-`card_le_of_few_additiveQuadruples` (edge-free quadruples `≤ 16 m^(47/32)`); `|U|` by
-`graph_size_96`; tails by `indep_tail` at `y = tilt`; the union by `pair_tail_78`; the
-short host by `bernoulli_card_hoeffding` as in the 102/103 row; then `trim_survivors`,
-`ell_lt_of_host` and `(31/32)² < (1 − δ − η)(77/78)²`. -/
-theorem visible_gap_78_of_inputs (inputs : Inputs) (N : ℕ) (hN : 2 ^ 720 ≤ N) :
-    (Erdos530FC.ell N : ℝ) < (77 / 78) * Real.sqrt N :=
-  -- Proved in `Assembly.lean` (brief B5) from the cover and the five stage-2 statements.
-  visible_gap_78_of_parts (fun hm => cover_7_of_inputs inputs.toCoverInputs hm)
-    inputs.tail inputs.count inputs.leaf inputs.size inputs.estimate N hN
-
-/-- The new lemmas above, collected (no further `sorry`: this is the wiring of `Main.lean`). -/
-theorem inputs : Inputs where
-  charging := @second_occurrence
-  energy := @missing_energy
-  lower := @seed_lower
-  tail := @indep_tail
-  count := @refined_count
-  leaf := @refined_leaf
-  size := @graph_size_96
-  estimate := @pair_tail_78
-
-/-- **The target.** ℓ(N) < (77/78)·√N for every N ≥ 2^720, against the Formal Conjectures
-`ℓ` (the function of `visible_gap_103`). Its only `sorry`s are those of the lemmas above. -/
-theorem visible_gap_78 :
-    ∀ N : ℕ, 2 ^ 720 ≤ N → (Erdos530FC.ell N : ℝ) < (77 / 78) * Real.sqrt N :=
-  visible_gap_78_of_inputs inputs
-
-/- The stage-1 milestone `visible_gap_89 : ∀ N, 2^720 ≤ N → ℓ(N) < (88/89)·√N` is proved in
-`Main89.lean` (no `sorry`; imported from the library root). -/
-
-end
-
-end ErdosSwarm.Erdos530Gap78
+end ErdosSwarm.Erdos530Gap78.Plan

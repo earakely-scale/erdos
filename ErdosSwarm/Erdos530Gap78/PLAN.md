@@ -1,6 +1,11 @@
 # Erdős #530 in Lean: the plan for 77/78 (`visible_gap_78`)
 
-**Target** (`Plan.lean`, last theorem):
+**Status: complete.** Every brief below is proved, and `Main78.lean` (imported from
+`ErdosSwarm.lean`) proves the target with no `sorry`, using only `propext`,
+`Classical.choice` and `Quot.sound`. The rest of this file is the plan as it was carried
+out; it now serves as a map from each step of the paper proof to its module.
+
+**Target** (`Main78.lean`, last theorem):
 
 ```lean
 theorem visible_gap_78 :
@@ -16,17 +21,22 @@ lower bound. `Host.lean` deduces the `88/89` bound from that cover. `Refined.lea
 the leaf count and the recorded-set size bound B2 at level `⌈m^{5/32}⌉`. `Selection.lean`
 proves B3e, `graph_size_96` conditional on the window transfer (12). **Stage 1 is complete:**
 `Main89.lean` proves `visible_gap_89 : ∀ N, 2^720 ≤ N → ℓ(N) < (88/89)√N` with no `sorry`
-(`grid_lower` in `GridLower.lean`, `seed_lower` in `Main89.lean`). `ErdosSwarm`
-exports these proofs. The remaining `sorry` declaration in `Plan.lean` (`window_transfer`,
-B3d) marks the open proof task.
+(`grid_lower` in `GridLower.lean`, `seed_lower` in `Main89.lean`). `WindowTransfer.lean`
+proves B3d (`windowTransfer_holds`) and with it `graphSize96_holds`. **Stage 2 is complete:**
+`Main78.lean` proves `visible_gap_78` by applying `visible_gap_78_of_parts` (`Assembly.lean`)
+to `cover_7_of_inputs coverInputs`, `indepTail_holds`, `refined_count`, `refined_leaf`,
+`graphSize96_holds` and `pairTail78_holds`; it also states `graph_size_96` with its
+hypotheses written out. `ErdosSwarm` exports these proofs.
 The paper argument appears in
 `experiments/erdos530/upper-smaller-k2/NOTES.md` (Theorems 1–2, row `R = 32`), and it uses
 `upper-new-cover/`, `upper-deletion-constant/` §4 (Theorem 5) and `upper-threshold/` §5
-(Lemma 2). Its finite part is a computation (`check.py` there). `Plan.lean` is **not**
-imported from `ErdosSwarm.lean`, because the axiom check rejects `sorry`. Check it with
-`lake env lean ErdosSwarm/Erdos530Gap78/Plan.lean` after `lake build`. When the last
-`sorry` is gone, rename it to `Assembly.lean`, add a `Main.lean` and import both, as was
-done for 102/103 (commit c993bde).
+(Lemma 2). Its finite part is a computation (`check.py` there). `Plan.lean` is now a
+pointer, as for 427/428: it imports `Main78.lean` and re-exports the plan's names in the
+namespace `Erdos530Gap78.Plan`; it has no `sorry` and is not imported from `ErdosSwarm.lean`
+(check it with `lake env lean ErdosSwarm/Erdos530Gap78/Plan.lean` after `lake build`). Its
+wiring declarations `Inputs`, `inputs`, `visible_gap_89_of_inputs`,
+`visible_gap_78_of_inputs` and `window_transfer` are replaced by `coverInputs`,
+`visible_gap_89_of_cover`, `visible_gap_78_of_parts` and `windowTransfer_holds`.
 
 Progress: the shared definitions (constants, `kernel`, `profile`, `psi`, `score`,
 `missingWeight`) are in `Data.lean`; A2 (`missing_energy`) is proved in `Energy.lean`. Both
@@ -124,10 +134,10 @@ what must be accepted first.
 |---|---|---|---|---|
 | A1 | `second_occurrence` | note §1 (1), sum before (2) | — | Proved in `Charging.lean` |
 | A2 | `missing_energy` (l. 112) | note §1, display before (2) | — | **proved** in `Energy.lean` (t-67ffc3cb35): `missing_energy_of_kernel` generalises the 103 proof over an even kernel; the 103 file is left unchanged |
-| A3a | `rounding` (l. 150) | note §2 ¶1–3 | — | 2–3 turns (energy part reuses the 103 common-rounding identity once generalised over the kernel; the score part is new: floor/ceiling bound `q|y−a| ≥ r−2`, monotone profile) |
+| A3a | `rounding` (l. 150) | note §2 ¶1–3 | — | **proved** in `Rounding.lean` (energy part: the 103 common-rounding identity over the new kernel; score part: floor/ceiling bound `q|y−a| ≥ r−2`, monotone profile) |
 | A3b | `grid_lower` | note §2 (3), `check.py` | — | **proved** in `GridLower.lean` (A3b-0…A3b-4, see "Certificate" below) |
 | A3c | `seed_lower` | note §2 last ¶ | A3a, A3b | **proved** in `Main89.lean`, by `seed_lower_of_grid : GridLowerUpTo 768 → …` (`SeedLower.lean`) applied to `grid_lower` |
-| A4 | `few_outsiders_of_inputs` (l. 196), `cover_7_of_inputs` (l. 215) | note §1–2, Theorem 1 | A1–A3 (as inputs) | 2 turns (copy of `Erdos530Gap103.few_outsiders_of_inputs` / `cover_35_4_of_inputs`; the identity isometry for vertices with no double occurrence; arithmetic `s + ε − 1 + R/m < 7`) |
+| A4 | `few_outsiders_of_inputs` (l. 196), `cover_7_of_inputs` (l. 215) | note §1–2, Theorem 1 | A1–A3 (as inputs) | **proved** in `Cover.lean` (copy of `Erdos530Gap103.few_outsiders_of_inputs` / `cover_35_4_of_inputs`; the identity isometry for vertices with no double occurrence; arithmetic `s + ε − 1 + R/m < 7`) |
 | A5 | `visible_gap_89_of_inputs` (l. 231) | note §3 (canonical deletion) | A4 | **host part proved** in `Host.lean` (t-e31171d576): `visible_gap_89_of_cover` takes the conclusion of `cover_7_of_inputs` as hypothesis `Cover7`; `Plan.lean` applies it to `cover_7_of_inputs`. **`visible_gap_89` itself is proved** in `Main89.lean` |
 | B1 | `indep_tail` (l. 241) | upper-threshold §5 Lemma 2 + Markov | t-74d6da052f | **Proved** in `IndepTail.lean` (t-ca2a676774); `Plan.lean` imports it and `indepTail_holds` (Assembly.lean) discharges `IndepTail` |
 | B2 | `refined_count` (l. 261), `refined_leaf` (l. 270) | upper-deletion-constant §4 (6) | — | Proved in `Refined.lean` using the general level bound in `Erdos530Gap103/Recorded.lean` |
@@ -179,9 +189,9 @@ the conclusions of `leaf_census` at level `L`. It splits into:
   `WindowTransfer` (same file) is the statement B3d has to prove:
   `(48 + Row.peak/100)·(λ m) < Row.score M λ S x − signedMissing M λ S / (48 λ m)` for an
   independent `S ⊆ U` with `|S| = seedSize M λ = ⌈(1 − λ)m⌉`, every `x ∈ U ∖ S` with
-  `2x ≤ M + 1`, and the hypotheses of `graph_size_96`. `Plan.lean` now has
-  `window_transfer : WindowTransfer := windowTransfer_holds` (B3d) and derives
-  `graph_size_96` from it.
+  `2x ≤ M + 1`, and the hypotheses of `graph_size_96`. `Main78.lean` states
+  `graph_size_96` with its hypotheses written out and proves it by `graphSize96_holds`
+  (B3d with B3e).
   The selection is deterministic, not random: `⌈b₀⌉` points of the left half when
   `Q₀ ≥ 0` and `⌊b₀⌋` points when `Q₀ < 0` (`card_lt_of_signed_collision`; `Q₀` is signed,
   so the sign decides which rounding keeps `|B|·Q₀/b₀ ≥ Q₀`). The error of (11) is at most
