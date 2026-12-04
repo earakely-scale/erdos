@@ -1,6 +1,7 @@
 import ErdosSwarm.Erdos530Gap428.Main
 import ErdosSwarm.Erdos530Gap103.Census
 import ErdosSwarm.Erdos530Gap103.Charging
+import ErdosSwarm.Erdos530Gap103.Incidence
 import ErdosSwarm.Erdos530Gap103.Parameters
 import Batteries.Tactic.OpenPrivate
 
@@ -11,9 +12,9 @@ Target: `visible_gap_103 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (102/103)·√N`.
 
 Source: the `1/32` row of `experiments/erdos530/upper-new-cover/NOTES.md` (paper proof with
 exact certificates, verified twice). **Nothing here is an unconditional result.** Of the
-eight numbered declarations, four are admitted here (`sorry`). The plan imports the proofs
-of lemmas 2 (`leaf_census`), 5 (`second_occurrence`), 6 (`missing_energy`) and 8
-(`entropy_and_error_103`).
+eight numbered declarations, three are admitted here (`sorry`). The plan imports the proofs
+of lemmas 2 (`leaf_census`), 4 (`incidence`), 5 (`second_occurrence`), 6 (`missing_energy`)
+and 8 (`entropy_and_error_103`).
 The library root does not import this file. Lean checks the implication from the eight
 statements to the target in three steps with no admission of their own:
 
@@ -47,8 +48,9 @@ count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 
 2. `Census.lean` proves `leaf_census`, which bounds the edges and edge-free additive
    quadruples of a terminal graph of the accepted five-rule run at any level `l ≥ 3`.
 3. `leaf_count` (`Recorded.lean`): the recorded set determines the leaf; the count of §1.
-4. `incidence` (`Incidence.lean`): the incidence lemma of §2 with its translation or
-   reflection.
+4. `Incidence.lean` proves `incidence`, the incidence lemma of §2 with its translation or
+   reflection, from `heavy_list` (`IncidenceList.lean`) and `discard`
+   (`IncidenceDiscard.lean`).
 5. `second_occurrence` and 6. `missing_energy` (`Charging.lean`): §3.
 7. `seed_lower` (`SeedLower.lean`): §4, the rounding and the `K = 35/4` grid certificate.
 8. `entropy_and_error_103` proves the estimates of §5 at `m₀ = 2^360` in `Parameters.lean`.
@@ -121,30 +123,6 @@ theorem leaf_count {M : ℕ} {C : Finset ℕ} (hm : (2 : ℝ) ^ 240 ≤ Real.sqr
   sorry
 
 /-! ## Lemmas 4–7: the inputs of `few_outsiders` -/
-
-/-- 4. `Incidence.lean`. The incidence lemma of §2 for `R = 32`
-(`b_* = 1/3`, `J = 3 b_*(1 + b_*) = 4/3`, `h₀ = 18`, `D₀ = 183`).
-`Z` is the set of outsiders lying in the images of `S` under two distinct listed
-isometries; `P` is what remains of `B × S` after discarding graph edges, distances in the
-difference set of `S`, and all incidences in bad comparisons; `g x` is the unique listed
-isometry sending `x` into `S`. For two distinct surviving incidences of equal unsigned
-length, the second is `(g_x(a), g_x(x))`: this includes the multiplicity bound two. -/
-theorem incidence {M : ℕ} {U S B₀ : Finset ℕ} {G : SimpleGraph ℕ}
-    (hm : (2 : ℝ) ^ 240 ≤ Real.sqrt M) (hU : U ⊆ host M) (hSU : S ⊆ U)
-    (hsid : IsSidon (S : Set ℕ)) (hind : G.IsIndepSet (S : Set ℕ))
-    (hedges : ((adjacentPairs G U).card : ℝ) ≤ 101 / 20 * Real.sqrt M ^ (9 / 8 : ℝ))
-    (hquads : ((edgeFreeQuadruples G U).card : ℝ) ≤
-      5 * (101 / 100) ^ 3 * Real.sqrt M ^ (11 / 8 : ℝ))
-    (hle : (S.card : ℝ) ≤ Real.sqrt M)
-    (hB₀ : B₀ ⊆ U \ S) (hb₀ : (B₀.card : ℝ) ≤ Real.sqrt M / 3) :
-    ∃ Z ⊆ B₀, (Z.card : ℝ) ≤ 16 / 9 / 18 ^ 4 * Real.sqrt M ∧
-      ∀ B ⊆ B₀ \ Z, ∃ (P : Finset (ℕ × ℕ)) (g : ℕ → Bool × ℤ), P ⊆ B ×ˢ S ∧
-        (((B ×ˢ S) \ P).card : ℝ) ≤ 183 * Real.sqrt M ^ (15 / 8 : ℝ) ∧
-        (∀ p ∈ P, ∀ a ∈ S, ∀ a' ∈ S, ((a : ℤ) - a').natAbs ≠ ((p.1 : ℤ) - p.2).natAbs) ∧
-        ∀ p ∈ P, ∀ p' ∈ P, p ≠ p' →
-          ((p.1 : ℤ) - p.2).natAbs = ((p'.1 : ℤ) - p'.2).natAbs →
-            (p'.1 : ℤ) = iso (g p.1) p.2 ∧ (p'.2 : ℤ) = iso (g p.1) p.1 := by
-  sorry
 
 /-- 7. `SeedLower.lean` (with `Rounding.lean`, `GridCertificate.lean`). §4 for `R = 32`:
 inequality (1) fails strictly at every seed, centre and isometry. The seed is any finite
