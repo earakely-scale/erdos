@@ -2,6 +2,7 @@ import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.Charging
 import ErdosSwarm.Erdos530Gap103.Main
 import ErdosSwarm.Erdos530Gap78.Host
+import ErdosSwarm.Erdos530Gap78.Parameters
 import ErdosSwarm.Erdos530Gap78.Rounding
 import ErdosSwarm.Erdos530Gap78.Cover
 
@@ -119,9 +120,6 @@ theorem indep_tail {Ω U : Finset ℕ} (hU : U ⊆ Ω) (G : SimpleGraph ℕ) (p 
 /-- The refinement level `L = ⌈m^(5/32)⌉` of Theorem 5. -/
 def level532 (m : ℝ) : ℕ := ⌈m ^ (5 / 32 : ℝ)⌉₊
 
-/-- The log count (6) of the refined pairs in one container. -/
-def refinedLog (m : ℝ) : ℝ := 24 * m ^ (27 / 32 : ℝ) * (1 + 5 / 16 * Real.log m)
-
 open ErdosSwarm.Erdos530Gap.Refinement in
 /-- **Brief B2.** The count (6) of Theorem 5: at most `24 m^(27/32)(1 + (5/16) log m)` in
 log, by the positive-answer and query bounds at level `L` (as `leaf_count`, which does the
@@ -162,36 +160,13 @@ theorem graph_size_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
 
 /- ## Stage 2: constants and the final estimate (`upper-smaller-k2/NOTES.md` §3) -/
 
-/-- `δ = 0.036925` (table of §3, row `R = 32`, `N ≥ 2^720`). -/
-def delta : unitInterval := ⟨36925 / 10 ^ 6, by constructor <;> norm_num⟩
-
 /-- `η = 10⁻⁹`: the slack of the host size, as in the 102/103 row. -/
 def eta : ℝ := 1 / 10 ^ 9
 
 /-- `M = ⌊N/(1 − δ − η)⌋`. -/
 def host78 (N : ℕ) : ℕ := ⌊(N : ℝ) / (1 - (delta : ℝ) - eta)⌋₊
 
-/-- The tilt `y = 1.0003` of the exponential moment. -/
-def tilt : ℝ := 10003 / 10000
-
-/-- **Brief B4.** The finite estimate at `m ≥ 2^360`: for every admissible pair (independence
-number `α`, vertex count `n`) the union over all cover members and refined pairs of the
-tail of `α(G_q) ≥ k − 64 m^(27/32)` is below `1/4`. Admissibility is the interval bound,
-the outer width `1 + 7τ`, and (7). Affine in `λ` after taking logs, so the two endpoints
-`λ₀ = 4·10⁻⁶` and `λ* = 7/(96·32)` suffice; see `PLAN.md`. -/
-theorem pair_tail_78 {M : ℕ} (hm : (2 : ℝ) ^ 360 ≤ Real.sqrt M) {α n : ℕ}
-    (hα : (α : ℝ) ≤ (1 + 52 * Real.sqrt M ^ (-(1 / 8 : ℝ))) * Real.sqrt M)
-    (hn : (n : ℝ) ≤ (1 + K * tau) * Real.sqrt M)
-    (hsize : ∀ lam : ℝ, 4 / 10 ^ 6 ≤ lam → lam ≤ 1 / 100 →
-      (1 - lam) * Real.sqrt M ≤ α → (n : ℝ) < (1 + 96 * lam) * Real.sqrt M) :
-    let q := 1 - (delta : ℝ)
-    let A := 1 - q + q * tilt
-    let B := (1 - q) ^ 2 + (1 - (1 - q) ^ 2) * tilt
-    Real.exp (coverLog M tau + Erdos530Gap103.recordLog (Real.sqrt M) +
-        refinedLog (Real.sqrt M)) *
-      (tilt ^ (-((seedSize M tau : ℝ) - 64 * Real.sqrt M ^ (27 / 32 : ℝ))) *
-        (A ^ 2 / B) ^ α * (B / A) ^ n) < 1 / 4 := by
-  sorry
+/- Brief B4, `pair_tail_78`, is proved in `Parameters.lean`. -/
 
 /-- The new inputs of the 77/78 bound. -/
 structure Inputs : Prop extends CoverInputs where

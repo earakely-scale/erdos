@@ -3,8 +3,9 @@ import ErdosSwarm.Erdos530Gap103.Data
 /-!
 # Shared definitions for the 77/78 upper bound in Erdős #530
 
-The constants, kernel and endpoint score are from §1 of
-`experiments/erdos530/upper-smaller-k2/NOTES.md`.
+The cover constants, kernel and endpoint score are from §1 of
+`experiments/erdos530/upper-smaller-k2/NOTES.md`. The refined-pair count and
+deletion parameters are used in §3.
 -/
 
 namespace ErdosSwarm.Erdos530Gap78
@@ -24,6 +25,15 @@ def sCoef : ℝ := 7999 / 1000
 
 /-- The allowance `ε = 1/1250` of §1 (as in the 102/103 row). -/
 def eps : ℝ := 1 / 1250
+
+/-- The log count (6) of the refined pairs in one container. -/
+def refinedLog (m : ℝ) : ℝ := 24 * m ^ (27 / 32 : ℝ) * (1 + 5 / 16 * Real.log m)
+
+/-- `δ = 0.036925` (table of §3, row `R = 32`, `N ≥ 2^720`). -/
+def delta : unitInterval := ⟨36925 / 10 ^ 6, by constructor <;> norm_num⟩
+
+/-- The tilt `y = 1.0003` of the exponential moment. -/
+def tilt : ℝ := 10003 / 10000
 
 /-- The kernel `W` of §1 (`q = 24`, `H = 5`, `β = 3/10`): a tent of width `5` and area
 `7/10` plus a tent of width `1/24` and area `3/10`. -/

@@ -44,9 +44,10 @@ arithmetic, log in `tail78_check.log`) checks two things at `m = 2^360`:
   pair is below `1/4`.
 * `(31/32)² < (1 − δ − η)(77/78)²` with `η = 10⁻⁹`, with room `6.25·10⁻⁵`.
 
-All error terms decrease in `m` (note §3), so the check at `2^360` covers all `m ≥ 2^360`.
-`B4` must still prove this decrease in Lean, as `Erdos530Gap103/Parameters.lean` does for
-the 102/103 row. The exact-size step is the 102/103 one: `P(large) < 1/4`, and
+Brief B4 is proved in `Parameters.lean`. Cubic Taylor brackets give a per-pair log tail
+at most `−m/10⁹` in all three ranges. For every `m ≥ 2^360`, the logarithm of the
+combined count of containers and refined pairs is at most `m/(2·10⁹)`.
+The exact-size step is the 102/103 one: `P(large) < 1/4`, and
 `P(short) < 1/4` by `bernoulli_card_hoeffding` at `ηN/2`.
 
 ## How the lemmas imply the target
@@ -121,7 +122,7 @@ what must be accepted first.
 | B1 | `indep_tail` (l. 241) | upper-threshold §5 Lemma 2 + Markov | t-74d6da052f | 1–2 turns (transfer `deletionLaw`'s measure to the subset sum `∑_S q^|S|(1−q)^{n−|S|}`; Markov on `y^α`) |
 | B2 | `refined_count` (l. 261), `refined_leaf` (l. 270) | upper-deletion-constant §4 (6) | — | 1–2 turns (generalise `leaf_count`/`Recorded.lean` from level `⌈m^{1/8}⌉` to any `L ≥ 3`, then instantiate `⌈m^{5/32}⌉`) |
 | B3 | `graph_size_96` (l. 283) | upper-deletion-constant §4, Theorem 5 (7) | — | **8–12 turns**, split B3a–B3e below |
-| B4 | `pair_tail_78` (l. 314) | note §3 + `tail78_check.py` | — | 2 turns (vertex reduction of the affine form; error monotonicity from `m = 2^360` as in `Erdos530Gap103/Parameters.lean`; `norm_num` on rational bounds, with `Real.log_two_gt_d9`/`Real.log_two_lt_d9` and `Real.add_one_le_exp`-type bounds for `log y`, `log(A²/B)`, `log(B/A)`) |
+| B4 | `pair_tail_78` (l. 314) | note §3 + `tail78_check.py` | — | Proved in `Parameters.lean` |
 | B5 | `visible_gap_78_of_inputs` (l. 342) | note §3 | all | 2 turns (the 7 steps above; `short_probability` copied with `host78`) |
 
 ### B3, split
