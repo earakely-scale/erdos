@@ -1,0 +1,2 @@
+Part A/B: 300 instances; listed maps 10011, set aside 1920, discarded 16907, surviving incidences 41229, repeated distances 85 (9 by a translation, 76 by a reflection); all category bounds and the partner description hold; least slack in the charging inequality 0.7891
+Part C: common rounding, ordinate and envelope bounds, psi(t), G - beta q Id PSD (60 nodes), quadratic bound (least slack 4685.0530): passed

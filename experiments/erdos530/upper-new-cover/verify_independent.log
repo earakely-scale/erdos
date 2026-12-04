@@ -1,0 +1,184 @@
+== structural checks of the kernel, profile and rounding ==
+PASS integral of W equals 1
+PASS trapezoid integral of W on the grid equals 1
+PASS W is affine on every grid cell (midpoint and quarter-point test)
+PASS W nonincreasing on the positive grid and supported in [-H,H]
+PASS narrow tent contributes exactly beta*q on the diagonal and 0 at other nodes
+PASS broad tent node values = const * |[0,168) cap [d,d+168)| (Gram matrix, so PSD)
+PASS z=min(W,W/2+c) lies above its chord on every grid cell (midpoints)
+PASS z <= W and z = W/2 + min(W/2,c)
+PASS R=100: psi affine on every grid cell of [0,R], 0<=psi<=1, endpoint supports disjoint and gap R-9 > 2H
+PASS R=135: psi affine on every grid cell of [0,R], 0<=psi<=1, endpoint supports disjoint and gap R-9 > 2H
+PASS R=32: psi affine on every grid cell of [0,R], 0<=psi<=1, endpoint supports disjoint and gap R-9 > 2H
+PASS profile nonincreasing on [0,9/2]
+PASS common rounding gives floor/ceil of the scaled difference with linear weights
+== sections 1-3 arithmetic at m >= 2^240 (exact fractions) ==
+PASS L=ceil(m^(1/8)) <= (101/100) m^(1/8) for m >= 2^240
+PASS n(L^3/4 + 2L^2) <= n L^3 needs L >= 8/3; L >= 2^30
+PASS rho = 32/L < 1 and m^(1/8) > 32 (monotonicity of (1+log(v/32))/v)
+PASS R in (100, 135): discard sum e+2m^1.5+24Q4+6e+2b+4m^1.5+24Q4+6e+4H0e < D0 m^(15/8)  [coefficient 48.480000 < 49; leading term 4*h0*(101/200)*A0 = 1212/25]
+PASS R=100: set-aside J^2/h0^4 < eps*tau  [5.252e-06 < 8.000e-06]
+PASS R=100: |B0| = ceil((s+eps) tau m) <= b* m  [0.09750 < 0.10000]
+PASS R=100: mass error 32 A0 R m^(-1/8) <= 1e-5  [5.960e-06]
+PASS R=100: R^2 W(0)(1/m + 2 D0 m^(-1/8)) + 2c(s'^2-s^2) <= 14/1000  [0.007098]
+PASS R=100: s+eps-1+R/m < 35/4  [8.7498]
+PASS R=100: host condition m >= 1e14 R^2
+PASS R=100: k-|F| > 0, i.e. 1-tau > 32 A0 m^(-1/8)
+PASS R=135: set-aside J^2/h0^4 < eps*tau  [5.252e-06 < 5.926e-06]
+PASS R=135: |B0| = ceil((s+eps) tau m) <= b* m  [0.07222 < 0.10000]
+PASS R=135: mass error 32 A0 R m^(-1/8) <= 1e-5  [8.047e-06]
+PASS R=135: R^2 W(0)(1/m + 2 D0 m^(-1/8)) + 2c(s'^2-s^2) <= 14/1000  [0.012936]
+PASS R=135: s+eps-1+R/m < 35/4  [8.7498]
+PASS R=135: host condition m >= 1e14 R^2
+PASS R=135: k-|F| > 0, i.e. 1-tau > 32 A0 m^(-1/8)
+PASS R=100,135: initial container 1+K tau < 2 = A0 (K=37.5, 35.9)
+PASS R in (32,): discard sum e+2m^1.5+24Q4+6e+2b+4m^1.5+24Q4+6e+4H0e < D0 m^(15/8)  [coefficient 181.800000 < 183; leading term 4*h0*(101/200)*A0 = 909/5]
+PASS R=32: set-aside J^2/h0^4 < eps*tau  [1.694e-05 < 2.500e-05]
+PASS R=32: |B0| = ceil((s+eps) tau m) <= b* m  [0.30468 < 0.33333]
+PASS R=32: mass error 32 A0 R m^(-1/8) <= 1e-5  [4.768e-06]
+PASS R=32: R^2 W(0)(1/m + 2 D0 m^(-1/8)) + 2c(s'^2-s^2) <= 14/1000  [0.002715]
+PASS R=32: s+eps-1+R/m < 35/4  [8.7498]
+PASS R=32: host condition m >= 1e14 R^2
+PASS R=32: k-|F| > 0, i.e. 1-tau > 32 A0 m^(-1/8)
+PASS R=32: initial container (1+124/32) < 5 = A0
+== section 5 table ==
+PASS log 2 < 7/10 via cubic Taylor of exp(7/10) > 2
+PASS R=100, N>=2^480: 0<delta<1/2<u<1  [delta=0.01212055]
+PASS R=100, N>=2^480: (1-2delta)+delta(1+K tau) = 1-tau-g and 1+K tau < 2
+PASS R=100, N>=2^480: m0 >= 1e14 R^2 and m0 >= 2^240 (range of Theorem 1) and m0 >= 81
+PASS R=100, N>=2^480: shortcut inputs (3240000R)^(1/3)<1000, (2 log m0)^(4/3)<10000
+PASS R=100, N>=2^480: e_m + z0 < g (exact at m0)  [e_m=4.843e-08, g-z0=5.000e-06]
+PASS R=100, N>=2^480: B_m + P_m/m < z0^2 - 1e-14 (note's rational upper bounds at m0)  [lhs=1.102686e-06, rhs=1.113025e-06]
+PASS R=100, N>=2^480: same two comparisons by 60-digit evaluation at m0 and at 2^1, 2^8, 2^64, 2^1000 times m0 (values decrease)  [mpmath at m0: B_m+P_m/m=1.0924744e-6, z0^2-1e-14=1.113025e-6, e_m+z0=0.001055048429, g=0.00106]
+PASS R=100, N>=2^480: monotonicity conditions log m0 > 4 (terms m^-a log^d m, d/a <= 4) and m0^(1/8) > 32  [log m0 >= P/2 from log 2 >= 1/2]
+PASS R=100, N>=2^480: N >= 2^480 gives m >= m0 (M=floor(N/u) >= N since u<1) and M <= 2N (u>=1/2)
+PASS R=100, N>=2^480: mean (1-delta)M > N + eta N - 1 since (1-delta)/u = 1+eta/u > 1+eta; variance delta M <= N
+PASS R=100, N>=2^480: eta N >= 2 and 4/(eta^2 N) < 1/4
+PASS R=100, N>=2^480: exp(-1e-14 m) < 1/4
+PASS R=100, N>=2^480: least d with (1-tau)^2 < (1-1/d)^2 u is 254; NOTES claims 254  [margin at d: 1.618e-05]
+PASS R=135, N>=2^480: 0<delta<1/2<u<1  [delta=0.00905426]
+PASS R=135, N>=2^480: (1-2delta)+delta(1+K tau) = 1-tau-g and 1+K tau < 2
+PASS R=135, N>=2^480: m0 >= 1e14 R^2 and m0 >= 2^240 (range of Theorem 1) and m0 >= 81
+PASS R=135, N>=2^480: shortcut inputs (3240000R)^(1/3)<1000, (2 log m0)^(4/3)<10000
+PASS R=135, N>=2^480: e_m + z0 < g (exact at m0)  [e_m=4.843e-08, g-z0=5.000e-06]
+PASS R=135, N>=2^480: B_m + P_m/m < z0^2 - 1e-14 (note's rational upper bounds at m0)  [lhs=1.102686e-06, rhs=1.113025e-06]
+PASS R=135, N>=2^480: same two comparisons by 60-digit evaluation at m0 and at 2^1, 2^8, 2^64, 2^1000 times m0 (values decrease)  [mpmath at m0: B_m+P_m/m=1.0924744e-6, z0^2-1e-14=1.113025e-6, e_m+z0=0.001055048429, g=0.00106]
+PASS R=135, N>=2^480: monotonicity conditions log m0 > 4 (terms m^-a log^d m, d/a <= 4) and m0^(1/8) > 32  [log m0 >= P/2 from log 2 >= 1/2]
+PASS R=135, N>=2^480: N >= 2^480 gives m >= m0 (M=floor(N/u) >= N since u<1) and M <= 2N (u>=1/2)
+PASS R=135, N>=2^480: mean (1-delta)M > N + eta N - 1 since (1-delta)/u = 1+eta/u > 1+eta; variance delta M <= N
+PASS R=135, N>=2^480: eta N >= 2 and 4/(eta^2 N) < 1/4
+PASS R=135, N>=2^480: exp(-1e-14 m) < 1/4
+PASS R=135, N>=2^480: least d with (1-tau)^2 < (1-1/d)^2 u is 347; NOTES claims 347  [margin at d: 2.414e-06]
+PASS R=100, N>=2^720: 0<delta<1/2<u<1  [delta=0.01096701]
+PASS R=100, N>=2^720: (1-2delta)+delta(1+K tau) = 1-tau-g and 1+K tau < 2
+PASS R=100, N>=2^720: m0 >= 1e14 R^2 and m0 >= 2^240 (range of Theorem 1) and m0 >= 81
+PASS R=100, N>=2^720: shortcut inputs (3240000R)^(1/3)<1000, (2 log m0)^(4/3)<10000
+PASS R=100, N>=2^720: e_m + z0 < g (exact at m0)  [e_m=1.478e-12, g-z0=1.000e-07]
+PASS R=100, N>=2^720: B_m + P_m/m < z0^2 - 1e-14 (note's rational upper bounds at m0)  [lhs=5.275069e-11, rhs=5.328000e-11]
+PASS R=100, N>=2^720: same two comparisons by 60-digit evaluation at m0 and at 2^1, 2^8, 2^64, 2^1000 times m0 (values decrease)  [mpmath at m0: B_m+P_m/m=5.2252084e-11, z0^2-1e-14=5.328e-11, e_m+z0=7.300001478e-6, g=7.4e-06]
+PASS R=100, N>=2^720: monotonicity conditions log m0 > 4 (terms m^-a log^d m, d/a <= 4) and m0^(1/8) > 32  [log m0 >= P/2 from log 2 >= 1/2]
+PASS R=100, N>=2^720: N >= 2^720 gives m >= m0 (M=floor(N/u) >= N since u<1) and M <= 2N (u>=1/2)
+PASS R=100, N>=2^720: mean (1-delta)M > N + eta N - 1 since (1-delta)/u = 1+eta/u > 1+eta; variance delta M <= N
+PASS R=100, N>=2^720: eta N >= 2 and 4/(eta^2 N) < 1/4
+PASS R=100, N>=2^720: exp(-1e-14 m) < 1/4
+PASS R=100, N>=2^720: least d with (1-tau)^2 < (1-1/d)^2 u is 221; NOTES claims 221  [margin at d: 2.711e-06]
+PASS R=135, N>=2^720: 0<delta<1/2<u<1  [delta=0.00792870]
+PASS R=135, N>=2^720: (1-2delta)+delta(1+K tau) = 1-tau-g and 1+K tau < 2
+PASS R=135, N>=2^720: m0 >= 1e14 R^2 and m0 >= 2^240 (range of Theorem 1) and m0 >= 81
+PASS R=135, N>=2^720: shortcut inputs (3240000R)^(1/3)<1000, (2 log m0)^(4/3)<10000
+PASS R=135, N>=2^720: e_m + z0 < g (exact at m0)  [e_m=1.478e-12, g-z0=1.000e-07]
+PASS R=135, N>=2^720: B_m + P_m/m < z0^2 - 1e-14 (note's rational upper bounds at m0)  [lhs=5.275069e-11, rhs=5.328000e-11]
+PASS R=135, N>=2^720: same two comparisons by 60-digit evaluation at m0 and at 2^1, 2^8, 2^64, 2^1000 times m0 (values decrease)  [mpmath at m0: B_m+P_m/m=5.2252084e-11, z0^2-1e-14=5.328e-11, e_m+z0=7.300001478e-6, g=7.4e-06]
+PASS R=135, N>=2^720: monotonicity conditions log m0 > 4 (terms m^-a log^d m, d/a <= 4) and m0^(1/8) > 32  [log m0 >= P/2 from log 2 >= 1/2]
+PASS R=135, N>=2^720: N >= 2^720 gives m >= m0 (M=floor(N/u) >= N since u<1) and M <= 2N (u>=1/2)
+PASS R=135, N>=2^720: mean (1-delta)M > N + eta N - 1 since (1-delta)/u = 1+eta/u > 1+eta; variance delta M <= N
+PASS R=135, N>=2^720: eta N >= 2 and 4/(eta^2 N) < 1/4
+PASS R=135, N>=2^720: exp(-1e-14 m) < 1/4
+PASS R=135, N>=2^720: least d with (1-tau)^2 < (1-1/d)^2 u is 290; NOTES claims 290  [margin at d: 1.165e-06]
+PASS R=32, N>=2^480: 0<delta<1/2<u<1  [delta=0.04535054]
+PASS R=32, N>=2^480: (1-2delta)+delta(1+K tau) = 1-tau-g and 1+K tau < 2
+PASS R=32, N>=2^480: m0 >= 1e14 R^2 and m0 >= 2^240 (range of Theorem 1) and m0 >= 81
+PASS R=32, N>=2^480: shortcut inputs (3240000R)^(1/3)<1000, (2 log m0)^(4/3)<10000
+PASS R=32, N>=2^480: e_m + z0 < g (exact at m0)  [e_m=4.843e-08, g-z0=3.000e-05]
+PASS R=32, N>=2^480: B_m + P_m/m < z0^2 - 1e-14 (note's rational upper bounds at m0)  [lhs=2.756715e-06, rhs=2.788900e-06]
+PASS R=32, N>=2^480: same two comparisons by 60-digit evaluation at m0 and at 2^1, 2^8, 2^64, 2^1000 times m0 (values decrease)  [mpmath at m0: B_m+P_m/m=2.7311861e-6, z0^2-1e-14=2.7889e-6, e_m+z0=0.001670048429, g=0.0017]
+PASS R=32, N>=2^480: monotonicity conditions log m0 > 4 (terms m^-a log^d m, d/a <= 4) and m0^(1/8) > 32  [log m0 >= P/2 from log 2 >= 1/2]
+PASS R=32, N>=2^480: N >= 2^480 gives m >= m0 (M=floor(N/u) >= N since u<1) and M <= 2N (u>=1/2)
+PASS R=32, N>=2^480: mean (1-delta)M > N + eta N - 1 since (1-delta)/u = 1+eta/u > 1+eta; variance delta M <= N
+PASS R=32, N>=2^480: eta N >= 2 and 4/(eta^2 N) < 1/4
+PASS R=32, N>=2^480: exp(-1e-14 m) < 1/4
+PASS R=32, N>=2^480: least d with (1-tau)^2 < (1-1/d)^2 u is 118; NOTES claims 118  [margin at d: 6.096e-05]
+PASS R=32, N>=2^720: 0<delta<1/2<u<1  [delta=0.04302865]
+PASS R=32, N>=2^720: (1-2delta)+delta(1+K tau) = 1-tau-g and 1+K tau < 2
+PASS R=32, N>=2^720: m0 >= 1e14 R^2 and m0 >= 2^240 (range of Theorem 1) and m0 >= 81
+PASS R=32, N>=2^720: shortcut inputs (3240000R)^(1/3)<1000, (2 log m0)^(4/3)<10000
+PASS R=32, N>=2^720: e_m + z0 < g (exact at m0)  [e_m=1.478e-12, g-z0=1.000e-06]
+PASS R=32, N>=2^720: B_m + P_m/m < z0^2 - 1e-14 (note's rational upper bounds at m0)  [lhs=1.318767e-10, rhs=1.439900e-10]
+PASS R=32, N>=2^720: same two comparisons by 60-digit evaluation at m0 and at 2^1, 2^8, 2^64, 2^1000 times m0 (values decrease)  [mpmath at m0: B_m+P_m/m=1.3063021e-10, z0^2-1e-14=1.4399e-10, e_m+z0=1.200000148e-5, g=1.3e-05]
+PASS R=32, N>=2^720: monotonicity conditions log m0 > 4 (terms m^-a log^d m, d/a <= 4) and m0^(1/8) > 32  [log m0 >= P/2 from log 2 >= 1/2]
+PASS R=32, N>=2^720: N >= 2^720 gives m >= m0 (M=floor(N/u) >= N since u<1) and M <= 2N (u>=1/2)
+PASS R=32, N>=2^720: mean (1-delta)M > N + eta N - 1 since (1-delta)/u = 1+eta/u > 1+eta; variance delta M <= N
+PASS R=32, N>=2^720: eta N >= 2 and 4/(eta^2 N) < 1/4
+PASS R=32, N>=2^720: exp(-1e-14 m) < 1/4
+PASS R=32, N>=2^720: least d with (1-tau)^2 < (1-1/d)^2 u is 103; NOTES claims 103  [margin at d: 3.027e-06]
+PASS limit: delta -> 4/93 and (1-tau)^2/(1-delta) = (31/32)^2 * 93/89  [coefficient 0.99028041]
+== section 4 grid certificate, R=32 ==
+   nodes 769, envelope length 110 (e_0..e_109), first entries ['1', '1', '1', '473/480', '233/240'], sum e^2 = 28.081735, norm loss = 0.058731, W(0) = 1361/175 ; setup 0.2s
+PASS R=32: float min eigenvalue of G >= beta*q - 1e-9  [min eig 7.680038744, beta*q 7.68]
+   node 0: level 0.995730, margin 0.008630, negative charges 0, slow/fast routines agree
+   ... node 0/768, 0s
+   node 12: level 1.004757, margin 0.004274, negative charges 0, slow/fast routines agree
+   node 384: level 1.048446, margin 0.378380, negative charges 0, slow/fast routines agree
+   ... node 400/768, 6s
+PASS R=32: all 769 nodes have level>0 and positive margin
+   R=32: centers checked 769 (half-range count 385); least margin 0.004274 (floor 4/1000) at node 12; least over half range at node 12 = 0.004274
+   R=32: max |margin(i) - margin(Rq-i)| = 0.000e+00 (reflection symmetry of the certificate up to independent rounding of the charges)
+PASS R=32: least margin > 1/250 as NOTES states, attained at node 12 or its mirror  [node 12]
+   row time 11s
+== negative controls (R=32, nodes 0..384) ==
+PASS control A: dropping the endpoint bonus 2cs^2 psi makes the certificate fail  [least margin -2.462488 at node 0]
+PASS control B: charges proposed for center i+3 fail at center i  [least margin -8.486557 at node 40]
+   info: s=9.9 (other parameters unchanged): least margin 0.028986 at node 60 -> passes
+   info: s=9.7 (other parameters unchanged): least margin -0.006549 at node 12 -> FAILS
+   info: s=9.6 (other parameters unchanged): least margin -0.033358 at node 0 -> FAILS
+   info: s=9.0 (other parameters unchanged): least margin -0.208061 at node 0 -> FAILS
+PASS control C: the certificate fails at s=9.6 and s=9 (s=9.749 is close to the least value this kernel certifies)
+== section 4 grid certificate, R=100 ==
+   nodes 2401, envelope length 110 (e_0..e_109), first entries ['1', '1', '1', '473/480', '233/240'], sum e^2 = 28.081735, norm loss = 0.058731, W(0) = 1361/175 ; setup 1.8s
+   node 0: level 0.998572, margin 0.006900, negative charges 0, slow/fast routines agree
+   ... node 0/2400, 2s
+   node 12: level 1.001591, margin 0.005160, negative charges 0, slow/fast routines agree
+   ... node 400/2400, 10s
+   ... node 800/2400, 17s
+   node 1200: level 1.016184, margin 0.335818, negative charges 0, slow/fast routines agree
+   ... node 1200/2400, 23s
+   ... node 1600/2400, 31s
+   ... node 2000/2400, 40s
+   ... node 2400/2400, 46s
+PASS R=100: all 2401 nodes have level>0 and positive margin
+   R=100: centers checked 2401 (half-range count 1201); least margin 0.005160 (floor 5/1000) at node 12; least over half range at node 12 = 0.005160
+   R=100: max |margin(i) - margin(Rq-i)| = 4.469e-10 (reflection symmetry of the certificate up to independent rounding of the charges)
+PASS R=100: least margin > 1/200 as NOTES states, attained at node 12 or its mirror  [node 12]
+   row time 46s
+== section 4 grid certificate, R=135 ==
+   nodes 3241, envelope length 110 (e_0..e_109), first entries ['1', '1', '1', '473/480', '233/240'], sum e^2 = 28.081735, norm loss = 0.058731, W(0) = 1361/175 ; setup 3.5s
+   node 0: level 0.998936, margin 0.006678, negative charges 0, slow/fast routines agree
+   ... node 0/3240, 4s
+   node 12: level 1.001185, margin 0.005275, negative charges 0, slow/fast routines agree
+   ... node 400/3240, 10s
+   ... node 800/3240, 18s
+   ... node 1200/3240, 25s
+   ... node 1600/3240, 36s
+   node 1620: level 1.012055, margin 0.330837, negative charges 0, slow/fast routines agree
+   ... node 2000/3240, 46s
+   ... node 2400/3240, 55s
+   ... node 2800/3240, 63s
+   ... node 3200/3240, 73s
+PASS R=135: all 3241 nodes have level>0 and positive margin
+   R=135: centers checked 3241 (half-range count 1621); least margin 0.005275 (floor 5/1000) at node 12; least over half range at node 12 = 0.005275
+   R=135: max |margin(i) - margin(Rq-i)| = 8.910e-09 (reflection symmetry of the certificate up to independent rounding of the charges)
+PASS R=135: least margin > 1/200 as NOTES states, attained at node 12 or its mirror  [node 12]
+   row time 74s
+total centers certified: 6411
+runtime 157s
+ALL CHECKS PASSED
