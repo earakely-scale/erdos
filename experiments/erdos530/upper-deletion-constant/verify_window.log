@@ -1,0 +1,5 @@
+uniform row R=100, s=48, allowance r=1/10000: all 3201 cases pass; g*=491/25 C0=112.9968 C1=939.2594 C2=3385.4338 E0=0.002903; least squared margin 66.255427 (floor 66255/1000) at cell 0, where A0=39.233470, V_hi=736.136812
+uniform row R=100, s=48, allowance r=1/100: all 3201 cases pass; g*=491/25 C0=112.9968 C1=939.2594 C2=3385.4338 E0=0.002903; least squared margin 51.036434 (floor 51036/1000) at cell 0, where A0=39.039034, V_hi=736.136812
+negative control: allowance r=1/10 fails as it should, at cell 0 (squared margin -83.850)
+verify_window: all checks passed
+exit=0

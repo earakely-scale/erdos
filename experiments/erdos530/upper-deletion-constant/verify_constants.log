@@ -1,0 +1,10 @@
+Prop 2: s_K at K=35.9 in (0.0023867229, 0.0023867229); fixed-width ceiling in (0.0023611492, 0.0023611492) < 1/422; K s_K at K=1e3,1e5,1e7: [0.08578275720845496, 0.08578640083026434, 0.0857864372589393], 3/2-sqrt2=0.08578644
+Lemma 4: N is a mode of Bin(floor(N/q), q) and has probability >= 1/(M+1) in 400 cases
+Section 3: e_m+z <= 1.246518e-05 < 1.316357e-05; union 2.983909e-10 < 3.458713e-10; (134/135)^2 < q (421/422)^2 holds, best 1/n from these parameters: 1/422
+Section 4: exponent and constant bookkeeping for (6), (9), (10), (11) and the final contradiction; (8), the energy identity, sum C(h_j,2)=e and the collision count on 3000 random sets
+Section 4 structure: exact decomposition behind (10) on 1500 graphs, behind (11) on 1500 seed/test pairs with random two-sided tents, window identity and signed (2) on 400 sets
+Section 5, sigma=1/135: delta=400729/54000000; means below 1-sigma-z; union 1.244189e-09 < 1.364388e-09; final comparison holds for 1/270, best 1/n from these parameters: 1/270
+Section 5, sigma=1/100: delta=501/50000; means below 1-sigma-z; union 1.244189e-09 < 1.509481e-09; final comparison holds for 1/200, best 1/n from these parameters: 1/200
+Lemma 3: witness-sum inequality on all 33867 labelled graphs with <= 6 vertices; E tau(G_q) >= q^2 tau(G) at 4 rational q (all graphs <= 5 vertices, sample at 6), equality on matchings
+verify_constants: all checks passed
+exit=0
