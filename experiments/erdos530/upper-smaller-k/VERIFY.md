@@ -25,6 +25,11 @@ How each claim stands:
   against formula (2) at random rational points.
 - **Not Lean-checked.** Nothing here is formalized. The Lean theorem in the repository is
   still `visible_gap` with 1199/1200 at N ≥ 2^512.
+  *Later update (t-32dcd04fc1):* this was true when the verification was written. The
+  1/135 row and its consequence are now Lean-checked:
+  `ErdosSwarm.Erdos530Gap428.visible_gap_428` (`ErdosSwarm/Erdos530Gap428/Main.lean`) proves
+  ℓ(N) < (427/428)√N for N ≥ 2^362. The 1/100 row (K = 37.5, saving 1/511) is still
+  not formalized.
 - **Literature:** I could only compare with the three offline references. Priority and
   the broader literature were not checked.
 
