@@ -64,7 +64,8 @@ def minimum_distance(lo, hi):
     return max(0, lo, -hi)
 
 
-def check(test):
+def check(test, *, cutoff=CUTOFF):
+    """Certify the row with the specified allowance for low-representation points."""
     R, s, mesh = Q(test.inverse_deficit), test.half_size, test.mesh
     tau = 1 / R
     lengths = list(map(Q, test.lengths.split()))
@@ -157,7 +158,7 @@ def check(test):
                 mass_lo - k_hi * p_mass / s, mass_hi - k_lo * p_mass / s
             )
             v -= tau * centered_mass**2
-        surplus = k_lo * mass_lo - cost - s - CUTOFF * g_max - finite_error
+        surplus = k_lo * mass_lo - cost - s - cutoff * g_max - finite_error
         assert surplus > 0 and v >= 0
         margin = surplus**2 - variance_factor * v
         if worst is None or margin < worst[0]:
