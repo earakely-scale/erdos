@@ -104,6 +104,7 @@ import ErdosSwarm.Erdos530Gap.Fingerprint
 import ErdosSwarm.Erdos530Gap.Hoeffding
 import ErdosSwarm.Erdos530Gap.Interval
 import ErdosSwarm.Erdos530Gap.Kernel
+import ErdosSwarm.Erdos530Gap428.WindowInterpolation
 import ErdosSwarm.Erdos530Gap.RefinementCounts
 import ErdosSwarm.Erdos530Gap.RefinementPath
 import ErdosSwarm.Erdos530Gap.SignedCount
