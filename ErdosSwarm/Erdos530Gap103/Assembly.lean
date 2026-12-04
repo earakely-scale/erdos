@@ -1,4 +1,4 @@
-import ErdosSwarm.Erdos530Gap428.Main
+import ErdosSwarm.Erdos530Gap.Assembly
 import ErdosSwarm.Erdos530Gap103.Census
 import ErdosSwarm.Erdos530Gap103.Charging
 import ErdosSwarm.Erdos530Gap103.Incidence
@@ -9,19 +9,22 @@ import ErdosSwarm.Erdos530Gap103.SeedLower
 import Batteries.Tactic.OpenPrivate
 
 /-!
-# Proof plan for the 102/103 upper bound in Erdős #530
+# Assembly of the 102/103 upper bound in Erdős #530
 
-Target: `visible_gap_103 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (102/103)·√N`.
+`visible_gap_103_of_inputs` proves `ℓ(N) < (102/103)·√N` for `N ≥ 2^720` from eight inputs,
+which enter only through their types (`OutsiderInputs`, `CoverInputs`, `Inputs`).
+`ErdosSwarm/Erdos530Gap103/Main.lean` supplies the eight proofs and states the unconditional
+theorem `visible_gap_103`.
 
 Source: the `1/32` row of `experiments/erdos530/upper-new-cover/NOTES.md` (paper proof with
-exact certificates, verified twice). The library root exports the proofs of all eight inputs.
-This plan combines them to prove `visible_gap_103` in three steps.
+exact certificates). Lean checks the implication from the eight statements to the bound in
+three steps:
 
 * `few_outsiders_of_inputs`: lemmas 4–7 give the outsider bound of §§2–4;
 * `cover_35_4_of_inputs`: with lemmas 1–3 this gives Theorem 1 of the note at `τ = 1/32`,
   `K = 35/4`, for `√M ≥ 2^240` (it also serves the `117/118` row at `N ≥ 2^480`);
 * `visible_gap_103_of_inputs`: with lemma 8 and the accepted `container_tail`,
-  `bernoulli_card_hoeffding`, `trim_survivors`, `ell_lt_of_host` this gives the target.
+  `bernoulli_card_hoeffding`, `trim_survivors`, `ell_lt_of_host` this gives the bound.
 
 ## Which deletion theorem
 
@@ -39,8 +42,10 @@ So no graph bound from that note appears below.
 Cover: `A₀ = 5`, `b_* = 1/3`, `h₀ = 18`, `D₀ = 183`, `L = ⌈m^(1/8)⌉`, `s = 9749/1000`,
 `ε = 1/1250`, `q = 24`, `H = 7`, `β = 8/25`, `c = 13/1000`, mass error `10⁻⁵`,
 count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 5, 0`.
+The constants shared with the input lemmas (`tau`, `gap`, `tail`, `reserve`, `sCoef`,
+`cCharge`, …) are in `Data.lean`; `K`, `eta`, `delta`, `keep`, `host103` and `eps` are here.
 
-## The eight lemmas and their target files (all in `ErdosSwarm/Erdos530Gap103/`)
+## The eight lemmas and their files (all in `ErdosSwarm/Erdos530Gap103/`)
 
 1. `InitialRow.lean` proves `exceptional_card_32` at `R = 32` and `s = 62` using signed
    differences and a three-window certificate on 82 nodes.
@@ -56,8 +61,8 @@ count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 
    the grid certificate `grid_lower` (`GridQuadratic.lean`, `GridCertificate.lean`).
 8. `entropy_and_error_103` proves the estimates of §5 at `m₀ = 2^360` in `Parameters.lean`.
 
-The shared input definitions are in `Data.lean`. The three compositions below provide
-the argument for `Assembly.lean` and `Main.lean`, following `Erdos530Gap428`.
+`Erdos530Gap/Kernel`, `DeletionKernel`, `Interval`, the refinement modules, `Hoeffding` and
+`Fingerprint` supply the same estimates as for `1199/1200` and `427/428`, unchanged.
 -/
 
 namespace ErdosSwarm.Erdos530Gap103
@@ -68,24 +73,27 @@ noncomputable section
 
 set_option exponentiation.threshold 1024
 
-/-! ## Constants -/
+/- ## Constants -/
 
 /-- The covering coefficient of Theorem 1 of the note. -/
 def K : ℝ := 35 / 4
+/-- The relative excess `η` allowed in the size of the surviving host. -/
 def eta : ℝ := 1 / 10 ^ 9
 /-- `δ = (τ + g)/(1 − Kτ)`. -/
 def delta : unitInterval := ⟨20842 / 484375, by constructor <;> norm_num⟩
+/-- The expected surviving fraction of the host, less `η`. -/
 def keep : ℝ := 1 - (delta : ℝ) - eta
+/-- The host size `M = ⌊N/(1 − δ − η)⌋`. -/
 def host103 (N : ℕ) : ℕ := ⌊(N : ℝ) / keep⌋₊
 
-/-! ## Definitions for the cover -/
+/- ## Definitions for the cover -/
 
 open Refinement
 
 /-- The allowance `ε` of §3 (the exceptional coefficient `sCoef` of §4 is in `Data.lean`). -/
 def eps : ℝ := 1 / 1250
 
-/-! ## Lemmas 4–7: the inputs of `few_outsiders` -/
+/- ## Lemmas 4–7: the inputs of `few_outsiders` -/
 
 /-- The inputs of `few_outsiders`. -/
 structure OutsiderInputs : Prop where
@@ -94,7 +102,7 @@ structure OutsiderInputs : Prop where
   energy : type_of% @missing_energy
   lower : type_of% @seed_lower.{0}
 
-/-! ## `few_outsiders` from lemmas 4–7 (no admission of its own) -/
+/- ## `few_outsiders` from lemmas 4–7 -/
 
 private theorem kernel_zero : kernel 0 = 17 / 175 + 192 / 25 := by
   norm_num [kernel]
@@ -354,14 +362,7 @@ theorem few_outsiders_of_inputs (inputs : OutsiderInputs)
   rw [hsq]
   exact hen
 
-/-- The four inputs of `few_outsiders`. -/
-theorem few_outsiders_inputs : OutsiderInputs where
-  incidences := @incidence
-  charging := @second_occurrence
-  energy := @missing_energy
-  lower := @seed_lower
-
-/-! ## The cover from lemmas 1–7 (no admission of its own) -/
+/- ## The cover from lemmas 1–7 -/
 
 /-- The seven inputs of the cover. -/
 structure CoverInputs : Prop extends OutsiderInputs where
@@ -556,7 +557,8 @@ private theorem refined_size (inputs : CoverInputs) {M : ℕ} {C S : Finset ℕ}
   have hS'real : (S'.card : ℝ) = (seedSize M tau : ℝ) - F.card := by
     rw [hS'card, Nat.cast_sub hFk]
   have hl2 : 8 * l ^ 2 ≤ 3 * l ^ 3 := by nlinarith only [hl3, sq_nonneg l]
-  have hout := few_outsiders_of_inputs inputs.toOutsiderInputs (M := M) (U := U) (S := S') (G := (follow C l S).1.leaf.graph)
+  have hout := few_outsiders_of_inputs inputs.toOutsiderInputs (M := M) (U := U) (S := S')
+    (G := (follow C l S).1.leaf.graph)
     (by rw [← hmdef]; exact hm) ((subset_union_right.trans hinside).trans hC) hS'U
     (Set.IsSidon.subset hsid (hS'.trans inter_subset_left))
     (hindep.mono (coe_subset.mpr hS'))
@@ -639,7 +641,7 @@ theorem cover_35_4_of_inputs (inputs : CoverInputs) {M : ℕ}
       ⟨_, mem_image.mpr ⟨S, mem_filter.mpr ⟨mem_powerset.mpr hSC, hsid⟩, rfl⟩, rfl⟩⟩,
       h2.trans (filter_subset _ _), h3⟩, h1⟩
 
-/-! ## The host calculation (no admission of its own) -/
+/- ## The host calculation -/
 
 /-- The eight inputs: the seven of the cover and the parameter estimate. -/
 structure Inputs : Prop extends CoverInputs where
@@ -793,17 +795,6 @@ theorem visible_gap_103_of_inputs (inputs : Inputs) (N : ℕ) (hN : 2 ^ 720 ≤ 
   obtain ⟨_, hM, _, hc, _⟩ := host_bounds N hN
   obtain ⟨B, _, hB, h⟩ := trim_survivors sdiff_subset hn hM hbad hc.le
   exact ell_lt_of_host hB h
-
-/-- The `102/103` upper bound assembled from the eight proved inputs. -/
-theorem visible_gap_103 :
-    ∀ N : ℕ, 2 ^ 720 ≤ N → (Erdos530FC.ell N : ℝ) < (102 / 103) * Real.sqrt N :=
-  visible_gap_103_of_inputs {
-    toOutsiderInputs := few_outsiders_inputs
-    initial := @exceptional_card_32
-    census := leaf_census
-    count := @leaf_count
-    entropy := @entropy_and_error_103 }
-
 end
 
 end ErdosSwarm.Erdos530Gap103

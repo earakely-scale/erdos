@@ -3,7 +3,7 @@ import ErdosSwarm.Erdos530Gap103.IncidenceDiscard
 /-!
 # The incidence lemma of §2 for the 102/103 upper bound in Erdős #530
 
-Lemma 4 of the plan in `ErdosSwarm/Erdos530Gap103/Plan.lean` (§2 of
+Lemma 4 of the list in `ErdosSwarm/Erdos530Gap103/Assembly.lean` (§2 of
 `experiments/erdos530/upper-new-cover/NOTES.md`, row `R = 32`, `J = 4/3`, `H₀ = 18 m^(3/4)`):
 the list of heavy isometries and the set-aside vertices come from `heavy_list`, the discard
 count from `discard`, and the constants are compared here with `u = m^(1/8) ≥ 2^30`.

@@ -3,9 +3,9 @@ import ErdosSwarm.Erdos530Gap103.Data
 /-!
 # The charging lemmas of §3 for the 102/103 upper bound in Erdős #530
 
-Lemmas 5 and 6 of the plan in `ErdosSwarm/Erdos530Gap103/Plan.lean` (§3 of
-`experiments/erdos530/upper-new-cover/NOTES.md`, row `R = 32`). Both are unconditional, but
-they are inputs of the plan, not bounds on `ℓ(N)`.
+Lemmas 5 and 6 of the list in `ErdosSwarm/Erdos530Gap103/Assembly.lean` (§3 of
+`experiments/erdos530/upper-new-cover/NOTES.md`, row `R = 32`). Both are unconditional; they
+are inputs of `visible_gap_103` (`Main.lean`), not themselves bounds on `ℓ(N)`.
 
 ## `missing_energy`
 

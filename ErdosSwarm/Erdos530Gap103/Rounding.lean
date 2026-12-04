@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 # The common rounding of §4 for the 102/103 upper bound in Erdős #530
 
 Source: §4, paragraphs 3–4, of `experiments/erdos530/upper-new-cover/NOTES.md`, row `R = 32`.
-This is the first half of lemma 7 (`seed_lower`) of `Plan.lean`: one shift `V ∈ [0, 1)` rounds
+This is the first half of lemma 7 (`seed_lower`, `SeedLower.lean`): one shift `V ∈ [0, 1)` rounds
 every seed coordinate `y` to the node `⌊24 y + V⌋` of the mesh `1/24`, and the centre `t` to
 `⌊24 t + V⌋`, so that the grid value of the functional of inequality (1) is at most its true
 value (`rounding`). The second half, the grid certificate, is a separate statement.
@@ -19,8 +19,8 @@ value (`rounding`). The second half, the grid certificate, is a separate stateme
 * `envelope_bound`: at every shift the subtracted term `v(y − t) ψ(g(y))` is at most
   `vGrid` times one oriented, translated `envelope`, which depend only on the isometry and `t`.
 
-Nothing here bounds `ℓ(N)`: the 102/103 theorem stays conditional on the inputs admitted in
-`Plan.lean`.
+Nothing here bounds `ℓ(N)` by itself: `rounding` enters `visible_gap_103` (`Main.lean`)
+through `seed_lower`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap103

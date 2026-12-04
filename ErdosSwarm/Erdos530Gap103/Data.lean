@@ -4,9 +4,9 @@ import ErdosSwarm.Erdos530Gap.Queries
 # Shared definitions for the 102/103 upper bound in Erdős #530
 
 Definitions of `experiments/erdos530/upper-new-cover/NOTES.md`, row `R = 32`, used by the
-proved lemmas of `ErdosSwarm/Erdos530Gap103/`. They were stated in `Plan.lean` and move
-here as the lemmas that need them land, with the elementary bounds on `kernel`, `profile` and
-`psi`; the remaining ones are still in `Plan.lean`.
+eight input lemmas of `ErdosSwarm/Erdos530Gap103/` and by their composition in
+`Assembly.lean`, with the elementary bounds on `kernel`, `profile` and `psi`. The constants
+used only by the composition (`K`, `eta`, `delta`, `eps`) are in `Assembly.lean`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap103

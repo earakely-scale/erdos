@@ -4,7 +4,7 @@ import ErdosSwarm.Erdos530Gap103.GridCertificate
 /-!
 # The seed lower bound of §4 for the 102/103 upper bound in Erdős #530
 
-Lemma 7 of the plan in `ErdosSwarm/Erdos530Gap103/Plan.lean` (§4 of
+Lemma 7 of the list in `ErdosSwarm/Erdos530Gap103/Assembly.lean` (§4 of
 `experiments/erdos530/upper-new-cover/NOTES.md`, row `R = 32`): `seed_lower`, assembled from
 
 * `rounding` (`Rounding.lean`): one common shift rounds the seed and the centre to the grid
@@ -31,7 +31,7 @@ theorem sum_by_index {ι : Type*} (S : Finset ι) (J : ι → ℤ) {T : Finset �
   rw [Finset.sum_congr rfl (g := fun _ => f j) (fun a ha => by rw [(Finset.mem_filter.mp ha).2]),
     Finset.sum_const, nsmul_eq_mul]
 
-/-- Lemma 7 of the plan (§4 of the note for `R = 32`): inequality (1) fails strictly at every
+/-- Lemma 7 (§4 of the note for `R = 32`): inequality (1) fails strictly at every
 seed, centre and isometry. The seed is any finite family of points of `(0, 32)` with common
 mass `w` and total mass at least `A = 31 − 10⁻⁵`. `rounding` moves the seed and the centre to
 the nodes `j/24`, `0 ≤ j ≤ 768`, without increasing the functional; with
