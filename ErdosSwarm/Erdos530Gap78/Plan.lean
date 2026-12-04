@@ -11,6 +11,7 @@ import ErdosSwarm.Erdos530Gap78.Cover
 import ErdosSwarm.Erdos530Gap78.Constants
 import ErdosSwarm.Erdos530Gap78.Assembly
 import ErdosSwarm.Erdos530Gap78.Selection
+import ErdosSwarm.Erdos530Gap78.WindowTransfer
 
 /-!
 # Proof plan for the 77/78 upper bound in Erdős #530
@@ -94,17 +95,20 @@ theorem visible_gap_89_of_inputs (inputs : CoverInputs) (N : ℕ) (hN : 2 ^ 720 
 
 /-- **Brief B3d (window transfer).** (12) of `upper-deletion-constant/NOTES.md` §4: for an
 independent seed of size `⌈(1 − λ)m⌉` and every left-half point `x ∈ U ∖ S`,
-`F_x − Q₀/b₀ > (48 + g_*/100) λ m`. The statement `WindowTransfer` is in `Selection.lean`. -/
-theorem window_transfer : WindowTransfer := by
-  sorry
+`F_x − Q₀/b₀ > (48 + g_*/100) λ m`. The statement `WindowTransfer` is in `Selection.lean`;
+it is **proved** in `WindowTransfer.lean` (`windowTransfer_holds`), from the window identity
+with multiplicities (`WindowSigned.lean`, `WindowSignedComparison.lean`) and the row
+certificate with allowance `1/100` (`WindowMargin.lean`). -/
+theorem window_transfer : WindowTransfer :=
+  windowTransfer_holds
 
 /-- **Brief B3.** Theorem 5 (7) of `upper-deletion-constant/NOTES.md`: a large independent
 set forces a small vertex set. The hypotheses are the conclusions of the accepted
 `leaf_census` at level `L = ⌈m^(5/32)⌉` for a container of size at most `2m`. Split into
-B3a–B3e in `PLAN.md`. B3a–B3c ((8)–(10), the signed count (11)) and B3e (the selection and
-the reflection, `graph_size_96_of_transfer` in `Selection.lean`) are proved; the only
-`sorry` left under this theorem is `window_transfer` (B3d, the uniform window transfer
-(12)). -/
+B3a–B3e in `PLAN.md`. B3a–B3c ((8)–(10), the signed count (11)), B3d (the uniform window
+transfer (12), `WindowTransfer.lean`) and B3e (the selection and the reflection,
+`graph_size_96_of_transfer` in `Selection.lean`) are proved, so no `sorry` is left under
+this theorem. -/
 theorem graph_size_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
     (hm : (2 : ℝ) ^ 256 ≤ Real.sqrt M) (hU : U ⊆ host M)
     (hn : (U.card : ℝ) ≤ 2 * Real.sqrt M)

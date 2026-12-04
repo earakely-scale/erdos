@@ -133,6 +133,10 @@ import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined
 import ErdosSwarm.Erdos530Gap78.SignedCount
 import ErdosSwarm.Erdos530Gap78.Selection
+import ErdosSwarm.Erdos530Gap78.WindowMargin
+import ErdosSwarm.Erdos530Gap78.WindowSigned
+import ErdosSwarm.Erdos530Gap78.WindowSignedComparison
+import ErdosSwarm.Erdos530Gap78.WindowTransfer
 import ErdosSwarm.Erdos530Gap103.Data
 import ErdosSwarm.Erdos530Gap103.Charging
 import ErdosSwarm.Erdos530Gap103.Incidence
