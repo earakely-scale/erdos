@@ -13,7 +13,7 @@ namespace ErdosSwarm.Erdos530Gap
 open Finset SimpleGraph
 
 /-- Complementation takes a maximum independent set to a minimum vertex cover. -/
-private theorem indepNum_add_vertexCoverNum {V : Type*} [Fintype V] (G : SimpleGraph V) :
+theorem indepNum_add_vertexCoverNum {V : Type*} [Fintype V] (G : SimpleGraph V) :
     G.indepNum + G.vertexCoverNum.toNat = Fintype.card V := by
   classical
   obtain ⟨I, hI, hIcard⟩ := G.exists_isNIndepSet_indepNum
