@@ -47,6 +47,7 @@ import ErdosSwarm.Erdos627Limit
 import ErdosSwarm.Erdos627Limsup
 import ErdosSwarm.Erdos627Lower
 import ErdosSwarm.Erdos627Parameters
+import ErdosSwarm.Erdos627ProductLimit
 import ErdosSwarm.Erdos627Ramsey
 import ErdosSwarm.Erdos627RamseyGrowth
 import ErdosSwarm.Erdos627RamseyProduct
