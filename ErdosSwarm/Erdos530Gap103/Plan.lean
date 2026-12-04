@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos530Gap103.Charging
 import ErdosSwarm.Erdos530Gap103.Incidence
 import ErdosSwarm.Erdos530Gap103.Parameters
 import ErdosSwarm.Erdos530Gap103.Recorded
+import ErdosSwarm.Erdos530Gap103.SeedLower
 import Batteries.Tactic.OpenPrivate
 
 /-!
@@ -12,10 +13,10 @@ import Batteries.Tactic.OpenPrivate
 Target: `visible_gap_103 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (102/103)·√N`.
 
 Source: the `1/32` row of `experiments/erdos530/upper-new-cover/NOTES.md` (paper proof with
-exact certificates, verified twice). The target `visible_gap_103` still depends on two
-admitted inputs, `exceptional_card_32` and `seed_lower`. The plan imports the proofs of
-lemmas 2 (`leaf_census`), 3 (`leaf_count`), 4 (`incidence`), 5 (`second_occurrence`),
-6 (`missing_energy`) and 8 (`entropy_and_error_103`).
+exact certificates, verified twice). The target `visible_gap_103` still depends on one
+admitted input, `exceptional_card_32`. The plan imports the proofs of lemmas
+2 (`leaf_census`), 3 (`leaf_count`), 4 (`incidence`), 5 (`second_occurrence`),
+6 (`missing_energy`), 7 (`seed_lower`) and 8 (`entropy_and_error_103`).
 The library root does not import this file. Lean checks the implication from the eight
 statements to the target in three steps with no admission of their own:
 
@@ -54,7 +55,8 @@ count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 
    reflection, from `heavy_list` (`IncidenceList.lean`) and `discard`
    (`IncidenceDiscard.lean`).
 5. `second_occurrence` and 6. `missing_energy` (`Charging.lean`): §3.
-7. `seed_lower` (`SeedLower.lean`): §4, the rounding and the `K = 35/4` grid certificate.
+7. `SeedLower.lean` proves `seed_lower` (§4, `K = 35/4`) from `rounding` (`Rounding.lean`) and
+   the grid certificate `grid_lower` (`GridQuadratic.lean`, `GridCertificate.lean`).
 8. `entropy_and_error_103` proves the estimates of §5 at `m₀ = 2^360` in `Parameters.lean`.
 
 As the inputs are proved, their shared definitions move to `Data.lean`. The three
@@ -103,26 +105,6 @@ theorem exceptional_card_32 {M : ℕ} {S : Finset ℕ}
   sorry
 
 /-! ## Lemmas 4–7: the inputs of `few_outsiders` -/
-
-/-- 7. `SeedLower.lean` (with `Rounding.lean`, `GridCertificate.lean`). §4 for `R = 32`:
-inequality (1) fails strictly at every seed, centre and isometry. The seed is any finite
-family of points of `(0, 32)` with common mass `w` and total mass at least
-`A = 31 − 10⁻⁵`. Proof in the note: one uniform shift rounds all coordinates to the nodes
-`j/24`, `0 ≤ j ≤ 768` (the grid energy has the same mean, `z` is concave in `W` on each
-grid interval, `ψ(t)` interpolates linearly, the subtracted term is bounded by the grid
-ordinate `V_ij e_{±(j−k)}` at every outcome), so some outcome is no larger than the left
-side; on the grid, `G ⪰ βq·Id` and the rational charges of `check.py` (385 centres by
-reflection, margin above `4/1000`) give the bound for every translate and orientation of the
-envelope. -/
-theorem seed_lower {ι : Type*} (S : Finset ι) (y : ι → ℝ) {w : ℝ} (hw : 0 ≤ w)
-    (hy : ∀ a ∈ S, y a ∈ Set.Ioo (0 : ℝ) 32) (hmass : 31 - 1 / 10 ^ 5 ≤ S.card * w)
-    {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 32) (neg : Bool) (r : ℝ) :
-    32 + 2 * cCharge * sCoef ^ 2 + 14 / 1000 <
-      w ^ 2 * ∑ a ∈ S, ∑ a' ∈ S, kernel (y a - y a') +
-        2 * sCoef * w * ∑ a ∈ S,
-          (zScore (y a - t) - vCharge (y a - t) * psi (isoR neg r (y a))) +
-        2 * cCharge * sCoef ^ 2 * psi t := by
-  sorry
 
 /-- The inputs of `few_outsiders`. -/
 structure OutsiderInputs : Prop where

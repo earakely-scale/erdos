@@ -135,6 +135,7 @@ import ErdosSwarm.Erdos530Gap103.Recorded
 import ErdosSwarm.Erdos530Gap103.Rounding
 import ErdosSwarm.Erdos530Gap103.GridQuadratic
 import ErdosSwarm.Erdos530Gap103.GridCertificate
+import ErdosSwarm.Erdos530Gap103.SeedLower
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Acnodal
 import ErdosSwarm.Erdos588Count
