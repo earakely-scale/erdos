@@ -107,6 +107,7 @@ import ErdosSwarm.Erdos530Gap.Kernel
 import ErdosSwarm.Erdos530Gap.RefinementCounts
 import ErdosSwarm.Erdos530Gap.RefinementPath
 import ErdosSwarm.Erdos530Gap.SignedCount
+import ErdosSwarm.Erdos530Gap428.WindowDuality
 import ErdosSwarm.Erdos530Gap.WindowCertificate
 import ErdosSwarm.Erdos530Gap.WindowComparison
 import ErdosSwarm.Erdos530Gap428.Parameters

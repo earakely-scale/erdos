@@ -1,3 +1,4 @@
+import ErdosSwarm.Erdos530Gap428.WindowDuality
 import ErdosSwarm.Erdos530Gap.Assembly
 import ErdosSwarm.Erdos530Gap428.Coin
 import ErdosSwarm.Erdos530Gap428.GridConvolution
@@ -22,6 +23,7 @@ give the 1/100 row and its saving of 1/511.
 * `WindowEnergy` and `WindowDuality` replace the comparison with the five-window row.
   They retain the energy of the actual seed. `WindowInterpolation`, `GridConvolution`
   and `RowCertificate` check a signed grid measure chosen separately at each center.
+  `WindowDuality.lean` proves the fourth input, `tent_dual`.
 * `Parameters` supplies the entropy estimate at m ≥ 2^181. Assembly uses
   δ = 20081/1982000, η = 10⁻⁸, M = ⌊N/(1−δ−η)⌋ and z = 1/50000.
   The strict trimming comparison gives c = 1/428 at N ≥ 2^362.
@@ -70,15 +72,6 @@ theorem missing_energy_le {M : ℕ} {S : Finset ℕ}
     (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M sigma) :
     2 * missing M S / (scale M) ^ 2 + seedEnergy S (pos M) (scale M) ≤
       135 * (area : ℝ) + (centerWeight : ℝ) / 10 ^ 14 := by
-  sorry
-
-/-- 4. `WindowDuality.lean`. Equation (5) without the common local-score
-term. For each tent, integrate the square of the difference of the two
-weighted box sums and expand it. This permits negative grid charges and
-coincident locations. The accepted window box integrals apply. -/
-theorem tent_dual (S : Finset ℕ) (y : ℕ → ℝ) {b : ℝ} (hb : 0 < b) (a : Node → ℤ) :
-    2 * (∑ k ∈ S, potential a (y k)) / b - (gridEnergy a : ℝ) ≤
-      seedEnergy S y b := by
   sorry
 
 /-- 5. `WindowInterpolation.lean`. Reduce the continuous potential bound
