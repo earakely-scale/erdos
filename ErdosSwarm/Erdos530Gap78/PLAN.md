@@ -198,6 +198,12 @@ unchanged. Only the table and the boolean checker are new.
   with margin `> 32 + 15/1000`.
 * **A3b-1.** `gridCheck78` in Lean (`Nat`/`Int` only), with the node scores `nodeScore`
   floored to multiples of `2^{-24}` and integer tent products as in `GridCheck.lean`. 1–2 turns.
+  **Done** in `GridCheck.lean` for the box-witness format of A3b-0: `gridCheck78 first last ws
+  left right` tests one entry of `row.json`; `GridCheckSample.lean` has two entries. All 113
+  entries pass under `decide +kernel` in about one minute of kernel time in total. The file
+  also decodes the packed evaluation for one witness (`budgetP_eq`, `blockOK78_iff`) and the
+  coverage of an orientation (`peaksOK78_spec`); reading the witness list (`prepared78`) is
+  left to A3b-2.
 * **A3b-2.** `GridBridge78`: `gridCheck78 i blocks = true` gives (3) for every admissible
   peak in each block. The interval-of-`r` bound (`e_{max(0,l)}` and full weight for
   `h < 0`) is proved here. 2 turns.
