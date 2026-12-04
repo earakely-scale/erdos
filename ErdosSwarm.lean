@@ -26,6 +26,7 @@ import ErdosSwarm.Statements.Erdos84
 import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos20
 import ErdosSwarm.Erdos20Lower
+import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28Four
