@@ -1,17 +1,18 @@
 import ErdosSwarm.Erdos530Gap428.WindowDuality
 import ErdosSwarm.Erdos530Gap.Assembly
-import ErdosSwarm.Erdos530Gap428.Coin
+import ErdosSwarm.Erdos530Gap428.SignedCount
 import ErdosSwarm.Erdos530Gap428.GridConvolution
 import ErdosSwarm.Erdos530Gap428.Parameters
 import ErdosSwarm.Erdos530Gap428.WindowEnergy
+import ErdosSwarm.Erdos530Gap428.WindowInterpolation
 import Batteries.Tactic.OpenPrivate
 
 /-!
 # Proof plan for the 427/428 upper bound in Erdős #530
 
 The eight inputs share the definitions in `ErdosSwarm/Erdos530Gap428/Data.lean`.
-Each completed input is imported from its proof module. The remaining numbered
-declarations are proof tasks.
+Seven inputs are imported from their proof modules. The remaining input is the
+row certificate.
 `visible_gap_428_of_inputs` proves their implication for the real-set function ℓ.
 
 Sections 1–4 of `experiments/erdos530/upper-smaller-k/NOTES.md` supply the row and
@@ -20,7 +21,7 @@ and the covering coefficient is K = 35.9. This row uses 1,891 center cells and
 3,782 witness nodes. The other 1,501 cells of the published 3,392-cell certificate
 give the 1/100 row and its saving of 1/511.
 
-* The new `Coin` and `SignedCount` replace the fixed-orientation signed count.
+* `Coin` and `SignedCount` prove the first two inputs.
   One random cut and one fair coin give a single collision budget for the host.
 * `WindowEnergy` and `WindowDuality` replace the comparison with the five-window row.
   They retain the energy of the actual seed. `WindowInterpolation`, `GridConvolution`
@@ -52,29 +53,6 @@ open Finset MeasureTheory ErdosSwarm.Erdos530Gap
 noncomputable section
 
 set_option exponentiation.threshold 1024
-
-/-- 2. `SignedCount.lean`. Equation (1) for the whole exceptional set.
-Sum the pair lemma on missing signed differences, and average over cuts.
-One may partition [19,116] at the finitely many host coordinates and use
-interval lengths as probabilities. The difference of two CDF values gives
-the cut mass between the coordinates, yielding the two lines of (2). -/
-theorem cut_collision_le (pairs : type_of% @fair_coin_pair)
-    {M : ℕ} {S B : Finset ℕ} (hM : 0 < M) (hS : S ⊆ host M)
-    (hsid : IsSidon (S : Set ℕ)) (hB : B ⊆ exceptional M sigma S) :
-    ∑ x ∈ B, (score M S x - (peak : ℝ) * (scale M / 10000)) ≤
-      (B.card : ℝ) * ((B.card : ℝ) - 1) + missing M S := by
-  sorry
-
-/-- 5. `WindowInterpolation.lean`. Reduce the continuous potential bound
-to both endpoints of each cell. In grid coordinates W is affine on each cell.
-The envelope of affine lines is concave there for each direction. Use the
-two CDF bounds for both endpoints and the smaller ordinate at j = i. -/
-theorem interpolate_grid {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 135) :
-    ∃ i : Cell, i.val = ⌈28 * min t (135 - t)⌉₊ ∧
-      ∀ (a : Node → ℤ) (c : ℚ), (∀ j, c ≤ ordinate i j + gridPotential a j) →
-        ∀ y ∈ Set.Icc (0 : ℝ) 135, y ≠ t →
-          (c : ℝ) ≤ (s : ℝ) * localScore t y + potential a (shifted t i y) := by
-  sorry
 
 /-- 7. `RowCertificate.lean`. Equation (6), entirely in ℚ. Generate integer
 charges from the 1/135 row in check.py, then verify the nodal inequalities
