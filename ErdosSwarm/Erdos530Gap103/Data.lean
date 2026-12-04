@@ -1,4 +1,4 @@
-import ErdosSwarm.Erdos530Gap.Data
+import ErdosSwarm.Erdos530Gap.Queries
 
 /-!
 # Shared definitions for the 102/103 upper bound in Erdős #530
@@ -27,10 +27,21 @@ def tail : ℝ := 12 / 10 ^ 6
 /-- The reserve in the entropy estimate of §5. -/
 def reserve : ℝ := 1 / 10 ^ 14
 
+/-- The refinement level `L = ⌈m^(1/8)⌉` of §1 (the accepted `level` is `⌈m^(1/4)⌉`). -/
+def level8 (m : ℝ) : ℕ := ⌈m ^ (1 / 8 : ℝ)⌉₊
+
 /-- The logarithmic bound on the number of recorded sets in one initial container
 of size at most `5 m`, from §1. -/
 def recordLog (m : ℝ) : ℝ :=
   160 * m ^ (7 / 8 : ℝ) * (1 + Real.log m / 8 - Real.log 32)
+
+open ErdosSwarm.Erdos530Gap ErdosSwarm.Erdos530Gap.Refinement in
+/-- The terminal pairs of the accepted five-rule run at level `l` reached by the Sidon
+subsets of `C`. -/
+def leaves (C : Finset ℕ) (l : ℕ) : Finset Leaf :=
+  open scoped Classical in
+  (C.powerset.filter fun I : Finset ℕ => IsSidon (I : Set ℕ)).image
+    fun I => (follow C l I).1.leaf
 
 /-- The kernel `W` of §4 (`q = 24`, `H = 7`, `β = 8/25`): a tent of width `7` and area
 `17/25` plus a tent of width `1/24` and area `8/25`. Even, nonnegative, decreasing on the

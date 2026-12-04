@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos530Gap103.Census
 import ErdosSwarm.Erdos530Gap103.Charging
 import ErdosSwarm.Erdos530Gap103.Incidence
 import ErdosSwarm.Erdos530Gap103.Parameters
+import ErdosSwarm.Erdos530Gap103.Recorded
 import Batteries.Tactic.OpenPrivate
 
 /-!
@@ -11,10 +12,10 @@ import Batteries.Tactic.OpenPrivate
 Target: `visible_gap_103 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (102/103)·√N`.
 
 Source: the `1/32` row of `experiments/erdos530/upper-new-cover/NOTES.md` (paper proof with
-exact certificates, verified twice). **Nothing here is an unconditional result.** Of the
-eight numbered declarations, three are admitted here (`sorry`). The plan imports the proofs
-of lemmas 2 (`leaf_census`), 4 (`incidence`), 5 (`second_occurrence`), 6 (`missing_energy`)
-and 8 (`entropy_and_error_103`).
+exact certificates, verified twice). The target `visible_gap_103` still depends on two
+admitted inputs, `exceptional_card_32` and `seed_lower`. The plan imports the proofs of
+lemmas 2 (`leaf_census`), 3 (`leaf_count`), 4 (`incidence`), 5 (`second_occurrence`),
+6 (`missing_energy`) and 8 (`entropy_and_error_103`).
 The library root does not import this file. Lean checks the implication from the eight
 statements to the target in three steps with no admission of their own:
 
@@ -47,7 +48,8 @@ count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 
    `upper-large-deficit`. The accepted `covering96` stops at `τ ≤ 1/100`.
 2. `Census.lean` proves `leaf_census`, which bounds the edges and edge-free additive
    quadruples of a terminal graph of the accepted five-rule run at any level `l ≥ 3`.
-3. `leaf_count` (`Recorded.lean`): the recorded set determines the leaf; the count of §1.
+3. `Recorded.lean` proves `leaf_count` by replaying the recorded set and counting its
+   possible values as in §1.
 4. `Incidence.lean` proves `incidence`, the incidence lemma of §2 with its translation or
    reflection, from `heavy_list` (`IncidenceList.lean`) and `discard`
    (`IncidenceDiscard.lean`).
@@ -78,22 +80,12 @@ def delta : unitInterval := ⟨20842 / 484375, by constructor <;> norm_num⟩
 def keep : ℝ := 1 - (delta : ℝ) - eta
 def host103 (N : ℕ) : ℕ := ⌊(N : ℝ) / keep⌋₊
 
-/-- The refinement level `L = ⌈m^(1/8)⌉` of §1 (the accepted `level` is `⌈m^(1/4)⌉`). -/
-def level8 (m : ℝ) : ℕ := ⌈m ^ (1 / 8 : ℝ)⌉₊
-
 /-! ## Definitions for the cover -/
 
 open Refinement
 
 /-- The allowance `ε` of §3 (the exceptional coefficient `sCoef` of §4 is in `Data.lean`). -/
 def eps : ℝ := 1 / 1250
-
-/-- The terminal pairs of the accepted five-rule run at level `l` reached by the Sidon
-subsets of `C`. -/
-def leaves (C : Finset ℕ) (l : ℕ) : Finset Leaf :=
-  open scoped Classical in
-  (C.powerset.filter fun I : Finset ℕ => IsSidon (I : Set ℕ)).image
-    fun I => (follow C l I).1.leaf
 
 /-! ## Lemmas 1–3: the initial cover and the refinement -/
 
@@ -108,18 +100,6 @@ theorem exceptional_card_32 {M : ℕ} {S : Finset ℕ}
     (hm : 10 ^ 14 / tau ^ 2 ≤ Real.sqrt M) (hS : S ⊆ host M)
     (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M tau) :
     ((exceptional M tau S).card : ℝ) < 124 * tau * Real.sqrt M := by
-  sorry
-
-/-- 3. `Recorded.lean`. §1, "the recorded set alone reproduces the transcript". Along
-`follow C l I` every yes answer puts the queried face into `fixed ⊆ I`, and a face answered
-no is not contained in `I`, hence not in `fixed`. So replaying with the test `P ⊆ F`
-returns the same leaf: the leaf is a function of its `fixed` set, `|fixed| ≤ 32|C|/l`
-(accepted `refinement_path`, `refinement_accounting`). With `ρ = 32/l < 1`,
-`∑_{j ≤ ρn} C(n,j) ≤ ρ^(−ρn)(1+ρ)^n ≤ exp(ρn(1 + log(l/32)))`, `n ≤ 5m`, and
-`(1 + log(v/32))/v` decreases for `v > 32`, with `l ≥ m^(1/8) ≥ 2^30`. -/
-theorem leaf_count {M : ℕ} {C : Finset ℕ} (hm : (2 : ℝ) ^ 240 ≤ Real.sqrt M)
-    (hn : (C.card : ℝ) ≤ 5 * Real.sqrt M) :
-    ((leaves C (level8 (Real.sqrt M))).card : ℝ) ≤ Real.exp (recordLog (Real.sqrt M)) := by
   sorry
 
 /-! ## Lemmas 4–7: the inputs of `few_outsiders` -/
