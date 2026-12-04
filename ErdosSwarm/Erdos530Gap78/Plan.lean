@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos530Gap78.Data
+import ErdosSwarm.Erdos530Gap78.Charging
 import ErdosSwarm.Erdos530Gap103.Main
 import ErdosSwarm.Erdos530Gap78.Host
 import ErdosSwarm.Erdos530Gap78.Rounding
@@ -17,9 +18,8 @@ exponential moment of `upper-threshold/NOTES.md` §5 (Lemma 2), the statement of
 claimed task t-74d6da052f, instead of the martingale Lemma 4; see `PLAN.md` for the check
 that the `77/78` row closes with it.
 
-**Nothing here is an unconditional result.** Every declaration whose proof is `sorry` is an
-outstanding proof task, listed with its brief, source and estimate in `PLAN.md`. The
-library root does not import this file (the axiom check rejects `sorry`).
+The library root imports the modules containing the completed proofs.
+Each remaining `sorry` marks a proof task listed in `PLAN.md`.
 
 * Stage 1 (`K = 7` cover): `score`, `second_occurrence`, `missing_energy`, `rounding`,
   `grid_lower`, `seed_lower`, then `few_outsiders_of_inputs`, `cover_7_of_inputs`. With
@@ -44,25 +44,7 @@ noncomputable section
 
 set_option exponentiation.threshold 1024
 
-/- The constants and definitions of §1 are in `Data.lean`. -/
-
-/- ## Stage 1, lemma 1: charging (§1, equation (1) and the sum before (2)) -/
-
-/-- **Brief A1.** The scores of all incidences of `B × S` are paid by the missing weight
-and the discarded incidences. A repeated distance `|x − a|` occurs exactly twice in `P`,
-at `(x, a)` and its partner `(g_x a, g_x x)`; the two scores add to `W`, since the profile
-differences cancel. Analogue of `Erdos530Gap103.second_occurrence` with no charge term. -/
-theorem second_occurrence {M : ℕ} {S B : Finset ℕ} {P : Finset (ℕ × ℕ)} {g : ℕ → Bool × ℤ}
-    (hS : S ⊆ host M) (hB : B ⊆ host M \ S) (hP : P ⊆ B ×ˢ S)
-    (hD : ∀ p ∈ P, ∀ a ∈ S, ∀ a' ∈ S, ((a : ℤ) - a').natAbs ≠ ((p.1 : ℤ) - p.2).natAbs)
-    (hg : ∀ p ∈ P, ∀ p' ∈ P, p ≠ p' →
-      ((p.1 : ℤ) - p.2).natAbs = ((p'.1 : ℤ) - p'.2).natAbs →
-        (p'.1 : ℤ) = Erdos530Gap103.iso (g p.1) p.2 ∧
-          (p'.2 : ℤ) = Erdos530Gap103.iso (g p.1) p.1) :
-    ∑ x ∈ B, ∑ a ∈ S, score (Erdos530Gap103.coord M x) (Erdos530Gap103.coord M a)
-        (Erdos530Gap103.coord M (Erdos530Gap103.iso (g x) a)) ≤
-      missingWeight M S + kernel 0 * ((B ×ˢ S) \ P).card := by
-  sorry
+/- The definitions and the charging inequality (A1) are in `Data.lean` and `Charging.lean`. -/
 
 /- ## Stage 1, lemma 2: the missing energy (§1, the display before (2)) -/
 

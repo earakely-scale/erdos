@@ -9,10 +9,11 @@ theorem visible_gap_78 :
 
 `Erdos530FC.ell` is the Formal Conjectures `ℓ` used by `visible_gap_103`.
 
+`Charging.lean` proves the charging inequality A1 (`second_occurrence`).
 `Rounding.lean` proves the common-rounding lemma A3a. `Cover.lean` proves A4, the
 outsider bound and the `K = 7` cover conditional on charging, missing energy and the seed
-lower bound. Both modules are exported through `ErdosSwarm`. The remaining `sorry`
-declarations in `Plan.lean` mark open proof tasks.
+lower bound. `Host.lean` deduces the `88/89` bound from that cover. `ErdosSwarm`
+exports these proofs. The remaining `sorry` declarations in `Plan.lean` mark open proof tasks.
 The paper argument appears in
 `experiments/erdos530/upper-smaller-k2/NOTES.md` (Theorems 1–2, row `R = 32`), and it uses
 `upper-new-cover/`, `upper-deletion-constant/` §4 (Theorem 5) and `upper-threshold/` §5
@@ -110,7 +111,7 @@ what must be accepted first.
 
 | Brief | Lemma (`Plan.lean`) | Source | Deps | Estimate |
 |---|---|---|---|---|
-| A1 | `second_occurrence` (l. 94) | note §1 (1), sum before (2) | — | 2 turns (~350 lines; model `Erdos530Gap103/Charging.lean`) |
+| A1 | `second_occurrence` | note §1 (1), sum before (2) | — | Proved in `Charging.lean` |
 | A2 | `missing_energy` (l. 112) | note §1, display before (2) | — | 1 turn (generalise `Erdos530Gap103.missing_energy` over a decreasing even kernel; then instantiate both kernels) |
 | A3a | `rounding` (l. 150) | note §2 ¶1–3 | — | 2–3 turns (energy part reuses the 103 common-rounding identity once generalised over the kernel; the score part is new: floor/ceiling bound `q|y−a| ≥ r−2`, monotone profile) |
 | A3b | `grid_lower` (l. 165) | note §2 (3), `check.py` | — | **the risk**: see "Certificate" below; 4–8 turns split A3b-0…A3b-4 |
@@ -206,9 +207,8 @@ statement (copied from `Plan.lean`, closed by an `example` through `import Erdos
 proved in a new file imported from `ErdosSwarm.lean`, with `scripts/check.sh` passing, no
 `sorry`/`native_decide`, and nothing in `Results.lean`.
 
-1. **A1** `second_occurrence`: new file `Erdos530Gap78/Charging.lean`. It defines
-   `kernel`, `profile`, `psi`, `score`, `missingWeight` (move them from `Plan.lean` into
-   `Erdos530Gap78/Data.lean` first, unchanged).
+1. **A1** `Erdos530Gap78/Charging.lean` proves `second_occurrence`. The shared definitions
+   of `kernel`, `profile`, `psi`, `score` and `missingWeight` are in `Erdos530Gap78/Data.lean`.
 2. **A2** `missing_energy` for the new kernel. *Starter-friendly* if split as A2a
    (generalise the 103 proof over a decreasing even kernel with knots on the mesh) and A2b
    (instantiate).
