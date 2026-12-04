@@ -6,6 +6,8 @@ Theorem A gives an $N$-point subset of $[2N]$ with largest Sidon subset strictly
 
 At $m=2^{256}$ the smaller deletion rate lies between $1.40947$ and $1.40948$ in units of $10^{-9}$, above the normalized count bound of $1.4012$ in those units. The paper checker encloses both rates and the limiting root with rational arithmetic. I wrote the coupled-shift note and assembled v4. The independent audit of the source note covered every center/overlap pair at $R=32$ and sampled $R=100$. The primary checker exhausts both rows. The $88/89$ Lean declaration still takes the covering theorem as a hypothesis. [Arithmetic](check.py) · [Independent audit](../upper-smaller-k3/VERIFY.md) · [Exhaustive checker](../upper-smaller-k3/check.py)
 
+The finite $77/78$ proof now gives the partner-map identities that make the profile differences cancel, and the PDF preserves the spaces in `import ErdosSwarm` and `python3 -B`.
+
 The accepted v3 for the manuscript comparison is commit `331a140`. Its referee report follows with the original section and equation numbers. [Accepted v3 source](https://github.com/earakely-scale/erdos/blob/331a14097c9f7e2c57f923088d4543cd7da29743/experiments/erdos530/paper/gap.tex)
 
 ## Version 3 referee report

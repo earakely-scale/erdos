@@ -1618,9 +1618,11 @@ The three heavy-map parameters \(h\) are \(100,100,1000\).
 All \(Rf_i<10^{-5}\), so in each width test the seed needs no padding.
 Use the kernel \eqref{eq:split-kernel} and the score \eqref{eq:split} in
 the third pass, with \(W_{\rm split}(0)=367/50\).
-The grid lower bound is \(R+.015\). In a repeated pair the partner
-maps exchange the two outsiders, so the two scores add to the single
-weight \(W_{\rm split}(u_a-u_x)\) of their common length.
+The grid lower bound is \(R+.015\). For paired incidences \((x,a)\)
+and \((y,a')\), Lemma~\ref{lem:partners} gives \(g_x(u_a)=u_y\) and
+\(g_y(u_{a'})=u_x\) in the rescaled coordinates. The profile differences
+in \eqref{eq:split} cancel, so the two scores sum to the weight
+\(W_{\rm split}(u_a-u_x)\) of their common length.
 By \eqref{eq:inc-cost} the contradiction becomes
 \(R^2W_{\rm split}(0)(1/m+2b_m)<.015\).
 The first \(N\) with \(M\ge2^{512}\) is \(N_0=\lceil q2^{512}\rceil\).
@@ -1813,7 +1815,7 @@ a Sidon subset of size exactly \(k\). This agrees with the minimum
 in \S1 because every subset of a Sidon set is Sidon.
 At erdos commit
 \href{https://github.com/earakely-scale/erdos/tree/c993bde9a86252fb8e497f721b8eee9203034a23}{\texttt{c993bde}},
-\path{import ErdosSwarm} provides the following theorems. Each concludes
+\verb|import ErdosSwarm| provides the following theorems. Each concludes
 \((\ell(N):\R)<\gamma\sqrt N\) for every natural \(N\) in the
 indicated range.
 \begin{center}
@@ -2771,7 +2773,7 @@ width \((1+124/R)m\) and the initial fingerprint count used at
 
 Build the manuscript with \texttt{latexmk -pdf gap.tex} in its source
 directory. The certificate paths below are relative to \path{experiments/erdos530} in the
-repository. Run each Python file with \path{python3 -B} and assertions
+repository. Run each Python file with \verb|python3 -B| and assertions
 enabled. The grid searches use Python 3.10 or later, NumPy and SciPy.
 For a single numerical thread set \path{OPENBLAS_NUM_THREADS=1}.
 The numerical optimizers propose vectors. Acceptance of a vector uses
