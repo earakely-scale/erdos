@@ -1,0 +1,4 @@
+control 1: a score taken one node too close is caught at (t, y, gap) = (39.110242, 39.406422, -3.85975919132389)
+control 2: cell 820 surplus/(2s) is 0.087542 at s=38.49 and -0.063130 at s=38.3
+verify_negative_control: both controls behave as expected
+exit=0

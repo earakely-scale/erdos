@@ -1,0 +1,10 @@
+Counting lemma: coin-averaged collisions <= |B|(|B|-1) on 51833 (seed, B, cut) cases
+Endpoint: H(q0) at s=23/2 is 34347097/34564860 < 1; threshold 5970/(99(10-sqrt 23)) in (11.587444, 11.587467)
+R=100: delta=1003/62500, u=98395199/100000000, saving 1/511 holds at N>=2^362 (largest saving of the form 1/n from this row: 1/511); e_m+z<= 2.826518e-05 < 3.0e-05; B_m+P_m/m <= 2.983909e-10 < 3.90e-10; float values at m0: e_m=8.0390e-06, B_m=1.4966e-12, P_m/m=2.8785e-10
+R=135: delta=20081/1982000, u=98095949009/99100000000, saving 1/428 holds at N>=2^362 (largest saving of the form 1/n from this row: 1/428); e_m+z<= 2.826518e-05 < 3.0e-05; B_m+P_m/m <= 2.983909e-10 < 3.90e-10; float values at m0: e_m=8.0390e-06, B_m=1.6541e-12, P_m/m=2.8785e-10
+R=100: s=3849/100, K=75/2, L=4735/4, W(0)=39795/4, g*=143.407639, nodes=3002, cells=1501: ALL PASS (6); least surplus/(2s) = 0.087542 (floor 87/1000) at cell 820 [155s]
+R=100: minorant <= s*Z_t(y) at 4000 random rational (t,y), never violated; 2991 samples have a positive ordinate, 2726 of them within 1% of the true value, least relative gap 3.08e-12
+R=135: s=3689/100, K=359/10, L=106811/100, W(0)=849691/100, g*=132.439552, nodes=3782, cells=1891: ALL PASS (6); least surplus/(2s) = 0.175522 (floor 175/1000) at cell 0 [215s]
+R=135: minorant <= s*Z_t(y) at 4000 random rational (t,y), never violated; 2713 samples have a positive ordinate, 2422 of them within 1% of the true value, least relative gap 2.99e-12
+verify_independent: all checks passed for rows [100, 135]
+exit=0
