@@ -190,18 +190,24 @@ theorem sylvester_isBigO :
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hn, one_mul, abs_le]
   constructor <;> nlinarith
 
+/-- Sylvester's eventual error bound `|f₃(n) - n²/6| ≤ C n` implies the three-point-line
+lower bound since `C n ≤ ε n²` for `n ≥ C / ε`. -/
+theorem three_lower_of_sylvester (h : type_of% @Erdos588.erdos_588.variants.sylvester) :
+    type_of% @Erdos588.erdos_588.variants.three_lower := by
+  obtain ⟨C, hC⟩ := h.bound
+  intro ε hε
+  have hlarge : ∀ᶠ n : ℕ in Filter.atTop, C / ε ≤ (n : ℝ) :=
+    tendsto_natCast_atTop_atTop.eventually_ge_atTop _
+  filter_upwards [hC, hlarge] with n herror hn
+  rw [Real.norm_natCast, Real.norm_eq_abs] at herror
+  have hscale : C * n ≤ ((n : ℝ) * ε) * n :=
+    mul_le_mul_of_nonneg_right ((div_le_iff₀ hε).mp hn) (Nat.cast_nonneg n)
+  linarith only [(abs_le.mp herror).1, hscale]
+
 /-- `f₃(n) ≥ (1/6 - ε) n²` eventually, for every `ε > 0`. -/
 theorem three_lower_eventually :
     ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in Filter.atTop,
-      (1 / 6 - ε) * (n : ℝ) ^ 2 ≤ (_root_.Erdos588.numLinesWithPointsMax 3 n : ℝ) := by
-  intro ε hε
-  filter_upwards [Filter.eventually_ge_atTop ⌈1 / (2 * ε)⌉₊] with n hn
-  have hlo : ((n ^ 2 : ℕ) : ℝ) ≤ ((6 * _root_.Erdos588.numLinesWithPointsMax 3 n + 3 * n : ℕ) : ℝ) :=
-    by exact_mod_cast sq_le_six_mul_numLinesWithPointsMax_three_add n
-  push_cast at hlo
-  have hn' : 1 / (2 * ε) ≤ (n : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hn)
-  rw [div_le_iff₀ (by positivity)] at hn'
-  have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  nlinarith [mul_nonneg hn0 hn0]
+      (1 / 6 - ε) * (n : ℝ) ^ 2 ≤ (_root_.Erdos588.numLinesWithPointsMax 3 n : ℝ) :=
+  three_lower_of_sylvester sylvester_isBigO
 
 end ErdosSwarm.Erdos588
