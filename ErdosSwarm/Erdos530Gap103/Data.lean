@@ -14,6 +14,23 @@ open Finset
 
 noncomputable section
 
+/-- The covering deficit `τ = 1/R`, `R = 32`. -/
+def tau : ℝ := 1 / 32
+
+/-- The margin `g` of §5, row `R = 32`, `N ≥ 2^720`. -/
+def gap : ℝ := 13 / 10 ^ 6
+
+/-- The tail parameter `z₀` of §5. -/
+def tail : ℝ := 12 / 10 ^ 6
+
+/-- The reserve in the entropy estimate of §5. -/
+def reserve : ℝ := 1 / 10 ^ 14
+
+/-- The logarithmic bound on the number of recorded sets in one initial container
+of size at most `5 m`, from §1. -/
+def recordLog (m : ℝ) : ℝ :=
+  160 * m ^ (7 / 8 : ℝ) * (1 + Real.log m / 8 - Real.log 32)
+
 /-- The kernel `W` of §4 (`q = 24`, `H = 7`, `β = 8/25`): a tent of width `7` and area
 `17/25` plus a tent of width `1/24` and area `8/25`. Even, nonnegative, decreasing on the
 positive axis, supported in `[-7, 7]`, of integral one. -/

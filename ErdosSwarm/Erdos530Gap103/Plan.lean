@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap428.Main
 import ErdosSwarm.Erdos530Gap103.Charging
+import ErdosSwarm.Erdos530Gap103.Parameters
 import Batteries.Tactic.OpenPrivate
 
 /-!
@@ -9,10 +10,10 @@ Target: `visible_gap_103 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (102/103)·√N`.
 
 Source: the `1/32` row of `experiments/erdos530/upper-new-cover/NOTES.md` (paper proof with
 exact certificates, verified twice). **Nothing here is an unconditional result.** Of the
-eight numbered declarations, seven are admitted here (`sorry`); they are the outstanding
-proof tasks. Lemma 6, `missing_energy`, is proved in `Charging.lean` and imported. The
-library root does not import this file. What Lean checks in this file is the implication
-from those eight statements to the target, in three steps with no admission of their own:
+eight numbered declarations, six are admitted here (`sorry`). The plan imports the proofs
+of lemma 6 (`missing_energy`) and lemma 8 (`entropy_and_error_103`).
+The library root does not import this file. Lean checks the implication from the eight
+statements to the target in three steps with no admission of their own:
 
 * `few_outsiders_of_inputs`: lemmas 4–7 give the outsider bound of §§2–4;
 * `cover_35_4_of_inputs`: with lemmas 1–3 this gives Theorem 1 of the note at `τ = 1/32`,
@@ -39,8 +40,6 @@ count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 
 
 ## The eight lemmas and their target files (all in `ErdosSwarm/Erdos530Gap103/`)
 
-Admitted, except 6 (proved in `Charging.lean`).
-
 1. `exceptional_card_32` (`InitialRow.lean`): the fixed `R = 32` row, `s = 62`, of
    `upper-large-deficit`. The accepted `covering96` stops at `τ ≤ 1/100`.
 2. `leaf_census` (`Census.lean`): edges and edge-free additive quadruples of a terminal
@@ -50,12 +49,11 @@ Admitted, except 6 (proved in `Charging.lean`).
    reflection.
 5. `second_occurrence` and 6. `missing_energy` (`Charging.lean`): §3.
 7. `seed_lower` (`SeedLower.lean`): §4, the rounding and the `K = 35/4` grid certificate.
-8. `entropy_and_error_103` (`Parameters.lean`): §5 at `m₀ = 2^360`.
+8. `entropy_and_error_103` proves the estimates of §5 at `m₀ = 2^360` in `Parameters.lean`.
 
-The definitions shared by these files (`tau` … `missingWeight`) move to `Data.lean` with the
-lemmas that need them (`kernel`, `coord` and `missingWeight` are there now); the three
-compositions then move to `Assembly.lean` and the final theorem to `Main.lean`, as for
-`Erdos530Gap428`.
+As the inputs are proved, their shared definitions move to `Data.lean`. The three
+compositions then move to `Assembly.lean` and the final theorem to `Main.lean`,
+as for `Erdos530Gap428`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap103
@@ -68,15 +66,8 @@ set_option exponentiation.threshold 1024
 
 /-! ## Constants -/
 
-/-- The covering deficit `τ = 1/R`, `R = 32`. -/
-def tau : ℝ := 1 / 32
 /-- The covering coefficient of Theorem 1 of the note. -/
 def K : ℝ := 35 / 4
-/-- The margin `g` of §5, row `R = 32`, `N ≥ 2^720`. -/
-def gap : ℝ := 13 / 10 ^ 6
-/-- The tail parameter `z₀` of §5. -/
-def tail : ℝ := 12 / 10 ^ 6
-def reserve : ℝ := 1 / 10 ^ 14
 def eta : ℝ := 1 / 10 ^ 9
 /-- `δ = (τ + g)/(1 − Kτ)`. -/
 def delta : unitInterval := ⟨20842 / 484375, by constructor <;> norm_num⟩
@@ -85,11 +76,6 @@ def host103 (N : ℕ) : ℕ := ⌊(N : ℝ) / keep⌋₊
 
 /-- The refinement level `L = ⌈m^(1/8)⌉` of §1 (the accepted `level` is `⌈m^(1/4)⌉`). -/
 def level8 (m : ℝ) : ℕ := ⌈m ^ (1 / 8 : ℝ)⌉₊
-
-/-- §1: the logarithm of the number of recorded sets `F` inside one initial container of
-size at most `A₀ m`, `A₀ = 5`: `32 A₀ m^(7/8) (1 + (log m)/8 − log 32)`. -/
-def recordLog (m : ℝ) : ℝ :=
-  160 * m ^ (7 / 8 : ℝ) * (1 + Real.log m / 8 - Real.log 32)
 
 /-! ## Definitions for the cover -/
 
@@ -830,20 +816,6 @@ theorem cover_35_4_of_inputs (inputs : CoverInputs) {M : ℕ}
       ⟨_, mem_image.mpr ⟨S, mem_filter.mpr ⟨mem_powerset.mpr hSC, hsid⟩, rfl⟩, rfl⟩⟩,
       h2.trans (filter_subset _ _), h3⟩, h1⟩
 
-/-- 8. `Parameters.lean`. §5 at `m₀ = 2^360`: the endpoint error with the tail is below the
-margin, and the three entropies fit under the Hoeffding exponent with the reserve to spare.
-Follow `Erdos530Gap428.entropy_and_error`: with `u = m^(1/8) ≥ 2^45`,
-`e_m = 52/u + 64/u²`; `coverLog/m ≤ 4q·log m + 2 log m/m` with
-`(4 q log m)³ = 64·3240000·32·2·(log m)⁴/m`; `refinementLog/m = 96 log m/u²`; and
-`recordLog/m = 160 (1 + (log m)/8 − log 32)/u`, which decreases for `u > 32` and at `2^360`
-is at most `160·(1 + 40·(7/10))/2^45 < 1.32·10⁻¹⁰ < z₀² − 10⁻¹⁴ = 1.4399·10⁻¹⁰`
-(use `1/2 ≤ log 2 ≤ 7/10`; this is the only tight comparison). -/
-theorem entropy_and_error_103 {M : ℕ} (hm : (2 : ℝ) ^ 360 ≤ Real.sqrt M) :
-    intervalError (Real.sqrt M) + tail < gap ∧
-      coverLog M tau + recordLog (Real.sqrt M) + refinementLog (Real.sqrt M) <
-        (tail ^ 2 - reserve) * Real.sqrt M := by
-  sorry
-
 /-! ## The host calculation (no admission of its own) -/
 
 /-- The eight inputs: the seven of the cover and the parameter estimate. -/
@@ -999,7 +971,7 @@ theorem visible_gap_103_of_inputs (inputs : Inputs) (N : ℕ) (hN : 2 ^ 720 ≤ 
   obtain ⟨B, _, hB, h⟩ := trim_survivors sdiff_subset hn hM hbad hc.le
   exact ell_lt_of_host hB h
 
-/-- Target for `Main.lean` once the eight admitted declarations of this file have proofs. -/
+/-- Target for `Main.lean` once the remaining inputs have proofs. -/
 theorem visible_gap_103 :
     ∀ N : ℕ, 2 ^ 720 ≤ N → (Erdos530FC.ell N : ℝ) < (102 / 103) * Real.sqrt N :=
   visible_gap_103_of_inputs {
