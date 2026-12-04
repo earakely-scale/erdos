@@ -9,7 +9,7 @@ $$
  s(A)\ge (c_0+\kappa_K)\sqrt N .
 $$
 
-One choice is $\kappa_K=C^3 T(1/C^2)/12$, where $C=\lceil 1+K+K^2\rceil$ and $T$ is the triangle removal bound specified below. The threshold in $N$ is uniform over $A$. A much larger numerical bound holds for $|A+A|<(5N-3)/2$. Every sufficiently large set in that range has $s(A)\ge(4/5)\sqrt N$.
+One choice is $\kappa_K=C^3 T(1/C^2)/12$, where $C=\lceil 1+K+K^2\rceil$ and $T$ is the triangle removal bound specified below. The threshold in $N$ is uniform over $A$. A much larger numerical bound holds for $|A+A|<(5N-3)/2$. Every sufficiently large set in that range has $s(A)\ge(4/5)\sqrt N$. On the wider range $|A+A|\le 3N-4$, Proposition 4′ gives $s(A)\ge(1/\sqrt2-o(1))\sqrt N$.
 
 The same method gives a fixed gain for every family with positive lower bound on its normalized additive energy, even when its doubling is unbounded. These are paper proofs. The exact computations at the end check the finite counts and constants. Park's $(c_0-o(1))\sqrt N$ bound applies to every input. The gain here depends on the family. [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
 
@@ -98,7 +98,7 @@ At most $\alpha N^3$ quadruples have $s\notin S$, since the sum of squared multi
 
 Writing $r_{A+A}(s)$ for the number of ordered representations of $s$, one has $N+2P(A)=\sum_{q\in A}r_{A+A}(2q)\le\sqrt{NE(A)}$ by Cauchy–Schwarz, because $q\mapsto2q$ is injective. Thus a sequence with $E(A)=o(N^3)$ has $P(A)=o(N^2)$, and the converse follows from Theorem 3 along subsequences. Any sequence approaching Park's coefficient must lie in this sparse-energy regime.
 
-## 4. A numerical bound for doubling below five halves
+## 4. Short integer models
 
 **Proposition 4.** Suppose $N\ge2$ and $s_2=|A+A|<(5N-3)/2$. There is an integer model of $A$ in $[0,s_2-N]$. For any prime $q$ with $q(q-1)\ge s_2-N+1$, one has $s(A)\ge N/q$.
 
@@ -107,6 +107,65 @@ Writing $r_{A+A}(s)$ for the number of ordered representations of $s$, one has $
 For each $h=u-v\in D-D$, the translates $u+D,v+D\subset D+D$ meet in more than $d/2$ points. Equivalently, $|D\cap(D+h)|>d/2$. For $h,k\in D-D$, the two sets $D\cap(D+h)$ and $D\cap(D-k)$ therefore intersect. This gives $h+k\in D-D$. Hence $D-D$ is a subgroup and equals the whole group, since it contains $D$. Summing the intersection counts over $h$ gives $d^2>Ld/2$. Thus $D$ and $y-D$ intersect for every residue $y$, giving $D+D=\mathbb Z/L\mathbb Z$. Now $L=|D+D|\le s_2-N$.
 
 Reduction modulo $q(q-1)\ge L+1$ is injective on the integer model. Averaging translates of the cyclic Sidon set in §1 gives at least $N(q-1)/(q(q-1))=N/q$ points. This proves the finite claim. Choose the least such prime for the upper bound $s_2-N+1$. For fixed $2\le K<5/2$ and $s_2\le KN$, the prime number theorem gives $s(A)\ge(1/\sqrt{K-1}-o(1))\sqrt N$, uniformly. Throughout the finite range $s_2<(5N-3)/2$ the limiting lower coefficient is at least $\sqrt{2/3}>4/5$. This proves the numerical claim in Theorem 1.
+
+**Proposition 4′ (the Freiman $3k-4$ range).** Suppose $N\ge2$ and $s_2=|A+A|\le 3N-4$. Every integer model of $A$ normalized to minimum zero and gcd one has maximum at most $s_2-N$. Consequently $s(A)\ge N/q$ for every prime $q$ with $q(q-1)\ge s_2-N+1$. For each fixed $2\le K<3$, uniformly over $s_2\le KN$,
+
+$$
+ s(A)\ge\left(\frac{1}{\sqrt{K-1}}-o_K(1)\right)\sqrt N .
+$$
+
+*Proof.* Take a normalized integer model $B$ as in §1 and Proposition 4, so $|B+B|=s_2$. Write $L=\max B$, $G=\mathbb Z/L\mathbb Z$, $D=B\bmod L$ and $S=D+D$. The bound on its diameter follows from the integer inequality
+
+$$
+ |B+B|\ \ge\ \min\{N+L,\,3N-3\}. \tag{4}
+$$
+
+There are $d=N-1$ residues in $D$. Each residue in $S$ has at least one lift in $B+B$. Above $D$ there are at least $N$ **additional** lifts, as counted in Proposition 4 using $0$ and $L$. Thus if $S=G$ we have $|B+B|\ge L+N$.
+
+Suppose $S\ne G$. Let $H=\{g\in G:S+g=S\}$, $h=|H|$, and let $X$ be the image of $D$ in $G/H$. Write $r=|X|$ and $t=rh-d$, the total number of holes in the $r$ occupied cosets. The cyclic lemma proved below gives $|X+X|\ge 2r-1$. Since $0\in X$ and the gcd normalization makes $X$ generate $G/H$, some $c\in(X+X)\setminus X$ exists. Indeed, $X+X=X$ would make $X$ a subgroup and hence the whole quotient, forcing $S=G$ because $S$ is a union of $H$-cosets.
+
+Choose $i,j\in X$ with $i+j=c$. The integer elements of $B$ above $i$ and $j$ form sets $U,V$ of size at least $h-t$ each. Their ordinary sums all lie above $c$, and at least $|U|+|V|-1\ge2h-2t-1$ are distinct. For this elementary sum bound, list the elements in increasing order and use $u_1+v_1<\cdots<u_{|U|}+v_1<\cdots<u_{|U|}+v_{|V|}$. Every other $y\in X+X$ contributes all $h$ residues of its $H$-coset. Since $c\notin X$, the $N$ additional lifts above $D$ also lie in these other cosets. Altogether,
+
+$$
+ |B+B|\ge N+(|X+X|-1)h+(2h-2t-1)
+      \ge N+2(rh-t)-1=3N-3 .
+$$
+
+This proves (4). If $s_2\le3N-4$, it gives $L\le s_2-N$. The cyclic Sidon translate from Proposition 4 now gives the finite $N/q$ bound. For fixed $2\le K<3$ and large $N$, $KN\le3N-4$. The least prime $q$ with $q(q-1)\ge(K-1)N+1$ satisfies $q\sim\sqrt{(K-1)N}$ by the prime number theorem. This choice works for every input with $s_2\le KN$. Taking $q(q-1)\ge2N-3$ in the same way gives the uniform coefficient $1/\sqrt2-o(1)$ throughout $s_2\le3N-4$. For fixed $K<2$ the hypothesis is eventually empty since $s_2\ge2N-1$.
+
+The strict overlap used in Proposition 4 can fail inside this wider range. For $B=\{0,1,2,3,4,8\}$ one has $s_2=14=3N-4$ and $D=\{0,1,2,3,4\}\bmod 8$. The overlap $D\cap(D+4)=\{0,4\}$ has size $2<d/2$.
+
+**Sharpness.** At $3N-3$ even the existence of an alternative short model can fail. Take $B=\{0,1,2,4,8\}$. Its twelve sums are $0,1,2,3,4,5,6,8,9,10,12,16$, so $s_2=3N-3$ and $s_2-N=7$. For any injective integer map $f$ preserving pair-sum equalities, $x+x=0+2x$ for $x=1,2,4$ forces $f(8)-f(0)=8(f(1)-f(0))$. Its absolute value is at least eight.
+
+### The cyclic counting lemma
+
+For a nonempty set $B$ in a finite cyclic group $G$, let $H$ be the stabilizer of $B+B$. If $B$ meets $r$ cosets of $H$, then $|B+B|\ge(2r-1)|H|$. This is the equal-summand case of Kneser's addition theorem.
+
+*Proof.* It suffices to show $|B+B|\ge 2|B|-1$ when $B+B$ has trivial stabilizer. Indeed, the image of $B+B$ in $G/H$ has trivial stabilizer, since any period there lifts to a period of $B+B$. We prove this case by induction on $|G|$. It holds for $|G|=1$. Suppose $|G|>1$ and $S=B+B$ has trivial stabilizer but $|S|\le2|B|-2$. Then $S\ne G$.
+
+For nonempty $T$ with $T+B\ne G$, write $\delta(T)=|T+B|-|T|$. Minimize $\delta(T)$, then $|T|$, and translate a minimizer $F$ to contain zero. Put $\kappa=\delta(F)$ and $f=|F|$. The set $E=-(G\setminus(F+B))$ is nonempty and $E+B$ is disjoint from $-F$, so $\delta(E)\le\kappa$. By minimality $\delta(E)=\kappa$ and $f\le|E|$, giving $2f+\kappa\le|G|$.
+
+If $I=F\cap(F+g)$ is nonempty, then $|I+B|\ge|I|+\kappa$ since $I+B\subseteq F+B$. For $U=F\cup(F+g)$ this gives $|U+B|\le2(f+\kappa)-(|I|+\kappa)<|G|$. Both $I,U$ are therefore eligible for the minimum. Inclusion-exclusion and $I+B\subseteq(F+B)\cap(F+g+B)$ give $\delta(I)+\delta(U)\le2\kappa$. Hence $I$ also attains the minimum and $|I|\ge f$. Thus any two intersecting translates of $F$ coincide. In particular $F+g=F$ for $g\in F$, since $0\in F$. This makes $F$ a subgroup $J$.
+
+Write $h=|J|$, $X=B\bmod J$, $r=|X|$, $Y=X+X$. For $i\in X$ let $t_i$ count the holes of $B$ in coset $i$. Since $B$ itself was eligible for the minimum,
+
+$$
+ (r-1)h=\kappa\le |S|-|B|\le |B|-2,\qquad
+ t=\sum_i t_i=rh-|B|\le h-2 .
+$$
+
+In particular $2\le h<|G|$. The two slices above $i,j$ fill their whole sum coset whenever $(h-t_i)+(h-t_j)>h$, by pigeonholing inside $J$. This holds for every $i\ne j$. Among equal pairs only one $(b,b)$ can fail the test, since $2t_b\ge h$ at two indices would give $t\ge h$.
+
+In both quotient cases $|Y|\ge2r-1$. If $Y\ne G/J$, apply $\delta(B+J)\ge\kappa$ to get $(|Y|-r)h\ge(r-1)h$. If $Y=G/J$ and $|Y|\le2r-2$, every $y\in Y$ has at least $2r-|Y|\ge2$ choices of first summand in $X\cap(y-X)$. At least one of these pairs fills the sum coset, giving $S=G$, a contradiction.
+
+If all cosets above $Y$ were full in $S$, then $J$ would stabilize $S$. Thus one is partial. It must be $2b$, with $(b,b)$ its only representation in $X^2$. Its slice is a translate of $B'+B'$ where $B'\subseteq J$ is the translated $b$-slice of $B$. Every period of $B'+B'$ in $J$ stabilizes $S$, since every other $J$-coset is full or empty. Induction in $J$ now gives $|B'+B'|\ge2(h-t_b)-1$. Counting all the slices gives
+
+$$
+ |S|\ge (2r-2)h+2(h-t_b)-1
+       \ge 2(rh-t)-1=2|B|-1 ,
+$$
+
+the required contradiction.
 
 ## 5. What remains for large doubling
 
@@ -148,4 +207,6 @@ python3 -B experiments/erdos530/lower-small-doubling/check.py
 
 The checker evaluates 1,020 exact occupancy integrals on all nonempty subsets of eight sites, using the accepted rational quadrature. It counts triangles in 510 graphs on those inputs and checks the short-model bound on all 92 inputs satisfying its hypothesis. It checks the energy, diameter generators and binary map of Example 5 for $1\le h\le4$. For $K=2,9/4,5/2,4,10$ it prints the exact initial value, iteration count and rational prefactor of the removal bound. In a separate $116$-point affine copy of an interval with holes it checks every cyclic translate, giving mean $116/13$ and a verified Sidon subset of size $12$.
 
-The literature comparison used the offline Park and Bailleul–Riblet papers for the lower bounds and cyclic extraction. Phal and Gemini's interval percolation result gives an upper bound below one on the same normalized scale. A broader literature and priority check was unavailable. [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
+For (4) the checker runs through all 523,709 normalized integer sets with maximum at most 19. Of these, 76,439 satisfy $s_2\le3N-4$, including 68,861 outside Proposition 4. At $3N-3$ it checks all 6,720 injections of the five-point sharpness example into $[0,7]$. On affine copies of $\{0,\ldots,N-2,2N-4\}$, where $s_2=3N-4$, it checks every cyclic translate. For $N=11$, $q=5$ it finds mean $11/5$ and a Sidon witness of size four. For $N=61$, $q=13$ it finds mean $61/13$ and a witness of size eight.
+
+The literature comparison used the offline Park and Bailleul–Riblet papers for the lower bounds and cyclic extraction. Bailleul and Riblet's source bibliography lists G. A. Freiman, “The addition of finite sets” (1959), pp. 202–213, under the $3k-4$ entry. Freiman's original paper and a broader priority search were unavailable offline. Proposition 4′ includes proofs of (4) and of the cyclic counting lemma. Its asymptotic uses the prime number theorem. Phal and Gemini's interval percolation result gives an upper bound below one on the same normalized scale. [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)

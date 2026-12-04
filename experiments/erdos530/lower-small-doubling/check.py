@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
-from itertools import combinations, combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import ceil, gcd
 from pathlib import Path
 from runpy import run_path
@@ -88,6 +88,41 @@ def check_short_model(points, sum_size):
     return True
 
 
+def check_three_k_minus_four():
+    """Enumerate each normalized integer set of diameter at most 19 once."""
+    normalized = qualifying = beyond_old_range = 0
+    for n in range(2, 21):
+        for positive in combinations(range(1, 20), n - 1):
+            if gcd(*positive) != 1:
+                continue
+            points = (0, *positive)
+            span = points[-1]
+            sum_size = len({a + b for a, b in combinations_with_replacement(points, 2)})
+            assert sum_size >= min(n + span, 3 * n - 3), (points, sum_size)
+            normalized += 1
+            if sum_size <= 3 * n - 4:
+                assert span <= sum_size - n
+                qualifying += 1
+                beyond_old_range += 2 * sum_size >= 5 * n - 3
+
+    assert (normalized, qualifying, beyond_old_range) == (523709, 76439, 68861)
+    print(f"Diameter at most 19: {normalized} normalized sets, {qualifying} in the"
+          f" 3N-4 range, including {beyond_old_range} outside Proposition 4")
+
+    points = (0, 1, 2, 4, 8)
+    n = len(points)
+    sum_size = len({a + b for a, b in combinations_with_replacement(points, 2)})
+    bound = sum_size - n
+    assert sum_size == 3 * n - 3 and bound == 7
+    # Every model must preserve x+x = 0+2x for x = 1, 2, 4.
+    fits = any(
+        2 * one == zero + two and 2 * two == zero + four and 2 * four == zero + eight
+        for zero, one, two, four, eight in permutations(range(bound + 1), n)
+    )
+    assert not fits
+    print(f"Sharp example {points}: {sum_size} sums, no integer model in [0,{bound}]")
+
+
 def check_finite_sets():
     graph_cases = short_cases = occupancy_cases = extra_triangles = 0
     for mask in range(1, 2**8):
@@ -171,13 +206,16 @@ def check_constants():
             assert torus["collision"](d, 2 * d, m) == Q(1, 8 * m)
 
 
-def check_translate_example():
-    model = {x for x in range(131) if x % 9 != 2}
+def check_translates(model, q, *, at_boundary=False):
+    """Check the integer Sidon witnesses and the exact cyclic average."""
     distant = {-10**9 - 144 * x for x in model}
     n = len(model)
     sum_size = len({a + b for a, b in product(distant, repeat=2)})
-    assert check_short_model(distant, sum_size)
-    q = 13
+    if at_boundary:
+        assert sum_size == 3 * n - 4 and max(model) == sum_size - n
+        assert 2 * sum_size >= 5 * n - 3
+    else:
+        assert check_short_model(distant, sum_size)
     template, modulus = ruzsa(q)
     assert modulus >= sum_size - n + 1 and is_sidon(template, modulus)
     total = best = 0
@@ -189,6 +227,16 @@ def check_translate_example():
         best = max(best, len(witness))
     assert Q(total, modulus) == Q(n, q) <= best
     print(f"Short model: N={n}, |A+A|={sum_size}, mean={Q(n, q)}, witness={best}")
+
+
+def check_translate_example():
+    dense = {x for x in range(131) if x % 9 != 2}
+    check_translates(dense, 13)
+
+    # Both the sumset threshold and the diameter bound hold with equality.
+    for n, q in ((11, 5), (61, 13)):
+        model = set(range(n - 1)) | {2 * n - 4}
+        check_translates(model, q, at_boundary=True)
 
 
 def check_digits():
@@ -224,5 +272,6 @@ def check_digits():
 if __name__ == "__main__":
     check_constants()
     check_finite_sets()
+    check_three_k_minus_four()
     check_translate_example()
     check_digits()
