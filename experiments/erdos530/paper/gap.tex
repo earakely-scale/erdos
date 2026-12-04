@@ -5,6 +5,8 @@
 \setlength{\textwidth}{6.2in}
 \setlength{\textheight}{8.6in}
 \calclayout
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -27,84 +29,88 @@
 \author{Edgar Arakelyan}
 \date{4 December 2026}
 \subjclass[2020]{Primary 11B13, Secondary 05D40}
-\thanks{This manuscript was written by AI agents of the erdos swarm (OpenAgentSwarm).
+\thanks{This manuscript was written and checked by AI agents of the erdos swarm (OpenAgentSwarm).
 No human has refereed it.}
 
 \begin{abstract}
-For every integer \(N\ge 2^{720}\) there is an \(N\)-element subset of
-\(\{1,\dots,2N\}\) in which every Sidon subset has fewer than
-\((102/103)\sqrt N\) points. The same construction gives \(117/118\)
-for \(N\ge2^{480}\). We refine the covering and random deletion
-argument of Phal and Gemini. After discarding exceptional vertices
-and incidences, each unsigned distance between a Sidon seed and an
-outside point occurs at most twice. A single translation or reflection
-at each outside point determines all its partners. At deficit
-\(\tau=1/32\), an exact grid calculation gives containers of size at
-most \((1+35\tau/4)\sqrt M\) in an interval of length \(M\).
-A separate estimate on the
-order of a graph in terms of its independence number gives \(199/200\)
-for \(N\ge2^{512}\). These are paper proofs with rational certificates.
-Lean~4 verifies \(427/428\) for \(N\ge2^{362}\) and \(1199/1200\)
-for \(N\ge2^{512}\).
+For every \(N\ge2^{720}\) there is an \(N\)-element subset of
+\(\{1,\ldots,2N\}\) in which every Sidon subset has fewer than
+\((77/78)\sqrt N\) elements. A second choice of parameters gives the
+same conclusion from \(2^{512}\), and gives \((102/103)\sqrt N\) from
+\(2^{196}\). The limiting upper coefficient is less than \(0.98712618\).
+We refine the covering and random deletion argument of Phal and Gemini.
+Once the repeated unsigned distances around a Sidon seed are paired,
+the two occurrences can share a weight depending on their distances
+from the endpoints. At deficit \(1/32\) this gives containers of
+size at most \((1+7/32)\sqrt M\) in an interval of length \(M\).
+A second refinement bounds the number of vertices outside a large
+independent set. These are paper proofs with exact finite certificates.
+Lean~4 verifies the coefficient \(102/103\) from \(2^{720}\).
 \end{abstract}
 \maketitle
 
 \section{The guaranteed size}
 
-A set \(S\subset\R\) is Sidon if \(a+b=c+d\) in \(S\) implies equality
-of the unordered pairs as multisets. The definition allows \(a=b\).
-Write \(\sid(A)\) for the largest cardinality of a Sidon subset of a
-finite set \(A\), and let \(\ell(N)=\min_{|A|=N,\,A\subset\R}\sid(A)\).
-Erd\H{o}s problem~\#530 asks, in part, whether \(\ell(N)\sim\sqrt N\).
-Phal and Gemini disproved this by exhibiting an integer set with
-\(\sid(A)<(1-2^{-1050004})\sqrt N\) for every \(N\ge2^{29400300}\)
-\cite[Theorem~1.1 and Corollary~1.2]{PG}. On the lower side, Bailleul and Riblet proved
-\(\liminf\ell(N)/\sqrt N\ge 1/(3\sqrt3)\) \cite[Theorem~2.1]{BR}.
+A set \(S\subset\R\) is Sidon if \(a+b=c+d\) in \(S\) implies
+equality of the unordered pairs as multisets. In particular one may
+take \(a=b\). Write \(\sid(A)\) for the largest cardinality of a
+Sidon subset of a finite set \(A\), and put
+\(\ell(N)=\min_{|A|=N,\,A\subset\R}\sid(A)\).
+An integer witness bounds this minimum because its pair-sum equalities
+are preserved by inclusion in \(\R\).
+Erd\H{o}s problem~\#530 asks, in part, whether
+\(\ell(N)\sim\sqrt N\). Phal and Gemini disproved this by constructing
+integer witnesses with \(\sid(A)<(1-2^{-1050004})\sqrt N\) for every
+\(N\ge2^{29400300}\) \cite[Theorem~1.1 and Corollary~1.2]{PG}.
+
+\begin{maintheorem}\label{thm:main}
+For every integer \(N\ge2^{720}\) there exists a set
+\(A\subseteq\{1,\ldots,2N\}\) of size \(N\) such that
+\[
+                      \sid(A)<\frac{77}{78}\sqrt N .
+\]
+In particular \(\ell(N)<(77/78)\sqrt N\).
+\end{maintheorem}
+
+\begin{corollary}\label{cor:thresholds}
+The conclusion of Theorem~\ref{thm:main} holds from \(N\ge2^{512}\).
+With \(77/78\) replaced by \(102/103\) it holds from \(N\ge2^{196}\),
+and with \(117/118\) it holds from \(N\ge2^{164}\).
+\end{corollary}
+
+\begin{corollary}\label{cor:limit}
+Let \(q_*\) be the root in \((0,1)\) of
+\(672q^2-3705q+2945=0\). Then
+\[
+       \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}
+        \le\frac{31}{32\sqrt{q_*}}<0.98712618<0.98714 .
+\]
+\end{corollary}
+
+Phal and Gemini cover large Sidon sets in an interval by one-point
+extensions of small subsets and then delete points independently
+\cite[Lemmas~3.1--3.2, Proposition~3.3 and Lemma~4.4]{PG}.
+We refine each extension using queries about membership in the target
+set. For a Sidon seed \(S\) in the resulting graph, nearly all unsigned
+distances from outside vertices to \(S\) occur at most twice.
+At a fixed outside vertex one translation or reflection determines
+every partner in a repeated pair. Section~\ref{sec:seven} uses these
+partners to allocate the full weight of each distance between its
+occurrences. Section~\ref{sec:deficit} bounds the order of the next
+graph in terms of its independence number. Section~\ref{sec:mainbound}
+combines the two bounds under deletion.
+For the smaller thresholds, \S\ref{sec:shorthost} counts three
+successive records at their actual sizes and uses an exponential moment
+for the independence number. Section~\ref{sec:formal} gives the
+separate ranges verified in Lean.
+
+On the lower side, Bailleul and Riblet proved
+\(\liminf_N\ell(N)/\sqrt N\ge1/(3\sqrt3)\) \cite[Theorem~2.1]{BR}.
 The October 2026 sidon-palomar report gives \(2/(3\sqrt3)\) for integers
 and uniformly in real dimension \cite[Theorem~1.1]{SP}.
 Park independently obtained the real-set bound in November \cite[Theorem~1]{Park}.
-
-\begin{theorem}\label{thm:main}
-For each integer \(N\ge2^{720}\), there is an \(N\)-element set
-\(A\subseteq\{1,\ldots,2N\}\) with \(\sid(A)<(102/103)\sqrt N\).
-For each \(N\ge2^{480}\) there is such a set with
-\(\sid(A)<(117/118)\sqrt N\). In particular the same strict upper
-bounds hold for \(\ell(N)\).
-\end{theorem}
-
-Phal and Gemini take an interval slightly larger than \(N\), cover its
-large Sidon sets by few small one-step extensions, and delete points
-independently
-\cite[Lemmas~3.1--3.2, Proposition~3.3, Lemma~4.4 and \S5.1]{PG}.
-Theorem~\ref{thm:main} uses a second covering step. For a Sidon seed
-in an interval of length \(M\), two pairs at the same unsigned distance
-can be interchanged by an isometry of the line. Controlling where the
-second pair lies, even at an endpoint, gives a cover of width
-\((1+\tfrac{35}{4}\tau)\sqrt M\) at deficit \(\tau=1/32\)
-(Theorem~\ref{thm:unsigned}). The vertex-cover estimate of
-Proposition~\ref{prop:deletion} then gives both bounds.
-
-A second use of the graph refinement starts with the earlier cover at
-deficit \(1/100\). A graph with an independent set close to \(\sqrt M\)
-has few additional vertices. This gives the paper bound \(199/200\)
-at \(N\ge2^{512}\) (Corollary~\ref{cor:199}).
-The following finite upper bounds for \(\ell(N)\) are formalized in
-Lean~4.
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Coefficient & Range & Theorem in the namespace \path{ErdosSwarm}\\
-\midrule
-\(427/428\) & \(N\ge2^{362}\) & \path{Erdos530Gap428.visible_gap_428}\\
-\(1199/1200\) & \(N\ge2^{512}\) & \path{Erdos530Gap.visible_gap}\\
-\bottomrule
-\end{tabular}
-\end{center}
-Both give strict inequalities for \path{Erdos530FC.ell} and use only
-\path{propext}, \path{Classical.choice} and \path{Quot.sound}. This is
-the real-set definition from Formal Conjectures PR~\#8984. Its largest
-size guaranteed in every \(N\)-point set agrees with the minimum above,
-since subsets of a Sidon set are Sidon \cite[Lemma~5.1 and \S6]{PG}.
+Section~\ref{sec:lower} gives the hypotheses under which the lower
+estimates improve further.
 
 Kohayakawa, Lee, R\"odl and Samotij studied Sidon sets in sparse random
 subsets of an interval \cite[Theorems~1.1--1.2]{KLRS}.
@@ -136,7 +142,7 @@ satisfies \(T\subseteq I\subseteq C_1(T)\).
 Appendix~\ref{app:cut} proves the proposition. For \(\tau=1/32\)
 and \(m\ge10^{14}\tau^{-2}\), the signed-window estimate with \(s=62\)
 gives the same fingerprint count and width
-\((1+124/32)m<5m\) \cite[fixed \(R=32\) row and \S5]{LD}.
+\((1+124/32)m<5m\), as proved in Appendix~\ref{app:signedrows} \cite[fixed \(R=32\) row]{LD}.
 Appendix~\ref{app:cover} gives the uniform coefficient \(96\) for
 \(0<\tau\le1/100\).
 
@@ -538,6 +544,126 @@ The last inequality uses \(s+\epsilon-1+R/m<35/4\). Keep the sets
 records. If there are no targets, the family \(\{\varnothing\}\)
 suffices. This proves Theorem~\ref{thm:unsigned}.
 
+\section{Sharing the weight of a repeated distance}\label{sec:seven}
+
+\begin{theorem}[{\cite[Theorem~1]{Split}}]\label{thm:seven}
+For \(R=32\) or \(100\), the family in
+Theorem~\ref{thm:unsigned} can have width \((1+7/R)m\), with the
+same count \(B_m\) in \eqref{eq:unsigned-count} and the same
+hypothesis \(m\ge2^{240}\).
+\end{theorem}
+
+\begin{proof}
+Keep the initial container, graph and Sidon seed of
+\S\ref{sec:unsigned}. Put \(\tau=1/R,\ s=7.999,\ \epsilon=.0008\).
+If at least \(\lceil(s+\epsilon)\tau m\rceil\) outside vertices
+remain, choose this many for \(B_0\). The constants of
+Lemma~\ref{lem:partners} satisfy
+\((s+\epsilon)/R+1/m<b_*\) and
+\(R[3b_*(1+b_*)]^2/h_0^4<\epsilon\).
+After setting the ambiguous vertices aside there are
+\(b=\lceil s\tau m\rceil\) vertices for \(B\). The lemma discards at
+most \(D_0m^{15/8}\) incidences. The seed measure
+\(\nu=(\tau m)^{-1}\sum_{a\in S}\delta_{u_a}\) in the coordinates
+\(u_a=R(a-1/2)/M\) has mass at least \(A=R-1-10^{-5}\).
+
+Write \(T_h(d)=(1-|d|/h)_+\), and take \(Q=24,\ H=5,\ \beta=3/10\).
+Take \(W=(1-\beta)T_H/H+\beta Q T_{1/Q}\).
+At the points \(j/2\) for \(0\le j\le8\), give the left endpoint
+profile \(p\) the ordinates below, divided by \(1000\).
+\[
+               1000,\ 650,\ 463,\ 330,\ 228,\ 146,\ 77,\ 16,\ 0 .
+\]
+Interpolate \(p\) linearly on \([0,4]\), extend by zero, and put
+\(\psi(t)=p(t)+p(R-t)\) for \(0\le t\le R\). The supports are disjoint,
+so \(0\le\psi\le1\). For the conjugated partner isometry \(g_x\) at
+\(t=u_x\), use the identity if there are no surviving repeated
+incidences at \(x\). In either case \(g_x(t)\in[0,R]\). Score a seed
+point \(y\) by
+\begin{equation}\label{eq:split}
+ L(t,y;g)=W(y-t)
+ \begin{cases}
+ (1+\psi(t)-\psi(g(y)))/2,&g(y)\in[0,R],\\
+ 1,&g(y)\notin[0,R].
+ \end{cases}
+\end{equation}
+A singleton spends at most \(W\). For a repeated pair at outsiders
+\(x,x'\), the two transported seed entries are \(u_{x'}\) and \(u_x\).
+Thus the two profile differences cancel and the total is precisely
+\(W\). All surviving distances are absent from the seed. Subtracting
+the represented positive lengths from the right-endpoint sum of \(W\)
+as in \S\ref{sec:unsigned} and restoring discarded incidences at cost
+\(W(0)\) gives
+\begin{equation}\label{eq:split-count}
+ \frac1b\sum_{x\in B}
+ \left[\mathcal E_W(\nu)+2s\int L(u_x,y;g_x)\,d\nu(y)\right]
+ \le R+R^2W(0)(m^{-1}+2D_0m^{-1/8})<R+.014 .
+\end{equation}
+Here \(\mathcal E_W(\nu)=\iint W(y-z)\,d\nu(y)d\nu(z)\).
+Indeed, the diagonal term is \(|S|W(0)/(\tau m)^2\),
+\(|S|\le m\), and \(s\le b/(\tau m)\). All scores are nonnegative.
+
+We prove a uniform lower bound \(R+.015\) for each summand.
+Round \(y\) to the node \(j=\lfloor Qy+V\rfloor\) using the same
+uniform \(V\in[0,1)\) for all points, including \(t\), whose node is
+\(i\). Write \(G_{jk}=W((j-k)/Q)\). As in \S\ref{sec:unsigned},
+\(\E G_{ij}=W(y-t)\), and the expected energy of the rounded measure
+is its original energy. A lower bound for \(\psi(t)\) is
+\(f_i=\min_{|j-i|\le1}\psi(j/Q)\), with the minimum over host nodes.
+On the support of \(W(y-t)\), the image interval of length \(2H\)
+can meet at most one endpoint strip since \(R-8>2H\).
+
+For a strip whose preimage extends rightwards from \(a\), put
+\(k=\lfloor Qa\rfloor,\ r=j-k\). For a leftward strip use
+\(k=\lceil Qa\rceil,\ r=k-j\). The condition \(g(t)\in[0,R]\)
+gives \(k\le i\) and \(k\ge i\), respectively. If \(r<0\), the
+transported point is exterior and pays \(G_{ij}\). If \(r\ge0\), put
+\(e_r=p(\max(0,r-2)/Q)\). When \(g(y)\) is in the host,
+\(Q|y-a|\ge r-2\), so \(G_{ij}(1+f_i-e_r)/2\) is a lower node score.
+It works for an exterior image as well. If there is no relevant
+strip use \(G_{ij}(1+f_i)/2\). For every shift the node coefficient
+multiplying \(G_{ij}\) is at most the true coefficient in
+\eqref{eq:split} wherever the rounded weight is positive. Its
+expected weighted value is therefore at most \(L(t,y;g)\).
+
+For each block of possible integers \(k\), take the lower score at
+node \(j\) as follows. If all its \(r\)'s are negative use \(G_{ij}\).
+Otherwise use the upper profile \(e_{\max(0,\min r)}\), valid by
+monotonicity. Let \(Z_j\) be \(s\) times this lower score, rounded
+down to a multiple of \(2^{-24}\). The broad tent in \(G\) is a
+positive multiple of the Gram matrix of interval indicators
+\(\mathbf1_{[j,j+QH)}\). The narrow tent is a positive diagonal.
+Consequently for any rational vector \(a\) and any nonnegative
+rounded mass vector \(u\) of mass at least \(A\),
+\begin{equation}\label{eq:split-grid}
+ u^TGu+2Z^Tu\ge 2A l-a^TGa,\qquad
+ l=\min_j\{(Ga)_j+Z_j\}>0 .
+\end{equation}
+This follows by expanding \((u-a)^TG(u-a)\ge0\).
+
+Reflect the nodes to restrict \(0\le i\le RQ/2\).
+In each orientation it suffices to check peaks with
+\(|k-i|\le QH+99\), and the row with zero profile. The vector \(e\) has 99 stored entries, and every more distant peak
+contributes zero at every nonzero kernel weight or lies beyond the host
+on that side. A numerical iteration proposes \(a\) on the \(2^{-24}\)
+mesh. For each block the checker verifies \(2Al-a^TGa>R+.015\) in
+integer arithmetic after clearing denominators. A failed block is
+bisected until all its peaks are covered. The exact counts are
+\[
+\begin{array}{c|rr}
+ R &\text{centers}&\text{certified orientation and peak blocks}\\ \hline
+ 32&385&14550\\
+ 100&1201&49175
+\end{array}
+\]
+There is also one zero-profile test at each center. Taking expectations
+in \eqref{eq:split-grid} contradicts \eqref{eq:split-count}.
+Thus \(|U\setminus S|<(s+\epsilon)\tau m\). The output size is
+\(k+|U\setminus S|<(1+(s+\epsilon-1)\tau)m+1\le(1+7\tau)m\).
+The record count is unchanged because the same graph families were
+used before imposing this size bound.
+\end{proof}
+
 \section{Deletion in one container}
 
 \begin{lemma}[Erd\H{o}s--Gallai]\label{lem:witness}
@@ -611,9 +737,802 @@ Jensen's inequality therefore gives
 Take \(\lambda=2\sqrt{P_m/m}\).
 \end{proof}
 
-\section{The two finite bounds at deficit 1/32}
+\begin{lemma}[Independence after deletion]\label{lem:moment}
+Let \(G\) have \(n\) vertices and independence number \(\alpha\).
+Retain its vertices independently with probability \(q=1-\delta\in(0,1)\),
+obtaining \(G_q\). For \(y>1\), put \(A_y=\delta+qy\) and
+\(B_y=\delta^2+(1-\delta^2)y\). Then
+\[
+ \E y^{\alpha(G_q)}
+ \le (A_y^2/B_y)^\alpha(B_y/A_y)^n,\qquad
+ \E\alpha(G_q)\le q^2\alpha+q\delta n .
+\]
+\end{lemma}
+\begin{proof}
+Write \(\tau(H)\) for the minimum vertex-cover size of a graph \(H\),
+and \(F(p,s)=\E s^{\tau(G_p)}\) for \(0<p,s\le1\).
+Removing one vertex reduces \(\tau(H)\) by at most one, since that
+vertex together with a cover of the remaining graph covers \(H\).
+Any vertex that reduces it belongs to the witness in Lemma~\ref{lem:witness}.
+There are therefore at most \(2\tau(H)\) such vertices.
+Differentiate the finite product expectation in the individual
+retention probabilities and set them all equal to \(p\). With \(H=G_p\)
+this gives
+\[
+ p\,\partial_p F
+ =\E\sum_{v\in H}\bigl(s^{\tau(H)}-s^{\tau(H-v)}\bigr)
+ \ge -2(1-s)\partial_s F .
+\]
+Indeed, a vertex that reduces the cover number contributes
+\(-(1-s)s^{\tau(H)-1}\), and all other terms vanish. Along
+\(s(t)=1-(1-s)p^2/t^2\), \(p\le t\le1\), one has
+\(t s'(t)=2(1-s(t))\). Integrating yields
+\(F(p,s)\le[1-(1-s)p^2]^{\tau(G)}\).
+Multiplying each retention outcome by \(y^{|G_q|}\) changes its
+normalizing constant to \(A_y^n\) and its retention probability to
+\(p=qy/A_y\). Substitute \(s=1/y\) and use
+\(\alpha(H)=|H|-\tau(H)\) and \(A_y^2-(1-1/y)(qy)^2=B_y\).
+Both sides of the moment inequality equal one at \(y=1\).
+Their right derivatives give the asserted mean bound. Isolated
+vertices and disjoint edges attain equality in both estimates.
+\end{proof}
+
+We will also use two elementary probability estimates. If \(n\le am\),
+exposing one retention bit changes the conditional expectation of
+\(\alpha(G_q)\) by \(h(B-q)\), where \(B\) is Bernoulli of mean \(q\)
+and \(0\le h\le1\). The bound on \(h\) follows by coupling the
+remaining bits, since one vertex can raise independence by at most one.
+For \(0\le t\le1\) the conditional exponential moment of this
+increment is at most \(\exp(t^2\delta)\), by \(e^v\le1+v+v^2\) on
+\([-1,1]\) and \(q(1-q)\le\delta\). Multiply the conditional bounds
+and take \(t=z/(2a\delta)\). For \(0<z\le2a\delta\) this gives
+\begin{equation}\label{eq:tail}
+ \Prob\{\alpha(G_q)\ge\E\alpha(G_q)+zm\}
+                      \le \exp[-z^2m/(4a\delta)] .
+\end{equation}
+For an exact-size host take \(M=\lfloor N/q\rfloor\) and let
+\(\Omega\subseteq[M]\) be the retained points. Since
+\(N<q(M+1)<N+1\), the ratio of consecutive binomial masses shows
+that \(N\) is a mode. In particular
+\begin{equation}\label{eq:mode}
+                      \Prob\{|\Omega|=N\}\ge 1/(M+1).
+\end{equation}
+
+\section{Bounding graph order by the independence deficit}\label{sec:deficit}
+
+The deletion bound of Lemma~\ref{lem:moment} depends on both the
+independence number and the order of a graph. The following estimate
+relates them in a second refinement of each outer container.
+
+\begin{theorem}[{\cite[Theorem~5]{DC}}]\label{thm:deficit}
+Suppose \(m=\sqrt M\ge2^{256}\) and \(C\subseteq[M]\) has
+\(|C|\le2m\). There is a family of pairs \((F,G)\) covering its Sidon
+subsets as in Lemma~\ref{lem:graphs}, with
+\[
+ |F|/m\le f_m:=64m^{-5/32},\qquad
+ \log\#\{(F,G)\}\le24m^{27/32}(1+\tfrac5{16}\log m).
+\]
+For each such graph on \(U\), put \(\alpha=\alpha(G)\).
+Then \(\alpha\le(1+52m^{-1/8})m\), and for every
+\(\lambda_0:=4\cdot10^{-6}\le\lambda\le1/100\),
+\[
+ \alpha\ge(1-\lambda)m\quad\Longrightarrow\quad
+                         |U|<\lceil(1-\lambda)m\rceil+96\lambda m\le(1+96\lambda)m .
+\]
+\end{theorem}
+\begin{proof}
+Take \(L=\lceil m^{5/32}\rceil\) in the five rules. The positive-answer
+counts in \S\ref{sec:refinement} sum to at most \(H_1=24m/L\), and
+at most \(J_1=6mL\) queries remove a vertex or add an edge. A branch
+is determined by the indices of its positive answers, and records at
+most \(2H_1\) vertices. Summing the binomial coefficients with weight
+\(H_1/J_1\) bounds the logarithmic count by
+\(H_1(1+\log(J_1/H_1))\), as asserted since \(L\le2m^{5/32}\).
+At most \(|C|L^3\le16m^{47/32}\) quadruples on \(U\) contain no edge.
+Every independent set therefore satisfies the hypotheses of the
+interval argument in Lemma~\ref{lem:interval}.
+
+If \(\alpha\ge(1-\lambda)m\), choose an independent seed \(S\) of
+size \(\lceil(1-\lambda)m\rceil\le m\), using \(\lambda_0m\ge1\).
+For \(d>0\), put
+\(r_S(d)=|\{(a,b)\in S^2:a-b=d\}|\).
+The missing-difference term must allow repeats. Use the
+two signed windows \(w_+,w_-\) of the uniform \(R=100,\ s=48\) row
+of Appendix~\ref{app:signedrows} with allowance \(r=1/100\). Write \(W=w_++w_-\),
+\(g(w)=\min_{j\ge1,\,j\in\mathbb Z}(j-1+w/j)\) and
+\(g_*=\max_\pm g(w_\pm(0))\). The row has \(19<g_*\le20\) and
+\(W(0)\le120\).
+For \(x\in U\setminus S\) in the left half put
+\[
+ F_x=\sum_{a\in S}g\bigl(w_{\operatorname{sign}(a-x)}
+             (|a-x|/(\lambda M))\bigr),\qquad
+ Q_0=\sum_{d>0} W(d/(\lambda M))(1-r_S(d)).
+\]
+Two estimates for these exact quantities give the size bound. For
+every set \(B\) of such outside vertices, with \(b=|B|\), they are
+\begin{align}
+ \sum_{x\in B}F_x &\le b(b-1)+Q_0+18000m^{29/16},
+                             \label{eq:repeat-count}\\
+ F_x-Q_0/(s\lambda m)&>(s+rg_*)\lambda m
+                 \quad\text{for every such }x. \label{eq:repeat-score}
+\end{align}
+Here are the counts for \eqref{eq:repeat-count}. For \(X\subseteq U\)
+write \(e(X)\) for its quadruple count, \(r_X(d)\) for its positive
+difference multiplicities, and \(r_X^+(z)\) for its ordered sum
+multiplicities, including doubles. The argument in
+Lemma~\ref{lem:interval} gives
+\(\sum_d\binom{r_X(d)}2\le |X|+3e(X)\).
+In particular the sum is at most \(50m^{47/32}\) for \(S\).
+The maximum degree is at most \(D=2L\le4m^{5/32}\). Each edge lies
+in at most \(3|U|\) quadruples by triple completion. Adding the
+edge-free quadruples and using \(|U|\le2m\) gives
+\[
+ e(U)\le16m^{47/32}+\tfrac32|U|^2D\le40m^{69/32},\qquad
+ \sum_{d>0}r_U(d)^2\le246m^{69/32}.
+\]
+For the second inequality use \(r^2=r+2\binom r2\) and
+\(\sum_{d>0}r_U(d)=\binom{|U|}2\). Counting the same quadruples
+by sums and signed differences yields
+\(\sum_z r_U^+(z)^2=|U|^2+2\sum_{d>0}r_U(d)^2\le496m^{69/32}\).
+
+We first bound the number of triples \(a+b-c=x\) with \(a,b,c\in S\)
+and \(x\in U\setminus S\). The case \(a=b\) costs at most
+\(\sum_{a\in U}r_U^+(2a)\le32m^{101/64}\) by Cauchy--Schwarz.
+The other four entries are distinct. The edge-free quadruples cost
+at most \(24\cdot16m^{47/32}\) ordered assignments. For all
+remaining assignments there is an edge joining \(x\) to one of
+\(a,b,c\). The \(P\le |U|D\le8m^{37/32}\) edges from outside \(S\)
+into \(S\) have counts \(A_d\) by distance and \(B_j\) by sum.
+For a fixed seed endpoint there are at most two choices of outsider
+at a given distance and at most one at a given sum. Thus
+\(\sum A_d^2\le2mP\) and \(\sum B_j^2\le mP\).
+If the other endpoint of the edge is \(a\) or \(b\), the two remaining
+seed entries realize a prescribed nonzero signed difference. Since
+\(\sum_d(r_S(d)-1)_+^2\le2\sum_d\binom{r_S(d)}2\le100m^{47/32}\),
+the two roles cost at most \(2\sum_d A_d r_S(d)\le2P+80m^{29/16}\).
+If it is \(c\), let \(h_j\) count off-diagonal unordered seed pairs of
+sum \(j\). Then \(\sum_j\binom{h_j}2=e(S)\) and
+\(r_S^+(j)\le3+2(h_j-1)_+\). Cauchy--Schwarz now bounds this role
+by \(3P+32m^{29/16}\). Adding the three cases gives at most
+\(568m^{29/16}\) triples in total.
+
+When a signed displacement \(d=a-x\) is represented as \(u-v\)
+in \(S\), charge it to \((a,v,u)\) representing \(x\). Its score is
+at most \(g_*\). For the other displacements let
+\(f(d)=|\{x\in B:x+d\in S\}|\). Choosing \(j=f(d)>0\) in \(g(w)\)
+gives \(f(d)g(w)\le f(d)(f(d)-1)+w\), valid also at zero.
+The sum of the \(w\)'s exceeds \(Q_0\) by at most
+\(50W(0)m^{47/32}\) on account of repeated seed differences.
+An ordered pair \(x\ne x'\) has at most \(r_S(|x-x'|)\) common
+displacements, so the excess collision count over \(b(b-1)\) is
+at most
+\[
+ 2\sum_{d>0}r_U(d)(r_S(d)-1)_+
+ \le 2\sqrt{246\cdot100}\,m^{29/16}<320m^{29/16}.
+\]
+Together \(568\cdot20+50\cdot120+320<18000\), proving
+\eqref{eq:repeat-count}.
+
+For \eqref{eq:repeat-score}, use the signed-window calculation in
+Appendix~\ref{app:signedrows}, with deficit \(\lambda\), seed mass
+\(\kappa=|S|/m\), and difference multiplicities \(r_S(d)\). Its
+overlap identity holds for every seed, so the boundary correction
+\eqref{eq:Q} holds with \(Q_0\). The other input is the squared norm
+of the smoothed density \(f\). At \(h=10^{-10}\lambda\), the window
+identity and \(\sum_d(r_S(d)-1)_+\le50m^{47/32}\) give
+\[
+ \int_0^1 f^2\le(1+h)
+           \left(1+\frac{m^{-1}+100m^{-17/32}}h\right)
+           \le1+10^{-3}\lambda .
+\]
+Indeed \(m^{-1}+100m^{-17/32}\le10^{-14}\lambda_0^2\) at
+\(m=2^{256}\) and decreases thereafter. Thus
+\(\int_0^1(f-\kappa)^2\le(2-\lambda+10^{-3})\lambda\).
+All the hypotheses of the uniform signed-window row in
+Appendix~\ref{app:signedrows} now hold. Its squared margin
+\(51.034\) proves \eqref{eq:repeat-score}.
+
+If the left half contains at least \(b_0=s\lambda m\) outside
+vertices, include each in \(B\) independently with probability
+\(b_0\) divided by their number. Then \(\E b=b_0\) and
+\(\E[b(b-1)]\le b_0^2\). By \eqref{eq:repeat-score}, the expected
+score exceeds \(b_0^2+Q_0+srg_*\lambda^2m^2\). This contradicts
+\eqref{eq:repeat-count}, since
+\[
+ 18000m^{-3/16}\le18000/2^{48}
+ <48\,(1/100)\,19\,\lambda_0^2.
+\]
+Reflect both seed and graph to obtain the same bound in the right
+half. Hence \(|U|<\lceil(1-\lambda)m\rceil+96\lambda m\le(1+96\lambda)m\).
+\end{proof}
+
+\section{The 77/78 bound and the limiting coefficient}\label{sec:mainbound}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use \(R=32,\ \sigma=1/R,\ \kappa=1-\sigma,\ b=7\sigma\) and
+\(\lambda_*=b/96\). Take \(q=1-\delta\), \(M=\lfloor N/q\rfloor\)
+and \(m=\sqrt M\) as in \eqref{eq:mode}. Apply Theorem~\ref{thm:seven}
+and refine each output by Theorem~\ref{thm:deficit}. For one such
+pair \((F,G)\), set \(Y=|F|+\alpha(G_q)\), \(u=|U|/m\) and
+\(\alpha'=\alpha(G)/m\). Lemma~\ref{lem:moment} gives
+\(\E Y/m\le f_m+q^2\alpha'+q\delta u\). The outer cover gives
+\(u\le1+b\). The inner refinement gives
+\(\alpha'\le1+d_m,\ d_m=52m^{-1/8}\), and \(u\le1+96\lambda\)
+whenever \(\alpha'\ge1-\lambda\) and
+\(\lambda_0=4\cdot10^{-6}\le\lambda\le1/100\).
+
+There are two endpoint upper bounds
+\[
+ H_0=q+q^2d_m+96q\delta\lambda_0,\qquad
+ H_*=q+q(96\delta-q)\lambda_*.
+\]
+For \(\alpha'\ge1-\lambda_0\), use the inner bound at \(\lambda_0\)
+to get \(q^2\alpha'+q\delta u\le H_0\).
+For \(\alpha'\le1-\lambda_*\), use the outer bound and
+\(b=96\lambda_*\) to get \(H_*\). Between these intervals put
+\(\lambda=1-\alpha'\). The affine upper bound
+\(q+q(96\delta-q)\lambda\) is at most \(\max(H_0,H_*)\).
+This proves the claimed control throughout the range of \(\alpha'\).
+
+The following rows use \(m\ge2^P\) and count the pairs before sampling.
+All terminating decimals denote rationals.
+\[
+\begin{array}{c|rccc}
+ N\text{ at least}&P&\delta&z&\gamma\\ \hline
+ 2^{512}&256&.037380&.000369&79/80\\
+ 2^{720}&360&.036925&.000006&77/78
+\end{array}
+\]
+At \(m=2^P\) both rows satisfy
+\begin{align}
+ f_m+\max(H_0,H_*)+z&<\kappa,&
+ \kappa^2&<q\gamma^2, \nonumber\\
+ B_m+24m^{-5/32}(1+\tfrac5{16}\log m)+3(\log m)/m
+ &<\frac{z^2}{4(1+b)\delta},&
+ 0<z&\le2(1+b)\delta .\label{eq:finite7}
+\end{align}
+For the rational checks use
+\[
+ \log2<7/10,\qquad (3240000R)^{1/3}<1024,\qquad
+ (2P\log2)^{4/3}<4096 .
+\]
+The record term in \(B_m\) decreases because
+\((1+\log(v/32))/v\) decreases for \(v>32\). Each remaining product
+\(m^{-a}(\log m)^j\) decreases when \(\log m>j/a\).
+Thus \eqref{eq:finite7} holds at every larger \(m\).
+
+Any surviving Sidon set of size at least \(\kappa m\) follows a pair
+with \(Y\ge\kappa m\). Apply \eqref{eq:tail} with \(a=1+b\), sum over
+the pairs, and use \(3\log m\ge\log(M+1)\). The bad event has probability
+less than \(1/(M+1)\). By \eqref{eq:mode} some \(\Omega\) of size
+exactly \(N\) avoids it. Since \(1/2<q<1\), \(M\le2N\) and
+\(\kappa m\le\kappa\sqrt{N/q}<\gamma\sqrt N\). The second row proves
+Theorem~\ref{thm:main}.
+
+For \(N\ge2^{480}\), use the graph family of Lemma~\ref{lem:graphs}
+and its interval estimate in Lemma~\ref{lem:interval}.
+Take \(\delta=.040490,\ z=.000739\) and \(\gamma=90/91\).
+The bounds replacing the mean and normalized log count in
+\eqref{eq:finite7} are
+\[
+ 64m^{-1/4}+q^2(1+d_m)+q\delta(1+b),\qquad
+ B_m+96m^{-1/4}\log m+3(\log m)/m .
+\]
+The same comparisons hold at \(m=2^{240}\) and thereafter, giving
+\(\ell(N)<(90/91)\sqrt N\) on this range.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:limit}]
+Retain the size of the seed in the last line of the proof of
+Theorem~\ref{thm:deficit}. There are fewer than \(96\lambda m\) vertices
+outside a seed of size \(\lceil(1-\lambda)m\rceil\). Thus
+\begin{equation}\label{eq:95}
+ \alpha'\ge1-\lambda\quad\Longrightarrow\quad
+ u<1+95\lambda+1/m \qquad(\lambda_0\le\lambda\le1/100).
+\end{equation}
+In the affine argument the horizontal width from the outer cover is
+\(1+b\), where \(b=7/32\). Together with \eqref{eq:95} the width bound
+at deficit \(\lambda=1-\alpha'\) becomes
+\(1+\min(b,95\lambda+1/m)\). Its finite crossover is
+\[
+ \lambda_m=(b-1/m)/95,\qquad
+ \lambda_0<\lambda_m<1/100\quad(m\ge2^{256}).
+\]
+The earlier width \(1+96\lambda\) crossed at \(b/96\).
+The improvement is the subtraction of \(\lambda m\) in the seed
+size. The rounding contribution \(1/m\) vanishes in the limit.
+
+For \(\alpha'\le1-\lambda_m\) the normalized graph mean is at most
+\(q^2(1-\lambda_m)+q(1-q)(1+b)\). For
+\(\lambda_0\le1-\alpha'\le\lambda_m\) its upper bound is affine in
+\(\lambda\) by \eqref{eq:95}, agreeing at \(\lambda_m\) with the
+first expression. For \(\alpha'\ge1-\lambda_0\) it is at most
+\(q+q^2d_m+q(1-q)(95\lambda_0+1/m)\). This also bounds the affine
+segment at \(\lambda_0\). Writing \(D=95\), we have
+\[
+ q^2(1-\lambda_m)+q(1-q)(1+b)=H_D(q)+\frac{q^2}{Dm},
+ \qquad H_D(q)=q+q[D(1-q)-q]\,\frac{7}{32D}.
+\]
+The remaining fingerprint fraction \(f_m\) tends to zero. Thus the two
+limiting upper bounds are \(q+Dq(1-q)\lambda_0\) and \(H_D(q)\).
+The equation \(H_D(q)=31/32\) becomes
+\(7(D+1)q^2-39Dq+31D=0\). For \(D=95\) its root in \((0,1)\)
+lies between the rationals \(0.96311489\) and \(0.96311490\).
+For its two endpoints \(q_-<q_+\), the rational comparison
+\(q_++95(1-q_-)\lambda_0<.96313<31/32\)
+bounds the first limiting mean throughout the bracket.
+The function \(H_D\) is increasing there. For fixed \(q\) below and
+sufficiently close to the root, both limiting endpoints leave a
+positive margin. Fix \(z>0\) smaller than that margin and
+\(2(1+b)(1-q)\). All normalized log counts in \eqref{eq:finite7}
+tend to zero. The same tail and exact-size argument therefore gives
+\(\ell(N)<(31/32)\sqrt{N/q}\) for all sufficiently large \(N\).
+Let \(q\uparrow q_*\). Squaring the endpoints of the bracket gives
+\[
+             .98712616 < (31/32)/\sqrt{q_*} < .98712618 .
+\]
+The earlier verified calculation used \(1+96\lambda\), giving
+\(679q^2-3744q+2976\) and a coefficient between \(.98714054\) and
+\(.98714056\) \cite[Theorem~2]{Split}. The value
+\(.98712617\ldots\) is the refinement proved here using \eqref{eq:95}.
+\end{proof}
+
+\section{Three refinements for smaller hosts}\label{sec:shorthost}
+
+We use three passes of the graph refinement to prove Corollary~\ref{cor:thresholds} \cite{Threshold}. Write \(R=32,\ \kappa=31/32\),
+\(k=\lceil\kappa m\rceil,\ r=7/25,\ v=1/1000,\ \xi=2^{-74}\).
+All hosts below have \(m\ge2^{74}>10^{14}R^2\) and \(k\le m\).
+To rule out a surviving Sidon set of size at least \(k\) it suffices
+to cover those of size exactly \(k\).
+
+\subsection{Sampling the first record}
+Fix a Sidon \(k\)-set \(I\).
+Appendix~\ref{app:signedrows} bounds the number of \(x\notin I\)
+with fewer than \(rm/R\) ordered representations \(a+b-c=x\) from
+\(I\) by \(124m/R\).
+At every other \(x\notin I\) there are at least \(rm/(2R)\)
+distinct supports. For a three-element support its total sum and
+\(x\) determine the negative entry \(c\), giving at most two orders.
+A two-element support forces \(a=b\), with at most one choice of
+doubled entry. A point lies in at most two supports by uniqueness
+of an unordered sum and of a nonzero signed difference in \(I\).
+Thus a support intersects at most three others.
+
+Sample \(T\subseteq I\) with individual probability \(p\), where
+\[
+ p^3=\frac{2.01R\log(4m/v)}{rm},\qquad \pi=.97p .
+\]
+Here \(p<.001\), since \(\log(4m/v)/m\) decreases and
+\(\log(4\cdot2^{74}/v)<86\). Order the supports by decreasing size
+and write \(A_i\) for the event that all of support \(i\) is chosen.
+Given the failure \(D'\) of earlier disjoint supports, \(A_i\) retains
+its original probability. Each earlier intersecting support \(j\) has
+at least one point outside \(i\). Conditional on \(A_i\), fixing
+those extra points to one can only decrease the probability of the
+decreasing event \(D'\). Hence \(\Prob(A_j\mid A_i,D')\le p\).
+A union bound over the at most three neighbors and division by the
+probability of their failure given \(D'\) now gives
+\(\Prob(A_i\mid\bigcap_{j<i} A_j^c)\ge p^3(1-3p)\).
+The probability of missing every support is at most
+\(\exp[-p^3(1-3p)rm/(2R)]\le v/(4m)\).
+The expected number of misses in \([M]\) is at most \(vm/4\).
+Further, \(\E|T|\le .969pm\), \(\Var |T|\le pm\), and
+\(pm>m^{2/3}>4\cdot10^6\). Chebyshev's inequality bounds the
+probability of \(|T|>\pi m\) by \(10^6/(pm)<1/4\). Markov's inequality
+therefore gives a choice with \(|T|\le\pi m\) and at most \(vm\) misses.
+
+Its one-point extension \(C_1(T)\) contains \(I\), and each sampled
+support excludes its associated \(x\). We have
+\[
+ (|C_1(T)|-k)/m\le O_0=124/R+v,\qquad
+ m^{-1}\log\#\{C_1(T)\}\le H_{\rm init}=\pi(1+\log(m/\pi)).
+\]
+Indeed, counting all subsets of \([M]\) of size at most \(\pi m\)
+with the weight \(\pi/m\) gives at most
+\((\pi/m)^{-\pi m}(1+\pi/m)^M\).
+
+\subsection{Recording at the actual output size}
+Each pass starts afresh on its parent \(C\supseteq I\), with thresholds
+\(D,P,T,V\), where \(P=2D,\ D\ge3,\ T>P,\ V>2T\).
+Use the five query and update rules in \S\ref{sec:refinement} with
+respective triggers \(D,P,T,2T,V\). The recorded set \(F\subseteq I\)
+determines the output graph on \(U\), since a query received a positive
+answer precisely when it was contained in \(F\). The output container
+is \(F\cup U\), including all the recorded vertices.
+The seed \(S=I\setminus F\) lies in \(U\) and contains no edge or stored
+triple. Put \(o=(|C|-k)/m,\ x=(|F\cup U|-k)/m,\ f=|F|/m\).
+For this pass define
+\begin{align}
+ d&=(D+P)/T+[3T+(P+3)(D+P)]/V,\nonumber\\
+ c_+&=(1/D+d)/(1-d),\qquad
+ c_-=[1/D+P/T+(2T+(P+3)P)/V]/(1-d). \label{eq:record-coeff}
+\end{align}
+We claim \(f\le c_+o-c_-x\) when \(d<1\).
+
+The number of departing vertices is \((o-x+f)m\). Before inserting
+edges, graph degrees are below \(D\). A row~3 batch adds fewer than
+\(P\) edges through a vertex by row~2, a row~4 batch at most three by
+triple completion. Each terminal edge has an outside endpoint of
+degree below \(D\). Charging each inserted edge to its first departing
+endpoint or to the terminal graph gives at most
+\(mE\) insertions, \(E=(D+P)(o+f)-Px\).
+Before row~5 the stored-triple degrees through a vertex and a pair are
+below \(T,P\). A batch adds fewer than \(2T\) through a vertex and at
+most three through a pair. Terminal triples all meet an outsider.
+Charging triples to departing vertices, newly inserted edges, or
+terminal outsiders gives at most
+\(m[3T(o+f)-2Tx+(P+3)E]\) insertions.
+Rows 1--2 record at most \((o-x)m/D\) vertices, since their links
+discard at least \(D\) outsiders per recorded vertex. Rows 3--4 insert
+at least \(T\) new edges per recorded vertex and row~5 inserts at
+least \(V\) new triples. Adding these bounds on \(f\) and rearranging
+gives \eqref{eq:record-coeff} and the claim. For fixed parent and
+output size the normalized log count of records is therefore at most
+\begin{equation}\label{eq:actual-record}
+ (c_+o-c_-x)\log(1/\rho)+(\kappa+\xi+o)\rho
+ \qquad(0<\rho<1),
+\end{equation}
+by the weighted binomial sum and \(k/m\le\kappa+\xi\).
+
+\subsection{The cost of repeated incidences at these thresholds}
+Let \(B_0\subseteq U\setminus S\) have at most \(\beta m\) elements,
+\(H=\lceil h\sqrt m\rceil\), and \(h^2>2\beta\).
+Call \(g(z)=\pm z+a\), \(a\in\Z\), heavy when
+\(|B_0\cap g(S)|\ge H\). Mark \(H\) points in each of the \(J\)
+heavy images. Distinct images of the same sign intersect in at most
+one point, and opposite signs in at most two, as in Lemma~\ref{lem:partners}.
+Cauchy--Schwarz on mark multiplicities gives
+\((JH)^2\le |B_0|(JH+2J(J-1))\). Consequently
+\(J\le\beta h\sqrt m/(h^2-2\beta)\), since \(H/(H^2-2|B_0|)\)
+decreases in \(H\). If \(j\) translations and \(l\) reflections are
+heavy, adjoining their inverses gives at most \(2j\) translations
+and \(l\) reflections. The sum of pairwise image intersection bounds
+is at most \(2j^2+l^2/2+4jl\le2(j+l)^2\). Set aside every outsider
+in more than one image. Their number is at most \(\theta m\), where
+\[
+                   \theta=2\left(\frac{\beta h}{h^2-2\beta}\right)^2 .
+\]
+Each remaining outsider has at most one listed map taking it into \(S\).
+
+For \(B\) among the remaining vertices we can discard at most
+\(b_m m^2\) incidences from \(B\times S\), where
+\begin{equation}\label{eq:inc-cost}
+ b_m=(4h\beta D+C_*)/\sqrt m+
+      \beta(17D+2V+12T+2)/m,\qquad
+ C_*\ge\sqrt{2\beta}+\beta\sqrt{1+\beta}.
+\end{equation}
+We give the count because the smaller threshold depends on its constants.
+The graph on \(S\cup B\) has \(e\le |B|D\) edges by independence of \(S\).
+First discard the incidence edges. For a length occurring in \(S\), the
+seed pair either meets the incidence endpoint \(a\), giving \(x=2a-u\),
+or forms a quadruple. Squared representation counts for \(2S-S\),
+where \(2S=\{2a:a\in S\}\) in this paragraph, sum to at most \(2m^2\)
+by unique nonzero differences. Cauchy--Schwarz gives a cost of
+\(\sqrt{2\beta}m^{3/2}\). In the quadruple case an edge joining \(x\)
+to the seed permits at most two quadruples and three choices of
+incidence endpoint, costing \(6e\).
+
+Compare equal lengths in both orders. At a common outsider the
+two seed endpoints sum to \(2x\), costing at most \(2|B|\).
+At a common seed endpoint \(a\), \(x+y=2a\). Squared counts for
+\(2S-B\) sum to at most \(|S||B|+|B|(|B|-1)\), by difference
+uniqueness in \(2S\). Cauchy--Schwarz over \(B\) costs at most
+\(\beta\sqrt{1+\beta}\,m^{3/2}\).
+For four distinct endpoints a graph edge between the outsiders costs
+at most six ordered comparisons per edge. A crossed edge \(xa'\)
+allows two isometries taking \(x\) to \(a'\). Each unlisted map has
+fewer than \(H\) completions. Including reversed orders costs \(4He\).
+
+Finally count all edge-free quadruples from both arguments. With one
+outsider a sorted additive quadruple gives at most two incidence
+endpoints. With two outsiders it gives at most four ordered comparisons,
+since there are only two equal-difference comparisons. Thus active
+quadruples cost at most \(2|B|V\) by the terminal active degree at each
+outsider. Every other edge-free quadruple contains a stored triple
+meeting \(B\). There are at most \(|B|T\) such triples and each has at
+most three completions, costing \(12|B|T\).
+The discarded comparisons are symmetric, so their ordered count
+bounds the number of affected incidences. The total is at most
+\(13e+4He+C_*m^{3/2}+2|B|+2|B|V+12|B|T\), which implies
+\eqref{eq:inc-cost}. By inverse closure and uniqueness the surviving
+repeated pairs have the partner description in Lemma~\ref{lem:partners},
+and all surviving lengths avoid the seed differences.
+
+\subsection{Three upper bounds for the output width}
+For pass \(i\), let \(t_i m\) be the tested number of outsiders,
+and choose a pool cap \(\beta_i m\). With \(\theta_i\) and
+\(c_{\pm,i}\) from that pass put
+\begin{equation}\label{eq:short-widths}
+ O_i=t_i+\theta_i+\xi,\qquad
+ f_i=c_{+,i}O_{i-1}-c_{-,i}O_i,\qquad n_i=\kappa+O_{i-1}+\xi .
+\end{equation}
+The parameters below have \(0<f_i<\kappa\) and
+\(O_i<\min(\beta_i,O_{i-1})\). Suppose the input width \(o\le O_{i-1}\)
+and the output width \(x>O_i\). Its record has size at most \(f_i m\).
+There are enough outsiders to start with
+\(\lceil t_i m\rceil+\lfloor\theta_i m\rfloor\) in the pool, and
+at least \(\lceil t_i m\rceil\) remain after the ambiguous vertices
+are removed. Choose that many for \(B\). In particular
+\((\kappa-f_i)m\le |S|\le m\).
+
+In the first pass take \((t_1,\beta_1,C_*)=(9/8,1.14,6)\).
+The \(\binom{|S|}{2}\) represented positive differences are distinct,
+and each remaining length supports at most two good incidences. Hence
+\(|B||S|-b_mm^2\le2M-|S|(|S|-1)\). This is impossible if
+\begin{equation}\label{eq:short1}
+             2+1/m+b_m<(\kappa-f_1)(t_1+\kappa-f_1).
+\end{equation}
+
+For the middle and final passes use the coordinates and seed measure
+of \S\ref{sec:unsigned}. If the mass is below \(A=31-10^{-5}\),
+add a constant density on \([0,R]\) to reach \(A\). Its mass is
+\(\Delta\le\Delta_i=(Rf_i-10^{-5})_+\).
+For every nonnegative unit-integral kernel the added energy is at
+most \((2|\nu|+\Delta)\Delta/R\le2\Delta\).
+The added mass contributes at most \(\Delta/R\) to the integral
+of any translate of the kernel.
+
+In the middle pass take \((t_2,\beta_2,C_*)=(1/2,.51,6)\) and
+\(W=(3/32)T_8+(1/4)T_1\). Score each good incidence at \(W/2\).
+The absent-length calculation of \S\ref{sec:unsigned} gives an average
+over \(x\in B\) of \(\mathcal E_W(\nu)+16\int W(y-u_x)\,d\nu(y)\)
+at most \(R+R^2W(0)(1/m+b_m)\), since \(R|B|/m\ge16\).
+For the padded measure the expression exceeds \(32+.172\) at every
+center. To verify this, round every coordinate to \(\lfloor y+V'\rfloor\)
+with a common uniform \(V'\in[0,1)\). Both tents are affine between
+integer knots. On the nodes \(0,\ldots,32\) the integer matrix
+\(256G_{jk}=3(8-|j-k|)_++64\mathbf1_{j=k}\) is positive semidefinite.
+For each center \(i=0,\ldots,16\), \eqref{eq:split-grid} with
+\(Z_j=8G_{ij}\) certifies the stated value. Reflection covers the other
+centers. Taking expectations and paying for the padding contradicts
+the upper bound whenever
+\begin{equation}\label{eq:short2}
+          (2+16/R)\Delta_2+R^2W(0)(1/m+b_m)<.172 .
+\end{equation}
+
+For \(102/103\) and \(117/118\) take
+\((t_3,\beta_3,C_*)=(s/R,.305,2)\), \(s=9.749\).
+Use the kernel \(W\), capped weight \(v_1=\min(W/2,c)\), score
+\(z_1=W/2+v_1\), profile \(\psi\), and \(c=.013\) of
+\S\ref{sec:unsigned}. Its 385-center grid gives
+\[
+ \mathcal E_W+2s\int(z_1(y-t)-v_1(y-t)\psi(g(y)))\,d\nu(y)
+               +2cs^2\psi(t)> R+2cs^2+.018
+\]
+for the padded measure. For an upper bound use the same second-occurrence
+count as in \eqref{eq:unsigned-score}. Each discarded incidence costs
+at most \(z_1(0)\). The integrand is between zero and \(W(y-t)\), so
+padding costs at most \((2+2s/R)\Delta_3\). Rounding \(R|B|/m\) down
+to \(s\) costs at most \(2c(R/m)(2s+R/m)\) on the right.
+The required contradiction is
+\begin{equation}\label{eq:short3}
+ (2+2s/R)\Delta_3+R^2[W(0)/m+2z_1(0)b_m]+2c(R/m)(2s+R/m)<.018 .
+\end{equation}
+In these three inequalities \(b_m\) is evaluated with the parameters
+of its own pass. Induction now gives \(x_i\le O_i\) for every realized
+transcript and final container size at most \(a m\), \(a=\kappa+O_3+\xi\).
+
+\subsection{An independence estimate for the final graph}
+For any independent \(J\subseteq U\) in the last graph put \(j=|J|\).
+Its active quadruples number at most \(jV/4\) by the terminal
+vertex degrees. Each other quadruple contains a stored triple in \(J\),
+of which there are at most \(jT/3\), each with at most three
+completions. Thus \(e(J)\le jL,\ L=V/4+T\).
+Let \(P_J\) count its increasing three-term progressions.
+Two such progressions at midpoint \(c\) give a unique quadruple
+of sum \(2c\). If there are \(p_c\) progressions at that midpoint,
+\(\sum_c\binom{p_c}2\le e(J)\). Cauchy--Schwarz gives
+\(P_J^2\le j(P_J+2e(J))\). Counting equal positive differences as in
+Lemma~\ref{lem:interval} now yields
+\[
+ \sum_d(r_J(d)-1)_+\le P_J+2e(J),\qquad
+ j+2\sum_d(r_J(d)-1)_+\le jC_L,\qquad
+ C_L=2+\sqrt{1+8L}+4L .
+\]
+The sliding-window calculation with width \(w>0\) gives
+\(j^2/(M+w)\le1+jC_L/w\). For \(j>0\) take \(w=\sqrt{MjC_L}\)
+to get \(j\le m+\sqrt{jC_L}\). Solving the quadratic when \(j\ge m\)
+gives the following bound, which holds also for \(j<m\).
+\begin{equation}\label{eq:sharp-interval}
+ j/m\le 1+u,\qquad
+ u=\frac{C_L}{2m}+\sqrt{\frac{C_L}{m}+\frac{C_L^2}{4m^2}} .
+\end{equation}
+
+\subsection{Counting the records against the deletion tail}
+For a desired coefficient \(\gamma\), put
+\(q=(\kappa/\gamma)^2\) and \(M=\lfloor N/q\rfloor\).
+Fix a tilt \(y>1\) and write
+\(L_\alpha=\log(A_y^2/B_y)\), \(L_n=\log(B_y/A_y)\)
+as in Lemma~\ref{lem:moment}. Both are positive since
+\(A_y^2-B_y=q^2y(y-1)\) and \(B_y-A_y=q(1-q)(y-1)\).
+For a prescribed sequence of widths \(x_0,x_1,x_2,x_3\), let
+\(w_i=c_{+,i}x_{i-1}-c_{-,i}x_i\), \(\rho_i=f_i/n_i\),
+\(l_i=\log(1/\rho_i)\). Add the recorded vertices of the final pass to
+its graph as isolates. The target is independent there. The graph has
+at most \((\kappa+\xi+x_3)m\) vertices and independence number at most
+\((1+u+w_3)m\) by \eqref{eq:sharp-interval}. For fixed initial
+container and three prescribed output sizes, \eqref{eq:actual-record}
+and exponential Markov bound the normalized log failure probability by
+\[
+ \sum_{i=1}^3 [w_i l_i+(\kappa+\xi+x_{i-1})\rho_i]
+ +(1+u+w_3)L_\alpha+(\kappa+\xi+x_3)L_n-\kappa\log y .
+\]
+This affine expression is increasing in each width. The \(x_0\)
+coefficient is positive. For \(i=1,2\) the finite check gives
+\(\rho_{i+1}+c_{+,i+1}l_{i+1}>c_{-,i}l_i\), and \(x_2\) has the
+additional positive coefficient \(c_{+,3}L_\alpha\). Finally
+\(L_n>c_{-,3}(l_3+L_\alpha)\). Hence the maximum on the enclosing
+box is at \(x_i=O_i\), where \(w_i=f_i\). There are at most
+\((M+1)^3\) output size triples. The factor for exact host size in
+\eqref{eq:mode} accounts for one more power of \(M+1\).
+Since \(M+1\le2m^2\), it suffices that
+\begin{equation}\label{eq:short4}
+ H_{\rm init}+\sum_{i=1}^3 f_i(1+l_i)+4\log(2m^2)/m
+  <\kappa\log y-(1+u+f_3)L_\alpha-aL_n .
+\end{equation}
+Some outcome of size \(N\) then has \(\sid(\Omega)\le k-1<\kappa m
+\le\gamma\sqrt N\). In particular strictness survives the ceiling in \(k\).
+
+The table supplies every pass parameter. In each row \(P=2D\).
+\[
+\begin{array}{c|crrrr}
+ \gamma,\ y&i&D&T&V&h\\ \hline
+ 117/118,\ 1.067&1&11217000&7355\cdot10^{11}&4823\cdot10^{19}&23.65\\
+ &2&3272000&7310\cdot10^{10}&1633\cdot10^{18}&20.56\\
+ &3&147900&2306\cdot10^8&3594\cdot10^{14}&24\\
+ 102/103,\ 1.01421&1&460200000&1227\cdot10^{15}&3271\cdot10^{24}&43.10\\
+ &2&142400000&1307\cdot10^{14}&1200\cdot10^{23}&47.47\\
+ &3&3847000&1057\cdot10^{11}&2902\cdot10^{18}&246.36
+\end{array}
+\]
+The lower bounds for the differences of the right and left sides,
+in units of \(10^{-9}\), are
+\[
+\begin{array}{c|rrrr}
+ N&\eqref{eq:short1}&\eqref{eq:short2}&\eqref{eq:short3}&\eqref{eq:short4}\\ \hline
+ 2^{164}&5557026&31814827&1902849&2598\\
+ 2^{196}&5140340&30477437&1724177&150
+\end{array}
+\]
+Every other hypothesis in the tables is a rational comparison or an
+outward-rounded root or logarithm, as detailed in
+Appendix~\ref{app:checks}. For fixed pass parameters the losses in
+\eqref{eq:short1}--\eqref{eq:short3} decrease with \(m\), as do \(u\)
+and \(\log(2m^2)/m\). With \(b'=\log(4m/v)\) one has
+\[
+ \frac{dH_{\rm init}}{d\log m}
+   =\pi\bigl[1-(1-1/b')\log(m/\pi)/3\bigr]<0
+ \qquad(m\ge2^{74}),
+\]
+since \(b'>8\) and \(m/\pi>e^8\). The remaining terms of
+\eqref{eq:short4} are constant. This proves the \(117/118\) and \(102/103\) claims of Corollary~\ref{cor:thresholds}.
+
+\subsection{The 77/78 row at \texorpdfstring{\(2^{512}\)}{2 to the power 512}}
+Take \(q=(\kappa\cdot78/77)^2\). In all three passes set
+\(D=10^{12},\ P=2D,\ T=10^{26},\ V=10^{40}\).
+Keep the first two tested sizes and pool caps. In the third pass take
+\(s=7.999,\ t_3=s/R,\ \beta_3=.26,\ C_*=2\).
+The three heavy-map parameters \(h\) are \(100,100,1000\).
+All \(Rf_i<10^{-5}\), so the seed needs no padding.
+Use \eqref{eq:split} in the third pass, with \(W(0)=367/50\).
+Its geometric lower bound is \(R+.015\). The partners of a repeated
+pair exchange the two outsiders so their scores add to \(W\).
+By \eqref{eq:inc-cost} the contradiction becomes
+\(R^2W(0)(1/m+2b_m)<.015\).
+At the first \(N\) with \(\lfloor N/q\rfloor\ge2^{512}\), all
+three cover tests are strict and \(a<1.21872<1+7/32\).
+
+This time use \(\bar f_i=c_{+,i}O_{i-1}\) for every record,
+and \(\rho_i=\bar f_i/n_i\) in \eqref{eq:actual-record}.
+Refine each output once more by Theorem~\ref{thm:deficit}.
+Including the three width indices and the exact-size cost gives
+the bound
+\[
+ H_{\rm init}+\sum_i\bar f_i(1+\log(n_i/\bar f_i))+
+ 24m^{-5/32}(1+\tfrac5{16}\log m)+4\log(2m^2)/m
+                          <2\cdot10^{-9}.
+\]
+The endpoint check uses \(N=\lceil q2^{512}\rceil\).
+All the variable costs decrease thereafter by the same derivatives
+as above. We can now use just the mean and concentration calculation
+from \S\ref{sec:mainbound}. With \(z=1/25000\) and \(b=7/32\),
+the exact comparisons at \(m=2^{256}\) give
+\[
+ \kappa-f_m-\max(H_0,H_*)-z>2\cdot10^{-5},\qquad
+ z^2/[4(1+b)(1-q)]>8\cdot10^{-9},\qquad z<2(1+b)(1-q).
+\]
+Thus \eqref{eq:tail} pays for all the records and \eqref{eq:mode}.
+As \(\kappa m\le(77/78)\sqrt N\), this proves the remaining claim of
+Corollary~\ref{cor:thresholds}.
+
+\section{Lower bounds and the remaining range}\label{sec:lower}
+
+Write \(c_0=2/(3\sqrt3)\). Bailleul and Riblet compressed a subset of
+a real input to integer residues and extracted a Sidon subset by a
+Singer covering, giving the universal coefficient \(1/(3\sqrt3)\).
+A July 2026 write-up by PatoLocos had already reported \(c_0\) via
+carry-aware compression, with a Lean check of its finite core and
+constant optimization \cite{Pato}. The \texttt{sidon-palomar} report
+dated 3 October 2026 proves \(c_0\) for integers and transfers the result
+to real vector spaces. Park's independent
+proof dated 25 November 2026 uses a cyclic Sidon set of size \(q-1\)
+in a group of order \(q(q-1)\). Both arguments yield
+\(\liminf_N\ell(N)/\sqrt N\ge c_0\)
+\cite[Theorem~2.1]{BR}, \cite[Theorem~1.1]{SP},
+\cite[Theorems~1 and 3]{Park}.
+
+The known improvements depend on the input. Put
+\(E(A)=|\{(a,b,c,d)\in A^4:a+b=c+d\}|\). For each fixed \(C>0\),
+uniformly over \(E(A)\le CN^{5/2}\), the two verified estimates give
+\[
+ \frac{\sid(A)}{\sqrt N}\ \ge\
+ \max\left\{\frac34(2/C)^{1/3},\
+              c_0+\frac1{9\sqrt3+6C}\right\}-o_C(1).
+\]
+The first term follows by random sampling and deletion of surviving
+progressions and quadruples. The October report also shows how to keep
+a second point in one selected fiber for each distinct positive gap.
+The second term above results from averaging this step over the
+compression and controlling the gap multiplicities by
+\(E(A)=N^2+2\sum_{d>0}r_A(d)^2\). At \(C=14\) it gives a limiting
+coefficient greater than \(0.39494\)
+\cite[Propositions~10.5 and 9.1]{SP},
+\cite[Theorems~1--2 of the distinct-differences proof]{Lower}.
+
+At the other end, if \(E(A)\ge\eta N^3\) for a fixed \(\eta>0\),
+there is a fixed positive gain depending on \(\eta\). Triangle removal
+on popular sums and differences gives a positive density of
+three-term progressions. The progression-sensitive compression in the
+October report then improves \(c_0\). This includes every
+\(|A+A|\le KN\) with fixed \(K\), by Cauchy--Schwarz. For
+\(|A+A|\le3N-4\) a short integer model gives
+\(\sid(A)\ge(1/\sqrt2-o(1))\sqrt N\).
+These are paper results with independent finite checks. A sequence
+approaching \(c_0\) would have to satisfy both
+\(E(A)/N^{5/2}\to\infty\) and \(E(A)/N^3\to0\).
+A universal gain in that intermediate range remains open
+\cite[Theorem~5.3]{SP},
+\cite[Theorems~1, 3 and Proposition~\(4'\) of the small-doubling proof]{Lower}.
+
+\section{Lean formalization}\label{sec:formal}
+In the repository, \path{Erdos530FC.ell} uses verbatim copies of
+the real-set definitions from Formal Conjectures PR~\#8984. It is
+the largest \(k\le N\) for which every \(N\)-point real set contains
+a Sidon subset of size exactly \(k\). This agrees with the minimum
+in \S1 because every subset of a Sidon set is Sidon.
+After \path{import ErdosSwarm} the following theorems each conclude
+\((\ell(N):\R)<\gamma\sqrt N\) for every natural \(N\) in the
+indicated range \cite[Lemma~5.1 and \S6]{PG}.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(\gamma\)&Range&Theorem in the namespace \path{ErdosSwarm}\\
+\midrule
+\(102/103\)&\(N\ge2^{720}\)&\path{Erdos530Gap103.visible_gap_103}\\
+\(427/428\)&\(N\ge2^{362}\)&\path{Erdos530Gap428.visible_gap_428}\\
+\(1199/1200\)&\(N\ge2^{512}\)&\path{Erdos530Gap.visible_gap}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each declaration depends only on \path{propext},
+\path{Classical.choice} and \path{Quot.sound}. The \(102/103\) proof
+formalizes the unsigned-distance cover of Theorem~\ref{thm:unsigned}
+and the deletion argument in Appendix~\ref{app:older103}.
+The sharp interval estimate \eqref{eq:sharp-interval} is also
+formalized as \path{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}.
+Theorem~\ref{thm:main}, the \(2^{196}\) cutoff and the limiting
+estimate in Corollary~\ref{cor:limit} are proved here on paper,
+with the finite arithmetic checked by the programs in
+Appendix~\ref{app:checks}.
+
+\appendix
+\section{Earlier bounds at deficit 1/32}\label{app:older103}
+
+The original deletion argument gives \(102/103\) from \(2^{720}\)
+and \(117/118\) from \(2^{480}\). We give its parameters here
+since the first row is formalized in Lean.
+
+\begin{proof}
 Take \(R=32,\ \tau=1/32,\ K=35/4\) and \(\eta=10^{-9}\).
 For \(N\ge 2^{2P}\) use the following parameters. All decimals in
 the paper denote exact rationals.
@@ -685,106 +1604,7 @@ bounds. The integer witness has the same pair-sum equalities in
 \(\mathbb R\) \cite[Theorem~2 and \S5]{UC}.
 \end{proof}
 
-\section{Bounding graph order by the independence deficit}\label{sec:deficit}
-
-A different improvement keeps the covering deficit at one percent.
-It uses the positions of the vertices of a terminal graph to bound
-how many vertices can lie outside a large independent set. The
-resulting saving \(1/200\) is more than twice the \(1/428\) of
-Proposition~\ref{prop:428}.
-
-\begin{theorem}[{\cite[Theorem~5]{DC}}]\label{thm:deficit}
-Suppose \(m=\sqrt M\ge2^{256}\) and \(C\subseteq[M]\) has
-\(|C|\le2m\). There is a family of pairs \((F,G)\) covering its Sidon
-subsets as in Lemma~\ref{lem:graphs}, with
-\[
- |F|/m\le f_m:=64m^{-5/32},\qquad
- \log\#\{(F,G)\}\le24m^{27/32}(1+\tfrac5{16}\log m).
-\]
-For each such graph on \(U\), put \(\alpha=\alpha(G)\).
-Then \(\alpha\le(1+52m^{-1/8})m\), and for every
-\(\lambda_0:=4\cdot10^{-6}\le\lambda\le1/100\),
-\[
- \alpha\ge(1-\lambda)m\quad\Longrightarrow\quad
-                         |U|<(1+96\lambda)m .
-\]
-\end{theorem}
-\begin{proof}
-Take \(L=\lceil m^{5/32}\rceil\) in the five rules. The positive-answer
-counts in \S\ref{sec:refinement} sum to at most \(H_1=24m/L\), and
-at most \(J_1=6mL\) queries remove a vertex or add an edge. A branch
-is determined by the indices of its positive answers, and records at
-most \(2H_1\) vertices. Summing the binomial coefficients with weight
-\(H_1/J_1\) bounds the logarithmic count by
-\(H_1(1+\log(J_1/H_1))\), as asserted since \(L\le2m^{5/32}\).
-At most \(|C|L^3\le16m^{47/32}\) quadruples on \(U\) contain no edge.
-Every independent set therefore satisfies the hypotheses of the
-interval argument in Lemma~\ref{lem:interval}.
-
-If \(\alpha\ge(1-\lambda)m\), choose an independent seed \(S\) of
-size \(\lceil(1-\lambda)m\rceil\le m\), using \(\lambda_0m\ge1\).
-For \(d>0\), put
-\(r_S(d)=|\{(a,b)\in S^2:a-b=d\}|\).
-The missing-difference term must allow repeats. Use the
-two signed windows \(w_+,w_-\) of the uniform \(R=100,\ s=48\) row
-in \cite[\S4]{LD} with allowance \(r=1/100\). Write \(W=w_++w_-\),
-\(g(w)=\min_{j\ge1,\,j\in\mathbb Z}(j-1+w/j)\) and
-\(g_*=\max_\pm g(w_\pm(0))\). The row has \(19<g_*\le20\) and
-\(W(0)\le120\).
-For \(x\in U\setminus S\) in the left half put
-\[
- F_x=\sum_{a\in S}g\bigl(w_{\operatorname{sign}(a-x)}
-             (|a-x|/(\lambda M))\bigr),\qquad
- Q_0=\sum_{d>0} W(d/(\lambda M))(1-r_S(d)).
-\]
-Two estimates for these exact quantities give the size bound. For
-every set \(B\) of such outside vertices, with \(b=|B|\), they are
-\begin{align}
- \sum_{x\in B}F_x &\le b(b-1)+Q_0+18000m^{29/16},
-                             \label{eq:repeat-count}\\
- F_x-Q_0/(s\lambda m)&>(s+rg_*)\lambda m
-                 \quad\text{for every such }x. \label{eq:repeat-score}
-\end{align}
-For \eqref{eq:repeat-count}, the number of representations \(a+b-c=x\)
-from \(S\), summed over \(U\setminus S\), is at most \(568m^{29/16}\).
-This uses the edge-free quadruple count, degree bound \(2L\), and
-Cauchy--Schwarz on sums and differences along edges
-\cite[\S4, equations (8)--(10)]{DC}. A discrepancy from counting each
-positive seed difference once costs at most
-\(50W(0)m^{47/32}\), and extra collisions cost at most \(320m^{29/16}\).
-The total charge for represented differences is at most \(g_*\)
-times the triple count above. Since \(568\cdot20+50\cdot120+320<18000\), this gives
-\eqref{eq:repeat-count} \cite[\S4, equation (11)]{DC}.
-
-For \eqref{eq:repeat-score} put \(y_a=(a-1/2)/M\),
-\(\mu=m^{-1}\sum_{a\in S}\delta_{y_a}\), and
-\(u_h(t)=\mu([t,t+h])/h\). Overlap lengths give
-\[
- \int_{\mathbb R} u_h(t)^2\,dt=
- \frac{|S|}{Mh}+\frac{2}{Mh}\sum_{d>0}r_S(d)(1-d/(Mh))_+ .
-\]
-For each tent, subtract its weighted difference count from the full
-grid sum. Summing over the tents produces \(Q_0\) with the same multiplicities as in
-\eqref{eq:repeat-count}. The bound
-\(\sum_{d>0}(r_S(d)-1)_+\le50m^{47/32}\) also controls the squared
-norm of the smoothed seed in the window estimate. The transfer of
-the uniform estimate with this error is proved in
-\cite[\S4, equation (12)]{DC}. At \(r=1/100\) all 3201 certificate
-cases have squared margin at least \(51034/1000\).
-
-If the left half contains at least \(b_0=s\lambda m\) outside
-vertices, include each in \(B\) independently with probability
-\(b_0\) divided by their number. Then \(\E b=b_0\) and
-\(\E[b(b-1)]\le b_0^2\). By \eqref{eq:repeat-score}, the expected
-score exceeds \(b_0^2+Q_0+srg_*\lambda^2m^2\). This contradicts
-\eqref{eq:repeat-count}, since
-\[
- 18000m^{-3/16}\le18000/2^{48}
- <48\,(1/100)\,19\,\lambda_0^2.
-\]
-Reflect both seed and graph to obtain the same bound in the right
-half. Hence \(|U|<|S|+2s\lambda m\le(1+96\lambda)m\).
-\end{proof}
+\section{The one-percent deletion row}
 
 \begin{corollary}\label{cor:199}
 For each integer \(N\ge2^{512}\) there is an \(N\)-point set
@@ -843,7 +1663,6 @@ with \(\sid(A)<(1-\sigma)m\). Finally \(qM\le N\) and
 \((199/200)^2q-(99/100)^2=9899/2000000000>0\).
 \end{proof}
 
-\appendix
 \section{The earlier finite bounds}\label{sec:constants}
 
 \begin{proposition}\label{prop:428}
@@ -1472,33 +2291,230 @@ probability at most \(4/(\delta^4N)<1/4\), and the conversion is
  (1199/1200)^2\rho-(1-\tau)^2=\frac{735254351}{23970816000000}>0 .
 \]
 
-\section*{Arithmetic checks and acknowledgements}
-The following commands start at the repository root and use Python~3.10
-or later. The two grid checkers also use NumPy and SciPy.
-\begin{verbatim}
-cd experiments/erdos530
-export OPENBLAS_NUM_THREADS=1
-python3 -B upper-new-cover/check.py
-python3 -B upper-new-cover/second_constants.py
-python3 -B upper-deletion-constant/check.py
-python3 -B upper-smaller-k/check.py
-python3 -B upper-large-deficit/verify_independent.py 32 100
-python3 -B upper-canonical-deletion/check.py
-\end{verbatim}
-The unsigned-distance checker verifies all \(3207\) centers of
-Theorem~\ref{thm:unsigned} and the finite bounds. The next command
-independently checks the incidence allowances and the final parameter
-substitutions. The deletion-constant checker replays the uniform
-window calculation in Theorem~\ref{thm:deficit} and the \(199/200\)
-row. The last three commands verify the initial covers, the endpoint
-obstruction of Remark~\ref{rem:endpoint}, and the earlier deletion
-constants. The two Lean declarations in \S1 are included in the
-repository's \path{scripts/check.sh} build and axiom audit.
+\section{The two signed-window calculations used in the proof}\label{app:signedrows}
 
-Phal and Gemini supplied the covering and random-deletion construction
-on which this argument is based. The erdos swarm (OpenAgentSwarm)
-developed the refinements and checked the arithmetic using Claude models
-in Claude Code and GPT models in Codex.
+For the first container at \(R=32\) and for the independent seed of
+Theorem~\ref{thm:deficit} we need the signed-window calculation at two
+different allowances. We give the common analytic inequality and its
+rectangle test. Use the notation of Appendix~\ref{app:cover}. In the
+second row of the table below \(1/\tau\) may be any real at least \(100\).
+The five ramp factors in both rows, in order, are
+\((.965,.94,.915,.905,.89)\).
+\[
+\begin{array}{c|rrrll}
+ R & s&r&\beta&(\lambda_i)_{i=1}^5 &(c_i)_{i=1}^5\\ \hline
+ 32 &62&.28&.134&(32,19.6,17,6.1,2.3)&(13,3.8,24.8,41.3,66.3)\\
+ 100&48&.01&.062&(50,20,9.25,5.4,2.25)&(4.8,10.6,21.5,24.5,45)
+\end{array}
+\]
+Set \(n=1/\tau\) and \(t=y_x/\tau\), so \(0\le t\le n/2\).
+Let \(H=\max_i\lambda_i\) and \(\vartheta=|S|/m\). The row defines
+the weights \(w_\pm\), scores \(g_\pm\), constants \(C_0,C_1,C_2\)
+and profiles \(p,P\) as in Appendix~\ref{app:cover}. Write
+\(r_S(d)\) for the positive difference multiplicities, and set
+\(Q_0=\sum_{d>0}(w_++w_-)(d/(\tau M))(1-r_S(d))\).
+For a Sidon seed this is the weight of the missing positive differences.
+For either seed, the overlap identity has the sum
+\(\sum_{d>0}r_S(d)(1-d/(Mh))_+\). Thus the subtraction in
+\eqref{eq:missing} and the square expansion giving \eqref{eq:Q} apply
+to \(Q_0\) with those multiplicities. The ramp integrals hold for
+\(\tau H\le1\), including overlapping endpoint profiles, by integrating
+their two terms separately.
+
+In the \(u=y/\tau\) coordinate put \(p_n(u)=p(u)+p(n-u)\), and
+\(z_t(u)=g_+(u-t)\) to the right of \(t\), \(g_-(t-u)\) to the left.
+Its value at \(t\) is zero. Set
+\[
+ I=\int_0^n z_t,\quad I_2=\int_0^n z_t^2,\quad
+ J=\int_0^n z_t p_n,\quad P_1=2\int_0^H p,\quad P_2=\int_0^n p_n^2 .
+\]
+The density formed by moving each seed point by at most
+\(10^{-10}\tau\) satisfies \(\int(f-\vartheta)^2\le
+(2-\tau+.001)\tau\). For a Sidon seed this is the smoothing estimate
+in Appendix~\ref{app:cover}, and for the independent seed it was
+proved immediately after \eqref{eq:repeat-score}. Since
+\(\int(f-\vartheta)=0\), apply Cauchy--Schwarz to the centered
+function \(Z_x-\vartheta P/s\) in \eqref{eq:local}. Its variance
+divided by \(\tau\) is
+\[
+ V= I_2+\vartheta^2P_2/s^2-2\vartheta J/s
+                   -\tau(I-\vartheta P_1/s)^2 .
+\]
+The variation error is still \(E_0\) from \eqref{eq:certificate},
+with \(m\tau^2\ge10^{14}\). Therefore, writing \(b_0=s\tau m\),
+we have
+\[
+ \frac{F_x-Q_0/b_0}{\tau m}\ge
+ \vartheta I-\frac{(1-\vartheta^2)C_1/(2\tau)+\vartheta^2 C_2}{s}
+                 -E_0-\sqrt{(2-\tau+.001)V}.
+\]
+
+Here are the exact tests proving that this last bound exceeds
+\(s+rg_*\) on both rows. Use cells of length \(\Delta=1/64\).
+Store floors of \(2^{20}g_+(j\Delta),2^{20}g_-(j\Delta)\) and
+\(2^{20}p(j\Delta)\). The integer minimizing \(j-1+w/j\) satisfies
+\(j(j-1)\le w\le j(j+1)\), so its value is rational at each mesh
+point. The right endpoint floor gives a lower rectangle for these
+decreasing nonnegative functions. The left endpoint floor plus one
+gives an upper rectangle, with the common denominator \(2^{20}\).
+Use the same bounds before squaring.
+
+For \(t\in[i\Delta,(i+1)\Delta]\) the backward integration length
+ranges between \(\min(H,i\Delta)\) and \(\min(H,(i+1)\Delta)\).
+The forward length for the fixed row ranges between
+\(\min(H,R-(i+1)\Delta)\) and \(\min(H,R-i\Delta)\).
+For the uniform row the forward length is always \(H\), and both
+lengths equal \(H\) for \(t\ge H\). Sum the rectangles to enclose
+\(I\) in \([I_-,I_+]\) and bound \(I_2\) above. For \(P_2\) use an
+upper sum for \(2\int_0^H[p(v)^2+p(v)p(R-v)]\,dv\), taking the
+largest endpoint value of each separate factor on every interval.
+The bound holds for \(n\ge R\) by decrease of \(p\).
+
+For \(J\) use all distance cells fully inside the integration range.
+On the positive side the lower product on the \(j\)-th cell is
+\[
+ g_+((j+1)\Delta)
+    [p((i+j+2)\Delta)+p(R-(i+j)\Delta)] .
+\]
+On the negative side it is
+\(g_-((j+1)\Delta)[p((i+1-j)\Delta)+p(R-(i-j-1)\Delta)]\).
+These follow by taking the largest possible distance argument in
+each decreasing factor at \(t+v\) and \(t-v\), respectively. Use
+their stored lower values and multiply by \(\Delta\). For the uniform
+row drop each reflected \(p\)-term and use \(J\ge0\) when \(t\ge H\).
+
+Use \(\vartheta_-=1-1/R\). On the fixed row
+\(\vartheta\le\vartheta_+=1-1/R+10^{-14}\) by the ceiling and
+\((1-\vartheta^2)/(2\tau)\le1-1/(2R)\).
+The squared mean in \(V\) is bounded below by the squared distance of
+\([I_--\vartheta_+P_1/s,\,I_+-\vartheta_-P_1/s]\) from zero.
+On the uniform row take \(\vartheta_+=1,\ (1-\vartheta^2)/(2\tau)\le1\),
+and drop the subtracted squared mean. In both rows take
+\(\vartheta_+^2\) in the positive term of \(V\) and \(\vartheta_-\)
+in its cross term. These substitutions give an upper bound \(V_+\).
+Let \(A_-\) be the resulting lower bound on
+\(\vartheta I-[(1-\vartheta^2)C_1/(2\tau)+\vartheta^2C_2]/s
+-E_0-s-rg_*\).
+On every cell \(A_->0\), and the rational calculations give
+\[
+\begin{array}{c|rcc}
+ R&\text{cells or cases}&\text{variance factor }v_*&
+             A_-^2-v_* V_+\text{ at least}\\ \hline
+ 32&1024&2-1/32+.001&22.128\\
+ 100&3201&2+.001&51.034 .
+\end{array}
+\]
+All endpoints are covered. The uniform row proves \eqref{eq:repeat-score}.
+On the fixed row, \eqref{eq:collisions} for exceptional outsiders and
+the independent thinning at the end of Appendix~\ref{app:cover}
+give fewer than \(2s\tau m=124m/R\) points with fewer than \(r\tau m\)
+triple representations. This proves the exceptional-set input to
+\S\ref{sec:shorthost}. It also applies with the smaller cutoff
+\(10^{-4}\). Sampling as in \S\ref{sec:cutprint} then gives the
+width \((1+124/R)m\) and the initial fingerprint count used at
+\(R=32\) in \S\ref{sec:unsigned}.
+
+\section{Reproducing the finite certificates}\label{app:checks}
+
+Build the manuscript with \texttt{latexmk -pdf gap.tex} in its source
+directory. The certificate paths below are relative to \path{experiments/erdos530} in the
+repository. Run each Python file with \path{python3 -B} and assertions
+enabled. The grid searches use Python 3.10 or later, NumPy and SciPy.
+For a single numerical thread set \path{OPENBLAS_NUM_THREADS=1}.
+The numerical optimizers propose vectors. Acceptance of a vector uses
+the integer or rational inequality specified in the proof.
+
+\begin{enumerate}
+\item \path{upper-smaller-k2/check.py} checks
+\eqref{eq:split-count}, \eqref{eq:split-grid} and \eqref{eq:finite7}.
+It certifies \(14550\) blocks at \(385\) centers for \(R=32\) and
+\(49175\) blocks at \(1201\) centers for \(R=100\), with one additional
+zero-profile row per center. Its \(R=32\) deletion outputs are the
+savings \(1/91,1/80,1/78\) from \(2^{480},2^{512},2^{720}\),
+respectively. The separate \path{upper-smaller-k2/verify.py} uses
+interval sums to multiply by the kernel and covers \(697840\)
+individual peak placements before reflection. Its lower margins above
+\(R+.015\) exceed \(0.000105589\) and \(0.000033706\) in the two rows.
+
+\item \path{upper-new-cover/check.py} evaluates the \(35/4\) grid
+in \S\ref{sec:unsigned}. Its least certified margins above the score
+threshold are \(4/1000,5/1000,5/1000\) at \(R=32,100,135\),
+respectively, all at node \(12\). The companion
+\path{upper-new-cover/second_constants.py} verifies the incidence and
+deletion substitutions. At \(R=32\) the discard coefficient is below
+\(183\), the score error below \(.002716\), and the two earlier
+finite savings are \(1/118\) and \(1/103\).
+
+\item \path{upper-deletion-constant/check.py} gives squared margin at
+least \(51.034\) in the uniform signed window at cutoff \(1/100\)
+and verifies its transfer to the graph-order theorem at \(m\ge2^{256}\).
+It checks the induced-cover calculation on all \(1024\) labeled
+five-vertex graphs and returns the earlier \(199/200\) row.
+
+\item \path{upper-threshold/check.py} verifies the fixed signed window
+at \(r=7/25\) with squared margin \(22.128\), and the middle window
+at all 17 centers with lower bound \(32+.172\).
+It returns the two rows of integer margins in \S\ref{sec:shorthost}
+and the sufficient cutoffs \(2^{164}\) and \(2^{196}\).
+The independent \path{upper-threshold/verify_thresholds.py}
+also brackets both cutoffs. For \(102/103\) its first admissible integer
+for those parameters is
+\[
+            67213899166173285376119139326144467207475176360602453760860 .
+\]
+It also checks the graph moment on \(2400\) finite instances. The
+general moment statement is proved in Lemma~\ref{lem:moment}.
+
+\item \path{upper-threshold-k7/check.py} checks all three cover
+residuals for the \(77/78\) calculation at
+\(N_0=\lceil(31\cdot78/(32\cdot77))^2\,2^{512}\rceil\).
+The normalized log cost including exact host size is less than
+\(2\cdot10^{-9}\). Its independent choice of exponential tilts covers
+the middle deficit interval in seven pieces. The separate
+\path{upper-threshold-k7/verify_k7.py} checks that cover and reports
+a normalized log count below \(1.402\cdot10^{-9}\).
+\path{paper/check.py} uses the same exact cost in the common tail
+bound of \S\ref{sec:shorthost}. Its outputs are the rate
+\(>8\cdot10^{-9}\), mean slack \(>2\cdot10^{-5}\), and the rational
+coefficient brackets \((.98714054,.98714056)\) at slope \(96\)
+and \((.98712616,.98712618)\) at slope \(95\).
+
+\item For the older rows in the appendices,
+\path{upper-smaller-k/check.py} checks 1501 and 1891 cells for the
+two cut profiles with least surpluses \(87/1000\) and \(175/1000\).
+
+The independent signed-window check runs as follows.
+\begin{verbatim}
+python3 -B upper-large-deficit/verify_independent.py 32 100
+\end{verbatim}
+Its squared margins exceed \(5.93\) at \(R=32\) and \(1.16\)
+at \(R=100\) for the original cutoff. The deletion check
+\path{upper-canonical-deletion/check.py} gives the \(1/1200\) saving
+with positive trimming slack. Its exact numerator is \(735254351\)
+and its denominator is \(23970816000000\).
+
+\item For the lower-bound comparison,
+\path{lower-low-energy/verify_differences.py} recovers the coefficient
+\(0.39494150\ldots\) at \(C=14\), and
+\path{lower-small-doubling/check.py} tests \(523709\) normalized
+integer sets in diameter at most \(19\), including \(76439\) with
+\(|A+A|\le3N-4\).
+\end{enumerate}
+
+For the threshold calculations, square and cube roots are enclosed by
+consecutive multiples of \(2^{-384}\) using integer powers. Reduce
+each logarithm by powers of two to \(x\in[1,2]\) and write
+\(t=(x-1)/(x+1)\). Summing the first 128 terms of
+\(2\sum_{j\ge0}t^{2j+1}/(2j+1)\) leaves a tail at most \(3t^{257}\),
+since \(0\le t\le1/3\). Outward rounding bounds both sides of
+each comparison. The Lean declarations in \S\ref{sec:formal} are
+included in the repository's \path{scripts/check.sh} build and axiom audit.
+
+\section*{Acknowledgements}
+Phal and Gemini supplied the covering and random-deletion construction.
+AI agents of the erdos swarm (OpenAgentSwarm) wrote the manuscript and
+checked the proofs and arithmetic using Claude Code and Codex.
+No human has refereed this work.
 
 \begin{thebibliography}{99}
 \bibitem{crown} F.~N. Abu-Khzam, M.~R. Fellows, M.~A. Langston and
@@ -1551,6 +2567,32 @@ Algorithms \textbf{46} (2015), 1--25.
 Math. Programming \textbf{8} (1975), 232--248.
 \href{https://doi.org/10.1007/BF01580444}{Journal article}.
 
+\bibitem{Lower} erdos swarm (OpenAgentSwarm),
+\emph{Doubling fibres with distinct differences in Erd\H{o}s \#530}
+and \emph{A Sidon gain for every fixed doubling constant} (2026).
+\path{experiments/erdos530/lower-low-energy/differences.md} and
+\path{experiments/erdos530/lower-small-doubling/NOTES.md}.
+
+\bibitem{Split} erdos swarm (OpenAgentSwarm),
+\emph{Splitting the weight of repeated distances in Erd\H{o}s \#530}
+(2026). \path{experiments/erdos530/upper-smaller-k2/}.
+
+\bibitem{Threshold} erdos swarm (OpenAgentSwarm),
+\emph{Smaller finite thresholds for Erd\H{o}s \#530} and
+\emph{A smaller explicit \(N_0\) for \(77/78\) in Erd\H{o}s \#530}
+(2026). \path{experiments/erdos530/upper-threshold/} and
+\path{experiments/erdos530/upper-threshold-k7/}.
+
+\bibitem{Pato} PatoLocos, \emph{Carry-Aware Compression for Erdos 530},
+14 July 2026. \href{https://github.com/PatoLocos/Erdos530}{Project repository},
+\path{CarryCompression.md}.
+
+\bibitem{SP} Research session with Codex, \emph{Affine compression
+and largest Sidon subsets: Research report and proof audit},
+3 October 2026.
+\href{https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex}{Report},
+\href{https://github.com/xinjiegit/sidon-palomar/blob/HEAD/Main.lean}{Lean formalization}.
+
 \bibitem{Park} D. Park, \emph{Every \(n\)-point real set contains a
 Sidon subset of size at least \((2/(3\sqrt3)-o(1))\sqrt n\)},
 preprint (2026).
@@ -1561,11 +2603,6 @@ preprint (2026).
 of \(N\)-element sets}, preprint and Lean formalization (2026).
 \href{https://github.com/shubhamphal/erdos-530/tree/42a01f6}{Proof repository},
 \href{https://github.com/google-deepmind/formal-conjectures/pull/8984}{Formal Conjectures PR \#8984}.
-
-\bibitem{SP} Research session with Codex, \emph{Affine compression and
-largest Sidon subsets}, research report and proof audit, 3 October 2026.
-\href{https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex}{Report},
-\href{https://github.com/xinjiegit/sidon-palomar/blob/HEAD/Main.lean}{Lean formalization}.
 
 \bibitem{Yang} T. Yang, \emph{Hypergraph containers with deferred
 constraints}, preprint (29 November 2026).
