@@ -107,10 +107,65 @@ structure OutsiderInputs : Prop where
 private theorem kernel_zero : kernel 0 = 17 / 175 + 192 / 25 := by
   norm_num [kernel]
 
-private theorem coord_iso (M : ℕ) (g : Bool × ℤ) (a : ℤ) :
+/-- Conjugating an integer isometry by the host coordinate gives a real isometry. -/
+theorem coord_iso (M : ℕ) (g : Bool × ℤ) (a : ℤ) :
     isoR g.1 (if g.1 then 32 * ((g.2 : ℝ) - 1) / M else 32 * (g.2 : ℝ) / M) (coord M a) =
       coord M (iso g a) := by
   rcases g with ⟨_ | _, t⟩ <;> simp [isoR, iso, coord] <;> ring
+
+/-- The midpoint coordinate of each integer in the host lies strictly between 0 and 32. -/
+theorem coord_mem_Ioo {M a : ℕ} (ha : a ∈ host M) : coord M a ∈ Set.Ioo (0 : ℝ) 32 := by
+  obtain ⟨h1, h2⟩ := mem_Icc.mp ha
+  have h1' : (1 : ℝ) ≤ a := by exact_mod_cast h1
+  have h2' : (a : ℝ) ≤ M := by exact_mod_cast h2
+  have hM : (0 : ℝ) < M := by linarith only [h1', h2']
+  unfold coord
+  push_cast
+  exact ⟨div_pos (by linarith only [h1']) hM, (div_lt_iff₀ hM).mpr (by linarith only [h2'])⟩
+
+/-- If there are at least `(s + ε)τm` outsiders, test a set of at most `m/3` of them.
+After the exceptional vertices in the incidence lemma are removed, `⌈sτm⌉` still remain. -/
+theorem outsider_samples {A : Finset ℕ} {s m : ℝ} (hm : (2 : ℝ) ^ 240 ≤ m)
+    (hs : 0 ≤ s) (hs' : s ≤ 10) (hA : (s + eps) * tau * m ≤ A.card) :
+    ∃ B₀ ⊆ A, (B₀.card : ℝ) ≤ m / 3 ∧
+      ∀ Z ⊆ B₀, (Z.card : ℝ) ≤ 16 / 9 / 18 ^ 4 * m →
+        ∃ B ⊆ B₀ \ Z, B.card = ⌈s * tau * m⌉₊ := by
+  have hm₀ : 0 ≤ m := le_trans (by norm_num) hm
+  have hτ : 0 ≤ tau := by norm_num [tau]
+  have hpos : 0 ≤ (s + eps) * tau * m := by
+    exact mul_nonneg (mul_nonneg (add_nonneg hs (by norm_num [eps])) hτ) hm₀
+  obtain ⟨B₀, hB₀, hc⟩ := exists_subset_card_eq (Nat.ceil_le.mpr hA)
+  refine ⟨B₀, hB₀, ?_, ?_⟩
+  · rw [hc]
+    calc (⌈(s + eps) * tau * m⌉₊ : ℝ) ≤ (s + eps) * tau * m + 1 :=
+          (Nat.ceil_lt_add_one hpos).le
+      _ ≤ (10 + eps) * tau * m + 1 := by gcongr
+      _ ≤ m / 3 := by norm_num [eps, tau]; linarith only [hm]
+  · intro Z hZ hcard
+    apply exists_subset_card_eq
+    apply Nat.ceil_le.mpr
+    have hdiff : ((B₀ \ Z).card : ℝ) + Z.card = B₀.card := by
+      exact_mod_cast card_sdiff_add_card_eq_card hZ
+    have hbase : (s + eps) * tau * m ≤ B₀.card := hc ▸ Nat.le_ceil _
+    have hcost : (Z.card : ℝ) ≤ eps * tau * m :=
+      hcard.trans (mul_le_mul_of_nonneg_right (by norm_num [eps, tau]) hm₀)
+    linarith only [hdiff, hbase, hcost]
+
+/-- Scaling a seed of size at least `(1−τ)m − 160m^(7/8)` by `32/m` gives the
+mass required by both kernel estimates. Here `u = m^(1/8) ≥ 2^30`. -/
+theorem seed_mass_ge {m u n : ℝ} (hu : (2 : ℝ) ^ 30 ≤ u) (hm : m = u ^ 8)
+    (hn : (1 - tau) * m - 160 * u ^ 7 ≤ n) :
+    31 - 1 / 10 ^ 5 ≤ n * (32 / m) := by
+  have hu₀ : 0 < u := lt_of_lt_of_le (by norm_num) hu
+  have hm₀ : 0 < m := hm ▸ pow_pos hu₀ 8
+  rw [← mul_div_assoc, le_div_iff₀ hm₀]
+  have herr : 5120 * u ^ 7 ≤ 1 / 10 ^ 5 * m := by
+    rw [hm]
+    calc 5120 * u ^ 7 ≤ (1 / 10 ^ 5 * u) * u ^ 7 :=
+          mul_le_mul_of_nonneg_right (by linarith only [hu]) (pow_pos hu₀ 7).le
+      _ = _ := by ring
+  norm_num [tau] at hn
+  linarith only [hn, herr]
 
 /-- The arithmetic of §3: the summed lower bound (lemma 7) against the charging and energy
 bounds (lemmas 5, 6) leaves `0.014 < 32 w W(0) + 2 s c w + 2·1024·183·W(0)/u`. -/
@@ -252,7 +307,6 @@ theorem few_outsiders_of_inputs (inputs : OutsiderInputs)
     rcases Nat.eq_zero_or_pos M with h | h
     · rw [h] at hm₀; simp at hm₀
     · exact h
-  have hMr : (0 : ℝ) < M := by exact_mod_cast hMpos
   have hsq : Real.sqrt M ^ 2 = M := Real.sq_sqrt (Nat.cast_nonneg M)
   obtain ⟨u, hu⟩ : ∃ u : ℝ, u = Real.sqrt M ^ (1 / 8 : ℝ) := ⟨_, rfl⟩
   have hu₀ : 0 < u := hu ▸ Real.rpow_pos_of_pos hm₀ _
@@ -265,35 +319,11 @@ theorem few_outsiders_of_inputs (inputs : OutsiderInputs)
     apply le_of_pow_le_pow_left₀ (n := 8) (by decide) hu₀.le
     rw [← hu8]
     exact le_trans (by norm_num) hm
-  -- the tested outsiders
-  have hn₀ : ⌈(sCoef + eps) * tau * Real.sqrt M⌉₊ ≤ (U \ S).card := Nat.ceil_le.mpr hcon
-  obtain ⟨B₀, hB₀, hB₀card⟩ := exists_subset_card_eq hn₀
-  have hpos₀ : 0 ≤ (sCoef + eps) * tau * Real.sqrt M := by
-    have : (0 : ℝ) ≤ (sCoef + eps) * tau := by norm_num [sCoef, eps, tau]
-    exact mul_nonneg this hm₀.le
-  have hB₀lt : (B₀.card : ℝ) < (sCoef + eps) * tau * Real.sqrt M + 1 := by
-    rw [hB₀card]; exact Nat.ceil_lt_add_one hpos₀
-  have hB₀ge : (sCoef + eps) * tau * Real.sqrt M ≤ B₀.card := by
-    rw [hB₀card]; exact Nat.le_ceil _
-  have hb₀ : (B₀.card : ℝ) ≤ Real.sqrt M / 3 := by
-    norm_num [sCoef, eps, tau] at hB₀lt ⊢
-    linarith only [hB₀lt, hm]
+  obtain ⟨B₀, hB₀, hb₀, hsample⟩ := outsider_samples (s := sCoef) hm
+    (by norm_num [sCoef]) (by norm_num [sCoef]) hcon
   obtain ⟨Z, hZ, hZcard, hrest⟩ :=
     inputs.incidences hm hU hSU hsid hind hedges hquads hle hB₀ hb₀
-  have hpos : 0 ≤ sCoef * tau * Real.sqrt M := by
-    have : (0 : ℝ) ≤ sCoef * tau := by norm_num [sCoef, tau]
-    exact mul_nonneg this hm₀.le
-  have hb : ⌈sCoef * tau * Real.sqrt M⌉₊ ≤ (B₀ \ Z).card := by
-    have h1 := card_sdiff_add_card_eq_card hZ
-    have h2 : ((B₀ \ Z).card : ℝ) = (B₀.card : ℝ) - Z.card := by
-      rw [← h1]; push_cast; ring
-    have h3 := Nat.ceil_lt_add_one hpos
-    have h4 : ((⌈sCoef * tau * Real.sqrt M⌉₊ : ℕ) : ℝ) < ((B₀ \ Z).card : ℝ) := by
-      rw [h2]
-      norm_num [sCoef, eps, tau] at h3 hB₀ge hZcard ⊢
-      linarith only [h3, hB₀ge, hZcard, hm]
-    exact_mod_cast h4.le
-  obtain ⟨B, hBsub, hBcard⟩ := exists_subset_card_eq hb
+  obtain ⟨B, hBsub, hBcard⟩ := hsample Z hZ hZcard
   obtain ⟨P, g, hP, hdisc, hD, hg⟩ := hrest B hBsub
   have hBU : B ⊆ U \ S := (hBsub.trans sdiff_subset).trans hB₀
   have hBhost : B ⊆ host M \ S := fun x hx =>
@@ -301,26 +331,9 @@ theorem few_outsiders_of_inputs (inputs : OutsiderInputs)
   have hS : S ⊆ host M := hSU.trans hU
   have hch := inputs.charging hMpos hS hBhost hP hD hg
   have hen := inputs.energy hMpos hS hsid
-  have hcoord : ∀ a ∈ host M, coord M (a : ℤ) ∈ Set.Ioo (0 : ℝ) 32 := by
-    intro a ha
-    obtain ⟨h1, h2⟩ := mem_Icc.mp ha
-    have h1' : (1 : ℝ) ≤ a := by exact_mod_cast h1
-    have h2' : (a : ℝ) ≤ M := by exact_mod_cast h2
-    unfold coord
-    push_cast
-    exact ⟨div_pos (by linarith only [h1']) hMr,
-      (div_lt_iff₀ hMr).mpr (by linarith only [h2'])⟩
   have hw₀ : (0 : ℝ) ≤ 32 / Real.sqrt M := by positivity
-  have hmass : 31 - 1 / 10 ^ 5 ≤ (S.card : ℝ) * (32 / Real.sqrt M) := by
-    rw [← mul_div_assoc, le_div_iff₀ hm₀]
-    rw [h78] at hge
-    have h1 : 5120 * u ^ 7 ≤ 1 / 10 ^ 5 * Real.sqrt M := by
-      rw [hu8]
-      have : (5120 : ℝ) * u ^ 7 ≤ 1 / 10 ^ 5 * u * u ^ 7 :=
-        mul_le_mul_of_nonneg_right (by linarith only [hlarge]) (pow_pos hu₀ 7).le
-      linarith only [this, show (1 : ℝ) / 10 ^ 5 * u * u ^ 7 = 1 / 10 ^ 5 * u ^ 8 by ring]
-    norm_num [tau] at hge
-    linarith only [hge, h1]
+  rw [h78] at hge
+  have hmass := seed_mass_ge hlarge hu8 hge
   have hBne : B.Nonempty := by
     apply card_pos.mp
     rw [hBcard]
@@ -335,7 +348,7 @@ theorem few_outsiders_of_inputs (inputs : OutsiderInputs)
         2 * cCharge * sCoef ^ 2 * psi (coord M x) := by
     intro x hx
     have h := inputs.lower S (fun a : ℕ => coord M (a : ℤ)) hw₀
-      (fun a ha => hcoord a (hS ha)) hmass (hcoord x (mem_sdiff.mp (hBhost hx)).1) (g x).1
+      (fun _ ha => coord_mem_Ioo (hS ha)) hmass (coord_mem_Ioo (mem_sdiff.mp (hBhost hx)).1) (g x).1
       (if (g x).1 then 32 * (((g x).2 : ℝ) - 1) / M else 32 * ((g x).2 : ℝ) / M)
     simp only [coord_iso] at h
     exact h
@@ -349,6 +362,7 @@ theorem few_outsiders_of_inputs (inputs : OutsiderInputs)
     linarith only [this]
   have hb2 : (B.card : ℝ) < sCoef * Real.sqrt M / 32 + 1 := by
     rw [hBcard]
+    have hpos := mul_nonneg (by norm_num [sCoef, tau] : 0 ≤ sCoef * tau) hm₀.le
     have := Nat.ceil_lt_add_one hpos
     norm_num [tau] at this ⊢
     linarith only [this]
@@ -403,7 +417,7 @@ open private prob_extension_le exists_small_sample triples support supports
   support_properties excludes_extension from ErdosSwarm.Erdos530Gap.Fingerprint in
 /-- The accepted sampler, used as in `Erdos530Gap428.Assembly`: it excludes every point
 outside `S ∪ E`, so `|C₁(T)| ≤ |S| + |E| < (1 − τ)m + 1 + 124 τ m < 5m`. -/
-private theorem initial_cover (inputs : CoverInputs) {M : ℕ} {S : Finset ℕ}
+private theorem initial_cover (initial : type_of% @exceptional_card_32) {M : ℕ} {S : Finset ℕ}
     (hm : 10 ^ 14 / tau ^ 2 ≤ Real.sqrt M) (hS : S ⊆ host M)
     (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M tau) :
     ∃ T ∈ initialFamily M, T ⊆ S := by
@@ -463,30 +477,41 @@ private theorem initial_cover (inputs : CoverInputs) {M : ℕ} {S : Finset ℕ}
     exact hTX x (mem_sdiff.mpr ⟨(mem_filter.mp hx).1, h⟩) hx
   have hcard : ((extension M T).card : ℝ) ≤ (S.card : ℝ) + E.card := by
     exact_mod_cast (card_le_card hC).trans (card_union_le _ _)
-  have hE := inputs.initial hm hS hsid hk
+  have hE := initial hm hS hsid hk
   change (E.card : ℝ) < 124 * tau * m at hE
   have hc : ((extension M T).card : ℝ) ≤ 5 * m := by
     norm_num [tau] at hE hceil hm ⊢
     linarith only [hcard, hceil, hE, hm]
   exact ⟨T, mem_filter.mpr ⟨mem_powerset.mpr (hTS.trans hS), hTcard, hc⟩, hTS⟩
 
-/-- One initial container `C` and one Sidon target: the leaf of the level-`⌈m^(1/8)⌉` run
-contains the target and has `|F ∪ U| ≤ (1 + Kτ)m`. Choose an independent seed
-`S' ⊆ S ∩ U` with `|F| + |S'| = k`; then `|F ∪ U| = k + |U \ S'|` and lemma 4 applies.
-The allowance is `(K − s − ε + 1)τ m = m/160000 ≥ 1`. -/
-private theorem refined_size (inputs : CoverInputs) {M : ℕ} {C S : Finset ℕ}
+/-- The outsider estimate needed on the live set of a level-`⌈m^(1/8)⌉` refinement.
+Different kernel estimates give different bounds `b` for the same class of graphs. -/
+def OutsiderBound (M : ℕ) (b : ℝ) : Prop :=
+  ∀ {U S : Finset ℕ} {G : SimpleGraph ℕ}, U ⊆ host M → S ⊆ U →
+    IsSidon (S : Set ℕ) → G.IsIndepSet (S : Set ℕ) →
+    ((adjacentPairs G U).card : ℝ) ≤ 101 / 20 * Real.sqrt M ^ (9 / 8 : ℝ) →
+    ((edgeFreeQuadruples G U).card : ℝ) ≤ 5 * (101 / 100) ^ 3 * Real.sqrt M ^ (11 / 8 : ℝ) →
+    (S.card : ℝ) ≤ Real.sqrt M →
+    (1 - tau) * Real.sqrt M - 160 * Real.sqrt M ^ (7 / 8 : ℝ) ≤ S.card →
+    ((U \ S).card : ℝ) < b
+
+/-- Choose an independent seed `S' ⊆ S ∩ U` with `|F| + |S'| = k`. The terminal
+container has size `k + |U \ S'|`, so the outsider estimate controls its size. -/
+private theorem refined_size (census : type_of% @leaf_census) {M : ℕ} {C S : Finset ℕ}
+    {b width : ℝ} (outsiders : OutsiderBound M b)
+    (hwidth : (1 - tau) * Real.sqrt M + 1 + b ≤ width)
     (hm : (2 : ℝ) ^ 240 ≤ Real.sqrt M) (hC : C ⊆ host M)
     (hn : (C.card : ℝ) ≤ 5 * Real.sqrt M) (hSC : S ⊆ C) (hsid : IsSidon (S : Set ℕ))
     (hk : seedSize M tau ≤ S.card) :
     let L := (follow C (level8 (Real.sqrt M)) S).1.leaf
     S ⊆ L.fixed ∪ L.live ∧ L.fixed ∪ L.live ⊆ C ∧
-      ((L.fixed ∪ L.live).card : ℝ) ≤ (1 + K * tau) * Real.sqrt M := by
+      ((L.fixed ∪ L.live).card : ℝ) ≤ width := by
   classical
   intro L
   obtain ⟨m, hmdef⟩ : ∃ m : ℝ, m = Real.sqrt M := ⟨_, rfl⟩
   obtain ⟨l, hldef⟩ : ∃ l : ℕ, l = level8 m := ⟨_, rfl⟩
   obtain ⟨u, hu⟩ : ∃ u : ℝ, u = m ^ (1 / 8 : ℝ) := ⟨_, rfl⟩
-  rw [← hmdef] at hm hn ⊢
+  rw [← hmdef] at hm hn
   have hm₀ : 0 < m := lt_of_lt_of_le (by norm_num) hm
   have hu₀ : 0 < u := hu ▸ Real.rpow_pos_of_pos hm₀ _
   have hu8 : u ^ 8 = m := by rw [hu, ← Real.rpow_mul_natCast hm₀.le]; norm_num
@@ -511,7 +536,7 @@ private theorem refined_size (inputs : CoverInputs) {M : ℕ} {C S : Finset ℕ}
   subst hLdef
   obtain ⟨_, _, hfollow, hinside, hdisj, hfixed⟩ := refinement_path C S l hl3 hSC hsid
   obtain ⟨hyes, _⟩ := refinement_accounting C S l hl3 hSC hsid
-  obtain ⟨hedge, hquad⟩ := inputs.census C S l hl3 hSC hsid
+  obtain ⟨hedge, hquad⟩ := census C S l hl3 hSC hsid
   set F := (follow C l S).1.fixed with hF
   set U := (follow C l S).1.live with hU
   have hcov : S ⊆ F ∪ U := hfollow.1
@@ -557,9 +582,9 @@ private theorem refined_size (inputs : CoverInputs) {M : ℕ} {C S : Finset ℕ}
   have hS'real : (S'.card : ℝ) = (seedSize M tau : ℝ) - F.card := by
     rw [hS'card, Nat.cast_sub hFk]
   have hl2 : 8 * l ^ 2 ≤ 3 * l ^ 3 := by nlinarith only [hl3, sq_nonneg l]
-  have hout := few_outsiders_of_inputs inputs.toOutsiderInputs (M := M) (U := U) (S := S')
+  have hout := outsiders (U := U) (S := S')
     (G := (follow C l S).1.leaf.graph)
-    (by rw [← hmdef]; exact hm) ((subset_union_right.trans hinside).trans hC) hS'U
+    ((subset_union_right.trans hinside).trans hC) hS'U
     (Set.IsSidon.subset hsid (hS'.trans inter_subset_left))
     (hindep.mono (coe_subset.mpr hS'))
     (by
@@ -586,31 +611,31 @@ private theorem refined_size (inputs : CoverInputs) {M : ℕ} {C S : Finset ℕ}
     (by
       rw [← hmdef, h78, hS'real]
       linarith only [hkle, hFu])
-  rw [← hmdef] at hout
+  rw [← hmdef] at hwidth
   have hsplit : (F ∪ U).card = seedSize M tau + (U \ S').card := by
     have h1 : (F ∪ U).card = F.card + U.card := card_union_of_disjoint hdisj
     have h2 := card_sdiff_add_card_eq_card hS'U
     omega
   rw [hsplit]
   push_cast
-  have h1 : (1 : ℝ) ≤ (K - sCoef - eps + 1) * tau * m := by
-    norm_num [K, sCoef, eps, tau]
-    linarith only [hm]
-  linarith only [hout, hklt, h1]
+  linarith only [hout, hklt, hwidth]
 
-/-- Theorem 1 of the note at `τ = 1/32` from lemmas 1–4: refine every initial container at
-level `⌈m^(1/8)⌉` and keep the outputs `F ∪ U` of the stated size. -/
-theorem cover_35_4_of_inputs (inputs : CoverInputs) {M : ℕ}
+/-- Refine each initial container at level `⌈m^(1/8)⌉` and keep the outputs of size at
+most `width`. The count is independent of the bound used for the live outsiders. -/
+theorem cover_of_outsider_bound (initial : type_of% @exceptional_card_32)
+    (census : type_of% @leaf_census) (count : type_of% @leaf_count)
+    {M : ℕ} {b width : ℝ} (outsiders : OutsiderBound M b)
+    (hwidth : (1 - tau) * Real.sqrt M + 1 + b ≤ width)
     (hm : (2 : ℝ) ^ 240 ≤ Real.sqrt M) :
     ∃ 𝒞 : Finset (Finset ℕ),
       (𝒞.card : ℝ) ≤ Real.exp (coverLog M tau + recordLog (Real.sqrt M)) ∧
-      (∀ C ∈ 𝒞, C ⊆ host M ∧ (C.card : ℝ) ≤ (1 + K * tau) * Real.sqrt M) ∧
+      (∀ C ∈ 𝒞, C ⊆ host M ∧ (C.card : ℝ) ≤ width) ∧
       ∀ S ⊆ host M, IsSidon (S : Set ℕ) → seedSize M tau ≤ S.card → ∃ C ∈ 𝒞, S ⊆ C := by
   classical
   let out (T : Finset ℕ) : Finset (Finset ℕ) :=
     (leaves (extension M T) (level8 (Real.sqrt M))).image fun L => L.fixed ∪ L.live
   let 𝒞 := ((initialFamily M).biUnion out).filter fun C =>
-    C ⊆ host M ∧ (C.card : ℝ) ≤ (1 + K * tau) * Real.sqrt M
+    C ⊆ host M ∧ (C.card : ℝ) ≤ width
   have hscale : 10 ^ 14 / tau ^ 2 ≤ Real.sqrt M := le_trans (by norm_num [tau]) hm
   have hM : 2 ≤ M := by
     have hsq : Real.sqrt M ^ 2 = M := Real.sq_sqrt (Nat.cast_nonneg M)
@@ -623,7 +648,7 @@ theorem cover_35_4_of_inputs (inputs : CoverInputs) {M : ℕ}
           exact_mod_cast card_biUnion_le
       _ ≤ ∑ _T ∈ initialFamily M, Real.exp (recordLog (Real.sqrt M)) :=
           sum_le_sum fun T hT =>
-            (Nat.cast_le.mpr card_image_le).trans (inputs.count hm (mem_filter.mp hT).2.2)
+            (Nat.cast_le.mpr card_image_le).trans (count hm (mem_filter.mp hT).2.2)
       _ = (initialFamily M).card * Real.exp (recordLog (Real.sqrt M)) := by simp
       _ ≤ Real.exp (coverLog M tau) * Real.exp (recordLog (Real.sqrt M)) :=
           mul_le_mul_of_nonneg_right (initial_count hM) (Real.exp_nonneg _)
@@ -631,15 +656,30 @@ theorem cover_35_4_of_inputs (inputs : CoverInputs) {M : ℕ}
   · intro S hS hsid hk
     obtain ⟨S₀, h₀, hk₀⟩ := exists_subset_card_eq hk
     obtain ⟨T, hT, hT₀⟩ :=
-      initial_cover inputs hscale (h₀.trans hS) (Set.IsSidon.subset hsid h₀) hk₀
+      initial_cover initial hscale (h₀.trans hS) (Set.IsSidon.subset hsid h₀) hk₀
     have hTS := hT₀.trans h₀
     have hSC : S ⊆ extension M T := fun x hx =>
       mem_filter.mpr ⟨hS hx, Set.IsSidon.subset hsid (insert_subset hx hTS)⟩
-    obtain ⟨h1, h2, h3⟩ := refined_size inputs hm (filter_subset _ _)
+    obtain ⟨h1, h2, h3⟩ := refined_size census outsiders hwidth hm (filter_subset _ _)
       (mem_filter.mp hT).2.2 hSC hsid hk
     refine ⟨_, mem_filter.mpr ⟨mem_biUnion.mpr ⟨T, hT, mem_image.mpr
       ⟨_, mem_image.mpr ⟨S, mem_filter.mpr ⟨mem_powerset.mpr hSC, hsid⟩, rfl⟩, rfl⟩⟩,
       h2.trans (filter_subset _ _), h3⟩, h1⟩
+
+/-- Theorem 1 at `τ = 1/32` for the `35/4` cover. The margin between the width and the
+estimated leaf size pays for the ceiling in `seedSize`. -/
+theorem cover_35_4_of_inputs (inputs : CoverInputs) {M : ℕ}
+    (hm : (2 : ℝ) ^ 240 ≤ Real.sqrt M) :
+    ∃ 𝒞 : Finset (Finset ℕ),
+      (𝒞.card : ℝ) ≤ Real.exp (coverLog M tau + recordLog (Real.sqrt M)) ∧
+      (∀ C ∈ 𝒞, C ⊆ host M ∧ (C.card : ℝ) ≤ (1 + K * tau) * Real.sqrt M) ∧
+      ∀ S ⊆ host M, IsSidon (S : Set ℕ) → seedSize M tau ≤ S.card → ∃ C ∈ 𝒞, S ⊆ C := by
+  refine cover_of_outsider_bound inputs.initial inputs.census inputs.count
+    (b := (sCoef + eps) * tau * Real.sqrt M) ?_ ?_ hm
+  · intro U S G
+    exact few_outsiders_of_inputs inputs.toOutsiderInputs (U := U) (S := S) (G := G) hm
+  · norm_num [K, sCoef, eps, tau]
+    linarith only [hm]
 
 /- ## The host calculation -/
 

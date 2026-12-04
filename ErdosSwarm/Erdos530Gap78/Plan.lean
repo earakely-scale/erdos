@@ -1,6 +1,7 @@
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap103.Main
 import ErdosSwarm.Erdos530Gap78.Rounding
+import ErdosSwarm.Erdos530Gap78.Cover
 
 /-!
 # Proof plan for the 77/78 upper bound in Erdős #530
@@ -102,45 +103,7 @@ theorem seed_lower {ι : Type*} (S : Finset ι) (y : ι → ℝ) {w : ℝ} (hw :
         2 * sCoef * w * ∑ a ∈ S, score t (y a) (Erdos530Gap103.isoR neg r (y a)) := by
   sorry
 
-/- ## Stage 1: the `K = 7` cover (Theorem 1 of the note) -/
-
-/-- The new inputs of the outsider bound; `Erdos530Gap103.incidence` is reused. -/
-structure OutsiderInputs : Prop where
-  charging : type_of% @second_occurrence
-  energy : type_of% @missing_energy
-  lower : type_of% @seed_lower.{0}
-
-/-- **Brief A4.** §1–2 for `R = 32`: fewer than `(s + ε) τ m` outsiders. As
-`Erdos530Gap103.few_outsiders_of_inputs`, with `Erdos530Gap103.incidence`; for `x` in no
-repeated pair replace `g x` by the identity, so `g_x(x)` is in the host (needed by
-`seed_lower`); the arithmetic is (2) with `R + 14/1000`. -/
-theorem few_outsiders_of_inputs (inputs : OutsiderInputs)
-    {M : ℕ} {U S : Finset ℕ} {G : SimpleGraph ℕ}
-    (hm : (2 : ℝ) ^ 240 ≤ Real.sqrt M) (hU : U ⊆ host M) (hSU : S ⊆ U)
-    (hsid : IsSidon (S : Set ℕ)) (hind : G.IsIndepSet (S : Set ℕ))
-    (hedges : ((Erdos530Gap103.adjacentPairs G U).card : ℝ) ≤
-      101 / 20 * Real.sqrt M ^ (9 / 8 : ℝ))
-    (hquads : ((Erdos530Gap103.edgeFreeQuadruples G U).card : ℝ) ≤
-      5 * (101 / 100) ^ 3 * Real.sqrt M ^ (11 / 8 : ℝ))
-    (hle : (S.card : ℝ) ≤ Real.sqrt M)
-    (hge : (1 - tau) * Real.sqrt M - 160 * Real.sqrt M ^ (7 / 8 : ℝ) ≤ S.card) :
-    ((U \ S).card : ℝ) < (sCoef + eps) * tau * Real.sqrt M := by
-  sorry
-
-/-- The inputs of the cover. -/
-structure CoverInputs : Prop extends OutsiderInputs
-
-/-- **Brief A4 (continued).** Theorem 1 of the note at `τ = 1/32`, `K = 7`, for
-`√M ≥ 2^240`: as `Erdos530Gap103.cover_35_4_of_inputs` (same initial family, level and
-count), with `few_outsiders_of_inputs` above. -/
-theorem cover_7_of_inputs (inputs : CoverInputs) {M : ℕ}
-    (hm : (2 : ℝ) ^ 240 ≤ Real.sqrt M) :
-    ∃ 𝒞 : Finset (Finset ℕ),
-      (𝒞.card : ℝ) ≤
-        Real.exp (coverLog M tau + Erdos530Gap103.recordLog (Real.sqrt M)) ∧
-      (∀ C ∈ 𝒞, C ⊆ host M ∧ (C.card : ℝ) ≤ (1 + K * tau) * Real.sqrt M) ∧
-      ∀ S ⊆ host M, IsSidon (S : Set ℕ) → seedSize M tau ≤ S.card → ∃ C ∈ 𝒞, S ⊆ C := by
-  sorry
+/- The conditional outsider bound and cover (A4) are proved in `Cover.lean`. -/
 
 /- ## Stage 1 milestone: `88/89` with the canonical deletion -/
 

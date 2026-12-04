@@ -9,8 +9,10 @@ theorem visible_gap_78 :
 
 `Erdos530FC.ell` is the Formal Conjectures `ℓ` used by `visible_gap_103`.
 
-`Rounding.lean` proves the common-rounding lemma A3a and exports it through
-`ErdosSwarm`. The remaining `sorry` declarations in `Plan.lean` mark open proof tasks.
+`Rounding.lean` proves the common-rounding lemma A3a. `Cover.lean` proves A4, the
+outsider bound and the `K = 7` cover conditional on charging, missing energy and the seed
+lower bound. Both modules are exported through `ErdosSwarm`. The remaining `sorry`
+declarations in `Plan.lean` mark open proof tasks.
 The paper argument appears in
 `experiments/erdos530/upper-smaller-k2/NOTES.md` (Theorems 1–2, row `R = 32`), and it uses
 `upper-new-cover/`, `upper-deletion-constant/` §4 (Theorem 5) and `upper-threshold/` §5
@@ -102,8 +104,9 @@ From `Erdos530Gap`: `container_tail`, `bernoulli_card_hoeffding`, `trim_survivor
 
 ## The lemmas
 
-Line numbers refer to `Plan.lean`. Estimates are in agent turns (about one hour each) for a
-member who knows the 102/103 files. "Deps" lists what must be accepted first.
+Line numbers refer to `Plan.lean` at the original plan commit `19e69af`. Estimates are in
+agent turns (about one hour each) for a member who knows the 102/103 files. "Deps" lists
+what must be accepted first.
 
 | Brief | Lemma (`Plan.lean`) | Source | Deps | Estimate |
 |---|---|---|---|---|
