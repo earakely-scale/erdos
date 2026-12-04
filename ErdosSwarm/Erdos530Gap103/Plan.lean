@@ -83,8 +83,7 @@ def level8 (m : ℝ) : ℕ := ⌈m ^ (1 / 8 : ℝ)⌉₊
 
 open Refinement
 
-/-- The exceptional coefficient `s` of §4 and the allowance `ε` of §3. -/
-def sCoef : ℝ := 9749 / 1000
+/-- The allowance `ε` of §3 (the exceptional coefficient `sCoef` of §4 is in `Data.lean`). -/
 def eps : ℝ := 1 / 1250
 
 /-- The terminal pairs of the accepted five-rule run at level `l` reached by the Sidon
@@ -120,11 +119,6 @@ theorem leaf_count {M : ℕ} {C : Finset ℕ} (hm : (2 : ℝ) ^ 240 ≤ Real.sqr
     (hn : (C.card : ℝ) ≤ 5 * Real.sqrt M) :
     ((leaves C (level8 (Real.sqrt M))).card : ℝ) ≤ Real.exp (recordLog (Real.sqrt M)) := by
   sorry
-
-/-! ## §§2–4: kernel, endpoint weight, isometries -/
-
-/-- The real isometry `y ↦ ±y + r`. -/
-def isoR (neg : Bool) (r y : ℝ) : ℝ := (if neg then -y else y) + r
 
 /-! ## Lemmas 4–7: the inputs of `few_outsiders` -/
 

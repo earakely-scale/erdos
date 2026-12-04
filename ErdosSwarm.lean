@@ -129,6 +129,7 @@ import ErdosSwarm.Erdos530Gap103.Data
 import ErdosSwarm.Erdos530Gap103.Charging
 import ErdosSwarm.Erdos530Gap103.IncidenceList
 import ErdosSwarm.Erdos530Gap103.Parameters
+import ErdosSwarm.Erdos530Gap103.Rounding
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Acnodal
 import ErdosSwarm.Erdos588Count

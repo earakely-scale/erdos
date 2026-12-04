@@ -146,6 +146,19 @@ theorem psi_le_one (y : ℝ) : psi y ≤ 1 := by
       exact profile_le_one _
   · exact zero_le_one
 
+/-- The exceptional coefficient `s` of §4. -/
+def sCoef : ℝ := 9749 / 1000
+
+/-- The real isometry `y ↦ ±y + r`. -/
+def isoR (neg : Bool) (r y : ℝ) : ℝ := (if neg then -y else y) + r
+
+/-- The oriented grid envelope of the left endpoint profile on the mesh `1/24` of §4: at
+offset `n ≥ 0` from the peak it is the profile at node `max 0 (n - 2)`, and zero for `n < 0`. -/
+def envelope (n : ℤ) : ℝ := if n < 0 then 0 else profile (((max 0 (n - 2) : ℤ) : ℝ) / 24)
+
+/-- The grid ordinate `V` of §4 at index difference `n`: `min(c, W(max(0, |n| − 1)/24)/2)`. -/
+def vGrid (n : ℤ) : ℝ := min cCharge (kernel (((max 0 (|n| - 1) : ℤ) : ℝ) / 24) / 2)
+
 open ErdosSwarm.Erdos530Gap
 
 /-- Ordered adjacent pairs of `U` (twice the edge count `e` of §1). -/
