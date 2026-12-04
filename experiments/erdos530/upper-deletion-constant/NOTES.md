@@ -574,10 +574,9 @@ OPENBLAS_NUM_THREADS=1 python3 -B experiments/erdos530/upper-smaller-k/check.py
 
 Phal and Gemini's upper-bound proof supplies the interval,
 fingerprint and random-host framework. Bailleul and Riblet prove
-the lower coefficient \(1/(3\sqrt3)\), and Park obtains
-\(2/(3\sqrt3)\) by a random affine map and occupancy in a cyclic
-Sidon set. The literature comparison used these offline copies.
+the lower coefficient \(1/(3\sqrt3)\).
+The October 2026 sidon-palomar report and Park's independent November proof give the lower coefficient $2/(3\sqrt3)$. Both proofs average occupied labels of a cyclic Sidon set.
 Broader literature and priority remain unchecked.
 [Phal and Gemini, §§3–6](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) ·
 [Bailleul and Riblet, Theorem 2.1](https://arxiv.org/abs/2605.03181) ·
-[Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
+[October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)

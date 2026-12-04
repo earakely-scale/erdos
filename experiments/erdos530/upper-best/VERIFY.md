@@ -512,9 +512,8 @@ independently of the common two-end count and all five weighted windows.
 
 **Scope (lines 598–613), checked.** The strong convention is used both
 in the difference counts and when an equal-sum violation contains a
-doubled summand. The quoted lower coefficients $1/(3\sqrt3)$ and
-$2/(3\sqrt3)$ agree with the archived Bailleul–Riblet and Park
-statements. The new upper bounds above are paper results with exact
+doubled summand. The original comparison used the archived Bailleul–Riblet and Park statements.
+Bailleul–Riblet give $1/(3\sqrt3)$. The October 2026 sidon-palomar report and Park's independent November proof give the lower coefficient $2/(3\sqrt3)$. The new upper bounds above are paper results with exact
 arithmetic certificates. The literature comparison covers the supplied
-offline sources. Wider priority is unverified. [Bailleul and Riblet](https://arxiv.org/abs/2605.03181)
+offline sources. Wider priority is unverified. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181)
 · [Park](https://doi.org/10.5281/zenodo.24528338)

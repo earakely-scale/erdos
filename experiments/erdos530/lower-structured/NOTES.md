@@ -4,7 +4,7 @@ Choose the least prime $q>3$ with $q^2\ge N/4+1$ and set
 $m=3(q^2-1)\sim3N/4$. An $N$-point real set has a Sidon subset of size
 at least $(9/20)\sqrt N$ whenever an outcome of Park's affine compression
 modulo $m$ misses at most $m/30$ positions of a union of four
-residue classes modulo nine. The gain over Park's coefficient exceeds
+residue classes modulo nine. The gain over the universal lower coefficient exceeds
 $1/16$. There is a stronger direct bound when the four classes
 have about $N$ positions and the input contains an integer representative
 of each. For every sufficiently large $N$, the sets in Corollary 5(b)
@@ -248,11 +248,10 @@ instance, the interval $D=[0,4h)$ in $C_{9h}$ also has density $4/9$.
 Each row contains at most $\lceil4h/9\rceil$ of its points, so
 $|E_R\setminus D|\ge4h-4\lceil4h/9\rceil=(20/81+o(1))m$ for every
 choice of $R$.
-The universal lower coefficient remains $2/(3\sqrt3)$ in this work.
+The October 2026 sidon-palomar report and Park's independent November proof give the universal coefficient $2/(3\sqrt3)$.
 Phal and Gemini's interval-host construction addresses the upper bound.
-The Park, Bailleul–Riblet and Phal–Gemini papers were available offline.
 A broader literature and priority check was unavailable.
-[Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
+[October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338) · [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
 
 ## Reproducibility
 

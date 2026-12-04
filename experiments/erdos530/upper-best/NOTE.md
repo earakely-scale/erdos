@@ -608,6 +608,6 @@ The repository Lean check audits the existing Lean development.
 [Stability verification](../upper-stability/VERIFY.md) · [Weak-Sidon proof audited in t-b7049aa75b](../upper-weak/NOTES.md)
 
 For context on the other side of #530, Bailleul and Riblet obtained
-the lower coefficient $1/(3\sqrt3)$ and Park obtained $2/(3\sqrt3)$.
+the lower coefficient $1/(3\sqrt3)$. The October 2026 sidon-palomar report and Park's independent November proof give the lower coefficient $2/(3\sqrt3)$.
 The literature comparison for this note was limited to the supplied
-offline sources. [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [Dohyun Park](https://doi.org/10.5281/zenodo.24528338)
+offline sources. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [Dohyun Park](https://doi.org/10.5281/zenodo.24528338)

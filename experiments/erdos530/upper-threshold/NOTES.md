@@ -535,8 +535,7 @@ used canonical deletion as specified in the original unsigned-cover proof.
 [Previous finite-host calculation, §5](../upper-new-cover/NOTES.md#5-deletion-and-scope) ·
 [Deletion-constant theorem and its range](../upper-deletion-constant/NOTES.md)
 
-Phal and Gemini introduced the one-step fingerprint for the upper bound. The available
-lower-bound references are Bailleul and Riblet's compression and Singer-covering
-argument and Park's \(2/(3\sqrt3)\) lower coefficient. Broader literature and priority
-could not be checked offline. [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) ·
+Phal and Gemini introduced the one-step fingerprint for the upper bound. Bailleul and Riblet give the compression and Singer-covering argument.
+The October 2026 sidon-palomar report and Park's independent November proof give the lower coefficient $2/(3\sqrt3)$. Broader literature and priority
+could not be checked offline. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) ·
 [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [Park](https://doi.org/10.5281/zenodo.24528338)

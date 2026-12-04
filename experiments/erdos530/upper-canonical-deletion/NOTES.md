@@ -388,13 +388,11 @@ explicit upper bounds in the theorem.
 
 The interval supplies the difference estimate in §2. The rank-four
 counterexamples in the earlier deletion notes have exponentially long
-integer realizations. On the lower side Park proves
-\(\ell(N)\ge(2/(3\sqrt3)-o(1))\sqrt N\), improving the
-\(1/(3\sqrt3)\) coefficient of Bailleul and Riblet. The offline
-collection includes the Phal–Gemini, Park and Bailleul–Riblet papers.
+integer realizations. Bailleul and Riblet prove the lower coefficient \(1/(3\sqrt3)\).
+The October 2026 sidon-palomar report and Park's independent November proof give the lower coefficient $2/(3\sqrt3)$.
 A broader literature and priority check remains open.
 [Integer obstruction](../hypergraph-deletion/NOTES.md) ·
-[Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338) ·
+[October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338) ·
 [Bailleul and Riblet](https://arxiv.org/abs/2605.03181)
 
 ## Reproducing the checks

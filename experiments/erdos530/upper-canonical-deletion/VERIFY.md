@@ -457,13 +457,11 @@ survivor count. Equation (3) describes the corresponding expectation.
 In particular, the reference to (3) at lines 385–387 should point to (1)
 for the explicit union bound. The stronger proposed $O(\delta t)$ drop
 for the original hypergraph is a separate question. The earlier integer
-obstructions use an exponentially long interval. The lower coefficients
-quoted for context agree with the offline papers, $2/(3\sqrt3)$ for Park
-and $1/(3\sqrt3)$ for Bailleul and Riblet. The offline literature check
-covered those two papers and Phal–Gemini. The Yang comparison in the
+obstructions use an exponentially long interval. The original literature check covered Phal–Gemini, Bailleul–Riblet and Park.
+Bailleul–Riblet give the lower coefficient $1/(3\sqrt3)$. The October 2026 sidon-palomar report and Park's independent November proof give the lower coefficient $2/(3\sqrt3)$. The Yang comparison in the
 introduction and the historical attribution of the graph lemma could
 not be checked against primary sources in that collection.
-[Earlier obstruction](../hypergraph-deletion/NOTES.md) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
+[Earlier obstruction](../hypergraph-deletion/NOTES.md) · [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
 · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181)
 
 ## Reproduction

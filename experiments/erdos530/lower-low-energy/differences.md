@@ -10,7 +10,20 @@ s(A)\ \ge\ \left(\frac{2}{3\sqrt3}+
 \tag{1}
 $$
 
-For example, the limiting lower coefficient at $C=14$ is $0.39494150\ldots$. At $N=10^6$ the finite bound gives **395** elements under this energy bound and **387** under $C=100$. Park's finite bound at the same prime gives 385 for arbitrary inputs. The accepted independent-sampling estimate gave $25/64-o(1)$ at $C=14$. The proof below uses a second representative from some labels of Park's cyclic Sidon template. These results are paper proofs with an exact arithmetic checker. [Park, Theorems 1 and 3](https://doi.org/10.5281/zenodo.24528338) · [Bounded doubling and energy, §5](../lower-small-doubling/NOTES.md)
+At $N=10^6$ the finite bound below gives **395** elements for $C=14$ and **387** for $C=100$. Park's finite bound at the same prime gives 385 for arbitrary inputs. The October 2026 sidon-palomar report proves the universal asymptotic coefficient $c_0=2/(3\sqrt3)$ by Singer extraction. Park's independent proof uses Ruzsa's template. The energy refinements here are paper proofs with an exact arithmetic checker. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Park, Theorems 1 and 3](https://doi.org/10.5281/zenodo.24528338)
+
+## Comparing the two energy bounds
+
+For every fixed $C>0$ and $E(A)\le C N^{5/2}$, the two proofs together give
+
+$$
+\frac{s(A)}{\sqrt N}\ \ge\
+\max\left\{\frac34(2/C)^{1/3},\quad c_0+\frac{1}{9\sqrt3+6C}\right\}-o_C(1).
+$$
+
+The first coefficient comes from independent sampling in Proposition 10.5 of the October report. With $p=(2/C)^{1/3}/\sqrt N$, its error in $s(A)$ is at most $C^{-1/2}N^{1/4}$ for sufficiently large $N$. Its energy counts ordered quadruples, as does (1). The integer model below preserves this count, so the estimate applies to real sets. Alteration alone exceeds $c_0$ exactly when $C<2187\sqrt3/256=14.7968559\ldots$. [October report, Proposition 10.5](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1890-L1969)
+
+The two coefficients cross once, at $C\approx13.67590$. To see this, put $a=9\sqrt3$, $t=6C$ and $D=c_0+1/(a+t)$. Then $C^{1/3}D$ increases from zero to infinity, since $D+3CD'=c_0+(a-2t)/(a+t)^2>c_0-2/a>0$. Thus alteration gives the larger coefficient below the crossing and (1) above it. At $C=14$ they give approximately $0.39206847$ and $0.39494150$, respectively. The $25/64$ estimate in the small-doubling note uses a different sampling probability for the same alteration. [Small doubling, §5](../lower-small-doubling/NOTES.md#5-what-remains-for-large-doubling)
 
 ## A finite bound from the difference multiplicities
 
@@ -52,6 +65,8 @@ $$
 $$
 
 since $n_d\le r_d$. The last bound is zero when $n_d=0$. This calculation conditions on the entire compression, so it needs no independence between collisions of different input pairs.
+
+Proposition 9.1 of the October report already doubles one selected fibre per distinct gap and uses Cauchy–Schwarz over Singer translates. Its assignment allows any one pair per nonsingleton fibre. Retaining one point in each fibre of size at least three makes its assigned counts equal to our $n_d$. For a Singer set with $b=q+1$, its per-gap bound then equals the first lower bound in (3). Here that estimate also holds for arbitrary cyclic Sidon templates. The additional step giving a gain for every fixed $C$ is to average over compressions, paying for pairs in larger fibres with the occupancy surplus below, and to control the result by the global multiplicities in (4). [October report, Proposition 9.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1275-L1335)
 
 **Pairs in larger fibres.** Write $k_j$ for the size of label $j$, $H$ for the number of occupied labels, and $\Gamma=\sum_{j:k_j>0}\binom{k_j-1}{2}$. The identity $\mathbf1_{k>0}=k-\binom{k}{2}+\binom{k-1}{2}$ for $k\ge1$, with zero contribution at $k=0$, gives
 
@@ -101,7 +116,7 @@ $$
 
 In Park's field model the same-label event for a pair of gap $d$ requires $ud\bmod P$ to be one of the residues $jm$ with $|j|<L$. Since $P$ exceeds the diameter, $ud$ is uniform. For $L\ge1$ the event has probability at most $(2L-1)/P\le1/m$, and the corresponding second bound is $br_d(L/P)^2$. If $L=0$ the lift is empty.
 
-This refines the bound $|(A-A)_+|/m$ for unselected labels. For $m\asymp N$, $b\asymp\sqrt N$, suppose that for every fixed $K$ the fraction of pairs with $r_d\le K\sqrt N$ tends to zero. Those pairs contribute $o_K(\sqrt N)$ in (6). There are at most $R/(K\sqrt N)$ heavier gaps, contributing $O(\sqrt N/K)$ in total. Letting $K\to\infty$ proves $\mathbb E J=o(\sqrt N)$. A sequence approaching Park's coefficient must have this vanishing fraction by (5), $E(A)/N^{5/2}\to\infty$ by (1), and $E(A)/N^3\to0$ by the accepted positive-energy theorem. The surplus from occupied labels can still be large in this regime. A uniform gain for all low-energy sets remains open. [Bound on extra representatives, §1 of “Beyond $2/(3\sqrt3)$?”](../NOTES.md) · [Positive-energy theorem, §3](../lower-small-doubling/NOTES.md)
+This refines the bound $|(A-A)_+|/m$ for unselected labels. For $m\asymp N$, $b\asymp\sqrt N$, suppose that for every fixed $K$ the fraction of pairs with $r_d\le K\sqrt N$ tends to zero. Those pairs contribute $o_K(\sqrt N)$ in (6). There are at most $R/(K\sqrt N)$ heavier gaps, contributing $O(\sqrt N/K)$ in total. Letting $K\to\infty$ proves $\mathbb E J=o(\sqrt N)$. A sequence approaching $c_0$ must have this vanishing fraction by (5), $E(A)/N^{5/2}\to\infty$ by (1), and $E(A)/N^3\to0$ by the accepted positive-energy theorem. The surplus from occupied labels can still be large in this regime. A uniform gain for all low-energy sets remains open. [Bound on extra representatives, §1 of “Beyond $2/(3\sqrt3)$?”](../NOTES.md) · [Positive-energy theorem, §3](../lower-small-doubling/NOTES.md)
 
 Here is a family where the upper bound on extra representatives applies. For $k\ge2$ set $L=k^2$ and
 
@@ -130,4 +145,4 @@ python3 -B experiments/erdos530/lower-low-energy/check_differences.py
 
 The checker enumerates 7,102 choices of a cyclic template and a set of labels in (3). It tests pair sums on every lift from two complete prime-field experiments (17,989 outcomes) and integrates two small torus examples over 2,376 phase cells of exact rational area. In the $P=43$, $m=7$ example the selected fibres can be $\{0,7\},\{1,8\},\{3,17\}$. Doubling the first and third gives the Sidon set $\{0,1,3,7,17\}$. Doubling all three gives $0+8=1+7$. The script also checks the numerical bounds and the two families above.
 
-The lower-bound comparison uses the offline copies of Park and Bailleul–Riblet. Phal and Gemini construct hosts giving an upper coefficient strictly below one for the same problem. Broader literature and priority were unavailable offline. [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
+The October report also bounds the expected number of extra representatives by $|(A-A)_+|/m$ after Proposition 9.1. Equation (6) adds the multiplicity bound for selected labels. Phal and Gemini construct hosts giving an upper coefficient strictly below one for the same problem. The literature comparison uses the offline sources. [October report, §9](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1325-L1335) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)

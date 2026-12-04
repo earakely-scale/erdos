@@ -410,8 +410,7 @@ at every position, including both endpoints of the half interval.
 A failed choice of kernels gives no upper bound on the optimal range.
 Likewise a visible saving for the guaranteed Sidon subset size
 $\ell(N)$ still requires a deletion estimate for the conflict
-hypergraphs of these containers. On the lower-bound side, Park proves
-$\ell(N)\ge(2/(3\sqrt3)-o(1))\sqrt N$ for arbitrary real sets.
-The three references cited here were available offline. A broader
+hypergraphs of these containers. The October 2026 sidon-palomar report and Park's independent November proof give the lower coefficient $2/(3\sqrt3)$. This holds for arbitrary real sets.
+A broader
 literature and priority check remains open.
-[Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
+[October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)

@@ -9,9 +9,12 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 # A finite Sidon subset bound for Erdős Problem 530
 
 The affine grid gives an explicit rounding error in the phased-map argument from
-`experiments/erdos530/NOTES.md`. Dohyun Park used the same pairwise occupancy
-argument to prove and formalize the asymptotic lower bound for real sets
-(https://doi.org/10.5281/zenodo.24528338). Ruzsa's cyclic Sidon sets then give the bound
+`experiments/erdos530/NOTES.md`. The October 2026 sidon-palomar report proves the
+asymptotic lower coefficient `2/(3√3)` using circle phases and Singer sets.
+Dohyun Park independently proved it using a prime field and Ruzsa sets.
+[October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) ·
+[Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338).
+Here Ruzsa's cyclic Sidon sets give the bound
 `(7/32) * sqrt n - 7/32` for every finite set of `n` integers.
 -/
 

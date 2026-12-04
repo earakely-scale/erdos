@@ -1,14 +1,16 @@
 # Sidon subsets at intermediate additive energy
 
-Write $s(A)$ for the largest Sidon subset size of a finite real set, including doubled summands in the pair sums. Write $N=|A|$, $E(A)=\#\{(a,b,c,d)\in A^4:a+b=c+d\}$, and $c_0=2/(3\sqrt3)$ for Park's universal lower coefficient. The middle range means $E(A)/N^{5/2}\to\infty$ and $E(A)/N^3\to0$.
+Write $s(A)$ for the largest Sidon subset size of a finite real set, including doubled summands in the pair sums. Write $N=|A|$, $E(A)=\#\{(a,b,c,d)\in A^4:a+b=c+d\}$, and $c_0=2/(3\sqrt3)$ for the universal lower coefficient in the October 2026 sidon-palomar report and Park's independent November proof. The middle range means $E(A)/N^{5/2}\to\infty$ and $E(A)/N^3\to0$. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
 
 * The block family of energy asymptotic to $4N^{8/3}/3$ has $s(A)=(1+o(1))\sqrt N$. Its lower bound was already proved in the accepted note. Theorem 1 supplies a matching upper bound. [Distinct-difference lifting, final example](../lower-low-energy/differences.md#the-remaining-low-energy-regime)
 * Theorem 2 gives coefficient $\sqrt{8/27}$ for much wider classes of full rows, including rows with additive relations among their labels. It gives $\sqrt{8\sigma/27}$ with arbitrary holes at density $\sigma$ under its stated hypotheses. Square row labels give the stronger $4/(3\sqrt3)$ and examples at every energy exponent strictly between $5/2$ and $3$.
-* Theorem 4 gives an independent criterion for general real inputs using their sum-preserving maps over a prime field. Theorem 5 combines progression and pair gains in one lift. Any positive-density low-energy core gives an explicit gain on the scale of the whole input, regardless of its complement. Section 6 gives the exact limit of this combined estimate when the fraction of light pairs vanishes, even after optimizing over subsets and moduli. A uniform gain throughout that range remains open.
+* Theorem 4 applies the October report's modular separation criterion to a restriction of the input. Theorem 5 combines progression and pair gains in one lift. Any positive-density low-energy core gives an explicit gain on the scale of the whole input, regardless of its complement. Section 6 gives the exact limit of this combined estimate when the fraction of light pairs vanishes, even after optimizing over subsets and moduli. A uniform gain throughout that range remains open.
 
 The results below are paper proofs with an exact finite checker. Park's argument averages occupied windows in a translate of a cyclic Sidon set. Here the row offset can be used as an integer coordinate in the target group, and the prime-field argument uses a parabola in two coordinates. [Park, Theorems 1 and 3](https://doi.org/10.5281/zenodo.24528338) · [Bailleul–Riblet, compression and Singer covering](https://arxiv.org/abs/2605.03181)
 
 ## 1. The extremal size on the specified family
+
+The October report attributes the fixed-row asymptotic upper bound to Riblet's Theorem 3.1(ii) and gives a window proof for fixed products. The estimate below makes the error explicit in $k,L$ and allows $k=o(L)$ to grow. [October report, Proposition 8.5 and its proof](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1237-L1273) · [Riblet, *Sidon sets in a union of intervals*](https://arxiv.org/abs/2202.01296)
 
 **Theorem 1.** For positive integers $k,L$, if a set is covered by $k$ translates of an $L$-term arithmetic progression, all with the same nonzero real step, every Sidon subset has size $s$ satisfying
 $$
@@ -102,6 +104,8 @@ At $k=100, L=10^4$, (2) with $q=1223$ guarantees 547 points on the full square r
 
 For a finite subset $B$ of the input and an odd prime $p$, form the vector space $V_p(B)$ over $\mathbb F_p$ on symbols $e_b$, modulo the span of $e_a+e_b-e_c-e_d$ for every true equality $a+b=c+d$ in $B$. Let $d_p(B)$ be the number of distinct images of the symbols. A vector-valued sum-preserving map on $B$ factors through this space by linear extension, so any explicit map gives a lower bound on $d_p(B)$.
 
+Equation (8) follows from Proposition 7.2 of the October report by restricting to representatives of $h$ distinct classes. A relation among these representatives is also a relation in $B$, so classes distinct in $V_p(B)$ remain distinct in the relation space of the restriction. The report also gives the threshold $\rho>1/2$ at the optimized prime scale. [October report, Proposition 7.2 and the restriction argument](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L752-L831)
+
 **Theorem 4.** For any $B\subseteq A$ and any integer $0\le h\le d_p(B)$,
 $$
                  s(A)\ge\frac1p\left(h-\frac{\binom h2}{p^2}\right).       \tag{8}
@@ -114,7 +118,7 @@ In particular fix $1/2<\rho\le1$. If at primes $p\sim\sqrt{3\rho N/2}$ some rest
 $$
  \frac{s(A)}{\sqrt N}\ge c_0(1+\epsilon-2\epsilon^2)-o(1).
 $$
-Indeed, put $h\sim(1/2+\epsilon)N$ in (8). Consequently every sequence approaching Park's coefficient must have $\max_{B\subseteq A}d_p(B)\le(1/2+o(1))N$ at this scale. Moreover every sum-preserving map of any restriction into $\mathbb F_p^2$ on that sequence has at most $(1/3+o(1))N$ distinct values, since the vertical translates alone give $s(A)\ge |\operatorname{image}|/p$.
+Indeed, put $h\sim(1/2+\epsilon)N$ in (8). Consequently every sequence approaching $c_0$ must have $\max_{B\subseteq A}d_p(B)\le(1/2+o(1))N$ at this scale. Moreover every sum-preserving map of any restriction into $\mathbb F_p^2$ on that sequence has at most $(1/3+o(1))N$ distinct values, since the vertical translates alone give $s(A)\ge |\operatorname{image}|/p$.
 
 ## 5. Interpolating the two energy bounds on the original input
 
@@ -124,12 +128,12 @@ $$
        +\frac{P_*}{8m^2}
        +\frac1{4m^2}\sum_{d:u_d>0}u_d w_b(u_d)\right].                  \tag{9}
 $$
-In particular, suppose $P_*/N^2\ge\delta-o(1)$, $M/R\ge\rho-o(1)$ for fixed $\rho>0$, and $U/M\le(C+o(1))\sqrt N$. At Park's scale this gives
+In particular, suppose $P_*/N^2\ge\delta-o(1)$, $M/R\ge\rho-o(1)$ for fixed $\rho>0$, and $U/M\le(C+o(1))\sqrt N$. At $m\sim3N/4$ this gives
 $$
  \frac{s(A)}{\sqrt N}\ge c_0+\frac{\delta}{3\sqrt3}
                            +\frac{\rho}{9\sqrt3+6C}-o(1).                 \tag{10}
 $$
-The baseline uses all $N$ inputs. Pair multiplicities in the bonus are measured only in the chosen family.
+The baseline uses all $N$ inputs. Pair multiplicities in the bonus are measured only in the chosen family. Theorem 5 combines the progression surplus of Theorem 5.3 and the fibre-matching idea of Proposition 9.1 in the October report. Here disjoint pair counts allow both gains in one estimate, including the low-energy-core bound (11). [October report, Theorem 5.3](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L470-L544) · [Proposition 9.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1275-L1335)
 
 **Proof.** Use the accepted integer model preserving order, sums and difference multiplicities. For independent uniform circle variables $\theta,\phi$, label $a$ by $j$ when $a\theta+\phi\bmod1$ lies in $j/m+[0,1/(2m))$. The accepted torus calculations give retention probability $1/2$, probability $1/(4m)$ that a prescribed pair shares a retained label, and $1/(8m)$ that a prescribed progression shares one. Equal sums of retained points give equal sums of labels modulo $m$. [Pair and progression probabilities](../lower-small-doubling/NOTES.md#1-a-finite-improvement-from-three-term-progressions) · [Integer model and lifting](../lower-low-energy/differences.md#a-finite-bound-from-the-difference-multiplicities)
 
@@ -156,7 +160,7 @@ Take $\mathcal P=\binom B2$. With $x=|B|/N$, we have $M/R=x^2+o(1)$ and $2U=E(B)
 
 For example, take the positive integer set $T=A_k$ of Theorem 1 and form $T\cup\sqrt2\,T$. Rational independence gives $E(T\cup\sqrt2 T)=2E(T)+4|T|^2$ because each mixed sum is distinct and has two orderings, and the pure sums lie on their respective rational axes. The absolute mixed gaps are all distinct for the same reason. They account for half the pairs asymptotically, giving limiting gain at least $1/(18\sqrt3)$ in (9). Every positive-density subset has a positive-density intersection with one copy of $T$, whose energy exceeds the low-energy cutoff by Proposition 6 below. This exhibits a gain from cross pairs even in the absence of a positive-density low-energy core.
 
-**Scope of pair decompositions.** The existence of a family with $M\ge\rho R$ and $U/M\le C\sqrt N$ is equivalent, up to constants, to a positive fraction of all pairs having global multiplicity $O(\sqrt N)$. Indeed the gaps of global multiplicity greater than $K\sqrt N$ number at most $R/(K\sqrt N)$. By Cauchy–Schwarz at most $\sqrt{UR/(K\sqrt N)}\le M\sqrt{C/(K\rho)}$ chosen pairs have one of these gaps. Set $K=4C/\rho$ to leave at least $M/2$ globally light pairs. Conversely, choosing just the pairs from globally light gaps gives $U/M\le K\sqrt N$. Hence in *every* sequence approaching Park's coefficient, each fixed positive-density family of pairs must have $U/(M\sqrt N)\to\infty$, uniformly over its choice. This follows either from (10) or from the accepted light-gap corollary. [Global light-gap criterion](../lower-low-energy/differences.md#energy-and-a-positive-proportion-of-pairs)
+**Scope of pair decompositions.** The existence of a family with $M\ge\rho R$ and $U/M\le C\sqrt N$ is equivalent, up to constants, to a positive fraction of all pairs having global multiplicity $O(\sqrt N)$. Indeed the gaps of global multiplicity greater than $K\sqrt N$ number at most $R/(K\sqrt N)$. By Cauchy–Schwarz at most $\sqrt{UR/(K\sqrt N)}\le M\sqrt{C/(K\rho)}$ chosen pairs have one of these gaps. Set $K=4C/\rho$ to leave at least $M/2$ globally light pairs. Conversely, choosing just the pairs from globally light gaps gives $U/M\le K\sqrt N$. Hence in *every* sequence approaching $c_0$, each fixed positive-density family of pairs must have $U/(M\sqrt N)\to\infty$, uniformly over its choice. This follows either from (10) or from the accepted light-gap corollary. [Global light-gap criterion](../lower-low-energy/differences.md#energy-and-a-positive-proportion-of-pairs)
 
 ## 6. What a decomposition would still need to prove
 
@@ -198,4 +202,4 @@ python3 -ISB experiments/erdos530/lower-middle-energy/check.py
 
 The standard-library checker imports the accepted energy, Sidon and Ruzsa routines. It tests (1) on 1,807 Sidon subsets, checks the exact collision count (2) on all 5,648 row subsets in five finite boxes, and tests every one of the 575,552 lifted choices for equal pair sums. It enumerates 2,118 linear maps and their 10,104 parabola lifts for (8). For (9), it checks 515 choices of the pair family by integrating over 9,288 phase cells with exact rational areas. It recomputes the 387-point guarantee in (11), the maximum of the baseline in §6, the prime and energy counts in (5) and (7), both million-point constructions, the eight-site bound and the rank of the affine constraints on a small digit instance.
 
-The offline papers consulted were Park for the lower bound and the Ruzsa averaging argument, Bailleul–Riblet for Freiman compression, and Phal–Gemini for the interval window method and the upper bound below one. The new estimates are on paper. The finite calculations are reproducible in Python. A broader literature and priority check was unavailable offline. [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [Phal–Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
+The literature comparison uses the October report for the universal bound, modular separation and the fixed-row comparison, Park for Ruzsa averaging, Bailleul–Riblet for Freiman compression, and Phal–Gemini for the interval window method. The new estimates are on paper. The finite calculations are reproducible in Python. A broader literature and priority check was unavailable offline. [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [Phal–Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)

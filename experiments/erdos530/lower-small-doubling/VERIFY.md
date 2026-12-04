@@ -16,6 +16,8 @@ Status of the note's claims after this check:
 
 Not checked: the literature. I am offline, so I compared only with the copies in `~/ws/reference/` (Park's paper) and with accepted notes in this repository.
 
+**Literature update (4 December 2026).** Theorem 5.3 of the October report gives the progression estimates (1)–(2). The deductions from large energy, bounded doubling and short integer models appear in §§2–4 of the companion note. [October report, Theorem 5.3](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L470-L544) · [Companion note](NOTES.md)
+
 ## §1. Inequality (1)
 
 1. **Integer model.** Checked against Park, `main.tex` l. 150–158: same reduction (rational functional injective on $A\cup(A+A)$, clear denominators). The functional is linear, so it preserves pair-sum equalities, and injective on $A+A$, so it reflects them. A progression $a+c=2b$ is a pair-sum equality, so $P(A)$ is preserved, with the middle point staying the middle. Checked.

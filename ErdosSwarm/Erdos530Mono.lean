@@ -1,10 +1,12 @@
 import ErdosSwarm.Erdos530Real
 
 /-!
-# Erdős Problem 530: monotonicity of `ell` and Park’s constant `2/(3√3)` along a sequence
+# Monotonicity of `ell` and the coefficient `2/(3√3)` along a sequence for Erdős Problem 530
 
-Dohyun Park proved and formalized the asymptotic lower bound for real sets in
-*Sidon subsets of finite real sets* (https://doi.org/10.5281/zenodo.24528338).
+The October 2026 sidon-palomar report proves the asymptotic bound for integer and real sets.
+Dohyun Park gave an independent proof in November. Both repositories include Lean formalizations.
+[October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) ·
+[Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338).
 This file derives the bound along a subsequence using the prime-field grid.
 
 * `ell_mono` : `ell` is monotone.

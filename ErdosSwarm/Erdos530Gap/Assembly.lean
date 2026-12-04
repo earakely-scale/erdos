@@ -24,8 +24,10 @@ graph refinement, interval estimate, deletion and constants.
 
 Phal and Gemini's `container_covering` supplies the support packing and sampling
 argument. The five-window estimate and the graph refinement come from the swarm paper.
-Park's Theorem 1 and Bailleul–Riblet §2 concern the lower bound.
+Bailleul–Riblet prove the lower coefficient `1/(3√3)`. The October 2026 sidon-palomar
+report and Park's independent November proof give `2/(3√3)`.
 [Phal and Gemini, Lean source](https://github.com/shubhamphal/erdos-530/blob/42a01f6/Erdos530.lean) ·
+[October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) ·
 [Park](https://doi.org/10.5281/zenodo.24528338) ·
 [Bailleul and Riblet](https://arxiv.org/abs/2605.03181)
 -/

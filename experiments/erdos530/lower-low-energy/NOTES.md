@@ -1,6 +1,8 @@
 # Sidon subsets from additional affine phases, and an obstruction at low energy
 
-Let $s(A)$ be the largest size of a Sidon subset of a finite set of reals $A$, with doubles included in the pair sums. Write $N=|A|$, $E(A)=\#\{(a,b,c,d)\in A^4:a+b=c+d\}$ and $c_0=2/(3\sqrt3)$. Park proves $s(A)\ge(c_0-o(1))\sqrt N$ for every input. The accepted positive-energy theorem improves this by a fixed amount when $E(A)\ge\eta N^3$ for fixed $\eta>0$. [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338) · [Positive-energy theorem and its low-energy examples](../lower-small-doubling/NOTES.md)
+Let $s(A)$ be the largest size of a Sidon subset of a finite set of reals $A$, with doubles included in the pair sums. Write $N=|A|$, $E(A)=\#\{(a,b,c,d)\in A^4:a+b=c+d\}$ and $c_0=2/(3\sqrt3)$. The October 2026 sidon-palomar report and Park's independent November proof give $s(A)\ge(c_0-o(1))\sqrt N$ for every input. The positive-energy theorem improves this by a fixed amount when $E(A)\ge\eta N^3$ for fixed $\eta>0$. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338) · [Positive-energy theorem](../lower-small-doubling/NOTES.md#3-sets-with-large-additive-energy)
+
+At the other end, for each fixed $C>0$ with $E(A)\le CN^{5/2}$, the lower coefficient is at least $\max\{\tfrac34(2/C)^{1/3},\,c_0+1/(9\sqrt3+6C)\}$ up to $o_C(1)$. The report supplies the first term by alteration and the finite fibre-matching step behind the second. Averaging the latter over affine compressions in `differences.md` gives the gain for every fixed $C$. [October report, Proposition 9.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1275-L1335) · [Proposition 10.5](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1890-L1969) · [Comparison and crossover](differences.md#comparing-the-two-energy-bounds)
 
 - **A deterministic gain.** If a map preserving pair-sum equalities splits $A$ into two equally large level sets, then $s(A)\ge(25\sqrt3/108-o(1))\sqrt N$, with $25\sqrt3/108>0.4$. Theorem 1 gives the gain for arbitrary level sizes. If the level sets admit independent phase shifts and the largest has $o(N)$ points, Theorem 2 gives coefficient $\sqrt{2/5}(1-e^{-5/4})>0.45$.
 - **An obstruction to the proposed moment argument.** There are explicit inputs with $E(A)/N^3\to0$ and $E(A)/N^{5/2}\to\infty$ on which the usual one-bin count converges in total variation to the predicted Poisson law. Its expected raw fourth Bonferroni lower bound is negative at $m\sim3N/4$. Even optimizing the modulus, retaining any three quarters of the input and choosing any injective integer model gives at most $16N^{7/16}$ from that bound. Theorem 3 covers Park's prime-field compression and a growing range of even orders.
@@ -18,7 +20,7 @@ $$
 s(A)\ \ge\ b\,\Pr(K>0),\qquad K=\#\{a:z_a\in J_0\}.
 $$
 
-This is Park's extraction in the circle formulation. [Torus pair and occupancy identities](../dichotomy/NOTES.md)
+Circle phases occur in the October report, and Park gives a prime-field version. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Torus pair and occupancy identities](../dichotomy/NOTES.md)
 
 **Theorem 1.** Let $n_i$ be the sizes of the level sets of any real sum-preserving map on $A$. For $Nh\le1$,
 
@@ -69,6 +71,8 @@ Here total variation is the supremum of the probability difference over events. 
 If $\max_i n_i=o(N)$ and $m\sim cN$, the right side tends to zero. The one-per-window extraction now gives $\sqrt c(1-e^{-1/(2c)})-o(1)$ on the $\sqrt N$ scale. For $c=2/5$ this is about $0.45125$. This proves the previously computed Poisson prediction on a deterministic class of inputs, with randomness only in the compression. [Earlier occupancy computations and optimization](../beyond2/NOTES.md)
 
 ## 3. A uniform obstruction to raw Bonferroni bounds
+
+The October report's Theorem 10.4 constructs sets whose actual occupancy is below the Poisson prediction at $m=25N$. Theorem 3 below concerns the polynomial used to bound occupancy. It applies across moduli, including to examples in §4 where the one-window law does converge to Poisson. [October report, Theorem 10.4](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1599-L1631)
 
 Write $[L]=\{0,\ldots,L-1\}$. Take $k\ge3$, $L\ge k^3$ and $N=kL$. Suppose an input $A\subset\mathbb Z$ consists of $k$ disjoint arithmetic progressions of length $L$. In a window containing $v$ points the raw even-order lower polynomial is
 
@@ -206,4 +210,4 @@ python3 -B experiments/erdos530/lower-low-energy/check.py
 
 The checker integrates six circle laws exactly and verifies the extracted Sidon sets in all $29^3+43^3$ finite-field maps tested. In a $65$-point restriction it gives occupied probability $128583/259081$ and fourth-order lower polynomial $-3048331/259081$. At $k=65536$ it checks (5) gives at most $-37/27$ per window while (6) gives total variation below $1/50000$. It counts the surviving triples for every pair of shifts at periods $35$ and $385$, certifies ranks for finite sum-preserving maps, verifies the sieve quadratic forms with rationals, and tests every translate of a $17$-point Sidon template mod $273$.
 
-Park and Bailleul–Riblet supply the lower-bound context. Phal and Gemini give an interval-percolation upper bound for the same extremal function. These three papers were available offline. A broader literature and priority check was unavailable, including for the reduced-residue spacing and sieve arguments. [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [Phal and Gemini, Theorem 1](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
+The October report, Park and Bailleul–Riblet supply the lower-bound context. Phal and Gemini give an interval-percolation upper bound for the same extremal function. A broader literature and priority check was unavailable, including for the reduced-residue spacing and sieve arguments. [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [Phal and Gemini, Theorem 1](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)

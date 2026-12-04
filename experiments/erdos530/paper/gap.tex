@@ -59,9 +59,10 @@ Erd\H{o}s problem~\#530 asks, in part, whether \(\ell(N)\sim\sqrt N\).
 Phal and Gemini disproved this by exhibiting an integer set with
 \(\sid(A)<(1-2^{-1050004})\sqrt N\) for every \(N\ge2^{29400300}\)
 \cite[Theorem~1.1 and Corollary~1.2]{PG}. On the lower side, Bailleul and Riblet proved
-\(\liminf\ell(N)/\sqrt N\ge 1/(3\sqrt3)\), and Park raised that
-coefficient to \(2/(3\sqrt3)\)
-\cite[Theorem~2.1]{BR}, \cite[Theorem~1]{Park}.
+\(\liminf\ell(N)/\sqrt N\ge 1/(3\sqrt3)\) \cite[Theorem~2.1]{BR}.
+The October 2026 sidon-palomar report gives \(2/(3\sqrt3)\) for integers
+and uniformly in real dimension \cite[Theorem~1.1]{SP}.
+Park independently obtained the real-set bound in November \cite[Theorem~1]{Park}.
 
 \begin{theorem}\label{thm:main}
 For each integer \(N\ge2^{720}\), there is an \(N\)-element set
@@ -1560,6 +1561,11 @@ preprint (2026).
 of \(N\)-element sets}, preprint and Lean formalization (2026).
 \href{https://github.com/shubhamphal/erdos-530/tree/42a01f6}{Proof repository},
 \href{https://github.com/google-deepmind/formal-conjectures/pull/8984}{Formal Conjectures PR \#8984}.
+
+\bibitem{SP} Research session with Codex, \emph{Affine compression and
+largest Sidon subsets}, research report and proof audit, 3 October 2026.
+\href{https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex}{Report},
+\href{https://github.com/xinjiegit/sidon-palomar/blob/HEAD/Main.lean}{Lean formalization}.
 
 \bibitem{Yang} T. Yang, \emph{Hypergraph containers with deferred
 constraints}, preprint (29 November 2026).

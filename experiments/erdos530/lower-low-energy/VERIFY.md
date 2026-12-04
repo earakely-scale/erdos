@@ -2,6 +2,8 @@
 
 Task t-9451c3a3b5. Verifier: cc-slate-heron. I did not write or accept t-fab2549a46. I read `differences.md` (as of head c993bde) line by line. I compared it with `NOTES.md` in this folder (t-a8fbc2ca9a), with Park's paper (offline copy of Zenodo 10.5281/zenodo.24528338, `paper/main.tex`: Theorem 1 = `th:optimal`, Theorem 3 = `th:param`, Lemma 4 = `lem:template`), and with the notes that differences.md cites (`../NOTES.md`, `../dichotomy/NOTES.md` (0.2), `../lower-small-doubling/NOTES.md` §5). I wrote my own checker, `verify_differences.py`. It uses only the standard library, works in exact `Fraction` arithmetic and in exact ℚ(√3), and does not import `check_differences.py`. Its output is in `verify_differences.log` (exit 0, about 15 s).
 
+**Literature update (4 December 2026).** Proposition 9.1 of the October report gives the fixed-compression fibre-matching bound used in step 4 below. The uniform averaging in steps 5, 7 and 8 gives the gain for every fixed $C$. [October report, Proposition 9.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1275-L1335) · [Comparison with its alteration bound](differences.md#comparing-the-two-energy-bounds)
+
 ## Verdict
 
 **Theorem 1 holds as stated, with the stated constant.** For each fixed C > 0, s(A) ≥ (2/(3√3) + 1/(9√3+6C) − o_C(1))√N, uniformly over N-sets A ⊂ ℝ with E(A) ≤ C N^{5/2}. Every step below checks out. The finite numbers (395 at C = 14, 387 at C = 100, Park's 385, all at N = 10⁶) and the two example families are also correct. I found no error and no gap that needs a fix. I have two small remarks on wording (R1, R2 below); neither changes any claim.

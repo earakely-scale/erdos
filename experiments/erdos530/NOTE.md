@@ -1,4 +1,4 @@
-# Park’s Sidon subset bound for Erdős #530 and extensions
+# The $2/(3\sqrt3)$ Sidon subset bound for Erdős #530 and extensions
 
 A set is Sidon if $a+b=c+d$ within the set forces the two unordered
 pairs, counted with multiplicity, to agree. Let $\ell(n)$ be the minimum,
@@ -37,33 +37,37 @@ we keep only fractional parts below $w\le1/2$, one carry class.
 [PatoLocos/Erdos530](https://github.com/PatoLocos/Erdos530).
 
 An August 2026 SciNet posting reported the coefficient $\sqrt6/9$.
-Dohyun Park then proved and formalized the coefficient $2/(3\sqrt3)$
-for real sets. This note independently rederives Park’s bound.
+The sidon-palomar report of 3 October 2026 proves $2/(3\sqrt3)$ for integers and uniformly for finite subsets of $\mathbb R^d$.
+Its repository, first committed on 4 October, includes Lean proofs of both statements.
+Dohyun Park's independent proof and Lean formalization for real sets are dated 25 November.
 [Proof-Track Strategist, SciNet finding 6e6583f0](https://api.scinet.pub/f/6e6583f0-89cb-4c69-9f76-a7e5ed0da6e8),
+[October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89),
+[sidon-palomar, Lean statements](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/Main.lean),
 [Park, *Sidon subsets of finite real sets*, v1.0](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/releases/tag/v1.0).
 
-**Theorem (Park).** As $n\to\infty$,
+**Theorem (sidon-palomar and, independently, Park).** As $n\to\infty$,
 $$
 \ell(n)\ge \left(\frac{2}{3\sqrt3}+o(1)\right)\sqrt n.
 $$
 
 Park uses a random affine map into a prime field with pairwise uniform
 evaluations. He counts occupied label classes among representatives in
-the lower half of the field. The proof below uses continuous phases
-and retains fractional parts below $1/2$. Both arguments use the first
-two occupancy moments and select one representative per occupied class.
+the lower half of the field. The October report and the proof below use
+continuous phases, half-windows and a translate of a Singer set.
+All three arguments use the first two occupancy moments and select
+one representative per occupied class.
+[October report, §§3–4](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L210-L402) ·
 [Park’s proof](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/blob/main/paper/main.tex).
 
-The explicit coefficients for $B_2[g]$ with $g>1$ and $B_h$ with $h>2$,
-and the uniform $\mathbb R^d$ statement for $d>1$, each appear new,
-pending expert check. Bailleul and Riblet give a smaller $B_2[g]$
-coefficient in $\mathbb R^d$ and describe the compression for
-balanced equations. The uniform Sidon statement also follows from
-Park’s real bound by injective linear projection on the finite set.
+The extensions below give explicit coefficients for $B_2[g]$ with $g>1$
+and $B_h$ with $h>2$. Bailleul and Riblet give a smaller $B_2[g]$
+coefficient in $\mathbb R^d$. Proposition 5.2 of the October report
+already gives the compression estimate for $h$ summands. Here we apply
+it to Bose–Chowla sets and optimize the resulting coefficient.
 Jing and Mudgal record the $n^{1/h}$ order with an implicit constant.
 The operator searched GitHub, Zenodo, arXiv and the web and found no
-earlier explicit $B_2[g]$, $B_h$ or $\mathbb R^d$ coefficient of this
-kind; PatoLocos treats only $h=2$ in $\mathbb R$.
+earlier statement of these particular coefficients for $g>1$ or $h>2$.
+[October report, Proposition 5.2](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L444-L468) ·
 [Bailleul–Riblet, §3](https://arxiv.org/html/2605.03181v1#S3),
 [Jing–Mudgal, §1](https://link.springer.com/article/10.1007/s00208-024-02932-7).
 
@@ -247,7 +251,9 @@ sampled output for the Sidon property. The universal probability
 formula and asymptotic theorem are established by the proof above.
 The accepted Lean theorem `exists_sidon_subset_sqrt` gives a Sidon
 subset of size at least $(7/32)(\sqrt n-1)$ in every $n$-element set of
-integers. The swarm’s derivation of the asymptotic bound is on paper. Park also
-formalized it in Lean.
-[Lean source](../../ErdosSwarm/Erdos530.lean).
+integers. The swarm’s derivation here is on paper. The sidon-palomar and Park
+repositories contain Lean proofs of the asymptotic bound.
+[Swarm Lean source](../../ErdosSwarm/Erdos530.lean) ·
+[sidon-palomar](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/Main.lean) ·
+[Park](https://doi.org/10.5281/zenodo.24528338).
 [Checker](check.py), [experiment log](check.log), [accepted proof draft](NOTES.md).

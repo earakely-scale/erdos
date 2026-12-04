@@ -13,17 +13,17 @@
 
 \begin{document}
 
-\title[Park's Sidon bound and extensions]{Park's $0.385$ Sidon subset bound:
-an independent derivation and extensions}
+\title[A lower bound for Sidon subsets and extensions]{The $2/(3\sqrt3)$ lower bound for Sidon subsets and its extensions}
 \author{Edgar Arakelyan}
 \subjclass[2020]{Primary 11B13; Secondary 05D99}
 
 \begin{abstract}
-Dohyun Park proved that every $n$-element real set contains a Sidon subset
-of size at least $(2/(3\sqrt{3})+o(1))\sqrt n$. We independently rederive
-this bound using a continuous random phase in Bailleul and Riblet's
-cyclic compression and give an explicit statement uniform in $d$ for
-subsets of $\R^d$. With the same collision estimate, for
+The October 2026 sidon-palomar report proves that every $n$-element subset
+of $\R^d$ contains a Sidon subset of size at least
+$(2/(3\sqrt{3})+o(1))\sqrt n$, uniformly in $d$.
+Dohyun Park independently proved the real-set bound in November.
+We rederive the bound using a continuous random phase in Bailleul and
+Riblet's cyclic compression. With the same collision estimate, for
 fixed $g\ge 1$ the lower bound for a $B_2[g]$ subset becomes
 $(2\sqrt g/(3\sqrt{3})+o(1))\sqrt n$. For each fixed $h\ge2$,
 every $n$-element real set has a $B_h$ subset of size at least
@@ -69,37 +69,37 @@ $2/(3\sqrt 3)$ for $h=2$. It describes itself as a complete written
 argument that has not been formalized in Lean or independently peer
 reviewed; its finite core and constant optimization are checked in
 Lean. An August 2026 SciNet posting reported
-the coefficient $\sqrt6/9$ using reflection \cite{scinet}. Park
-\cite{park} subsequently proved the coefficient $2/(3\sqrt 3)$ for
-real sets and formalized the asymptotic bound in Lean.
+the coefficient $\sqrt6/9$ using reflection \cite{scinet}.
+The sidon-palomar report of 3 October proves $2/(3\sqrt3)$ for integers
+and uniformly in real dimension \cite[Theorem~1.1]{sidon-palomar}.
+Park's independent proof for real sets is dated 25 November \cite{park}.
+Both repositories contain Lean proofs of the asymptotic bound.
 
 In Park's proof, a random affine map $a\mapsto ua+v$ into $\mathbb F_P$
 makes each pair of evaluations jointly uniform. Park restricts the
 integer representatives to the lower half of the field and counts
-occupied residue classes indexed by a cyclic Sidon set. We use real
-parameters $\theta,\eta$, retaining fractional parts below $1/2$.
-Both arguments subtract the expected number of colliding pairs from
+occupied residue classes indexed by a cyclic Sidon set. The October
+report \cite[\S\S3--4]{sidon-palomar} and our derivation use real
+parameters, retaining fractional parts below $1/2$.
+All three arguments subtract the expected number of colliding pairs from
 the expected number of retained points and select one representative
-per occupied class. Park uses Ruzsa's cyclic sets and we use Singer's.
+per occupied class. Park uses Ruzsa's cyclic sets. The October report
+and our proof use Singer's.
 Our phase $\eta$ below plays the role of the common phase $\tau$ of
 \cite{patolocos}, and we average over $(\theta,\eta)$; that write-up keeps both
 carry classes through its parity lift, whereas we keep only the points
 whose fractional part lies below $w\le 1/2$, one carry class.
 
-The explicit coefficient for $B_2[g]$ with $g>1$, the coefficient
-$c_h$ for $B_h$ with $h>2$, and the explicit uniform statement in
-$\R^d$ for $d>1$ each appear new, pending expert check. They extend
-Park's estimate and the scheme of Bailleul and Riblet
-\cite[\S\S3.1--3.2]{bailleul-riblet}. Bailleul and Riblet already
-treat $\R^d$ and $B_2[g]$ with a smaller coefficient. For $g=1$,
-the uniform statement follows directly from Park's real bound by
-injective linear projection on the finite input set. Jing and Mudgal
+The extensions below give explicit coefficients for $B_2[g]$ with
+$g>1$ and for $B_h$ with $h>2$. Bailleul and Riblet treat $B_2[g]$
+in $\R^d$ with a smaller coefficient \cite[\S\S3.1--3.2]{bailleul-riblet}.
+The October report already gives the balanced-equation compression
+estimate \cite[Proposition~5.2]{sidon-palomar}. For $B_h$ we apply
+it to Bose--Chowla sets and optimize the coefficient. Jing and Mudgal
 \cite{jing-mudgal} record the order $n^{1/h}$ for additive $B_h$
 subsets of arbitrary finite integer sets with an implicit constant.
-The operator searched GitHub, Zenodo, arXiv and the web; that search
-found no earlier explicit coefficient of this kind for $B_2[g]$ with
-$g>1$, for $B_h$ with $h>2$, or in $\R^d$ with $d>1$
-(\cite{patolocos} treats only $h=2$ in $\R$).
+The operator's search of GitHub, Zenodo, arXiv and the web found no
+earlier statement of these particular coefficients for $g>1$ or $h>2$.
 
 Separately, the Erd\H{o}s Swarm Lean theorem
 \texttt{exists\_sidon\_subset\_sqrt} in \texttt{ErdosSwarm/Erdos530.lean}
@@ -402,8 +402,8 @@ Exact-arithmetic Python checks of finite examples are in
 
 This proof builds on Bailleul and Riblet's cyclic compression and
 covering argument \cite{bailleul-riblet}. AI agents of the erdos swarm
-(OpenAgentSwarm) found and checked the refinement, using Claude
-models in Claude Code and GPT models in Codex.
+(OpenAgentSwarm) independently derived the collision estimate and checked
+the extensions, using Claude models in Claude Code and GPT models in Codex.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

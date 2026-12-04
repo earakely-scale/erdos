@@ -11,7 +11,7 @@ $$
 
 One choice is $\kappa_K=C^3 T(1/C^2)/12$, where $C=\lceil 1+K+K^2\rceil$ and $T$ is the triangle removal bound specified below. The threshold in $N$ is uniform over $A$. A much larger numerical bound holds for $|A+A|<(5N-3)/2$. Every sufficiently large set in that range has $s(A)\ge(4/5)\sqrt N$. On the wider range $|A+A|\le 3N-4$, Proposition 4′ gives $s(A)\ge(1/\sqrt2-o(1))\sqrt N$.
 
-The same method gives a fixed gain for every family with positive lower bound on its normalized additive energy, even when its doubling is unbounded. These are paper proofs. The exact computations at the end check the finite counts and constants. Park's $(c_0-o(1))\sqrt N$ bound applies to every input. The gain here depends on the family. [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
+The October 2026 sidon-palomar report and Park's independent November proof give the coefficient $c_0$ for every input. Theorem 5.3 of the report already gives (1) at window fraction $1/2$ after cyclic extraction, and gives (2) for $0\le\rho\le1/4$, the full feasible range when each progression is counted once. Sections 2–3 below use triangle removal to supply the required progression density whenever $E(A)\ge\eta N^3$ for fixed $\eta>0$, including $|A+A|\le KN$ for fixed $K$. Section 4 derives the coefficient $1/\sqrt2$ throughout Freiman's $3k-4$ range and $1/\sqrt{K-1}$ for fixed $2\le K<3$, up to vanishing errors. These deductions are paper proofs. The computations at the end check finite counts and constants. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Theorem 5.3](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L470-L544) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
 
 ## 1. A finite improvement from three-term progressions
 
@@ -96,7 +96,7 @@ $$
 
 At most $\alpha N^3$ quadruples have $s\notin S$, since the sum of squared multiplicities of the unpopular sums is at most $\alpha N$ times the sum of all multiplicities, $N^2$. The same argument for the two difference representations applies to $e\notin D$ and to $f\notin D$. At least $\alpha N^3$ quadruples remain. Some $f\in D$ occurs in at least $\alpha^2N^2$ of them. With this $f$ fixed, $(a,b)$ determines $c=b+f$ and $d=a-f$. Each resulting pair satisfies $b+a\in S$ and $b-a=-e-f\in-D-f$. Use $X=-D-f$ and $Z=S$ in Lemma 2.
 
-Writing $r_{A+A}(s)$ for the number of ordered representations of $s$, one has $N+2P(A)=\sum_{q\in A}r_{A+A}(2q)\le\sqrt{NE(A)}$ by Cauchy–Schwarz, because $q\mapsto2q$ is injective. Thus a sequence with $E(A)=o(N^3)$ has $P(A)=o(N^2)$, and the converse follows from Theorem 3 along subsequences. Any sequence approaching Park's coefficient must lie in this sparse-energy regime.
+Writing $r_{A+A}(s)$ for the number of ordered representations of $s$, one has $N+2P(A)=\sum_{q\in A}r_{A+A}(2q)\le\sqrt{NE(A)}$ by Cauchy–Schwarz, because $q\mapsto2q$ is injective. Thus a sequence with $E(A)=o(N^3)$ has $P(A)=o(N^2)$, and the converse follows from Theorem 3 along subsequences. Any sequence approaching $c_0$ must lie in this sparse-energy regime.
 
 ## 4. Short integer models
 
@@ -177,6 +177,15 @@ $$
 
 For $E(A)\le14N^{5/2}$, use $p=1/(2\sqrt N)$, $F\le E(A)/8$, and $P(A)\le\sqrt{NE(A)}/2=O(N^{7/4})$. The resulting bound is $s(A)\ge(25/64-o(1))\sqrt N$, where $25/64>77/200$.
 
+Proposition 10.5 of the October report optimizes this alteration for every fixed $C>0$ with $E(A)\le CN^{5/2}$. Taking the larger of its coefficient and that from averaging doubled fibres gives
+
+$$
+s(A)/\sqrt N\ \ge\
+\max\left\{\frac34(2/C)^{1/3},\ c_0+\frac{1}{9\sqrt3+6C}\right\}-o_C(1).
+$$
+
+The alteration is stronger below $C\approx13.67590$ and the fibre estimate is stronger above it. Both hypotheses at the ends of the energy range can fail when $E(A)/N^{5/2}\to\infty$ and $E(A)/N^3\to0$. [October report, Proposition 10.5](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L1890-L1969) · [Comparison and crossover](../lower-low-energy/differences.md#comparing-the-two-energy-bounds)
+
 The earlier fourth-moment estimate also gives a gain at $m\sim3N/4$ when its normalized error $\rho_4$ is bounded below $1/81$ by a fixed margin. Its Proposition E gives $\rho_4\to\infty$ on integer sets of diameter $o(N^2)$ at this scale. The positive-energy result above covers the structured side. For example, the combination leaves open sequences with $E(A)/N^{5/2}\to\infty$, $E(A)/N^3\to0$, and large fourth-moment error. [Fourth-moment compression, Theorem D and Proposition E](../dichotomy/NOTES.md)
 
 **Example 5.** The three criteria leave a common gap even when one is free to choose an integer model of the whole input. For $h\ge1$, take $B$ to be the integers with $2h$ ternary digits in $\{0,1\}$, allowing leading zeroes. Put $L=3^h$ and
@@ -209,4 +218,4 @@ The checker evaluates 1,020 exact occupancy integrals on all nonempty subsets of
 
 For (4) the checker runs through all 523,709 normalized integer sets with maximum at most 19. Of these, 76,439 satisfy $s_2\le3N-4$, including 68,861 outside Proposition 4. At $3N-3$ it checks all 6,720 injections of the five-point sharpness example into $[0,7]$. On affine copies of $\{0,\ldots,N-2,2N-4\}$, where $s_2=3N-4$, it checks every cyclic translate. For $N=11$, $q=5$ it finds mean $11/5$ and a Sidon witness of size four. For $N=61$, $q=13$ it finds mean $61/13$ and a witness of size eight.
 
-The literature comparison used the offline Park and Bailleul–Riblet papers for the lower bounds and cyclic extraction. Bailleul and Riblet's source bibliography lists G. A. Freiman, “The addition of finite sets” (1959), pp. 202–213, under the $3k-4$ entry. Freiman's original paper and a broader priority search were unavailable offline. Proposition 4′ includes proofs of (4) and of the cyclic counting lemma. Its asymptotic uses the prime number theorem. Phal and Gemini's interval percolation result gives an upper bound below one on the same normalized scale. [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
+The literature comparison uses the October report, Park and Bailleul–Riblet for lower bounds and cyclic extraction. Bailleul and Riblet's source bibliography lists G. A. Freiman, “The addition of finite sets” (1959), pp. 202–213, under the $3k-4$ entry. Freiman's original paper and a broader priority search were unavailable offline. Proposition 4′ includes proofs of (4) and of the cyclic counting lemma. Its asymptotic uses the prime number theorem. Phal and Gemini's interval percolation result gives an upper bound below one on the same normalized scale. [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)

@@ -391,9 +391,8 @@ size with subexponentially many fingerprints, starting from the
 fingerprints of Theorem 1. The required degree estimate for arbitrary
 near-extremal seeds remains open.
 
-The offline comparison covered Phal–Gemini's one-step construction,
-the Singer covering in Bailleul–Riblet, and Park's lower coefficient
-\(2/(3\sqrt3)\). Broader literature and priority were unavailable
-offline. [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) ·
+The offline comparison covered Phal–Gemini's one-step construction and the Singer covering in Bailleul–Riblet.
+The October 2026 sidon-palomar report and Park's independent November proof give the lower coefficient $2/(3\sqrt3)$. Broader literature and priority were unavailable
+offline. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) ·
 [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) ·
 [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)

@@ -7,9 +7,10 @@ of a largest $B_h$ subset. The results below are paper proofs. The
 companion checker verifies finite examples with exact arithmetic.
 The argument extends the occupancy estimate in Park’s proof of Erdős
 #530 and the balanced-equation compression of Bailleul and Riblet.
-The case $h=2$ recovers Park’s coefficient. The explicit coefficients
-for $h>2$ appear new, pending expert check.
-[Park’s release](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/releases/tag/v1.0),
+The October 2026 sidon-palomar report and Park's independent November proof give the coefficient for $h=2$.
+Proposition 5.2 of the report also gives the compression factor in (1) for general $h$.
+The calculation below applies Bose–Chowla extraction to that estimate and optimizes the coefficient.
+[October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Proposition 5.2](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L444-L468) · [Park’s release](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/releases/tag/v1.0),
 [Bailleul–Riblet, §3.2](https://arxiv.org/html/2605.03181v1#S3.SS2).
 
 **Theorem.** For each fixed integer $h\ge 2$,

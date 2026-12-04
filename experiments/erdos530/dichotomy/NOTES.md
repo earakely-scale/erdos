@@ -1,7 +1,6 @@
 # Erdős #530 beyond 2/(3√3), step 2: a structure/randomness dichotomy (task t-8e05f20b68)
 
-**Result.** No unconditional constant above 2/(3√3) ≈ 0.3849, which is Dohyun Park's
-coefficient (rediscovered independently in `../NOTES.md`). This note proves:
+The October 2026 sidon-palomar report and Park's independent November proof give the universal lower coefficient 2/(3√3) ≈ 0.3849. The gains below depend on the stated hypotheses. [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
 
 * **Theorem B**, an exact lattice (Fourier) formula for the probability that k given points fall
   in one retained fibre. It contains the pair lemma (k = 2) and the triple formula of
@@ -356,5 +355,4 @@ Monte Carlo standard errors are not reported. The draws are seeded, so `python3 
 3. Look for an anti-concentration lemma: if three points of A collide with probability ≥ p,
    then on a set of θ of measure ≥ c·p some fibre has between 3 and K points.
 
-Credit: the base inequality (0.1)–(0.2) with constant 2/(3√3) is Park's (independently
-rederived in ../NOTES.md). The triple formula is from ../beyond2.
+The October report uses the base occupancy estimate in §§3–4 and the exact surplus identity (0.2) in Theorem 5.3. Park gives the prime-field proof of the base bound. The triple formula here comes from the earlier swarm computation. [October report, Theorem 5.3](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L492-L535) · [Swarm triple formula](../beyond2/NOTES.md)

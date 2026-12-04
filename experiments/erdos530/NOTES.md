@@ -1,7 +1,6 @@
-# Erdős #530: an independent derivation of Park’s Sidon subset bound
+# A derivation of the $2/(3\sqrt3)$ Sidon subset bound for Erdős #530
 
 ℓ(N) is the largest ℓ such that every N-element A ⊂ ℝ has a Sidon subset of size ℓ.
-The coefficient 2/(3√3) was previously proved and formalized by Dohyun Park.
 Bailleul and Riblet gave 1/(3√3). A July 2026 GitHub write-up by PatoLocos
 (CarryCompression.md, 2026-07-14) already reached 2/(3√3) with a common phase
 u(a) = ⌊maθ + τ⌋, a triangular collision kernel of mean 1/m, and both carry
@@ -9,8 +8,12 @@ classes kept through a parity lift (u mod 2, u mod s); it is unformalized and
 not peer reviewed except for a Lean-checked finite core (CompressionRoute.lean),
 and treats only h = 2. Our η plays the role of τ; we keep one carry class
 (fractional parts below 1/2). An August 2026 SciNet posting reported √6/9.
-The proof below independently obtains Park’s coefficient. The collision
+The October 2026 sidon-palomar report proves 2/(3√3) for integers and uniformly in real dimension.
+It uses the same circle-phase estimate and Singer extraction as the derivation below.
+Dohyun Park independently obtained the coefficient in November using a prime-field map.
+Both repositories include Lean proofs of the asymptotic bound. The collision
 probability is also checked on examples in exact arithmetic.
+[October report, Theorem 1.1 and §§3–4](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex#L73-L89),
 [Park, version 1.0](https://github.com/eddiepark92-spec/erdos-530-sidon-lean/releases/tag/v1.0),
 [Bailleul–Riblet](https://arxiv.org/abs/2605.03181),
 [PatoLocos/Erdos530](https://github.com/PatoLocos/Erdos530),
