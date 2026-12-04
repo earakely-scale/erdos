@@ -9,8 +9,8 @@ window transfer (12) of `experiments/erdos530/upper-deletion-constant/NOTES.md` 
 the allowance `r = 1/100`: `48 + Row.peak / 100 < Row.lowerScore τ κ z`. The row, the
 quadrature and the variance bound are the accepted ones; only the rational cell test is
 rerun, with the larger cost and a finer list of cells near the left edge (ends `j/8` for
-`j ≤ 24`, then the integers `4, …, 50`): the cell `[3/2, 2]` of the accepted list fails at
-`r = 1/100`.
+`j ≤ 24`, then the integers `4, …, 50`). At `r = 1/100`, the cell `[2, 3]` of the accepted
+list fails the test (`old_cell_fails`).
 
 The three private lemmas `moment`, `variance_le` and `integral_prefix` of
 `Erdos530Gap/WindowCertificate.lean` are used through `open private`, so the accepted file
@@ -52,6 +52,11 @@ theorem all_cells100 : chain100 0 ends100 = true := by decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem last_cell100 : good100 50 50 false = true := by decide +kernel
+
+/-- At allowance `1/100`, the cell `[3/2, 2]` of the accepted list passes the test and
+the next cell `[2, 3]` fails. -/
+theorem old_cell_fails : good100 (3 / 2) 2 true = true ∧ good100 2 3 true = false := by
+  decide +kernel
 
 lemma chain100_covers {t : ℝ} (ht : t < 50) (a : ℚ) (bs : List ℚ)
     (h : chain100 a bs = true) (ha : (a : ℝ) ≤ t) :

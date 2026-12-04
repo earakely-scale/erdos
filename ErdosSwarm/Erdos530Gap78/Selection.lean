@@ -9,11 +9,9 @@ The last step of Theorem 5 (7) of `experiments/erdos530/upper-deletion-constant/
 reflection `a ↦ M + 1 − a` for the right half.
 
 * Input (11) is the accepted `signed_collision_le_18000` (brief B3c, `SignedCount.lean`).
-* Input (12), the uniform window transfer (brief B3d), is **not proved yet**. It enters as
-  the hypothesis `WindowTransfer`, with every hypothesis that `graph_size_96` and the seed
-  provide, so the statement below is conditional on it and on nothing else.
-
-`graph_size_96_of_transfer : WindowTransfer → GraphSize96` is Lean-checked.
+* Input (12), the uniform window transfer (brief B3d), is the hypothesis of
+  `graph_size_96_of_transfer : WindowTransfer → GraphSize96`. In `WindowTransfer.lean`,
+  `windowTransfer_holds` proves (12), and applying this implication gives `graphSize96_holds`.
 
 One difference from the note. The note selects `B` at random with mean size `b₀ = sλm` and
 uses `E b(b − 1) ≤ b₀²`. Here `B` is any subset of the left half of exactly `⌈b₀⌉` points

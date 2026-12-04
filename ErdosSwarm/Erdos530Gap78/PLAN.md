@@ -177,8 +177,8 @@ the conclusions of `leaf_census` at level `L`. It splits into:
     hypothesis. `excess_le` (`WindowTransfer.lean`) bounds the excess of an independent seed
     by `34 m^(47/32)` from B3a, `e(S) ≤ Q₄` and `hquads`.
   * `WindowMargin.lean`: `row_margin_100`, `48 + Row.peak/100 < Row.lowerScore τ κ z`. The
-    accepted `row_margin` has allowance `1/10000`, and its cell `[3/2, 2]` fails at `1/100`
-    (squared margin −17), so the rational cell test is rerun with ends `j/8` (`j ≤ 24`),
+    accepted `row_margin` has allowance `1/10000`, and its cell `[2, 3]` fails at `1/100`
+    (squared margin about −16.76), so the rational cell test is rerun with ends `j/8` (`j ≤ 24`),
     then `4, …, 50` (72 cells, `decide +kernel`, least squared margin 32). The row, the
     quadrature and the variance bound are the accepted ones.
   The private lemmas of the accepted `Erdos530Gap/Window*.lean` files are used through
