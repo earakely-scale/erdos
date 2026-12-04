@@ -1,0 +1,18 @@
+117/118: own bisection gives N0 = 15036406656661827226044581419566551671930805047612 (equal to the note's), 2^163 < N0 <= 2^164; a < 1.27372994
+   margins at 2^164: (6) >= 0.00555703, (7) >= 0.0318148, (8) >= 0.00190285, (11) >= 2.59848e-06
+   margins at N0:   (6) >= 4.42e-06, (7) >= 1.32e-05, (8) >= 2.8e-52, (11) >= 1.68e-09
+   at N0 - 1 only (8) fails: upper bound -2.99e-52 < 0
+117/118, K=35/4: own bisection gives N0 = 80359010724890192733250116009184246669981727563651 (equal to the note's), 2^165 < N0 <= 2^166; a < 1.27343684
+   margins at 2^166: (6) >= 0.00205561, (7) >= 0.0115866, (8) >= 0.000666048, (11) >= 6.26319e-07
+   margins at N0:   (6) >= 5.52e-06, (7) >= 7.1e-52, (8) >= 3.01e-07, (11) >= 1.64e-09
+   at N0 - 1 only (7) fails: upper bound -2.3e-52 < 0
+102/103: own bisection gives N0 = 67213899166173285376119139326144467207475176360602453760860 (equal to the note's), 2^195 < N0 <= 2^196; a < 1.27340932
+   margins at 2^196: (6) >= 0.00514034, (7) >= 0.0304774, (8) >= 0.00172418, (11) >= 1.5055e-07
+   margins at N0:   (6) >= 3.9e-06, (7) >= 8.57e-61, (8) >= 6.26e-08, (11) >= 1.98e-10
+   at N0 - 1 only (7) fails: upper bound -1.52e-60 < 0
+Lemma 2: inequality (and equality on matchings with isolates) on 2400 graphs, exact rationals
+Middle pass: exact lower bound > 32.172 at centres 0..16; least 32.172652 at centre 0
+Section 2 accounting held in 150 simulated runs (480 recorded vertices, 4693 edge and 9638 triple insertions)
+Section 3 on 1500 random instances: packing bound, set-aside bound, symmetry of bad comparisons, multiplicity <= 2, unique partner map, distinct partners, and discarded <= count bound all held (27268 discarded, 12980 surviving, 275 doubled lengths, 47828 heavy maps)
+Section 5: sum C(r_d,2) = P_J + 2 e_J and P_J^2 <= j (P_J + 2 e_J) on 3000 random sets
+Window certificate, R = 32, s = 62, cutoff 7/25 (independent verifier): R=  32 s=  62 ok: 27 cells, min squared margin 14.809 at t~0.2500, g*=23.4333, E0=3.482e-03
