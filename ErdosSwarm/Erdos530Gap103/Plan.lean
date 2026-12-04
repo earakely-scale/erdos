@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos530Gap428.Main
+import ErdosSwarm.Erdos530Gap103.Charging
 import Batteries.Tactic.OpenPrivate
 
 /-!
@@ -7,8 +8,9 @@ import Batteries.Tactic.OpenPrivate
 Target: `visible_gap_103 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (102/103)·√N`.
 
 Source: the `1/32` row of `experiments/erdos530/upper-new-cover/NOTES.md` (paper proof with
-exact certificates, verified twice). **Nothing here is an unconditional result.** The eight
-numbered declarations are admitted (`sorry`); they are the outstanding proof tasks. The
+exact certificates, verified twice). **Nothing here is an unconditional result.** Of the
+eight numbered declarations, seven are admitted here (`sorry`); they are the outstanding
+proof tasks. Lemma 6, `missing_energy`, is proved in `Charging.lean` and imported. The
 library root does not import this file. What Lean checks in this file is the implication
 from those eight statements to the target, in three steps with no admission of their own:
 
@@ -35,7 +37,9 @@ Cover: `A₀ = 5`, `b_* = 1/3`, `h₀ = 18`, `D₀ = 183`, `L = ⌈m^(1/8)⌉`, 
 `ε = 1/1250`, `q = 24`, `H = 7`, `β = 8/25`, `c = 13/1000`, mass error `10⁻⁵`,
 count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 5, 0`.
 
-## The eight admitted lemmas and their target files (all in `ErdosSwarm/Erdos530Gap103/`)
+## The eight lemmas and their target files (all in `ErdosSwarm/Erdos530Gap103/`)
+
+Admitted, except 6 (proved in `Charging.lean`).
 
 1. `exceptional_card_32` (`InitialRow.lean`): the fixed `R = 32` row, `s = 62`, of
    `upper-large-deficit`. The accepted `covering96` stops at `τ ≤ 1/100`.
@@ -49,8 +53,9 @@ count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 
 8. `entropy_and_error_103` (`Parameters.lean`): §5 at `m₀ = 2^360`.
 
 The definitions shared by these files (`tau` … `missingWeight`) move to `Data.lean` with the
-first lemma that lands; the three compositions then move to `Assembly.lean` and the final
-theorem to `Main.lean`, as for `Erdos530Gap428`.
+lemmas that need them (`kernel`, `coord` and `missingWeight` are there now); the three
+compositions then move to `Assembly.lean` and the final theorem to `Main.lean`, as for
+`Erdos530Gap428`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap103
@@ -157,12 +162,6 @@ theorem leaf_count {M : ℕ} {C : Finset ℕ} (hm : (2 : ℝ) ^ 240 ≤ Real.sqr
 /-- The cap `c` of the second-occurrence charge. -/
 def cCharge : ℝ := 13 / 1000
 
-/-- The kernel `W` of §4 (`q = 24`, `H = 7`, `β = 8/25`): a tent of width `7` and area
-`17/25` plus a tent of width `1/24` and area `8/25`. Even, nonnegative, decreasing on the
-positive axis, supported in `[-7, 7]`, of integral one. -/
-def kernel (y : ℝ) : ℝ :=
-  17 / 25 / 7 * max 0 (1 - |y| / 7) + 8 / 25 * 24 * max 0 (1 - 24 * |y|)
-
 /-- `v(d) = min(W(d)/2, c)`. -/
 def vCharge (y : ℝ) : ℝ := min (kernel y / 2) cCharge
 
@@ -183,19 +182,11 @@ def profile (y : ℝ) : ℝ :=
 /-- The endpoint weight `ψ` on `[0, R]`, `R = 32`, extended by zero. -/
 def psi (y : ℝ) : ℝ := if 0 ≤ y ∧ y ≤ 32 then profile y + profile (32 - y) else 0
 
-/-- The coordinate `u_z = R (z − 1/2)/M`. -/
-def coord (M : ℕ) (z : ℤ) : ℝ := 32 * ((z : ℝ) - 1 / 2) / M
-
 /-- The integer isometry `z ↦ ±z + t` (`true` is the reflection). -/
 def iso (g : Bool × ℤ) (z : ℤ) : ℤ := (if g.1 then -z else z) + g.2
 
 /-- The real isometry `y ↦ ±y + r`. -/
 def isoR (neg : Bool) (r y : ℝ) : ℝ := (if neg then -y else y) + r
-
-/-- `Q` of §3: the kernel weight of the positive integers that are not differences of `S`. -/
-def missingWeight (M : ℕ) (S : Finset ℕ) : ℝ :=
-  ∑ d ∈ (Icc 1 M).filter (fun d => ∀ a ∈ S, ∀ a' ∈ S, ((a : ℤ) - a').natAbs ≠ d),
-    kernel (32 * (d : ℝ) / M)
 
 /-! ## Lemmas 4–7: the inputs of `few_outsiders` -/
 
@@ -239,16 +230,6 @@ theorem second_occurrence {M : ℕ} {S B : Finset ℕ} {P : Finset (ℕ × ℕ)}
         vCharge (coord M a - coord M x) * psi (coord M (iso (g x) a))) ≤
       missingWeight M S + cCharge * B.card * (B.card - ∑ y ∈ B, psi (coord M y)) +
         kernel 0 * ((B ×ˢ S) \ P).card := by
-  sorry
-
-/-- 6. `Charging.lean`. §3, the energy bound `2Q/(τ²M) ≤ R − 𝓔_W(ν) + |S| W(0)/(τ²M)`
-multiplied by `τ²M = M/1024`. By Sidon uniqueness the double sum is `|S| W(0)` plus twice
-the kernel weight of the differences of `S`, and the right-endpoint sum of the decreasing
-kernel gives `∑_{d ≥ 1} W(32 d/M) ≤ (M/32)·∫₀^∞ W = M/64`. -/
-theorem missing_energy {M : ℕ} {S : Finset ℕ} (hM : 0 < M) (hS : S ⊆ host M)
-    (hsid : IsSidon (S : Set ℕ)) :
-    2 * missingWeight M S + ∑ a ∈ S, ∑ a' ∈ S, kernel (coord M a - coord M a') ≤
-      (M : ℝ) / 32 + S.card * kernel 0 := by
   sorry
 
 /-- 7. `SeedLower.lean` (with `Rounding.lean`, `GridCertificate.lean`). §4 for `R = 32`:

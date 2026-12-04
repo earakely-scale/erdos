@@ -124,6 +124,8 @@ import ErdosSwarm.Erdos530Gap428.Main
 import ErdosSwarm.Erdos530Gap428.Coin
 import ErdosSwarm.Erdos530Gap428.GridConvolution
 import ErdosSwarm.Erdos530Gap428.WindowEnergy
+import ErdosSwarm.Erdos530Gap103.Data
+import ErdosSwarm.Erdos530Gap103.Charging
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Acnodal
 import ErdosSwarm.Erdos588Count
