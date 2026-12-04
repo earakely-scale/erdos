@@ -152,6 +152,7 @@ import ErdosSwarm.Erdos530Gap78.Energy
 import ErdosSwarm.Erdos530Gap78.Charging
 import ErdosSwarm.Erdos530Gap78.Parameters
 import ErdosSwarm.Erdos530Gap78.Rounding
+import ErdosSwarm.Erdos530Gap78.GridBridge
 import ErdosSwarm.Erdos530Gap78.Cover
 import ErdosSwarm.Erdos530Gap78.Constants
 import ErdosSwarm.Erdos530Gap78.Assembly

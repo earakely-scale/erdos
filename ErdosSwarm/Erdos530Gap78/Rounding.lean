@@ -51,11 +51,11 @@ private theorem heights_antitone : Antitone (fun j => profileHeights.getD j 0) :
   intro j
   rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | j <;> norm_num [profileHeights]
 
-private theorem profile_far {x : ℝ} (hx : 4 ≤ x) : profile x = 0 := by
+theorem profile_far {x : ℝ} (hx : 4 ≤ x) : profile x = 0 := by
   simp [profile, hx]
 
 /-- Interpolating the list with default height zero also covers the last, constant piece. -/
-private theorem profile_interp {x : ℝ} (hx : 0 ≤ x) :
+theorem profile_interp {x : ℝ} (hx : 0 ≤ x) :
     profile x = (profileHeights.getD ⌊2 * x⌋₊ 0 * (1 - (2 * x - ⌊2 * x⌋₊)) +
       profileHeights.getD (⌊2 * x⌋₊ + 1) 0 * (2 * x - ⌊2 * x⌋₊)) / 1000 := by
   by_cases h : 4 ≤ x
@@ -67,7 +67,7 @@ private theorem profile_interp {x : ℝ} (hx : 0 ≤ x) :
   · simp [profile, not_lt.mpr hx, h]
 
 /-- The piecewise linear profile is nonincreasing on the nonnegative half-line. -/
-private theorem profile_anti {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) : profile b ≤ profile a := by
+theorem profile_anti {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) : profile b ≤ profile a := by
   rw [profile_interp (ha.trans hab), profile_interp ha, div_le_div_iff_of_pos_right (by norm_num)]
   have ha₁ := Nat.lt_floor_add_one (2 * a)
   have hb₀ : (⌊2 * b⌋₊ : ℝ) ≤ 2 * b := Nat.floor_le (by linarith)
@@ -84,7 +84,7 @@ private theorem profile_anti {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) : profil
       mul_nonneg (sub_nonneg.mpr hi) (by linarith only [ha₁] : 0 ≤ 1 - (2 * a - i)),
       mul_nonneg (sub_nonneg.mpr hj) (by linarith only [hb₀] : 0 ≤ 2 * b - j)]
 
-private theorem psi_left {x : ℝ} (hx : 0 ≤ x) (hfar : x ≤ 28) :
+theorem psi_left {x : ℝ} (hx : 0 ≤ x) (hfar : x ≤ 28) :
     psi x = profile x := by
   rw [psi, if_pos ⟨hx, by linarith⟩, profile_far (x := 32 - x) (by linarith), add_zero]
 
@@ -92,7 +92,7 @@ private theorem psi_right {x : ℝ} (hfar : 4 ≤ x) (hx : x ≤ 32) :
     psi x = profile (32 - x) := by
   rw [psi, if_pos ⟨by linarith, hx⟩, profile_far hfar, zero_add]
 
-private theorem profile_le_one_of_nonneg {x : ℝ} (hx : 0 ≤ x) : profile x ≤ 1 := by
+theorem profile_le_one_of_nonneg {x : ℝ} (hx : 0 ≤ x) : profile x ≤ 1 := by
   have h := profile_anti (a := 0) le_rfl hx
   have h₀ : profile 0 = 1 := by norm_num [profile, profileHeights]
   rwa [h₀] at h
@@ -177,7 +177,7 @@ private theorem profile_le_eProf {u : ℝ} {n : ℤ} (hu : 0 ≤ u) (hn : (n : �
     exact max_le (by positivity) hn
   exact profile_anti (by positivity) (by linarith only [h1])
 
-private theorem eProf_nonneg (n : ℤ) : 0 ≤ eProf n := by
+theorem eProf_nonneg (n : ℤ) : 0 ≤ eProf n := by
   let u : ℝ := ((max 0 (n - 2) : ℤ) : ℝ) / 24
   have hu : 0 ≤ u := by dsimp [u]; positivity
   have h := profile_anti hu (le_max_right 4 u)
@@ -216,7 +216,7 @@ private theorem endpoint_geometry (neg : Bool) (r t : ℝ)
     refine ⟨sub_nonneg.mpr hy.2, fun hnear => psi_right ?_ hy.2⟩
     linarith only [ht, (abs_lt.mp ((dist y).trans_lt hnear)).1]
 
-private theorem gridWeight_nonneg (n : ℤ) : 0 ≤ gridWeight n := by
+theorem gridWeight_nonneg (n : ℤ) : 0 ≤ gridWeight n := by
   unfold gridWeight kernel
   positivity
 

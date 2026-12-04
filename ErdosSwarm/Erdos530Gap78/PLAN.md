@@ -222,6 +222,11 @@ unchanged. Only the table and the boolean checker are new.
 * **A3b-2.** `GridBridge78`: `gridCheck78 i blocks = true` gives (3) for every admissible
   peak in each block. The interval-of-`r` bound (`e_{max(0,l)}` and full weight for
   `h < 0`) is proved here. 2 turns.
+  **Proved** in `GridBridge.lean`. From `gridCheck78 first last ws left right = true`,
+  `grid_plane_of_check78` gives a supporting plane for each admissible peak at each
+  `first ≤ i ≤ last`. Its level comes from a witness in `ws`. For nonnegative mass
+  of total at least `31 − 10⁻⁵`, `grid_lower_of_check78` gives the strict bound
+  `32 + 15/1000 < uᵀGu + 2Zᵀu`, including the zero-profile row.
 * **A3b-3.** The data shards (`GridData78/*.lean`, generator in
   `experiments/erdos530/grid-certificate-78/`) and `grid_cells78`. 1 turn once A3b-0 is done.
   **Done**: `gen_shards.py` there writes the 113 entries of `row.json` to
