@@ -1,0 +1,2 @@
+77/78: class-1 rate at m=2^256 >= 6.7347e-08; limit (f_m=0) >= 6.7347e-08; class 2 > 0.99 * class-1 rate in 19 pieces (min 6.6677e-08)
+79/80: class-1 rate at m=2^256 >= 5.4925e-06; limit (f_m=0) >= 5.4925e-06; class 2 > 0.99 * class-1 rate in 11 pieces (min 5.4519e-06)
