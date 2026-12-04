@@ -95,8 +95,9 @@ private lemma localKernel_eq {M x a : ℕ} (hM : 0 < M) (τ : ℝ) (hne : x ≠ 
     simp only [if_neg (not_lt.mpr (mono h).le), if_pos (mono h), Row.backward, if_neg hd,
       Int.natAbs_natCast_sub_natCast_of_le h.le, scale h.le]
 
-private lemma sum_signedWeight {M : ℕ} (S : Finset ℕ) (τ : ℝ) :
-    ∑ d ∈ signed (missingDistances M S), signedWeight M τ d = Row.missing M τ S := by
+private lemma sum_signed (M : ℕ) (S : Finset ℕ) (w : ℤ → ℝ) :
+    ∑ d ∈ signed (missingDistances M S), w d =
+      ∑ d ∈ missingDistances M S, (w d + w (-(d : ℤ))) := by
   let D := missingDistances M S
   have pos {d : ℕ} (hd : d ∈ D) : 0 < d := (mem_Icc.mp (mem_filter.mp hd).1).1
   have hdis : Disjoint (D.image (fun d : ℕ => (d : ℤ))) (D.image (fun d : ℕ => -(d : ℤ))) := by
@@ -106,15 +107,8 @@ private lemma sum_signedWeight {M : ℕ} (S : Finset ℕ) (τ : ℝ) :
     obtain ⟨e, _, he⟩ := mem_image.mp hy
     have := pos hd
     omega
-  change ∑ d ∈ signed D, signedWeight M τ d =
-    ∑ d ∈ D, (1 + Row.beta) * Row.weight (d / (τ * M))
   rw [signed, sum_union hdis, sum_image (by intro a _ b _ h; simpa using h),
     sum_image (by intro a _ b _ h; simpa using h), ← sum_add_distrib]
-  apply sum_congr rfl
-  intro d hd
-  have hpos : (0 : ℤ) < d := by exact_mod_cast pos hd
-  simp only [signedWeight, if_pos hpos, if_neg (not_lt.mpr (neg_nonpos.mpr hpos.le)),
-    Int.natAbs_neg, Int.natAbs_natCast, add_mul, one_mul]
 
 private lemma cast_card_offDiag {α : Type*} (A : Finset α) :
     (A.offDiag.card : ℝ) = (A.card : ℝ) * (A.card - 1) := by
@@ -215,30 +209,52 @@ private lemma sum_collisions_le (D : Finset ℤ) (B S : Finset ℕ) (hsid : IsSi
       rfl
     · exact (hxy (by omega)).elim
 
-private lemma score_sub_le {M x : ℕ} {τ : ℝ} {S : Finset ℕ}
-    (hτ : 0 < τ) (hS : S ⊆ host M) (hx : x ∈ exceptional M τ S) :
-    Row.score M τ S x - Row.peak * (τ * Real.sqrt M / 10000) ≤
+private lemma score_sub_le {M x : ℕ} {τ peak : ℝ} {S : Finset ℕ}
+    (w : ℤ → ℝ) (hg : ∀ d, Row.envelope (w d) ≤ peak) (hp : 0 ≤ peak)
+    (hS : S ⊆ host M) (hx : x ∈ exceptional M τ S) :
+    (∑ a ∈ S, Row.envelope (w (displacement (x, a)))) - peak * (τ * Real.sqrt M / 10000) ≤
       ∑ a ∈ S with displacement (x, a) ∈ signed (missingDistances M S),
-        Row.envelope (signedWeight M τ (displacement (x, a))) := by
+        Row.envelope (w (displacement (x, a))) := by
   obtain ⟨hx, htriple⟩ := mem_filter.mp hx
   obtain ⟨hx, hxS⟩ := mem_sdiff.mp hx
-  have hM : 0 < M := by have := mem_Icc.mp hx; omega
   let D := signed (missingDistances M S)
-  let g (a : ℕ) := Row.envelope (signedWeight M τ (displacement (x, a)))
-  have hscore : Row.score M τ S x = ∑ a ∈ S, g a := by
-    exact sum_congr rfl fun a ha => localKernel_eq hM τ (ne_of_mem_of_not_mem ha hxS).symm
-  have hpeak : 0 ≤ Row.peak := by norm_num [Row.peak]
+  let g (a : ℕ) := Row.envelope (w (displacement (x, a)))
   have hrep : ∑ a ∈ S with displacement (x, a) ∉ D, g a ≤
-      Row.peak * (τ * Real.sqrt M / 10000) := calc
-    _ ≤ ∑ _a ∈ S.filter (fun a => displacement (x, a) ∉ D), Row.peak :=
-      sum_le_sum fun a _ => envelope_signedWeight_le_peak hτ (displacement (x, a))
-    _ = ((S.filter fun a => displacement (x, a) ∉ D).card : ℝ) * Row.peak := by simp
-    _ ≤ (tripleCount S x : ℝ) * Row.peak :=
-      mul_le_mul_of_nonneg_right (by exact_mod_cast represented_card_le hS hx hxS) hpeak
-    _ ≤ _ := by rw [mul_comm]; exact mul_le_mul_of_nonneg_left htriple.le hpeak
-  change Row.score M τ S x - _ ≤ ∑ a ∈ S with displacement (x, a) ∈ D, g a
-  rw [hscore, ← sum_filter_add_sum_filter_not S (fun a => displacement (x, a) ∈ D) g]
+      peak * (τ * Real.sqrt M / 10000) := calc
+    _ ≤ ∑ _a ∈ S.filter (fun a => displacement (x, a) ∉ D), peak :=
+      sum_le_sum fun a _ => hg (displacement (x, a))
+    _ = ((S.filter fun a => displacement (x, a) ∉ D).card : ℝ) * peak := by simp
+    _ ≤ (tripleCount S x : ℝ) * peak :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast represented_card_le hS hx hxS) hp
+    _ ≤ _ := by rw [mul_comm]; exact mul_le_mul_of_nonneg_left htriple.le hp
+  change (∑ a ∈ S, g a) - _ ≤ ∑ a ∈ S with displacement (x, a) ∈ D, g a
+  rw [← sum_filter_add_sum_filter_not S (fun a => displacement (x, a) ∈ D) g]
   linarith only [hrep]
+
+/-- The signed-shift count with arbitrary nonnegative weights. Both orientations of
+each missing positive distance contribute, while the ordered-pair budget is shared. -/
+theorem weighted_signed_collision_le {M : ℕ} {τ peak : ℝ} {S B : Finset ℕ}
+    (w : ℤ → ℝ) (hw : ∀ d, 0 ≤ w d) (hg : ∀ d, Row.envelope (w d) ≤ peak) (hp : 0 ≤ peak)
+    (hS : S ⊆ host M) (hsid : IsSidon (S : Set ℕ)) (hB : B ⊆ exceptional M τ S) :
+    ∑ x ∈ B, ((∑ a ∈ S, Row.envelope (w ((a : ℤ) - x))) - peak * (τ * Real.sqrt M / 10000)) ≤
+      (B.card : ℝ) * (B.card - 1) +
+        ∑ d ∈ (host M).filter (fun d => differenceStarts S d = ∅), (w d + w (-(d : ℤ))) := by
+  let D := signed (missingDistances M S)
+  let g (d : ℤ) := Row.envelope (w d)
+  calc
+    _ ≤ ∑ x ∈ B, ∑ a ∈ S with displacement (x, a) ∈ D, g (displacement (x, a)) :=
+      sum_le_sum fun x hx => score_sub_le w hg hp hS (hB hx)
+    _ = ∑ p ∈ B ×ˢ S with displacement p ∈ D, g (displacement p) := by
+      simp only [sum_filter, sum_product]
+    _ = ∑ d ∈ D, ∑ _p ∈ fibre B S d, g d :=
+      (sum_fiberwise_eq_sum_filter' (B ×ˢ S) D displacement g).symm
+    _ ≤ ∑ d ∈ D, (((fibre B S d).offDiag.card : ℝ) + w d) :=
+      sum_le_sum fun d _ => envelope_sum_le _ (hw d)
+    _ = ((∑ d ∈ D, (fibre B S d).offDiag.card : ℕ) : ℝ) +
+        ∑ d ∈ missingDistances M S, (w d + w (-(d : ℤ))) := by
+      rw [sum_add_distrib, Nat.cast_sum, ← sum_signed]
+    _ ≤ (B.offDiag.card : ℝ) + _ := add_le_add_left (by exact_mod_cast sum_collisions_le D B S hsid) _
+    _ = _ := by rw [cast_card_offDiag]; rfl
 
 -- The statement keeps the plan's upper cutoff on τ. The count itself uses positivity.
 set_option linter.unusedVariables false in
@@ -249,22 +265,21 @@ theorem signed_collision_le {M : ℕ} {τ : ℝ} {S B : Finset ℕ}
     (hsid : IsSidon (S : Set ℕ)) (hB : B ⊆ exceptional M τ S) :
     ∑ x ∈ B, (Row.score M τ S x - Row.peak * (τ * Real.sqrt M / 10000)) ≤
       (B.card : ℝ) * ((B.card : ℝ) - 1) + Row.missing M τ S := by
-  let D := signed (missingDistances M S)
-  let g (d : ℤ) := Row.envelope (signedWeight M τ d)
-  calc
-    _ ≤ ∑ x ∈ B, ∑ a ∈ S with displacement (x, a) ∈ D, g (displacement (x, a)) :=
-      sum_le_sum fun x hx => score_sub_le hτ hS (hB hx)
-    _ = ∑ p ∈ B ×ˢ S with displacement p ∈ D, g (displacement p) := by
-      simp only [sum_filter, sum_product]
-    _ = ∑ d ∈ D, ∑ _p ∈ fibre B S d, g d :=
-      (sum_fiberwise_eq_sum_filter' (B ×ˢ S) D displacement g).symm
-    _ ≤ ∑ d ∈ D, (((fibre B S d).offDiag.card : ℝ) + signedWeight M τ d) :=
-      sum_le_sum fun d _ => envelope_sum_le _ (signedWeight_nonneg M τ d)
-    _ = ((∑ d ∈ D, (fibre B S d).offDiag.card : ℕ) : ℝ) + Row.missing M τ S := by
-      rw [sum_add_distrib, Nat.cast_sum, sum_signedWeight]
-    _ ≤ (B.offDiag.card : ℝ) + Row.missing M τ S :=
-      add_le_add_left (by exact_mod_cast sum_collisions_le D B S hsid) _
-    _ = _ := by rw [cast_card_offDiag]
+  have score_eq (x : ℕ) (hx : x ∈ B) :
+      Row.score M τ S x = ∑ a ∈ S, Row.envelope (signedWeight M τ ((a : ℤ) - x)) := by
+    obtain ⟨hxH, hxS⟩ := mem_sdiff.mp (mem_filter.mp (hB hx)).1
+    have hM : 0 < M := by have := mem_Icc.mp hxH; omega
+    exact sum_congr rfl fun a ha => localKernel_eq hM τ (ne_of_mem_of_not_mem ha hxS).symm
+  have miss_eq (d : ℕ) (hd : d ∈ (host M).filter (fun d => differenceStarts S d = ∅)) :
+      signedWeight M τ d + signedWeight M τ (-(d : ℤ)) =
+        (1 + Row.beta) * Row.weight (d / (τ * M)) := by
+    have hp : (0 : ℤ) < d := by exact_mod_cast (mem_Icc.mp (mem_filter.mp hd).1).1
+    simp only [signedWeight, if_pos hp, if_neg (not_lt.mpr (neg_nonpos.mpr hp.le)),
+      Int.natAbs_neg, Int.natAbs_natCast, add_mul, one_mul]
+  have h := weighted_signed_collision_le (signedWeight M τ) (signedWeight_nonneg M τ)
+    (envelope_signedWeight_le_peak hτ) (by norm_num [Row.peak]) hS hsid hB
+  rw [sum_congr rfl miss_eq] at h
+  exact (le_of_eq (sum_congr rfl (fun x hx => congrArg (· - _) (score_eq x hx)))).trans h
 
 end
 

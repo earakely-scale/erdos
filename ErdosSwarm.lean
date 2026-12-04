@@ -130,6 +130,7 @@ import ErdosSwarm.Erdos530Gap103.Charging
 import ErdosSwarm.Erdos530Gap103.Incidence
 import ErdosSwarm.Erdos530Gap103.IncidenceDiscard
 import ErdosSwarm.Erdos530Gap103.IncidenceList
+import ErdosSwarm.Erdos530Gap103.InitialRow
 import ErdosSwarm.Erdos530Gap103.Parameters
 import ErdosSwarm.Erdos530Gap103.Recorded
 import ErdosSwarm.Erdos530Gap103.Rounding

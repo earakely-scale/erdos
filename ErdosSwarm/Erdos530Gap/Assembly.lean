@@ -172,19 +172,20 @@ private theorem left_half_bound (windows : WindowBounds) {M : ℕ} {τ : ℝ} {S
   · intro B hB
     exact windows.collisions hτ hτ' hS hsid (hB.trans (filter_subset _ _))
 
-/-- Apply the preceding three estimates on `2*x ≤ M+1`. For the other half
-use `x ↦ M+1-x` on both the seed and the points. A central point is counted
-at most twice, which preserves the upper bound. -/
-theorem exceptional_card_lt (windows : WindowBounds) {M : ℕ} {τ : ℝ} {S : Finset ℕ}
-    (hτ : 0 < τ) (hτ' : τ ≤ 1 / 100) (hm : 10 ^ 14 / τ ^ 2 ≤ Real.sqrt M)
-    (hS : S ⊆ host M) (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M τ) :
-    ((exceptional M τ S).card : ℝ) < 96 * τ * Real.sqrt M := by
+/-- Reflect the right half of the exceptional set into the left half of the reflected
+seed. This transfers any uniform left-half bound to the entire host. -/
+theorem exceptional_card_lt_of_left {M : ℕ} {τ b : ℝ}
+    (leftBound : ∀ {S : Finset ℕ}, S ⊆ host M → IsSidon (S : Set ℕ) →
+      S.card = seedSize M τ →
+      (((exceptional M τ S).filter (fun x => 2 * x ≤ M + 1)).card : ℝ) < b)
+    {S : Finset ℕ} (hS : S ⊆ host M) (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M τ) :
+    ((exceptional M τ S).card : ℝ) < 2 * b := by
   let E := exceptional M τ S
   let S' := S.image (reflect M)
   have hS' : S' ⊆ host M := image_subset_iff.mpr fun _ hx => reflect_mem (hS hx)
   have hcard : S'.card = S.card := card_image_of_injOn ((reflect_inj M).mono hS)
-  have hL := left_half_bound windows hτ hτ' hm hS hsid hk
-  have hL' := left_half_bound windows hτ hτ' hm hS' (reflect_sidon hS hsid) (hcard.trans hk)
+  have hL := leftBound hS hsid hk
+  have hL' := leftBound hS' (reflect_sidon hS hsid) (hcard.trans hk)
   let right := E.filter fun x => ¬ 2 * x ≤ M + 1
   have hR : right.card ≤ ((exceptional M τ S').filter fun x => 2 * x ≤ M + 1).card := by
     have hRH : right ⊆ host M := fun x hx =>
@@ -209,9 +210,19 @@ theorem exceptional_card_lt (windows : WindowBounds) {M : ℕ} {τ : ℝ} {S : F
     exact_mod_cast hR
   have hparts' := congrArg (Nat.cast (R := ℝ)) hparts
   push_cast at hparts'
-  change (E.card : ℝ) < 96 * τ * Real.sqrt M
-  change (((E.filter fun x => 2*x ≤ M+1).card : ℝ)) < 48 * τ * Real.sqrt M at hL
+  change (E.card : ℝ) < 2 * b
+  change (((E.filter fun x => 2*x ≤ M+1).card : ℝ)) < b at hL
   linarith only [hparts', hR', hL, hL']
+
+/-- Apply the preceding three estimates on `2*x ≤ M+1`. For the other half
+use `x ↦ M+1-x` on both the seed and the points. A central point is counted
+at most twice, which preserves the upper bound. -/
+theorem exceptional_card_lt (windows : WindowBounds) {M : ℕ} {τ : ℝ} {S : Finset ℕ}
+    (hτ : 0 < τ) (hτ' : τ ≤ 1 / 100) (hm : 10 ^ 14 / τ ^ 2 ≤ Real.sqrt M)
+    (hS : S ⊆ host M) (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M τ) :
+    ((exceptional M τ S).card : ℝ) < 96 * τ * Real.sqrt M := by
+  have h := exceptional_card_lt_of_left (left_half_bound windows hτ hτ' hm) hS hsid hk
+  linarith only [h]
 
 private theorem small_family_card {A : Finset (Finset ℕ)} {B : Finset ℕ} {k : ℕ}
     (h : ∀ T ∈ A, T ⊆ B ∧ T.card ≤ k) :

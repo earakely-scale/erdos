@@ -2,6 +2,7 @@ import ErdosSwarm.Erdos530Gap428.Main
 import ErdosSwarm.Erdos530Gap103.Census
 import ErdosSwarm.Erdos530Gap103.Charging
 import ErdosSwarm.Erdos530Gap103.Incidence
+import ErdosSwarm.Erdos530Gap103.InitialRow
 import ErdosSwarm.Erdos530Gap103.Parameters
 import ErdosSwarm.Erdos530Gap103.Recorded
 import ErdosSwarm.Erdos530Gap103.SeedLower
@@ -13,12 +14,8 @@ import Batteries.Tactic.OpenPrivate
 Target: `visible_gap_103 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (102/103)·√N`.
 
 Source: the `1/32` row of `experiments/erdos530/upper-new-cover/NOTES.md` (paper proof with
-exact certificates, verified twice). The target `visible_gap_103` still depends on one
-admitted input, `exceptional_card_32`. The plan imports the proofs of lemmas
-2 (`leaf_census`), 3 (`leaf_count`), 4 (`incidence`), 5 (`second_occurrence`),
-6 (`missing_energy`), 7 (`seed_lower`) and 8 (`entropy_and_error_103`).
-The library root does not import this file. Lean checks the implication from the eight
-statements to the target in three steps with no admission of their own:
+exact certificates, verified twice). The library root exports the proofs of all eight inputs.
+This plan combines them to prove `visible_gap_103` in three steps.
 
 * `few_outsiders_of_inputs`: lemmas 4–7 give the outsider bound of §§2–4;
 * `cover_35_4_of_inputs`: with lemmas 1–3 this gives Theorem 1 of the note at `τ = 1/32`,
@@ -45,8 +42,8 @@ count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 
 
 ## The eight lemmas and their target files (all in `ErdosSwarm/Erdos530Gap103/`)
 
-1. `exceptional_card_32` (`InitialRow.lean`): the fixed `R = 32` row, `s = 62`, of
-   `upper-large-deficit`. The accepted `covering96` stops at `τ ≤ 1/100`.
+1. `InitialRow.lean` proves `exceptional_card_32` at `R = 32` and `s = 62` using signed
+   differences and a three-window certificate on 82 nodes.
 2. `Census.lean` proves `leaf_census`, which bounds the edges and edge-free additive
    quadruples of a terminal graph of the accepted five-rule run at any level `l ≥ 3`.
 3. `Recorded.lean` proves `leaf_count` by replaying the recorded set and counting its
@@ -59,9 +56,8 @@ count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 
    the grid certificate `grid_lower` (`GridQuadratic.lean`, `GridCertificate.lean`).
 8. `entropy_and_error_103` proves the estimates of §5 at `m₀ = 2^360` in `Parameters.lean`.
 
-As the inputs are proved, their shared definitions move to `Data.lean`. The three
-compositions then move to `Assembly.lean` and the final theorem to `Main.lean`,
-as for `Erdos530Gap428`.
+The shared input definitions are in `Data.lean`. The three compositions below provide
+the argument for `Assembly.lean` and `Main.lean`, following `Erdos530Gap428`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap103
@@ -88,21 +84,6 @@ open Refinement
 
 /-- The allowance `ε` of §3 (the exceptional coefficient `sCoef` of §4 is in `Data.lean`). -/
 def eps : ℝ := 1 / 1250
-
-/-! ## Lemmas 1–3: the initial cover and the refinement -/
-
-/-- 1. `InitialRow.lean`. The fixed `R = 32` row of
-`experiments/erdos530/upper-large-deficit/NOTES.md` (table row `32 | 62`, checked by its
-`check.py`): each half of the host has fewer than `62 τ m` exceptional points. Port the
-accepted `Erdos530Gap` window modules (`signed_collision_le`, `window_comparison`,
-`row_margin`, assembled in `exceptional_card_lt`, all stated for the uniform `R ≥ 100` row
-with `s = 48`) to that row. `exceptional` is the accepted definition with the same triple
-allowance `τ m / 10000`. -/
-theorem exceptional_card_32 {M : ℕ} {S : Finset ℕ}
-    (hm : 10 ^ 14 / tau ^ 2 ≤ Real.sqrt M) (hS : S ⊆ host M)
-    (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M tau) :
-    ((exceptional M tau S).card : ℝ) < 124 * tau * Real.sqrt M := by
-  sorry
 
 /-! ## Lemmas 4–7: the inputs of `few_outsiders` -/
 
@@ -813,7 +794,7 @@ theorem visible_gap_103_of_inputs (inputs : Inputs) (N : ℕ) (hN : 2 ^ 720 ≤ 
   obtain ⟨B, _, hB, h⟩ := trim_survivors sdiff_subset hn hM hbad hc.le
   exact ell_lt_of_host hB h
 
-/-- Target for `Main.lean` once the remaining inputs have proofs. -/
+/-- The `102/103` upper bound assembled from the eight proved inputs. -/
 theorem visible_gap_103 :
     ∀ N : ℕ, 2 ^ 720 ≤ N → (Erdos530FC.ell N : ℝ) < (102 / 103) * Real.sqrt N :=
   visible_gap_103_of_inputs {
