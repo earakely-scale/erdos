@@ -1,0 +1,3 @@
+c=89/100: M=3272, k=36, edits allowed 0, window cap 1322; 2058 pairs (v, e) pass the window test, 1 of them with an integer Sidon index set; classes modulo g>=2 holding k-edits sites: []; 5 s
+    v=2663, e=1, gcd=1, window length 1246, 36 sites
+c=3/4: M=15960, k=67, edits allowed 1, window cap 4579; 2508 pairs (v, e) pass the window test, 0 of them with an integer Sidon index set; classes modulo g>=2 holding k-edits sites: []; 258 s
