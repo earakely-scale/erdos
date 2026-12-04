@@ -1,0 +1,15 @@
+04|15|2|3|6|7  L=2  sizes<= 99: families by size {0: 1, 1: 12, 2: 66, 3: 172, 4: 123, 5: 2}
+    {'identity comparisons': 100647, 'pattern comparisons': 24133, 'formula comparisons': 469686, 'non-degenerate quadruples': 1416, 'midpoint triples': 1736, 'max same-column pairs': 8}  mismatches: 0
+04|15|2|3|6|7  L=3  sizes<= 99: families by size {0: 1, 1: 18, 2: 153, 3: 712, 4: 1331, 5: 542, 6: 1}
+    {'identity comparisons': 1162719, 'pattern comparisons': 247797, 'formula comparisons': 5426022, 'non-degenerate quadruples': 34384, 'midpoint triples': 18030, 'max same-column pairs': 8}  mismatches: 0
+04|15|2|3|6|7  L=4  sizes<= 4: families by size {0: 1, 1: 24, 2: 276, 3: 1816, 4: 5781}
+    {'identity comparisons': 2710416, 'pattern comparisons': 451656, 'formula comparisons': 12648608, 'non-degenerate quadruples': 29328, 'midpoint triples': 32880, 'max same-column pairs': 6}  mismatches: 0
+04|15|2|3|6|7  L=6  sizes<= 3: families by size {0: 1, 1: 36, 2: 630, 3: 6680}
+    {'identity comparisons': 1128033, 'pattern comparisons': 153041, 'formula comparisons': 5264154, 'non-degenerate quadruples': 0, 'midpoint triples': 5232, 'max same-column pairs': 6}  mismatches: 0
+01|34|57|2|6  L=3  sizes<= 99: families by size {0: 1, 1: 15, 2: 105, 3: 374, 4: 396, 5: 20}
+    {'identity comparisons': 232830, 'pattern comparisons': 51608, 'formula comparisons': 1086540, 'non-degenerate quadruples': 3768, 'midpoint triples': 3156, 'max same-column pairs': 8}  mismatches: 0
+families enumerated: 19290  mismatches: 0
+
+real	1m50.420s
+user	1m21.205s
+sys	0m0.032s
