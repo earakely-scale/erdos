@@ -10,8 +10,9 @@ Target: `visible_gap_103 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (102/103)·√N`.
 
 Source: the `1/32` row of `experiments/erdos530/upper-new-cover/NOTES.md` (paper proof with
 exact certificates, verified twice). **Nothing here is an unconditional result.** Of the
-eight numbered declarations, six are admitted here (`sorry`). The plan imports the proofs
-of lemma 6 (`missing_energy`) and lemma 8 (`entropy_and_error_103`).
+eight numbered declarations, five are admitted here (`sorry`). The plan imports the proofs
+of lemmas 5 and 6 (`second_occurrence`, `missing_energy`) and lemma 8
+(`entropy_and_error_103`).
 The library root does not import this file. Lean checks the implication from the eight
 statements to the target in three steps with no admission of their own:
 
@@ -145,32 +146,6 @@ theorem leaf_count {M : ℕ} {C : Finset ℕ} (hm : (2 : ℝ) ^ 240 ≤ Real.sqr
 
 /-! ## §§2–4: kernel, endpoint weight, isometries -/
 
-/-- The cap `c` of the second-occurrence charge. -/
-def cCharge : ℝ := 13 / 1000
-
-/-- `v(d) = min(W(d)/2, c)`. -/
-def vCharge (y : ℝ) : ℝ := min (kernel y / 2) cCharge
-
-/-- `z(d) = W(d)/2 + v(d) = min(W(d), W(d)/2 + c)`. -/
-def zScore (y : ℝ) : ℝ := kernel y / 2 + vCharge y
-
-/-- Heights (in thousandths) of the left endpoint profile at the coordinates `j/2`. -/
-def profileHeights : List ℝ := [1000, 825, 665, 515, 390, 275, 175, 85, 5, 0]
-
-/-- The left endpoint profile: linear interpolation of `profileHeights`, zero past `9/2`
-(and, by convention, left of `0`). -/
-def profile (y : ℝ) : ℝ :=
-  if y < 0 ∨ 9 / 2 ≤ y then 0
-  else
-    (profileHeights.getD ⌊2 * y⌋₊ 0 * (1 - (2 * y - ⌊2 * y⌋₊)) +
-      profileHeights.getD (⌊2 * y⌋₊ + 1) 0 * (2 * y - ⌊2 * y⌋₊)) / 1000
-
-/-- The endpoint weight `ψ` on `[0, R]`, `R = 32`, extended by zero. -/
-def psi (y : ℝ) : ℝ := if 0 ≤ y ∧ y ≤ 32 then profile y + profile (32 - y) else 0
-
-/-- The integer isometry `z ↦ ±z + t` (`true` is the reflection). -/
-def iso (g : Bool × ℤ) (z : ℤ) : ℤ := (if g.1 then -z else z) + g.2
-
 /-- The real isometry `y ↦ ±y + r`. -/
 def isoR (neg : Bool) (r y : ℝ) : ℝ := (if neg then -y else y) + r
 
@@ -198,24 +173,6 @@ theorem incidence {M : ℕ} {U S B₀ : Finset ℕ} {G : SimpleGraph ℕ}
         ∀ p ∈ P, ∀ p' ∈ P, p ≠ p' →
           ((p.1 : ℤ) - p.2).natAbs = ((p'.1 : ℤ) - p'.2).natAbs →
             (p'.1 : ℤ) = iso (g p.1) p.2 ∧ (p'.2 : ℤ) = iso (g p.1) p.1 := by
-  sorry
-
-/-- 5. `Charging.lean`. §3, the second occurrence. No graph and no Sidon hypothesis:
-only the two conclusions of the incidence lemma. An incidence outside `P` costs at most
-`W(0)`. In `P` a length occurs once (cost `z ≤ W`, paid by `Q`) or twice (cost `W + 2v`:
-`W` paid by `Q`, and `v − vψ(u_y) ≤ c(1 − ψ(u_y))` at each of the two incidences, where
-`y = g_x(a)` is the partner's outsider). For fixed `x` the partners are distinct points of
-`B`, since `g_x` is injective. -/
-theorem second_occurrence {M : ℕ} {S B : Finset ℕ} {P : Finset (ℕ × ℕ)} {g : ℕ → Bool × ℤ}
-    (hM : 0 < M) (hS : S ⊆ host M) (hB : B ⊆ host M \ S) (hP : P ⊆ B ×ˢ S)
-    (hD : ∀ p ∈ P, ∀ a ∈ S, ∀ a' ∈ S, ((a : ℤ) - a').natAbs ≠ ((p.1 : ℤ) - p.2).natAbs)
-    (hg : ∀ p ∈ P, ∀ p' ∈ P, p ≠ p' →
-      ((p.1 : ℤ) - p.2).natAbs = ((p'.1 : ℤ) - p'.2).natAbs →
-        (p'.1 : ℤ) = iso (g p.1) p.2 ∧ (p'.2 : ℤ) = iso (g p.1) p.1) :
-    ∑ x ∈ B, ∑ a ∈ S, (zScore (coord M a - coord M x) -
-        vCharge (coord M a - coord M x) * psi (coord M (iso (g x) a))) ≤
-      missingWeight M S + cCharge * B.card * (B.card - ∑ y ∈ B, psi (coord M y)) +
-        kernel 0 * ((B ×ˢ S) \ P).card := by
   sorry
 
 /-- 7. `SeedLower.lean` (with `Rounding.lean`, `GridCertificate.lean`). §4 for `R = 32`:
@@ -247,34 +204,8 @@ structure OutsiderInputs : Prop where
 
 /-! ## `few_outsiders` from lemmas 4–7 (no admission of its own) -/
 
-private theorem kernel_nonneg (y : ℝ) : 0 ≤ kernel y :=
-  add_nonneg (mul_nonneg (by norm_num) (le_max_left _ _))
-    (mul_nonneg (by norm_num) (le_max_left _ _))
-
 private theorem kernel_zero : kernel 0 = 17 / 175 + 192 / 25 := by
   norm_num [kernel]
-
-private theorem profileHeights_nonneg (j : ℕ) : 0 ≤ profileHeights.getD j 0 := by
-  unfold profileHeights
-  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j <;> simp
-
-private theorem profile_nonneg (y : ℝ) : 0 ≤ profile y := by
-  unfold profile
-  split_ifs with h
-  · exact le_rfl
-  · rw [not_or, not_lt, not_le] at h
-    have h0 : 0 ≤ 2 * y - ⌊2 * y⌋₊ := sub_nonneg.mpr (Nat.floor_le (by linarith only [h.1]))
-    have h1 : 0 ≤ 1 - (2 * y - ⌊2 * y⌋₊) := by
-      have := Nat.lt_floor_add_one (2 * y)
-      linarith only [this]
-    exact div_nonneg (add_nonneg (mul_nonneg (profileHeights_nonneg _) h1)
-      (mul_nonneg (profileHeights_nonneg _) h0)) (by norm_num)
-
-private theorem psi_nonneg (y : ℝ) : 0 ≤ psi y := by
-  unfold psi
-  split_ifs
-  · exact add_nonneg (profile_nonneg _) (profile_nonneg _)
-  · exact le_rfl
 
 private theorem coord_iso (M : ℕ) (g : Bool × ℤ) (a : ℤ) :
     isoR g.1 (if g.1 then 32 * ((g.2 : ℝ) - 1) / M else 32 * (g.2 : ℝ) / M) (coord M a) =

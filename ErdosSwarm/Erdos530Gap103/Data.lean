@@ -5,7 +5,8 @@ import ErdosSwarm.Erdos530Gap.Data
 
 Definitions of `experiments/erdos530/upper-new-cover/NOTES.md`, row `R = 32`, used by the
 proved lemmas of `ErdosSwarm/Erdos530Gap103/`. They were stated in `Plan.lean` and move
-here as the lemmas that need them land; the remaining ones are still in `Plan.lean`.
+here as the lemmas that need them land, with the elementary bounds on `kernel`, `profile` and
+`psi`; the remaining ones are still in `Plan.lean`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap103
@@ -44,6 +45,99 @@ def coord (M : ℕ) (z : ℤ) : ℝ := 32 * ((z : ℝ) - 1 / 2) / M
 def missingWeight (M : ℕ) (S : Finset ℕ) : ℝ :=
   ∑ d ∈ (Icc 1 M).filter (fun d => ∀ a ∈ S, ∀ a' ∈ S, ((a : ℤ) - a').natAbs ≠ d),
     kernel (32 * (d : ℝ) / M)
+
+/-- The cap `c` of the second-occurrence charge. -/
+def cCharge : ℝ := 13 / 1000
+
+/-- `v(d) = min(W(d)/2, c)`. -/
+def vCharge (y : ℝ) : ℝ := min (kernel y / 2) cCharge
+
+/-- `z(d) = W(d)/2 + v(d) = min(W(d), W(d)/2 + c)`. -/
+def zScore (y : ℝ) : ℝ := kernel y / 2 + vCharge y
+
+/-- Heights (in thousandths) of the left endpoint profile at the coordinates `j/2`. -/
+def profileHeights : List ℝ := [1000, 825, 665, 515, 390, 275, 175, 85, 5, 0]
+
+/-- The left endpoint profile: linear interpolation of `profileHeights`, zero past `9/2`
+(and, by convention, left of `0`). -/
+def profile (y : ℝ) : ℝ :=
+  if y < 0 ∨ 9 / 2 ≤ y then 0
+  else
+    (profileHeights.getD ⌊2 * y⌋₊ 0 * (1 - (2 * y - ⌊2 * y⌋₊)) +
+      profileHeights.getD (⌊2 * y⌋₊ + 1) 0 * (2 * y - ⌊2 * y⌋₊)) / 1000
+
+/-- The endpoint weight `ψ` on `[0, R]`, `R = 32`, extended by zero. -/
+def psi (y : ℝ) : ℝ := if 0 ≤ y ∧ y ≤ 32 then profile y + profile (32 - y) else 0
+
+/-- The integer isometry `z ↦ ±z + t` (`true` is the reflection). -/
+def iso (g : Bool × ℤ) (z : ℤ) : ℤ := (if g.1 then -z else z) + g.2
+
+/-- The kernel is nonnegative. -/
+theorem kernel_nonneg (y : ℝ) : 0 ≤ kernel y :=
+  add_nonneg (mul_nonneg (by norm_num) (le_max_left _ _))
+    (mul_nonneg (by norm_num) (le_max_left _ _))
+
+/-- The profile heights are nonnegative. -/
+theorem profileHeights_nonneg (j : ℕ) : 0 ≤ profileHeights.getD j 0 := by
+  unfold profileHeights
+  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j <;> simp
+
+/-- The endpoint profile is nonnegative. -/
+theorem profile_nonneg (y : ℝ) : 0 ≤ profile y := by
+  unfold profile
+  split_ifs with h
+  · exact le_rfl
+  · rw [not_or, not_lt, not_le] at h
+    have h0 : 0 ≤ 2 * y - ⌊2 * y⌋₊ := sub_nonneg.mpr (Nat.floor_le (by linarith only [h.1]))
+    have h1 : 0 ≤ 1 - (2 * y - ⌊2 * y⌋₊) := by
+      have := Nat.lt_floor_add_one (2 * y)
+      linarith only [this]
+    exact div_nonneg (add_nonneg (mul_nonneg (profileHeights_nonneg _) h1)
+      (mul_nonneg (profileHeights_nonneg _) h0)) (by norm_num)
+
+/-- The endpoint weight is nonnegative. -/
+theorem psi_nonneg (y : ℝ) : 0 ≤ psi y := by
+  unfold psi
+  split_ifs
+  · exact add_nonneg (profile_nonneg _) (profile_nonneg _)
+  · exact le_rfl
+
+/-- The profile heights are at most `1000`. -/
+theorem profileHeights_le (j : ℕ) : profileHeights.getD j 0 ≤ 1000 := by
+  unfold profileHeights
+  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j <;> simp <;> norm_num
+
+/-- The endpoint profile is at most one. -/
+theorem profile_le_one (y : ℝ) : profile y ≤ 1 := by
+  unfold profile
+  split_ifs with h
+  · exact zero_le_one
+  · rw [not_or, not_lt, not_le] at h
+    have h0 : 0 ≤ 2 * y - ⌊2 * y⌋₊ := sub_nonneg.mpr (Nat.floor_le (by linarith only [h.1]))
+    have h1 : 0 ≤ 1 - (2 * y - ⌊2 * y⌋₊) := by
+      have := Nat.lt_floor_add_one (2 * y)
+      linarith only [this]
+    rw [div_le_one (by norm_num)]
+    have a1 := mul_le_mul_of_nonneg_right (profileHeights_le ⌊2 * y⌋₊) h1
+    have a2 := mul_le_mul_of_nonneg_right (profileHeights_le (⌊2 * y⌋₊ + 1)) h0
+    linarith only [a1, a2]
+
+/-- The endpoint weight is at most one: the two profiles have disjoint supports. -/
+theorem psi_le_one (y : ℝ) : psi y ≤ 1 := by
+  unfold psi
+  split_ifs with h
+  · rcases le_or_gt (9 / 2 : ℝ) y with hy | hy
+    · have : profile y = 0 := by
+        unfold profile
+        rw [if_pos (Or.inr hy)]
+      rw [this, zero_add]
+      exact profile_le_one _
+    · have : profile (32 - y) = 0 := by
+        unfold profile
+        rw [if_pos (Or.inr (by linarith only [hy]))]
+      rw [this, add_zero]
+      exact profile_le_one _
+  · exact zero_le_one
 
 end
 
