@@ -5,8 +5,8 @@ import FormalConjectures.Wikipedia.RamseyNumbers
 # Finite Ramsey thresholds for Erdős Problem 627
 
 At and above `R(s,t)`, every graph has a clique of size `s` or an independent
-set of size `t`. Below `R(k+1,k+1)`, a graph avoiding both gives the lower
-bound `f(n) ≥ n/k²` for the maximum chromatic-to-clique ratio.
+set of size `t`. Below `R(a+1,b+1)`, a graph avoiding both gives the lower
+bound `f(n) ≥ n/(ab)` for the maximum chromatic-to-clique ratio.
 -/
 
 namespace ErdosSwarm.Erdos627
@@ -63,36 +63,66 @@ theorem cliqueNum_or_indepNum_of_classicalRamsey_le_card {V : Type*} [Fintype V]
   exact h.imp (mt (CliqueFree.comap f.isContained))
     (mt (CliqueFree.comap (Embedding.complEquiv f).isContained))
 
+private lemma ratio_le_maxChromaticCliqueRatio {n : ℕ} (G : SimpleGraph (Fin n)) :
+    (G.chromaticNumber.toNat : ℝ) / G.cliqueNum ≤ _root_.Erdos627.maxChromaticCliqueRatio n := by
+  classical
+  exact le_ciSup (f := fun H : SimpleGraph (Fin n) ↦
+    (H.chromaticNumber.toNat : ℝ) / H.cliqueNum) (Set.finite_range _).bddAbove G
+
+private lemma maxChromaticCliqueRatio_nonneg (n : ℕ) :
+    0 ≤ _root_.Erdos627.maxChromaticCliqueRatio n :=
+  le_trans (by positivity) (ratio_le_maxChromaticCliqueRatio (⊥ : SimpleGraph (Fin n)))
+
+/-- A graph with clique number at most `A` and independence number at most `B`
+gives `n ≤ f(n) · (AB)`. The multiplicative form also holds at zero. -/
+theorem card_le_maxChromaticCliqueRatio_mul_of_graph {n : ℕ} (G : SimpleGraph (Fin n)) {A B : ℝ}
+    (hω : (G.cliqueNum : ℝ) ≤ A) (hα : (G.indepNum : ℝ) ≤ B) :
+    (n : ℝ) ≤ _root_.Erdos627.maxChromaticCliqueRatio n * (A * B) := by
+  have hA : 0 ≤ A := (Nat.cast_nonneg _).trans hω
+  have hB : 0 ≤ B := (Nat.cast_nonneg _).trans hα
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simpa only [Nat.cast_zero] using mul_nonneg (maxChromaticCliqueRatio_nonneg 0) (mul_nonneg hA hB)
+  have hωnat : 1 ≤ G.cliqueNum := (not_cliqueFree_iff_le_cliqueNum G 1).1 fun h =>
+    (cliqueFree_one.mp h).false (⟨0, hn⟩ : Fin n)
+  have hωpos : 0 < (G.cliqueNum : ℝ) := by exact_mod_cast hωnat
+  calc
+    (n : ℝ) ≤ (G.chromaticNumber.toNat : ℝ) * G.indepNum := by
+      exact_mod_cast (show n ≤ G.chromaticNumber.toNat * G.indepNum by
+        simpa using card_le_chromaticNumber_mul_indepNum G)
+    _ = (G.chromaticNumber.toNat : ℝ) / G.cliqueNum * (G.cliqueNum * (G.indepNum : ℝ)) := by
+      field_simp
+    _ ≤ _ := mul_le_mul (ratio_le_maxChromaticCliqueRatio G)
+      (mul_le_mul hω hα (Nat.cast_nonneg _) hA) (by positivity)
+      (maxChromaticCliqueRatio_nonneg n)
+
 /-- A graph whose clique and independence numbers are at most `K` gives `f(n) ≥ n/K²`. -/
 theorem div_sq_le_maxChromaticCliqueRatio_of_graph {n : ℕ} (G : SimpleGraph (Fin n)) {K : ℝ}
     (hω : (G.cliqueNum : ℝ) ≤ K) (hα : (G.indepNum : ℝ) ≤ K) :
     (n : ℝ) / K ^ 2 ≤ _root_.Erdos627.maxChromaticCliqueRatio n := by
-  classical
-  refine le_trans ?_ (le_ciSup (f := fun H : SimpleGraph (Fin n) ↦
-    (H.chromaticNumber.toNat : ℝ) / H.cliqueNum) (Set.finite_range _).bddAbove G)
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp only [Nat.cast_zero, zero_div]
-    positivity
-  have hωnat : 1 ≤ G.cliqueNum := (not_cliqueFree_iff_le_cliqueNum G 1).1 fun h =>
-    (cliqueFree_one.mp h).false (⟨0, hn⟩ : Fin n)
-  have hωpos : 0 < (G.cliqueNum : ℝ) := by exact_mod_cast hωnat
-  have hK : 0 < K := hωpos.trans_le hω
-  have hcard : (n : ℝ) ≤ (G.chromaticNumber.toNat : ℝ) * G.indepNum := by
-    exact_mod_cast (show n ≤ G.chromaticNumber.toNat * G.indepNum by
-      simpa using card_le_chromaticNumber_mul_indepNum G)
-  apply (div_le_div_iff₀ (sq_pos_of_pos hK) hωpos).2
-  calc (n : ℝ) * G.cliqueNum ≤ ((G.chromaticNumber.toNat : ℝ) * G.indepNum) * G.cliqueNum := by
-         gcongr
-       _ ≤ (G.chromaticNumber.toNat : ℝ) * K * K := by gcongr
-       _ = _ := by ring
+  exact div_le_of_le_mul₀ (sq_nonneg K) (maxChromaticCliqueRatio_nonneg n)
+    (by simpa only [sq] using card_le_maxChromaticCliqueRatio_mul_of_graph G hω hα)
+
+/-- Below the off-diagonal Ramsey threshold there is a graph with clique number at most `a`
+and independence number at most `b`, so `n ≤ f(n) · (ab)`. -/
+theorem card_le_maxChromaticCliqueRatio_mul_of_lt_classicalRamsey {n a b : ℕ}
+    (hn : n < classicalRamsey (a + 1) (b + 1)) :
+    (n : ℝ) ≤ _root_.Erdos627.maxChromaticCliqueRatio n * ((a : ℝ) * b) := by
+  have h := mt (classicalRamsey_le_iff (a + 1) (b + 1) n).2 (not_le_of_gt hn)
+  simp only [not_forall, not_or, not_le, Nat.lt_succ_iff] at h
+  obtain ⟨G, hω, hα⟩ := h
+  exact card_le_maxChromaticCliqueRatio_mul_of_graph G (by exact_mod_cast hω) (by exact_mod_cast hα)
+
+/-- Below `R(a+1,b+1)` the maximum chromatic-to-clique ratio is at least `n/(ab)`. -/
+theorem div_mul_le_maxChromaticCliqueRatio_of_lt_classicalRamsey {n a b : ℕ}
+    (hn : n < classicalRamsey (a + 1) (b + 1)) :
+    (n : ℝ) / ((a : ℝ) * b) ≤ _root_.Erdos627.maxChromaticCliqueRatio n :=
+  div_le_of_le_mul₀ (by positivity) (maxChromaticCliqueRatio_nonneg n)
+    (card_le_maxChromaticCliqueRatio_mul_of_lt_classicalRamsey hn)
 
 /-- Below the diagonal Ramsey threshold there is a graph with both parameters at most `k`. -/
 theorem div_sq_le_maxChromaticCliqueRatio_of_lt_diagonalRamsey {n k : ℕ}
     (hn : n < diagonalRamsey (k + 1)) :
     (n : ℝ) / (k : ℝ) ^ 2 ≤ _root_.Erdos627.maxChromaticCliqueRatio n := by
-  have h := mt (classicalRamsey_le_iff (k + 1) (k + 1) n).2 (not_le_of_gt hn)
-  simp only [not_forall, not_or, not_le, Nat.lt_succ_iff] at h
-  obtain ⟨G, hω, hα⟩ := h
-  exact div_sq_le_maxChromaticCliqueRatio_of_graph G (by exact_mod_cast hω) (by exact_mod_cast hα)
+  simpa only [sq] using div_mul_le_maxChromaticCliqueRatio_of_lt_classicalRamsey hn
 
 end ErdosSwarm.Erdos627

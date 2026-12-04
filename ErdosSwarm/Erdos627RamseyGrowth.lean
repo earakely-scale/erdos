@@ -1,12 +1,16 @@
 import ErdosSwarm.Erdos627RamseyThreshold
 
 /-!
-# Conditional off-diagonal Ramsey growth for Erdős problem 627
+# Off-diagonal Ramsey growth for Erdős problem 627
 
 Under the product comparison and the diagonal growth limit of the conditional variant,
 `log₂ R(a+1,b+1) ≤ c √(ab) + D` for each positive `c` above the diagonal growth rate.
 The constant `D` is uniform in both arguments. When one argument stays small, the
 Erdős–Szekeres binomial estimate supplies a polynomial bound in `ab+1`.
+
+Conversely, an eventual bound `f(n) ≤ C · n/(log₂ n)²` gives the uniform
+off-diagonal estimate with slope `√C`, by evaluating it one vertex below
+the Ramsey threshold.
 -/
 
 namespace ErdosSwarm.Erdos627
@@ -118,5 +122,45 @@ theorem exists_logb_classicalRamsey_le_of_tendsto_diagonalRamsey (ℓ : ℝ)
       exact (Nat.ceil_lt_add_one (sqrt_nonneg S)).le
     _ ≤ c * √((a : ℝ) * b) + (d + A) := by linarith only [hs]
     _ ≤ _ := add_le_add le_rfl (le_max_left _ _)
+
+/-- Any eventual upper coefficient `C ≥ 0` for the maximum chromatic-to-clique ratio
+gives a uniform bound `log₂ R(a+1,b+1) ≤ √C · √(ab) + D` for all `a,b`. -/
+theorem exists_logb_classicalRamsey_le_of_eventually_upper {C : ℝ} (hC : 0 ≤ C)
+    (hupper : ∀ᶠ n : ℕ in atTop,
+      _root_.Erdos627.maxChromaticCliqueRatio n ≤ C * ((n : ℝ) / logb 2 n ^ 2)) :
+    ∃ D : ℝ, ∀ a b : ℕ, logb 2 (classicalRamsey (a + 1) (b + 1) : ℝ) ≤
+      √C * √((a : ℝ) * b) + D := by
+  obtain ⟨N, hN⟩ := eventually_atTop.1 hupper
+  let M := max N 2
+  refine ⟨max 1 (logb 2 (M : ℝ)), fun a b => ?_⟩
+  generalize hR : classicalRamsey (a + 1) (b + 1) = R
+  by_cases hsmall : R ≤ M
+  · exact (monotone_logb_two_natCast hsmall).trans
+      ((le_max_right 1 _).trans (le_add_of_nonneg_left (by positivity)))
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show R ≠ 0 by omega)
+  have hnM : M ≤ n := by omega
+  have hn₂ : 2 ≤ n := (le_max_right N 2).trans hnM
+  have hn₁ : (1 : ℝ) < n := by exact_mod_cast (show 1 < n by omega)
+  have hn₀ := zero_lt_one.trans hn₁
+  have hlog := logb_pos one_lt_two hn₁
+  -- At n = R−1 the finite lower bound and the eventual upper bound both apply.
+  have hbound : logb 2 (n : ℝ) ≤ √C * √((a : ℝ) * b) := by
+    rw [← sqrt_mul hC]
+    apply le_sqrt_of_sq_le
+    refine le_of_mul_le_mul_left (a := (n : ℝ)) ?_ hn₀
+    apply (le_div_iff₀ (sq_pos_of_pos hlog)).1
+    calc
+      (n : ℝ) ≤ _root_.Erdos627.maxChromaticCliqueRatio n * ((a : ℝ) * b) :=
+        card_le_maxChromaticCliqueRatio_mul_of_lt_classicalRamsey (by omega)
+      _ ≤ (C * ((n : ℝ) / logb 2 n ^ 2)) * ((a : ℝ) * b) :=
+        mul_le_mul_of_nonneg_right (hN n ((le_max_left N 2).trans hnM)) (by positivity)
+      _ = (n : ℝ) * (C * ((a : ℝ) * b)) / logb 2 n ^ 2 := by ring
+  calc
+    logb 2 ((n + 1 : ℕ) : ℝ) ≤ logb 2 ((2 * n : ℕ) : ℝ) :=
+      monotone_logb_two_natCast (by omega)
+    _ = 1 + logb 2 n := by
+      push_cast
+      rw [logb_mul (by norm_num) hn₀.ne', logb_self_eq_one one_lt_two]
+    _ ≤ _ := by linarith only [hbound, le_max_left 1 (logb 2 (M : ℝ))]
 
 end ErdosSwarm.Erdos627
