@@ -13,7 +13,8 @@ theorem visible_gap_78 :
 `Rounding.lean` proves the common-rounding lemma A3a. `Cover.lean` proves A4, the
 outsider bound and the `K = 7` cover conditional on charging, missing energy and the seed
 lower bound. `Host.lean` deduces the `88/89` bound from that cover. `Refined.lean` proves
-the leaf count and the recorded-set size bound B2 at level `⌈m^{5/32}⌉`. `ErdosSwarm`
+the leaf count and the recorded-set size bound B2 at level `⌈m^{5/32}⌉`. `Selection.lean`
+proves B3e, `graph_size_96` conditional on the window transfer (12). `ErdosSwarm`
 exports these proofs. The remaining `sorry` declarations in `Plan.lean` mark open proof tasks.
 The paper argument appears in
 `experiments/erdos530/upper-smaller-k2/NOTES.md` (Theorems 1–2, row `R = 32`), and it uses
@@ -127,7 +128,7 @@ what must be accepted first.
 | A5 | `visible_gap_89_of_inputs` (l. 231) | note §3 (canonical deletion) | A4 | **host part proved** in `Host.lean` (t-e31171d576): `visible_gap_89_of_cover` takes the conclusion of `cover_7_of_inputs` as hypothesis `Cover7`; `Plan.lean` applies it to `cover_7_of_inputs` |
 | B1 | `indep_tail` (l. 241) | upper-threshold §5 Lemma 2 + Markov | t-74d6da052f | **Proved** in `IndepTail.lean` (t-ca2a676774); `Plan.lean` imports it and `indepTail_holds` (Assembly.lean) discharges `IndepTail` |
 | B2 | `refined_count` (l. 261), `refined_leaf` (l. 270) | upper-deletion-constant §4 (6) | — | Proved in `Refined.lean` using the general level bound in `Erdos530Gap103/Recorded.lean` |
-| B3 | `graph_size_96` (l. 283) | upper-deletion-constant §4, Theorem 5 (7) | — | **8–12 turns**, split B3a–B3e below |
+| B3 | `graph_size_96` (l. 283) | upper-deletion-constant §4, Theorem 5 (7) | — | split B3a–B3e below; B3a, B3b, B3c and B3e are proved (`GraphSize.lean`, `SignedCount.lean`, `Selection.lean`), so `graph_size_96` follows from `WindowTransfer` (B3d, open) |
 | B4 | `pair_tail_78` (l. 314) | note §3 + `tail78_check.py` | — | Proved in `Parameters.lean` |
 | B5 | `visible_gap_78_of_inputs` (l. 342) | note §3 | all | **Proved** in `Assembly.lean` (t-ffcb25db9a): `visible_gap_78_of_parts` takes the cover (`Cover7`) and the five stage-2 statements, copied verbatim as `IndepTail`, `RefinedCount`, `RefinedLeaf`, `GraphSize96`, `PairTail78`, as hypotheses; `Plan.lean` applies it to `Inputs`. The stage-2 constants moved to `Constants.lean` |
 
@@ -150,14 +151,28 @@ the conclusions of `leaf_census` at level `L`. It splits into:
   `graph_size_96`), from the weight-free `weighted_signed_collision_le`. The row is the
   accepted `Erdos530Gap.Row` (`peak = 491/25`, `W(0) = 282492/2500`).
 * **B3d** (12): the uniform window transfer with signed multiplicities, at the `R = 100,
-  s = 48`, `r = 1/100` row (3,201 cases, least squared margin `51034/1000`). First check
+  s = 48`, `r = 1/100` row (3,201 cases, least squared margin `51034/1000`). The Lean
+  statement is `WindowTransfer` in `Selection.lean` (see B3e); it is the only input of
+  `graph_size_96` that is not proved. First check
   whether the accepted `Window*` chain (`WindowEnergy.energy_add_missing_le`,
   `WindowCertificate`) is stated for Sidon seeds only. If it is, generalise its Sidon step to
   the window identity with `r_S`, and add the smoothing bound `∫ f² ≤ 1 + 10⁻³ λ`. The
   allowance `r = 1/100` may need its own certificate rows. 3–4 turns.
-* **B3e**: the random selection of `B` (mean `b₀`, `E b(b−1) ≤ b₀²`, done by averaging as in
-  `Erdos530Gap103.incidence`), the contradiction with (11), and the reflection
-  `a ↦ M + 1 − a` for the right half. 1–2 turns.
+* **B3e**: the selection of `B`, the contradiction with (11), and the reflection
+  `a ↦ M + 1 − a` for the right half. **Proved** in `Selection.lean`:
+  `graph_size_96_of_transfer : WindowTransfer → GraphSize96`, conditional on (12) only.
+  `WindowTransfer` (same file) is the statement B3d has to prove:
+  `(48 + Row.peak/100)·(λ m) < Row.score M λ S x − signedMissing M λ S / (48 λ m)` for an
+  independent `S ⊆ U` with `|S| = seedSize M λ = ⌈(1 − λ)m⌉`, every `x ∈ U ∖ S` with
+  `2x ≤ M + 1`, and the hypotheses of `graph_size_96`. `Plan.lean` now has
+  `window_transfer : WindowTransfer := by sorry` and derives `graph_size_96` from it.
+  The selection is deterministic, not random: `⌈b₀⌉` points of the left half when
+  `Q₀ ≥ 0` and `⌊b₀⌋` points when `Q₀ < 0` (`card_lt_of_signed_collision`; `Q₀` is signed,
+  so the sign decides which rounding keeps `|B|·Q₀/b₀ ≥ Q₀`). The error of (11) is at most
+  half of the slack `b₀ · (g_*/100) λ m` of (12) (`error_le`:
+  `(2946/625)·(4·10⁻⁶)²·2^48 > 21228 > 18000`). The reflected graph is
+  `G.comap (M + 1 − ·)`, whose adjacent pairs and edge-free quadruples on the reflected
+  set inject into those of `G` on `U`.
 
 ## Certificate: how the finite checker enters Lean (A3b)
 

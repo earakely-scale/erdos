@@ -9,6 +9,7 @@ import ErdosSwarm.Erdos530Gap78.Rounding
 import ErdosSwarm.Erdos530Gap78.Cover
 import ErdosSwarm.Erdos530Gap78.Constants
 import ErdosSwarm.Erdos530Gap78.Assembly
+import ErdosSwarm.Erdos530Gap78.Selection
 
 /-!
 # Proof plan for the 77/78 upper bound in Erdős #530
@@ -105,11 +106,19 @@ theorem visible_gap_89_of_inputs (inputs : CoverInputs) (N : ℕ) (hN : 2 ^ 720 
 
 /- The refined count and leaf bounds (B2) are proved in `Refined.lean`. -/
 
+/-- **Brief B3d (window transfer).** (12) of `upper-deletion-constant/NOTES.md` §4: for an
+independent seed of size `⌈(1 − λ)m⌉` and every left-half point `x ∈ U ∖ S`,
+`F_x − Q₀/b₀ > (48 + g_*/100) λ m`. The statement `WindowTransfer` is in `Selection.lean`. -/
+theorem window_transfer : WindowTransfer := by
+  sorry
+
 /-- **Brief B3.** Theorem 5 (7) of `upper-deletion-constant/NOTES.md`: a large independent
 set forces a small vertex set. The hypotheses are the conclusions of the accepted
 `leaf_census` at level `L = ⌈m^(5/32)⌉` for a container of size at most `2m`. Split into
-B3a–B3e in `PLAN.md` ((8)–(10), the signed count (11), the uniform window transfer (12),
-the random selection and reflection). -/
+B3a–B3e in `PLAN.md`. B3a–B3c ((8)–(10), the signed count (11)) and B3e (the selection and
+the reflection, `graph_size_96_of_transfer` in `Selection.lean`) are proved; the only
+`sorry` left under this theorem is `window_transfer` (B3d, the uniform window transfer
+(12)). -/
 theorem graph_size_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
     (hm : (2 : ℝ) ^ 256 ≤ Real.sqrt M) (hU : U ⊆ host M)
     (hn : (U.card : ℝ) ≤ 2 * Real.sqrt M)
@@ -119,8 +128,8 @@ theorem graph_size_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
       2 * Real.sqrt M * ((level532 (Real.sqrt M) : ℝ) ^ 3 + 8 * level532 (Real.sqrt M) ^ 2))
     {lam : ℝ} (hlam0 : 4 / 10 ^ 6 ≤ lam) (hlam1 : lam ≤ 1 / 100)
     (hα : (1 - lam) * Real.sqrt M ≤ (G.induce (U : Set ℕ)).indepNum) :
-    (U.card : ℝ) < (1 + 96 * lam) * Real.sqrt M := by
-  sorry
+    (U.card : ℝ) < (1 + 96 * lam) * Real.sqrt M :=
+  graph_size_96_of_transfer window_transfer hm hU hn hedges hquads hlam0 hlam1 hα
 
 /- ## Stage 2: the final estimate (`upper-smaller-k2/NOTES.md` §3)
 
