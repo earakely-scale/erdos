@@ -12,7 +12,8 @@ theorem visible_gap_78 :
 `Charging.lean` proves the charging inequality A1 (`second_occurrence`).
 `Rounding.lean` proves the common-rounding lemma A3a. `Cover.lean` proves A4, the
 outsider bound and the `K = 7` cover conditional on charging, missing energy and the seed
-lower bound. `Host.lean` deduces the `88/89` bound from that cover. `ErdosSwarm`
+lower bound. `Host.lean` deduces the `88/89` bound from that cover. `Refined.lean` proves
+the leaf count and the recorded-set size bound B2 at level `⌈m^{5/32}⌉`. `ErdosSwarm`
 exports these proofs. The remaining `sorry` declarations in `Plan.lean` mark open proof tasks.
 The paper argument appears in
 `experiments/erdos530/upper-smaller-k2/NOTES.md` (Theorems 1–2, row `R = 32`), and it uses
@@ -125,7 +126,7 @@ what must be accepted first.
 | A4 | `few_outsiders_of_inputs` (l. 196), `cover_7_of_inputs` (l. 215) | note §1–2, Theorem 1 | A1–A3 (as inputs) | 2 turns (copy of `Erdos530Gap103.few_outsiders_of_inputs` / `cover_35_4_of_inputs`; the identity isometry for vertices with no double occurrence; arithmetic `s + ε − 1 + R/m < 7`) |
 | A5 | `visible_gap_89_of_inputs` (l. 231) | note §3 (canonical deletion) | A4 | **host part proved** in `Host.lean` (t-e31171d576): `visible_gap_89_of_cover` takes the conclusion of `cover_7_of_inputs` as hypothesis `Cover7`; `Plan.lean` applies it to `cover_7_of_inputs` |
 | B1 | `indep_tail` (l. 241) | upper-threshold §5 Lemma 2 + Markov | t-74d6da052f | **Proved** in `IndepTail.lean` (t-ca2a676774); `Plan.lean` imports it and `indepTail_holds` (Assembly.lean) discharges `IndepTail` |
-| B2 | `refined_count` (l. 261), `refined_leaf` (l. 270) | upper-deletion-constant §4 (6) | — | 1–2 turns (generalise `leaf_count`/`Recorded.lean` from level `⌈m^{1/8}⌉` to any `L ≥ 3`, then instantiate `⌈m^{5/32}⌉`) |
+| B2 | `refined_count` (l. 261), `refined_leaf` (l. 270) | upper-deletion-constant §4 (6) | — | Proved in `Refined.lean` using the general level bound in `Erdos530Gap103/Recorded.lean` |
 | B3 | `graph_size_96` (l. 283) | upper-deletion-constant §4, Theorem 5 (7) | — | **8–12 turns**, split B3a–B3e below |
 | B4 | `pair_tail_78` (l. 314) | note §3 + `tail78_check.py` | — | Proved in `Parameters.lean` |
 | B5 | `visible_gap_78_of_inputs` (l. 342) | note §3 | all | **Proved** in `Assembly.lean` (t-ffcb25db9a): `visible_gap_78_of_parts` takes the cover (`Cover7`) and the five stage-2 statements, copied verbatim as `IndepTail`, `RefinedCount`, `RefinedLeaf`, `GraphSize96`, `PairTail78`, as hypotheses; `Plan.lean` applies it to `Inputs`. The stage-2 constants moved to `Constants.lean` |
@@ -232,7 +233,7 @@ proved in a new file imported from `ErdosSwarm.lean`, with `scripts/check.sh` pa
 8. **A5** `visible_gap_89_of_inputs`, with A4 as input. Done up to A4: `Host.lean` proves
    `visible_gap_89_of_cover` (imported from `ErdosSwarm.lean`).
 9. **B1** `indep_tail`, after t-74d6da052f is accepted.
-10. **B2** `refined_count` + `refined_leaf`.
+10. **B2** `Refined.lean` proves `refined_count` and `refined_leaf`.
 11. **B3a**, a *starter* (pure combinatorics), then **B3b**, **B3c**, **B3d**, **B3e**.
 12. **B4** `pair_tail_78`.
 13. **B5** `visible_gap_78_of_inputs`. It can start at once, with every other lemma as

@@ -208,6 +208,13 @@ theorem terminal_quadruple_bound {s : State} {l : ℕ} (hs : Invariant s l)
   have hT := card_mul_width_le hs.triples hs.tripleDeg
   linarith only [hc, hd, hA, hT]
 
+/-- Sharing the insertion and removal budgets bounds the number of positive answers
+by `9 |C| / l` at every refinement level `l ≥ 3`. -/
+theorem follow_yes_bound (C I : Finset ℕ) (l : ℕ) (hl : 3 ≤ l) :
+    l * (follow C l I).2.card ≤ 9 * C.card := by
+  obtain ⟨hs, _, hb, _⟩ := run_bounds C l (fun _ q => decide (q ⊆ I)) hl (steps C)
+  exact yes_bound hl hs hb
+
 /-- At the end of the allotted steps the run has stopped, with its degree
 invariants and yes-answer bound. -/
 theorem follow_terminal_bounds (C I : Finset ℕ) (l : ℕ) (hl : 3 ≤ l) :

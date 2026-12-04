@@ -52,10 +52,25 @@ theorem follow_fixed (C : Finset ℕ) (l : ℕ) (I : Finset ℕ) :
   obtain ⟨hsub, hreplay⟩ := replay_prefix C I l (steps C)
   exact hreplay _ Subset.rfl hsub
 
-/-- The path and accounting bounds give `l |F| ≤ 32 |C|`. Replay then bounds the
-number of leaves by the number of eligible recorded sets. -/
+/-- Each positive answer records at most two points, hence `l |F| ≤ 18 |C|`.
+Any density `ρ` with `18 ≤ ρ l` bounds the recorded fraction of the container. -/
+theorem fixed_card_le_of_level {C I : Finset ℕ} {l : ℕ} {ρ : ℝ}
+    (hl : 3 ≤ l) (hρl : 18 ≤ ρ * l) (hI : I ⊆ C) (hsid : IsSidon (I : Set ℕ)) :
+    ((follow C l I).1.fixed.card : ℝ) ≤ ρ * C.card := by
+  obtain ⟨_, _, _, _, _, hfixed⟩ := refinement_path C I l hl hI hsid
+  have hcount : l * (follow C l I).1.fixed.card ≤ 18 * C.card := calc
+    _ ≤ l * (2 * (follow C l I).2.card) := Nat.mul_le_mul_left _ hfixed
+    _ = 2 * (l * (follow C l I).2.card) := by ring
+    _ ≤ 2 * (9 * C.card) := Nat.mul_le_mul_left _ (follow_yes_bound C I l hl)
+    _ = _ := by ring
+  apply le_of_mul_le_mul_left _ (show 0 < (l : ℝ) by exact_mod_cast (show 0 < l by omega))
+  calc (l : ℝ) * (follow C l I).1.fixed.card ≤ 18 * C.card := by exact_mod_cast hcount
+       _ ≤ (ρ * l) * C.card := mul_le_mul_of_nonneg_right hρl (Nat.cast_nonneg _)
+       _ = _ := by ring
+
+/-- Replay bounds the number of leaves by the number of eligible recorded sets. -/
 private theorem leaves_card_le_small (C : Finset ℕ) {l : ℕ} {ρ : ℝ}
-    (hl : 3 ≤ l) (hρl : 32 ≤ ρ * l) :
+    (hl : 3 ≤ l) (hρl : 18 ≤ ρ * l) :
     (leaves C l).card ≤ (C.powerset.filter fun F => (F.card : ℝ) ≤ ρ * C.card).card := by
   classical
   let A := C.powerset.filter fun F => (F.card : ℝ) ≤ ρ * C.card
@@ -65,19 +80,9 @@ private theorem leaves_card_le_small (C : Finset ℕ) {l : ℕ} {ρ : ℝ}
   obtain ⟨I, hI, rfl⟩ := mem_image.mp hL
   obtain ⟨hIC, hsid⟩ := mem_filter.mp hI
   have hsub := mem_powerset.mp hIC
-  obtain ⟨_, _, _, hinside, _, hfixed⟩ := refinement_path C I l hl hsub hsid
-  obtain ⟨hyes, _⟩ := refinement_accounting C I l hl hsub hsid
+  obtain ⟨_, _, _, hinside, _, _⟩ := refinement_path C I l hl hsub hsid
   let F := (follow C l I).1.fixed
-  have hcount : l * F.card ≤ 32 * C.card := calc
-    l * F.card ≤ l * (2 * (follow C l I).2.card) := Nat.mul_le_mul_left _ hfixed
-    _ = 2 * (l * (follow C l I).2.card) := by ring
-    _ ≤ 2 * (16 * C.card) := Nat.mul_le_mul_left _ hyes
-    _ = _ := by ring
-  have hFr : (F.card : ℝ) ≤ ρ * C.card := by
-    apply le_of_mul_le_mul_left _ (show 0 < (l : ℝ) by exact_mod_cast (show 0 < l by omega))
-    calc (l : ℝ) * F.card ≤ 32 * C.card := by exact_mod_cast hcount
-         _ ≤ (ρ * l) * C.card := mul_le_mul_of_nonneg_right hρl (Nat.cast_nonneg _)
-         _ = _ := by ring
+  have hFr := fixed_card_le_of_level hl hρl hsub hsid
   refine mem_image.mpr ⟨F, mem_filter.mpr ⟨mem_powerset.mpr (subset_union_left.trans hinside),
     hFr⟩, ?_⟩
   exact congrArg (fun r : State × Finset ℕ => r.1.leaf) (follow_fixed C l I)
@@ -109,6 +114,15 @@ private theorem small_subsets_bound (C : Finset ℕ) {ρ : ℝ} (hρ : 0 < ρ) (
       congr 1
       ring
 
+/-- At any level `l ≥ 3`, count the leaves by weighting their recorded sets at
+density `ρ`, provided `18 ≤ ρ l`. -/
+theorem leaf_count_of_level (C : Finset ℕ) {l : ℕ} {ρ : ℝ}
+    (hl : 3 ≤ l) (hρ : 0 < ρ) (hρ₁ : ρ ≤ 1) (hρl : 18 ≤ ρ * l) :
+    ((leaves C l).card : ℝ) ≤ Real.exp (ρ * C.card * (1 - Real.log ρ)) := by
+  have hleaves := leaves_card_le_small C hl hρl
+  exact (show ((leaves C l).card : ℝ) ≤ _ by exact_mod_cast hleaves).trans
+    (small_subsets_bound C hρ hρ₁)
+
 /-- For `m = √M ≥ 2²⁴⁰`, a container of size at most `5m` yields at most
 `exp (160 m^(7/8) (1 + (log m)/8 - log 32))` terminal leaves at level `⌈m^(1/8)⌉`. -/
 theorem leaf_count {M : ℕ} {C : Finset ℕ} (hm : (2 : ℝ) ^ 240 ≤ Real.sqrt M)
@@ -132,9 +146,8 @@ theorem leaf_count {M : ℕ} {C : Finset ℕ} (hm : (2 : ℝ) ^ 240 ≤ Real.sqr
   have hρ₁ : ρ ≤ 1 := (div_le_one hu₀).mpr hu32
   have hρu : ρ * u = 32 := div_mul_cancel₀ _ hu₀.ne'
   have hρl : 32 ≤ ρ * level8 m := hρu ▸ mul_le_mul_of_nonneg_left huL hρ.le
-  have hleaves := leaves_card_le_small C hl hρl
-  refine (show ((leaves C (level8 m)).card : ℝ) ≤ _ by exact_mod_cast hleaves).trans
-    ((small_subsets_bound C hρ hρ₁).trans (Real.exp_le_exp.mpr ?_))
+  refine (leaf_count_of_level C hl hρ hρ₁ ((by norm_num : (18 : ℝ) ≤ 32).trans hρl)).trans
+    (Real.exp_le_exp.mpr ?_)
   calc
     ρ * C.card * (1 - Real.log ρ) ≤ ρ * (5 * m) * (1 - Real.log ρ) := by
       apply mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hn hρ.le)

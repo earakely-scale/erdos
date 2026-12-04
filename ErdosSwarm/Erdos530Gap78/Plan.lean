@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.Charging
+import ErdosSwarm.Erdos530Gap78.Refined
 import ErdosSwarm.Erdos530Gap103.Main
 import ErdosSwarm.Erdos530Gap78.Energy
 import ErdosSwarm.Erdos530Gap78.Host
@@ -102,28 +103,7 @@ theorem visible_gap_89_of_inputs (inputs : CoverInputs) (N : ℕ) (hN : 2 ^ 720 
 /- **Brief B1** (`indep_tail`) is proved in `IndepTail.lean` (t-ca2a676774, imported through
 `Assembly.lean`). -/
 
-/- The refinement level `level532` of Theorem 5 is in `Data.lean`. -/
-
-open ErdosSwarm.Erdos530Gap.Refinement in
-/-- **Brief B2.** The count (6) of Theorem 5: at most `24 m^(27/32)(1 + (5/16) log m)` in
-log, by the positive-answer and query bounds at level `L` (as `leaf_count`, which does the
-level `⌈m^(1/8)⌉`). -/
-theorem refined_count {M : ℕ} {C : Finset ℕ} (hm : (2 : ℝ) ^ 256 ≤ Real.sqrt M)
-    (hn : (C.card : ℝ) ≤ 2 * Real.sqrt M) :
-    ((Erdos530Gap103.leaves C (level532 (Real.sqrt M))).card : ℝ) ≤
-      Real.exp (refinedLog (Real.sqrt M)) := by
-  sorry
-
-open ErdosSwarm.Erdos530Gap.Refinement in
-/-- **Brief B2 (continued).** The record bound `|F| ≤ 64 m^(27/32)` of (6), and that every
-Sidon subset of `C` follows its leaf. -/
-theorem refined_leaf {M : ℕ} {C I : Finset ℕ} (hm : (2 : ℝ) ^ 256 ≤ Real.sqrt M)
-    (hn : (C.card : ℝ) ≤ 2 * Real.sqrt M) (hI : I ⊆ C) (hsid : IsSidon (I : Set ℕ)) :
-    let L := (follow C (level532 (Real.sqrt M)) I).1.leaf
-    L ∈ Erdos530Gap103.leaves C (level532 (Real.sqrt M)) ∧ L.follows I ∧
-      L.fixed ∪ L.live ⊆ C ∧ Disjoint L.fixed L.live ∧
-      (L.fixed.card : ℝ) ≤ 64 * Real.sqrt M ^ (27 / 32 : ℝ) := by
-  sorry
+/- The refined count and leaf bounds (B2) are proved in `Refined.lean`. -/
 
 /-- **Brief B3.** Theorem 5 (7) of `upper-deletion-constant/NOTES.md`: a large independent
 set forces a small vertex set. The hypotheses are the conclusions of the accepted
