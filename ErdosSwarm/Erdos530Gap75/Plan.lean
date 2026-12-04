@@ -1,3 +1,4 @@
+import ErdosSwarm.Erdos530Gap75.Cover
 import ErdosSwarm.Erdos530Gap75.Data
 import ErdosSwarm.Erdos530Gap78.Main78
 
@@ -70,12 +71,8 @@ expectation `score` by definition. -/
 theorem seed_lower_of_grid {P : Allocation} (hgrid : GridLower P) : SeedLower P := by
   sorry
 
-/-- **A4.** §1: the outsider bound `|U ∖ S| < (s + ε)τm` from (3) against (2), then
-`Erdos530Gap103.cover_of_outsider_bound`. A copy of `Erdos530Gap78/Cover.lean` with
-`W(0) = 2929/700`, the error `1024·W(0)·367/2^30 < 2/1000` and `s + ε − 1 + 32/m < K`. -/
-theorem cover_of_inputs {P : Allocation} (hch : Charging P) (hen : MissingEnergy)
-    (hlow : SeedLower P) : Cover75 := by
-  sorry
+/- **A4** is proved: `cover_of_inputs` in `Erdos530Gap75/Cover.lean` (the outsider bound
+`|U ∖ S| < (s + ε)τm` from (3) against (2), then `Erdos530Gap103.cover_of_outsider_bound`). -/
 
 /-- The `K = 5.998` cover, from the lemmas above. -/
 theorem cover75 : Cover75 := by

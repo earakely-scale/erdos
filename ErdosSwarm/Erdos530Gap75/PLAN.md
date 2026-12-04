@@ -1,7 +1,8 @@
 # Erdős #530 in Lean: the plan for 74/75 (`visible_gap_75`)
 
 **Status: plan only.** `Plan.lean` (same folder, not imported from `ErdosSwarm.lean`) states
-every lemma below and compiles with `sorry` in the eleven new lemmas only. Check it with
+every lemma below and compiles with `sorry` only in the new lemmas that the table below does
+not mark as proved (eleven at the start; `lake env lean` lists the remaining ones). Check it with
 `lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean` after `lake build`.
 
 **Targets** (`Plan.lean`, both proved there from the lemmas, with no `sorry` of their own):
@@ -89,7 +90,7 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 | A2 | `missing_energy : MissingEnergy` | note §1, display before (3) | D0 | 1, starter (`missing_energy_of_kernel` + the right-endpoint sum of eight tents, as `Energy.lean`) |
 | A3b | `grid_lower : ∃ P, GridLower P` | note §3, `allocations-32.json`, `check.py` | D0 | split A3b-0 … A3b-4 below, 7–10 in total |
 | A3ac | `seed_lower_of_grid : GridLower P → SeedLower P` | note §2 (4), §3 last ¶ | D0 | 3 |
-| A4 | `cover_of_inputs : Charging P → MissingEnergy → SeedLower P → Cover75` | note §1 (3), Theorem 1 | D0 (inputs are hypotheses) | 2 (copy of `Erdos530Gap78/Cover.lean`) |
+| A4 | `cover_of_inputs : Charging P → MissingEnergy → SeedLower P → Cover75` | note §1 (3), Theorem 1 | D0 (inputs are hypotheses) | **proved** in `Cover.lean` (imported from the root; removed from `Plan.lean`) |
 | B4′ | `pair_tail_75 : PairTail75` | note §4, `tail75_check.py` | D0 | 1–2 (copy of `Parameters.lean`, new cubic Taylor numerals) |
 | B5′ | `visible_gap_75_720_of_parts` | note §4 | D0 | 2 (copy of `Assembly.lean` l. 212–450; or first generalise it over `(K, δ, c)`) |
 | C | `three_pass_cover : … → Cover75At512` | upper-threshold §§1–4, 6; upper-threshold-k7 §1; note §4 | A-inputs as hypotheses | split C0 … C6 below, 15–25 in total |
