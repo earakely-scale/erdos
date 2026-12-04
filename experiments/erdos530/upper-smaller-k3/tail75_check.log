@@ -1,0 +1,12 @@
+(1-delta-eta)(74/75)^2 - (31/32)^2 = 2.708808e-05
+two-stage cover, N >= 2^720:
+  a=1+d,nu=1+96lam0      main/m -1.407236e-06
+  a=1-lam0,nu=1+96lam0   main/m -1.408351e-06
+  a=1-lam*,nu=1+K tau    main/m -6.737918e-09
+  m = 2^360: counts/m 1.306523e-10, worst (main+counts)/m -6.607265e-09, times m -1.552e+100
+three-pass cover, N >= 2^512 (outerRate = 1.4012e-9):
+  a=1+d,nu=1+96lam0      main/m -1.407233e-06
+  a=1-lam0,nu=1+96lam0   main/m -1.408351e-06
+  a=1-lam*,nu=1+K tau    main/m -6.737900e-09
+  m = 2^256: counts/m 2.633422e-09, worst (main+counts)/m -4.104478e-09, times m -4.753e+68
+ALL CHECKS PASSED

@@ -1,0 +1,4 @@
+share_add_share: ok on 59530 admissible (g,i,j)
+coupled rounding (4), inverse isometry and share sum: ok on 133070 doubles (full overlap: 398 )
+W(0) = 2929/700  cover error at m=2^240: 0.0014644936152866908 < 2/1000
+s+eps-1+32/m < K: ok
