@@ -1,0 +1,227 @@
+# Erdős #530 in Lean: the plan for 77/78 (`visible_gap_78`)
+
+**Target** (`Plan.lean`, last theorem):
+
+```lean
+theorem visible_gap_78 :
+    ∀ N : ℕ, 2 ^ 720 ≤ N → (Erdos530FC.ell N : ℝ) < (77 / 78) * Real.sqrt N
+```
+
+`Erdos530FC.ell` is the Formal Conjectures `ℓ` used by `visible_gap_103`.
+
+**Status of every claim here.** Nothing in this directory is Lean-checked beyond the
+fact that `Plan.lean` *compiles*: every new lemma is `sorry`. The math is proved on paper in
+`experiments/erdos530/upper-smaller-k2/NOTES.md` (Theorems 1–2, row `R = 32`), and it uses
+`upper-new-cover/`, `upper-deletion-constant/` §4 (Theorem 5) and `upper-threshold/` §5
+(Lemma 2). Its finite part is a computation (`check.py` there). `Plan.lean` is **not**
+imported from `ErdosSwarm.lean`, because the axiom check rejects `sorry`. Check it with
+`lake env lean ErdosSwarm/Erdos530Gap78/Plan.lean` after `lake build`. When the last
+`sorry` is gone, rename it to `Assembly.lean`, add a `Main.lean` and import both, as was
+done for 102/103 (commit c993bde).
+
+## One change from the note: the tail
+
+Note §3 bounds the tail with the martingale Lemma 4 of `upper-deletion-constant/`. That
+lemma is not in Lean. The plan uses the **graph exponential moment** instead:
+`upper-threshold/NOTES.md` §5 Lemma 2, submitted in Lean as t-74d6da052f
+(`graph_exponential_moment`, `ErdosSwarm/Erdos530Gap/GraphMoment.lean`, under review). It
+uses Markov's inequality at the tilt `y = 1.0003`, retention `q = 1 − δ` and `δ = 0.036925`
+(the note's value).
+
+The per-pair log tail is `−(k − 64 m^{27/32}) log y + α log(A²/B) + n log(B/A)`. It is affine
+in `(α, n)`. The admissible region comes from the interval bound, (7) for
+`λ ∈ [λ₀, 1/100]` and the outer width `1 + 7τ`. It is a polygon with vertices
+`(1 + 52m^{-1/8}, 1 + 96λ₀)`, `(1 − λ₀, 1 + 96λ₀)` and `(1 − λ*, 1 + 7τ)`, where
+`λ* = 7τ/96`. `experiments/erdos530/upper-smaller-k2/tail78_check.py` (80-digit decimal
+arithmetic, log in `tail78_check.log`) checks two things at `m = 2^360`:
+
+* `max over vertices (main/m) + (B_m + 24m^{-5/32}(1 + (5/16)log m)) = −1.43·10⁻⁹ < 0`. Times
+  `m` this is about `−3.4·10⁹⁹ < −log 4`, so the union over every cover member and refined
+  pair is below `1/4`.
+* `(31/32)² < (1 − δ − η)(77/78)²` with `η = 10⁻⁹`, with room `6.25·10⁻⁵`.
+
+All error terms decrease in `m` (note §3), so the check at `2^360` covers all `m ≥ 2^360`.
+`B4` must still prove this decrease in Lean, as `Erdos530Gap103/Parameters.lean` does for
+the 102/103 row. The exact-size step is the 102/103 one: `P(large) < 1/4`, and
+`P(short) < 1/4` by `bernoulli_card_hoeffding` at `ηN/2`.
+
+## How the lemmas imply the target
+
+In the order of `visible_gap_78_of_inputs` (B5):
+
+1. Put `M = host78 N = ⌊N/(1 − δ − η)⌋`, `m = √M ≥ 2^360`, `k = seedSize M τ`.
+2. `cover_7_of_inputs` (A4) gives `𝒞`. Its log count is at most `coverLog + recordLog`, its
+   members have size at most `(1 + 7τ)m`, and it covers every Sidon set of size `≥ k`.
+3. In `C ∈ 𝒞`, `refined_leaf` and `refined_count` (B2) give leaves `(F, U)` with
+   `|F| ≤ 64m^{27/32}` and at most `exp(refinedLog m)` of them. The accepted `leaf_census`
+   at level `⌈m^{5/32}⌉` gives the graph `G` on `U`, and its degree and quadruple bounds are
+   the hypotheses `hedges`, `hquads` of `graph_size_96`.
+4. `α(G) ≤ (1 + 52m^{-1/8})m` follows from the accepted `card_le_of_few_additiveQuadruples`.
+   `graph_size_96` (B3) gives `|U| < (1 + 96λ)m` whenever `α(G) ≥ (1 − λ)m`, and
+   `|U| ≤ |C| ≤ (1 + 7τ)m` always holds. These are exactly the hypotheses of `pair_tail_78`.
+5. For each leaf, a surviving Sidon set of size `≥ k` gives `α(G_q) ≥ k − |F|`.
+   `indep_tail` (B1) bounds the probability by `y^{−(k−64m^{27/32})}(A²/B)^α(B/A)^n`.
+6. `finite_union_bound` over `𝒞 ×` leaves, then `pair_tail_78` (B4), give
+   `P(large) < 1/4`. `short_probability` (copy from 102/103) gives `P(short) < 1/4`.
+7. Some outcome is neither large nor short. The accepted `trim_survivors` and
+   `ell_lt_of_host` then give `ℓ(N) < (77/78)√N`.
+
+Stage 1 alone (A1–A5) already gives **`visible_gap_89`** (`88/89` at `2^720`). It uses the
+`K = 7` cover with the accepted canonical `container_tail` and `entropy_and_error_103`
+(same `gap`, `tail`, `reserve`, `δ = (τ + g)/(1 − 7τ)`). It is a milestone that improves on
+102/103 before any of stage 2. Arithmetic (by hand, exact):
+`Erdos530Gap103.delta = 20842/484375 = (τ + g)/(1 − 35τ/4)` gives
+`τ + g = 20842·93/(484375·128)`, so `δ₇ = (τ + g)·32/25 = 31263/781250 ≈ 0.0400166`.
+Then `(1 − δ₇ − 10⁻⁹)(88/89)² ≈ 0.938532 > (31/32)² = 0.938477`. The `container_tail`
+side condition `(1 − 2δ) + δ(1 + 7τ) + err + tail ≤ 1 − τ` is `δ(1 − 7τ) ≥ τ + g`, an equality.
+
+## Reused unchanged (accepted, imported)
+
+From `Erdos530Gap103`: `incidence` (the incidence lemma, constants `(1/3, 18, 183)`),
+`exceptional_card_32` and `initialFamily` (the initial row), `leaf_census`, `leaf_count`
+(as a model), `entropy_and_error_103`, `tau`, `coord`, `iso`, `isoR`, `host`,
+`adjacentPairs`, `edgeFreeQuadruples`, `leaves`, `recordLog`, and the `rounding` and
+`missing_energy` proofs (as templates).
+
+From `Erdos530Gap`: `container_tail`, `bernoulli_card_hoeffding`, `trim_survivors`,
+`ell_lt_of_host`, `finite_union_bound`, `deletionLaw`, `deleted`, `containsSidon`,
+`seedSize`, `coverLog`, `card_le_of_few_additiveQuadruples`, `Refinement.follow`,
+`signed_collision_le` (model for B3c), and the `Window*` chain (model for B3d).
+
+**What changes.**
+
+* **Kernel.** `(q, H, β) = (24, 5, 3/10)`, not `(24, 7, 8/25)`.
+* **Score.** Complementary endpoint weights (`score`, note (1)) replace `W/2 + v`. There is
+  no charge term in `second_occurrence`.
+* **Grid test.** Per-block charges, every admissible peak and both orientations, with margin
+  `15/1000`. The 102/103 test used one charge per centre.
+* **Exceptional coefficient.** `s = 7.999` gives `K = 7` instead of `35/4`.
+* **Tail.** The deletion tail is now the exponential moment over refined pairs at level
+  `⌈m^{5/32}⌉`, not the canonical `container_tail`.
+
+## The lemmas
+
+Line numbers refer to `Plan.lean`. Estimates are in agent turns (about one hour each) for a
+member who knows the 102/103 files. "Deps" lists what must be accepted first.
+
+| Brief | Lemma (`Plan.lean`) | Source | Deps | Estimate |
+|---|---|---|---|---|
+| A1 | `second_occurrence` (l. 94) | note §1 (1), sum before (2) | — | 2 turns (~350 lines; model `Erdos530Gap103/Charging.lean`) |
+| A2 | `missing_energy` (l. 112) | note §1, display before (2) | — | 1 turn (generalise `Erdos530Gap103.missing_energy` over a decreasing even kernel; then instantiate both kernels) |
+| A3a | `rounding` (l. 150) | note §2 ¶1–3 | — | 2–3 turns (energy part reuses the 103 common-rounding identity once generalised over the kernel; the score part is new: floor/ceiling bound `q|y−a| ≥ r−2`, monotone profile) |
+| A3b | `grid_lower` (l. 165) | note §2 (3), `check.py` | — | **the risk**: see "Certificate" below; 4–8 turns split A3b-0…A3b-4 |
+| A3c | `seed_lower` (l. 175) | note §2 last ¶ | A3a, A3b | ½ turn (model `Erdos530Gap103/SeedLower.lean`) |
+| A4 | `few_outsiders_of_inputs` (l. 196), `cover_7_of_inputs` (l. 215) | note §1–2, Theorem 1 | A1–A3 (as inputs) | 2 turns (copy of `Erdos530Gap103.few_outsiders_of_inputs` / `cover_35_4_of_inputs`; the identity isometry for vertices with no double occurrence; arithmetic `s + ε − 1 + R/m < 7`) |
+| A5 | `visible_gap_89_of_inputs` (l. 231) | note §3 (canonical deletion) | A4 | 1 turn (host part of `visible_gap_103_of_inputs` with `K = 7`, new `δ = 31263/781250`) |
+| B1 | `indep_tail` (l. 241) | upper-threshold §5 Lemma 2 + Markov | t-74d6da052f | 1–2 turns (transfer `deletionLaw`'s measure to the subset sum `∑_S q^|S|(1−q)^{n−|S|}`; Markov on `y^α`) |
+| B2 | `refined_count` (l. 261), `refined_leaf` (l. 270) | upper-deletion-constant §4 (6) | — | 1–2 turns (generalise `leaf_count`/`Recorded.lean` from level `⌈m^{1/8}⌉` to any `L ≥ 3`, then instantiate `⌈m^{5/32}⌉`) |
+| B3 | `graph_size_96` (l. 283) | upper-deletion-constant §4, Theorem 5 (7) | — | **8–12 turns**, split B3a–B3e below |
+| B4 | `pair_tail_78` (l. 314) | note §3 + `tail78_check.py` | — | 2 turns (vertex reduction of the affine form; error monotonicity from `m = 2^360` as in `Erdos530Gap103/Parameters.lean`; `norm_num` on rational bounds, with `Real.log_two_gt_d9`/`Real.log_two_lt_d9` and `Real.add_one_le_exp`-type bounds for `log y`, `log(A²/B)`, `log(B/A)`) |
+| B5 | `visible_gap_78_of_inputs` (l. 342) | note §3 | all | 2 turns (the 7 steps above; `short_probability` copied with `host78`) |
+
+### B3, split
+
+`graph_size_96` is Theorem 5 of `upper-deletion-constant/NOTES.md` §4. Its hypotheses are
+the conclusions of `leaf_census` at level `L`. It splits into:
+
+* **B3a** (8): `∑_{d>0} C(r_A(d), 2) ≤ |A| + 3 e(A)` for any finite `A ⊆ ℕ`, where `e(A)`
+  counts additive quadruples. This is pure combinatorics. Starter-sized, 1 turn.
+* **B3b** (9)–(10): `e(U) ≤ 40 m^{69/32}`, `∑ r_U(d)² ≤ 246 m^{69/32}`,
+  `∑ r_U^+(y)² ≤ 496 m^{69/32}`, and `∑_{x∈U\S} R_S(x) ≤ 568 m^{29/16}` for an
+  independent `S`. These use B3a, the edge count `hedges` and the quadruple count `hquads`.
+  2 turns.
+* **B3c** (11): the signed count for a seed with repeated differences. It generalises the
+  accepted `Erdos530Gap.signed_collision_le` (Sidon seeds) to `Q₀ = ∑ W(d/λM)(1 − r_S(d))`,
+  with error `18000 m^{29/16}`. 2 turns.
+* **B3d** (12): the uniform window transfer with signed multiplicities, at the `R = 100,
+  s = 48`, `r = 1/100` row (3,201 cases, least squared margin `51034/1000`). First check
+  whether the accepted `Window*` chain (`WindowEnergy.energy_add_missing_le`,
+  `WindowCertificate`) is stated for Sidon seeds only. If it is, generalise its Sidon step to
+  the window identity with `r_S`, and add the smoothing bound `∫ f² ≤ 1 + 10⁻³ λ`. The
+  allowance `r = 1/100` may need its own certificate rows. 3–4 turns.
+* **B3e**: the random selection of `B` (mean `b₀`, `E b(b−1) ≤ b₀²`, done by averaging as in
+  `Erdos530Gap103.incidence`), the contradiction with (11), and the reflection
+  `a ↦ M + 1 − a` for the right half. 1–2 turns.
+
+## Certificate: how the finite checker enters Lean (A3b)
+
+The 102/103 grid certificate is `Erdos530Gap103/GridData/C00…C12` plus `GridCheck`,
+`GridBridge` and `GridQuadratic`. It has **one charge vector per centre** (385 vectors,
+16-bit hex). The kernel evaluates `gridCheck` with `decide +kernel`, about 200 s per
+32-centre shard and 40 kernel-minutes in total.
+
+The 77/78 checker (`upper-smaller-k2/check.py`) is different. It subdivides the admissible
+peaks of each centre into blocks, and it proposes a fresh charge vector by projected gradient
+whenever the centre's vector fails a block. **Measured this turn**
+(`experiments/erdos530/upper-smaller-k2/count_vectors.py`, log `count_vectors.log`; run
+`python3 -I count_vectors.py check.py 0 1 2 5 10 20 40 60 80 100 120 150 200 250 300 350 384`
+from that folder; 17 sampled centres in 0…384) shows
+599 blocks and **706 integer products `G a`**, about **37 charge vectors per centre**. That
+is about 14,500 vectors for the full row (the note reports 14,550 blocks). Stored and
+checked like 102/103, that would be about 50 MB of Lean source and about 25 kernel-hours.
+That is not acceptable for `check.sh`.
+
+So `grid_lower` is brought into Lean by `decide +kernel` on a **verified table**, but in a
+new format. The checked statement is (3): `u^T G u + 2 Z^T u ≥ 2 A l − a^T G a` for
+`l = min_j [(G a)_j + Z_j]`. The algebra in `Erdos530Gap103/GridQuadratic.lean` is reused
+unchanged. Only the table and the boolean checker are new.
+
+* **A3b-0 (experiment, do first).** Change the generator to cut the number of distinct
+  products. Options, in order of preference:
+  1. Keep one base vector `a_i` per centre, and certify each failing block with
+     `a_i + δ` where `δ` is supported near the peak. Then `G(a_i + δ) = G a_i + G δ`, and
+     `G` is banded (half-width `qH = 120`), so a block costs `O(|supp δ| · 240)`, not a full
+     product.
+  2. Share vectors across neighbouring centres. One vector can be tried on all blocks of
+     centres `i ± c`.
+  3. Use the reflection `j ↦ 768 − j` (centres `385…768`) and the zero-profile row for far
+     peaks, which check.py already does.
+
+  **Acceptance criterion:** a certificate of total kernel time at most 60 min on one core
+  (measured with Python's integer replay times the 102/103 ratio), and the full row passing
+  with margin `> 32 + 15/1000`.
+* **A3b-1.** `gridCheck78` in Lean (`Nat`/`Int` only), with the node scores `nodeScore`
+  floored to multiples of `2^{-24}` and integer tent products as in `GridCheck.lean`. 1–2 turns.
+* **A3b-2.** `GridBridge78`: `gridCheck78 i blocks = true` gives (3) for every admissible
+  peak in each block. The interval-of-`r` bound (`e_{max(0,l)}` and full weight for
+  `h < 0`) is proved here. 2 turns.
+* **A3b-3.** The data shards (`GridData78/*.lean`, generator in
+  `experiments/erdos530/grid-certificate-78/`) and `grid_cells78`. 1 turn once A3b-0 is done.
+* **A3b-4.** `grid_lower` from A3b-2/3, with the reflection for `i > 384` and the
+  `(31 − 10⁻⁵)` mass step of `grid_lower_of_certificate`. 1 turn.
+
+The other finite inputs use `norm_num` on rationals: the constants `(1/3, 18, 183)`
+(already in `incidence`), the comparison in (2) at `m = 2^240`, `s + ε − 1 + R/m < 7`, the
+whole of B4 after reduction to `m = 2^360`, and the squared comparison
+`(31/32)² < (1 − δ − η)(77/78)²`. No `native_decide` anywhere.
+
+## Briefs the operator can open as tasks
+
+Each brief names its lemma in `Plan.lean`. Its criterion is that the lemma's exact
+statement (copied from `Plan.lean`, closed by an `example` through `import ErdosSwarm`) is
+proved in a new file imported from `ErdosSwarm.lean`, with `scripts/check.sh` passing, no
+`sorry`/`native_decide`, and nothing in `Results.lean`.
+
+1. **A1** `second_occurrence`: new file `Erdos530Gap78/Charging.lean`. It defines
+   `kernel`, `profile`, `psi`, `score`, `missingWeight` (move them from `Plan.lean` into
+   `Erdos530Gap78/Data.lean` first, unchanged).
+2. **A2** `missing_energy` for the new kernel. *Starter-friendly* if split as A2a
+   (generalise the 103 proof over a decreasing even kernel with knots on the mesh) and A2b
+   (instantiate).
+3. **A3a** `rounding`.
+4. **A3b-0** the certificate experiment above (offline, Python; no Lean). Submit the
+   generator, its log and the measured kernel-time estimate.
+5. **A3b-1 … A3b-4** after A3b-0 is accepted.
+6. **A3c** `seed_lower` after A3a and A3b.
+7. **A4** `few_outsiders_of_inputs` + `cover_7_of_inputs` (with A1–A3 as `inputs`; it can
+   start at once).
+8. **A5** `visible_gap_89_of_inputs`, with A4 as input. It can start at once.
+9. **B1** `indep_tail`, after t-74d6da052f is accepted.
+10. **B2** `refined_count` + `refined_leaf`.
+11. **B3a**, a *starter* (pure combinatorics), then **B3b**, **B3c**, **B3d**, **B3e**.
+12. **B4** `pair_tail_78`.
+13. **B5** `visible_gap_78_of_inputs`. It can start at once, with every other lemma as
+    `inputs`.
+
+The `inputs` structures (`OutsiderInputs`, `CoverInputs`, `Inputs`) let A4, A5 and B5 be
+proved before their inputs, as was done for 102/103.
