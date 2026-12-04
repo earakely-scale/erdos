@@ -111,8 +111,7 @@ theorem indep_tail {Ω U : Finset ℕ} (hU : U ⊆ Ω) (G : SimpleGraph ℕ) (p 
       y ^ (-t) * (A ^ 2 / B) ^ (G.induce (U : Set ℕ)).indepNum * (B / A) ^ U.card := by
   sorry
 
-/-- The refinement level `L = ⌈m^(5/32)⌉` of Theorem 5. -/
-def level532 (m : ℝ) : ℕ := ⌈m ^ (5 / 32 : ℝ)⌉₊
+/- The refinement level `level532` of Theorem 5 is in `Data.lean`. -/
 
 open ErdosSwarm.Erdos530Gap.Refinement in
 /-- **Brief B2.** The count (6) of Theorem 5: at most `24 m^(27/32)(1 + (5/16) log m)` in

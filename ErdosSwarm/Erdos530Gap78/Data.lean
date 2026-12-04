@@ -66,6 +66,9 @@ def missingWeight (M : ℕ) (S : Finset ℕ) : ℝ :=
   ∑ d ∈ (Icc 1 M).filter (fun d => ∀ a ∈ S, ∀ a' ∈ S, ((a : ℤ) - a').natAbs ≠ d),
     kernel (32 * (d : ℝ) / M)
 
+/-- The refinement level `L = ⌈m^(5/32)⌉` of Theorem 5. -/
+def level532 (m : ℝ) : ℕ := ⌈m ^ (5 / 32 : ℝ)⌉₊
+
 end
 
 end ErdosSwarm.Erdos530Gap78
