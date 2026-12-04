@@ -72,6 +72,13 @@ def psi (y : ℝ) : ℝ := if 0 ≤ y ∧ y ≤ 32 then profile y + profile (32 
 /-- The integer isometry `z ↦ ±z + t` (`true` is the reflection). -/
 def iso (g : Bool × ℤ) (z : ℤ) : ℤ := (if g.1 then -z else z) + g.2
 
+/-- The inverse of the integer isometry `g` (a reflection is its own inverse). -/
+def isoInv (g : Bool × ℤ) : Bool × ℤ := (g.1, if g.1 then g.2 else -g.2)
+
+/-- The points of `B` that `g` sends into `S`. -/
+def hits (S B : Finset ℕ) (g : Bool × ℤ) : Finset ℕ :=
+  open scoped Classical in B.filter fun x => ∃ a ∈ S, iso g x = (a : ℤ)
+
 /-- The kernel is nonnegative. -/
 theorem kernel_nonneg (y : ℝ) : 0 ≤ kernel y :=
   add_nonneg (mul_nonneg (by norm_num) (le_max_left _ _))
