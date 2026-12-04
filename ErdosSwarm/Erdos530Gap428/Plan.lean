@@ -1,12 +1,12 @@
 import ErdosSwarm.Erdos530Gap.Assembly
-import ErdosSwarm.Erdos530Gap428.Data
+import ErdosSwarm.Erdos530Gap428.Coin
 import Batteries.Tactic.OpenPrivate
 
 /-!
 # Proof plan for the 427/428 upper bound in Erdős #530
 
-The eight numbered lemmas are the outstanding proof tasks. Their files live in
-`ErdosSwarm/Erdos530Gap428/` and share the definitions in `Data.lean`.
+The eight inputs share the definitions in `ErdosSwarm/Erdos530Gap428/Data.lean`.
+`Coin.lean` proves the first input. The remaining numbered declarations are proof tasks.
 `visible_gap_428_of_inputs` proves their implication for the real-set function ℓ.
 
 Sections 1–4 of `experiments/erdos530/upper-smaller-k/NOTES.md` supply the row and
@@ -36,7 +36,7 @@ module import replaces the matching declaration here. Once all eight are present
 the composition below belongs in `Assembly.lean` and the final theorem in `Main.lean`.
 
 The library root excludes the plan. Building it explicitly checks the interfaces and
-the conditional proof. The unconditional theorem still uses the eight planned inputs.
+the conditional proof.
 -/
 
 namespace ErdosSwarm.Erdos530Gap428
@@ -46,15 +46,6 @@ open Finset MeasureTheory ErdosSwarm.Erdos530Gap
 noncomputable section
 
 set_option exponentiation.threshold 1024
-
-/-- 1. `Coin.lean`. For a fixed cut, sum the two coin outcomes for one
-ordered pair. Opposite orientations prescribe an unordered sum. Count its
-distinct members on the restricted side, including coincident summands. -/
-theorem fair_coin_pair (S : Finset ℕ) (hsid : IsSidon (S : Set ℕ))
-    (left : ℕ → Bool) {x y : ℕ} (hxy : x ≠ y) :
-    (shifts S left true x ∩ shifts S left true y).card +
-      (shifts S left false x ∩ shifts S left false y).card ≤ 2 := by
-  sorry
 
 /-- 2. `SignedCount.lean`. Equation (1) for the whole exceptional set.
 Sum the pair lemma on missing signed differences, and average over cuts.
