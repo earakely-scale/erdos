@@ -146,11 +146,8 @@ theorem erdos_627_variants_theta : type_of% @Erdos627.erdos_627.variants.theta :
 theorem erdos_627_variants_lower : type_of% @Erdos627.erdos_627.variants.lower :=
   ErdosSwarm.Erdos627.lower
 
-theorem erdos_627_variants_upper : type_of% @Erdos627.erdos_627.variants.upper := by
-  intro ε hε
-  filter_upwards [ErdosSwarm.Erdos627.exists_t_m_sharp ε hε] with n hn
-  refine ErdosSwarm.Erdos627.maxChromaticCliqueRatio_le_of_parameters (by positivity) ?_
-  simpa only [mul_right_comm (4 + ε)] using hn
+theorem erdos_627_variants_upper : type_of% @Erdos627.erdos_627.variants.upper :=
+  ErdosSwarm.Erdos627.upper
 
 /-- If the normalized maximum chromatic-to-clique ratio converges, its limit lies in `[1/4, 4]`. -/
 theorem erdos_627_variants_limit_bounds : type_of% @Erdos627.erdos_627.variants.limit_bounds :=

@@ -97,4 +97,11 @@ theorem exists_t_m_sharp (ε : ℝ) (hε : 0 < ε) :
   obtain ⟨t, ht, hbound⟩ := hn k hk
   exact ⟨t, _, ht, le_rfl, by simpa only [add_assoc, add_halves] using hbound⟩
 
+/-- The sharp colouring parameters give an eventual upper coefficient of `4 + ε`. -/
+theorem upper : type_of% @_root_.Erdos627.erdos_627.variants.upper := by
+  intro ε hε
+  filter_upwards [exists_t_m_sharp ε hε] with n hn
+  refine maxChromaticCliqueRatio_le_of_parameters (by positivity) ?_
+  simpa only [mul_right_comm (4 + ε)] using hn
+
 end ErdosSwarm.Erdos627
