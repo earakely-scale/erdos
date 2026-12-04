@@ -1,12 +1,14 @@
 import ErdosSwarm.Erdos530Gap.Assembly
 import ErdosSwarm.Erdos530Gap428.Coin
+import ErdosSwarm.Erdos530Gap428.GridConvolution
 import Batteries.Tactic.OpenPrivate
 
 /-!
 # Proof plan for the 427/428 upper bound in Erdős #530
 
 The eight inputs share the definitions in `ErdosSwarm/Erdos530Gap428/Data.lean`.
-`Coin.lean` proves the first input. The remaining numbered declarations are proof tasks.
+`Coin.lean` proves the first input and `GridConvolution.lean` the sixth. The remaining
+numbered declarations are proof tasks.
 `visible_gap_428_of_inputs` proves their implication for the real-set function ℓ.
 
 Sections 1–4 of `experiments/erdos530/upper-smaller-k/NOTES.md` supply the row and
@@ -88,18 +90,6 @@ theorem interpolate_grid {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 135) :
       ∀ (a : Node → ℤ) (c : ℚ), (∀ j, c ≤ ordinate i j + gridPotential a j) →
         ∀ y ∈ Set.Icc (0 : ℝ) 135, y ≠ t →
           (c : ℝ) ≤ (s : ℝ) * localScore t y + potential a (shifted t i y) := by
-  sorry
-
-/-- 6. `GridConvolution.lean`. An exact evaluator for the matrix product.
-Prove the tent identity by splitting k into k ≤ j and j < k. The width-one
-tent contributes only its diagonal. Computing all prefixes once leaves
-a constant number of integer operations per tent and node. The step
-hypothesis lets a checker supply prefix arrays and verify adjacent entries. -/
-theorem grid_convolution (a : Node → ℤ) (P H : PrefixIndex → ℤ)
-    (hzero : P 0 = 0 ∧ H 0 = 0)
-    (hstep : ∀ k : Node, P k.succ = P k.castSucc + a k ∧
-      H k.succ = H k.castSucc + (k.val : ℤ) * a k) (j : Node) :
-    prefixPotential P H j = gridPotential a j := by
   sorry
 
 /-- 7. `RowCertificate.lean`. Equation (6), entirely in ℚ. Generate integer
