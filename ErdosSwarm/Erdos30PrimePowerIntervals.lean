@@ -1,25 +1,70 @@
+import ErdosSwarm.Erdos30PsiBounds
 import ErdosSwarm.Erdos30SingerIntervals
+import ErdosSwarm.Erdos30Stirling
 
 /-!
-# Erdős #30: a prime-power interval of ratio `r` gives the lower coefficient `√r`
+# Prime powers in relative intervals and the Sidon lower bound for Erdős #30
 
-For one fixed `r > 0`, assume that every sufficiently large real `x` has a prime
-power `q` with `r * x ≤ q ≤ x`.
+For each fixed `0 < r < 5/6`, Chebyshev's bounds give `ψ (r * x) < ψ x` for all sufficiently
+large real `x`. A positive von Mangoldt summand then gives a prime power in `(r * x, x]`.
 
-Under it, the finite Singer alternative `q + 1 ≤ h N ∨ N ≤ q * h N`, applied at
-`x = √N / √r`, gives `√r * √N ≤ h N` for all large `N`, with no additive error, and hence
-`√r ≤ liminf h(N) / √N`. If the interval hypothesis holds for every `0 < r < R`
+For any fixed `r > 0` with a prime power in `[r * x, x]` for every sufficiently large `x`,
+the finite Singer alternative
+`q + 1 ≤ h N ∨ N ≤ q * h N`, applied at `x = √N / √r`, gives `√r * √N ≤ h N` for all
+large `N`, and hence `√r ≤ liminf h(N) / √N`. If the interval hypothesis holds for every `0 < r < R`
 with `R > 0`, taking the limit from the left gives the lower bound `√R`.
 -/
 
 namespace ErdosSwarm.Erdos30
 
-open Filter
+open Chebyshev Filter
+
+open ArithmeticFunction Finset in
+/-- A strict increase of Chebyshev's `ψ` gives a prime power in `(a, b]`. -/
+theorem exists_isPrimePow_of_psi_lt {a b : ℝ} (hab : ψ a < ψ b) :
+    ∃ q : ℕ, IsPrimePow q ∧ a < (q : ℝ) ∧ (q : ℝ) ≤ b := by
+  have hfloor := Nat.floor_mono (psi_mono.reflect_lt hab).le
+  unfold psi at hab
+  rw [← sum_Ioc_consecutive (fun n : ℕ => Λ n) (Nat.zero_le _) hfloor,
+    lt_add_iff_pos_right] at hab
+  obtain ⟨q, hq, hΛ⟩ := (sum_pos_iff_of_nonneg fun _ _ => vonMangoldt_nonneg).mp hab
+  obtain ⟨hlo, hhi⟩ := mem_Ioc.mp hq
+  have hpow := vonMangoldt_pos_iff.mp hΛ
+  exact ⟨q, hpow, Nat.lt_of_floor_lt hlo, (Nat.le_floor_iff' hpow.pos.ne').mp hhi⟩
+
+/-- Eventual bounds `L*x ≤ ψ x ≤ U*x` give prime powers in `[r*x, x]` when `r*U < L`. -/
+theorem eventually_exists_isPrimePow_of_psi_bounds {L U r : ℝ} (hr : 0 < r) (hrU : r * U < L)
+    (hL : ∀ᶠ x : ℝ in atTop, L * x ≤ ψ x) (hU : ∀ᶠ x : ℝ in atTop, ψ x ≤ U * x) :
+    ∀ᶠ x : ℝ in atTop, ∃ q : ℕ, IsPrimePow q ∧ r * x ≤ (q : ℝ) ∧ (q : ℝ) ≤ x := by
+  have hrx : Tendsto (fun x : ℝ => r * x) atTop atTop := tendsto_id.const_mul_atTop hr
+  filter_upwards [hL, hrx.eventually hU, eventually_gt_atTop 0] with x hLx hUx hx
+  have hlt : ψ (r * x) < ψ x := calc
+    ψ (r * x) ≤ U * (r * x) := hUx
+    _ = (r * U) * x := by ac_rfl
+    _ < L * x := mul_lt_mul_of_pos_right hrU hx
+    _ ≤ ψ x := hLx
+  obtain ⟨q, hq, hlo, hhi⟩ := exists_isPrimePow_of_psi_lt hlt
+  exact ⟨q, hq, hlo.le, hhi⟩
+
+/-- For each fixed `0 < r < 5/6`, every sufficiently large real `x` has a prime power in
+`[r*x, x]`. The ratio `5/6` is the quotient of Chebyshev's lower and upper slopes. -/
+theorem eventually_exists_isPrimePow_mul_le {r : ℝ} (hr : 0 < r) (hr' : r < 5 / 6) :
+    ∀ᶠ x : ℝ in atTop, ∃ q : ℕ, IsPrimePow q ∧ r * x ≤ (q : ℝ) ∧ (q : ℝ) ≤ x := by
+  let C := 14 * Real.log 2 + 9 * Real.log 3 + 5 * Real.log 5
+  have hC : 0 < C := chebyshev_const_pos
+  have hgap : r * (C / 25) < C / 30 := calc
+    r * (C / 25) < (5 / 6) * (C / 25) := mul_lt_mul_of_pos_right hr' (by positivity)
+    _ = C / 30 := by ring
+  obtain ⟨U, hU, hrU⟩ := exists_between ((lt_div_iff₀' hr).mpr hgap)
+  obtain ⟨L, hrL, hL⟩ := exists_between ((lt_div_iff₀' hr).mp hrU)
+  exact eventually_exists_isPrimePow_of_psi_bounds hr hrL
+    (eventually_mul_le_psi tendsto_chebyshevLogRatio_div hL)
+    (eventually_psi_le_mul tendsto_chebyshevLogRatio_div hU)
 
 local notation "h" => _root_.Erdos30.h
 
 /-- **Conditional.** Assume that for one fixed `r > 0` every sufficiently large real `x`
-has a prime power in `[r * x, x]` (an assumption, not proved here). Then
+has a prime power in `[r * x, x]`. Then
 `√r * √N ≤ h N` for all sufficiently large `N`. -/
 theorem eventually_sqrt_mul_sqrt_le_h_of_primePow_intervals (r : ℝ) (hr : 0 < r)
     (hpp : ∀ᶠ x : ℝ in atTop, ∃ q : ℕ, IsPrimePow q ∧ r * x ≤ (q : ℝ) ∧ (q : ℝ) ≤ x) :
