@@ -1,0 +1,23 @@
+Part A: kernel (1) exact checks passed (W(0)=2929/700, unit integral, mesh sum, PSD tent decomposition)
+W(0) = 2929/700 = 4.184285714
+s+eps-1 = 29989/5000 = 5.9978; slack to 2999/500: 2.000e-04 (R/m <= 100*2^-240)
+R=32: set-aside/m = 1.694e-05 < eps*tau = 2.500e-05: True
+R=32: outsider fraction (s+eps)tau = 0.21868 <= b* = 1/3: True
+R=32: record mass loss 32*A0*R*m^(-1/8) = 4.768e-06 <= 1e-5: True
+R=32: error (3) = 0.0014605 < 1/250: True
+R=32: discarded incidences / m^(15/8) <= 181.8000 < D0 = 183: True
+R=100: set-aside/m = 5.252e-06 < eps*tau = 8.000e-06: True
+R=100: outsider fraction (s+eps)tau = 0.06998 <= b* = 1/10: True
+R=100: record mass loss 32*A0*R*m^(-1/8) = 5.960e-06 <= 1e-5: True
+R=100: error (3) = 0.0038190 < 1/250: True
+R=100: discarded incidences / m^(15/8) <= 48.4800 < D0 = 49: True
+b_inf = 5997/32000; polynomial *3040000: 575712 q^2 + -3609715 q + 2945000
+q* = 0.964096651616; 31/(32 sqrt q*) = 0.9866234380
+H_0 on bracket <= 0.9641098051 < kappa = 0.96875: True
+q = (kappa/gamma)^2 = 0.964085781708; gamma > limiting coefficient: True; gamma < 74/75: True
+N0 = ceil(q 2^512) gives M = floor(N0/q) = 2^512: True; N0 <= 2^512: True
+O3 = 0.218656385, a = 1.1874063852 < 1.187406386: True; O3 < beta: True
+lambda* = (a-1)/95 = 1.972699e-03 in (4e-6, 1e-2): True
+kernel height ratio vs K=7 kernel is taken from check.py's cost routine (not re-derived here)
+corner x=0.998027301 u=1.187406385: D = 1.409473e-09 > 1.4094e-9: True
+corner x=1.000000012 u=1.000380000: D = 1.393549e-06 > 1.4094e-9: True

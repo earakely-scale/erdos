@@ -1,0 +1,10 @@
+R=100 l=12: all 13 i certified exactly: True; min excess 0.123927 at i=0 [1s]
+R=100 l=13: all 14 i certified exactly: True; min excess 0.108192 at i=0 [3s]
+R=100 l=100: all 101 i certified exactly: True; min excess 0.107507 at i=100 [9s]
+R=100 l=200: all 201 i certified exactly: True; min excess 0.126047 at i=1 [20s]
+R=100 l=201: all 202 i certified exactly: True; min excess 0.077691 at i=8 [28s]
+R=100 l=1536: all 1537 i certified exactly: True; min excess 0.077690 at i=8 [102s]
+R=100 l=1537: all 1538 i certified exactly: True; min excess 0.088228 at i=8 [177s]
+R=100 l=1600: all 1601 i certified exactly: True; min excess 0.027410 at i=1585 [252s]
+ALL-I R=100: 8 overlaps; smallest certified excess 0.027410 at (i,l)=(1585, 1600); > 1/250: True
+exit 0

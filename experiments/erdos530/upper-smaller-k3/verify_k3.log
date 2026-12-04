@@ -1,0 +1,72 @@
+Part A: kernel (1) exact checks passed (W(0)=2929/700, unit integral, mesh sum, PSD tent decomposition)
+W(0) = 2929/700 = 4.184285714
+s+eps-1 = 29989/5000 = 5.9978; slack to 2999/500: 2.000e-04 (R/m <= 100*2^-240)
+R=32: set-aside/m = 1.694e-05 < eps*tau = 2.500e-05: True
+R=32: outsider fraction (s+eps)tau = 0.21868 <= b* = 1/3: True
+R=32: record mass loss 32*A0*R*m^(-1/8) = 4.768e-06 <= 1e-5: True
+R=32: error (3) = 0.0014605 < 1/250: True
+R=100: set-aside/m = 5.252e-06 < eps*tau = 8.000e-06: True
+R=100: outsider fraction (s+eps)tau = 0.06998 <= b* = 1/10: True
+R=100: record mass loss 32*A0*R*m^(-1/8) = 5.960e-06 <= 1e-5: True
+R=100: error (3) = 0.0038190 < 1/250: True
+b_inf = 5997/32000; polynomial *3040000: 575712 q^2 + -3609715 q + 2945000
+q* = 0.964096651616; 31/(32 sqrt q*) = 0.9866234380
+H_0 on bracket <= 0.9641098051 < kappa = 0.96875: True
+q = (kappa/gamma)^2 = 0.964085781708; gamma > limiting coefficient: True; gamma < 74/75: True
+N0 = ceil(q 2^512) gives M = floor(N0/q) = 2^512: True; N0 <= 2^512: True
+O3 = 0.218656385, a = 1.1874063852 < 1.187406386: True; O3 < beta: True
+lambda* = (a-1)/95 = 1.972699e-03 in (4e-6, 1e-2): True
+kernel height ratio vs K=7 kernel is taken from check.py's cost routine (not re-derived here)
+corner x=0.998027301 u=1.187406385: D = 1.409473e-09 > 1.4094e-9: True
+corner x=1.000000012 u=1.000380000: D = 1.393549e-06 > 1.4094e-9: True
+  R=32: pair 0/3845 (i,l)=(0,0)
+  R=32: pair 100/3845 (i,l)=(9,13)
+  R=32: pair 200/3845 (i,l)=(10,19)
+  R=32: pair 300/3845 (i,l)=(0,24)
+  R=32: pair 400/3845 (i,l)=(16,32)
+  R=32: pair 500/3845 (i,l)=(41,42)
+  R=32: pair 600/3845 (i,l)=(13,53)
+  R=32: pair 700/3845 (i,l)=(9,65)
+  R=32: pair 800/3845 (i,l)=(1,80)
+  R=32: pair 900/3845 (i,l)=(1,96)
+  R=32: pair 1000/3845 (i,l)=(81,110)
+  R=32: pair 1100/3845 (i,l)=(103,125)
+  R=32: pair 1200/3845 (i,l)=(105,142)
+  R=32: pair 1300/3845 (i,l)=(15,157)
+  R=32: pair 1400/3845 (i,l)=(145,170)
+  R=32: pair 1500/3845 (i,l)=(130,186)
+  R=32: pair 1600/3845 (i,l)=(1,200)
+  R=32: pair 1700/3845 (i,l)=(79,211)
+  R=32: pair 1800/3845 (i,l)=(222,226)
+  R=32: pair 1900/3845 (i,l)=(122,242)
+  R=32: pair 2000/3845 (i,l)=(256,257)
+  R=32: pair 2100/3845 (i,l)=(10,273)
+  R=32: pair 2200/3845 (i,l)=(218,288)
+  R=32: pair 2300/3845 (i,l)=(1,304)
+  R=32: pair 2400/3845 (i,l)=(13,318)
+  R=32: pair 2500/3845 (i,l)=(117,332)
+  R=32: pair 2600/3845 (i,l)=(292,343)
+  R=32: pair 2700/3845 (i,l)=(305,358)
+  R=32: pair 2800/3845 (i,l)=(324,370)
+  R=32: pair 2900/3845 (i,l)=(115,386)
+  R=32: pair 3000/3845 (i,l)=(346,401)
+  R=32: pair 3100/3845 (i,l)=(268,417)
+  R=32: pair 3200/3845 (i,l)=(10,433)
+  R=32: pair 3300/3845 (i,l)=(352,448)
+  R=32: pair 3400/3845 (i,l)=(316,461)
+  R=32: pair 3500/3845 (i,l)=(332,477)
+  R=32: pair 3600/3845 (i,l)=(282,490)
+  R=32: pair 3700/3845 (i,l)=(178,503)
+  R=32: pair 3800/3845 (i,l)=(208,512)
+Part B R=32: 3845 pairs checked exactly in 137s; smallest certified excess bound-R = 0.029174 at (i,l)=(511, 512); needed > 1/250 = 0.004: True
+  R=100: pair 0/828 (i,l)=(0,0)
+  R=100: pair 100/828 (i,l)=(16,16)
+  R=100: pair 200/828 (i,l)=(19,39)
+  R=100: pair 300/828 (i,l)=(0,76)
+  R=100: pair 400/828 (i,l)=(85,153)
+  R=100: pair 500/828 (i,l)=(241,328)
+  R=100: pair 600/828 (i,l)=(195,999)
+  R=100: pair 700/828 (i,l)=(1440,1568)
+  R=100: pair 800/828 (i,l)=(1000,1600)
+Part B R=100: 828 pairs checked exactly in 134s; smallest certified excess bound-R = 0.028218 at (i,l)=(1525, 1600); needed > 1/250 = 0.004: True
+exit 0
