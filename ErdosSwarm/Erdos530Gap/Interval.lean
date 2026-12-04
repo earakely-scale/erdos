@@ -43,14 +43,14 @@ private lemma le_one_add_choose_two (n : ℕ) : n ≤ 1 + n.choose 2 := by
   | zero => simp
   | succ n => simp [Nat.choose_succ_succ, Nat.add_left_comm]
 
--- A progression with midpoint b is specified by its left endpoint.
-private def progressionStarts (J : Finset ℕ) (b : ℕ) : Finset ℕ :=
+/-- The left endpoints of three-term progressions in `J` with a given midpoint `b ∈ J`. -/
+def progressionStarts (J : Finset ℕ) (b : ℕ) : Finset ℕ :=
   J.filter fun a => a < b ∧ 2 * b - a ∈ J
 
 /-- At a fixed midpoint, any two different progressions produce a quadruple.
 The common sum of its outer and inner pairs recovers the midpoint. -/
-private lemma card_progressions_le (J : Finset ℕ) :
-    (J.sigma (progressionStarts J)).card ≤ J.card + (additiveQuadruples J).card := by
+theorem sum_choose_two_progressionStarts_le (J : Finset ℕ) :
+    ∑ b ∈ J, (progressionStarts J b).card.choose 2 ≤ (additiveQuadruples J).card := by
   have hmem {b a c : ℕ} :
       (⟨b, a, c⟩ : Σ _ : ℕ, ℕ × ℕ) ∈ J.sigma (fun m => increasingPairs (progressionStarts J m)) ↔
       b ∈ J ∧ (a ∈ J ∧ a < b ∧ 2 * b - a ∈ J) ∧ (c ∈ J ∧ c < b ∧ 2 * b - c ∈ J) ∧ a < c := by
@@ -69,18 +69,20 @@ private lemma card_progressions_le (J : Finset ℕ) :
       have : b = b' := by omega
       subst b'
       rfl
-  rw [card_sigma] at hquad ⊢
-  simp only [card_increasingPairs] at hquad
+  simpa only [card_sigma, card_increasingPairs] using hquad
+
+private lemma card_progressions_le (J : Finset ℕ) :
+    (J.sigma (progressionStarts J)).card ≤ J.card + (additiveQuadruples J).card := by
+  rw [card_sigma]
+  have hquad := sum_choose_two_progressionStarts_le J
   calc
     _ ≤ ∑ b ∈ J, (1 + (progressionStarts J b).card.choose 2) :=
       sum_le_sum fun b _ => le_one_add_choose_two _
     _ ≤ _ := by simp only [sum_add_distrib, sum_const, smul_eq_mul, mul_one]; omega
 
-/-- The number of comparisons of two representations of a positive difference is at most
-`|J| + 3e`, where `e` counts sorted additive quadruples. The bound holds for any cutoff. -/
-theorem sum_choose_two_differenceStarts_le (J : Finset ℕ) (D : ℕ) :
+private lemma sum_choose_two_differenceStarts_le_progressions_add (J : Finset ℕ) (D : ℕ) :
     ∑ d ∈ Icc 1 D, (differenceStarts J d).card.choose 2 ≤
-      J.card + 3 * (additiveQuadruples J).card := by
+      (J.sigma (progressionStarts J)).card + 2 * (additiveQuadruples J).card := by
   let C := (Icc 1 D).sigma fun d => increasingPairs (differenceStarts J d)
   have hC {d x y : ℕ} : (⟨d, x, y⟩ : Σ _ : ℕ, ℕ × ℕ) ∈ C ↔
       (1 ≤ d ∧ d ≤ D) ∧ (x ∈ J ∧ x + d ∈ J) ∧ (y ∈ J ∧ y + d ∈ J) ∧ x < y := by
@@ -134,6 +136,14 @@ theorem sum_choose_two_differenceStarts_le (J : Finset ℕ) (D : ℕ) :
   have hsplit' := card_filter_add_card_filter_not (s := F) apart
   have hcard : C.card = ∑ d ∈ Icc 1 D, (differenceStarts J d).card.choose 2 := by
     simp [C, card_sigma]
+  omega
+
+/-- The number of comparisons of two representations of a positive difference is at most
+`|J| + 3e`, where `e` counts sorted additive quadruples. The bound holds for any cutoff. -/
+theorem sum_choose_two_differenceStarts_le (J : Finset ℕ) (D : ℕ) :
+    ∑ d ∈ Icc 1 D, (differenceStarts J d).card.choose 2 ≤
+      J.card + 3 * (additiveQuadruples J).card := by
+  have := sum_choose_two_differenceStarts_le_progressions_add J D
   have := card_progressions_le J
   omega
 
@@ -142,10 +152,18 @@ up to `u`. Restricting to one window width suffices. -/
 def differenceExcess (J : Finset ℕ) (u : ℕ) : ℕ :=
   ∑ d ∈ Icc 1 u, ((differenceStarts J d).card - 1)
 
+/-- Each excess representation costs one three-term progression or one of the two
+comparisons of differences in a sorted additive quadruple. -/
+theorem differenceExcess_le_progressions_add (J : Finset ℕ) (u : ℕ) :
+    differenceExcess J u ≤ (J.sigma (progressionStarts J)).card + 2 * (additiveQuadruples J).card := by
+  refine le_trans (sum_le_sum fun d _ => ?_) (sum_choose_two_differenceStarts_le_progressions_add J u)
+  have := le_one_add_choose_two (differenceStarts J d).card
+  omega
+
 theorem differenceExcess_le (J : Finset ℕ) (u : ℕ) :
     differenceExcess J u ≤ J.card + 3 * (additiveQuadruples J).card := by
-  refine le_trans (sum_le_sum fun d _ => ?_) (sum_choose_two_differenceStarts_le J u)
-  have := le_one_add_choose_two (differenceStarts J d).card
+  have := differenceExcess_le_progressions_add J u
+  have := card_progressions_le J
   omega
 
 /-- Sum a nonnegative weight over an injective family of positive differences. -/
