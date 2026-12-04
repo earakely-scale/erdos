@@ -26,7 +26,7 @@ namespace ErdosSwarm.Erdos20
 
 /-- Positive `ncard` for the family and each member lets us represent the family by a finset
 of finsets, preserving membership and cardinality. -/
-private theorem exists_finset_family {α : Type} {F : Set (Set α)} {n : ℕ}
+theorem exists_finset_family {α : Type} {F : Set (Set α)} {n : ℕ}
     (hn : 0 < n) (hF : 0 < F.ncard) (hu : ∀ A ∈ F, A.ncard = n) :
     ∃ T : Finset (Finset α), T.card = F.ncard ∧ ∀ A : Finset α, A ∈ T ↔ (A : Set α) ∈ F := by
   let P := ((↑) : Finset α → Set α) ⁻¹' F

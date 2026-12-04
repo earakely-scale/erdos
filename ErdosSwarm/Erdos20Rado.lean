@@ -1,4 +1,4 @@
-import FormalConjectures.ErdosProblems.«20»
+import ErdosSwarm.Erdos20
 
 /-!
 # The Erdős–Rado sunflower lemma
@@ -6,10 +6,9 @@ import FormalConjectures.ErdosProblems.«20»
 `exists_sunflower_of_pow_mul_factorial_lt` is the classical bound of Erdős and Rado: a family of
 more than `k ^ n * n!` sets of size `n` contains `k + 1` members whose pairwise intersections
 are all equal. The proof is the textbook induction on `n` through a largest pairwise disjoint
-subfamily. It is the finite input for the solved Formal Conjectures variant
-`Erdos20.erdos_20.variants.erdos_rado_bound`, and its conclusion has the shape of the hypothesis of
-`ErdosSwarm.Erdos20.erdos_20_of_finite_bound`. It is not the open problem #20, which asks for a
-bound `c_k ^ n`.
+subfamily. `f_le_pow_mul_factorial_add_one` transfers it to the Formal Conjectures threshold
+`Erdos20.f`, which is the solved variant `Erdos20.erdos_20.variants.erdos_rado_bound`. Neither is
+the open problem #20, which asks for a bound `c_k ^ n`.
 -/
 
 namespace ErdosSwarm.Erdos20
@@ -63,7 +62,8 @@ theorem exists_sunflower_of_pow_mul_factorial_lt {α : Type*} [DecidableEq α] (
         · by_contra hcon
           push Not at hcon
           have hins : insert A D ∈
-              F.powerset.filter fun D : Finset (Finset α) => (D : Set (Finset α)).PairwiseDisjoint id := by
+              F.powerset.filter fun D : Finset (Finset α) =>
+                (D : Set (Finset α)).PairwiseDisjoint id := by
             rw [mem_filter, mem_powerset]
             refine ⟨insert_subset hA hDF, ?_⟩
             rw [coe_insert]
@@ -127,5 +127,26 @@ theorem exists_sunflower_of_pow_mul_factorial_lt {α : Type*} [DecidableEq α] (
         obtain ⟨A', hA', rfl⟩ := mem_image.mp hA
         obtain ⟨B', hB', rfl⟩ := mem_image.mp hB
         rw [← insert_inter_distrib, hK' A' hA' B' hB' fun h => hne (by rw [h])]
+
+/-- The Erdős–Rado bound for the Formal Conjectures threshold: `f n k ≤ (k - 1) ^ n * n! + 1`. -/
+theorem f_le_pow_mul_factorial_add_one :
+    type_of% @_root_.Erdos20.erdos_20.variants.erdos_rado_bound := by
+  classical
+  intro n k hn hk
+  apply Nat.sInf_le
+  intro α F ⟨hu, hF⟩
+  obtain ⟨T, hcard, hmem⟩ :=
+    exists_finset_family hn (Nat.lt_of_lt_of_le (Nat.succ_pos _) hF) hu
+  have hTu (A : Finset α) (hA : A ∈ T) : A.card = n := by
+    simpa only [Set.ncard_coe_finset] using hu _ ((hmem A).mp hA)
+  obtain ⟨G, hGT, hG, K, hK⟩ :=
+    exists_sunflower_of_pow_mul_factorial_lt (k - 1) n T hTu (by rw [hcard]; exact hF)
+  refine ⟨((↑) : Finset α → Set α) '' (G : Set (Finset α)), ?_, ?_, (K : Set α), ?_⟩
+  · rintro _ ⟨A, hA, rfl⟩
+    exact (hmem A).mp (hGT hA)
+  · rw [Set.ncard_image_of_injective _ Finset.coe_injective, Set.ncard_coe_finset, hG]
+    omega
+  · rintro _ ⟨A, hA, rfl⟩ _ ⟨B, hB, rfl⟩ hne
+    rw [← Finset.coe_inter, hK A hA B hB (fun heq => hne (congrArg _ heq))]
 
 end ErdosSwarm.Erdos20

@@ -29,6 +29,7 @@ import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
 import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
+import ErdosSwarm.Erdos20Rado
 
 /-!
 # Results
@@ -208,5 +209,9 @@ theorem erdos_91_variants_three : type_of% @Erdos91.erdos_91.variants.three :=
 /-- Every optimal three-point set is similar to the reference unit equilateral triangle. -/
 theorem erdos_91_test_equiTriangle_unique_optimal : type_of% @Erdos91.erdos_91.test.equiTriangle_unique_optimal :=
   ErdosSwarm.Erdos91.equiTriangle_unique_optimal
+
+/-- The Erdős–Rado sunflower bound `f n k ≤ (k - 1) ^ n * n! + 1`, a solved variant of Erdős #20. -/
+theorem erdos_20_variants_erdos_rado_bound : type_of% @Erdos20.erdos_20.variants.erdos_rado_bound :=
+  ErdosSwarm.Erdos20.f_le_pow_mul_factorial_add_one
 
 end ErdosSwarm.Results
