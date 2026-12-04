@@ -24,6 +24,7 @@ import ErdosSwarm.Erdos627Lower
 import ErdosSwarm.Erdos627Parameters
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos588
+import ErdosSwarm.Erdos588Cubic
 import ErdosSwarm.Erdos69Irrationality
 import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
@@ -185,6 +186,11 @@ theorem erdos_588_variants_trivial_upper : type_of% @Erdos588.erdos_588.variants
   rintro _ ⟨S, rfl, hS, -, rfl⟩
   rw [Nat.le_div_iff_mul_le hpos]
   exact ErdosSwarm.Erdos588.ncard_linesWithPointsFor_mul_le k hS
+
+/-- `f₃(n)` is not `o(n²)`, so Erdős #588 needs `k ≥ 4`: the `6k + 1` integer points of
+`y = x³` with `|x| ≤ 3k` have no four on a line and span at least `k²` three-point lines. -/
+theorem erdos_588_variants_three_not_isLittleO : type_of% @Erdos588.erdos_588.variants.three_not_isLittleO :=
+  ErdosSwarm.Erdos588.not_isLittleO_numLinesWithPointsMax_three
 
 /-- Irrationality of the binary series of distinct prime-factor counts. -/
 theorem erdos_69_main : type_of% @Erdos69.erdos_69 :=

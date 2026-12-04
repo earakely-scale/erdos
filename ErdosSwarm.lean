@@ -124,6 +124,7 @@ import ErdosSwarm.Erdos530Gap428.GridConvolution
 import ErdosSwarm.Erdos530Gap428.WindowEnergy
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Uniform
+import ErdosSwarm.Erdos588Cubic
 import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos69
 import ErdosSwarm.Erdos69AffineAverage
