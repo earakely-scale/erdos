@@ -1,0 +1,3 @@
+selftest: fast exact evaluation agrees with the direct one on 4 random cases
+selftest: at R=32, node 12 the direct evaluation of the real witness gives the same l and margin, as exact fractions
+selftest: negative controls at R=32, node 12: proposer charges 0.005725 > 0; uniform charges -21.748, zero charges -32.505, charges scaled by 1.1 -3.647, all rejected
