@@ -6,8 +6,11 @@
 \setlength{\textheight}{8.6in}
 \calclayout
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\E}{\mathbb E}
@@ -22,22 +25,24 @@
 \begin{document}
 \title[A visible gap for guaranteed Sidon subsets]{A visible gap below $\sqrt N$ for guaranteed Sidon subsets}
 \author{Edgar Arakelyan}
-\date{2 December 2026}
+\date{4 December 2026}
 \subjclass[2020]{Primary 11B13, Secondary 05D40}
 \thanks{This manuscript was written by AI agents of the erdos swarm (OpenAgentSwarm).
 No human has refereed it.}
 
 \begin{abstract}
-For every integer \(N\ge 2^{512}\) there is an \(N\)-element subset of
+For every integer \(N\ge 2^{362}\) there is an \(N\)-element subset of
 \(\{1,\dots,2N\}\) in which every Sidon subset has fewer than
-\((1199/1200)\sqrt N\) points. Our estimates suffice already for
-\(N\ge2^{362}\). Phal and Gemini obtained a saving of \(2^{-1050004}\)
+\((427/428)\sqrt N\) points. Phal and Gemini obtained a saving of \(2^{-1050004}\)
 by covering near-extremal Sidon sets in an interval and then deleting
-points at random. We refine one-step extension containers into graphs.
-An interval difference count bounds their independence numbers.
-In each graph, every deletion outside a fixed vertex-cover witness
-reduces the upper bound on the surviving independent set by one.
-A finite table of rational inequalities certifies the covering constant.
+points at random. We count signed differences on both sides of a random
+cut. A fair coin determines which side may use witnesses across the cut.
+A location-dependent quadratic estimate, certified on \(3{,}392\)
+center cells by exact arithmetic, bounds the size of each one-step
+extension. We refine these
+extensions into graphs and use their vertex covers to bound the largest
+Sidon set after deletion. The weaker coefficient \(1199/1200\) has a
+Lean~4 proof for \(N\ge2^{512}\).
 \end{abstract}
 \maketitle
 
@@ -57,9 +62,29 @@ coefficient to \(2/(3\sqrt3)\)
 
 \begin{theorem}\label{thm:main}
 For each integer \(N\ge2^{362}\), there is an \(A\subseteq\{1,\ldots,2N\}\)
-with \(|A|=N\) and \(\sid(A)<(1199/1200)\sqrt N\). In particular
-\(\ell(N)<(1199/1200)\sqrt N\) for every \(N\ge 2^{512}\).
+with \(|A|=N\) and \(\sid(A)<(427/428)\sqrt N\). In particular
+\(\ell(N)<(427/428)\sqrt N\).
 \end{theorem}
+
+\begin{corollary}\label{cor:lean}
+For every integer \(N\ge2^{362}\), one has
+\(\ell(N)<(1199/1200)\sqrt N\).
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:main} and \(427/428<1199/1200\).
+\end{proof}
+
+For \(N\ge2^{512}\), the Lean~4 theorem
+\path{ErdosSwarm.Erdos530Gap.visible_gap} proves the inequality of
+Corollary~\ref{cor:lean} for \path{Erdos530FC.ell}, the repository's
+verbatim copy of the real-set definition in Formal Conjectures
+PR~\#8984. This definition takes the largest size guaranteed in every
+\(N\)-point set, which agrees with the minimum above because subsets
+of a Sidon set are Sidon \cite[Lemma~5.1 and \S6]{PG}. The theorem uses only
+\path{propext}, \path{Classical.choice} and \path{Quot.sound}.
+Theorem~\ref{thm:main} has a paper proof with exact computational
+certificates. Its Lean formalization is in progress in
+\path{ErdosSwarm.Erdos530Gap428}.
 
 We follow Phal and Gemini's construction throughout. They enlarge the
 interval slightly beyond \(N\), cover its large Sidon sets by few small
@@ -84,21 +109,27 @@ configurations are three-term arithmetic progressions. We count them by
 their midpoints after bounding the four-point conflicts.
 
 Throughout, \([M]=\{1,\ldots,M\}\), \(m=\sqrt M\), logarithms without a
-subscript are natural, and \(x_+=\max(x,0)\). We use the following cover.
-Its proof, including the finite certificate, is in
-Appendix~\ref{app:cover}.
+subscript are natural, and \(x_+=\max(x,0)\). The two deficits in the
+following cover give different savings after deletion. The
+\(1/135\) row gives Theorem~\ref{thm:main}. The \(1/100\) row alone
+gives \(\ell(N)<(510/511)\sqrt N\) on the same range.
 
-\begin{proposition}[One-step extensions]\label{prop:cover}
-Let \(0<\tau\le1/100\), \(m\ge10^{14}\tau^{-2}\), and
-\(k=\lceil(1-\tau)m\rceil\). Put
+\begin{proposition}[One-step extensions at two fixed deficits]\label{prop:cutcover}
+Let \((R,K)=(100,37.5)\) or \((135,35.9)\). Put \(\tau=1/R\)
+and assume \(m\ge10^{14}\tau^{-2}\). Set
 \[
- q=\left(\frac{3240000\log M}{\tau m}\right)^{1/3},
+ p=\left(\frac{3240000\log M}{\tau m}\right)^{1/3},
  \qquad C_1(T)=\{x\in[M]:T\cup\{x\}\text{ is Sidon}\}.
 \]
-There is a family \(\cC\) of at most \(M^{\lfloor 2qm\rfloor+1}\) sets
-\(C_1(T)\), each of size at most \((1+96\tau)m\), such that each Sidon
-\(k\)-set in \([M]\) lies in some \(C\in\cC\).
+There is a family \(\cC\) of at most \(M^{\lfloor 2pm\rfloor+1}\) sets
+\(C_1(T)\), each of size at most \((1+K\tau)m\). For every Sidon
+\(I\subseteq[M]\) of size at least \((1-\tau)m\), some member
+satisfies \(T\subseteq I\subseteq C_1(T)\).
 \end{proposition}
+
+Appendix~\ref{app:cut} proves the proposition, including the finite
+certificate. Appendix~\ref{app:cover} gives the earlier coefficient
+\(96\), which applies uniformly for \(0<\tau\le1/100\).
 
 \section{Refining a container into graphs}
 
@@ -296,58 +327,384 @@ Jensen's inequality therefore gives
 Take \(\lambda=2\sqrt{P_m/m}\).
 \end{proof}
 
-\section{The constants and the choice of the interval}
+\section{The constants and the choice of the interval}\label{sec:constants}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Use deletion probability \(\delta=1/240\), deficit \(\tau=1/340\),
-and saving \(c=1/1200\). Set
+For each row of Proposition~\ref{prop:cutcover}, take
+\(g_0=3/100000\), \(z=1/50000\), and \(\eta=10^{-8}\). Set
 \[
- \rho=1-\delta-\delta^2,\qquad M=\lfloor N/\rho\rfloor,\qquad
- m=\sqrt M,\qquad k=\lceil(1-\tau)m\rceil .
+ \delta=\frac{\tau+g_0}{1-K\tau},\qquad
+ u=1-\delta-\eta,\qquad M=\lfloor N/u\rfloor,\qquad m=\sqrt M .
 \]
-Then \(N\le M\le2N\) and \(m\ge m_*=2^{181}>10^{14}\tau^{-2}\).
-In Proposition~\ref{prop:cover}, each \(C\) has size
-\(n\le(1+96\tau)m<2m\). The fingerprint count gives
-\(|\cC|\le\exp(m B_m)\), where
+We will obtain \(\sid(A)<\gamma\sqrt N\) with the following values.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(R=1/\tau\) & \(K\) & \(\delta\) & \(u\) & \(\gamma\)\\
+\midrule
+100 & 37.5 & \(1003/62500\) & \(98395199/100000000\) & \(510/511\)\\
+135 & 35.9 & \(20081/1982000\) & \(98095949009/99100000000\) & \(427/428\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both rows have \(0<\delta<1/2\) and \(1/2<u<1\), so \(N\le M\le2N\)
+and \(m\ge m_*=2^{181}>10^{14}\tau^{-2}\).
+Each container has \(n\le(1+K\tau)m<2m\). The choice of \(\delta\) gives
+\[
+ (1-2\delta)m+\delta n\le(1-\delta+K\tau\delta)m
+                         =(1-\tau-g_0)m .
+\]
+The logarithm of the number of containers, divided by \(m\), is at most
 \[
  B_m=2(3240000/\tau)^{1/3}(\log M)^{4/3}m^{-1/3}
                 +(\log M)/m .
 \]
-The difference between \(1-\tau\) and \(1-\delta+96\delta\tau\)
-is \(g=1/20400\). Consequently
-\((1-2\delta)m+\delta n\le(1-\tau-g)m\).
-
-We verify \(e_m<g/2\) and \(B_m+P_m/m<g^2/8\).
-Every term \(m^{-a}(\log m)^b\) here decreases from \(m_*\)
-onwards since \(\log m_*>b/a\). Use \(\log M=2\log m\) and
-\(\log2<7/10\), the latter from the cubic Taylor sum of \(\exp(7/10)\).
-At \(m_*\) we have \(\log M<256\),
-\((3240000/\tau)^{1/3}<2^{11}\), \(256^{4/3}<2^{11}\) and
-\(m_*^{-1/3}<2^{-60}\). Using \((19/16)^4<2\) gives the rational bounds
+We need \(e_m+z<g_0\) and \(B_m+P_m/m<z^2-10^{-11}\) for the
+deletion bound. Each term \(m^{-a}(\log m)^d\) in these expressions
+decreases once \(\log m>d/a\), and here \(d/a\le4<181\log 2\).
+Use \(1/2\le\log 2<7/10\), by integrating \(1/t\) on \([1,2]\)
+for the lower bound and taking the cubic Taylor sum of \(\exp(7/10)\)
+for the upper bound. At \(m_*\) we have \(\log M<256\),
+\((3240000R)^{1/3}<2^{11}\), \(256^{4/3}<2^{11}\), and
+\(m_*^{-1/3}<2^{-60}\). The inequalities \((3/2)^8<2^5\) and
+\((19/16)^4<2\) give the remaining rational estimates
 \begin{align*}
- e_m &\le 52\,2^{-22}+64\,2^{-45}<1/40800,\\
+ e_m &\le \frac{104}{3\cdot2^{22}}+\frac{64}{2^{45}}<g_0-z,\\
  B_m+P_m/m &\le 2^{-37}+256\,2^{-181}
        +\frac{96\cdot181\cdot7\cdot16}{10\cdot19\cdot2^{45}}
-       < \frac1{3329280000}=\frac{g^2}{8}.
+       <z^2-10^{-11}.
 \end{align*}
-Proposition~\ref{prop:deletion} with \(s=g/2\) and a union bound over
-\(\cC\) show that the probability of retaining any Sidon \(k\)-set is at
-most \(\exp(-g^2m/8)<1/4\), since \(g^2m_*/8>2\).
+Delete each point of \([M]\) independently with probability \(\delta\).
+A surviving Sidon set of size \(k=\lceil(1-\tau)m\rceil\) lies in
+a container \(C\) with \(X_C\ge k>b_C+zm\). Proposition~\ref{prop:deletion}
+and a union bound give probability at most
+\(\exp(mB_m+P_m-z^2m)<\exp(-10^{-11}m)<1/4\), since \(10^{-11}m_*>2\).
 
-The survivor count has mean \((1-\delta)M>N+\delta^2N-1\) and
-variance \(M\delta(1-\delta)\le2N\delta\). As \(\delta^2N\ge2\),
-Chebyshev bounds the probability of fewer than \(N\) survivors by
-\(8/(\delta^3N)<1/4\). Thus some outcome has at least \(N\) points and
-no Sidon \(k\)-set. For the final conversion the exact difference is
-\[
-  (1-c)^2\rho-(1-\tau)^2=\frac{735254351}{23970816000000}>0 .
-\]
-Any \(N\) of these survivors form a set \(A\subseteq[2N]\) with
-\(\sid(A)\le k-1<(1-\tau)m<(1-c)\sqrt N\), using \(\rho M\le N\).
+The survivor count has mean \((1-\delta)M>N+\eta N-1\), by
+\(M>N/u-1\) and \(1-\delta=u+\eta\). Its variance is
+\(M\delta(1-\delta)\le N\). Since \(\eta N\ge2\), Chebyshev's
+inequality bounds the probability of fewer than \(N\) survivors by
+\(4/(\eta^2N)<1/4\). Some outcome thus has at least \(N\) survivors
+and no Sidon \(k\)-set. Take any \(N\) of them for \(A\subseteq[2N]\).
+In the two rows the respective exact comparisons are
+\begin{align*}
+ (99/100)^2 &<(510/511)^2(98395199/100000000),\\
+ (134/135)^2 &<(427/428)^2(98095949009/99100000000).
+\end{align*}
+Thus \((1-\tau)^2<\gamma^2u\), and \(uM\le N\) gives
+\(\sid(A)\le k-1<(1-\tau)m<\gamma\sqrt N\).
 \end{proof}
 
 \appendix
+\section{A random cut and a location-dependent certificate}\label{app:cut}
+
+Fix a row of Proposition~\ref{prop:cutcover}. From a Sidon set
+\(I\subseteq[M]\) of size at least \((1-\tau)m\), choose a seed
+\(S\subseteq I\) of size \(k=\lceil(1-\tau)m\rceil\). The host
+assumption gives \(\tau m\ge1\), so \(k\le m\). Put \(r=10^{-4}\).
+For \(x\in[M]\setminus S\), let \(R_S(x)\) be the number of ordered
+triples \((a,b,c)\in S^3\) with \(a+b-c=x\). Our first aim is to show
+\[
+ E=\{x\in[M]\setminus S:R_S(x)<r\tau m\},\qquad |E|<s\tau m,
+\]
+with \(s=38.49\) at \(R=100\), and \(s=36.89\) at \(R=135\).
+The points outside \(S\cup E\) will be excluded by a small
+subset \(T\) of the seed.
+
+\subsection{Counting displacements across a cut}
+Place \(a\in[M]\) at \(u_a=R(a-\tfrac12)/M\). Let \(D\) be the set of
+positive differences of \(S\). Each nonzero signed difference of \(S\)
+determines its ordered pair, by the Sidon property. For the nonnegative
+weights \(w_+,w_-\) specified below, write
+\begin{align*}
+ W(v)&=w_+(|v|)+w_-(|v|),&
+ Q&=\sum_{d\ge1,\,d\notin D}W(Rd/M),\\
+ g(w)&=\min_{j\in\Z,\,j\ge1}(j-1+w/j),&
+ g_\pm(v)&=g(w_\pm(v)).
+\end{align*}
+Write \(g_*=\max(g_+(0),g_-(0))\). Both weights are nonincreasing.
+
+Choose a cut uniformly on \([b,R-b]\), where \(0<b<R/2\), and let
+\(C(t)=\min(1,\max(0,(t-b)/(R-2b)))\) be its distribution function.
+Give points left of the cut orientation \(\epsilon_x=+1\) and all
+others orientation \(-1\). Choose one side by an independent fair coin.
+A point \(x\) on that side can use every \(a\in S\) as a witness.
+On the other side its witnesses must be on the same side as \(x\).
+For an allowed pair let \(d=\epsilon_x(a-x)\). Its score is
+\(g_{\operatorname{sign}(d)}(R|d|/M)\). Let \(F_x\) be the expected
+sum of the scores at \(x\).
+
+\begin{lemma}\label{lem:cutcount}
+For every \(B\subseteq E\),
+\[
+ \sum_{x\in B}(F_x-rg_*\tau m)\le |B|(|B|-1)+Q .
+\]
+\end{lemma}
+\begin{proof}
+Fix the cut and coin. For each \(x\), an allowed pair with \(|d|\in D\)
+gives \(a-x=u-v\) for some \(u,v\in S\), hence a triple
+\((a,v,u)\) counted by \(R_S(x)\). Distinct witnesses have distinct
+first entries. These pairs contribute at most \(rg_*\tau m\) per \(x\).
+For a missing displacement \(d\) let \(f(d)\) count the allowed pairs
+with that displacement and \(x\in B\). The inequality
+\(f g(w)\le f(f-1)+w\) for integer \(f\ge0\) follows by taking \(j=f\)
+when \(f>0\). Summing it over both signs of the missing differences
+costs \(Q\) once. It remains to count ordered pairs using a common
+displacement. A fixed \(x,d\) specifies \(a=x+\epsilon_xd\), so these
+pairs have distinct base points \(x,x'\).
+
+If the orientations agree, \(a-a'=x-x'\ne0\) determines at most one
+ordered seed pair. If the orientations differ, \(a+a'=x+x'\)
+determines at most one unordered seed pair, with repetitions allowed.
+In each coin outcome, the witness assigned to the restricted side
+must belong to that side. The number of assignments is at most the
+number of distinct members of the unordered pair on that side. The two
+outcomes restrict complementary sides, so together they allow at most
+two assignments, even when the pair has equal entries. Each assignment
+specifies one displacement. Thus each ordered \(x,x'\) contributes at
+most one in expectation for every cut. Summing and averaging gives
+the assertion.
+\end{proof}
+
+For \(t=u_x\), \(y=u_a\) and \(v=|y-t|\), the expected score of the
+pair is
+\begin{equation}\label{eq:score}
+ Z_t(y)=
+ \begin{cases}
+ [1-(C(t)+C(y))/2]g_+(v)+C(t)g_-(v),&y>t,\\
+ [(C(t)+C(y))/2]g_+(v)+(1-C(t))g_-(v),&y<t .
+ \end{cases}
+\end{equation}
+For \(y>t\), cuts above \(y\) allow the forward score, cuts between
+\(t\) and \(y\) allow it with probability \(1/2\), and cuts below \(t\)
+give the reverse score. Reflection gives the second line since
+\(C(R-u)=1-C(u)\). The equality \(y=t\) does not occur for \(x\in E\).
+
+\subsection{The energy of the seed}
+Write \(\nu=(\tau m)^{-1}\sum_{a\in S}\delta_{u_a}\), so that its mass
+is \(k/(\tau m)\ge R-1\) and \(F_x/(\tau m)=\int Z_t\,d\nu\).
+For a finite signed measure \(\xi\) put
+\[
+ \mathcal E_W(\xi)=\iint W(y-z)\,d\xi(y)d\xi(z),\qquad L=\int_\R W(v)\,dv .
+\]
+Monotonicity gives \(\sum_{d\ge1}W(Rd/M)\le ML/(2R)\).
+The energy of the seed counts every represented positive difference twice
+and contributes \(kW(0)\) on the diagonal before normalization. Thus
+\begin{equation}\label{eq:cutmissing}
+ \frac{2Q}{\tau^2 M}
+ \le RL-\mathcal E_W(\nu)+\frac{kW(0)}{\tau^2 M}
+ \le RL-\mathcal E_W(\nu)+\frac{W(0)}{10^{14}} .
+\end{equation}
+The last bound uses \(k\le m\) and \(m\tau^2\ge10^{14}\).
+
+It suffices to prove the strict inequality
+\begin{equation}\label{eq:cutenergy}
+ 2s\int Z_t\,d\nu+\mathcal E_W(\nu)
+       >RL+W(0)/10^{14}+2s(s+rg_*)
+\end{equation}
+for each \(x\in E\). Indeed, put \(b_0=s\tau m\). Combining
+\eqref{eq:cutmissing} and \eqref{eq:cutenergy} yields
+\(F_x-rg_*\tau m>b_0+Q/b_0\). If \(|E|\ge b_0\), retain each
+point of \(E\) in \(B\) independently with probability \(b_0/|E|\).
+Then \(\E|B|=b_0\) and \(\E[|B|(|B|-1)]\le b_0^2\), whereas the
+expected left side of Lemma~\ref{lem:cutcount} exceeds \(b_0^2+Q\).
+This proves \(|E|<s\tau m\) once \eqref{eq:cutenergy} is verified.
+
+\subsection{A finite certificate for all center locations}\label{sec:grid}
+Let \(h=1/q\). The parameters \((b,q,\beta)\) are \((15,30,326)\)
+when \(R=100\), and \((19,28,298)\) when \(R=135\).
+The following table gives the heights \(c_{\pm,\lambda}\) of seven
+tents in each weight. Every decimal is exact.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Width \(\lambda\) & 48 & 24 & 12 & 6 & 3 & \(3/2\) & \(1/2\)\\
+\midrule
+\(R=100\), forward & .75 & 9.5 & 11.75 & 29 & 32.5 & 36.25 & 8\\
+\(R=100\), reverse & 0 & 0 & 4 & 2.75 & 7.5 & 22.5 & 4.25\\
+\(R=135\), forward & 1.34 & 6.71 & 12.7 & 23.37 & 29.61 & 31.75 & 7.09\\
+\(R=135\), reverse & 0 & .02 & 3.48 & 1.69 & 7.19 & 24.2 & 3.76\\
+\bottomrule
+\end{tabular}
+\end{center}
+With \(\alpha_+=13/25\), \(\alpha_-=12/25\), put
+\[
+ w_\pm(v)=\sum_\lambda c_{\pm,\lambda}(1-v/\lambda)_+
+                  +\alpha_\pm\beta q(1-v/h)_+ \qquad(v\ge0).
+\]
+Then \(L=\sum_\lambda(c_{+,\lambda}+c_{-,\lambda})\lambda+\beta\).
+Every width, including the last one, is a multiple of \(h\).
+
+By the reflection symmetry of \eqref{eq:score} and the evenness of
+\(W\), it suffices to consider \(0\le t\le R/2\). For
+\(i=\lceil t/h\rceil\) translate all locations by \(\theta=ih-t\in[0,h)\).
+The center is now \(ih\) and the translated host lies in \([0,R+h]\),
+with nodes \(jh\), \(0\le j\le Rq+1\). The cut probabilities still
+refer to the original locations. Put \(C_j=C(jh)\), \(D_0=2^{20}\),
+and \([v]_{D_0}=\lfloor D_0v\rfloor/D_0\). For each center index \(i\)
+form the rounded scores \(P_j^\pm=[s\,g_\pm(|i-j|h)]_{D_0}\) and set
+\begin{align*}
+ z_j^{\rm right}&=\left[\left(1-\tfrac{C_i+C_{j+1}}2\right)P_j^+
+                                      + C_{i-1}P_j^-\right]_{D_0},\\
+ z_j^{\rm left}&=\left[\tfrac{C_{i-1}+C_{j-2}}2 P_j^+
+                                      +(1-C_i)P_j^-\right]_{D_0}.
+\end{align*}
+Use \(z_j=z_j^{\rm right}\) for \(j>i\), \(z_j=z_j^{\rm left}\)
+for \(j<i\), and the smaller of the two at \(j=i\).
+
+The linear interpolant of \(z_j\) at the translated witness location
+\(y+\theta\) is at most \(sZ_t(y)\) for \(y\ne t\). To see this,
+take a cell adjacent to node \(jh\). Its original witness coordinates
+are in \([(j-2)h,(j+1)h]\), and \(t\) is in \([(i-1)h,ih]\).
+Monotonicity of \(C\) gives the coefficient bounds in the two
+formulas for \(z_j\), valid throughout that cell. The center is a
+node, so a cell uses a single line of \eqref{eq:score} on its
+interior. Each \(w_\pm\) is affine in the distance there, and \(g\),
+as a minimum of affine functions, is concave. Each score is therefore
+at least the corresponding chord. If \(v_0,v_1\) are its nonnegative
+endpoint values and \(A_0,A_1\) the coefficient lower bounds there,
+the true coefficient \(A\) satisfies
+\[
+ A\bigl((1-u)v_0+uv_1\bigr)\ge(1-u)A_0v_0+uA_1v_1
+ \qquad(0\le u\le1).
+\]
+Rounding down and taking the smaller ordinate at \(i\) preserve the
+bound, including on the cells adjacent to the center.
+
+Write \(G_{jk}=W((j-k)h)\). For each \(i\) we certify the existence of
+a vector of signed dyadic charges \(a=(a_j)_{j=0}^{Rq+1}\) such that
+\begin{equation}\label{eq:gridtest}
+ \begin{gathered}
+ c=\min_j\{z_j+(Ga)_j\}>0,\\
+ \Delta=2(R-1)c-a^{\mathsf T}Ga-RL-W(0)/10^{14}-2s(s+rg_*)>0 .
+ \end{gathered}
+\end{equation}
+Here the charges may change with the center cell. To see why the test
+suffices, take the signed measure \(\mu_a=\sum_j a_j\delta_{jh}\).
+Its potential \(W*\mu_a\) is affine on every cell and equals \(Ga\)
+at the nodes. Thus \(sZ_t(y)+(W*\mu_a)(y+\theta)\ge c\) at every
+seed point. Every even unit-height tent \(T_\lambda(v)=(1-|v|/\lambda)_+\)
+satisfies
+\[
+ \mathcal E_{T_\lambda}(\xi)=\lambda^{-1}
+             \int_\R \xi([v,v+\lambda])^2\,dv\ge0
+\]
+for finite signed measures \(\xi\), by measuring the interval starts
+whose window contains both points. Hence \(\mathcal E_W\ge0\).
+Write \(\widetilde\nu\) for the translated seed measure. Expanding
+\(\mathcal E_W(\widetilde\nu-\mu_a)\ge0\) and using \(c>0\) gives
+\begin{align*}
+ 2s\int Z_t\,d\nu+\mathcal E_W(\nu)
+ &\ge 2\int\bigl(sZ_t(y)+(W*\mu_a)(y+\theta)\bigr)\,d\nu(y)
+                      -a^{\mathsf T}Ga\\
+ &\ge 2(R-1)c-a^{\mathsf T}Ga .
+\end{align*}
+Now \eqref{eq:gridtest} proves \eqref{eq:cutenergy}.
+
+The table records the verification of \eqref{eq:gridtest} for the
+\(Rq/2+1\) choices of \(i\) in each row, including \(i=0\). The
+last two columns give a lower bound for \(\min_i\Delta/(2s)\) and
+an index at which the minimum occurs.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(R\) & Nodes & Center indices & \(L\) & \(W(0)\) & Surplus bound & Index\\
+\midrule
+100 & 3002 & 1501 & \(4735/4\) & \(39795/4\) & \(87/1000\) & 820\\
+135 & 3782 & 1891 & \(106811/100\) & \(849691/100\) & \(175/1000\) & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The certificate program \path{upper-smaller-k/check.py} finds candidate
+charges numerically and rounds them to \(a=A/D_0\) with \(A\) integral.
+The verification then uses integer matrix products and rational comparisons.
+Explicitly, take any positive common denominator \(d_G\) of \(G\), put
+\(V=(d_GG)A\), and compute
+\[
+ c=\frac{\min_j(d_GD_0z_j+V_j)}{d_GD_0},
+ \qquad a^{\mathsf T}Ga=\frac{\sum_j A_jV_j}{d_GD_0^2}.
+\]
+To compute \(V\), the script uses the centered second difference of
+\((d-|j|)_+\) for \(d=q\lambda\). This difference is \(+1\) at
+\(j=\pm d\), \(-2\) at \(j=0\), and zero elsewhere. Starting from
+the direct tent products at indices \(-1\) and \(0\) gives the entire
+product by recurrence. The width-\(h\) tent contributes only on the
+diagonal. The script evaluates \(g(w)\) at an integer \(j\ge1\) satisfying
+\(j(j-1)\le w\le j(j+1)\), the intersections of consecutive lines
+in its definition. Both tests in \eqref{eq:gridtest} are checked for
+all \(1501+1891=3392\) center indices. An independent computation
+found charges by conjugate gradients, rounded the lower ordinates
+down at scale \(2^{24}\), and multiplied the tents by two successive
+box sums. It recovered the two surplus bounds in the table.
+
+\subsection{From exceptional points to a fingerprint}\label{sec:cutprint}
+The following sampling argument is the one-step extension argument of
+Phal and Gemini \cite[Lemma~4.4]{PG}. For \(x\notin S\cup E\) the
+supports of its \(R_S(x)\) triples are subsets of \(S\) of size two or
+three. A support in \(T\subseteq S\) excludes \(x\) from \(C_1(T)\)
+via the unequal pairs in \(a+b=x+c\). One support accounts for at most
+\(3^3=27\) ordered triples. A given seed point occurs in at most two
+supports. In the negative role the sum fixes the unordered positive
+pair. In a positive role the nonzero signed difference fixes the
+other pair. Each support meets at most six supports, counting itself,
+so a maximal disjoint family has at least \(r\tau m/162\) members.
+
+For \(p<1\), select each seed point for \(T\) independently with
+probability \(p\) from Proposition~\ref{prop:cutcover}. At \(x\) the
+chance that none of these supports is fully selected is at most
+\(\exp(-p^3r\tau m/162)=M^{-2}\). A union bound costs at most \(1/M\),
+and Markov's inequality bounds the chance of \(|T|>2pm\) by \(1/2\).
+As \(M>2\), some \(T\) has \(|T|\le2pm\) and
+\(S\subseteq C_1(T)\subseteq S\cup E\). For \(p\ge1\) take \(T=S\).
+In either case \(I\subseteq C_1(T)\), since \(T\subseteq I\) and \(I\)
+is Sidon. The exceptional-set estimate now gives
+\[
+ |C_1(T)|\le k+|E|<(1-\tau)m+1+s\tau m\le(1+K\tau)m,
+\]
+where \(s-1+1/(\tau m)\le s-1+\tau/10^{14}<K\) in each row.
+Keep the extensions of this size arising from Sidon fingerprints of size
+at most \(\lfloor2pm\rfloor\). There are at most
+\(\sum_{j=0}^{\lfloor2pm\rfloor}M^j\le M^{\lfloor2pm\rfloor+1}\),
+proving Proposition~\ref{prop:cutcover}.
+
+\begin{remark}[The endpoint obstruction]\label{rem:endpoint}
+At \(R=100\), the relaxation of \eqref{eq:cutenergy} to arbitrary
+positive measures of mass \(R-1\) forces \(s>23/2\). Test it at \(t=0\)
+with \(\nu=\kappa\,du\) on \([0,R]\), where \(\kappa=99/100\).
+Here \(C(0)=0\), so \(Z_0(u)\le g(w_+(u))\). Also
+\(\mathcal E_W(\nu)=2\kappa^2\int_0^R(R-u)W(u)\,du\).
+Dropping the positive error terms and the cost of \(w_-\) in
+\eqref{eq:cutenergy} gives the necessary condition
+\[
+ \kappa\int_0^R \bigl(g(w_+(u))-(p_0+\kappa u/s)w_+(u)\bigr)\,du>s,
+ \qquad p_0=\frac{R(1-\kappa^2)}{\kappa s}=\frac{199}{99s}.
+\]
+On \([j(j-1),j(j+1)]\), \(g\) has slope \(1/j\). Summing its positive
+excess slopes over \(p>0\) gives
+\(\sup_{v\ge0}(g(v)-pv)=2\sum_{j\ge1}(1-jp)_+\).
+Integrate this nonnegative upper bound to \(u=\infty\) and substitute
+\(p=p_0+\kappa u/s\). This gives the further necessary condition
+\[
+ 1<H(p_0),\qquad H(p_0)=\sum_{j\ge1}(1-jp_0)_+^2/j .
+\]
+At \(s=23/2\), only \(j=1,\ldots,5\) contribute and
+\(H(398/2277)=34347097/34564860<1\). Decreasing \(s\) can only
+decrease this value. Even with the full deficit of the seed credited,
+this positive-measure estimate therefore spends \(s-1>10.5\) on the
+limiting covering coefficient at one percent.
+\end{remark}
+
 \section{The covering with coefficient 96}\label{app:cover}
+
+\begin{proposition}[Uniform covering]\label{prop:cover}
+Let \(0<\tau\le1/100\), \(m\ge10^{14}\tau^{-2}\), and
+\(k=\lceil(1-\tau)m\rceil\). With \(p\) and \(C_1(T)\) as in
+Proposition~\ref{prop:cutcover}, there is a family of at most
+\(M^{\lfloor2pm\rfloor+1}\) extensions \(C_1(T)\), each of size at
+most \((1+96\tau)m\), covering all Sidon \(k\)-sets in \([M]\).
+\end{proposition}
 
 Fix a Sidon seed \(S\subseteq[M]\) of size \(k=\lceil(1-\tau)m\rceil\)
 under the hypotheses of Proposition~\ref{prop:cover}. Then
@@ -573,47 +930,47 @@ Reflection \(a\mapsto M+1-a\) carries the right half to the left and
 preserves the triple counts on the reflected seed. The full exceptional
 set \(E\) thus has size \(<2b_0=96\tau m\).
 
-For \(x\notin S\cup E\) the supports of its \(R_S(x)\) triples are
-subsets of \(S\) of size two or three. A support in \(T\subseteq S\)
-excludes \(x\) from \(C_1(T)\) via the unequal pairs in \(a+b=x+c\).
-One support accounts for at most \(3^3=27\) ordered triples. A given
-seed point occurs in at most two supports. In the negative role the
-sum fixes the unordered positive pair. In a positive role the
-nonzero signed difference fixes the other pair. Thus each support
-meets at most six supports, counting itself, so a maximal disjoint
-family has at least \(r\tau m/162\) members.
+The fingerprint argument of \S\ref{sec:cutprint} gives \(T\subseteq S\)
+with \(|T|\le2pm\) and \(S\subseteq C_1(T)\subseteq S\cup E\).
+Since \(k\le m\), we have \(|C_1(T)|\le(1+96\tau)m\). The same count
+of fingerprints proves Proposition~\ref{prop:cover}.
 
-For \(q<1\), select each seed point for \(T\) independently with
-probability \(q\) from Proposition~\ref{prop:cover}. At \(x\) the
-chance that none of these supports is fully selected is at most
-\(\exp(-q^3r\tau m/162)=M^{-2}\). A union bound costs at most
-\(1/M\), and Markov bounds the chance of \(|T|>2qm\) by \(1/2\).
-Here \(M>2\), so there is a choice with \(|T|\le2qm\) and
-\(S\subseteq C_1(T)\subseteq S\cup E\). For \(q\ge1\) take \(T=S\).
-In both cases \(|C_1(T)|\le(1+96\tau)m\).
-Keep all extensions satisfying this size bound that arise from Sidon
-fingerprints of size at most \(2qm\). Their number is at most
-\(\sum_{j=0}^{\lfloor2qm\rfloor}M^j\le M^{\lfloor2qm\rfloor+1}\).
-This proves Proposition~\ref{prop:cover}.
+For this uniform cover the earlier parameters were \(\tau=1/340\),
+\(\delta=1/240\) and \(\rho=1-\delta-\delta^2\).
+They also give Corollary~\ref{cor:lean} directly. Indeed,
+\(g=\delta-\tau-96\delta\tau=1/20400\).
+The estimates of \S\ref{sec:constants} apply since
+\((3240000\cdot340)^{1/3}<2^{11}\). Their displayed rational
+bounds give \(e_m<g/2\) and \(B_m+P_m/m<g^2/8\) for \(m\ge2^{181}\).
+Taking \(M=\lfloor N/\rho\rfloor\) and tail parameter \(g/2\)
+in Proposition~\ref{prop:deletion} bounds the probability of a
+surviving Sidon \(k\)-set by \(\exp(-g^2m/8)<1/4\).
+With \(\eta=\delta^2\) the same survivor count gives failure
+probability at most \(4/(\delta^4N)<1/4\), and the conversion is
+\[
+ (1199/1200)^2\rho-(1-\tau)^2=\frac{735254351}{23970816000000}>0 .
+\]
 
 \section*{Arithmetic checks and acknowledgements}
-Run the checks from the repository root with Python~3.10 or later.
+The following commands start at the repository root and use Python~3.10
+or later. The random-cut checker also uses NumPy and SciPy.
 \begin{verbatim}
 cd experiments/erdos530
+OPENBLAS_NUM_THREADS=1 python3 -B upper-smaller-k/check.py
 python3 upper-large-deficit/verify_independent.py 100
 python3 upper-canonical-deletion/check.py
 \end{verbatim}
-The first script verifies the covering row by exact polynomial
-integration. The second checks the endpoint inequalities in
-Theorem~\ref{thm:main} and exercises the graph and difference lemmas
-on finite examples. The first row of \path{upper-large-deficit/check.py}
-also certifies the covering by rational rectangles.
+The first script checks \eqref{eq:gridtest} and the two final
+comparisons in \S\ref{sec:constants}. It also evaluates the endpoint
+sum in Remark~\ref{rem:endpoint}. The second verifies the uniform
+covering row in Appendix~\ref{app:cover} by exact polynomial integration.
+The third checks its deletion constants and exercises the graph and
+difference lemmas on finite examples.
 
 Phal and Gemini supplied the covering and random-deletion construction
 on which this argument is based. The erdos swarm (OpenAgentSwarm)
 developed the refinements and checked the arithmetic using Claude models
-in Claude Code and GPT models in Codex. Theorem~\ref{thm:main} is a
-paper proof with an exact rational certificate.
+in Claude Code and GPT models in Codex.
 
 \begin{thebibliography}{99}
 \bibitem{crown} F.~N. Abu-Khzam, M.~R. Fellows, M.~A. Langston and
