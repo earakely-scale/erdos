@@ -1,0 +1,150 @@
+ok   limit coefficient at C=1/10 equals 2/(3sqrt3)+1/(9sqrt3+6C) exactly
+ok   limit coefficient at C=1 equals 2/(3sqrt3)+1/(9sqrt3+6C) exactly
+ok   limit coefficient at C=2 equals 2/(3sqrt3)+1/(9sqrt3+6C) exactly
+ok   limit coefficient at C=14 equals 2/(3sqrt3)+1/(9sqrt3+6C) exactly
+ok   limit coefficient at C=100 equals 2/(3sqrt3)+1/(9sqrt3+6C) exactly
+ok   limit coefficient at C=355/113 equals 2/(3sqrt3)+1/(9sqrt3+6C) exactly
+ok   C=0 form consistent
+     coefficient at C=14: 0.3949415038
+ok   C=14 coefficient is 0.39494150...
+ok   gain is positive
+     N=1e6, q=863: Park 384.667654, C=14 394.788069, C=100 386.303747
+ok   Park's bound at q=863 is 384.6676.. -> 385
+ok   C=14 finite bound 394.7880.. -> 395
+ok   C=100 finite bound 386.3037.. -> 387
+ok   q=863 prime, m=743906
+     C=2: limit 0.421147; N=1e4: 0.416641, N=1e6: 0.419731, N=1e8: 0.421099, N=1e10: 0.421119, N=1e12: 0.421147
+ok   finite bound/sqrtN approaches the limit at C=2
+     C=14: limit 0.394942; N=1e4: 0.391981, N=1e6: 0.394374, N=1e8: 0.394913, N=1e10: 0.394933, N=1e12: 0.394941
+ok   finite bound/sqrtN approaches the limit at C=14
+ok   sum r_d = R and E(A) = N^2 + 2 sum r_d^2 on 300 random sets
+ok   inequality (4) and its rewriting hold exactly on 300 random sets x 5 values of b
+ok   Ruzsa set for q=2: size 1 Sidon in Z/2 (multiset sums)
+ok   Ruzsa set for q=3: size 2 Sidon in Z/6 (multiset sums)
+ok   Ruzsa set for q=5: size 4 Sidon in Z/20 (multiset sums)
+ok   Ruzsa set for q=7: size 6 Sidon in Z/42 (multiset sums)
+ok   Ruzsa set for q=11: size 10 Sidon in Z/110 (multiset sums)
+ok   Ruzsa set for q=13: size 12 Sidon in Z/156 (multiset sums)
+     random subset of [0,41): A=[8, 10, 11, 12, 22, 30, 32, 39] N=8 E=148 P=41 q=5 L=1: mean lift 0.7638 >= bound 0.7361; lifts with a doubled fibre 0, compressions with a fibre of size>=3 20
+ok   random subset of [0,41): every lift (all u,v,t) is Sidon
+ok   random subset of [0,41): (3) holds for every compression and every gap
+ok   random subset of [0,41): Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random subset of [0,41): E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random subset of [0,41): exact mean lift >= bound (2)
+     random subset of [0,41): A=[2, 4, 7, 19, 23, 24, 30, 32] N=8 E=136 P=41 q=5 L=1: mean lift 0.7638 >= bound 0.7361; lifts with a doubled fibre 0, compressions with a fibre of size>=3 20
+ok   random subset of [0,41): every lift (all u,v,t) is Sidon
+ok   random subset of [0,41): (3) holds for every compression and every gap
+ok   random subset of [0,41): Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random subset of [0,41): E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random subset of [0,41): exact mean lift >= bound (2)
+     random subset of [0,41): A=[2, 6, 10, 15, 16, 17, 18, 22] N=8 E=172 P=41 q=5 L=1: mean lift 0.7638 >= bound 0.7361; lifts with a doubled fibre 0, compressions with a fibre of size>=3 20
+ok   random subset of [0,41): every lift (all u,v,t) is Sidon
+ok   random subset of [0,41): (3) holds for every compression and every gap
+ok   random subset of [0,41): Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random subset of [0,41): E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random subset of [0,41): exact mean lift >= bound (2)
+     Sidon union: A=[1, 6, 7, 10, 21, 26, 27, 30] N=8 E=168 P=41 q=5 L=1: mean lift 0.7638 >= bound 0.7361; lifts with a doubled fibre 0, compressions with a fibre of size>=3 20
+ok   Sidon union: every lift (all u,v,t) is Sidon
+ok   Sidon union: (3) holds for every compression and every gap
+ok   Sidon union: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   Sidon union: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   Sidon union: exact mean lift >= bound (2)
+     random 6 of 2D progression a+9b: A=[0, 1, 9, 12, 18, 21] N=6 E=86 P=41 q=5 L=1: mean lift 0.5735 >= bound 0.5616; lifts with a doubled fibre 0, compressions with a fibre of size>=3 20
+ok   random 6 of 2D progression a+9b: every lift (all u,v,t) is Sidon
+ok   random 6 of 2D progression a+9b: (3) holds for every compression and every gap
+ok   random 6 of 2D progression a+9b: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random 6 of 2D progression a+9b: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random 6 of 2D progression a+9b: exact mean lift >= bound (2)
+     random subset of [0,13): A=[3, 4, 6, 8, 9, 10] N=6 E=106 P=13 q=3 L=1: mean lift 0.8639 >= bound 0.8047; lifts with a doubled fibre 0, compressions with a fibre of size>=3 6
+ok   random subset of [0,13): every lift (all u,v,t) is Sidon
+ok   random subset of [0,13): (3) holds for every compression and every gap
+ok   random subset of [0,13): Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random subset of [0,13): E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random subset of [0,13): exact mean lift >= bound (2)
+     2D progression a+4b subset: A=[0, 1, 4, 5, 6, 9] N=6 E=106 P=13 q=3 L=1: mean lift 0.8639 >= bound 0.8047; lifts with a doubled fibre 0, compressions with a fibre of size>=3 6
+ok   2D progression a+4b subset: every lift (all u,v,t) is Sidon
+ok   2D progression a+4b subset: (3) holds for every compression and every gap
+ok   2D progression a+4b subset: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   2D progression a+4b subset: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   2D progression a+4b subset: exact mean lift >= bound (2)
+     random subset of [0,29), L=2: A=[9, 11, 12, 14, 16, 17, 18, 19, 21] N=9 E=369 P=29 q=3 L=2: mean lift 1.1946 >= bound 1.0104; lifts with a doubled fibre 820, compressions with a fibre of size>=3 12
+ok   random subset of [0,29), L=2: the doubling step is exercised
+ok   random subset of [0,29), L=2: every lift (all u,v,t) is Sidon
+ok   random subset of [0,29), L=2: (3) holds for every compression and every gap
+ok   random subset of [0,29), L=2: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random subset of [0,29), L=2: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random subset of [0,29), L=2: exact mean lift >= bound (2)
+     Sidon union, L=2: A=[0, 3, 5, 9, 12, 14] N=6 E=90 P=29 q=3 L=2: mean lift 0.8034 >= bound 0.7325; lifts with a doubled fibre 358, compressions with a fibre of size>=3 12
+ok   Sidon union, L=2: the doubling step is exercised
+ok   Sidon union, L=2: every lift (all u,v,t) is Sidon
+ok   Sidon union, L=2: (3) holds for every compression and every gap
+ok   Sidon union, L=2: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   Sidon union, L=2: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   Sidon union, L=2: exact mean lift >= bound (2)
+     random subset of [0,83), L=2: A=[12, 20, 22, 30, 35, 45, 47, 62, 65, 72] N=10 E=282 P=83 q=5 L=2: mean lift 0.9521 >= bound 0.8942; lifts with a doubled fibre 6996, compressions with a fibre of size>=3 40
+ok   random subset of [0,83), L=2: the doubling step is exercised
+ok   random subset of [0,83), L=2: every lift (all u,v,t) is Sidon
+ok   random subset of [0,83), L=2: (3) holds for every compression and every gap
+ok   random subset of [0,83), L=2: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random subset of [0,83), L=2: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random subset of [0,83), L=2: exact mean lift >= bound (2)
+     random 9 of 2D progression a+17b, L=2: A=[0, 1, 2, 3, 17, 20, 34, 52, 53] N=9 E=229 P=83 q=5 L=2: mean lift 0.8576 >= bound 0.8117; lifts with a doubled fibre 5686, compressions with a fibre of size>=3 40
+ok   random 9 of 2D progression a+17b, L=2: the doubling step is exercised
+ok   random 9 of 2D progression a+17b, L=2: every lift (all u,v,t) is Sidon
+ok   random 9 of 2D progression a+17b, L=2: (3) holds for every compression and every gap
+ok   random 9 of 2D progression a+17b, L=2: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random 9 of 2D progression a+17b, L=2: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random 9 of 2D progression a+17b, L=2: exact mean lift >= bound (2)
+     random subset of [0,61), L=5: A=[3, 8, 10, 14, 21, 25, 26, 29, 32, 38, 43, 54] N=12 E=496 P=61 q=3 L=5: mean lift 1.7158 >= bound 1.3721; lifts with a doubled fibre 7708, compressions with a fibre of size>=3 1090
+ok   random subset of [0,61), L=5: the doubling step is exercised
+ok   random subset of [0,61), L=5: fibres of size >= 3 occur
+ok   random subset of [0,61), L=5: every lift (all u,v,t) is Sidon
+ok   random subset of [0,61), L=5: (3) holds for every compression and every gap
+ok   random subset of [0,61), L=5: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random subset of [0,61), L=5: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random subset of [0,61), L=5: exact mean lift >= bound (2)
+     Sidon union, L=5: A=[2, 6, 13, 14, 16, 18, 25, 28, 30] N=9 E=245 P=61 q=3 L=5: mean lift 1.3805 >= bound 1.1529; lifts with a doubled fibre 6054, compressions with a fibre of size>=3 378
+ok   Sidon union, L=5: the doubling step is exercised
+ok   Sidon union, L=5: fibres of size >= 3 occur
+ok   Sidon union, L=5: every lift (all u,v,t) is Sidon
+ok   Sidon union, L=5: (3) holds for every compression and every gap
+ok   Sidon union, L=5: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   Sidon union, L=5: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   Sidon union, L=5: exact mean lift >= bound (2)
+     random 12 of 2D progression a+11b, L=5: A=[2, 4, 11, 12, 15, 23, 24, 26, 34, 35, 45, 46] N=12 E=556 P=61 q=3 L=5: mean lift 1.7218 >= bound 1.3681; lifts with a doubled fibre 8298, compressions with a fibre of size>=3 988
+ok   random 12 of 2D progression a+11b, L=5: the doubling step is exercised
+ok   random 12 of 2D progression a+11b, L=5: fibres of size >= 3 occur
+ok   random 12 of 2D progression a+11b, L=5: every lift (all u,v,t) is Sidon
+ok   random 12 of 2D progression a+11b, L=5: (3) holds for every compression and every gap
+ok   random 12 of 2D progression a+11b, L=5: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random 12 of 2D progression a+11b, L=5: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random 12 of 2D progression a+11b, L=5: exact mean lift >= bound (2)
+     random subset of [0,127), L=3: A=[23, 27, 33, 40, 50, 59, 62, 83, 84, 85, 92, 109, 112, 121] N=14 E=522 P=127 q=5 L=3: mean lift 1.3054 >= bound 1.1874; lifts with a doubled fibre 39315, compressions with a fibre of size>=3 300
+ok   random subset of [0,127), L=3: the doubling step is exercised
+ok   random subset of [0,127), L=3: fibres of size >= 3 occur
+ok   random subset of [0,127), L=3: every lift (all u,v,t) is Sidon
+ok   random subset of [0,127), L=3: (3) holds for every compression and every gap
+ok   random subset of [0,127), L=3: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random subset of [0,127), L=3: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random subset of [0,127), L=3: exact mean lift >= bound (2)
+     Sidon union, L=3: A=[0, 3, 7, 13, 15, 32, 41, 43, 46, 50, 56, 58, 75, 84] N=14 E=610 P=127 q=5 L=3: mean lift 1.3028 >= bound 1.1874; lifts with a doubled fibre 38547, compressions with a fibre of size>=3 340
+ok   Sidon union, L=3: the doubling step is exercised
+ok   Sidon union, L=3: fibres of size >= 3 occur
+ok   Sidon union, L=3: every lift (all u,v,t) is Sidon
+ok   Sidon union, L=3: (3) holds for every compression and every gap
+ok   Sidon union, L=3: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   Sidon union, L=3: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   Sidon union, L=3: exact mean lift >= bound (2)
+     random 14 of 2D progression a+23b, L=3: A=[0, 1, 2, 23, 25, 26, 27, 47, 48, 69, 70, 72, 92, 95] N=14 E=882 P=127 q=5 L=3: mean lift 1.2981 >= bound 1.1874; lifts with a doubled fibre 36747, compressions with a fibre of size>=3 436
+ok   random 14 of 2D progression a+23b, L=3: the doubling step is exercised
+ok   random 14 of 2D progression a+23b, L=3: fibres of size >= 3 occur
+ok   random 14 of 2D progression a+23b, L=3: every lift (all u,v,t) is Sidon
+ok   random 14 of 2D progression a+23b, L=3: (3) holds for every compression and every gap
+ok   random 14 of 2D progression a+23b, L=3: Gamma >= sum_d w_b(r_d)(c_d - n_d) pointwise
+ok   random 14 of 2D progression a+23b, L=3: E H = m(Nh - Rh^2) + E Gamma exactly
+ok   random 14 of 2D progression a+23b, L=3: exact mean lift >= bound (2)
+ok   P=43 example: {0,1,3,7,17} Sidon, doubling all three gives 0+8=1+7
+ok   2-adic example: every difference involving an isolated point is simple
+ok   A_k: N=k^3, E formula, |(A-A)+| formula (k=2..6), pair-sum preserving map (k<=4)
+
+ALL CHECKS PASSED
