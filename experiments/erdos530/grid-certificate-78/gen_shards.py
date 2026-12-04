@@ -12,9 +12,16 @@ A shard holds consecutive entries and ends with `shard<s>`: every centre of its 
 one of its intervals.  The entries are cut into `--shards` runs of about equal work, measured
 as (number of blocks) × (number of offsets), the size of gridCheck78's inner loop.
 
-Before writing, every entry is replayed with emit_lean.grid_check78 and the centre intervals
-are checked to be consecutive from 0 to 384, so a shard that would fail in Lean is not
-written.
+Before writing, every entry is checked to consist of natural numbers of the expected shape
+(centres, 111 heights below 2^16 and a level per witness, blocks `(end, witness index)` with
+the index below the number of witnesses), then replayed with emit_lean.grid_check78, and the
+centre intervals are checked to be consecutive from 0 to 384, so a shard that would fail in
+Lean is not written.  A certificate that fails any of this exits non-zero, with a message
+naming the entry, before any file is touched.
+
+Writing also removes the `C*.lean` files of the output directory that this run does not
+produce (for instance C02.lean and C03.lean left by an earlier run with more shards) and
+prints their names, so that writing followed by `--verify` with the same options passes.
 """
 
 import argparse
@@ -94,18 +101,67 @@ def shard_text(groups, k0, k1, s):
     return "\n".join(out)
 
 
+def natural(x):
+    """A non-negative int (not a bool, float or string): what Lean reads as a numeral of ℕ."""
+    return type(x) is int and x >= 0
+
+
+def well_formed(k, group):
+    """Exit unless entry `k` has the shape `lean_term` and `gridCheck78` expect.
+
+    The mirror emit_lean.grid_check78 works on Python lists, where a negative witness index
+    would silently pick a witness from the end; Lean has no such term, so it is refused here.
+    """
+    if not isinstance(group, dict):
+        raise SystemExit(f"entry {k}: not an object")
+    for key in ("centers", "witnesses", "left", "right"):
+        if key not in group:
+            raise SystemExit(f"entry {k}: no \"{key}\"")
+    centers = group["centers"]
+    if not (isinstance(centers, list) and len(centers) == 2 and all(map(natural, centers))):
+        raise SystemExit(f"entry {k}: centres {centers!r} are not two natural numbers")
+    witnesses = group["witnesses"]
+    if not isinstance(witnesses, list):
+        raise SystemExit(f"entry {k}: the witnesses are not a list")
+    for j, w in enumerate(witnesses):
+        if not (isinstance(w, dict) and isinstance(w.get("boxes"), list)):
+            raise SystemExit(f"entry {k}, witness {j}: no list of heights")
+        if len(w["boxes"]) != 111:
+            raise SystemExit(f"entry {k}, witness {j}: {len(w['boxes'])} heights, not 111")
+        for v, h in enumerate(w["boxes"]):
+            if not (natural(h) and h < 65536):
+                raise SystemExit(f"entry {k}, witness {j}: height {v} is {h!r}, "
+                                 "not a natural number below 65536")
+        if not natural(w.get("level")):
+            raise SystemExit(f"entry {k}, witness {j}: level {w.get('level')!r} "
+                             "is not a natural number")
+    for name in ("left", "right"):
+        if not isinstance(group[name], list):
+            raise SystemExit(f"entry {k}: the {name} blocks are not a list")
+        for b, block in enumerate(group[name]):
+            if not (isinstance(block, list) and len(block) == 2):
+                raise SystemExit(f"entry {k}, {name} block {b}: {block!r} is not a pair "
+                                 "(end, witness index)")
+            end, index = block
+            if not natural(end):
+                raise SystemExit(f"entry {k}, {name} block {b}: end {end!r} "
+                                 "is not a natural number")
+            if not (natural(index) and index < len(witnesses)):
+                raise SystemExit(f"entry {k}, {name} block {b}: witness index {index!r} is "
+                                 f"not one of 0, …, {len(witnesses) - 1}")
+
+
 def check(groups):
+    if not isinstance(groups, list):
+        raise SystemExit("the certificate is not a list of entries")
     expected = 0
     for k, group in enumerate(groups):
+        well_formed(k, group)
         first, last = group["centers"]
         if first != expected or last < first:
             raise SystemExit(f"entry {k}: centres {first}..{last} do not continue at {expected}")
         expected = last + 1
         ws = [(emit_lean.pack(w["boxes"]), w["level"]) for w in group["witnesses"]]
-        if any(not 0 <= h < 65536 for w in group["witnesses"] for h in w["boxes"]):
-            raise SystemExit(f"entry {k}: a height does not fit 16 bits")
-        if any(len(w["boxes"]) != 111 for w in group["witnesses"]):
-            raise SystemExit(f"entry {k}: a witness does not have 111 heights")
         ok, _ = emit_lean.grid_check78(first, last, ws, group["left"], group["right"])
         if not ok:
             raise SystemExit(f"entry {k}: the mirror of gridCheck78 fails")
@@ -141,6 +197,13 @@ def main():
     for name, text in files.items():
         (args.out / name).write_text(text, encoding="utf-8")
     print(f"wrote {len(files)} shards to {args.out}")
+    # Shards of an earlier run that this one does not produce would make --verify fail.
+    stale = sorted(p for p in args.out.glob("C*.lean") if p.name not in files)
+    for path in stale:
+        path.unlink()
+    if stale:
+        print(f"removed {len(stale)} stale shards from {args.out}: "
+              + ", ".join(p.name for p in stale))
 
 
 if __name__ == "__main__":

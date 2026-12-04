@@ -90,6 +90,10 @@ def grid_check78(first, last, ws, left, right):
     for orientation, blocks in ((False, left), (True, right)):
         start = 0
         for end, index in blocks:
+            if type(end) is not int or type(index) is not int or end < 0 or index < 0:
+                # gridCheck78 takes natural numbers; without this a negative index would
+                # pick a witness from the end of the Python list.
+                raise ValueError(f"block ({end!r}, {index!r}) is not a pair of natural numbers")
             if not start <= end <= 217:
                 return False, margins
             y, bud = prep[index] if index < len(prep) else ([0] * n, 0)
