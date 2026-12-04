@@ -1,0 +1,56 @@
+R=32 compact grid certificate, 2026-12-04 UTC
+Python 3.12.3, NumPy 1.26.4, SciPy 1.11.4, Lean 4.33.1
+Generation and replays from experiments/erdos530/grid-certificate-78/
+
+$ OPENBLAS_NUM_THREADS=1 python3 -IB generate.py
+113 center intervals, 115 box witnesses
+2791 peak intervals, both orientations
+least certified value 1087742016903487319/33973862400000000
+wrote row.json (92312 bytes)
+
+$ OPENBLAS_NUM_THREADS=1 python3 -IB generate.py ../../../../erdos530-grid78-work/row-regenerated.json
+113 center intervals, 115 box witnesses
+2791 peak intervals, both orientations
+least certified value 1087742016903487319/33973862400000000
+wrote row-regenerated.json (92312 bytes)
+$ cmp row.json ../../../../erdos530-grid78-work/row-regenerated.json
+exit 0
+$ sha256sum row.json
+e62996464e7b7f3cc81fe2a9eea3719c44bae6e532e868954af10ad5314f0f04  row.json
+
+$ python3 -IB verify.py
+113 center intervals, 115 witnesses, 2791 peak intervals
+167860 half-grid placements including the zero-profile tail, 769 centers by reflection
+least lower bound 1087742016903487319/33973862400000000, at (121, 132, 'right', 104, 113, 0)
+excess over 32 + 15/1000 is 68812167487319/33973862400000000
+
+$ OPENBLAS_NUM_THREADS=1 python3 -IB check_planes.py
+16943 ordinary charge vectors passed (3) in exact integers
+least direct bound 28165946368476449605749/879609302220800000000, at (1, 'left', 79, 82)
+
+$ python3 -IB benchmark.py
+Python CPU seconds, 102/103: 2.149382, 2.126156, 2.124746, 2.375673, 2.124150
+Python CPU seconds, 77/78:   0.386538, 0.383158, 0.606489, 0.378222, 0.380139
+reference kernel seconds 2400.00
+median ratio 0.180212, estimate 7.208 minutes
+slowest new / fastest old ratio 0.285521, estimate 11.421 minutes
+
+Local 102/103 calibration from the repository root, user/system/elapsed seconds
+$ for shard in ErdosSwarm/Erdos530Gap103/GridData/C*.lean
+  do
+    /usr/bin/time -f "%U %S %e $shard" lake env lean -j1 "$shard"
+  done
+12.76 2.05 14.72 ErdosSwarm/Erdos530Gap103/GridData/C00.lean
+12.75 2.13 14.76 ErdosSwarm/Erdos530Gap103/GridData/C01.lean
+12.74 2.11 14.75 ErdosSwarm/Erdos530Gap103/GridData/C02.lean
+12.80 2.20 14.95 ErdosSwarm/Erdos530Gap103/GridData/C03.lean
+12.84 2.11 14.88 ErdosSwarm/Erdos530Gap103/GridData/C04.lean
+12.77 2.12 14.80 ErdosSwarm/Erdos530Gap103/GridData/C05.lean
+12.82 2.16 14.90 ErdosSwarm/Erdos530Gap103/GridData/C06.lean
+12.93 2.18 15.03 ErdosSwarm/Erdos530Gap103/GridData/C07.lean
+13.22 2.15 15.27 ErdosSwarm/Erdos530Gap103/GridData/C08.lean
+19.79 3.02 24.35 ErdosSwarm/Erdos530Gap103/GridData/C09.lean
+14.07 2.26 16.31 ErdosSwarm/Erdos530Gap103/GridData/C10.lean
+13.92 2.20 16.01 ErdosSwarm/Erdos530Gap103/GridData/C11.lean
+2.14 1.28 3.40 ErdosSwarm/Erdos530Gap103/GridData/C12.lean
+Total user 165.55 s, system 27.97 s, elapsed 194.13 s. All 13 source checks exited 0.
