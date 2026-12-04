@@ -9,8 +9,9 @@ theorem visible_gap_78 :
 
 `Erdos530FC.ell` is the Formal Conjectures `ℓ` used by `visible_gap_103`.
 
-**Status of every claim here.** Nothing in this directory is Lean-checked beyond the
-fact that `Plan.lean` *compiles*: every new lemma is `sorry`. The math is proved on paper in
+`Rounding.lean` proves the common-rounding lemma A3a and exports it through
+`ErdosSwarm`. The remaining `sorry` declarations in `Plan.lean` mark open proof tasks.
+The paper argument appears in
 `experiments/erdos530/upper-smaller-k2/NOTES.md` (Theorems 1–2, row `R = 32`), and it uses
 `upper-new-cover/`, `upper-deletion-constant/` §4 (Theorem 5) and `upper-threshold/` §5
 (Lemma 2). Its finite part is a computation (`check.py` there). `Plan.lean` is **not**

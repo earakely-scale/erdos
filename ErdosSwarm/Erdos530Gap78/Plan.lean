@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos530Gap103.Main
+import ErdosSwarm.Erdos530Gap78.Rounding
 
 /-!
 # Proof plan for the 77/78 upper bound in Erdős #530
@@ -40,50 +41,7 @@ noncomputable section
 
 set_option exponentiation.threshold 1024
 
-/- ## Constants and definitions of `upper-smaller-k2/NOTES.md` §1 -/
-
-/-- The deficit `τ = 1/32` (shared with the 102/103 row). -/
-abbrev tau : ℝ := Erdos530Gap103.tau
-
-/-- The covering coefficient of Theorem 1 of the note. -/
-def K : ℝ := 7
-
-/-- The exceptional coefficient `s = 7999/1000` of §1. -/
-def sCoef : ℝ := 7999 / 1000
-
-/-- The allowance `ε = 1/1250` of §1 (as in the 102/103 row). -/
-def eps : ℝ := 1 / 1250
-
-/-- The kernel `W` of §1 (`q = 24`, `H = 5`, `β = 3/10`): a tent of width `5` and area
-`7/10` plus a tent of width `1/24` and area `3/10`. -/
-def kernel (y : ℝ) : ℝ :=
-  7 / 10 / 5 * max 0 (1 - |y| / 5) + 3 / 10 * 24 * max 0 (1 - 24 * |y|)
-
-/-- Heights (in thousandths) of the left endpoint profile at `j/2`, `j = 0, …, 8`. -/
-def profileHeights : List ℝ := [1000, 650, 463, 330, 228, 146, 77, 16, 0]
-
-/-- The left endpoint profile: linear interpolation of `profileHeights`, zero from `4` on
-and left of `0`. -/
-def profile (y : ℝ) : ℝ :=
-  if y < 0 ∨ 4 ≤ y then 0
-  else
-    (profileHeights.getD ⌊2 * y⌋₊ 0 * (1 - (2 * y - ⌊2 * y⌋₊)) +
-      profileHeights.getD (⌊2 * y⌋₊ + 1) 0 * (2 * y - ⌊2 * y⌋₊)) / 1000
-
-/-- `ψ` on `[0, 32]`: the profile and its reflection; zero outside. -/
-def psi (y : ℝ) : ℝ := if 0 ≤ y ∧ y ≤ 32 then profile y + profile (32 - y) else 0
-
-/-- The score (1) of an incidence of the outsider at `t` with the seed point at `y`, whose
-transported seed point is `gy`: complementary endpoint weights when `gy` is in the host,
-the full kernel weight otherwise. -/
-def score (t y gy : ℝ) : ℝ :=
-  if 0 ≤ gy ∧ gy ≤ 32 then kernel (y - t) / 2 * (1 + psi t - psi gy) else kernel (y - t)
-
-/-- `Q` of §1 for the new kernel: the weight of the positive integers that are not
-differences of `S`. -/
-def missingWeight (M : ℕ) (S : Finset ℕ) : ℝ :=
-  ∑ d ∈ (Icc 1 M).filter (fun d => ∀ a ∈ S, ∀ a' ∈ S, ((a : ℤ) - a').natAbs ≠ d),
-    kernel (32 * (d : ℝ) / M)
+/- The constants and definitions of §1 are in `Data.lean`. -/
 
 /- ## Stage 1, lemma 1: charging (§1, equation (1) and the sum before (2)) -/
 
@@ -116,47 +74,9 @@ theorem missing_energy {M : ℕ} {S : Finset ℕ} (hM : 0 < M) (hS : S ⊆ host 
       (M : ℝ) / 32 + S.card * kernel 0 := by
   sorry
 
-/- ## Stage 1, lemma 3: the lower bound at every centre (§2) -/
+/- ## Stage 1, lemma 3: the lower bound at every centre (§2)
 
-/-- The kernel at the grid difference `n` (mesh `1/24`). -/
-def gridWeight (n : ℤ) : ℝ := kernel ((n : ℝ) / 24)
-
-/-- `f_i`: the least value of `ψ` at the host nodes `i − 1, i, i + 1`. -/
-def fLow (i : ℤ) : ℝ :=
-  min (if 1 ≤ i then psi (((i - 1 : ℤ) : ℝ) / 24) else 1)
-    (min (psi ((i : ℝ) / 24)) (if i + 1 ≤ 768 then psi (((i + 1 : ℤ) : ℝ) / 24) else 1))
-
-/-- `e_r`: the left profile at `max(0, r − 2)/24`. -/
-def eProf (r : ℤ) : ℝ := profile (((max 0 (r - 2) : ℤ) : ℝ) / 24)
-
-/-- The node score of §2 at node `j` for the centre `i` and the peak `peak`: `none` is the
-row with zero profile; `some (right, k)` is a profile at the rounded endpoint `k`, extending
-rightward (`right`) or leftward. Exterior nodes (`r < 0`) get the full weight. -/
-def nodeScore (i : ℤ) (peak : Option (Bool × ℤ)) (j : ℤ) : ℝ :=
-  match peak with
-  | none => gridWeight (j - i) * (1 + fLow i) / 2
-  | some (right, k) =>
-    let r := if right then j - k else k - j
-    if r < 0 then gridWeight (j - i) else gridWeight (j - i) * (1 + fLow i - eProf r) / 2
-
-/-- The peaks allowed by `g(t) ∈ [0, 32]`: `k ≤ i` rightward, `k ≥ i` leftward. -/
-def Admissible (i : ℤ) : Option (Bool × ℤ) → Prop
-  | none => True
-  | some (right, k) => if right then k ≤ i else i ≤ k
-
-/-- **Brief A3a (rounding).** The common rounding `j = ⌊24 y + V⌋` with one uniform `V`
-keeps the expected grid energy and lowers the expected score; some `V` does at least as
-well as the mean. Analogue of `Erdos530Gap103.rounding`. -/
-theorem rounding {ι : Type*} (S : Finset ι) (y : ι → ℝ) {w : ℝ} (hw : 0 ≤ w)
-    (hy : ∀ a ∈ S, y a ∈ Set.Ioo (0 : ℝ) 32) {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 32)
-    (neg : Bool) (r : ℝ) (hgt : Erdos530Gap103.isoR neg r t ∈ Set.Icc (0 : ℝ) 32) :
-    ∃ (J : ι → ℤ) (i : ℤ) (peak : Option (Bool × ℤ)),
-      (∀ a ∈ S, J a ∈ Icc (0 : ℤ) 768) ∧ i ∈ Icc (0 : ℤ) 768 ∧ Admissible i peak ∧
-      w ^ 2 * ∑ a ∈ S, ∑ a' ∈ S, gridWeight (J a - J a') +
-          2 * sCoef * w * ∑ a ∈ S, nodeScore i peak (J a) ≤
-        w ^ 2 * ∑ a ∈ S, ∑ a' ∈ S, kernel (y a - y a') +
-          2 * sCoef * w * ∑ a ∈ S, score t (y a) (Erdos530Gap103.isoR neg r (y a)) := by
-  sorry
+The grid definitions and the proof of `rounding` (A3a) are in `Rounding.lean`. -/
 
 /-- **Brief A3b (grid certificate).** For every centre, every admissible peak (all
 translates and both orientations, and the zero-profile row), every nonnegative grid mass of
