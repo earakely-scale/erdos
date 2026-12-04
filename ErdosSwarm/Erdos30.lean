@@ -164,6 +164,118 @@ theorem h_five : h 5 = 3 := by
       (Set.IsSidon.subset hS hGF)
   · simpa only [h_four] using h_mono (show 4 ≤ 5 by decide)
 
+/-- Six points still carry only a Sidon triple: each of the fifteen four-element subsets of
+`[1, 6]` has a repeated pair sum (four points have six positive differences, and only the
+five values `1, …, 5` are available). -/
+theorem h_six : h 6 = 3 := by
+  apply le_antisymm
+  · by_contra! hlarge
+    obtain ⟨F, hF, hS, hcard⟩ := exists_eq_h 6
+    obtain ⟨G, hGF, hGcard⟩ := Finset.exists_subset_card_eq (show 4 ≤ F.card by omega)
+    have hcollision : ∀ G ∈ (Finset.Icc 1 6 : Finset ℕ).powersetCard 4,
+        ¬ IsSidon (G : Set ℕ) := by
+      simp only [IsSidon, Finset.mem_coe]
+      decide
+    exact hcollision G (Finset.mem_powersetCard.mpr ⟨hGF.trans hF, hGcard⟩)
+      (Set.IsSidon.subset hS hGF)
+  · simpa only [h_five] using h_mono (show 5 ≤ 6 by decide)
+
+/-- The Sidon set `{1, 2, 5, 7}` is a largest one in `[1, 7]`. -/
+theorem h_seven : h 7 = 4 := by
+  apply le_antisymm
+  · simpa only [h_six] using h_succ_le 6
+  · exact four_le_h_seven
+
+/-- The positive differences of a Sidon set in `[1, N]` are distinct and lie in `[1, N - 1]`,
+so a Sidon set with `k` elements needs `k.choose 2 ≤ N - 1`. -/
+theorem sidon_card_choose_two_le {F : Finset ℕ} {N : ℕ} (hS : IsSidon (F : Set ℕ))
+    (hF : F ⊆ Finset.Icc 1 N) : F.card.choose 2 ≤ N - 1 := by
+  let pairs := (F ×ˢ F).filter fun p => p.1 < p.2
+  let diff : ℕ × ℕ → ℕ := fun p => p.2 - p.1
+  have mem_pairs {a b : ℕ} (hp : (a, b) ∈ pairs) : (a ∈ F ∧ b ∈ F) ∧ a < b :=
+    ⟨Finset.mem_product.mp (Finset.mem_filter.mp hp).1, (Finset.mem_filter.mp hp).2⟩
+  have hinj : Set.InjOn diff (pairs : Set (ℕ × ℕ)) := by
+    intro (a, b) hab (c, d) hcd heq
+    obtain ⟨⟨ha, hb⟩, hab'⟩ := mem_pairs (Finset.mem_coe.mp hab)
+    obtain ⟨⟨hc, hd⟩, hcd'⟩ := mem_pairs (Finset.mem_coe.mp hcd)
+    have hsum : a + d = c + b := by
+      dsimp only [diff] at heq
+      omega
+    rcases hS a ha c hc d hd b hb hsum with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · rfl
+    · omega
+  have himg : pairs.image diff ⊆ Finset.Icc 1 (N - 1) := by
+    intro x hx
+    obtain ⟨⟨a, b⟩, hab, rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨⟨ha, hb⟩, hab'⟩ := mem_pairs hab
+    obtain ⟨ha₁, ha₂⟩ := Finset.mem_Icc.mp (hF ha)
+    obtain ⟨hb₁, hb₂⟩ := Finset.mem_Icc.mp (hF hb)
+    apply Finset.mem_Icc.mpr
+    dsimp only [diff]
+    omega
+  calc
+    F.card.choose 2 = pairs.card := (Finset.card_product_filter_lt (s := F)).symm
+    _ = (pairs.image diff).card := (Finset.card_image_of_injOn hinj).symm
+    _ ≤ (Finset.Icc 1 (N - 1)).card := Finset.card_le_card himg
+    _ = N - 1 := by rw [Nat.card_Icc]; omega
+
+/-- The difference count for `h`: `h N` points have `(h N).choose 2` distinct positive
+differences below `N`. -/
+theorem h_choose_two_le (N : ℕ) : (h N).choose 2 ≤ N - 1 := by
+  obtain ⟨F, hF, hS, hcard⟩ := exists_eq_h N
+  simpa only [hcard] using sidon_card_choose_two_le hS hF
+
+/-- The difference count without binomials: `h N * (h N - 1) ≤ 2 * (N - 1)`. -/
+theorem h_mul_pred_le (N : ℕ) : h N * (h N - 1) ≤ 2 * (N - 1) := by
+  have hc := h_choose_two_le N
+  rw [Nat.choose_two_right] at hc
+  have heven : 2 ∣ h N * (h N - 1) := (Nat.even_mul_pred_self (h N)).two_dvd
+  omega
+
+/-- If `k + 1` points would have more positive differences than `[1, N]` allows, then
+`h N ≤ k`. -/
+theorem h_le_of_lt_choose_two {N k : ℕ} (hk : N - 1 < (k + 1).choose 2) : h N ≤ k := by
+  by_contra! hlarge
+  have := Nat.choose_le_choose 2 (show k + 1 ≤ h N from hlarge)
+  have := h_choose_two_le N
+  omega
+
+/-- Five points have ten positive differences, more than `[1, 8]` allows. -/
+theorem h_eight : h 8 = 4 :=
+  le_antisymm (h_le_of_lt_choose_two (by decide))
+    (by simpa only [h_seven] using h_mono (show 7 ≤ 8 by decide))
+
+/-- Five points have ten positive differences, more than `[1, 9]` allows. -/
+theorem h_nine : h 9 = 4 :=
+  le_antisymm (h_le_of_lt_choose_two (by decide))
+    (by simpa only [h_seven] using h_mono (show 7 ≤ 9 by decide))
+
+/-- Five points have ten positive differences, more than `[1, 10]` allows. -/
+theorem h_ten : h 10 = 4 :=
+  le_antisymm (h_le_of_lt_choose_two (by decide))
+    (by simpa only [h_seven] using h_mono (show 7 ≤ 10 by decide))
+
+/-- In `[1, 11]` the difference count alone allows five points (ten differences, values
+`1, …, 10`), but there is no perfect Golomb ruler with five marks: each of the 462
+five-element subsets of `[1, 11]` has a repeated pair sum (checked by kernel evaluation). -/
+theorem h_eleven : h 11 = 4 := by
+  apply le_antisymm
+  · by_contra! hlarge
+    obtain ⟨F, hF, hS, hcard⟩ := exists_eq_h 11
+    obtain ⟨G, hGF, hGcard⟩ := Finset.exists_subset_card_eq (show 5 ≤ F.card by omega)
+    have hcollision : ∀ G ∈ (Finset.Icc 1 11 : Finset ℕ).powersetCard 5,
+        ¬ IsSidon (G : Set ℕ) := by
+      simp only [IsSidon, Finset.mem_coe]
+      decide +kernel
+    exact hcollision G (Finset.mem_powersetCard.mpr ⟨hGF.trans hF, hGcard⟩)
+      (Set.IsSidon.subset hS hGF)
+  · simpa only [h_seven] using h_mono (show 7 ≤ 11 by decide)
+
+/-- The Sidon set `{1, 2, 5, 10, 12}` is a largest one in `[1, 12]`: six points would have
+fifteen positive differences. -/
+theorem h_twelve : h 12 = 5 :=
+  le_antisymm (h_le_of_lt_choose_two (by decide)) five_le_h_twelve
+
 theorem h_le_two_sqrt (N : ℕ) : (h N : ℝ) ≤ 2 * Real.sqrt N := by
   obtain ⟨F, hF, hS, hc⟩ := exists_eq_h N
   have hsq := ErdosSwarm.Erdos329.sidon_card_sq hS (fun x hx => hF hx)
