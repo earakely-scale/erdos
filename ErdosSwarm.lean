@@ -145,6 +145,7 @@ import ErdosSwarm.Erdos530Gap103.SeedLower
 import ErdosSwarm.Erdos530Gap78.Host
 import ErdosSwarm.Erdos530Gap103.Assembly
 import ErdosSwarm.Erdos530Gap103.Main
+import ErdosSwarm.Erdos530Gap78.Energy
 import ErdosSwarm.Erdos530Gap78.Charging
 import ErdosSwarm.Erdos530Gap78.Parameters
 import ErdosSwarm.Erdos530Gap78.Rounding

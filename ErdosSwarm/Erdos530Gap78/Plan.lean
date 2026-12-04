@@ -1,6 +1,7 @@
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.Charging
 import ErdosSwarm.Erdos530Gap103.Main
+import ErdosSwarm.Erdos530Gap78.Energy
 import ErdosSwarm.Erdos530Gap78.Host
 import ErdosSwarm.Erdos530Gap78.Parameters
 import ErdosSwarm.Erdos530Gap78.Rounding
@@ -47,18 +48,11 @@ set_option exponentiation.threshold 1024
 
 /- The definitions and the charging inequality (A1) are in `Data.lean` and `Charging.lean`. -/
 
-/- ## Stage 1, lemma 2: the missing energy (§1, the display before (2)) -/
+/- ## Stage 1, lemma 2: the missing energy (§1, the display before (2))
 
-/-- **Brief A2.** Each positive difference of the Sidon set occurs once; the right-endpoint
-sum of the decreasing kernel over all positive integers is at most `M/64`. Same proof as
-`Erdos530Gap103.missing_energy` for the new kernel (generalise that proof over the kernel
-rather than copying it). -/
-theorem missing_energy {M : ℕ} {S : Finset ℕ} (hM : 0 < M) (hS : S ⊆ host M)
-    (hsid : IsSidon (S : Set ℕ)) :
-    2 * missingWeight M S +
-        ∑ a ∈ S, ∑ a' ∈ S, kernel (Erdos530Gap103.coord M a - Erdos530Gap103.coord M a') ≤
-      (M : ℝ) / 32 + S.card * kernel 0 := by
-  sorry
+**Brief A2, proved:** `missing_energy` (this statement, unchanged) is in
+`ErdosSwarm/Erdos530Gap78/Energy.lean`, from `missing_energy_of_kernel`, the proof of
+`Erdos530Gap103.missing_energy` generalised over an even kernel. -/
 
 /- ## Stage 1, lemma 3: the lower bound at every centre (§2)
 

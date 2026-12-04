@@ -23,6 +23,11 @@ imported from `ErdosSwarm.lean`, because the axiom check rejects `sorry`. Check 
 `sorry` is gone, rename it to `Assembly.lean`, add a `Main.lean` and import both, as was
 done for 102/103 (commit c993bde).
 
+Progress: the shared definitions (constants, `kernel`, `profile`, `psi`, `score`,
+`missingWeight`) are in `Data.lean`; A2 (`missing_energy`) is proved in `Energy.lean`. Both
+are imported from `ErdosSwarm.lean`. Line numbers `l. N` below refer to `Plan.lean` at
+19e69af, before the definitions moved out.
+
 ## One change from the note: the tail
 
 Note §3 bounds the tail with the martingale Lemma 4 of `upper-deletion-constant/`. That
@@ -113,7 +118,7 @@ what must be accepted first.
 | Brief | Lemma (`Plan.lean`) | Source | Deps | Estimate |
 |---|---|---|---|---|
 | A1 | `second_occurrence` | note §1 (1), sum before (2) | — | Proved in `Charging.lean` |
-| A2 | `missing_energy` (l. 112) | note §1, display before (2) | — | 1 turn (generalise `Erdos530Gap103.missing_energy` over a decreasing even kernel; then instantiate both kernels) |
+| A2 | `missing_energy` (l. 112) | note §1, display before (2) | — | **proved** in `Energy.lean` (t-67ffc3cb35): `missing_energy_of_kernel` generalises the 103 proof over an even kernel; the 103 file is left unchanged |
 | A3a | `rounding` (l. 150) | note §2 ¶1–3 | — | 2–3 turns (energy part reuses the 103 common-rounding identity once generalised over the kernel; the score part is new: floor/ceiling bound `q|y−a| ≥ r−2`, monotone profile) |
 | A3b | `grid_lower` (l. 165) | note §2 (3), `check.py` | — | **the risk**: see "Certificate" below; 4–8 turns split A3b-0…A3b-4 |
 | A3c | `seed_lower` (l. 175) | note §2 last ¶ | A3a, A3b | ½ turn (model `Erdos530Gap103/SeedLower.lean`) |
