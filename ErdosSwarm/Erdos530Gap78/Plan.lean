@@ -6,6 +6,7 @@ import ErdosSwarm.Erdos530Gap78.Energy
 import ErdosSwarm.Erdos530Gap78.Host
 import ErdosSwarm.Erdos530Gap78.Parameters
 import ErdosSwarm.Erdos530Gap78.Rounding
+import ErdosSwarm.Erdos530Gap78.Main89
 import ErdosSwarm.Erdos530Gap78.Cover
 import ErdosSwarm.Erdos530Gap78.Constants
 import ErdosSwarm.Erdos530Gap78.Assembly
@@ -62,28 +63,13 @@ set_option exponentiation.threshold 1024
 
 The grid definitions and the proof of `rounding` (A3a) are in `Rounding.lean`. -/
 
-/-- **Brief A3b (grid certificate).** For every centre, every admissible peak (all
-translates and both orientations, and the zero-profile row), every nonnegative grid mass of
-total at least `31 − 10⁻⁵` has `uᵀGu + 2 s Zᵀu ≥ 32 + 15/1000`: inequality (3) with the
-block charges of `upper-smaller-k2/check.py` (14,550 blocks), checked by the kernel. -/
-theorem grid_lower (u : ℤ → ℝ) (hu : ∀ j ∈ Icc (0 : ℤ) 768, 0 ≤ u j)
-    (hmass : 31 - 1 / 10 ^ 5 ≤ ∑ j ∈ Icc (0 : ℤ) 768, u j)
-    {i : ℤ} (hi : i ∈ Icc (0 : ℤ) 768) {peak : Option (Bool × ℤ)} (hpeak : Admissible i peak) :
-    32 + 15 / 1000 ≤
-      ∑ j ∈ Icc (0 : ℤ) 768, ∑ k ∈ Icc (0 : ℤ) 768, u j * u k * gridWeight (j - k) +
-        2 * sCoef * ∑ j ∈ Icc (0 : ℤ) 768, u j * nodeScore i peak j := by
-  sorry
-
-/-- **Brief A3c.** §2: the reverse strict inequality of (2) at every centre, from
-`rounding` and `grid_lower` (as `Erdos530Gap103.seed_lower` from its two parts). -/
-theorem seed_lower {ι : Type*} (S : Finset ι) (y : ι → ℝ) {w : ℝ} (hw : 0 ≤ w)
-    (hy : ∀ a ∈ S, y a ∈ Set.Ioo (0 : ℝ) 32) (hmass : 31 - 1 / 10 ^ 5 ≤ S.card * w)
-    {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 32) (neg : Bool) (r : ℝ)
-    (hgt : Erdos530Gap103.isoR neg r t ∈ Set.Icc (0 : ℝ) 32) :
-    32 + 14 / 1000 <
-      w ^ 2 * ∑ a ∈ S, ∑ a' ∈ S, kernel (y a - y a') +
-        2 * sCoef * w * ∑ a ∈ S, score t (y a) (Erdos530Gap103.isoR neg r (y a)) := by
-  sorry
+/- **Briefs A3b and A3c, proved.** `grid_lower` (inequality (3) at every centre, for every
+admissible peak and every nonnegative grid mass of total at least `31 − 10⁻⁵`; this
+statement, unchanged) is in `GridLower.lean`: the kernel-checked certificate
+`GridData78/` with `grid_cells78` (A3b-1, A3b-3), the soundness of the test
+`grid_lower_of_check78` (A3b-2, `GridBridge.lean`) and the reflection `j ↦ 768 − j` for the
+centres `i > 384` (A3b-4, `SeedLower.lean`). `seed_lower` (this statement, unchanged) is in
+`Main89.lean`, from `rounding` and `grid_lower` (`seed_lower_of_grid` in `SeedLower.lean`). -/
 
 /- The conditional outsider bound and cover (A4) are proved in `Cover.lean`. -/
 
@@ -96,7 +82,7 @@ accepted `entropy_and_error_103` (same `gap`, `tail`, `reserve`), at
 `Erdos530Gap103.visible_gap_103_of_inputs` with `K = 7`. -/
 theorem visible_gap_89_of_inputs (inputs : CoverInputs) (N : ℕ) (hN : 2 ^ 720 ≤ N) :
     (Erdos530FC.ell N : ℝ) < (88 / 89) * Real.sqrt N :=
-  -- Proved in `Host.lean` from the cover; the only `sorry` left here is `cover_7_of_inputs`.
+  -- Proved in `Host.lean` from the cover (`cover_7_of_inputs`, `Cover.lean`).
   visible_gap_89_of_cover (fun hm => cover_7_of_inputs inputs hm) N hN
 
 /- ## Stage 2: the doubled deletion (`upper-deletion-constant/` Lemma 3 and Theorem 5) -/
@@ -175,10 +161,8 @@ theorem visible_gap_78 :
     ∀ N : ℕ, 2 ^ 720 ≤ N → (Erdos530FC.ell N : ℝ) < (77 / 78) * Real.sqrt N :=
   visible_gap_78_of_inputs inputs
 
-/-- The stage-1 milestone from the cover inputs alone. -/
-theorem visible_gap_89 :
-    ∀ N : ℕ, 2 ^ 720 ≤ N → (Erdos530FC.ell N : ℝ) < (88 / 89) * Real.sqrt N :=
-  visible_gap_89_of_inputs inputs.toCoverInputs
+/- The stage-1 milestone `visible_gap_89 : ∀ N, 2^720 ≤ N → ℓ(N) < (88/89)·√N` is proved in
+`Main89.lean` (no `sorry`; imported from the library root). -/
 
 end
 

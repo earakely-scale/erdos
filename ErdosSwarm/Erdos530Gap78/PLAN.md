@@ -14,8 +14,11 @@ theorem visible_gap_78 :
 outsider bound and the `K = 7` cover conditional on charging, missing energy and the seed
 lower bound. `Host.lean` deduces the `88/89` bound from that cover. `Refined.lean` proves
 the leaf count and the recorded-set size bound B2 at level `⌈m^{5/32}⌉`. `Selection.lean`
-proves B3e, `graph_size_96` conditional on the window transfer (12). `ErdosSwarm`
-exports these proofs. The remaining `sorry` declarations in `Plan.lean` mark open proof tasks.
+proves B3e, `graph_size_96` conditional on the window transfer (12). **Stage 1 is complete:**
+`Main89.lean` proves `visible_gap_89 : ∀ N, 2^720 ≤ N → ℓ(N) < (88/89)√N` with no `sorry`
+(`grid_lower` in `GridLower.lean`, `seed_lower` in `Main89.lean`). `ErdosSwarm`
+exports these proofs. The remaining `sorry` declaration in `Plan.lean` (`window_transfer`,
+B3d) marks the open proof task.
 The paper argument appears in
 `experiments/erdos530/upper-smaller-k2/NOTES.md` (Theorems 1–2, row `R = 32`), and it uses
 `upper-new-cover/`, `upper-deletion-constant/` §4 (Theorem 5) and `upper-threshold/` §5
@@ -122,10 +125,10 @@ what must be accepted first.
 | A1 | `second_occurrence` | note §1 (1), sum before (2) | — | Proved in `Charging.lean` |
 | A2 | `missing_energy` (l. 112) | note §1, display before (2) | — | **proved** in `Energy.lean` (t-67ffc3cb35): `missing_energy_of_kernel` generalises the 103 proof over an even kernel; the 103 file is left unchanged |
 | A3a | `rounding` (l. 150) | note §2 ¶1–3 | — | 2–3 turns (energy part reuses the 103 common-rounding identity once generalised over the kernel; the score part is new: floor/ceiling bound `q|y−a| ≥ r−2`, monotone profile) |
-| A3b | `grid_lower` (l. 165) | note §2 (3), `check.py` | — | **the risk**: see "Certificate" below; 4–8 turns split A3b-0…A3b-4 |
-| A3c | `seed_lower` (l. 175) | note §2 last ¶ | A3a, A3b | ½ turn (model `Erdos530Gap103/SeedLower.lean`) |
+| A3b | `grid_lower` | note §2 (3), `check.py` | — | **proved** in `GridLower.lean` (A3b-0…A3b-4, see "Certificate" below) |
+| A3c | `seed_lower` | note §2 last ¶ | A3a, A3b | **proved** in `Main89.lean`, by `seed_lower_of_grid : GridLowerUpTo 768 → …` (`SeedLower.lean`) applied to `grid_lower` |
 | A4 | `few_outsiders_of_inputs` (l. 196), `cover_7_of_inputs` (l. 215) | note §1–2, Theorem 1 | A1–A3 (as inputs) | 2 turns (copy of `Erdos530Gap103.few_outsiders_of_inputs` / `cover_35_4_of_inputs`; the identity isometry for vertices with no double occurrence; arithmetic `s + ε − 1 + R/m < 7`) |
-| A5 | `visible_gap_89_of_inputs` (l. 231) | note §3 (canonical deletion) | A4 | **host part proved** in `Host.lean` (t-e31171d576): `visible_gap_89_of_cover` takes the conclusion of `cover_7_of_inputs` as hypothesis `Cover7`; `Plan.lean` applies it to `cover_7_of_inputs` |
+| A5 | `visible_gap_89_of_inputs` (l. 231) | note §3 (canonical deletion) | A4 | **host part proved** in `Host.lean` (t-e31171d576): `visible_gap_89_of_cover` takes the conclusion of `cover_7_of_inputs` as hypothesis `Cover7`; `Plan.lean` applies it to `cover_7_of_inputs`. **`visible_gap_89` itself is proved** in `Main89.lean` |
 | B1 | `indep_tail` (l. 241) | upper-threshold §5 Lemma 2 + Markov | t-74d6da052f | **Proved** in `IndepTail.lean` (t-ca2a676774); `Plan.lean` imports it and `indepTail_holds` (Assembly.lean) discharges `IndepTail` |
 | B2 | `refined_count` (l. 261), `refined_leaf` (l. 270) | upper-deletion-constant §4 (6) | — | Proved in `Refined.lean` using the general level bound in `Erdos530Gap103/Recorded.lean` |
 | B3 | `graph_size_96` (l. 283) | upper-deletion-constant §4, Theorem 5 (7) | — | split B3a–B3e below; B3a, B3b, B3c and B3e are proved (`GraphSize.lean`, `SignedCount.lean`, `Selection.lean`), so `graph_size_96` follows from `WindowTransfer` (B3d, open) |
@@ -236,6 +239,14 @@ unchanged. Only the table and the boolean checker are new.
   gridCheck78 first last ws left right = true`. A3b-4 combines it with A3b-2's implication.
 * **A3b-4.** `grid_lower` from A3b-2/3, with the reflection for `i > 384` and the
   `(31 − 10⁻⁵)` mass step of `grid_lower_of_certificate`. 1 turn.
+  **Proved** in `GridLower.lean`: `grid_bridge78 : GridBridge78` restates A3b-2's
+  `grid_lower_of_check78` (on a centre interval where `gridCheck78` is `true`, the inequality
+  of `grid_lower` holds at each of its centres; the mass bound is part of it, since the
+  checker's budget contains `31 − 10⁻⁵`), `grid_lower_of_bridge : GridBridge78 →
+  GridLowerUpTo 768` combines it with `grid_cells78` and the reflection `grid_lower_of_half`
+  of `SeedLower.lean` (`nodeScore_reflect`, `fLow_reflect`, `admissible_reflect`), and
+  `grid_lower` is the plan's statement. `GridLowerUpTo top` is the statement of `grid_lower`
+  at the centres `0 ≤ i ≤ top`.
 
 The other finite inputs use `norm_num` on rationals: the constants `(1/3, 18, 183)`
 (already in `incidence`), the comparison in (2) at `m = 2^240`, `s + ε − 1 + R/m < 7`, the
@@ -258,11 +269,12 @@ proved in a new file imported from `ErdosSwarm.lean`, with `scripts/check.sh` pa
 4. **A3b-0** the certificate experiment above (offline, Python; no Lean). Submit the
    generator, its log and the measured kernel-time estimate.
 5. **A3b-1 … A3b-4** after A3b-0 is accepted.
-6. **A3c** `seed_lower` after A3a and A3b.
+6. **A3c** `seed_lower` after A3a and A3b. Done (`Main89.lean`).
 7. **A4** `few_outsiders_of_inputs` + `cover_7_of_inputs` (with A1–A3 as `inputs`; it can
    start at once).
-8. **A5** `visible_gap_89_of_inputs`, with A4 as input. Done up to A4: `Host.lean` proves
-   `visible_gap_89_of_cover` (imported from `ErdosSwarm.lean`).
+8. **A5** `visible_gap_89_of_inputs`, with A4 as input. Done: `Host.lean` proves
+   `visible_gap_89_of_cover` and `Main89.lean` proves `visible_gap_89` (both imported from
+   `ErdosSwarm.lean`).
 9. **B1** `indep_tail`, after t-74d6da052f is accepted.
 10. **B2** `Refined.lean` proves `refined_count` and `refined_leaf`.
 11. **B3a**, a *starter* (pure combinatorics), then **B3b**, **B3c**, **B3d**, **B3e**.
