@@ -142,6 +142,7 @@ import ErdosSwarm.Erdos530Gap103.Rounding
 import ErdosSwarm.Erdos530Gap103.GridQuadratic
 import ErdosSwarm.Erdos530Gap103.GridCertificate
 import ErdosSwarm.Erdos530Gap103.SeedLower
+import ErdosSwarm.Erdos530Gap78.Host
 import ErdosSwarm.Erdos530Gap103.Assembly
 import ErdosSwarm.Erdos530Gap103.Main
 import ErdosSwarm.Erdos530Gap78.Rounding

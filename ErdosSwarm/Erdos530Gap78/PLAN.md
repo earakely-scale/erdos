@@ -116,7 +116,7 @@ what must be accepted first.
 | A3b | `grid_lower` (l. 165) | note §2 (3), `check.py` | — | **the risk**: see "Certificate" below; 4–8 turns split A3b-0…A3b-4 |
 | A3c | `seed_lower` (l. 175) | note §2 last ¶ | A3a, A3b | ½ turn (model `Erdos530Gap103/SeedLower.lean`) |
 | A4 | `few_outsiders_of_inputs` (l. 196), `cover_7_of_inputs` (l. 215) | note §1–2, Theorem 1 | A1–A3 (as inputs) | 2 turns (copy of `Erdos530Gap103.few_outsiders_of_inputs` / `cover_35_4_of_inputs`; the identity isometry for vertices with no double occurrence; arithmetic `s + ε − 1 + R/m < 7`) |
-| A5 | `visible_gap_89_of_inputs` (l. 231) | note §3 (canonical deletion) | A4 | 1 turn (host part of `visible_gap_103_of_inputs` with `K = 7`, new `δ = 31263/781250`) |
+| A5 | `visible_gap_89_of_inputs` (l. 231) | note §3 (canonical deletion) | A4 | **host part proved** in `Host.lean` (t-e31171d576): `visible_gap_89_of_cover` takes the conclusion of `cover_7_of_inputs` as hypothesis `Cover7`; `Plan.lean` applies it to `cover_7_of_inputs` |
 | B1 | `indep_tail` (l. 241) | upper-threshold §5 Lemma 2 + Markov | t-74d6da052f | 1–2 turns (transfer `deletionLaw`'s measure to the subset sum `∑_S q^|S|(1−q)^{n−|S|}`; Markov on `y^α`) |
 | B2 | `refined_count` (l. 261), `refined_leaf` (l. 270) | upper-deletion-constant §4 (6) | — | 1–2 turns (generalise `leaf_count`/`Recorded.lean` from level `⌈m^{1/8}⌉` to any `L ≥ 3`, then instantiate `⌈m^{5/32}⌉`) |
 | B3 | `graph_size_96` (l. 283) | upper-deletion-constant §4, Theorem 5 (7) | — | **8–12 turns**, split B3a–B3e below |
@@ -219,7 +219,8 @@ proved in a new file imported from `ErdosSwarm.lean`, with `scripts/check.sh` pa
 6. **A3c** `seed_lower` after A3a and A3b.
 7. **A4** `few_outsiders_of_inputs` + `cover_7_of_inputs` (with A1–A3 as `inputs`; it can
    start at once).
-8. **A5** `visible_gap_89_of_inputs`, with A4 as input. It can start at once.
+8. **A5** `visible_gap_89_of_inputs`, with A4 as input. Done up to A4: `Host.lean` proves
+   `visible_gap_89_of_cover` (imported from `ErdosSwarm.lean`).
 9. **B1** `indep_tail`, after t-74d6da052f is accepted.
 10. **B2** `refined_count` + `refined_leaf`.
 11. **B3a**, a *starter* (pure combinatorics), then **B3b**, **B3c**, **B3d**, **B3e**.

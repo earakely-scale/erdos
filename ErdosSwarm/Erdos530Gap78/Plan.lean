@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap103.Main
+import ErdosSwarm.Erdos530Gap78.Host
 import ErdosSwarm.Erdos530Gap78.Rounding
 import ErdosSwarm.Erdos530Gap78.Cover
 
@@ -113,8 +114,9 @@ accepted `entropy_and_error_103` (same `gap`, `tail`, `reserve`), at
 `(31/32)² < (1 − δ − η)(88/89)²`. A copy of the host part of
 `Erdos530Gap103.visible_gap_103_of_inputs` with `K = 7`. -/
 theorem visible_gap_89_of_inputs (inputs : CoverInputs) (N : ℕ) (hN : 2 ^ 720 ≤ N) :
-    (Erdos530FC.ell N : ℝ) < (88 / 89) * Real.sqrt N := by
-  sorry
+    (Erdos530FC.ell N : ℝ) < (88 / 89) * Real.sqrt N :=
+  -- Proved in `Host.lean` from the cover; the only `sorry` left here is `cover_7_of_inputs`.
+  visible_gap_89_of_cover (fun hm => cover_7_of_inputs inputs hm) N hN
 
 /- ## Stage 2: the doubled deletion (`upper-deletion-constant/` Lemma 3 and Theorem 5) -/
 
