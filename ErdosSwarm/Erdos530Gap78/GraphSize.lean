@@ -296,12 +296,12 @@ theorem card_sumEqualities_le (U : Finset ℕ) {D : ℕ} (hD : ∀ a ∈ U, a �
 
 /-! ## (9) at `m = √M ≥ 2^256`, `L = ⌈m^(5/32)⌉` -/
 
-private lemma rpow_div_32 {m : ℝ} (hm : 0 ≤ m) (k : ℕ) :
+lemma rpow_div_32 {m : ℝ} (hm : 0 ≤ m) (k : ℕ) :
     m ^ ((k : ℝ) / 32) = (m ^ (1 / 32 : ℝ)) ^ k := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul hm]; ring_nf
 
 /-- Write `m = t^32`. Then `t ≥ 2^8`, `L ≤ 2 t^5` and `m^(69/32) = t^69`. -/
-private lemma root_facts {m : ℝ} (hm : (2 : ℝ) ^ 256 ≤ m) :
+lemma root_facts {m : ℝ} (hm : (2 : ℝ) ^ 256 ≤ m) :
     let t := m ^ (1 / 32 : ℝ)
     (2 : ℝ) ^ 8 ≤ t ∧ m = t ^ 32 ∧ m ^ (69 / 32 : ℝ) = t ^ 69 ∧ m ^ (47 / 32 : ℝ) = t ^ 47 ∧
       m ^ (29 / 16 : ℝ) = t ^ 58 ∧ (level532 m : ℝ) ≤ 2 * t ^ 5 := by
@@ -903,7 +903,7 @@ theorem sum_tripleReps_le (G : SimpleGraph ℕ) {U S : Finset ℕ} (hSU : S ⊆ 
     _ ≤ _ := by omega
 
 /-- `X ≥ 0` and `X² ≤ c² t^116` give `X ≤ c t^58`. -/
-private lemma le_of_sq_le_116 {X c t : ℝ} (hc : 0 ≤ c) (h : X ^ 2 ≤ c ^ 2 * t ^ 116) :
+lemma le_of_sq_le_116 {X c t : ℝ} (hc : 0 ≤ c) (h : X ^ 2 ≤ c ^ 2 * t ^ 116) :
     X ≤ c * t ^ 58 := by
   have h' : X ^ 2 ≤ (c * t ^ 58) ^ 2 := by rw [mul_pow, ← pow_mul]; exact h
   exact abs_le_of_sq_le_sq' h' (by positivity) |>.2

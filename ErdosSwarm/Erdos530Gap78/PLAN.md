@@ -143,7 +143,11 @@ the conclusions of `leaf_census` at level `L`. It splits into:
   2 turns.
 * **B3c** (11): the signed count for a seed with repeated differences. It generalises the
   accepted `Erdos530Gap.signed_collision_le` (Sidon seeds) to `Q₀ = ∑ W(d/λM)(1 − r_S(d))`,
-  with error `18000 m^{29/16}`. 2 turns.
+  with error `18000 m^{29/16}`. **Proved** in `SignedCount.lean`:
+  `signed_collision_le_18000` (`∑_{x∈B} Row.score M λ S x ≤ b(b−1) + signedMissing M λ S +
+  18000 m^{29/16}` for an independent `S ⊆ U` and any `B ⊆ U∖S`, with the hypotheses of
+  `graph_size_96`), from the weight-free `weighted_signed_collision_le`. The row is the
+  accepted `Erdos530Gap.Row` (`peak = 491/25`, `W(0) = 282492/2500`).
 * **B3d** (12): the uniform window transfer with signed multiplicities, at the `R = 100,
   s = 48`, `r = 1/100` row (3,201 cases, least squared margin `51034/1000`). First check
   whether the accepted `Window*` chain (`WindowEnergy.energy_add_missing_le`,
