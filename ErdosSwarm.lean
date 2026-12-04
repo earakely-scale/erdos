@@ -115,6 +115,7 @@ import ErdosSwarm.Erdos530Gap428.Parameters
 import ErdosSwarm.Erdos530Gap.Main
 import ErdosSwarm.Erdos530Gap428.Coin
 import ErdosSwarm.Erdos530Gap428.GridConvolution
+import ErdosSwarm.Erdos530Gap428.WindowEnergy
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Uniform
 import ErdosSwarm.Erdos707

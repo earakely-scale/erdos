@@ -2,14 +2,16 @@ import ErdosSwarm.Erdos530Gap428.WindowDuality
 import ErdosSwarm.Erdos530Gap.Assembly
 import ErdosSwarm.Erdos530Gap428.Coin
 import ErdosSwarm.Erdos530Gap428.GridConvolution
+import ErdosSwarm.Erdos530Gap428.Parameters
+import ErdosSwarm.Erdos530Gap428.WindowEnergy
 import Batteries.Tactic.OpenPrivate
 
 /-!
 # Proof plan for the 427/428 upper bound in Erdős #530
 
 The eight inputs share the definitions in `ErdosSwarm/Erdos530Gap428/Data.lean`.
-`Coin.lean` proves the first input and `GridConvolution.lean` the sixth. The remaining
-numbered declarations are proof tasks.
+Each completed input is imported from its proof module. The remaining numbered
+declarations are proof tasks.
 `visible_gap_428_of_inputs` proves their implication for the real-set function ℓ.
 
 Sections 1–4 of `experiments/erdos530/upper-smaller-k/NOTES.md` supply the row and
@@ -63,17 +65,6 @@ theorem cut_collision_le (pairs : type_of% @fair_coin_pair)
       (B.card : ℝ) * ((B.card : ℝ) - 1) + missing M S := by
   sorry
 
-/-- 3. `WindowEnergy.lean`. Equation (3). Apply the positive-difference
-window identity separately at the eight widths. Both orders use the same
-positive difference and the diagonal contributes S.card · W(0). The host
-bound and the exact ceiling give S.card ≤ √M and the indicated allowance. -/
-theorem missing_energy_le {M : ℕ} {S : Finset ℕ}
-    (hm : 10 ^ 14 / sigma ^ 2 ≤ Real.sqrt M) (hS : S ⊆ host M)
-    (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M sigma) :
-    2 * missing M S / (scale M) ^ 2 + seedEnergy S (pos M) (scale M) ≤
-      135 * (area : ℝ) + (centerWeight : ℝ) / 10 ^ 14 := by
-  sorry
-
 /-- 5. `WindowInterpolation.lean`. Reduce the continuous potential bound
 to both endpoints of each cell. In grid coordinates W is affine on each cell.
 The envelope of affine lines is concave there for each direction. Use the
@@ -96,17 +87,6 @@ theorem row_certificate (conv : type_of% @grid_convolution) (i : Cell) :
     ∃ (a : Node → ℤ) (c : ℚ), 0 < c ∧ (∀ j, c ≤ ordinate i j + gridPotential a j) ∧
       2 * s * (s + peak / 10000) <
         2 * 134 * c - gridEnergy a - 135 * area - centerWeight / 10 ^ 14 := by
-  sorry
-
-/-- 8. `Parameters.lean`. The two analytic estimates in §4 at m₀ = 2¹⁸¹.
-For the entropy divide by m, use antitonicity of log(m)/m^(1/4) above exp(4)
-and evaluate the terms at m₀. In particular the 4/3 power of this log ratio
-bounds the first term. The endpoint error is at most 104/(3·2^22) + 64/2^45.
-The entropy divided by m is at most 2⁻³⁷ + 256/2^181 + 96·181·(7/10)·16/(19·2^45). -/
-theorem entropy_and_error {M : ℕ} (hm : (2 : ℝ) ^ 181 ≤ Real.sqrt M) :
-    intervalError (Real.sqrt M) + tail < gap ∧
-      coverLog M sigma + refinementLog (Real.sqrt M) <
-        (tail ^ 2 - reserve) * Real.sqrt M := by
   sorry
 
 /- The following implications give the implementation of the new assembly.
