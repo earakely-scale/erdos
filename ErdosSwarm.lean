@@ -158,6 +158,7 @@ import ErdosSwarm.Erdos530Gap78.Assembly
 import ErdosSwarm.Erdos530Gap78.IndepTail
 import ErdosSwarm.Erdos530Gap78.GridCheck
 import ErdosSwarm.Erdos530Gap78.GridCheckSample
+import ErdosSwarm.Erdos530Gap78.GridCells
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Acnodal
 import ErdosSwarm.Erdos588Count

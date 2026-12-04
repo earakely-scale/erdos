@@ -224,6 +224,11 @@ unchanged. Only the table and the boolean checker are new.
   `h < 0`) is proved here. 2 turns.
 * **A3b-3.** The data shards (`GridData78/*.lean`, generator in
   `experiments/erdos530/grid-certificate-78/`) and `grid_cells78`. 1 turn once A3b-0 is done.
+  **Done**: `gen_shards.py` there writes the 113 entries of `row.json` to
+  `GridData78/C00.lean … C03.lean` (one `group<k> : gridCheck78 … = true := by decide +kernel`
+  per entry, about a minute of kernel time per shard), and `GridCells.lean` proves
+  `grid_cells78 (i : ℕ) (hi : i ≤ 384) : ∃ first last ws left right, first ≤ i ∧ i ≤ last ∧
+  gridCheck78 first last ws left right = true`. A3b-4 combines it with A3b-2's implication.
 * **A3b-4.** `grid_lower` from A3b-2/3, with the reflection for `i > 384` and the
   `(31 − 10⁻⁵)` mass step of `grid_lower_of_certificate`. 1 turn.
 
