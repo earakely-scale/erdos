@@ -111,6 +111,7 @@ import ErdosSwarm.Erdos530Gap.Interval
 import ErdosSwarm.Erdos530Gap.Kernel
 import ErdosSwarm.Erdos530Gap428.WindowInterpolation
 import ErdosSwarm.Erdos530Gap.RefinementCounts
+import ErdosSwarm.Erdos530Gap103.Census
 import ErdosSwarm.Erdos530Gap.RefinementPath
 import ErdosSwarm.Erdos530Gap.SignedCount
 import ErdosSwarm.Erdos530Gap428.SignedCount

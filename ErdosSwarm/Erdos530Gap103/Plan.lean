@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos530Gap428.Main
+import ErdosSwarm.Erdos530Gap103.Census
 import ErdosSwarm.Erdos530Gap103.Charging
 import ErdosSwarm.Erdos530Gap103.Parameters
 import Batteries.Tactic.OpenPrivate
@@ -10,8 +11,8 @@ Target: `visible_gap_103 : ∀ N, 2 ^ 720 ≤ N → ℓ(N) < (102/103)·√N`.
 
 Source: the `1/32` row of `experiments/erdos530/upper-new-cover/NOTES.md` (paper proof with
 exact certificates, verified twice). **Nothing here is an unconditional result.** Of the
-eight numbered declarations, five are admitted here (`sorry`). The plan imports the proofs
-of lemmas 5 and 6 (`second_occurrence`, `missing_energy`) and lemma 8
+eight numbered declarations, four are admitted here (`sorry`). The plan imports the proofs
+of lemmas 2 (`leaf_census`), 5 (`second_occurrence`), 6 (`missing_energy`) and 8
 (`entropy_and_error_103`).
 The library root does not import this file. Lean checks the implication from the eight
 statements to the target in three steps with no admission of their own:
@@ -43,8 +44,8 @@ count error `14/1000`, profile heights `1000, 825, 665, 515, 390, 275, 175, 85, 
 
 1. `exceptional_card_32` (`InitialRow.lean`): the fixed `R = 32` row, `s = 62`, of
    `upper-large-deficit`. The accepted `covering96` stops at `τ ≤ 1/100`.
-2. `leaf_census` (`Census.lean`): edges and edge-free additive quadruples of a terminal
-   graph of the accepted five-rule run at any level `l ≥ 3`.
+2. `Census.lean` proves `leaf_census`, which bounds the edges and edge-free additive
+   quadruples of a terminal graph of the accepted five-rule run at any level `l ≥ 3`.
 3. `leaf_count` (`Recorded.lean`): the recorded set determines the leaf; the count of §1.
 4. `incidence` (`Incidence.lean`): the incidence lemma of §2 with its translation or
    reflection.
@@ -86,16 +87,6 @@ open Refinement
 def sCoef : ℝ := 9749 / 1000
 def eps : ℝ := 1 / 1250
 
-/-- Ordered adjacent pairs of `U` (twice the edge count `e` of §1). -/
-def adjacentPairs (G : SimpleGraph ℕ) (U : Finset ℕ) : Finset (ℕ × ℕ) :=
-  open scoped Classical in (U ×ˢ U).filter fun p => G.Adj p.1 p.2
-
-/-- The additive quadruples of `U` containing no edge of `G` (`Q₄` of §1). -/
-def edgeFreeQuadruples (G : SimpleGraph ℕ) (U : Finset ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
-  open scoped Classical in
-  (additiveQuadruples U).filter fun q =>
-    G.IsIndepSet (({q.1, q.2.1, q.2.2.1, q.2.2.2} : Finset ℕ) : Set ℕ)
-
 /-- The terminal pairs of the accepted five-rule run at level `l` reached by the Sidon
 subsets of `C`. -/
 def leaves (C : Finset ℕ) (l : ℕ) : Finset Leaf :=
@@ -116,20 +107,6 @@ theorem exceptional_card_32 {M : ℕ} {S : Finset ℕ}
     (hm : 10 ^ 14 / tau ^ 2 ≤ Real.sqrt M) (hS : S ⊆ host M)
     (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M tau) :
     ((exceptional M tau S).card : ℝ) < 124 * tau * Real.sqrt M := by
-  sorry
-
-/-- 2. `Census.lean`. §1 at a general level `l ≥ 3`, for the accepted run `follow C l I`.
-At termination rule 1 has no candidate, so every live vertex has fewer than `l` neighbours:
-at most `|C|·l` ordered adjacent pairs. An edge-free additive quadruple of the live set is
-active or contains a stored triple; rule 5 leaves fewer than `l³` active quadruples at each
-vertex and the invariant `tripleDeg` at most `2l²` stored triples at each vertex, each with
-at most three completions. This is the count of the accepted `refinement_accounting`, whose
-statement is restricted to independent subsets; here it is for the whole live set. -/
-theorem leaf_census (C I : Finset ℕ) (l : ℕ) (hl : 3 ≤ l) (hI : I ⊆ C)
-    (hsid : IsSidon (I : Set ℕ)) :
-    let s := (follow C l I).1
-    (adjacentPairs s.leaf.graph s.live).card ≤ C.card * l ∧
-      4 * (edgeFreeQuadruples s.leaf.graph s.live).card ≤ C.card * (l ^ 3 + 8 * l ^ 2) := by
   sorry
 
 /-- 3. `Recorded.lean`. §1, "the recorded set alone reproduces the transcript". Along

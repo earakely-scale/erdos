@@ -76,6 +76,12 @@ lemma selection {s : State} {l : ℕ} (hs : Invariant s l) : Selection s l (quer
   apply firstRule hu (fun _ h => .quadVertex h t₁ t₂ a)
   exact fun h => .stop h
 
+/-- The first query tests the degree of a vertex in the stored graph. -/
+lemma edge_degree_of_query_eq_none {s : State} {l : ℕ} (hs : Invariant s l)
+    (stop : query s l = none) : Bounded s.edges 1 l :=
+  firstRule (R := fun q => q = none → Bounded s.edges 1 l) hs.edges
+    (fun _ _ h => by cases h) (fun bound _ => bound) stop
+
 /-- Vertex removal and insertion, followed by discarding invalid constraints.
 The arguments record the actual batches before pruning. -/
 def prune (s : State) (fixed D : Finset ℕ) (E T : Faces) : State :=

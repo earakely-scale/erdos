@@ -181,43 +181,38 @@ private lemma yes_bound {n l : ℕ} {s : State} {Y : Finset ℕ} (hl : 3 ≤ l)
     linarith only [hy, hT, Nat.mul_le_mul_left l hG, Nat.zero_le (l ^ 2 * s.live.card)]
   exact Nat.le_of_mul_le_mul_left hY (by positivity)
 
-/-- In an independent set, each nonactive quadruple contains a stored triple. -/
-private lemma terminal_bound {s : State} {l : ℕ} (hs : Invariant s l) (stop : query s l = none)
-    {J : Finset ℕ} (hJ : J ⊆ s.live) (hind : s.leaf.graph.IsIndepSet (J : Set ℕ)) :
-    4 * (additiveQuadruples J).card ≤ s.live.card * (l ^ 3 + 8 * l ^ 2) := by
+/-- Each edge-free quadruple is active or contains a stored triple. This counts
+any family of quadruples whose individual supports are independent. -/
+theorem terminal_quadruple_bound {s : State} {l : ℕ} (hs : Invariant s l)
+    (stop : query s l = none) {F : Faces} (hF : F ⊆ quads s.live)
+    (hind : ∀ q ∈ F, s.leaf.graph.IsIndepSet (q : Set ℕ)) :
+    4 * F.card ≤ s.live.card * (l ^ 3 + 8 * l ^ 2) := by
   have sel : Selection s l none := stop ▸ selection hs
   have ha : Bounded (active s) 1 (l ^ 3) := by cases sel with | stop h => exact h
-  have noEdge : ∀ e ∈ s.edges, ¬e ⊆ J := by
-    intro e he hsub
-    obtain ⟨x, y, hxy, rfl⟩ := card_eq_two.mp (hs.edges e he).2
-    exact hind (hsub (mem_insert_self _ _)) (hsub (mem_insert_of_mem (mem_singleton_self _)))
-      hxy ⟨hxy, he⟩
-  have cover : quads J ⊆ active s ∪ s.triples.biUnion (incident (quads J)) := by
+  have cover : F ⊆ active s ∪ s.triples.biUnion (incident (quads s.live)) := by
     intro q hq
     by_cases h : ∃ t ∈ s.triples, t ⊆ q
     · obtain ⟨t, ht, htq⟩ := h
-      exact mem_union_right _ (mem_biUnion.mpr ⟨t, ht, mem_filter.mpr ⟨hq, htq⟩⟩)
-    · exact mem_union_left _ (mem_filter.mpr ⟨quads_mono hJ hq, fun u hu huq =>
-        (mem_union.mp hu).elim (fun he => noEdge u he (huq.trans ((quads_uniform J) q hq).1))
-          (fun ht => h ⟨u, ht, huq⟩)⟩)
+      exact mem_union_right _ (mem_biUnion.mpr ⟨t, ht, mem_filter.mpr ⟨hF hq, htq⟩⟩)
+    · refine mem_union_left _ (mem_filter.mpr ⟨hF hq, ?_⟩)
+      intro u hu huq
+      rcases mem_union.mp hu with he | ht
+      · obtain ⟨x, y, hxy, rfl⟩ := card_eq_two.mp (hs.edges u he).2
+        exact hind q hq (huq (mem_insert_self _ _)) (huq (mem_insert_of_mem (mem_singleton_self _)))
+          hxy ⟨hxy, he⟩
+      · exact h ⟨u, ht, huq⟩
   have hc := (card_le_card cover).trans (card_union_le _ _)
-  have hd := card_biUnion_bound (S := s.triples) (f := incident (quads J))
-    (fun t ht => quads_triple_degree J t (hs.triples t ht).2)
+  have hd := card_biUnion_bound (S := s.triples) (f := incident (quads s.live))
+    (fun t ht => quads_triple_degree s.live t (hs.triples t ht).2)
   have hA := card_mul_width_le ((quads_uniform s.live).subfamily (active_sub s)) ha
   have hT := card_mul_width_le hs.triples hs.tripleDeg
-  rw [card_quads] at hc
   linarith only [hc, hd, hA, hT]
 
-/-- The five-rule run uses at most `16 |C| / l` yes answers. In the resulting
-leaf, double counting active quadruples and the triples on an independent
-set bounds all of its additive quadruples. -/
-theorem refinement_accounting (C I : Finset ℕ) (l : ℕ) (hl : 3 ≤ l) :
-    (hI : I ⊆ C) → (hsid : IsSidon (I : Set ℕ)) →
+/-- At the end of the allotted steps the run has stopped, with its degree
+invariants and yes-answer bound. -/
+theorem follow_terminal_bounds (C I : Finset ℕ) (l : ℕ) (hl : 3 ≤ l) :
     let r := follow C l I
-    l * r.2.card ≤ 16 * C.card ∧
-      ∀ J ⊆ r.1.live, r.1.leaf.graph.IsIndepSet (J : Set ℕ) →
-        4 * (additiveQuadruples J).card ≤ C.card * (l ^ 3 + 8 * l ^ 2) := by
-  intro _ _
+    Invariant r.1 l ∧ r.1.live ⊆ C ∧ query r.1 l = none ∧ l * r.2.card ≤ 16 * C.card := by
   let r := follow C l I
   obtain ⟨hs, hC, hb, hi⟩ := run_bounds C l (fun _ q => decide (q ⊆ I)) hl (steps C)
   change query r.1 l = none ∨ steps C + fuel r.1 ≤ steps C at hi
@@ -229,8 +224,23 @@ theorem refinement_accounting (C I : Finset ℕ) (l : ℕ) (hl : 3 ≤ l) :
       obtain ⟨step⟩ := selection_effect hl (s := r.1) hs (hq ▸ selection hs) false
       have hlt := fuel_decreases (fixed := step.fixed) step.batch step.progress
       omega
-  refine ⟨(yes_bound hl hs hb).trans (Nat.mul_le_mul_right _ (by decide : 9 ≤ 16)),
-    fun J hJ hind => ?_⟩
-  exact (terminal_bound hs stop hJ hind).trans (Nat.mul_le_mul_right _ (card_le_card hC))
+  exact ⟨hs, hC, stop, (yes_bound hl hs hb).trans (Nat.mul_le_mul_right _ (by decide : 9 ≤ 16))⟩
+
+/-- The five-rule run uses at most `16 |C| / l` yes answers. In the resulting
+leaf, double counting active quadruples and the triples on an independent
+set bounds all of its additive quadruples. -/
+theorem refinement_accounting (C I : Finset ℕ) (l : ℕ) (hl : 3 ≤ l) :
+    (hI : I ⊆ C) → (hsid : IsSidon (I : Set ℕ)) →
+    let r := follow C l I
+    l * r.2.card ≤ 16 * C.card ∧
+      ∀ J ⊆ r.1.live, r.1.leaf.graph.IsIndepSet (J : Set ℕ) →
+        4 * (additiveQuadruples J).card ≤ C.card * (l ^ 3 + 8 * l ^ 2) := by
+  intro _ _
+  obtain ⟨hs, hC, stop, hy⟩ := follow_terminal_bounds C I l hl
+  refine ⟨hy, fun J hJ hind => ?_⟩
+  rw [← card_quads]
+  exact (terminal_quadruple_bound hs stop (quads_mono hJ)
+    (fun q hq => hind.mono ((quads_uniform J) q hq).1)).trans
+    (Nat.mul_le_mul_right _ (card_le_card hC))
 
 end ErdosSwarm.Erdos530Gap

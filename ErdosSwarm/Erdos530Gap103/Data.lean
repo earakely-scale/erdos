@@ -139,6 +139,18 @@ theorem psi_le_one (y : ℝ) : psi y ≤ 1 := by
       exact profile_le_one _
   · exact zero_le_one
 
+open ErdosSwarm.Erdos530Gap
+
+/-- Ordered adjacent pairs of `U` (twice the edge count `e` of §1). -/
+def adjacentPairs (G : SimpleGraph ℕ) (U : Finset ℕ) : Finset (ℕ × ℕ) :=
+  open scoped Classical in (U ×ˢ U).filter fun p => G.Adj p.1 p.2
+
+/-- The additive quadruples of `U` containing no edge of `G` (`Q₄` of §1). -/
+def edgeFreeQuadruples (G : SimpleGraph ℕ) (U : Finset ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
+  open scoped Classical in
+  (additiveQuadruples U).filter fun q =>
+    G.IsIndepSet (({q.1, q.2.1, q.2.2.1, q.2.2.2} : Finset ℕ) : Set ℕ)
+
 end
 
 end ErdosSwarm.Erdos530Gap103
