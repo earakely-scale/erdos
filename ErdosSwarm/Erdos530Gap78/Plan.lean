@@ -6,6 +6,8 @@ import ErdosSwarm.Erdos530Gap78.Host
 import ErdosSwarm.Erdos530Gap78.Parameters
 import ErdosSwarm.Erdos530Gap78.Rounding
 import ErdosSwarm.Erdos530Gap78.Cover
+import ErdosSwarm.Erdos530Gap78.Constants
+import ErdosSwarm.Erdos530Gap78.Assembly
 
 /-!
 # Proof plan for the 77/78 upper bound in Erdős #530
@@ -97,19 +99,8 @@ theorem visible_gap_89_of_inputs (inputs : CoverInputs) (N : ℕ) (hN : 2 ^ 720 
 
 /- ## Stage 2: the doubled deletion (`upper-deletion-constant/` Lemma 3 and Theorem 5) -/
 
-/-- **Brief B1.** The tail of the independence number of the retained graph, from the graph
-exponential moment (t-74d6da052f, `upper-threshold/NOTES.md` §5 Lemma 2) and Markov's
-inequality, transferred from the sum over subsets to `deletionLaw` (deletion probability
-`p`, retention `q = 1 − p`). -/
-theorem indep_tail {Ω U : Finset ℕ} (hU : U ⊆ Ω) (G : SimpleGraph ℕ) (p : unitInterval)
-    (hp0 : 0 < (p : ℝ)) (hp1 : (p : ℝ) < 1) {y : ℝ} (hy : 1 < y) (t : ℝ) :
-    let q := 1 - (p : ℝ)
-    let A := 1 - q + q * y
-    let B := (1 - q) ^ 2 + (1 - (1 - q) ^ 2) * y
-    (deletionLaw Ω p).real
-        {ω | t ≤ ((G.induce ((U \ deleted Ω ω : Finset ℕ) : Set ℕ)).indepNum : ℝ)} ≤
-      y ^ (-t) * (A ^ 2 / B) ^ (G.induce (U : Set ℕ)).indepNum * (B / A) ^ U.card := by
-  sorry
+/- **Brief B1** (`indep_tail`) is proved in `IndepTail.lean` (t-ca2a676774, imported through
+`Assembly.lean`). -/
 
 /- The refinement level `level532` of Theorem 5 is in `Data.lean`. -/
 
@@ -151,13 +142,10 @@ theorem graph_size_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
     (U.card : ℝ) < (1 + 96 * lam) * Real.sqrt M := by
   sorry
 
-/- ## Stage 2: constants and the final estimate (`upper-smaller-k2/NOTES.md` §3) -/
+/- ## Stage 2: the final estimate (`upper-smaller-k2/NOTES.md` §3)
 
-/-- `η = 10⁻⁹`: the slack of the host size, as in the 102/103 row. -/
-def eta : ℝ := 1 / 10 ^ 9
-
-/-- `M = ⌊N/(1 − δ − η)⌋`. -/
-def host78 (N : ℕ) : ℕ := ⌊(N : ℝ) / (1 - (delta : ℝ) - eta)⌋₊
+The constants `eta`, `host78` are in `Constants.lean`; `refinedLog`, `delta`, `tilt`,
+`level532` are in `Data.lean`. -/
 
 /- Brief B4, `pair_tail_78`, is proved in `Parameters.lean`. -/
 
@@ -176,8 +164,10 @@ level `⌈m^(5/32)⌉` (`refined_leaf`, `refined_count`, `leaf_census`); `α(G)`
 short host by `bernoulli_card_hoeffding` as in the 102/103 row; then `trim_survivors`,
 `ell_lt_of_host` and `(31/32)² < (1 − δ − η)(77/78)²`. -/
 theorem visible_gap_78_of_inputs (inputs : Inputs) (N : ℕ) (hN : 2 ^ 720 ≤ N) :
-    (Erdos530FC.ell N : ℝ) < (77 / 78) * Real.sqrt N := by
-  sorry
+    (Erdos530FC.ell N : ℝ) < (77 / 78) * Real.sqrt N :=
+  -- Proved in `Assembly.lean` (brief B5) from the cover and the five stage-2 statements.
+  visible_gap_78_of_parts (fun hm => cover_7_of_inputs inputs.toCoverInputs hm)
+    inputs.tail inputs.count inputs.leaf inputs.size inputs.estimate N hN
 
 /-- The new lemmas above, collected (no further `sorry`: this is the wiring of `Main.lean`). -/
 theorem inputs : Inputs where

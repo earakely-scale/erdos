@@ -124,11 +124,11 @@ what must be accepted first.
 | A3c | `seed_lower` (l. 175) | note §2 last ¶ | A3a, A3b | ½ turn (model `Erdos530Gap103/SeedLower.lean`) |
 | A4 | `few_outsiders_of_inputs` (l. 196), `cover_7_of_inputs` (l. 215) | note §1–2, Theorem 1 | A1–A3 (as inputs) | 2 turns (copy of `Erdos530Gap103.few_outsiders_of_inputs` / `cover_35_4_of_inputs`; the identity isometry for vertices with no double occurrence; arithmetic `s + ε − 1 + R/m < 7`) |
 | A5 | `visible_gap_89_of_inputs` (l. 231) | note §3 (canonical deletion) | A4 | **host part proved** in `Host.lean` (t-e31171d576): `visible_gap_89_of_cover` takes the conclusion of `cover_7_of_inputs` as hypothesis `Cover7`; `Plan.lean` applies it to `cover_7_of_inputs` |
-| B1 | `indep_tail` (l. 241) | upper-threshold §5 Lemma 2 + Markov | t-74d6da052f | 1–2 turns (transfer `deletionLaw`'s measure to the subset sum `∑_S q^|S|(1−q)^{n−|S|}`; Markov on `y^α`) |
+| B1 | `indep_tail` (l. 241) | upper-threshold §5 Lemma 2 + Markov | t-74d6da052f | **Proved** in `IndepTail.lean` (t-ca2a676774); `Plan.lean` imports it and `indepTail_holds` (Assembly.lean) discharges `IndepTail` |
 | B2 | `refined_count` (l. 261), `refined_leaf` (l. 270) | upper-deletion-constant §4 (6) | — | 1–2 turns (generalise `leaf_count`/`Recorded.lean` from level `⌈m^{1/8}⌉` to any `L ≥ 3`, then instantiate `⌈m^{5/32}⌉`) |
 | B3 | `graph_size_96` (l. 283) | upper-deletion-constant §4, Theorem 5 (7) | — | **8–12 turns**, split B3a–B3e below |
 | B4 | `pair_tail_78` (l. 314) | note §3 + `tail78_check.py` | — | Proved in `Parameters.lean` |
-| B5 | `visible_gap_78_of_inputs` (l. 342) | note §3 | all | 2 turns (the 7 steps above; `short_probability` copied with `host78`) |
+| B5 | `visible_gap_78_of_inputs` (l. 342) | note §3 | all | **Proved** in `Assembly.lean` (t-ffcb25db9a): `visible_gap_78_of_parts` takes the cover (`Cover7`) and the five stage-2 statements, copied verbatim as `IndepTail`, `RefinedCount`, `RefinedLeaf`, `GraphSize96`, `PairTail78`, as hypotheses; `Plan.lean` applies it to `Inputs`. The stage-2 constants moved to `Constants.lean` |
 
 ### B3, split
 
