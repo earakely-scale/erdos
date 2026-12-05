@@ -123,6 +123,7 @@ import ErdosSwarm.Erdos530Fibre
 import ErdosSwarm.Erdos530RowGcd
 import ErdosSwarm.Erdos530Interval
 import ErdosSwarm.Erdos530RowWindows
+import ErdosSwarm.Erdos530Progression
 import ErdosSwarm.Erdos530BinaryRows
 import ErdosSwarm.Erdos530RowProjection
 import ErdosSwarm.Erdos530RowPrime
