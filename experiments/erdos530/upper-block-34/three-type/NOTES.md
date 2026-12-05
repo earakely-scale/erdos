@@ -11,6 +11,12 @@ differences forces $\widehat{1_A}$ to vanish somewhere (Proposition 2, with a ve
 near the budget, Proposition 3); the fourth-order counts fixed by Lemma 1 are consistent with
 saturation (§4, an exact rational point); small searches are uninformative (§5).
 
+A follow-up (task t-b0b14edd81, §3a) settles the exact case in the cyclic model: a Sidon set in
+$\mathbb Z_N$ has $N^{1/2+o(1)}$ spectral zeros (Lemma Z), hence no balanced system with (i) and the
+exact tiling exists in $\mathbb Z_{3k^2}$ for any $k\ge2$ outside an explicit list of 2,526 values, the
+largest being 380,380; the list contains no prime above 89 (Theorem E). Systems within $o(N)$ of the
+budget, which are what the constant depends on, are not addressed by it.
+
 | Claim | Status |
 |---|---|
 | Lemma 0: $m$ Sidon sets in $[0,L)$ with pairwise disjoint difference sets have total size $\le\sqrt{mL}+O(mL^{1/4})$ | proved on paper (§1) |
@@ -21,13 +27,17 @@ saturation (§4, an exact rational point); small searches are uninformative (§5
 | Lemma 1 (admissible $\iff$ (i)–(iv)) and the list of free coincidences | proved on paper; (i)–(iv) checked against the definition on all 299,592 systems with $L\le6$ and on 60,000 random systems, 0 mismatches (`verify_conditions.py`) |
 | Proposition 2 (exact tiling $\Rightarrow$ identity (1) $\Rightarrow$ zeros of $\widehat{1_A}$, bound (2)) | proved on paper, for a finite abelian group; confirmed on all 96 and 25,596 tilings (T) with $0\in A$, $|A|=|X|=|Y|=k$, of $\mathbb Z_{12}$ and $\mathbb Z_{27}$, of which 32 and 108 have $A$ Sidon (`tiling_bruteforce.py`, floating point); says nothing directly about integer systems (§3, caveat) |
 | Proposition 3 (inequalities (3), (4), (5) for systems in a finite abelian group) | proved on paper; evaluated on four examples (`check_examples.py`, floating point for the Fourier sides) |
-| At most $\tfrac25(1+o(1))$ of the characters are zeros of $\widehat{1_A}$, $A$ Sidon of size $\sqrt{N/3}$ | proved on paper (§4) |
+| Lemma Z: a Sidon set of size $k$ in an abelian group of order $N$ has $\hat a(\chi)\ne0$ when $k\varphi(n)\ge N2^{\omega(n)-1}$, $n$ the order of $\chi$; fewer than $\tau(N)2^{\omega(N)-1}N/k$ zeros in $\mathbb Z_N$ | proved on paper (§3a); checked on 2,275 random maximal Sidon sets, $N\le120$ (`sidon_zeros.py`, floating point) |
+| Theorem E: no $(A,X,Y)$ with $\lvert A\rvert=\lvert X\rvert=\lvert Y\rvert=k$, (i) and the exact tiling (T) in $\mathbb Z_{3k^2}$, for every prime $k\ge97$, and for every $k\ge100$ with $48\,\tau(9k^4)\le k$, in particular every $k\ge131{,}606{,}784$ | proved on paper (§3a), from Proposition 2 and Lemma Z; exact case and cyclic groups only |
+| The same for every $k\ge2$ outside a list $U$ of 2,526 values (`undecided_k.txt`), $\max U=380{,}380$; so for every $k>380{,}380$ | paper proof (criterion (6), Corollary E′, completeness of the enumeration) together with an exact integer computation: the 60,308 values with $48\,\tau(9k^4)>k$ enumerated and (6) evaluated on each (`tiling_threshold.py`) |
+| No system with (i) and (T) in $\mathbb Z_N$, $6\le N\le26$ (three size triples skipped) | computation, exact enumeration (`tilings_i.py`) |
+| At most $\tfrac25(1+o(1))$ of the characters are zeros of $\widehat{1_A}$, $A$ Sidon of size $\sqrt{N/3}$ | proved on paper (§4), for any abelian group; in $\mathbb Z_N$ superseded by Lemma Z |
 | "A saturating sequence needs $\widehat{1_A}\approx0$ on a proportion at least $1/24$ of the frequencies" | **heuristic**, not proved |
 | The degree-four moment conditions of §4 are jointly satisfiable | computation, exact rationals (`moment_point.json`, `verify_moment_point.py`) |
 | Range $[0.206,0.400]$ of the mass on $\{\alpha=0\}$ | computation, floating point, on one grid only (`moment_lp.py`); not a bound |
 | Balanced $(k,k,k)$ in $\mathbb Z_{3k^2}$ exist for $k=2,3,4$ | computation, exact (witnesses rechecked by `check_examples.py`: (i)–(iv) modulo $N$, and the definition over the integers) |
 | No exact tiling (T) with (i)–(iv) in $\mathbb Z_{3k^2}$ for $k=2,3$ | computation, exact, two independent ways (`sat3.py` with cadical; `tiling_bruteforce.py`) |
-| $k=4$ exact tiling at $N=48$; $(5,5,5)$ at $N=67,71,75,79$ | **undecided** (300 s each) |
+| $k=4$ exact tiling at $N=48$; $(5,5,5)$ at $N=67,71,75,79$ | **undecided** (300 s each); Theorem E does not cover $k=4$ |
 | $\limsup_L\max(\lvert A\rvert+\lvert X\rvert+\lvert Y\rvert)/\sqrt L\in[\sqrt2,\sqrt3]$: its value | **open** |
 | The 34 partitions and t-6e4b61e654 | **open**, not addressed |
 
@@ -293,6 +303,160 @@ $|\hat a|^2<\delta k$ or where $\bigl||\hat w|^2-|\hat x|^2\bigr|>Tk$. Nothing p
 the second set; that is the missing step of §6. `check_examples.py` evaluates both sides of (3)
 and (4) on four examples.
 
+## 3a. Exact tilings do not exist for large $k$ (cyclic model)
+
+*Added by the follow-up task t-b0b14edd81. Lemma Z and Theorem E are proved on paper; they concern
+$\mathbb Z_N$ and the **exact** tiling (T) only.* Proposition 2 forces $\hat a$ to vanish on a set of
+characters carrying a large sum in (2). A Sidon set has few spectral zeros, and (i) bounds each
+term of (2); together these contradict (2) when $k$ is large.
+
+**Lemma Z (zeros of a Sidon set).** Let $G$ be a finite abelian group of order $N$, $A\subseteq G$
+with $|A|=k$ whose differences $a-a'$, $a\ne a'$, are distinct, and $\chi$ a character of order $n>1$.
+If
+$$k\,\varphi(n)\ >\ \sum_{d\mid n,\ \mu(d)=-1}\frac nd\Bigl(\frac{Nd}{n}-1\Bigr),
+ \qquad\text{in particular if }\ k\,\varphi(n)\ \ge\ N\,2^{\omega(n)-1}, \tag{Z}$$
+then $\hat a(\chi)\ne0$. Consequently, in $G=\mathbb Z_N$ the number of characters at which $\hat a$
+vanishes is less than $\tau(N)\,2^{\omega(N)-1}N/k$, which is $N^{1/2+o(1)}$ when $k\ge c\sqrt N$.
+
+**Proof.** The characters of order $n$ in $C=\langle\chi\rangle$ are $\chi^u$, $\gcd(u,n)=1$. The
+number $\hat a(\chi)=\sum_{a\in A}\chi(a)$ lies in $\mathbb Q(\zeta_n)$, and the automorphism
+$\zeta_n\mapsto\zeta_n^u$ maps it to $\hat a(\chi^u)$; so the $\hat a(\chi^u)$ vanish together. By
+Möbius inversion over the divisors $d$ of $\gcd(u,n)$, with $u$ running modulo $n$,
+$$\sum_{\gcd(u,n)=1}|\hat a(\chi^u)|^2=\sum_{d\mid n}\mu(d)\sum_{\psi\in\langle\chi^d\rangle}|\hat a(\psi)|^2 .$$
+The subgroup $H_d=\langle\chi^d\rangle$ has order $n/d$, and its annihilator $K_d\le G$ has order
+$Nd/n$. By orthogonality,
+$\sum_{\psi\in H_d}|\hat a(\psi)|^2=\frac nd\,\#\{(a,a')\in A^2:a-a'\in K_d\}=\frac nd\,(k+m_d)$, where
+$m_d$ is the number of ordered pairs $a\ne a'$ with $a-a'\in K_d$. Each nonzero element of $K_d$ is
+such a difference at most once, so $0\le m_d\le Nd/n-1$. Since $\sum_{d\mid n}\mu(d)\,n/d=\varphi(n)$,
+dropping the terms $\frac nd m_d\ge0$ with $\mu(d)=1$ gives
+$$\sum_{\gcd(u,n)=1}|\hat a(\chi^u)|^2\ \ge\ k\,\varphi(n)-\sum_{\mu(d)=-1}\frac nd\Bigl(\frac{Nd}n-1\Bigr)\ >\ 0 ,$$
+so not all, hence none, of the conjugates vanish. For the second form of (Z): $n>1$ has
+$2^{\omega(n)-1}$ divisors with $\mu(d)=-1$, and each term $\frac nd(\frac{Nd}n-1)=N-\frac nd$ is
+below $N$. In $\mathbb Z_N$ there are $\varphi(n)$ characters of each order $n\mid N$; zeros occur
+only at orders $n>1$ with $\varphi(n)<N\,2^{\omega(n)-1}/k\le N\,2^{\omega(N)-1}/k$, and there are
+$\tau(N)-1$ orders $n>1$. ∎
+
+For a set $A$ in $\mathbb Z_N$ write $Z(N,k)$ for the number of $j\ne0$ whose order $n=N/\gcd(j,N)$
+fails the first inequality of (Z) with $k=|A|$; by the lemma, $\hat a$ has at most $Z(N,|A|)$ zeros
+off the trivial character.
+
+**Theorem E (no exact tiling for large $k$).** Let $(A,X,Y)$ in $\mathbb Z_N$ satisfy (i) and (T),
+with $|A|\ge2$ and $Y\ne\emptyset$; (ii)–(iv) are not needed. Put $n_0=|A|+|X|+|Y|$,
+$E=\mathbb Z_N\setminus(\{0\}\cup D_A\cup D_X\cup D_Y)$, $B=n_0-1+|E|$ and $\gamma=(1+\sqrt5)/2$. Then
+$$N\Bigl(|Y|-\frac{|Y|}{|A|}\Bigr)^2\ \le\ Z(N,|A|)\;\gamma^2B^2 . \tag{6}$$
+In the balanced case $|A|=|X|=|Y|=k$, $N=3k^2$, one has $|E|=3k-1$, $B=6k-2$, and (6) reads
+$3k^2(k-1)^2\le Z(3k^2,k)\,\gamma^2(6k-2)^2$. This fails, so **no balanced system with (i) and (T)
+exists in $\mathbb Z_{3k^2}$**, for every prime $k\ge97$, for every $k\ge100$ with
+$48\,\tau(9k^4)\le k$ ($\tau$ the number of divisors), hence for every $k\ge131{,}606{,}784$; and, by an
+exact evaluation of (6) at the finitely many remaining $k$, for every $k\ge2$ outside an explicit set
+$U$ of 2,526 integers with $\max U=380{,}380$ (Corollary E′ below).
+
+**Proof.** By (i), $r_{A-A}+r_{X-X}+r_{Y-Y}=n_0\,1_{\{0\}}+1_{D_A\sqcup D_X\sqcup D_Y}
+=(n_0-1)1_{\{0\}}+1_G-1_E$. Taking transforms at $\chi\ne1$,
+$|\hat a|^2+|\hat x|^2+|\hat y|^2=n_0-1-\widehat{1_E}(\chi)\le B$, so $|\hat x|^2+|\hat y|^2\le B$.
+Since $X\cap Y=\emptyset$, $\hat w=\hat x+\hat y$ and
+$$\bigl||\hat w|^2-|\hat x|^2\bigr|=\bigl||\hat y|^2+2\operatorname{Re}\hat x\overline{\hat y}\bigr|
+ \le|\hat y|^2+2|\hat x||\hat y|\le\gamma B ,$$
+because $\sin^2\theta+\sin2\theta=\tfrac12+\sin2\theta-\tfrac12\cos2\theta\le\tfrac12+\tfrac{\sqrt5}2$.
+By (2) the squares of these quantities, summed over the nontrivial zeros of $\hat a$, are at least
+$N(|Y|-|Y|/|A|)^2$; by Lemma Z there are at most $Z(N,|A|)$ such zeros. This is (6). In the balanced
+case $|D_A|+|D_X|+|D_Y|=3k(k-1)$, so $|E|=3k^2-1-3k(k-1)=3k-1$.
+
+*Prime $k\ge5$.* The orders $n>1$ of the characters of $\mathbb Z_{3k^2}$ are $3,k,3k,k^2,3k^2$. For
+$n=k^2$ and $n=3k^2$ the second form of (Z) holds ($k\cdot k(k-1)\ge3k^2$ and
+$k\cdot2k(k-1)\ge2\cdot3k^2$, both for $k\ge4$), so
+$Z\le\varphi(3)+\varphi(k)+\varphi(3k)=3k-1$, and (6) would give $3k^2(k-1)^2\le4\gamma^2(3k-1)^3$.
+The quotient $3k^2(k-1)^2/(3k-1)^3$ is increasing for $k\ge2$ (its logarithmic derivative is
+$\frac2k+\frac2{k-1}-\frac9{3k-1}>\frac4k-\frac9{3k-1}=\frac{3k-4}{k(3k-1)}>0$), and at $k=97$ it is
+$260{,}140{,}032/24{,}389{,}000>10.66$, while $4\gamma^2=6+2\sqrt5<10.48$. So (6) fails for every prime $k\ge97$.
+
+*General $k$.* A class of order $n>1$ counted in $Z(N,k)$ fails the first inequality of (Z), hence
+the second: $\varphi(n)<N2^{\omega(n)-1}/k$. Both sides of $\sum_{n\mid N}2^{\omega(n)}=\tau(N^2)$ are
+multiplicative and equal $2a+1$ at $N=p^a$, so
+$$Z(N,k)<\frac N{2k}\bigl(\tau(N^2)-1\bigr),\qquad Z(3k^2,k)<\frac{3k}2\bigl(\tau(9k^4)-1\bigr) \tag{7}$$
+(the right side is positive, so this also holds when $Z=0$). Let $k\ge100$ and $48\,\tau(9k^4)\le k$.
+Then $Z(3k^2,k)<k^2/32$ by (7), and (6) would give $3k^2(k-1)^2<\frac{k^2}{32}\gamma^2(6k-2)^2$, that
+is $96\bigl(\frac{k-1}{6k-2}\bigr)^2<\gamma^2$. But $\frac{k-1}{6k-2}$ increases with $k$, and at
+$k=100$ the left side is $96\cdot99^2/598^2=940{,}896/357{,}604>2.631$, while
+$\gamma^2=(3+\sqrt5)/2<2.619$. So (6) fails.
+
+*The threshold by hand.* $\tau(9k^4)^2/k$ is the product over the primes $p$ of the local factors
+$(4e+3)^2/3^e$ at $p=3$ and $(4e+1)^2/p^e$ at $p\ne3$, where $p^e\,\|\,k$. For $p\ge29$ the factor is
+$1$ at $e=0$ and at most $25/p<1$ for $e\ge1$. For the nine smaller primes the largest values are
+$169/8$ $(p=2,\ e=3)$, $49/3$ $(p=3,\ e=1)$ and $25/p$ $(e=1)$ for $p=5,7,11,13,17,19,23$; their
+product is $56{,}639.2\ldots<239^2$. Hence $\tau(9k^4)\le239\sqrt k$ for every $k$, and
+$48\,\tau(9k^4)\le k$ for every $k\ge(48\cdot239)^2=131{,}606{,}784$. ∎
+
+**Corollary E′ (the complete list of undecided $k$).** *Paper proof together with an exact integer
+computation (`tiling_threshold.py`).* Let $S=\{k\ge1:48\,\tau(9k^4)>k\}$ and let $U$ be the set of
+$k\ge2$ at which (6) holds in the balanced case with the bound $Z(3k^2,k)$, that is, at which the
+criterion decides nothing. Then $U\subseteq[2,99]\cup S$ by Theorem E, and
+
+- $S$ has 60,308 elements, the largest being $77{,}597{,}520$;
+- $U$ has 2,526 elements (`undecided_k.txt`): every $k$ in $[2,99]$ except $97$, and 2,429 composite
+  values in $[100,\,380{,}380]$, namely 460 in $[100,10^3)$, 1,155 in $[10^3,10^4)$, 756 in
+  $[10^4,10^5)$ and 58 in $[10^5,380{,}380]$; $\max U=380{,}380=2^2\cdot5\cdot7\cdot11\cdot13\cdot19$.
+
+So no balanced system with (i) and (T) exists in $\mathbb Z_{3k^2}$ for any $k\ge2$ outside $U$, in
+particular for any $k>380{,}380$.
+
+*Why the enumeration of $S$ is complete.* Write $g(k)=\tau(9k^4)/k$, the product of the local
+factors $(4e+3)/3^e$ at $p=3$ and $(4e+1)/p^e$ at $p\ne3$. For $p\ge7$ and $e\ge1$ the factor
+$(4e+1)/p^e$ is below $1$ and decreases in $e$ and in $p$ (the ratio of consecutive values in $e$ is
+$\frac{4e+5}{(4e+1)p}\le\frac9{35}$). So deleting from $k\in S$ the power of its largest prime
+factor, when that prime is at least $7$, gives an element of $S$: every $k\in S$ is reached from its
+$\{2,3,5\}$-part $m\in S$ by adjoining prime powers $p^e$, $p\ge7$, in increasing order of $p$,
+passing through elements of $S$ only. The search does exactly this; at each node it runs through the
+primes in increasing order and stops at the first $p$ for which $e=1$ fails, since then every
+larger prime and every exponent fails. As $g\le3\cdot\frac52=\frac{15}2$, only primes below
+$48\cdot5\cdot\frac{15}2=1800$ can be adjoined (the script lists the primes up to 1920 and would stop
+with an error if the list were exhausted). The $\{2,3,5\}$-parts are searched with exponents up to
+40; an exponent above 40 makes the local factor smaller than $2^{-30}$ while the others
+contribute at most $\frac{15}2$. The script compares $S\cap[1,400{,}000]$ (42,080 elements) with a direct
+sieve, checks (7) and the inclusion $U\cap[100,3000]\subseteq S$ against a computation of (6) for
+every $k\le3000$ that does not use $S$, and compares its formula for $Z(3k^2,k)$ (which uses
+$\sum_{d\mid n,\ \mu(d)=-1}\frac nd(\frac{Nd}n-1)=N2^{\omega(n)-1}-\frac12(\psi(n)-\varphi(n))$,
+$\psi(n)=n\prod_{p\mid n}(1+\frac1p)$) with the definition for $k\le300$. Run as
+`tiling_threshold.py direct 400000` it evaluates (6) at every $2\le k\le400{,}000$ without using $S$
+and finds the same 2,526 values; so $S$ and its completeness are needed only for
+$400{,}000<k<131{,}606{,}784$.
+
+"Undecided" means only that this criterion is silent: no system with (i) and (T) is known for any
+$k$, and for $k\in U$ a sharper count of the zeros of $\hat a$ (the true number instead of the bound
+$Z$), or a sharper pointwise bound than $\gamma B$, might exclude more. The estimate that costs most
+is (Z) itself at orders $n$ with many prime factors, where $2^{\omega(n)-1}$ is lost.
+
+**What this does and does not say.** The exact form of the question of §6 has the answer no in
+cyclic groups: $\hat a$ cannot vanish on a positive proportion of the characters, a Sidon set of
+size $c\sqrt N$ has $N^{1/2+o(1)}$ spectral zeros. So for exact tilings the obstruction of
+Proposition 2 is decisive outside the finite set $U$, to which the undecided row "$k=4$" of §5
+belongs (the criterion (6) excludes no $k\le96$).
+It does **not** address:
+
+- near-tilings. A realization of $\sqrt3$ needs (T) only up to $o(N)$ elements, and a defect of
+  $\ell^1$ size of order $k$ already makes (1) uninformative (§3, Corollary). Lemma Z has no robust
+  form here: the only lower bound its proof suggests is the norm, $\prod_u|\hat a(\chi^u)|^2\ge1$
+  (a nonzero rational integer), which with $|\hat a|\le k$ gives no more than
+  $|\hat a(\chi)|\ge k^{-(\varphi(n)-1)}$; nothing proved here prevents $|\hat a|^2<\delta k$ on a
+  positive proportion of the characters;
+- the 2,526 values of $U$: all $2\le k\le96$, $k=98,99$, and 2,429 composite $k$ with many small prime
+  factors up to $380{,}380$ (for instance $k=2310$); there (6) holds with the bound $Z(3k^2,k)$, so the
+  criterion decides nothing;
+- groups other than $\mathbb Z_N$ with small exponent, where (Z) fails for most characters;
+- integer systems (§3, caveat), the three-type constant, and the 34 partitions.
+
+Checks (`sidon_zeros.py`, `tilings_i.py`, `tiling_threshold.py`, standard library): the Möbius identity, the vanishing of
+whole order classes, (Z) and the bound $Z(N,k)$ on 2,275 random maximal Sidon sets in $\mathbb Z_N$,
+$6\le N\le120$ (floating point; 0 failures; 234 of the sets have a zero); the two pointwise bounds of
+the proof at 9,000 characters of 150 random systems with (i); in exact integer arithmetic, the
+balanced form of (6) is violated (so the system is excluded) for every prime $97\le k<6000$ and is not
+violated for the 24 primes $k\le89$, and $Z(3k^2,k)\le3k-1$ for all primes $5\le k<6000$; the constants $940{,}896/357{,}604>\gamma^2$ and $56{,}639.2<239^2$, the set $S$ and
+the set $U$ of Corollary E′, in exact integer or rational arithmetic (`tiling_threshold.py`, 35 s).
+An exhaustive enumeration finds **no** system with (i) and (T) in
+$\mathbb Z_N$ for $6\le N\le26$ (all size triples, three skipped as too large:
+$(N,|A|,|X|,|Y|)=(24,3,3,2),(24,4,2,2),(25,5,2,1)$), so the chain of the proof could not be tested
+on an actual system: no system with (i) and (T) is known at all.
+
 ## 4. Degree four does not decide (heuristic and computation)
 
 *The limit description in this section is a heuristic; the computation is exact but concerns the
@@ -385,6 +549,12 @@ searches say nothing about the constant**; they are recorded so that nobody repe
 undecided rows were run with four other solver processes on a 4-core shared machine
 (`undecided.log`); a longer limit might decide them.
 
+Since the first version of this note, §3a shows that exact tilings with (i) do not exist in
+$\mathbb Z_{3k^2}$ for any $k$ outside the 2,526 values of $U$ (so for every $k>380{,}380$ and every prime
+$k\ge97$), and `tilings_i.py` finds none with (i) and (T) in
+any $\mathbb Z_N$, $N\le26$, for any sizes (three size triples skipped). The row "$k=4$, $N=48$" stays
+undecided: the criterion (6) holds there ($Z(48,4)=31$).
+
 ## 6. Where it stops
 
 - No construction above $\sqrt2$: the slice method cannot give one (§1), and none was found.
@@ -398,6 +568,13 @@ undecided rows were run with four other solver processes on a 4-core shared mach
 What a realization of $\sqrt3$ in the model must look like: the tiling (T) up to $o(N)$; almost all
 of $X-Y$ inside $D_X\cup D_Y$; and, heuristically, $\hat a$ nearly zero on a positive proportion of
 frequencies while $A$ is Sidon and $D_A$ fills a third of the group.
+
+**The exact form of the next test is answered (§3a).** $\hat a$ cannot vanish on a positive
+proportion of the characters of $\mathbb Z_N$, and exact tilings with (i) do not exist in
+$\mathbb Z_{3k^2}$ for any $k>380{,}380$, nor for any smaller $k\ge2$ outside the 2,526 values of $U$
+(exact case and cyclic model only; proved on paper for $k\ge131{,}606{,}784$ and for each $k\ge100$
+with $48\,\tau(9k^4)\le k$, by exact computation of the criterion at the other $k$).
+The quantitative form below is open, and it is the one the constant depends on.
 
 **Proposed next test.** A quantitative form of §3: bound the $\ell^2$ mass of
 $|\hat w|^2-|\hat x|^2$ on the set where $|\hat a|^2\ge\delta k$, without the truncation $T$ of (5)
@@ -430,6 +607,10 @@ python3 -IB $D/sat3.py p3tc 12 2,2,2 100    # UNSAT
 python3 -IB $D/sat3.py p3tc 27 3,3,3 100    # UNSAT (the four small runs: 10 s together)
 python3 -IB $D/tiling_bruteforce.py 2       # "tilings (T): 96; of these with A Sidon: 32; of these satisfying (i)-(iv): 0; Proposition 2 confirmed on 96 of 96 tilings (T)"
 python3 -IB $D/tiling_bruteforce.py 3       # "tilings (T): 25596; of these with A Sidon: 108; of these satisfying (i)-(iv): 0; ... 25596 of 25596 tilings (T)" (15-30 s)
+python3 -IB $D/sidon_zeros.py 1             # part 1: 2275 sets, 0 failed checks, 234 with a zero; part 2: the 24 primes <= 89 not excluded, 1042 values k <= 3000 not excluded, smallest excluded 97; part 3: 0 failures (15 s)
+python3 -IB $D/tiling_threshold.py          # part 1: True, True; part 2: S has 60308 elements, largest 77597520, sieve agrees; 56639.207 < 57121; part 3: 0 mismatches, 1042 values <= 3000, 0 violations; 2526 undecided, largest 380380; "undecided_k.txt equals the computed list: True" (35 s; with the argument "write" it rewrites the list)
+python3 -IB $D/tiling_threshold.py direct 400000   # "2526 undecided, largest 380380; equals undecided_k.txt up to 400000: True; stored values above 400000: 0" (20 s)
+python3 -IB $D/tilings_i.py                 # "systems with (i) and (T) in Z_N, 6 <= N <= 26, 0 in A: 0", three skipped triples (2 s)
 python3 -IB $D/sat3.py p3c 75 5,5,5 300     # UNKNOWN = undecided within 300 s (also N = 67, 71, 79)
 python3 -IB $D/sat3.py p3tc 48 4,4,4 300    # UNKNOWN = undecided within 300 s
 scripts/check.sh

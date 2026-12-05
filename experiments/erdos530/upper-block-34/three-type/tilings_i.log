@@ -1,0 +1,6 @@
+systems with (i) and (T) in Z_N, 6 <= N <= 26, 0 in A: 0; violations of the chain of Theorem E: 0
+size triples (N, |A|, |X|, |Y|) skipped as too large: [(24, 3, 3, 2), (24, 4, 2, 2), (25, 5, 2, 1)]
+
+real	0m1.177s
+user	0m1.172s
+sys	0m0.005s

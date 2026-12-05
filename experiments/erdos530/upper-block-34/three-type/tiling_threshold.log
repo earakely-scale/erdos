@@ -1,0 +1,16 @@
+part 1: 2*99^2*48 >= gamma^2*598^2: True; the same with 47 in place of 48 fails: True
+part 2: S = {k : 48 tau(9k^4) > k} has 60308 elements, largest 77597520; 60209 of them are >= 100; agrees with a direct sieve for k <= 400000 (42080 elements): True
+part 2: sup tau(9k^4)^2 / k = 56639.207 (at k = 892371480) < 239^2 = 57121: True; so 48 tau(9k^4) <= k for every k >= (239*48)^2 = 131606784, consistent with max S: True
+part 3: Z(3k^2, k), fast formula against the definition, 2 <= k <= 300: 0 mismatches
+part 3: 2 <= k <= 3000: not excluded 1042 values (largest 3000); violations of Z < (3k/2)(tau(9k^4)-1) or of the Corollary: 0
+part 3: undecided k (criterion (6) holds with Z(3k^2, k)): 2526 values, 97 of them below 100; largest 380380; the ten largest [235620, 240240, 251160, 263340, 278460, 300300, 314160, 340340, 360360, 380380]
+part 3: primes among them: 24, largest 89; smallest k >= 2 that is excluded: 97
+    2 <= k < 100: 97 undecided
+    100 <= k < 1000: 460 undecided
+    1000 <= k < 10000: 1155 undecided
+    10000 <= k < 100000: 756 undecided
+    100000 <= k < 1000000: 58 undecided
+    1000000 <= k < 10000000: 0 undecided
+    10000000 <= k < 100000000: 0 undecided
+part 3: undecided_k.txt equals the computed list: True
+direct: criterion (6) at every 2 <= k <= 400000: 2526 undecided, largest 380380; equals undecided_k.txt up to 400000: True; stored values above 400000: 0

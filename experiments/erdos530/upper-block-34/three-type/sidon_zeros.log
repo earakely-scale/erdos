@@ -1,0 +1,20 @@
+part 1: random maximal Sidon sets checked: 2275; failed checks (identity, whole classes, Lemma Z, zero bound): 0; sets with at least one zero: 234
+part 2: primes k < 6000 not excluded: 24, namely [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89]
+part 2: 2 <= k <= 3000 not excluded: 1042 values; largest 3000; smallest excluded k: 97
+  k=4 N=48 Z=31 lhs/rhs=0.0110 excluded=False
+  k=5 N=75 Z=14 lhs/rhs=0.0418 excluded=False
+  k=7 N=147 Z=20 lhs/rhs=0.0632 excluded=False
+  k=11 N=363 Z=32 lhs/rhs=0.1058 excluded=False
+  k=89 N=23763 Z=266 lhs/rhs=0.9337 excluded=False
+  k=97 N=28227 Z=290 lhs/rhs=1.0185 excluded=True
+  k=101 N=30603 Z=302 lhs/rhs=1.0610 excluded=True
+  k=1009 N=3054243 Z=3026 lhs/rhs=10.6950 excluded=True
+  k=2000 N=12000000 Z=165599 lhs/rhs=0.7683 excluded=False
+  k=2310 N=16008300 Z=1927619 lhs/rhs=0.0881 excluded=False
+  k=3000 N=27000000 Z=495899 lhs/rhs=0.5774 excluded=False
+part 2: Z(3k^2, k) <= 3k - 1 for every prime 5 <= k < 6000: True
+part 3: pointwise bounds checked at 9000 characters on 150 random systems with (i); failures: 0; max of (|x^|^2+|y^|^2)/B = 0.9900; max of | |w^|^2-|x^|^2 | / (gamma B) = 0.8311   (B = n0-1+|E|)
+
+real	0m15.217s
+user	0m15.127s
+sys	0m0.007s
