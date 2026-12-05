@@ -42,7 +42,9 @@ $$
  =\frac{(n)_j}{j!\,q^j}
  +\frac1{j!}\sum_{d=0}^{j-2} A_{j,d}\bigl(q^{-d-1}-q^{-j}\bigr).          \tag{2}
 $$
-The sum is empty for $j=1$. The factor $j!$ counts the orderings of each subset. At most $\binom j2 n^{j-1}$ tuples in $X^j$ have a repeated pair of positions. Using this bound, (1), and $1/n\le(49r+1)/8^r$ gives
+The sum is empty for $j=1$. The factor $j!$ counts the orderings of each subset. Lean proves the single-set probability $q^{-d}$ and (2) for every $j\ge1$, using the unordered subset counts $B_{j,d}=A_{j,d}/j!$ and $\binom nj=(n)_j/j!$. The proof applies in any ambient dimension when the target and the type of linear maps are finite. [Lean collision count and rank correction](../../../../ErdosSwarm/Erdos530RankMoments.lean)
+
+At most $\binom j2 n^{j-1}$ tuples in $X^j$ have a repeated pair of positions. Using this bound, (1), and $1/n\le(49r+1)/8^r$ gives
 $$
  \left|\frac{\mathbb E C_j}{q}-\frac{\rho^j}{j!}\right|
  \le R_j(r,b):=\frac1{j!}\left[
@@ -106,14 +108,17 @@ Consequently $s(B)>(63/100)\sqrt N$. The chosen representatives all lie in $B$, 
 
 ## 4. Exact finite checks and scope
 
-From the repository root, run the Python standard-library checker and the repository audit.
+From the repository root, run the exact checker, build and audit the Lean proofs, and check the rank-moment examples.
 
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
 ./scripts/check.sh
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
 ~~~
 
 Take the six points $(u,v)$ with nonnegative representatives $u+v\le2$ in $\mathbb F_3^2$. The checker applies every one of the 81 matrices to the points and tests each of the 63 nonempty subsets for equal images. A separate determinant computation gives the affine dimension of each subset and verifies its predicted number of collisions. Of the 20 triples, three are collinear. The totals at orders one through six are $486,135,44,15,6,1$. Direct image counts give one map occupying one cell, 32 occupying three and 48 occupying six. Their mean is $385/81$, also the alternating sum of the six totals divided by 81. The checker verifies both Bonferroni inequalities for each individual map. [Exact checker](check_poisson.py)
+
+The Lean example independently counts the 44 triple collisions over the 81 maps. Substituting their mean $44/81$ into (2), whose left side is $44/729$, gives three rank-one triples and seventeen rank-two triples. [Root-import examples](CheckRankMoments.lean)
 
 As an independent check on the closed interval, put $x=(1-t)(17/20)+t(15/16)$ for $0\le t\le1$. The checker expands $x^{11}(F_6(x)-127/200)$ in the basis $\binom{11}{k}t^k(1-t)^{11-k}$. These weights are nonnegative and sum to one. The least of the twelve rational coefficients is $39119601339481/368640000000000000>0$. The same run checks the prime-window slack and the squared margin after augmentation. [Exact interval calculation](check_poisson.py)
 
