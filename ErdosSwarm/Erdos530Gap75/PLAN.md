@@ -89,7 +89,7 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 | A1b | `charging : Charging P` | note §1 property 1, §2 (4) and last ¶ | A1a | 3–4 |
 | A2 | `missing_energy : MissingEnergy` | note §1, display before (3) | D0 | 1, starter (`missing_energy_of_kernel` + the right-endpoint sum of eight tents, as `Energy.lean`) |
 | A3b | `grid_lower : ∃ P, GridLower P` | note §3, `allocations-32.json`, `check.py` | D0 | split A3b-0 … A3b-4 below, 7–10 in total |
-| A3ac | `seed_lower_of_grid : GridLower P → SeedLower P` | note §2 (4), §3 last ¶ | D0 | 3 |
+| A3ac | `seed_lower_of_grid : GridLower P → SeedLower P` | note §2 (4), §3 last ¶ | D0 | **proved** in `SeedLower.lean` (imported from the root; removed from `Plan.lean`) |
 | A4 | `cover_of_inputs : Charging P → MissingEnergy → SeedLower P → Cover75` | note §1 (3), Theorem 1 | D0 (inputs are hypotheses) | **proved** in `Cover.lean` (imported from the root; removed from `Plan.lean`) |
 | B4′ | `pair_tail_75 : PairTail75` | note §4, `tail75_check.py` | D0 | **proved** in `Parameters.lean` (imported from the root; no longer a `sorry` of `Plan.lean`) |
 | B5′ | `visible_gap_75_720_of_parts` | note §4 | D0 | 2 (copy of `Assembly.lean` l. 212–450; or first generalise it over `(K, δ, c)`) |
@@ -234,7 +234,10 @@ proved in a new file of `ErdosSwarm/Erdos530Gap75/` imported from `ErdosSwarm.le
 4. **A3b-0** the certificate experiment (Python only). Can start at once.
 5. **A4** `cover_of_inputs`, **B4′** `pair_tail_75`, **B5′** `visible_gap_75_720_of_parts`:
    independent of each other, after D0.
-6. **A1b** `charging` after A1a; **A3ac** `seed_lower_of_grid` after D0.
+6. **A1b** `charging` after A1a; **A3ac** `seed_lower_of_grid` after D0. A3ac is **proved**
+   in `SeedLower.lean` (imported from the root; removed from `Plan.lean`). Its shift-average
+   lemmas `integral_floor_sub`, `integral_gridWeight_floor` (the rounded kernel weight has
+   mean `W(y − y')`) and `intervalIntegrable_roundedScore` are there for A1b.
 7. **A3b-1 … A3b-4** after A3b-0 is accepted.
 8. **Main75.lean**: `cover75`, `visible_gap_75_720` exported (the milestone), after 2–7.
 9. **C0**, then **C1 … C6**, **C7**, **C8**, then `visible_gap_75` exported.

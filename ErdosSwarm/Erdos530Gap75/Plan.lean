@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos530Gap75.Data
 import ErdosSwarm.Erdos530Gap75.Parameters
 import ErdosSwarm.Erdos530Gap75.Energy
 import ErdosSwarm.Erdos530Gap78.Main78
+import ErdosSwarm.Erdos530Gap75.SeedLower
 import ErdosSwarm.Erdos530Gap75.Share
 
 /-!
@@ -57,11 +58,8 @@ compact witness format (briefs A3b-0 … A3b-4 of `PLAN.md`). -/
 theorem grid_lower : ∃ P : Allocation, GridLower P := by
   sorry
 
-/-- **A3a + A3c.** §2–§3: for each shift the rounded masses satisfy the grid inequality;
-the grid energy has expectation `E_W(ν)` (knots on the mesh) and the rounded score has
-expectation `score` by definition. -/
-theorem seed_lower_of_grid {P : Allocation} (hgrid : GridLower P) : SeedLower P := by
-  sorry
+/- **A3a + A3c** is proved: `seed_lower_of_grid : GridLower P → SeedLower P` in
+`Erdos530Gap75/SeedLower.lean` (the grid inequality at every rounding shift, averaged). -/
 
 /- **A4** is proved: `cover_of_inputs` in `Erdos530Gap75/Cover.lean` (the outsider bound
 `|U ∖ S| < (s + ε)τm` from (3) against (2), then `Erdos530Gap103.cover_of_outsider_bound`). -/
