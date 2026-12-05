@@ -13,9 +13,10 @@ The last step of the proof of (3) in Theorem 2 of
 `n_x` and `N = Σ_x n_x`.  That pair count is Lean-checked here, cleared of the division:
 `two_mul_sum_min_le`.
 
-Status.  Only this count over pairs of rows is Lean-checked in this file.  The estimates
-(2)–(4) of Theorem 2 (the random dilation, the collision count and the choice of the prime)
-remain paper proofs.
+Status.  Only this count over pairs of rows is Lean-checked in this file.  The random dilation
+and the collision count of (2), and the passage from (2) to (3) that uses this count, are
+Lean-checked in `ErdosSwarm.Erdos530RowGcd`; the choice of the prime in the asymptotic (4)
+remains a paper proof.
 -/
 
 namespace ErdosSwarm.Erdos530RowPairs
@@ -29,7 +30,8 @@ row `a`: the new pairs are `(x, a)` for `x ∈ s`, and
 `2 · Σ_{x ∈ s} min (n x) (n a) ≤ Σ_{x ∈ s} n x + |s| · n a`.
 
 This is the last step of (3) in Theorem 2 of `experiments/erdos530/lower-middle-energy/NOTES.md`;
-the estimates (2)–(4) themselves remain paper proofs. -/
+(2) and the passage to (3) are Lean-checked in `ErdosSwarm.Erdos530RowGcd`; the asymptotic (4)
+remains a paper proof. -/
 theorem two_mul_sum_min_le {ι : Type*} [LinearOrder ι] (s : Finset ι) (n : ι → ℕ) :
     2 * ∑ x ∈ s, ∑ y ∈ s.filter (fun y => x < y), min (n x) (n y) ≤
       (s.card - 1) * ∑ x ∈ s, n x := by

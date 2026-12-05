@@ -10,7 +10,9 @@ import Mathlib.Tactic.Ring
 The full-row identity, the residue count bound for rows with holes and the resulting bound on the
 summand of (2) in Theorem 2 of `experiments/erdos530/lower-middle-energy/NOTES.md`, §2, are
 Lean-checked here.
-The estimates (2)–(4) of that theorem remain paper proofs.
+Inequality (2) itself and the passage from (2) to (3), which uses these bounds, are Lean-checked in
+`ErdosSwarm.Erdos530RowGcd`, and (3) also in `ErdosSwarm.Erdos530RowProjection`. The asymptotic
+(4) remains a paper proof.
 -/
 
 namespace ErdosSwarm.Erdos530RowResidues
@@ -49,7 +51,9 @@ theorem full_row_residue_sq_sum (L g : ℕ) (hg : 0 < g) :
     _ = _ := by rw [show g * a + v = L from Nat.div_add_mod L g]
 
 /-- In a row with holes, a residue occurs at most `⌈L / g⌉` times. This is the Lean-checked
-count bound used in Theorem 2. Estimates (2)–(4) of that theorem remain paper proofs. -/
+count bound used in Theorem 2, in the passage from (2) to (3)
+(`Erdos530RowGcd.two_mul_sum_rows_le`). The asymptotic (4) of that theorem remains a paper
+proof. -/
 theorem mul_residue_count_le (L g r : ℕ) (hg : 0 < g) (J : Finset ℕ) (hJ : J ⊆ Finset.range L) :
     g * (J.filter (fun j => j % g = r)).card ≤ L + g - 1 := by
   have hcard : (J.filter (fun j => j % g = r)).card ≤ L.count (· ≡ r [MOD g]) := by
@@ -70,8 +74,9 @@ theorem mul_residue_count_le (L g r : ℕ) (hg : 0 < g) (J : Finset ℕ) (hJ : J
 /-- The summand of (2) in Theorem 2 for two rows `J`, `J'` with holes: with
 `n(r; g) = #{j ∈ J : j ≡ r (mod g)}`, `g · ∑_r n_J(r; g) · n_{J'}(r; g) ≤ (L + g − 1) · min(|J|, |J'|)`.
 This bound on the summand is Lean-checked (from `mul_residue_count_le`); with `g ≤ q − 1` it is the
-note's `(L + q − 2) · min(n_x, n_y)`. Estimates (2)–(4) of Theorem 2 (the random dilation, the
-collision count, `g ∣ q − 1` and the choice of the prime) remain paper proofs. -/
+note's `(L + q − 2) · min(n_x, n_y)`. The random dilation, the collision count and `g ∣ q − 1`
+are Lean-checked in `ErdosSwarm.Erdos530RowGcd`; the choice of the prime in the asymptotic (4)
+remains a paper proof. -/
 theorem holes_summand_le (L g : ℕ) (hg : 0 < g) (J J' : Finset ℕ)
     (hJ : J ⊆ Finset.range L) (hJ' : J' ⊆ Finset.range L) :
     g * ∑ r ∈ Finset.range g,
