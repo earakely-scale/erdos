@@ -5,15 +5,15 @@ import ErdosSwarm.Erdos530Gap75.Parameters
 
 `pair_tail_75_512 : PairTail75At512`, the statement of `Erdos530Gap75/Plan.lean`: for
 `√M ≥ 2^256` the exponential-moment tail of an admissible pair `(α, n)`, times
-`exp (outerRate·m)` (the count allowed for the three-pass outer cover, `outerRate =
+`exp (outerRate·m)` (the count allowed for the outer cover, `outerRate =
 1.4012·10⁻⁹`) and the number of refined pairs, is less than `1/4`. The cover width is
 `1 + Kτ`, `K = 2999/500`, and `δ = 0.03596`, as in `pair_tail_75`
 (`experiments/erdos530/upper-smaller-k3/NOTES.md` §4; numbers in `tail75_check.py`, second
 table).
 
-This is a statement about real numbers only. It is one input of the planned bound at
-`N ≥ 2^512`; the other one, the three-pass cover `Cover75At512`, is **not** proved, so
-`visible_gap_75` is still open in Lean.
+This is a statement about real numbers only. It is one input of the bound at
+`N ≥ 2^512`; the other one, the cover `Cover75At512`, is proved in `FixedCover.lean` by one
+refinement at a fixed level, and `Main512.lean` exports `visible_gap_75`.
 
 The proof is that of `pair_tail_75` with two changes.
 

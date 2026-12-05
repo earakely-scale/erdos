@@ -157,6 +157,8 @@ import ErdosSwarm.Erdos530Gap75.Data
 import ErdosSwarm.Erdos530Gap75.Parameters
 import ErdosSwarm.Erdos530Gap75.Share
 import ErdosSwarm.Erdos530Gap75.Parameters512
+import ErdosSwarm.Erdos530Gap75.FixedCover
+import ErdosSwarm.Erdos530Gap75.Main512
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined

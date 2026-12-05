@@ -10,15 +10,31 @@ grid slack `2·10⁻³`. The three-pass cover (briefs C1–C6 of
 
 **Status of the claims.**
 
-* Theorem 1 below is **proved on paper** in this note.
+* Theorem 1 below is **proved on paper** in this note. Its consequence `Cover75At512`
+  (and F1–F5 of §6, which lead to it) is **Lean-checked**:
+  `ErdosSwarm.Erdos530Gap75.cover75At512 : Cover75At512` and, for `N ≥ 2^512`,
+  `ErdosSwarm.Erdos530Gap75.visible_gap_75 : ℓ(N) < (74/75)√N`, through `import ErdosSwarm`,
+  with only `propext`, `Classical.choice` and `Quot.sound`
+  ([Main512.lean](../../../ErdosSwarm/Erdos530Gap75/Main512.lean)). This is a bound on
+  `ℓ(N)`; it is not the Formal Conjectures statement of problem 530.
+* The sharper decimal of item 1, `log |𝒞| ≤ 1.0072·10⁻¹¹·m`, is **not** Lean-checked: it
+  is **proved on paper** (Step 5 of §2 with (N9c) of §4) and checked by `check.py`. Lean's
+  `fixed_count_le` (F4) proves only the outer bound of item 1,
+  `coverLog(M, τ) + (90/2^48)(1 + log(2^48/18))·m ≤ outerRate·m`. It uses `log 2 ≤ 7/10` and
+  passes through `(37888/256⁹ + 64/256³¹ + (90/2^48)(1 + 44·7/10))·m`, which is
+  `1.016787…·10⁻¹¹·m`.
 * Its numerical inequalities (N0)–(N10) are **computed** exactly (rational arithmetic) by
   [`check.py`](check.py); each is a bound that is monotone in `m`, argued in §4.
-* **F1, F3 and F4 are Lean-checked.** The square-root incidence bound uses the packing lemma
-  `packed_heavy_list_sqrt` of §3. The fixed-level cover is conditional on the outsider
-  estimate F2, and its count fits the budget for every `m ≥ 2^256`.
-  [FixedLevel.lean](../../../ErdosSwarm/Erdos530Gap75/FixedLevel.lean)
-* F2 (`few_outsiders_fixed`) is the remaining placeholder in the derivation of F5.
-  `Cover75At512` and `visible_gap_75` remain open in Lean. [Statements.lean](Statements.lean)
+* **F1–F5 of §6 are Lean-checked.** F1, F3 and F4: the square-root incidence bound (from the
+  packing lemma `packed_heavy_list_sqrt` of §3), the fixed-level cover from the outsider
+  estimate, and its count for every `m ≥ 2^256`
+  ([FixedLevel.lean](../../../ErdosSwarm/Erdos530Gap75/FixedLevel.lean)). F2 and F5: the
+  outsider estimate `few_outsiders_fixed` and `fixed_level_cover`
+  ([FixedCover.lean](../../../ErdosSwarm/Erdos530Gap75/FixedCover.lean)).
+  [Statements.lean](Statements.lean) restates all five as `example`s closed by these
+  theorems; it has no `sorry`.
+* The Lean proof does not use `check.py`: it proves (N0)–(N10) in the forms it needs
+  (for instance the score error as `1024·(1 + 2^63)·W(0)/√m ≤ 2/1000` for `√m ≥ 2^128`).
 
 Notation: `M` is a natural number, `m = √M`, the host is `[1, M]`, `τ = 1/32`,
 `k = ⌈(1 − τ)m⌉` (`seedSize M τ`), `K = 2999/500`, `s = 6997/1000`, `ε = 1/1250`,
@@ -45,7 +61,7 @@ table: `charging alloc32`, `missing_energy`, `seed_lower_of_grid gridLower_alloc
 Together with the accepted `pair_tail_75_512` (`Erdos530Gap75/Parameters512.lean`, task
 t-4c243c885e, accepted at entry 12424) and the accepted `visible_gap_75_of_parts` with its accepted `Erdos530Gap78` inputs
 (`indepTail_holds`, `refined_count`, `refined_leaf`, `graphSize96_holds`), this is the whole
-of stage 3: `ℓ(N) < (74/75)√N` for `N ≥ 2^512` (`Plan.lean`, `visible_gap_75`).
+of stage 3: `ℓ(N) < (74/75)√N` for `N ≥ 2^512` (`visible_gap_75` in `Main512.lean`).
 `Cover75At512` asks only for the count of the outer family; the refined pairs and the tail
 are in `PairTail75At512`.
 
@@ -278,11 +294,14 @@ Why this was not available before (controls in `check.py`, exact, not part of th
 Not examined: whether the same route lowers the threshold below `2^512`. The outer count
 would allow it, but `PairTail75At512` has its own terms (`refinedLog`, `52m^(-1/8)`).
 
-## 6. Lean statements for a follow-up
+## 6. Lean statements (all proved)
 
-`ErdosSwarm.Erdos530Gap75.FixedLevel` exports F1, F3 and F4 through `import ErdosSwarm`.
-Running `lake env lean experiments/erdos530/upper-fixed-level/Statements.lean` after
-`lake build` checks the composition and gives one `sorry` warning for F2.
+`ErdosSwarm.Erdos530Gap75.FixedLevel` exports F1–F5 through `import ErdosSwarm` (F1, F3, F4
+in `FixedLevel.lean`; F2, F5 in `FixedCover.lean`). Running
+`lake env lean experiments/erdos530/upper-fixed-level/Statements.lean` after `lake build`
+checks the five statements below against these theorems and prints only the five
+`#print axioms` reports (each `propext`, `Classical.choice`, `Quot.sound`). The list keeps
+the proof sketches written before the Lean proofs; where the Lean proof differs, it says so.
 
 * **F1** `incidence_sqrt` (small). For a Sidon set `S ⊆ U`, independent in `G`, with at most
   `m` points, and a pool `B₀ ⊆ U∖S` of at most `m/3` points: a set `Z ⊆ B₀` of at most
@@ -295,7 +314,9 @@ Running `lake env lean experiments/erdos530/upper-fixed-level/Statements.lean` a
 * **F2** `few_outsiders_fixed : Charging A → MissingEnergy → SeedLower A → 2^256 ≤ √M →
   OutsiderBound48 M ((sCoef + eps)·tau·√M)` (medium). Proof: `few_outsiders_of_inputs` of
   `Erdos530Gap75/Cover.lean` line by line, with F1 for `incidence`; `outsider_samples`; the
-  arithmetic (N1), (N4b), (N6), (N7).
+  arithmetic (N1), (N4b), (N6), (N7). In Lean: with `r = √m ≥ 2^128`, the discard count is
+  `D ≤ 2^62·r³`, the score error is `1024·(1 + 2^63)·W(0)/r ≤ 2/1000`, and the mass
+  `31 − 10⁻⁵ ≤ 32|S|/m` comes directly from `(1 − τ − 90/2^48)m ≤ |S|`.
 * **F3** `cover_of_outsider_bound48` (medium). From `OutsiderBound48 M b` and
   `(1 − τ)m + 1 + b ≤ width`: a family covering the Sidon sets of size `≥ k`, with members
   of size `≤ width` and log count `≤ coverLog M tau + (18/2^48)(5m)(1 − log(18/2^48))`.
@@ -306,16 +327,18 @@ Running `lake env lean experiments/erdos530/upper-fixed-level/Statements.lean` a
 * **F4** `fixed_count_le` (small). `coverLog M tau + (18/2^48)(5m)(1 − log(18/2^48)) ≤
   outerRate·m` for `m ≥ 2^256`. Proof: (N9a)–(N9d) with `Real.log_le_sub_one_of_pos`,
   `Real.log_two_lt_d9` and `y = m^(1/32)` (as in `scale_bounds_256` in
-  `Parameters512.lean`).
+  `Parameters512.lean`). In Lean, `log 2 ≤ 7/10` stands in for the decimal of (N9c), so the
+  intermediate coefficient is `1.016787…·10⁻¹¹`, not `1.0072·10⁻¹¹`; only `≤ outerRate·m`
+  is Lean-checked.
 * **F5** `fixed_level_cover : Charging P → MissingEnergy → SeedLower P → Cover75At512`, the
-  type of `Plan.lean`'s `three_pass_cover`. **Derived in `Statements.lean`** from F2, F3, F4
-  and (N8); nothing further to prove.
+  type that `Plan.lean`'s `three_pass_cover` had. Derived from F2, F3, F4 and (N8).
 
 `OutsiderBound48 M b` is `Erdos530Gap103.OutsiderBound` with the census of level `2^48`:
 edges `≤ 5·2^48·m`, quadruples `≤ (5/4)(2^144 + 8·2^96)·m`, `|S| ≤ m`,
 `(1 − τ − 90/2^48)m ≤ |S|`. F1 and F4 are independent; F2 needs F1; F3 is independent; F5
-then replaces `three_pass_cover`, the one `sorry` left in `Plan.lean`, and the root can
-export `visible_gap_75`. This replaces the briefs C0–C6 of PLAN.md.
+replaced `three_pass_cover`, which was the one `sorry` of `Plan.lean` (now a pointer), and
+the root exports `cover75At512` and `visible_gap_75` from `Main512.lean`. This replaced the
+briefs C0–C6 of PLAN.md.
 
 ## 7. Reproduction
 

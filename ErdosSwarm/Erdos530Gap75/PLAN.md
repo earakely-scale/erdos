@@ -1,14 +1,20 @@
 # Erdős #530 in Lean: the plan for 74/75 (`visible_gap_75`)
 
-**Stages 1–2 are proved.** Through `import ErdosSwarm`, `cover75` gives the two-stage
-cover and `visible_gap_75_720` gives the unconditional bound at `N ≥ 2^720`.
-[Main75.lean](Main75.lean)
+**The plan is complete.** Through `import ErdosSwarm`, `cover75` gives the two-stage
+cover and `visible_gap_75_720` the unconditional bound at `N ≥ 2^720`
+([Main75.lean](Main75.lean)); `cover75At512` gives the cover at `√M ≥ 2^256` and
+`visible_gap_75` the unconditional bound at `N ≥ 2^512` ([Main512.lean](Main512.lean)). Both
+use only `propext`, `Classical.choice` and `Quot.sound`.
 
-At `N ≥ 2^512`, the plan derives `visible_gap_75` from the three-pass cover
-`three_pass_cover`, its one outstanding lemma, and the pair tail `pair_tail_75_512`, which is
-proved. Check it after `lake build` with
-`lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean`. [Plan.lean](Plan.lean) ·
-[Parameters512.lean](Parameters512.lean)
+At `N ≥ 2^512` the cover is **not** the three-pass cover planned below (briefs C0–C6, never
+written in Lean). It is the one-pass cover at the fixed level `2^48`, with the same
+statement `Cover75At512`: paper proof in
+[upper-fixed-level/NOTES.md](../../experiments/erdos530/upper-fixed-level/NOTES.md), Lean
+proof in [FixedLevel.lean](FixedLevel.lean) (incidence at the square-root scale, the level-`2^48`
+refinement and its count) and [FixedCover.lean](FixedCover.lean) (the outsider bound and
+`fixed_level_cover`). The pair tail is `pair_tail_75_512`
+([Parameters512.lean](Parameters512.lean)). [Plan.lean](Plan.lean) is now a pointer with no
+`sorry`; `lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean` gives no warning.
 
 ```lean
 theorem visible_gap_75_720 :   -- milestone
@@ -30,8 +36,10 @@ its `VERIFY.md`): Theorem 1 is a cover with `K = 2999/500` at `R = 32`, and Theo
   plan; it is listed under "Not planned" below.
 * **Two thresholds.** At `2^720` only the cover and the numerals change (stages 1–2). At
   `2^512` the two-stage cover's count is too large (`160·m^(-1/8)·(log m)/8 ≈ 7·10⁻⁷` at
-  `m = 2^256`, against a tail rate of about `7·10⁻⁹`), so the three-pass outer cover of
-  `upper-threshold/NOTES.md` §§1–4, 6 is needed, and none of it is in Lean (stage 3).
+  `m = 2^256`, against a tail rate of about `7·10⁻⁹`), so a cover with a smaller count is
+  needed (stage 3). The plan named the three-pass outer cover of `upper-threshold/NOTES.md`
+  §§1–4, 6, which is not in Lean; the proved stage 3 uses one refinement at the fixed level
+  `2^48` instead (`upper-fixed-level/NOTES.md`, count `1.0072·10⁻¹¹·m`).
 * **Computation behind the plan** (run this turn, scripts in
   `experiments/erdos530/upper-smaller-k3/`):
   * `tail75_check.py` (log `tail75_check.log`, 80-digit decimals): with `δ = 0.03596`,
@@ -51,8 +59,9 @@ its `VERIFY.md`): Theorem 1 is a cover with `K = 2999/500` at `R = 32`, and Theo
 for the table `P` given by `grid_lower`. `visible_gap_75_720` applies
 `visible_gap_75_720_of_parts` to `cover75`, the accepted `indepTail_holds`, `refined_count`,
 `refined_leaf`, `graphSize96_holds` (all of `Erdos530Gap78`, unchanged) and `pair_tail_75`.
-`visible_gap_75` is the same with `three_pass_cover`, `pair_tail_75_512` and
-`visible_gap_75_of_parts`. The steps inside the two assemblies are those of
+`visible_gap_75` is the same with `cover75At512` (the fixed-level cover
+`FixedLevel.fixed_level_cover`, which took the place of `three_pass_cover`),
+`pair_tail_75_512` and `visible_gap_75_of_parts`. The steps inside the two assemblies are those of
 `Erdos530Gap78/PLAN.md`, "How the lemmas imply the target", with `7` replaced by `K`.
 
 ## Reused unchanged (accepted, imported through `Erdos530Gap78.Main78`)
@@ -96,7 +105,7 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 | A4 | `cover_of_inputs : Charging P → MissingEnergy → SeedLower P → Cover75` | note §1 (3), Theorem 1 | D0 (inputs are hypotheses) | **proved** in `Cover.lean` (imported from the root; removed from `Plan.lean`) |
 | B4′ | `pair_tail_75 : PairTail75` | note §4, `tail75_check.py` | D0 | **proved** in `Parameters.lean` (imported from the root; no longer a `sorry` of `Plan.lean`) |
 | B5′ | `visible_gap_75_720_of_parts` | note §4 | D0 | proved in [Assembly.lean](Assembly.lean) |
-| C | `three_pass_cover : … → Cover75At512` | upper-threshold §§1–4, 6; upper-threshold-k7 §1; note §4 | A-inputs as hypotheses | split C0 … C6 below, 15–25 in total |
+| C | `three_pass_cover : … → Cover75At512` | upper-threshold §§1–4, 6; upper-threshold-k7 §1; note §4 | A-inputs as hypotheses | **replaced** by `FixedLevel.fixed_level_cover` (same statement), proved in [FixedLevel.lean](FixedLevel.lean) and [FixedCover.lean](FixedCover.lean) from upper-fixed-level/NOTES.md; C0 … C6 below were not needed |
 | C7 | `pair_tail_75_512 : PairTail75At512` | note §4, `tail75_check.py` | D0 | proved in [Parameters512.lean](Parameters512.lean) (imported from the root; no longer a `sorry` of `Plan.lean`) |
 | C8 | `visible_gap_75_of_parts` | note §4 | D0, B5′ | **proved** in `Assembly.lean` with B5′ (same lemmas at `2^512`; no longer a `sorry` of `Plan.lean`) |
 
@@ -219,6 +228,10 @@ line (7) between them with `95λ`; the Lean tail keeps the three ranges of
 extreme points `(1 + 52m^(-1/8), 1 + 96λ₀)`, `(1 − λ₀, 1 + 96λ₀)`, `(1 − λ*, 1 + Kτ)`) and
 one tilt, which is enough for `74/75` at both thresholds.
 
+**Superseded.** The briefs C0–C6 below were not carried out: `Cover75At512` is proved by the
+fixed-level route (`FixedLevel.lean`, `FixedCover.lean`). They are kept as the record of
+the original plan. As written then:
+
 None of `upper-threshold/NOTES.md` §§1–4, 6 is in Lean (the 102/103 follow-up to lower the
 threshold was never opened). I have not written Lean statements for its parts; **C0 is that
 plan**, and C1–C6 are the expected split along the sections of the note:
@@ -273,4 +286,4 @@ proved in a new file of `ErdosSwarm/Erdos530Gap75/` imported from `ErdosSwarm.le
    `g_z = g_x⁻¹`.
 7. **A3b-1 … A3b-4** after A3b-0 is accepted.
 8. **Main75.lean** exports the proved `cover75` and `visible_gap_75_720`.
-9. **C0**, then **C1 … C6**, then `visible_gap_75` exported (**C7** and **C8** are proved: [Parameters512.lean](Parameters512.lean), [Assembly.lean](Assembly.lean)).
+9. `visible_gap_75` is exported from [Main512.lean](Main512.lean). **C0 … C6** were replaced by the fixed-level cover ([FixedLevel.lean](FixedLevel.lean), [FixedCover.lean](FixedCover.lean)); **C7** and **C8** are proved in [Parameters512.lean](Parameters512.lean) and [Assembly.lean](Assembly.lean).
