@@ -3,10 +3,10 @@ import Mathlib.Data.Int.CardIntervalMod
 import Mathlib.Tactic.Ring
 
 /-!
-# Residue counts in a full row for Erdős problem 530
+# Residue counts in rows for Erdős problem 530
 
-The identity for full rows in Theorem 2 of
-`experiments/erdos530/lower-middle-energy/NOTES.md`, §2, is Lean-checked here.
+The full-row identity and the residue count bound for rows with holes in Theorem 2 of
+`experiments/erdos530/lower-middle-energy/NOTES.md`, §2, are Lean-checked here.
 The estimates (2)–(4) of that theorem remain paper proofs.
 -/
 
@@ -44,5 +44,24 @@ theorem full_row_residue_sq_sum (L g : ℕ) (hg : 0 < g) :
       rw [hd, Nat.add_sub_cancel_left]
       ring
     _ = _ := by rw [show g * a + v = L from Nat.div_add_mod L g]
+
+/-- In a row with holes, a residue occurs at most `⌈L / g⌉` times. This is the Lean-checked
+count bound used in Theorem 2. Estimates (2)–(4) of that theorem remain paper proofs. -/
+theorem mul_residue_count_le (L g r : ℕ) (hg : 0 < g) (J : Finset ℕ) (hJ : J ⊆ Finset.range L) :
+    g * (J.filter (fun j => j % g = r)).card ≤ L + g - 1 := by
+  have hcard : (J.filter (fun j => j % g = r)).card ≤ L.count (· ≡ r [MOD g]) := by
+    rw [Nat.count_eq_card_filter_range]
+    apply Finset.card_le_card
+    intro j hj
+    obtain ⟨hjJ, hjr⟩ := Finset.mem_filter.mp hj
+    exact Finset.mem_filter.mpr ⟨hJ hjJ, by simp only [Nat.ModEq, ← hjr, Nat.mod_mod]⟩
+  refine (Nat.mul_le_mul_left g hcard).trans ?_
+  rw [Nat.count_modEq_card L hg r, Nat.mul_add]
+  have hL := Nat.div_add_mod L g
+  split_ifs with hr
+  · rw [Nat.mul_one]
+    omega
+  · rw [Nat.mul_zero]
+    omega
 
 end ErdosSwarm.Erdos530RowResidues
