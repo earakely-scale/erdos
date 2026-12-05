@@ -102,6 +102,7 @@ import ErdosSwarm.Erdos530Mono
 import ErdosSwarm.Erdos530Bertrand
 import ErdosSwarm.Erdos530Liminf
 import ErdosSwarm.Erdos530Restriction
+import ErdosSwarm.Erdos530Parabola
 import ErdosSwarm.Erdos530FullRows
 import ErdosSwarm.Erdos530PairFamily
 import ErdosSwarm.Erdos530Lift
