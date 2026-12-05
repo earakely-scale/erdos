@@ -7,8 +7,9 @@ import Mathlib.Tactic.Ring
 Over any field in which `2 ≠ 0`, the sum of two points on the parabola determines
 the unordered pair, including repeated summands. This is the algebraic step of
 Theorem 4 in `experiments/erdos530/lower-middle-energy/NOTES.md`, §4, also used in
-the October 2026 sidon-palomar report, Proposition 7.2. The random linear map and
-translate averaging that give inequality (8) of Theorem 4 remain a paper proof.
+the October 2026 sidon-palomar report, Proposition 7.2. The linear map to the plane is in
+`ErdosSwarm/Erdos530Projection.lean`, and the translate averaging that gives inequality (8)
+of Theorem 4 is in `ErdosSwarm/Erdos530PrimeField.lean`.
 -/
 
 namespace ErdosSwarm.Erdos530Parabola
