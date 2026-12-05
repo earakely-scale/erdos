@@ -85,7 +85,7 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 | Brief | Lemma (`Plan.lean`) | Source | Deps | Estimate |
 |---|---|---|---|---|
 | D0 | move the definitions (`K` … `isoShift`, `Allocation`, `delta`, `eta`) to `Erdos530Gap75/Data.lean`, imported from the root | — | — | 1, starter |
-| A1a | `share_add_share` | note §2 (5) | D0 | 1, starter (integer case split on `g.1`, the sign of `g.2`, full overlap) |
+| A1a | `share_add_share` | note §2 (5) | D0 | proved in [Share.lean](Share.lean) |
 | A1b | `charging : Charging P` | note §1 property 1, §2 (4) and last ¶ | A1a | 3–4 |
 | A2 | `missing_energy : MissingEnergy` | note §1, display before (3) | D0 | 1, starter (`missing_energy_of_kernel` + the right-endpoint sum of eight tents, as `Energy.lean`) |
 | A3b | `grid_lower : ∃ P, GridLower P` | note §3, `allocations-32.json`, `check.py` | D0 | split A3b-0 … A3b-4 below, 7–10 in total |

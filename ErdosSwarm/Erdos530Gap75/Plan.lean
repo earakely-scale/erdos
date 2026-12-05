@@ -1,6 +1,7 @@
 import ErdosSwarm.Erdos530Gap75.Cover
 import ErdosSwarm.Erdos530Gap75.Data
 import ErdosSwarm.Erdos530Gap78.Main78
+import ErdosSwarm.Erdos530Gap75.Share
 
 /-!
 # Plan for `ℓ(N) < (74/75)·√N` in Erdős #530 (the `K = 5.998` cover)
@@ -29,8 +30,6 @@ Targets: `visible_gap_75_720` (milestone, `N ≥ 2^720`, the cover of `Erdos530G
 
 namespace ErdosSwarm.Erdos530Gap75
 
-open Finset
-open ErdosSwarm.Erdos530Gap103 (iso isoInv)
 open ErdosSwarm.Erdos530Gap78 (IndepTail RefinedCount RefinedLeaf GraphSize96
   indepTail_holds refined_count refined_leaf graphSize96_holds)
 
@@ -40,13 +39,7 @@ set_option exponentiation.threshold 1024
 
 /- ## Stage 1: the cover with `K = 5.998` -/
 
-/-- **A1a** (starter). (5) of the note: at a repeated distance the two shares add to one,
-for every table. The inverse incidence has outsider `T(j)` and seed point `T(i)`. -/
-theorem share_add_share (P : Allocation) (g : Bool × ℤ) {i j : ℤ}
-    (hi : i ∈ Icc (0 : ℤ) 512) (hj : j ∈ Icc (0 : ℤ) 512)
-    (hgi : iso g i ∈ Icc (0 : ℤ) 512) (hgj : iso g j ∈ Icc (0 : ℤ) 512) :
-    share P g i j + share P (isoInv g) (iso g j) (iso g i) = 1 := by
-  sorry
+/- A1a, `share_add_share`, is proved in `Share.lean`. -/
 
 /-- **A1b.** The charging lemma (§1 property 1, §2 last paragraph): the coupled shifts
 `v' = {σv − 16r}` give the two occurrences of a distance the same rounded weight, their
