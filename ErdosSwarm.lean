@@ -292,6 +292,7 @@ import ErdosSwarm.Erdos955CoprimeCofactor
 import ErdosSwarm.Erdos955MaximalFactor
 import ErdosSwarm.Erdos955FixedExponent
 import ErdosSwarm.Erdos955DivisorWindow
+import ErdosSwarm.Erdos955DivisorTuples
 import ErdosSwarm.Erdos955MarkedPrimes
 import ErdosSwarm.Erdos955PrimeCofactor
 import ErdosSwarm.Erdos955PrimeIntervals
