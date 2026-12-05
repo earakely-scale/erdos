@@ -272,6 +272,8 @@ Consequently a deviation bound uniform over fixed plane images can tend to zero 
 
 For a prescribed projection of a dense digit sample, the same $K/p$ probability holds for the largest strict Sidon subsets of the full integer preimages, with deviation measured from $1-e^{-n/p^2}$. A translated parabola gains one extra integer representative exactly when it meets a doubled cell. [Construction, proof and finite checks](PRESCRIBED_PROJECTION.md)
 
+For a uniform projection and $0<a\le n/p^2\le b$, every affine square strip simultaneously leaves at least $a/(4(1+a))-o_{\mathbb P}(1)$ of all plane cells occupied outside it. The proof uses the collision variances for scalar and plane projections of the same digit sample. [Proof and exact enumeration](UNIFORM_SQUARE_STRIP.md)
+
 ## 4. Exact finite checks and scope
 
 From the repository root, run the exact checker, build and audit the Lean proofs, and check the examples for both theorems.
@@ -283,6 +285,7 @@ python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_sidon
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_kernel_variance.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_square_strip.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_prescribed_projection.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_uniform_square_strip.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_preimage.py
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
