@@ -54,6 +54,24 @@ theorem translateHits_eq_card_filter_sub (I T : Finset G) (z : G) :
 
 variable [Fintype G]
 
+/-- The shifts for which `A` meets the translate of `B` form the difference set `A - B`. -/
+theorem filter_pos_translateHits_eq_sub (A B : Finset G) :
+    (univ.filter fun z : G => 0 < translateHits A B z) = A - B := by
+  ext z
+  simp only [mem_filter, mem_univ, true_and, translateHits_eq_card_filter, card_pos,
+    filter_nonempty_iff, mem_sub, sub_eq_iff_eq_add]
+  constructor
+  · rintro ⟨b, hb, hzb⟩
+    exact ⟨z + b, hzb, b, hb, rfl⟩
+  · rintro ⟨a, ha, b, hb, rfl⟩
+    exact ⟨b, hb, ha⟩
+
+/-- At most `A.card * B.card` shifts give an overlap. -/
+theorem card_pos_translateHits_le (A B : Finset G) :
+    (univ.filter fun z : G => 0 < translateHits A B z).card ≤ A.card * B.card := by
+  rw [filter_pos_translateHits_eq_sub]
+  exact card_sub_le
+
 /-- Nonzero group elements with no representation as a difference in the template. -/
 def missingDifferences (T : Finset G) : Finset G :=
   (univ.erase 0) \ (T.offDiag.image fun u => u.1 - u.2)

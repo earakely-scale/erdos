@@ -1,6 +1,6 @@
 import ErdosSwarm
 
-/-! # Root-import checks for the variance of intersection with a translated Sidon set -/
+/-! # Root-import checks for translation overlaps and Sidon intersection variance -/
 
 namespace CheckSidonTranslate
 
@@ -10,6 +10,19 @@ open scoped BigOperators Pointwise
 section Group
 
 variable {G : Type*} [AddCommGroup G] [DecidableEq G] [Fintype G]
+
+example (A B : Finset G) : (univ.filter fun z : G => 0 < translateHits A B z) = A - B :=
+  filter_pos_translateHits_eq_sub A B
+
+example (A B : Finset G) :
+    (univ.filter fun z : G => 0 < translateHits A B z).card ≤ A.card * B.card :=
+  card_pos_translateHits_le A B
+
+example (B : Finset G) : (univ.filter fun z : G => 0 < translateHits ∅ B z) = ∅ := by
+  simp [filter_pos_translateHits_eq_sub]
+
+example (A : Finset G) : (univ.filter fun z : G => 0 < translateHits A ∅ z) = ∅ := by
+  simp [filter_pos_translateHits_eq_sub]
 
 example (I T : Finset G) :
     (∑ z : G, ((I ∩ (z +ᵥ T)).card : ℝ)) / Fintype.card G =
@@ -49,6 +62,9 @@ private theorem variance_full (T : Finset G) : translateVariance univ T = 0 := b
   simp [translateVariance, translateHits_eq_card_filter]
 
 end Group
+
+example : (univ.filter fun z : ZMod 7 => 0 < translateHits {0, 1} {3, 4} z) = {3, 4, 5} := by
+  decide +kernel
 
 example (I T : Finset (ZMod 1)) : translateVariance I T = 0 := by
   have h : ∀ J : Finset (ZMod 1), J = ∅ ∨ J = univ := by decide +kernel
@@ -100,6 +116,8 @@ example : translateVariance triangle parabola = 4 / 9 := by
 
 #print axioms ErdosSwarm.Erdos530SidonTranslate.translateHits_eq_card_filter
 #print axioms ErdosSwarm.Erdos530SidonTranslate.translateHits_eq_card_filter_sub
+#print axioms ErdosSwarm.Erdos530SidonTranslate.filter_pos_translateHits_eq_sub
+#print axioms ErdosSwarm.Erdos530SidonTranslate.card_pos_translateHits_le
 #print axioms ErdosSwarm.Erdos530SidonTranslate.mem_missingDifferences
 #print axioms ErdosSwarm.Erdos530SidonTranslate.expect_translateHits
 #print axioms ErdosSwarm.Erdos530SidonTranslate.card_missingDifferences
