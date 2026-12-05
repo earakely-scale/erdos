@@ -82,6 +82,14 @@ Lean checks the finite Bonferroni step in (4). For any map $f$ on a finite set $
 
 For the uniform limit, the Lean proof bounds the absolute value of each exponential series term by $b^j/j!$ on $[0,b]$. This summable majorant gives even and odd truncations whose errors are each less than $\varepsilon/2$ on the whole interval. With those orders fixed, (3) gives a single $R$ such that for $r\ge R$ each alternating sum of collision means differs from its polynomial by less than $\varepsilon/2$. Applying both sides of (4) yields the claimed error. The root-import examples also realize $n=p^2$ in arbitrarily large dimensions using Bertrand’s postulate, giving mean occupied fraction tending to $1-e^{-1}$. [Lean uniform estimate and sequence limit](../../../../ErdosSwarm/Erdos530PoissonOccupancy.lean) · [Root-import examples](CheckPoissonOccupancy.lean)
 
+### A second moment from one extra coordinate
+
+For finite samples $A,B$ in an $F$-vector space $V$, take a uniform linear map $L$ into a finite $F$-vector space $W$ of size $q$. Write $J_A=|L(A)|$ and $J_B=|L(B)|$, using the same $L$ for both. Form $T=(\{0\}\times A)\cup(\{1\}\times B)$ in $F\times V$. For a uniform linear map on this larger space the exact mean is
+$$
+\mathbb E J_T = \mathbb E J_A + \mathbb E J_B - \frac{\mathbb E[J_AJ_B]}q .
+$$
+Indeed, each lifted map has the unique form $(t,v)\mapsto L(v)+t w$. For fixed $L$, each pair in $L(A)\times L(B)$ contributes to the intersection $L(A)\cap(w+L(B))$ at exactly one shift $w$. Summing over all $w$ gives $J_AJ_B$. For $A=B$ this yields $\mathbb E[(1-J_A/q)^2]=1-\mathbb E[J_T]/q$. Lean proves the mixed identity and its specialization to eight-digit samples with a zero or one prefix, including empty and overlapping samples. [Lean proof](../../../../ErdosSwarm/Erdos530TaggedProjection.lean) · [Root-import examples](CheckTaggedProjection.lean)
+
 ## 3. A Sidon subset inside every largest level
 
 Write $B$ for the integers $\sum_{i=0}^{r-1}v_i16^i$ with $v\in D^r$ and $\sum_i v_i^2=t$, where $t$ maximizes the level size. The encoding is injective. There are $8^r$ vectors and at most $49r+1$ levels, so every maximizing $t$ gives $n=|B|\ge8^r/(49r+1)$. In an integer pair sum each coordinate sum is at most $14$. Uniqueness of base-16 expansion shows that equal pair sums in $B$ give equal coordinate sums. Decoding and reducing modulo $p>7$ therefore gives an injective map onto a digit set $X$ preserving all source pair-sum equalities. These are the digit model and largest-level estimates of task `t-d5df2636e5`. [Lean digit-level results](../../../../ErdosSwarm/Erdos530DigitLevel.lean)
@@ -139,6 +147,7 @@ python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poiss
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTaggedProjection.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonDigitLevel.lean
@@ -147,6 +156,8 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoiss
 Take the six points $(u,v)$ with nonnegative representatives $u+v\le2$ in $\mathbb F_3^2$. The checker applies every one of the 81 matrices to the points and tests each of the 63 nonempty subsets for equal images. A separate determinant computation gives the affine dimension of each subset and verifies its predicted number of collisions. Of the 20 triples, three are collinear. The totals at orders one through six are $486,135,44,15,6,1$. Direct image counts give one map occupying one cell, 32 occupying three and 48 occupying six. Their mean is $385/81$, also the alternating sum of the six totals divided by 81. The checker verifies both Bonferroni inequalities for each individual map. [Exact checker](check_poisson.py)
 
 The Lean example independently counts the 44 triple collisions over the 81 maps. Substituting their mean $44/81$ into (2), whose left side is $44/729$, gives three rank-one triples and seventeen rank-two triples. [Root-import examples](CheckRankMoments.lean)
+
+For those same six points, direct enumeration gives $\mathbb E[J^2]=2017/81$. Applying every one of the $729$ two-by-three matrices to the twelve points with binary prefixes gives mean image size $4913/729$. For the overlapping triangle $\{(0,0),(1,0),(0,1)\}$ and line $\{(0,0),(1,0),(2,0)\}$ the tagged mean is $3361/729$. In that example the common-map product moment is $617/81$, while the product of the two means is $5425/729$. [Exact enumeration](check_poisson.py) · [Lean calculations](CheckTaggedProjection.lean)
 
 For a finite example inside the prime window, take the $8\times6\times3$ digit box over $\mathbb F_{11}$. It has $n=144$, so $p/\sqrt n=11/12$. Counting all $11^6$ plane maps gives mean image size $154295641/1771561$, above the threshold $8349/100$. The checker groups matrix rows up to nonzero scalar multiples, which preserve image size. Lean independently counts 100 image points for $(i,j,k)\mapsto(i+k,j+5k)$. [Exact mean calculation](check_poisson.py) · [Lean map and image count](CheckPrimeWindowOccupancy.lean)
 

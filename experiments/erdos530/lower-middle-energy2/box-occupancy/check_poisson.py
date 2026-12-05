@@ -19,6 +19,16 @@ def affine_dimension(points, subset, p):
     return 1
 
 
+def tagged_mean(first, second, p):
+    """Count occupied cells directly for every two-by-three matrix over F_p."""
+    tagged = [(t, x, y) for t, sample in enumerate((first, second)) for x, y in sample]
+    total = 0
+    for a, b, c, d, e, f in product(range(p), repeat=6):
+        image = {((a*t + b*x + c*y) % p, (d*t + e*x + f*y) % p) for t, x, y in tagged}
+        total += len(image)
+    return Fraction(total, p**6)
+
+
 def check_collisions():
     p = 3
     points = [(x, y) for x, y in product(range(p), repeat=2) if x + y <= 2]
@@ -59,6 +69,18 @@ def check_collisions():
     print(f"{maps} maps, {sum(map(len, by_order))} nonempty subsets, "
           f"triple counts by affine dimension {dict(sorted(triple_ranks.items()))}")
     print(f"Collision totals {totals}, mean occupied cells {mean}")
+
+    second_moment = Fraction(sum(size**2 * count for size, count in occupancy.items()), maps)
+    repeated_mean = tagged_mean(points, points, p)
+    assert second_moment == Fraction(2017, 81)
+    assert repeated_mean == 2 * mean - second_moment / p**2 == Fraction(4913, 729)
+    assert tagged_mean(points, (), p) == mean == tagged_mean((), points, p)
+    triangle = [(0, 0), (1, 0), (0, 1)]
+    line = [(0, 0), (1, 0), (2, 0)]
+    mixed_mean = tagged_mean(triangle, line, p)
+    assert mixed_mean == Fraction(3361, 729)
+    print(f"Second moment on {maps} maps {second_moment}, tagged mean on {p**6} maps {repeated_mean}")
+    print(f"Tagged mean for the overlapping triangle and line {mixed_mean}")
 
 
 def check_prime_window_sample():
