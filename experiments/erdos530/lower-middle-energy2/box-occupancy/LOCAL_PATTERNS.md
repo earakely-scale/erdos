@@ -104,6 +104,8 @@ Write $T_d=G(0,d)$. At $z=(a,h)$, expansion gives $z+T_d=G(-2a,a^2+h+d)$. For ea
 
 Lean checks both counts and the individual shift criterion. Over $\mathbb F_3$, direct enumeration of the 27 intercept functions gives 8 misses for $\{(0,0)\}$, 2 for $\{(0,0),(1,1)\}$, and 1 for $\{(0,0),(0,1)\}$. The checker tests every mask and intercept function in fields of orders 2, 3 and 4. At order 5 it tests 383 masks and all 3,125 intercept functions. It checks all offset sets by translating the parabola points directly in each field. [Root-import examples](CheckParabolaUnion.lean) · [Exact enumeration](check_parabola_union.py)
 
+One can choose the intercepts so that all bounded patterns have Bernoulli frequencies, every affine line has density $1-e^{-1}+o(1)$, and every fixed centered Gowers norm tends to zero. The same sets have a full translated parabola at every shift when all vertical offsets are available. [Proof and ternary checks](PARABOLA_PATTERNS.md)
+
 ## Exact finite checks
 
 Run from the repository root.
