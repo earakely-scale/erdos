@@ -7,11 +7,13 @@ $$
 $$
 uniformly over $X$ and $p$ with $a\le n/q\le b$. In particular, if $n/p^2\to\lambda\in(0,\infty)$ then the mean occupied fraction tends to $1-e^{-\lambda}$.
 
+Lean proves Theorem 1 for $0\le n/q\le b$ with any fixed $b>0$. Its sequence form allows the dimensions, primes and samples to vary and includes $\lambda=0$. [Lean proof](../../../../ErdosSwarm/Erdos530PoissonOccupancy.lean)
+
 **Theorem 2.** In all sufficiently large dimensions $r$, every largest squared-norm level of $D^r$, encoded in base 16, contains a Sidon subset $S$ with
 $$
  |S|>\frac{63}{100}\sqrt{N}.
 $$
-Here $N$ counts the union of the encoded level and the two progressions $\{0,\ldots,H\}$ and $H\{0,\ldots,H\}$ for $H=4^r$. The dimension threshold applies to every tie. Both theorems are proved on paper below. The existing Lean theorem for these same augmented levels gives the strict coefficient $11/20$. [Lean augmented-level theorem](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean)
+Here $N$ counts the union of the encoded level and the two progressions $\{0,\ldots,H\}$ and $H\{0,\ldots,H\}$ for $H=4^r$. The dimension threshold applies to every tie. Section 3 proves Theorem 2 on paper. The existing Lean theorem for these same augmented levels gives the strict coefficient $11/20$. [Lean augmented-level theorem](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean)
 
 ## 1. Counting tuples whose affine span contains an extra point
 
@@ -76,7 +78,9 @@ $$
 $$
 Taylor's remainder gives $|P_h(\rho)-(1-e^{-\rho})|\le b^{h+1}/(h+1)!$ on $[a,b]$. Choose $m$ to make both Taylor remainders small, then $r$ to control the finitely many errors in (4). This proves Theorem 1.
 
-Lean checks the finite Bonferroni step in (4). For any map $f$ on a finite set $X$, subtracting the alternating sum of $C_j(f)$ through order $h$ from $|f(X)|$ gives $(-1)^h\sum_{y\in f(X)}\binom{|X\cap f^{-1}(y)|-1}{h}$. Averaging over all linear maps gives an even lower bound and an odd upper bound in terms of the exact collision means. Both become equalities at orders $h\ge |X|$. For the six-point ternary example in §4, Lean checks that the fourth-order sum, the mean image size and the third-order sum are $380/81$, $385/81$ and $395/81$, respectively. The passage from these fixed-order estimates to the Poisson mean limit is proved on paper. [Lean Bonferroni bounds](../../../../ErdosSwarm/Erdos530Bonferroni.lean) · [Root-import example](CheckBonferroni.lean)
+Lean checks the finite Bonferroni step in (4). For any map $f$ on a finite set $X$, subtracting the alternating sum of $C_j(f)$ through order $h$ from $|f(X)|$ gives $(-1)^h\sum_{y\in f(X)}\binom{|X\cap f^{-1}(y)|-1}{h}$. Averaging over all linear maps gives an even lower bound and an odd upper bound in terms of the exact collision means. Both become equalities at orders $h\ge |X|$. For the six-point ternary example in §4, Lean checks that the fourth-order sum, the mean image size and the third-order sum are $380/81$, $385/81$ and $395/81$, respectively. [Lean Bonferroni bounds](../../../../ErdosSwarm/Erdos530Bonferroni.lean) · [Root-import example](CheckBonferroni.lean)
+
+For the uniform limit, the Lean proof bounds the absolute value of each exponential series term by $b^j/j!$ on $[0,b]$. This summable majorant gives even and odd truncations whose errors are each less than $\varepsilon/2$ on the whole interval. With those orders fixed, (3) gives a single $R$ such that for $r\ge R$ each alternating sum of collision means differs from its polynomial by less than $\varepsilon/2$. Applying both sides of (4) yields the claimed error. The root-import examples also realize $n=p^2$ in arbitrarily large dimensions using Bertrand’s postulate, giving mean occupied fraction tending to $1-e^{-1}$. [Lean uniform estimate and sequence limit](../../../../ErdosSwarm/Erdos530PoissonOccupancy.lean) · [Root-import examples](CheckPoissonOccupancy.lean)
 
 ## 3. A Sidon subset inside every largest level
 
@@ -131,6 +135,7 @@ From the repository root, run the exact checker, build and audit the Lean proofs
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
 ./scripts/check.sh
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean
 ~~~
