@@ -1,12 +1,15 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Int.CardIntervalMod
 import Mathlib.Tactic.Ring
 
 /-!
 # Residue counts in rows for Erdős problem 530
 
-The full-row identity and the residue count bound for rows with holes in Theorem 2 of
-`experiments/erdos530/lower-middle-energy/NOTES.md`, §2, are Lean-checked here.
+The full-row identity, the residue count bound for rows with holes and the resulting bound on the
+summand of (2) in Theorem 2 of `experiments/erdos530/lower-middle-energy/NOTES.md`, §2, are
+Lean-checked here.
 The estimates (2)–(4) of that theorem remain paper proofs.
 -/
 
@@ -63,5 +66,33 @@ theorem mul_residue_count_le (L g r : ℕ) (hg : 0 < g) (J : Finset ℕ) (hJ : J
     omega
   · rw [Nat.mul_zero]
     omega
+
+/-- The summand of (2) in Theorem 2 for two rows `J`, `J'` with holes: with
+`n(r; g) = #{j ∈ J : j ≡ r (mod g)}`, `g · ∑_r n_J(r; g) · n_{J'}(r; g) ≤ (L + g − 1) · min(|J|, |J'|)`.
+This bound on the summand is Lean-checked (from `mul_residue_count_le`); with `g ≤ q − 1` it is the
+note's `(L + q − 2) · min(n_x, n_y)`. Estimates (2)–(4) of Theorem 2 (the random dilation, the
+collision count, `g ∣ q − 1` and the choice of the prime) remain paper proofs. -/
+theorem holes_summand_le (L g : ℕ) (hg : 0 < g) (J J' : Finset ℕ)
+    (hJ : J ⊆ Finset.range L) (hJ' : J' ⊆ Finset.range L) :
+    g * ∑ r ∈ Finset.range g,
+        (J.filter (fun j => j % g = r)).card * (J'.filter (fun j => j % g = r)).card ≤
+      (L + g - 1) * min J.card J'.card := by
+  have hfib : ∀ K : Finset ℕ,
+      ∑ r ∈ Finset.range g, (K.filter (fun j => j % g = r)).card = K.card := fun K =>
+    (Finset.card_eq_sum_card_fiberwise fun j _ => Finset.mem_range.mpr (Nat.mod_lt j hg)).symm
+  have hone : ∀ K K' : Finset ℕ, K ⊆ Finset.range L →
+      g * ∑ r ∈ Finset.range g,
+          (K.filter (fun j => j % g = r)).card * (K'.filter (fun j => j % g = r)).card ≤
+        (L + g - 1) * K'.card := by
+    intro K K' hK
+    rw [Finset.mul_sum, ← hfib K', Finset.mul_sum]
+    refine Finset.sum_le_sum fun r _ => ?_
+    rw [← Nat.mul_assoc]
+    exact Nat.mul_le_mul_right _ (mul_residue_count_le L g r hg K hK)
+  rcases le_total J.card J'.card with h | h
+  · rw [min_eq_left h]
+    simpa only [Nat.mul_comm] using hone J' J hJ'
+  · rw [min_eq_right h]
+    exact hone J J' hJ
 
 end ErdosSwarm.Erdos530RowResidues
