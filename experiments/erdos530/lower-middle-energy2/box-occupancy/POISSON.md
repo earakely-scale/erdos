@@ -172,6 +172,25 @@ At each $x$, the graph hits $I$ with probability $j_x/p$. At two distinct abscis
 
 For $f(x)=x^2$ and odd $p$, the slope and intercept terms cancel when comparing two pair sums with equal first coordinate. The quadratic Sidon argument above applies to every choice of $(m,b)$. If $I$ is the image of a source set under a map preserving equal pair sums, Lean gives a Sidon subset of the source mapping bijectively onto this particular slice, of size exactly $H$. On the six-point ternary triangle, two parabolas retain one point, five retain two and two retain three, giving mean $2$ and variance $4/9$. The checker enumerates all $512$ plane subsets and $27$ profiles over $\mathbb F_3$. [Root-import calculations](CheckParabolaSlice.lean) · [Exact enumeration](check_parabola_slice.py)
 
+### Variance for a translated Sidon template
+
+Let $I$ be any subset of a finite abelian group $G$ of order $v$, and let $T$ be a strict Sidon set of size $t$. Write $i=|I|$, $\alpha=i/v$, and let $D$ consist of the nonzero group elements missing from $T-T$. For a uniform translation $z\in G$, set $H(z)=|I\cap(z+T)|$. The October report uses the mean of this count for a parabola. The variance formula below also applies to Singer difference sets of the kind used by Bailleul–Riblet. [October report, Proposition 7.2](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L763-L794) · [Bailleul–Riblet, Singer covering](https://arxiv.org/abs/2605.03181)
+
+Let $r_I(d)=|I\cap(d+I)|$. Lean proves the exact identities
+$$
+\mathbb E H=t\alpha,\qquad
+\operatorname{Var} H=(t-1)\alpha(1-\alpha)+|D|\alpha^2-
+  \frac{1}{v}\sum_{d\in D}r_I(d).
+$$
+Every pair in $I\times T$ gives one shift, so $\sum_z H(z)=it$. In $\sum_z H(z)^2$ the diagonal contributes $it$. An ordered pair of distinct image points contributes once when its difference occurs in $T-T$, since a nonzero difference of a strict Sidon set has a unique ordered representation. The off-diagonal contribution is therefore $i(i-1)-\sum_{d\in D}r_I(d)$. Dividing by $v$, subtracting $(t\alpha)^2$, and using $|D|=v-1-t(t-1)$ gives the variance. [Lean proof](../../../../ErdosSwarm/Erdos530SidonTranslate.lean)
+
+The complementary image has hit count $t-H(z)$ and the same variance. Dropping its nonnegative correction sum and the one for $I$ gives
+$$
+\operatorname{Var} H\le (t-1)\alpha(1-\alpha)
+       +|D|\min\{\alpha^2,(1-\alpha)^2\}.
+$$
+For a perfect difference set the variance is exactly $(t-1)\alpha(1-\alpha)$. At $v=t^2$ we have $|D|=t-1$, giving $\operatorname{Var} H\le (t-1)\min\{\alpha,1-\alpha\}\le(t-1)/2$. Equality in the last bound occurs for $I=T=\{0,1\}$ in $\mathbb Z/4\mathbb Z$, whose four hit counts are $2,1,0,1$. The estimate holds for each $I,T$, so a template may be chosen after observing the projected image and before drawing the uniform translation. [Root-import examples](CheckSidonTranslate.lean) · [Exact enumeration](check_sidon_translate.py)
+
 ### Probability of exceeding the bound on a largest digit level
 
 Choose all three parameters $(L,m,b)$ uniformly from the $p^{2r+2}$ possibilities, including the zero map and every map of deficient rank. Conditional on $L$, the mean of $H/p$ is $J/p^2$ and its variance is at most $1/(4p)$. Expanding around the conditional mean gives, for every real center $c$,
@@ -217,6 +236,7 @@ From the repository root, run the exact checker, build and audit the Lean proofs
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_slice.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_sidon_translate.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_preimage.py
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
@@ -226,6 +246,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckProje
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaSlice.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckSidonTranslate.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaPreimage.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonDigitLevel.lean
