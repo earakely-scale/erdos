@@ -13,7 +13,9 @@ Pollack–Pomerance–Thompson variant of Erdős problem 955 allows the larger e
 
 The coprime factorization of a good input gives a fixed-divisor bound on each fiber.
 For output `a`, group the possible factors `d` by `g = gcd(d, s(d))`, which divides
-`a`. Summing over `d/g` costs a harmonic factor. The exceptional inputs are counted
+`a`. When the input has no divisor in `(D, ⌊√X⌋]`, summing over `d/g` costs at most
+the harmonic sum up to `D` for each `g`. Taking `D = ⌊√X⌋` covers all good inputs.
+The exceptional inputs are counted
 once across all outputs. See §2 of Pollack, Pomerance and Thompson,
 [*Divisor-sum fibers*](https://arxiv.org/abs/1706.03120).
 -/
@@ -65,37 +67,40 @@ private theorem cofactor_quotient_le {L d S : ℕ} (hd : 0 < d) (hdL : d ≤ L *
     _ = L * (S / (s d / g) * (s d / g)) := by ring
     _ ≤ L * S := Nat.mul_le_mul_left L (Nat.div_mul_le_self ..)
 
-/-- Good inputs in one positive aliquot fiber. The same upper bound `U` on divisor
-counts is used for all complementary factors up to `X`. -/
-theorem card_goodFactorizationInput_fiber_le {L K X a : ℕ} (hLX : L ^ 2 ≤ X) (ha : 0 < a)
+/-- Count good inputs in one positive aliquot fiber with no divisor in `(D, ⌊√X⌋]`.
+The factor ranges up to `D` and the complementary aliquot sum is bounded by `K² D U`. -/
+theorem card_goodFactorizationInput_divisorGap_fiber_le {L K X D a : ℕ}
+    (hLX : L ^ 2 ≤ X) (ha : 0 < a)
     {U : ℝ} (hU : 0 ≤ U) (hdiv : ∀ e : ℕ, 0 < e → e ≤ X → (e.divisors.card : ℝ) ≤ U) :
-    (((Ioc 0 X).filter fun n => GoodFactorizationInput L K n ∧ s n = a).card : ℝ) ≤
-      X.sqrt + (L : ℝ) * ((K : ℝ) ^ 2 * Real.sqrt X * U) * a.divisors.card *
-        (harmonic X.sqrt : ℝ) := by
-  let S := ⌊(K : ℝ) ^ 2 * Real.sqrt X * U⌋₊
-  let F := (Ioc 0 X.sqrt).filter fun d => 1 < d ∧ d ≤ L * s d ∧ d.gcd (s d) ∣ a
+    (((Ioc 0 X).filter fun n =>
+      GoodFactorizationInput L K n ∧ DivisorGap X D n ∧ s n = a).card : ℝ) ≤
+      D + (L : ℝ) * ((K : ℝ) ^ 2 * D * U) * a.divisors.card * (harmonic D : ℝ) := by
+  let S := ⌊(K : ℝ) ^ 2 * D * U⌋₊
+  let F := (Ioc 0 D).filter fun d => 1 < d ∧ d ≤ L * s d ∧ d.gcd (s d) ∣ a
   let E (d : ℕ) := (range (X + 1)).filter fun e => d.Coprime e ∧ s (d * e) = a ∧ s e ≤ S
-  have hcover : ((Ioc 0 X).filter fun n => GoodFactorizationInput L K n ∧ s n = a) ⊆
+  have hcover : ((Ioc 0 X).filter fun n =>
+      GoodFactorizationInput L K n ∧ DivisorGap X D n ∧ s n = a) ⊆
       F.biUnion (fun d => (E d).image (d * ·)) := by
     intro n hn
-    obtain ⟨hnI, ⟨⟨p, hp, hpL, hpn, hp2⟩, hsquares⟩, hna⟩ := mem_filter.mp hn
+    obtain ⟨hnI, ⟨⟨p, hp, hpL, hpn, hp2⟩, hsquares⟩, hgap, hna⟩ := mem_filter.mp hn
     obtain ⟨hn0, hnX⟩ := mem_Ioc.mp hnI
-    obtain ⟨d, e, hde, hcop, _, hd, hdX, hdL, hse, _⟩ :=
-      exists_maximal_coprime_factorization hn0 hnX hLX hp hpL hpn hp2 hsquares
+    obtain ⟨d, e, hde, hcop, _, hd, hdD, hdL, hse, _⟩ :=
+      exists_maximal_coprime_factorization_of_divisorGap hn0 hnX hLX hp hpL hpn hp2 hsquares hgap
     have he : 0 < e := Nat.pos_of_ne_zero fun he => hn0.ne' (by simpa [he] using hde)
     have heX := (Nat.le_of_dvd hn0 (show e ∣ n from ⟨d, hde.trans (mul_comm ..)⟩)).trans hnX
     have hout := hde ▸ hna
-    have hdF : d ∈ F := mem_filter.mpr ⟨mem_Ioc.mpr ⟨by omega, hdX⟩, hd, hdL,
+    have hdF : d ∈ F := mem_filter.mpr ⟨mem_Ioc.mpr ⟨by omega, hdD⟩, hd, hdL,
       hout ▸ gcd_dvd_s_mul_of_coprime hcop⟩
+    have hse' : (s e : ℝ) ≤ (K : ℝ) ^ 2 * D * e.divisors.card := by exact_mod_cast hse
     have heE : e ∈ E d := mem_filter.mpr ⟨mem_range.mpr (by omega), hcop, hout,
-      Nat.le_floor (hse.trans (mul_le_mul_of_nonneg_left (hdiv e he heX) (by positivity)))⟩
+      Nat.le_floor (hse'.trans (mul_le_mul_of_nonneg_left (hdiv e he heX) (by positivity)))⟩
     exact mem_biUnion.mpr ⟨d, hdF, mem_image.mpr ⟨e, heE, hde.symm⟩⟩
-  have hF : (F.card : ℝ) ≤ X.sqrt := by
-    exact_mod_cast (card_filter_le ..).trans_eq (by simp [Nat.card_Ioc] : (Ioc 0 X.sqrt).card = _)
+  have hF : (F.card : ℝ) ≤ D := by
+    exact_mod_cast (card_filter_le ..).trans_eq (by simp [Nat.card_Ioc] : (Ioc 0 D).card = _)
   have hsum := sum_inv_reduced_factor_le ha F (fun d hd =>
     ⟨(mem_Ioc.mp (mem_filter.mp hd).1).1, (mem_Ioc.mp (mem_filter.mp hd).1).2,
       (mem_filter.mp hd).2.2.2⟩)
-  have hS : (S : ℝ) ≤ (K : ℝ) ^ 2 * Real.sqrt X * U := Nat.floor_le (by positivity)
+  have hS : (S : ℝ) ≤ (K : ℝ) ^ 2 * D * U := Nat.floor_le (by positivity)
   calc
     _ ≤ (↑(∑ d ∈ F, ((E d).image (d * ·)).card) : ℝ) :=
       Nat.cast_le.mpr ((card_le_card hcover).trans card_biUnion_le)
@@ -112,15 +117,26 @@ theorem card_goodFactorizationInput_fiber_le {L K X a : ℕ} (hLX : L ^ 2 ≤ X)
     _ = F.card + L * (S : ℝ) * ∑ d ∈ F, ((d / d.gcd (s d) : ℕ) : ℝ)⁻¹ := by
       rw [sum_add_distrib, mul_sum]
       simp
-    _ ≤ X.sqrt + L * (S : ℝ) * (a.divisors.card * (harmonic X.sqrt : ℝ)) :=
-      add_le_add hF (mul_le_mul_of_nonneg_left hsum (by positivity))
-    _ ≤ _ := by
-      have hH : 0 ≤ (harmonic X.sqrt : ℝ) := by
-        simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
-        positivity
-      rw [← mul_assoc _ (a.divisors.card : ℝ) (harmonic X.sqrt : ℝ)]
-      exact add_le_add le_rfl (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left hS (Nat.cast_nonneg L)) (Nat.cast_nonneg _)) hH)
+    _ ≤ D + L * ((K : ℝ) ^ 2 * D * U) * (a.divisors.card * (harmonic D : ℝ)) :=
+      add_le_add hF (mul_le_mul (mul_le_mul_of_nonneg_left hS (Nat.cast_nonneg L))
+        hsum (by positivity) (by positivity))
+    _ = _ := by rw [mul_assoc _ (a.divisors.card : ℝ) (harmonic D : ℝ)]
+
+/-- Good inputs in one positive aliquot fiber. The same upper bound `U` on divisor
+counts is used for all complementary factors up to `X`. -/
+theorem card_goodFactorizationInput_fiber_le {L K X a : ℕ} (hLX : L ^ 2 ≤ X) (ha : 0 < a)
+    {U : ℝ} (hU : 0 ≤ U) (hdiv : ∀ e : ℕ, 0 < e → e ≤ X → (e.divisors.card : ℝ) ≤ U) :
+    (((Ioc 0 X).filter fun n => GoodFactorizationInput L K n ∧ s n = a).card : ℝ) ≤
+      X.sqrt + (L : ℝ) * ((K : ℝ) ^ 2 * Real.sqrt X * U) * a.divisors.card *
+        (harmonic X.sqrt : ℝ) := by
+  have h := card_goodFactorizationInput_divisorGap_fiber_le (K := K) (D := X.sqrt) hLX ha hU hdiv
+  simp only [divisorGap_sqrt, true_and] at h
+  apply h.trans
+  have hH : 0 ≤ (harmonic X.sqrt : ℝ) := by
+    simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
+    positivity
+  gcongr
+  exact Real.nat_sqrt_le_real_sqrt
 
 /-- Count the exceptional inputs once, then sum the good fibers over the target set. -/
 private theorem card_truncated_preimage_le_exceptional_add (A : Set ℕ) (L K X T : ℕ)

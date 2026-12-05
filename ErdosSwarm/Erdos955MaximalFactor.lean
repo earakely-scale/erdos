@@ -98,13 +98,20 @@ theorem mem_unitaryDivisorsContaining {n p D d : ℕ} (hn : n ≠ 0) :
     exact ⟨⟨dvd_mul_right _ _, hn⟩, hp, hd, by
       rwa [Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero (Nat.mul_ne_zero_iff.mp hn).1)]⟩
 
+/-- Every divisor of `n` at most `⌊√X⌋` is at most `D`. -/
+def DivisorGap (X D n : ℕ) : Prop :=
+  ∀ b : ℕ, b ∣ n → b ≤ X.sqrt → b ≤ D
+
+@[simp] theorem divisorGap_sqrt (X n : ℕ) : DivisorGap X X.sqrt n :=
+  fun _ _ hb => hb
+
 /-- Transferring the entire `q`-power of `e` to a greatest admissible `d` leaves
-a complementary factor at most `√X`. The square-base bound controls the rest of `e / q`. -/
-private theorem div_prime_le_of_greatest {X n p K d e q : ℕ} (hn : 0 < n) (hnX : n ≤ X)
+a divisor at most `⌊√X⌋`, hence at most `D`. The square-base bound controls the rest of `e / q`. -/
+private theorem div_prime_le_of_greatest {X D n p K d e q : ℕ} (hn : 0 < n) (hnX : n ≤ X)
     (hde : n = d * e) (hcop : d.Coprime e) (hpd : p ∣ d)
     (hmax : IsGreatest (unitaryDivisorsContaining n p X.sqrt : Set ℕ) d)
-    (hsquares : ∀ t : ℕ, t ^ 2 ∣ n → t ≤ K) (hq : q.Prime) (hqe : q ∣ e) :
-    e / q ≤ K ^ 2 * X.sqrt := by
+    (hsquares : ∀ t : ℕ, t ^ 2 ∣ n → t ≤ K) (hgap : DivisorGap X D n)
+    (hq : q.Prime) (hqe : q ∣ e) : e / q ≤ K ^ 2 * D := by
   have hne : d * e ≠ 0 := hde ▸ hn.ne'
   obtain ⟨hd0, he0⟩ := Nat.mul_ne_zero_iff.mp hne
   let v := e.factorization q
@@ -137,15 +144,16 @@ private theorem div_prime_le_of_greatest {X n p K d e q : ℕ} (hn : 0 < n) (hnX
     _ = _ := by ac_rfl
   calc
     e / q = q ^ (v - 1) * b := (congrArg (· / q) he).trans (Nat.mul_div_cancel _ hq.pos)
-    _ ≤ _ := Nat.mul_le_mul hpow hcompl
+    _ ≤ _ := Nat.mul_le_mul hpow (hgap b ((Nat.ordCompl_dvd e q).trans hen) hcompl)
 
-/-- For each eligible prime, choose the greatest unitary divisor containing it up to
-`⌊√X⌋`. The two aliquot bounds hold also when its complementary factor is one. -/
-theorem exists_maximal_coprime_factorization {X n L K p : ℕ}
+/-- The greatest unitary divisor up to `⌊√X⌋` containing the given prime is at most `D`
+under the divisor gap. Each proper divisor of its cofactor is then at most `K²D`. -/
+theorem exists_maximal_coprime_factorization_of_divisorGap {X D n L K p : ℕ}
     (hn : 0 < n) (hnX : n ≤ X) (hLX : L ^ 2 ≤ X) (hp : p.Prime) (hpL : p ≤ L)
-    (hpn : p ∣ n) (hp2 : ¬p ^ 2 ∣ n) (hsquares : ∀ t : ℕ, t ^ 2 ∣ n → t ≤ K) :
-    ∃ d e : ℕ, n = d * e ∧ d.Coprime e ∧ p ∣ d ∧ 1 < d ∧ d ≤ X.sqrt ∧
-      d ≤ L * s d ∧ (s e : ℝ) ≤ (K : ℝ) ^ 2 * Real.sqrt X * e.divisors.card ∧
+    (hpn : p ∣ n) (hp2 : ¬p ^ 2 ∣ n) (hsquares : ∀ t : ℕ, t ^ 2 ∣ n → t ≤ K)
+    (hgap : DivisorGap X D n) :
+    ∃ d e : ℕ, n = d * e ∧ d.Coprime e ∧ p ∣ d ∧ 1 < d ∧ d ≤ D ∧
+      d ≤ L * s d ∧ s e ≤ K ^ 2 * D * e.divisors.card ∧
       IsGreatest (unitaryDivisorsContaining n p X.sqrt : Set ℕ) d := by
   let S := unitaryDivisorsContaining n p X.sqrt
   have hpS : p ∈ S := by
@@ -166,23 +174,35 @@ theorem exists_maximal_coprime_factorization {X n L K p : ℕ}
       rw [s_eq_sum_properDivisors]
       exact single_le_sum (f := id) (fun _ _ => Nat.zero_le _) ha'
     exact ha.le.trans (Nat.mul_le_mul hpL has)
-  refine ⟨d, e, hde, hcop, hpd, hd, hdX, hsd, ?_, hmax⟩
+  refine ⟨d, e, hde, hcop, hpd, hd, hgap d ⟨e, hde⟩ hdX, hsd, ?_, hmax⟩
   have he0 : e ≠ 0 := (Nat.mul_ne_zero_iff.mp (hde ▸ hn.ne')).2
-  have hbound (u : ℕ) (hu : u ∈ e.properDivisors) : u ≤ K ^ 2 * X.sqrt := by
+  have hbound (u : ℕ) (hu : u ∈ e.properDivisors) : u ≤ K ^ 2 * D := by
     obtain ⟨k, hk, hek⟩ := (Nat.mem_properDivisors_iff_exists he0).mp hu
     obtain ⟨q, hq, hqk⟩ := Nat.exists_prime_and_dvd hk.ne'
     have hqe : q ∣ e := hqk.trans ⟨u, hek.trans (mul_comm _ _)⟩
-    apply le_trans _ (div_prime_le_of_greatest hn hnX hde hcop hpd hmax hsquares hq hqe)
+    apply le_trans _ (div_prime_le_of_greatest hn hnX hde hcop hpd hmax hsquares hgap hq hqe)
     exact (Nat.le_div_iff_mul_le hq.pos).mpr
       ((Nat.mul_le_mul_left u (Nat.le_of_dvd (by omega) hqk)).trans_eq hek.symm)
-  have hsum : s e ≤ K ^ 2 * X.sqrt * e.divisors.card := by
-    rw [s_eq_sum_properDivisors]
-    calc
-      _ ≤ e.properDivisors.card • (K ^ 2 * X.sqrt) := sum_le_card_nsmul _ id _ hbound
-      _ ≤ _ := by
-        simp only [nsmul_eq_mul, Nat.cast_id]
-        rw [mul_comm e.properDivisors.card]
-        exact Nat.mul_le_mul_left _ (card_le_card Nat.properDivisors_subset_divisors)
+  rw [s_eq_sum_properDivisors]
+  calc
+    _ ≤ e.properDivisors.card • (K ^ 2 * D) := sum_le_card_nsmul _ id _ hbound
+    _ ≤ _ := by
+      simp only [nsmul_eq_mul, Nat.cast_id]
+      rw [mul_comm e.properDivisors.card]
+      exact Nat.mul_le_mul_left _ (card_le_card Nat.properDivisors_subset_divisors)
+
+/-- For each eligible prime, choose the greatest unitary divisor containing it up to
+`⌊√X⌋`. The two aliquot bounds hold also when its complementary factor is one. -/
+theorem exists_maximal_coprime_factorization {X n L K p : ℕ}
+    (hn : 0 < n) (hnX : n ≤ X) (hLX : L ^ 2 ≤ X) (hp : p.Prime) (hpL : p ≤ L)
+    (hpn : p ∣ n) (hp2 : ¬p ^ 2 ∣ n) (hsquares : ∀ t : ℕ, t ^ 2 ∣ n → t ≤ K) :
+    ∃ d e : ℕ, n = d * e ∧ d.Coprime e ∧ p ∣ d ∧ 1 < d ∧ d ≤ X.sqrt ∧
+      d ≤ L * s d ∧ (s e : ℝ) ≤ (K : ℝ) ^ 2 * Real.sqrt X * e.divisors.card ∧
+      IsGreatest (unitaryDivisorsContaining n p X.sqrt : Set ℕ) d := by
+  obtain ⟨d, e, hde, hcop, hpd, hd, hdX, hsd, hsum, hmax⟩ :=
+    exists_maximal_coprime_factorization_of_divisorGap hn hnX hLX hp hpL hpn hp2 hsquares
+      (divisorGap_sqrt X n)
+  refine ⟨d, e, hde, hcop, hpd, hd, hdX, hsd, ?_, hmax⟩
   calc
     (s e : ℝ) ≤ (K : ℝ) ^ 2 * X.sqrt * e.divisors.card := by exact_mod_cast hsum
     _ ≤ _ := mul_le_mul_of_nonneg_right
