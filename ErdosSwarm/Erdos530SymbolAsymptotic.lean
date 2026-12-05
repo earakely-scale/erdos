@@ -138,4 +138,26 @@ theorem eventually_exists_sidon_at_fixed_scale {ε : ℝ} (hε : 0 < ε)
     (Real.sqrt_pos.mpr (by norm_num)) hp hd c
   rwa [coefficient_at_fixed_scale]
 
+/-- The fixed-scale coefficient is at most the optimized one in the two conditional class-density bounds. -/
+theorem fixed_scale_le_optimal_scale (ε : ℝ) :
+    2 / (3 * Real.sqrt 3) * (1 + ε - 2 * ε ^ 2) ≤
+      2 / (3 * Real.sqrt 3) * Real.sqrt (2 * (1 / 2 + ε)) := by
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  rcases le_or_gt (1 + ε - 2 * ε ^ 2) 0 with h | h
+  · exact h.trans (Real.sqrt_nonneg _)
+  · apply Real.le_sqrt_of_sq_le
+    have hfactor : 0 ≤ 3 + 4 * ε - 4 * ε ^ 2 := by
+      nlinarith only [h, sq_nonneg (1 + 2 * ε)]
+    calc
+      _ = 2 * (1 / 2 + ε) - ε ^ 2 * (3 + 4 * ε - 4 * ε ^ 2) := by ring
+      _ ≤ _ := sub_le_self _ (mul_nonneg (sq_nonneg ε) hfactor)
+
+/-- The fixed-scale gain is strict on `(0, 1/2)`, conditional on the class density in the open structural implication. -/
+theorem universal_lt_fixed_scale {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1 / 2) :
+    2 / (3 * Real.sqrt 3) < 2 / (3 * Real.sqrt 3) * (1 + ε - 2 * ε ^ 2) := by
+  have hgain : 1 < 1 + ε - 2 * ε ^ 2 := by
+    nlinarith only [mul_pos h0 (show 0 < 1 - 2 * ε by linarith)]
+  simpa only [mul_one] using
+    mul_lt_mul_of_pos_left hgain (by positivity : (0 : ℝ) < 2 / (3 * Real.sqrt 3))
+
 end ErdosSwarm.Erdos530SymbolAsymptotic
