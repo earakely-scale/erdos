@@ -90,6 +90,10 @@ $$
 $$
 Indeed, each lifted map has the unique form $(t,v)\mapsto L(v)+t w$. For fixed $L$, each pair in $L(A)\times L(B)$ contributes to the intersection $L(A)\cap(w+L(B))$ at exactly one shift $w$. Summing over all $w$ gives $J_AJ_B$. For $A=B$ this yields $\mathbb E[(1-J_A/q)^2]=1-\mathbb E[J_T]/q$. Lean proves the mixed identity and its specialization to eight-digit samples with a zero or one prefix, including empty and overlapping samples. [Lean proof](../../../../ErdosSwarm/Erdos530TaggedProjection.lean) · [Root-import examples](CheckTaggedProjection.lean)
 
+The Poisson mean estimate holds for every fixed positive integer $C$ under $8^r\le C(49r+1)n$. In the exceptional-tuple bound, replacing $49r+1$ by $C(49r+1)$ multiplies $\eta_k(r)$ by the constant $C^k$. Under the original density condition, the two copies of $X$ have $2n$ points in dimension $r+1$ and satisfy $8^{r+1}\le 4(49(r+1)+1)(2n)$. The extended estimate therefore applies to both $X$ and the tagged sample, at ratios $\rho$ and $2\rho$. [Lean fixed-multiplier estimate](../../../../ErdosSwarm/Erdos530PoissonOccupancy.lean)
+
+Write $U=1-J/q$ and $a=e^{-\rho}$. The two mean estimates give $\mathbb E U=a+o(1)$ and $\mathbb E U^2=a^2+o(1)$ uniformly for $0\le\rho\le b$. If both errors have absolute value below $\eta$, expanding the square gives $\mathbb E[(U-a)^2]<3\eta$ since $0\le a\le1$. For every $b,\varepsilon,\delta>0$ a single dimension threshold therefore makes both the mean-square error and the fraction of maps with $|U-a|\ge\delta$ smaller than $\varepsilon$. The latter fraction times $\delta^2$ is at most the mean-square error. In the ternary six-point example, direct enumeration gives $\mathbb E U^2=1648/6561=1-(4913/729)/9$. [Lean concentration theorem](../../../../ErdosSwarm/Erdos530ProjectionConcentration.lean) · [Root-import checks and ternary computation](CheckProjectionConcentration.lean)
+
 ## 3. A Sidon subset inside every largest level
 
 Write $B$ for the integers $\sum_{i=0}^{r-1}v_i16^i$ with $v\in D^r$ and $\sum_i v_i^2=t$, where $t$ maximizes the level size. The encoding is injective. There are $8^r$ vectors and at most $49r+1$ levels, so every maximizing $t$ gives $n=|B|\ge8^r/(49r+1)$. In an integer pair sum each coordinate sum is at most $14$. Uniqueness of base-16 expansion shows that equal pair sums in $B$ give equal coordinate sums. Decoding and reducing modulo $p>7$ therefore gives an injective map onto a digit set $X$ preserving all source pair-sum equalities. These are the digit model and largest-level estimates of task `t-d5df2636e5`. [Lean digit-level results](../../../../ErdosSwarm/Erdos530DigitLevel.lean)
@@ -148,6 +152,7 @@ python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poiss
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTaggedProjection.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckProjectionConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonDigitLevel.lean

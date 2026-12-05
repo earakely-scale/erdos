@@ -123,6 +123,7 @@ import ErdosSwarm.Erdos530DigitMoments
 import ErdosSwarm.Erdos530PoissonOccupancy
 import ErdosSwarm.Erdos530TaggedProjection
 import ErdosSwarm.Erdos530PrimeWindowOccupancy
+import ErdosSwarm.Erdos530ProjectionConcentration
 import ErdosSwarm.Erdos530AugmentedDigitLevel
 import ErdosSwarm.Erdos530DigitEnergy
 import ErdosSwarm.Erdos530FullRows

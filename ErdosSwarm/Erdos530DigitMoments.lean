@@ -86,24 +86,39 @@ private theorem eventually_large_card (M : ℝ) :
   have hrn : r ≤ n := Nat.le_of_mul_le_mul_left ((hpoly r hr).trans hn) (by positivity)
   exact hN.trans_le (by exact_mod_cast hNr.trans hrn)
 
-/-- The density and the upper bound on `n/p²` force the plane cardinality to
-grow uniformly. This will supply the prime-size condition in the rank bound. -/
-theorem eventually_lt_plane_card (M : ℝ) {b : ℝ} (hb : 0 < b) :
+/-- A fixed density multiplier and an upper bound on `n/p²` force the plane
+cardinality to grow uniformly. -/
+theorem eventually_lt_plane_card_of_density_mul {C : ℕ} (hC : 0 < C) (M : ℝ) {b : ℝ} (hb : 0 < b) :
     ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime] (X : Finset (Fin r → Fin 8)),
-      8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
+      8 ^ r ≤ C * (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
         M < (p : ℝ) ^ 2 := by
-  filter_upwards [eventually_large_card (b * M)] with r hr p hp X hX hρ
+  filter_upwards [eventually_large_card ((C : ℝ) * (b * M))] with r hr p hp X hX hρ
+  have hc : 0 < (C : ℝ) := by exact_mod_cast hC
+  have hsize := hr (C * X.card) (by simpa only [mul_left_comm, mul_assoc] using hX)
+  rw [Nat.cast_mul] at hsize
   have hp' : 0 < (p : ℝ) := by exact_mod_cast hp.out.pos
   have hn := (div_le_iff₀ (sq_pos_of_pos hp')).mp hρ
-  exact (mul_lt_mul_iff_right₀ hb).mp ((hr X.card hX).trans_le hn)
+  exact (mul_lt_mul_iff_right₀ hb).mp (((mul_lt_mul_iff_right₀ hc).mp hsize).trans_le hn)
 
-/-- Every fixed lower threshold on the prime eventually holds uniformly under the same hypotheses. -/
+/-- The density and the upper bound on `n/p²` force the plane cardinality to grow uniformly. -/
+theorem eventually_lt_plane_card (M : ℝ) {b : ℝ} (hb : 0 < b) :
+    ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime] (X : Finset (Fin r → Fin 8)),
+      8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b → M < (p : ℝ) ^ 2 := by
+  simpa only [one_mul] using eventually_lt_plane_card_of_density_mul Nat.zero_lt_one M hb
+
+/-- Every fixed lower threshold on the prime eventually holds for a fixed density multiplier. -/
+theorem eventually_lt_prime_of_density_mul {C : ℕ} (hC : 0 < C) (k : ℕ) {b : ℝ} (hb : 0 < b) :
+    ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime] (X : Finset (Fin r → Fin 8)),
+      8 ^ r ≤ C * (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b → k < p := by
+  filter_upwards [eventually_lt_plane_card_of_density_mul hC ((k : ℝ) ^ 2) hb] with r hr p _ X hX hρ
+  by_contra! hsmall
+  exact (hr p X hX hρ).not_ge (pow_le_pow_left₀ (Nat.cast_nonneg p) (by exact_mod_cast hsmall) 2)
+
+/-- Every fixed lower threshold on the prime eventually holds uniformly under the original density. -/
 theorem eventually_lt_prime (k : ℕ) {b : ℝ} (hb : 0 < b) :
     ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime] (X : Finset (Fin r → Fin 8)),
       8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b → k < p := by
-  filter_upwards [eventually_lt_plane_card ((k : ℝ) ^ 2) hb] with r hr p _ X hX hρ
-  by_contra! hsmall
-  exact (hr p X hX hρ).not_ge (pow_le_pow_left₀ (Nat.cast_nonneg p) (by exact_mod_cast hsmall) 2)
+  simpa only [one_mul] using eventually_lt_prime_of_density_mul Nat.zero_lt_one k hb
 
 private noncomputable local instance planeMapsFintype (r p : ℕ) [Fact p.Prime] :
     Fintype ((Fin r → ZMod p) →ₗ[ZMod p] ZMod p × ZMod p) := by
@@ -159,13 +174,13 @@ theorem normalizedMoment_error_le {r p j : ℕ} [Fact p.Prime] (hp : 7 < p) (hj 
   rw [heq, add_sub_right_comm]
   exact (abs_add_le _ _).trans (add_le_add (choose_div_pow_error X.card j hj hq') hexcess)
 
-private theorem eventually_rank_contribution {j d : ℕ} (hd : d + 1 < j)
+private theorem eventually_rank_contribution (C : ℕ) {j d : ℕ} (hd : d + 1 < j)
     {b δ : ℝ} (hb : 0 < b) (hδ : 0 < δ) :
     ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime], max 49 j < p →
-      ∀ X : Finset (Fin r → Fin 8), 8 ^ r ≤ (49 * r + 1) * X.card →
+      ∀ X : Finset (Fin r → Fin 8), 8 ^ r ≤ C * (49 * r + 1) * X.card →
         (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
           (rankCount (ZMod p) (X.image (modRow p)) j d : ℝ) / ((p : ℝ) ^ 2) ^ (d + 1) ≤ δ := by
-  filter_upwards [eventually_rankCount_lt j d hd (div_pos hδ (pow_pos hb (d + 1)))] with
+  filter_upwards [eventually_rankCount_lt_of_density_mul C j d hd (div_pos hδ (pow_pos hb (d + 1)))] with
     r hr p hp hlarge X hX hρ
   let q := (p : ℝ) ^ 2
   have hρ₀ : 0 ≤ (X.card : ℝ) / q := by dsimp [q]; positivity
@@ -177,27 +192,26 @@ private theorem eventually_rank_contribution {j d : ℕ} (hd : d + 1 < j)
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hρ₀ hρ _) (by positivity)
     _ = δ := div_mul_cancel₀ _ (pow_ne_zero _ hb.ne')
 
-/-- For each fixed positive order, the dimension threshold is simultaneous for every
-prime and every sufficiently dense sample with bounded ratio of points to plane cells. -/
-theorem eventually_normalizedMoment_close {j : ℕ} (hj : 0 < j) {b ε : ℝ}
-    (hb : 0 < b) (hε : 0 < ε) :
+/-- Uniform fixed-order collision moments under a fixed multiplier in the density hypothesis. -/
+theorem eventually_normalizedMoment_close_of_density_mul {C j : ℕ} (hC : 0 < C) (hj : 0 < j)
+    {b ε : ℝ} (hb : 0 < b) (hε : 0 < ε) :
     ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime] (X : Finset (Fin r → Fin 8)),
-      8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
+      8 ^ r ≤ C * (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
         |normalizedMoment p X j - ((X.card : ℝ) / (p : ℝ) ^ 2) ^ j / j.factorial| < ε := by
   let δ := ε / ((j : ℝ) + 1)
   have hδ : 0 < δ := by dsimp [δ]; positivity
-  let C := ((j.choose 2 : ℝ) / j.factorial) * b ^ (j - 1)
+  let coeff := ((j.choose 2 : ℝ) / j.factorial) * b ^ (j - 1)
   have hstrata := (eventually_all_finset (range (j - 1))).2
-    (fun d hd => eventually_rank_contribution (show d + 1 < j by have := mem_range.mp hd; omega) hb hδ)
-  filter_upwards [eventually_lt_prime (max 49 j) hb,
-    eventually_lt_plane_card (C / δ) hb, hstrata] with r hprime hcells hr p hp X hX hρ
+    (fun d hd => eventually_rank_contribution C (show d + 1 < j by have := mem_range.mp hd; omega) hb hδ)
+  filter_upwards [eventually_lt_prime_of_density_mul hC (max 49 j) hb,
+    eventually_lt_plane_card_of_density_mul hC (coeff / δ) hb, hstrata] with r hprime hcells hr p hp X hX hρ
   let q := (p : ℝ) ^ 2
   have hp' : 0 < (p : ℝ) := by exact_mod_cast hp.out.pos
   have hq : 0 < q := sq_pos_of_pos hp'
   have hlarge := hprime p X hX hρ
   have hmain : ((j.choose 2 : ℝ) / j.factorial) * ((X.card : ℝ) / q) ^ (j - 1) / q < δ := by
     calc
-      _ ≤ C / q := by dsimp [C]; gcongr
+      _ ≤ coeff / q := by dsimp [coeff]; gcongr
       _ < δ := (div_lt_iff₀ hq).mpr (by
         have h := (div_lt_iff₀ hδ).mp (hcells p X hX hρ)
         simpa only [mul_comm] using h)
@@ -210,5 +224,14 @@ theorem eventually_normalizedMoment_close {j : ℕ} (hj : 0 < j) {b ε : ℝ}
     _ ≤ _ := normalizedMoment_error_le (by omega) hj X
     _ < δ + (j : ℝ) * δ := add_lt_add_of_lt_of_le hmain hsum
     _ = ε := by dsimp [δ]; field_simp; ring
+
+/-- For each fixed positive order, the dimension threshold is simultaneous for every
+prime and every sufficiently dense sample with bounded ratio of points to plane cells. -/
+theorem eventually_normalizedMoment_close {j : ℕ} (hj : 0 < j) {b ε : ℝ}
+    (hb : 0 < b) (hε : 0 < ε) :
+    ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime] (X : Finset (Fin r → Fin 8)),
+      8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
+        |normalizedMoment p X j - ((X.card : ℝ) / (p : ℝ) ^ 2) ^ j / j.factorial| < ε := by
+  simpa only [one_mul] using eventually_normalizedMoment_close_of_density_mul Nat.zero_lt_one hj hb hε
 
 end ErdosSwarm.Erdos530DigitMoments

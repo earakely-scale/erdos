@@ -122,26 +122,35 @@ theorem rankCount_le_exceptionalTuples [Fact p.Prime] (X : Finset (Fin r → Fin
     _ ≤ ∑ _a ∈ E, (8 ^ d) ^ (j - d - 1) := sum_le_sum fun a _ => hbound a
     _ = _ := by simp [E]
 
+/-- For a fixed density multiplier, the count of rank-`d` subsets remains
+`o(n^(d+1))` uniformly in the prime and sample. -/
+theorem eventually_rankCount_lt_of_density_mul (C j d : ℕ) (hd : d + 1 < j) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime], max 49 j < p →
+      ∀ X : Finset (Fin r → Fin 8), 8 ^ r ≤ C * (49 * r + 1) * X.card →
+        (rankCount (ZMod p) (X.image (modRow p)) j d : ℝ) < ε * (X.card : ℝ) ^ (d + 1) := by
+  let K : ℝ := (8 ^ d) ^ (j - d - 1)
+  have hK : 0 < K := by dsimp [K]; positivity
+  filter_upwards [eventually_exceptional_fraction_lt (d + 1) (C * 49) 1 C (div_pos hε hK)] with r hr
+  intro p _ hp X hX
+  have hn : 0 < X.card := by
+    by_contra! h
+    simp [show X.card = 0 by omega] at hX
+  have hn' : 0 < (X.card : ℝ) ^ (d + 1) := pow_pos (by exact_mod_cast hn) _
+  have he := (div_lt_iff₀ hn').mp (hr X (by
+    simpa only [pow_one, Nat.mul_add, Nat.mul_one, Nat.mul_assoc] using hX))
+  calc
+    _ ≤ (exceptionalTuples (d + 1) X).card * K := by
+      dsimp [K]
+      exact_mod_cast rankCount_le_exceptionalTuples X hp hd
+    _ < (ε / K * (X.card : ℝ) ^ (d + 1)) * K := mul_lt_mul_of_pos_right he hK
+    _ = _ := by field_simp
+
 /-- For fixed `j,d` the threshold in the dimension works simultaneously for
 every eligible prime and every sample of density at least `1 / (49r + 1)`. -/
 theorem eventually_rankCount_lt (j d : ℕ) (hd : d + 1 < j) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime], max 49 j < p →
       ∀ X : Finset (Fin r → Fin 8), 8 ^ r ≤ (49 * r + 1) * X.card →
         (rankCount (ZMod p) (X.image (modRow p)) j d : ℝ) < ε * (X.card : ℝ) ^ (d + 1) := by
-  let C : ℝ := (8 ^ d) ^ (j - d - 1)
-  have hC : 0 < C := by dsimp [C]; positivity
-  filter_upwards [eventually_exceptional_fraction_lt (d + 1) 49 1 1 (div_pos hε hC)] with r hr
-  intro p _ hp X hX
-  have hn : 0 < X.card := by
-    by_contra! h
-    simp [show X.card = 0 by omega] at hX
-  have hn' : 0 < (X.card : ℝ) ^ (d + 1) := pow_pos (by exact_mod_cast hn) _
-  have he := (div_lt_iff₀ hn').mp (hr X (by simpa using hX))
-  calc
-    _ ≤ (exceptionalTuples (d + 1) X).card * C := by
-      dsimp [C]
-      exact_mod_cast rankCount_le_exceptionalTuples X hp hd
-    _ < (ε / C * (X.card : ℝ) ^ (d + 1)) * C := mul_lt_mul_of_pos_right he hC
-    _ = _ := by field_simp
+  simpa only [one_mul] using eventually_rankCount_lt_of_density_mul 1 j d hd hε
 
 end ErdosSwarm.Erdos530DigitRank

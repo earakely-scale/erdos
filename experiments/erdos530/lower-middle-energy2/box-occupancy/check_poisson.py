@@ -74,12 +74,17 @@ def check_collisions():
     repeated_mean = tagged_mean(points, points, p)
     assert second_moment == Fraction(2017, 81)
     assert repeated_mean == 2 * mean - second_moment / p**2 == Fraction(4913, 729)
+    q = p**2
+    squared_empty_total = sum((q - size)**2 * count for size, count in occupancy.items())
+    mean_sq_empty = Fraction(squared_empty_total, maps * q**2)
+    assert mean_sq_empty == 1 - repeated_mean / q == Fraction(1648, 6561)
     assert tagged_mean(points, (), p) == mean == tagged_mean((), points, p)
     triangle = [(0, 0), (1, 0), (0, 1)]
     line = [(0, 0), (1, 0), (2, 0)]
     mixed_mean = tagged_mean(triangle, line, p)
     assert mixed_mean == Fraction(3361, 729)
     print(f"Second moment on {maps} maps {second_moment}, tagged mean on {p**6} maps {repeated_mean}")
+    print(f"Mean squared empty fraction {mean_sq_empty}")
     print(f"Tagged mean for the overlapping triangle and line {mixed_mean}")
 
 

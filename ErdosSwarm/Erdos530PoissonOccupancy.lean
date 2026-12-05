@@ -9,7 +9,8 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 Theorem 1 of `experiments/erdos530/lower-middle-energy2/box-occupancy/POISSON.md`.
 For a sample of size `n` in the eight-digit box, average its image size over
 all linear maps to the plane of size `q = p²`. The occupied fraction approaches
-`1 - exp (-n/q)` uniformly when `8^r ≤ (49r+1)n` and `n/q` stays bounded.
+`1 - exp (-n/q)` uniformly when `8^r ≤ C(49r+1)n` for a fixed positive
+integer `C` and `n/q` stays bounded.
 -/
 
 namespace ErdosSwarm.Erdos530PoissonOccupancy
@@ -50,15 +51,16 @@ private theorem exists_uniform_exp_truncation (b : ℝ) {δ : ℝ} (hδ : 0 < δ
 
 /-- At any fixed order, the alternating sum of the normalized collision means
 approaches the corresponding exponential polynomial uniformly in the sample and prime. -/
-theorem eventually_bonferroniSum_close (h : ℕ) {b ε : ℝ} (hb : 0 < b) (hε : 0 < ε) :
+theorem eventually_bonferroniSum_close_of_density_mul {C : ℕ} (hC : 0 < C) (h : ℕ)
+    {b ε : ℝ} (hb : 0 < b) (hε : 0 < ε) :
     ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime] (X : Finset (Fin r → Fin 8)),
-      8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
+      8 ^ r ≤ C * (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
         |bonferroniSum h (normalizedMoment p X) -
           bonferroniSum h (fun j => ((X.card : ℝ) / (p : ℝ) ^ 2) ^ j / j.factorial)| < ε := by
   let δ := ε / ((h : ℝ) + 1)
   have hδ : 0 < δ := by dsimp [δ]; positivity
   have hm := (eventually_all_finset (range h)).2 fun k _ =>
-    eventually_normalizedMoment_close (Nat.succ_pos k) hb hδ
+    eventually_normalizedMoment_close_of_density_mul hC (Nat.succ_pos k) hb hδ
   filter_upwards [hm] with r hr p hp X hX hρ
   simp only [bonferroniSum, ← sum_sub_distrib, ← mul_sub]
   refine (abs_sum_le_sum_abs ..).trans_lt ?_
@@ -68,6 +70,14 @@ theorem eventually_bonferroniSum_close (h : ℕ) {b ε : ℝ} (hb : 0 < b) (hε 
     _ = (h : ℝ) * δ := by simp
     _ < ((h : ℝ) + 1) * δ := by linarith
     _ = ε := by dsimp [δ]; field_simp
+
+/-- Uniform Bonferroni approximation under the density of a largest digit level. -/
+theorem eventually_bonferroniSum_close (h : ℕ) {b ε : ℝ} (hb : 0 < b) (hε : 0 < ε) :
+    ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime] (X : Finset (Fin r → Fin 8)),
+      8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
+        |bonferroniSum h (normalizedMoment p X) -
+          bonferroniSum h (fun j => ((X.card : ℝ) / (p : ℝ) ^ 2) ^ j / j.factorial)| < ε := by
+  simpa only [one_mul] using eventually_bonferroniSum_close_of_density_mul Nat.zero_lt_one h hb hε
 
 /-- Normalizing each collision moment divides the whole alternating sum by the plane size. -/
 theorem bonferroniSum_normalizedMoment {r p : ℕ} [Fact p.Prime]
@@ -79,18 +89,19 @@ theorem bonferroniSum_normalizedMoment {r p : ℕ} [Fact p.Prime]
   simp only [bonferroniSum, normalizedMoment_eq_meanCollisions (maps := maps),
     ← mul_div_assoc, sum_div]
 
-/-- Uniform Poisson mean occupancy (Theorem 1). A single dimension threshold
-works for every prime and every dense sample with ratio at most `b`. The mean
-uses all plane linear maps, including the zero map. -/
-theorem eventually_meanImageSize_div_close {b ε : ℝ} (hb : 0 < b) (hε : 0 < ε) :
+/-- Uniform Poisson mean occupancy with any fixed positive density multiplier.
+The dimension threshold depends only on `C`, `b` and `ε`. -/
+theorem eventually_meanImageSize_div_close_of_density_mul {C : ℕ} (hC : 0 < C)
+    {b ε : ℝ} (hb : 0 < b) (hε : 0 < ε) :
     ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime]
       [Fintype ((Fin r → ZMod p) →ₗ[ZMod p] ZMod p × ZMod p)] (X : Finset (Fin r → Fin 8)),
-      8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
+      8 ^ r ≤ C * (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
         |meanImageSize (ZMod p) (ZMod p × ZMod p) (X.image (modRow p)) / (p : ℝ) ^ 2 -
           (1 - Real.exp (-((X.card : ℝ) / (p : ℝ) ^ 2)))| < ε := by
   obtain ⟨m, hm⟩ := exists_uniform_exp_truncation b (half_pos hε)
-  filter_upwards [eventually_bonferroniSum_close (2 * m) hb (half_pos hε),
-    eventually_bonferroniSum_close (2 * m + 1) hb (half_pos hε)] with r he ho p hp maps X hX hρ
+  filter_upwards [eventually_bonferroniSum_close_of_density_mul hC (2 * m) hb (half_pos hε),
+    eventually_bonferroniSum_close_of_density_mul hC (2 * m + 1) hb (half_pos hε)] with
+    r he ho p hp maps X hX hρ
   let ρ := (X.card : ℝ) / (p : ℝ) ^ 2
   have hx : ρ ∈ Set.Icc 0 b := ⟨by dsimp [ρ]; positivity, hρ⟩
   have heven := (abs_lt.mp (he p X hX hρ)).1
@@ -105,6 +116,17 @@ theorem eventually_meanImageSize_div_close {b ε : ℝ} (hb : 0 < b) (hε : 0 < 
   rw [← bonferroniSum_normalizedMoment X] at hlower hupper
   apply abs_lt.mpr
   exact ⟨by linarith only [hlower, heven, hpolyEven], by linarith only [hupper, hodd, hpolyOdd]⟩
+
+/-- Uniform Poisson mean occupancy (Theorem 1). A single dimension threshold
+works for every prime and every dense sample with ratio at most `b`. The mean
+uses all plane linear maps, including the zero map. -/
+theorem eventually_meanImageSize_div_close {b ε : ℝ} (hb : 0 < b) (hε : 0 < ε) :
+    ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime]
+      [Fintype ((Fin r → ZMod p) →ₗ[ZMod p] ZMod p × ZMod p)] (X : Finset (Fin r → Fin 8)),
+      8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ b →
+        |meanImageSize (ZMod p) (ZMod p × ZMod p) (X.image (modRow p)) / (p : ℝ) ^ 2 -
+          (1 - Real.exp (-((X.card : ℝ) / (p : ℝ) ^ 2)))| < ε := by
+  simpa only [one_mul] using eventually_meanImageSize_div_close_of_density_mul Nat.zero_lt_one hb hε
 
 /-- Sequence form of Theorem 1, with dimensions tending to infinity.
 Both the prime and the sample can vary along the sequence. -/
