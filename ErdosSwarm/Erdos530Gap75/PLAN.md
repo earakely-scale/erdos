@@ -175,7 +175,7 @@ stage 1. If no compact format is found, the fallback is to shard the 29 MB (abou
   `python3 -IB experiments/erdos530/grid-certificate-75/check_alloc32.py` from the repository
   root to compare Lean's signed bands and every decoded numerator with `verify_k3.Table.P`.
   [Lean decoder](Alloc32.lean)
-* **A3b-2.** `gridCheck75` (`ℕ`/`ℤ` only) for the A3b-0 format, in the style of
+* **A3b-2.** **Proved** in `GridCheck.lean` (`gridCheck75_spec`: a passing test gives `BlockOK75` for each block; kernel samples in `GridCheckSample.lean`, Python mirror `emit_lean.py --check`): `gridCheck75` (`ℕ`/`ℤ` only) for the A3b-0 format, in the style of
   `Erdos530Gap78/GridCheck.lean` (packed evaluation, `Nat.rec` loops, no `match` on numerals
   in the inner loop). 2 turns.
 * **A3b-3.** The bridge: `gridCheck75 … = true` gives `GridLower alloc32` on the covered

@@ -124,6 +124,8 @@ import ErdosSwarm.Erdos530Gap.WindowCertificate
 import ErdosSwarm.Erdos530Gap.WindowComparison
 import ErdosSwarm.Erdos530Gap428.Parameters
 import ErdosSwarm.Erdos530Gap428.RowCertificate
+import ErdosSwarm.Erdos530Gap75.GridCheck
+import ErdosSwarm.Erdos530Gap75.GridCheckSample
 import ErdosSwarm.Erdos530Gap.Main
 import ErdosSwarm.Erdos530Gap428.Main
 import ErdosSwarm.Erdos530Gap428.Coin
