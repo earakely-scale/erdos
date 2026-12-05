@@ -106,6 +106,7 @@ import ErdosSwarm.Erdos530Restriction
 import ErdosSwarm.Erdos530Parabola
 import ErdosSwarm.Erdos530FullRows
 import ErdosSwarm.Erdos530PairFamily
+import ErdosSwarm.Erdos530Window
 import ErdosSwarm.Erdos530Lift
 import ErdosSwarm.Erdos530Fibre
 import ErdosSwarm.Erdos530Interval
