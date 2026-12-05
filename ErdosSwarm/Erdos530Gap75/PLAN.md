@@ -95,7 +95,12 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 | B5′ | `visible_gap_75_720_of_parts` | note §4 | D0 | 2 (copy of `Assembly.lean` l. 212–450; or first generalise it over `(K, δ, c)`) |
 | C | `three_pass_cover : … → Cover75At512` | upper-threshold §§1–4, 6; upper-threshold-k7 §1; note §4 | A-inputs as hypotheses | split C0 … C6 below, 15–25 in total |
 | C7 | `pair_tail_75_512 : PairTail75At512` | note §4, `tail75_check.py` | D0 | 1–2 |
-| C8 | `visible_gap_75_of_parts` | note §4 | D0, B5′ | 1–2 (host bounds and Hoeffding at `2^512`) |
+| C8 | `visible_gap_75_of_parts` | note §4 | D0, B5′ | **proved** in `Assembly.lean` with B5′ (same lemmas at `2^512`; no longer a `sorry` of `Plan.lean`) |
+
+**B5′ and C8 are proved** in `Assembly.lean` (imported from the root; no longer `sorry`s of
+`Plan.lean`). There `host75_bounds`, `short_probability_75` and `visible_gap_75_of_large`
+hold for `N ≥ 2^512`, and `large_sidon_probability_of_cover` takes any cover of width
+`1 + Kτ` with its log count at `√M ≥ 2^256`, so both assemblies are instances of it.
 
 Stage 1 + stage 2 (the milestone `visible_gap_75_720`): about 22–27 turns, most of them in
 A1b, A3ac and A3b. Stage 3: 17–29 more.

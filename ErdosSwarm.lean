@@ -130,6 +130,7 @@ import ErdosSwarm.Erdos530Gap428.Coin
 import ErdosSwarm.Erdos530Gap428.GridConvolution
 import ErdosSwarm.Erdos530Gap75.SeedLower
 import ErdosSwarm.Erdos530Gap428.WindowEnergy
+import ErdosSwarm.Erdos530Gap75.Assembly
 import ErdosSwarm.Erdos530Gap75.Energy
 import ErdosSwarm.Erdos530Gap75.Cover
 import ErdosSwarm.Erdos530Gap75.Data

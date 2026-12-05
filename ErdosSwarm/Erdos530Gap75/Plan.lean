@@ -1,3 +1,4 @@
+import ErdosSwarm.Erdos530Gap75.Assembly
 import ErdosSwarm.Erdos530Gap75.Cover
 import ErdosSwarm.Erdos530Gap75.Data
 import ErdosSwarm.Erdos530Gap75.Parameters
@@ -74,13 +75,9 @@ theorem cover75 : Cover75 := by
 /- **B4′**, the pair tail `pair_tail_75 : PairTail75` at `m ≥ 2^360`, is proved in
 `Erdos530Gap75/Parameters.lean`. -/
 
-/-- **B5′.** The assembly: `Erdos530Gap78/Assembly.lean` with the cover width `1 + Kτ`,
-`δ = 0.03596`, `M = ⌊N/(1 − δ − η)⌋` and `(31/32)² < (1 − δ − η)(74/75)²`. -/
-theorem visible_gap_75_720_of_parts (hcover : Cover75) (htail : IndepTail)
-    (hcount : RefinedCount) (hleaf : RefinedLeaf) (hsize : GraphSize96) (hest : PairTail75)
-    (N : ℕ) (hN : 2 ^ 720 ≤ N) :
-    (Erdos530FC.ell N : ℝ) < (74 / 75) * Real.sqrt N := by
-  sorry
+/- **B5′**, the assembly `visible_gap_75_720_of_parts` (the cover width `1 + Kτ`,
+`δ = 0.03596`, `M = ⌊N/(1 − δ − η)⌋` and `(31/32)² < (1 − δ − η)(74/75)²`), is proved in
+`Erdos530Gap75/Assembly.lean`. -/
 
 /-- **Milestone.** `ℓ(N) < (74/75)·√N` for every `N ≥ 2^720`. -/
 theorem visible_gap_75_720 :
@@ -103,13 +100,9 @@ theorem three_pass_cover {P : Allocation} (hch : Charging P) (hen : MissingEnerg
 theorem pair_tail_75_512 : PairTail75At512 := by
   sorry
 
-/-- **C8.** The assembly at `N ≥ 2^512`: as `visible_gap_75_720_of_parts`, with the host
-bounds and the short-host probability at the smaller threshold. -/
-theorem visible_gap_75_of_parts (hcover : Cover75At512) (htail : IndepTail)
-    (hcount : RefinedCount) (hleaf : RefinedLeaf) (hsize : GraphSize96)
-    (hest : PairTail75At512) (N : ℕ) (hN : 2 ^ 512 ≤ N) :
-    (Erdos530FC.ell N : ℝ) < (74 / 75) * Real.sqrt N := by
-  sorry
+/- **C8**, the assembly `visible_gap_75_of_parts` at `N ≥ 2^512` (as
+`visible_gap_75_720_of_parts`, with the host bounds and the short-host probability at the
+smaller threshold), is proved in `Erdos530Gap75/Assembly.lean`. -/
 
 /-- The three-pass cover, from the lemmas above. -/
 theorem cover75At512 : Cover75At512 := by
