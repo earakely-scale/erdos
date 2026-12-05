@@ -293,6 +293,7 @@ import ErdosSwarm.Erdos955PrimeCofactor
 import ErdosSwarm.Erdos955PrimeReciprocals
 import ErdosSwarm.Erdos955PrimeDivisorSieve
 import ErdosSwarm.Erdos955SmoothNumbers
+import ErdosSwarm.Erdos955DivisorBound
 import ErdosSwarm.Erdos955Subpolynomial
 import ErdosSwarm.Results
 import ErdosSwarm.Erdos91Three
