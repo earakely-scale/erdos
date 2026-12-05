@@ -35,6 +35,24 @@ example (X : Finset V) (B : Finset W) (j : ℕ) (hj : 0 < j) :
       ∑ d ∈ range (j - 1), (rankCount F X j d : ℝ) * s ^ (d + 1) :=
   abs_expect_choose_hitCount_sub_le X B hj
 
+example (X : Finset V) (B : Finset W) :
+    (𝔼 a : (V →ₗ[F] W) × W, (hitCount X B a : ℝ)) =
+      X.card * ((B.card : ℝ) / Fintype.card W) := expect_hitCount X B
+
+example (X : Finset V) (B : Finset W) :
+    (𝔼 a : (V →ₗ[F] W) × W, ((hitCount X B a).choose 2 : ℝ)) =
+      X.card.choose 2 * ((B.card : ℝ) / Fintype.card W) ^ 2 := expect_choose_two_hitCount X B
+
+example (B : Finset W) :
+    (𝔼 a : (V →ₗ[F] W) × W, (hitCount (∅ : Finset V) B a : ℝ)) = 0 := by
+  rw [expect_hitCount]
+  simp
+
+example (X : Finset V) :
+    (𝔼 a : (V →ₗ[F] W) × W, ((hitCount X (∅ : Finset W) a).choose 2 : ℝ)) = 0 := by
+  rw [expect_choose_two_hitCount]
+  simp
+
 example (T : Finset V) : maskProbability F T (univ : Finset W) = 1 := by
   simp [maskProbability, Fintype.card_ne_zero]
 
@@ -55,6 +73,18 @@ example (X : Finset V) (B : Finset W) {j : ℕ} (hj : X.card < j) :
   simp [powersetCard_eq_empty.mpr hj]
 
 end General
+
+private abbrev BinaryPlane := ZMod 2 × ZMod 2
+
+private noncomputable local instance : Fintype (BinaryPlane →ₗ[ZMod 2] BinaryPlane) :=
+  FunLike.fintype _
+
+example (X B : Finset BinaryPlane) (hX : X.card = 2) (hB : B.card = 2) :
+    (𝔼 a : (BinaryPlane →ₗ[ZMod 2] BinaryPlane) × BinaryPlane, (hitCount X B a : ℝ)) = 1 ∧
+      (𝔼 a : (BinaryPlane →ₗ[ZMod 2] BinaryPlane) × BinaryPlane, ((hitCount X B a).choose 2 : ℝ)) =
+        1 / 4 := by
+  rw [expect_hitCount, expect_choose_two_hitCount, hX, hB]
+  norm_num [BinaryPlane, Fintype.card_prod, ZMod.card]
 
 private abbrev Pt := ZMod 3 × ZMod 3
 private def affine (c : Pt × Pt × Pt) (x : Pt) : Pt :=
@@ -84,5 +114,7 @@ example : containmentCount triangle lineMask = 64 := by decide +kernel
 #print axioms ErdosSwarm.Erdos530AffineMask.maskProbability_le_rank_pow
 #print axioms ErdosSwarm.Erdos530AffineMask.expect_choose_hitCount
 #print axioms ErdosSwarm.Erdos530AffineMask.abs_expect_choose_hitCount_sub_le
+#print axioms ErdosSwarm.Erdos530AffineMask.expect_hitCount
+#print axioms ErdosSwarm.Erdos530AffineMask.expect_choose_two_hitCount
 
 end CheckAffineMask

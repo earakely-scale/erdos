@@ -242,4 +242,18 @@ theorem abs_expect_choose_hitCount_sub_le (X : Finset V) (B : Finset W) {j : ℕ
       intro d hd
       simp [mem_range.mp hd]
 
+/-- The expected number of hits is the source size times the target density. -/
+theorem expect_hitCount (X : Finset V) (B : Finset W) :
+    (𝔼 a : (V →ₗ[F] W) × W, (hitCount X B a : ℝ)) =
+      X.card * ((B.card : ℝ) / Fintype.card W) := by
+  simpa [sub_eq_zero] using abs_expect_choose_hitCount_sub_le (F := F) X B (j := 1) (by decide)
+
+/-- Each unordered pair of distinct source points hits the target with probability
+equal to the square of its density. -/
+theorem expect_choose_two_hitCount (X : Finset V) (B : Finset W) :
+    (𝔼 a : (V →ₗ[F] W) × W, ((hitCount X B a).choose 2 : ℝ)) =
+      X.card.choose 2 * ((B.card : ℝ) / Fintype.card W) ^ 2 := by
+  simpa [sub_eq_zero, rankCount_zero_of_one_lt F X (show 1 < 2 by decide)] using
+    abs_expect_choose_hitCount_sub_le (F := F) X B (j := 2) (by decide)
+
 end ErdosSwarm.Erdos530AffineMask
