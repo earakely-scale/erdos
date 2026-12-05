@@ -286,6 +286,7 @@ import ErdosSwarm.Erdos69Scales
 import ErdosSwarm.Erdos69SurvivingTail
 import ErdosSwarm.Erdos69Truncation
 import ErdosSwarm.Erdos955
+import ErdosSwarm.Erdos955AliquotResidues
 import ErdosSwarm.Erdos955PrimeCofactor
 import ErdosSwarm.Erdos955PrimeReciprocals
 import ErdosSwarm.Erdos955PrimeDivisorSieve
