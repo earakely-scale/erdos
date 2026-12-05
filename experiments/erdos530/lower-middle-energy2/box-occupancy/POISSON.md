@@ -229,6 +229,23 @@ The mean-square estimate for $H/p$ in the previous section gives a mean absolute
 
 For any finite field of size $q$, the same comparison holds for a finite source $A$ in a vector space and a uniform linear map to the field plane. The target $T(L)$ may be chosen after seeing $L$, provided $L(A)\cap T(L)$ is Sidon. Then $\mathbb E|(M-H)/q|\le |(A-A)\setminus\{0\}|/(2q^3)$. Along any family with $|(A-A)\setminus\{0\}|=o(q^3)$ the normalized excess tends to zero in mean absolute value and in probability. For the parent problem, the digit result describes the best lift of one uniformly sampled graph. A bound on the best graph across all triples, on Sidon subsets spanning several graphs, or on arbitrary integer hosts would require further estimates. [Lean finite-field limit](../../../../ErdosSwarm/Erdos530ParabolaPreimage.lean)
 
+### Simultaneous concentration for a list of translated Sidon templates
+
+Choose a uniform linear map $L:\mathbb F_p^r\to\mathbb F_p^2$. After observing $L$, choose any list of $K$ strict Sidon sets $T_j(L)$ of size $p$. Draw one independent uniform $z\in\mathbb F_p^2$ and translate every template by that same $z$. Write $J=|L(A)|$, $D_L=((A-A)\setminus\{0\})\cap\ker L$, and $H_j=|L(A)\cap(z+T_j(L))|$. Let $M_j$ be the largest size of an integer Sidon subset of $\{e(x):x\in X,\ L(x\bmod p)\in z+T_j(L)\}$. The experiment has $p^{2r+2}$ equally likely outcomes, including every map of deficient rank.
+
+For $p>14$, any real center $c$, and $\eta>0$, Lean proves
+$$
+\Pr_{L,z}\!\left(\exists j:\left|M_j/p-c\right|\ge 3\eta\right)
+\le \frac{K(p-1)}{2p^2\eta^2}
+  +\Pr_L\!\left(\left|J/p^2-c\right|\ge\eta\right)
+  +\Pr_L\!\left(\frac{|D_L|}{2p}\ge\eta\right),
+\qquad
+\Pr_L\!\left(\frac{|D_L|}{2p}\ge\eta\right)\le\frac{15^r-1}{2p^3\eta}.
+$$
+Conditional on $L$, each $H_j/p$ has mean $J/p^2$ and variance at most $(p-1)/(2p^2)$. Chebyshev's inequality and a union bound over $j$ give the first term. For every $j$ and $z$, the same kernel gives $0\le M_j-H_j\le |D_L|/2$. The triangle inequality then costs one image event and one kernel event for the entire list. The kernel estimate follows from Markov's inequality and the probability $1/p^2$ that a given nonzero difference is killed. [Lean proof](../../../../ErdosSwarm/Erdos530TemplateConcentration.lean) · [October report, Proposition 7.2 and box-model corollary](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L763-L819)
+
+Take $c=1-e^{-n/p^2}$. For every envelope $k(p)/p\to0$ and every $B,\delta,\varepsilon>0$, there is one $R$ such that the probability of any deviation of at least $\delta$ is less than $\varepsilon$ for all $r\ge R$, $8^r\le(49r+1)n$, $n/p^2\le B$, and $K\le k(p)$. Indeed, set $\eta=\delta/3$. The translation term is at most $k(p)/(2p\eta^2)$, the image probability tends to zero by the projection concentration theorem, and the kernel probability is eventually at most $(24/25)^r/(2\eta)$. The empty list has bad probability zero. An index chosen after seeing both $L$ and $z$, including an index attaining the largest $M_j$ in a nonempty list, obeys the same probability bound. The conclusion concerns the full integer preimages of this list in the dense digit model. [Root-import checks of the thresholds, counts and selector](CheckTemplateConcentration.lean)
+
 ## 4. Exact finite checks and scope
 
 From the repository root, run the exact checker, build and audit the Lean proofs, and check the examples for both theorems.
@@ -247,6 +264,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonfe
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaSlice.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckSidonTranslate.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTemplateConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaPreimage.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonDigitLevel.lean
@@ -265,6 +283,15 @@ At $p=17$, the six rows $(i,j)$ with $i,j\ge0$ and $i+j\le2$ give the following 
 | Number of triples | 24,094,304 | 42,432 | 816 | 17 |
 
 The mean excess is $2595/1419857$. All gains of one or two occur for maps of rank one. For example, $L(i,j)=(i,0)$ and $y=x^2-x$ retain the integers $\{0,1,16,17,32\}$, with $H=2$ and $M=4$. The 17 gains of three occur for the zero map with intercept zero. [Exhaustive integer-subset search](check_parabola_preimage.py) · [Lean checks of both maps](CheckParabolaPreimage.lean)
+
+On the same six rows, take $T_0=\{(u,u^2)\}$ and take $T_1(L)=\{(u^2,u)\}$ for invertible $L$, or $\{(u,-u^2)\}$ for singular $L$. For each matrix, the checker forms both full integer preimages at every shared shift and obtains both maxima from the exhaustive subset search. The table counts which maxima reach size two. [Exact joint enumeration](check_parabola_preimage.py)
+
+| Rank of $L$ | Neither | First only | Second only | Both |
+|---|---:|---:|---:|---:|
+| 0 | 256 | 16 | 16 | 1 |
+| 1 | 1,312,320 | 88,752 | 88,752 | 8,352 |
+| 2 | 20,754,828 | 910,788 | 910,788 | 62,700 |
+| All | 22,067,404 | 999,556 | 999,556 | 71,053 |
 
 For those same six points, direct enumeration gives $\mathbb E[J^2]=2017/81$. Applying every one of the $729$ two-by-three matrices to the twelve points with binary prefixes gives mean image size $4913/729$. For the overlapping triangle $\{(0,0),(1,0),(0,1)\}$ and line $\{(0,0),(1,0),(2,0)\}$ the tagged mean is $3361/729$. In that example the common-map product moment is $617/81$, while the product of the two means is $5425/729$. [Exact enumeration](check_poisson.py) · [Lean calculations](CheckTaggedProjection.lean)
 

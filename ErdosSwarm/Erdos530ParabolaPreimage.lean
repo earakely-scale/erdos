@@ -220,7 +220,8 @@ private theorem expect_abs_gap_le {r p : ℕ} [hp' : Fact p.Prime] (hp : 14 < p)
       gcongr
       linarith
 
-private theorem mul_fraction_ge_le_expect_abs {ι : Type*} [Fintype ι] (f : ι → ℝ) (δ : ℝ) :
+/-- Counting Markov inequality for the absolute value of a finite random variable. -/
+theorem mul_fraction_ge_le_expect_abs {ι : Type*} [Fintype ι] (f : ι → ℝ) (δ : ℝ) :
     δ * (((univ.filter fun i => δ ≤ |f i|).card : ℝ) / Fintype.card ι) ≤ 𝔼 i, |f i| := by
   rw [Fintype.expect_eq_sum_div_card, ← mul_div_assoc]
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
@@ -326,16 +327,15 @@ private theorem eventually_pow_le_prime {B : ℝ} (hB : 0 < B) :
         exact mul_le_mul_of_nonneg_left hsize (by positivity)
   exact (sq_le_sq₀ (by positivity) hpR.le).mp hsq
 
-private theorem eventually_expect_abs_gap_lt {B η : ℝ} (hB : 0 < B) (hη : 0 < η) :
-    ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime]
-      [Fintype ((Fin r → ZMod p) →ₗ[ZMod p] ZMod p × ZMod p)] (X : Finset (Fin r → Fin 8)),
+/-- The normalized digit-difference bound tends to zero uniformly over eligible samples and primes. -/
+theorem eventually_digit_difference_bound_lt {B η : ℝ} (hB : 0 < B) (hη : 0 < η) :
+    ∀ᶠ r : ℕ in atTop, ∀ (p : ℕ) [Fact p.Prime] (X : Finset (Fin r → Fin 8)),
       8 ^ r ≤ (49 * r + 1) * X.card → (X.card : ℝ) / (p : ℝ) ^ 2 ≤ B →
-      (𝔼 u : ParabolaSample r p, |preimageFraction X u - sliceFraction X u|) < η := by
+      (15 : ℝ) ^ r / (2 * (p : ℝ) ^ 3) < η := by
   have hdecay := tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : 0 ≤ (24 / 25 : ℝ)) (by norm_num)
-  filter_upwards [eventually_pow_le_prime hB, eventually_lt_prime 14 hB,
-    hdecay.eventually_lt_const (show 0 < 2 * η by positivity)] with r hbase hprime hsmall p _ _ X hX hρ
+  filter_upwards [eventually_pow_le_prime hB,
+    hdecay.eventually_lt_const (show 0 < 2 * η by positivity)] with r hbase hsmall p _ X hX hρ
   calc
-    _ ≤ (15 : ℝ) ^ r / (2 * (p : ℝ) ^ 3) := expect_abs_gap_le (hprime p X hX hρ) X
     _ ≤ (15 : ℝ) ^ r / (2 * ((5 / 2 : ℝ) ^ r) ^ 3) := by
       apply div_le_div_of_nonneg_left (by positivity) (by positivity)
       gcongr
@@ -367,12 +367,13 @@ theorem eventually_preimage_concentration {B ε δ : ℝ} (hB : 0 < B) (hε : 0 
         ((univ.filter fun u => δ ≤ |err u|).card : ℝ) / Fintype.card (ParabolaSample r p) < ε := by
   let η := min ε (δ * ε) / 2
   have hη : 0 < η := half_pos (lt_min hε (mul_pos hδ hε))
-  filter_upwards [eventually_expect_abs_gap_lt hB hη,
-    eventually_sliceFraction_concentration hB (sq_pos_of_pos hη) hδ] with r hgap hslice p _ _ X hX hρ
+  filter_upwards [eventually_digit_difference_bound_lt hB hη, eventually_lt_prime 14 hB,
+    eventually_sliceFraction_concentration hB (sq_pos_of_pos hη) hδ] with r hgap hp hslice p _ _ X hX hρ
   let a := 1 - Real.exp (-((X.card : ℝ) / (p : ℝ) ^ 2))
   let gap := fun u : ParabolaSample r p => preimageFraction X u - sliceFraction X u
   let err := fun u : ParabolaSample r p => preimageFraction X u - a
-  have hg : (𝔼 u, |gap u|) < η := hgap p X hX hρ
+  have hg : (𝔼 u, |gap u|) < η :=
+    (expect_abs_gap_le (hp p X hX hρ) X).trans_lt (hgap p X hX hρ)
   have hs := expect_abs_lt_of_expect_sq_lt (fun u => sliceFraction X u - a) hη (hslice p X hX hρ).1
   have he : (𝔼 u, |err u|) < min ε (δ * ε) := calc
     _ ≤ 𝔼 u, (|gap u| + |sliceFraction X u - a|) :=

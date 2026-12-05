@@ -139,6 +139,7 @@ import ErdosSwarm.Erdos530RowPairs
 import ErdosSwarm.Erdos530PrimeField
 import ErdosSwarm.Erdos530ParabolaSlice
 import ErdosSwarm.Erdos530SidonTranslate
+import ErdosSwarm.Erdos530TemplateConcentration
 import ErdosSwarm.Erdos530TripleSpan
 import ErdosSwarm.Erdos530Window
 import ErdosSwarm.Erdos530Lift
