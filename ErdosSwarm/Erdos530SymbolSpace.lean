@@ -15,8 +15,9 @@ Lean checks the construction, its universal property and the count `classCount F
 symbols. This count bounds the number of distinct labels of any sum-preserving map into an
 `F`-vector space. For a finite field of odd characteristic, inequality (8) is Lean-checked
 for every `h ≤ classCount F B`, including its real form for a restriction `B ⊆ A` at an odd
-prime. The asymptotic threshold `ρ > 1/2` and gain `c₀(ε - 2ε²)` at `p ~ √(3N/4)` have paper
-proofs. The implication from popular differences to a fixed gain in t-6d127193c0 remains open.
+prime. `Erdos530SymbolAsymptotic.lean` derives the two conditional asymptotic bounds of §4
+for a given sequence of primes and restrictions. The implication from popular differences
+to a fixed gain in t-6d127193c0 remains open.
 -/
 
 namespace ErdosSwarm.Erdos530SymbolSpace
@@ -148,8 +149,7 @@ theorem exists_sidon_subset_of_classCount {F : Type*} [Field F] [Fintype F] [Dec
     exact mem_image.mpr ⟨b, b.property, dif_pos b.property⟩
 
 /-- Inequality (8) for a restriction `B ⊆ A` of a finite real set and every `h ≤ d_p(B)`
-at an odd prime `p`. The asymptotic threshold and gain have paper proofs. The structural
-implication of t-6d127193c0 remains open. -/
+at an odd prime `p`. The asymptotic consequences appear in `Erdos530SymbolAsymptotic.lean`. -/
 theorem exists_sidon_subset_real_of_classCount {p : ℕ} [Fact p.Prime] (hp : p ≠ 2)
     (A B : Finset ℝ) (hBA : B ⊆ A) (h : ℕ) (hh : h ≤ classCount (ZMod p) B) :
     ∃ S ⊆ A, IsSidon (S : Set ℝ) ∧
