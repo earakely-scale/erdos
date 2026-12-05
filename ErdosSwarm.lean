@@ -114,6 +114,7 @@ import ErdosSwarm.Erdos530DigitLevel
 import ErdosSwarm.Erdos530DigitEnergy
 import ErdosSwarm.Erdos530FullRows
 import ErdosSwarm.Erdos530IntegerModel
+import ErdosSwarm.Erdos530IntegerKernel
 import ErdosSwarm.Erdos530RowResidues
 import ErdosSwarm.Erdos530PairFamily
 import ErdosSwarm.Erdos530RowPairs
