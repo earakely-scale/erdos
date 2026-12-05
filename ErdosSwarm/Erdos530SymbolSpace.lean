@@ -163,6 +163,33 @@ theorem exists_sidon_subset_real_of_classCount {p : ℕ} [Fact p.Prime] (hp : p 
   field_simp
   linarith only [hreal]
 
+/-- In the finite model of §4, the points of `C` occupy at most `classCount F C` classes in `B`. -/
+theorem card_image_symbol_le_classCount (F : Type*) [Field F] {α : Type*} [AddCommMonoid α]
+    {C B : Finset α} (hCB : C ⊆ B) [DecidableEq (SymbolSpace F B)] :
+    ((univ : Finset C).image fun c : C => symbol F B ⟨c, hCB c.2⟩).card ≤ classCount F C := by
+  apply card_image_le_classCount F C
+  intro a b c d h
+  exact symbol_preservesSums F B _ _ _ _ h
+
+/-- Deletion costs at most one class per point. The structural implication in §6 remains open. -/
+theorem classCount_le_classCount_add_card_sdiff (F : Type*) [Field F] {α : Type*}
+    [AddCommMonoid α] [DecidableEq α] {C B : Finset α} (hCB : C ⊆ B) :
+    classCount F B ≤ classCount F C + (B \ C).card := by
+  classical
+  let retained (c : C) := symbol F B ⟨c, hCB c.2⟩
+  let removed (b : ↥(B \ C)) := symbol F B ⟨b, (mem_sdiff.mp b.2).1⟩
+  have hcover : univ.image (symbol F B) ⊆ univ.image retained ∪ univ.image removed := by
+    intro y hy
+    obtain ⟨b, _, rfl⟩ := mem_image.mp hy
+    by_cases hb : (b : α) ∈ C
+    · exact mem_union_left _ (mem_image.mpr ⟨⟨b, hb⟩, mem_univ _, rfl⟩)
+    · exact mem_union_right _ (mem_image.mpr ⟨⟨b, mem_sdiff.mpr ⟨b.2, hb⟩⟩, mem_univ _, rfl⟩)
+  calc
+    classCount F B ≤ (univ.image retained ∪ univ.image removed).card := card_le_card hcover
+    _ ≤ (univ.image retained).card + (univ.image removed).card := card_union_le _ _
+    _ ≤ classCount F C + (B \ C).card := Nat.add_le_add (card_image_symbol_le_classCount F hCB)
+      (by simpa using card_image_le (s := univ) (f := removed))
+
 -- Four of the nine classes in the plane over F₃ give 36 ≤ 27|S| + 6.
 example : ∃ S ⊆ (Finset.univ : Finset (ZMod 3 × ZMod 3)),
     IsSidon (S : Set (ZMod 3 × ZMod 3)) ∧ 2 ≤ S.card := by
