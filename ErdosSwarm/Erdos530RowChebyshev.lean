@@ -20,10 +20,12 @@ then gives a prime `q ∈ (Q₁, Q₂]` losing `ℓ` rows with `ℓ * (θ Q₂ -
 is the same with `Q₂ = μ Q₁` and the explicit lower bound in place of `θ Q₂ - θ Q₁`.
 
 Everything in this file is a finite inequality with no unproved input. Not in this file: the
-asymptotic evaluation (a paper computation in the note: for `k log D = o(√(kL))` and `k = o(L)` the
-window `(λ₀ √(kL), μ λ₀ √(kL)]` with `λ₀² = 7/8` and `μ ↓ 2` gives the coefficient
-`6 √14 / 49 · √σ`), the sharper coefficient `c₀ √(2σ)` of (4), which needs primes in
-`[Q, (1 + η) Q]` (the prime number theorem), and the integer model for real labels.
+asymptotic evaluation, which is Lean-checked in `ErdosSwarm/Erdos530RowAsymptotic.lean` (for
+`k log D = o(√(kL))` and `k = o(L)` the window `(λ₀ √(kL), μ λ₀ √(kL)]` with `λ₀² = 7/8` and
+`μ ↓ 2` gives the coefficient `6 √14 / 49 · √σ`, with no unproved input; the sharper coefficient
+`c₀ √(2σ)` of (4) is proved there only conditionally on a hypothesis about primes in
+`(y, μ y]` for every `μ > 1`, a consequence of the prime number theorem, which is not proved in
+this repository). Not Lean-checked anywhere: the integer model for real labels.
 -/
 
 namespace ErdosSwarm.Erdos530RowChebyshev
