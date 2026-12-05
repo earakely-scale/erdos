@@ -46,6 +46,8 @@ $$
 $$
 Equations (2)–(4) imply $\mathbb E U\ge3\mathbb E T/(M+(n-3)/p^2)$. Substituting this in $p\,s(A)\ge\mathbb E J=n-\mathbb E P+\mathbb E U$ proves (1).
 
+Lean checks the count behind the first equality of (4) for one fixed map: $P,T,Q$ are the sums of $\binom k2,\binom k3,\binom k4$ over the fibre sizes, and $4Q$ is the sum, over colliding triples, of the number of further points in the triple's fibre. The conditional probabilities and the average over $L$ are not Lean-checked. [Lean monochromatic subset counts](../../../../ErdosSwarm/Erdos530Monochromatic.lean)
+
 **Comparison with heavy fibres.** The October report studies a uniform scalar affine character on $X=\{(x,x^2):x\in I\}\subseteq\mathbb F_q^2$. With $n=|I|$, the identically zero character puts all $n$ points in the zero fibre. Every other character has at most two zeros on the parabola. For $n\ge3$, every three distinct points span the whole plane, so $m_D=n$ for each triple $D$ in (4). The conditional number of additional points can thus grow with $n$ even though the values at three distinct points are independent. The bounded triple spans in the applications below give the uniform control on the fourth moment. [October report, “Triple independence does not control heavy fibers”](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L1541-L1596)
 
 ## 2. The box and its squared-norm levels
