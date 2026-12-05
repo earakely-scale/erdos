@@ -49,32 +49,80 @@ private theorem sum_indicator_prime (n : ℕ) :
   simp [Nat.primeCounting, Nat.primeCounting',
     Nat.count_eq_card_filter_range, ← Nat.range_succ_eq_Icc_zero]
 
-private theorem primeReciprocal_eq {a b : ℕ} (ha : 1 < a) (hab : a ≤ b) :
-    (∑ p ∈ (Ioc a b).filter Nat.Prime, (p : ℝ)⁻¹) =
-      (π b : ℝ) / b - (π a : ℝ) / a +
-        ∫ t in (a : ℝ)..b, (π ⌊t⌋₊ : ℝ) / t ^ 2 := by
-  have hax : ∀ t ∈ Set.Icc (a : ℝ) b, 0 < t := fun t ht ↦
-    lt_of_lt_of_le (by exact_mod_cast Nat.zero_lt_of_lt ha) ht.1
+private theorem primeReciprocal_eq {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+    (∑ p ∈ (Ioc ⌊a⌋₊ ⌊b⌋₊).filter Nat.Prime, (p : ℝ)⁻¹) =
+      (π ⌊b⌋₊ : ℝ) / b - (π ⌊a⌋₊ : ℝ) / a +
+        ∫ t in a..b, (π ⌊t⌋₊ : ℝ) / t ^ 2 := by
+  have hax : ∀ t ∈ Set.Icc a b, 0 < t := fun _ ht ↦ ha.trans_le ht.1
   have hd (t : ℝ) (ht : t ≠ 0) : HasDerivAt (fun x : ℝ ↦ x⁻¹) (-(t ^ 2)⁻¹) t := by
     simpa [one_div] using hasDerivAt_inv ht
-  have hab' : (a : ℝ) ≤ b := by exact_mod_cast hab
-  have hf : IntegrableOn (deriv fun x : ℝ ↦ x⁻¹) (Set.Icc (a : ℝ) b) := by
-    refine (show ContinuousOn (fun t : ℝ ↦ -(t ^ 2)⁻¹) (Set.Icc (a : ℝ) b) from ?_).integrableOn_compact isCompact_Icc |>.congr_fun ?_ measurableSet_Icc
+  have hf : IntegrableOn (deriv fun x : ℝ ↦ x⁻¹) (Set.Icc a b) := by
+    refine (show ContinuousOn (fun t : ℝ ↦ -(t ^ 2)⁻¹) (Set.Icc a b) from ?_).integrableOn_compact isCompact_Icc |>.congr_fun ?_ measurableSet_Icc
     · exact (continuous_pow 2).continuousOn.inv₀ (fun x hx ↦ pow_ne_zero _ (hax x hx).ne') |>.neg
     · exact fun t ht ↦ ((hd t (hax t ht).ne').deriv).symm
-  have h := sum_mul_eq_sub_sub_integral_mul' (fun k ↦ if k.Prime then (1 : ℝ) else 0)
-    hab (fun t ht ↦ (hd t (hax t ht).ne').differentiableAt) hf
+  have h := sum_mul_eq_sub_sub_integral_mul (fun k ↦ if k.Prime then (1 : ℝ) else 0)
+    ha.le hab (fun t ht ↦ (hd t (hax t ht).ne').differentiableAt) hf
   simp only [sum_indicator_prime] at h
   simp only [mul_ite, mul_one, mul_zero, ← sum_filter] at h
-  rw [← intervalIntegral.integral_of_le hab'] at h
+  rw [← intervalIntegral.integral_of_le hab] at h
   rw [h, div_eq_inv_mul, div_eq_inv_mul, sub_eq_add_neg]
   congr 1
   rw [← intervalIntegral.integral_neg]
   apply intervalIntegral.integral_congr
   intro t ht
-  rw [Set.uIcc_of_le hab'] at ht
+  rw [Set.uIcc_of_le hab] at ht
   dsimp only
   rw [(hd t (hax t ht).ne').deriv, neg_mul, neg_neg, div_eq_inv_mul]
+
+/-- On a real interval, bounds for the prime counting function give bounds for the sum
+of prime reciprocals, with the same coefficients. -/
+theorem primeReciprocal_bounds_of_primeCounting {a b c C : ℝ} (ha : 1 < a) (hab : a ≤ b)
+    (hπ : ∀ x ∈ Set.Icc a b, c * x / Real.log x ≤ (π ⌊x⌋₊ : ℝ) ∧
+      (π ⌊x⌋₊ : ℝ) ≤ C * x / Real.log x) :
+    let H := ∑ p ∈ (Ioc ⌊a⌋₊ ⌊b⌋₊).filter Nat.Prime, (p : ℝ)⁻¹
+    let D := Real.log (Real.log b) - Real.log (Real.log a)
+    c * D - C / Real.log a ≤ H ∧ H ≤ C * D + C / Real.log b := by
+  have hmem (x : ℝ) (hx : x ∈ Set.uIcc a b) : 1 < x :=
+    ha.trans_le ((Set.uIcc_of_le hab ▸ hx).1)
+  let g (x : ℝ) := (x * Real.log x)⁻¹
+  have hg : IntervalIntegrable g volume a b := by
+    apply ContinuousOn.intervalIntegrable
+    exact (continuous_id.continuousOn.mul (Real.continuousOn_log.mono
+      (fun x hx ↦ (zero_lt_one.trans (hmem x hx)).ne'))).inv₀
+      (fun x hx ↦ mul_ne_zero (zero_lt_one.trans (hmem x hx)).ne'
+        (Real.log_pos (hmem x hx)).ne')
+  have hI : (∫ x in a..b, g x) = Real.log (Real.log b) - Real.log (Real.log a) := by
+    convert integral_inv_div_log ha (ha.trans_le hab) using 1
+    apply intervalIntegral.integral_congr
+    intro x _
+    simp [g, div_eq_mul_inv, mul_comm]
+  have hf : IntervalIntegrable (fun x : ℝ ↦ (π ⌊x⌋₊ : ℝ) / x ^ 2) volume a b := by
+    apply IntervalIntegrable.mul_continuousOn
+    · apply Monotone.intervalIntegrable
+      exact fun x y hxy ↦ Nat.cast_le.mpr (Nat.monotone_primeCounting (Nat.floor_le_floor hxy))
+    · exact (continuous_pow 2).continuousOn.inv₀
+        (fun x hx ↦ pow_ne_zero _ (zero_lt_one.trans (hmem x hx)).ne')
+  have hcomp (x : ℝ) (hx : x ∈ Set.Icc a b) :
+      c * g x ≤ (π ⌊x⌋₊ : ℝ) / x ^ 2 ∧ (π ⌊x⌋₊ : ℝ) / x ^ 2 ≤ C * g x := by
+    have hx0 := zero_lt_one.trans (ha.trans_le hx.1)
+    have hnorm (v : ℝ) : v * g x * x ^ 2 = v * x / Real.log x := by
+      dsimp [g]
+      field_simp
+    rw [le_div_iff₀ (sq_pos_of_pos hx0), div_le_iff₀ (sq_pos_of_pos hx0), hnorm, hnorm]
+    exact hπ x hx
+  have hlow := intervalIntegral.integral_mono_on hab (hg.const_mul c) hf
+    (fun x hx ↦ (hcomp x hx).1)
+  have hupp := intervalIntegral.integral_mono_on hab hf (hg.const_mul C)
+    (fun x hx ↦ (hcomp x hx).2)
+  rw [intervalIntegral.integral_const_mul, hI] at hlow hupp
+  have hend (x : ℝ) (hx : x ∈ Set.Icc a b) : (π ⌊x⌋₊ : ℝ) / x ≤ C / Real.log x := by
+    apply (div_le_iff₀ (zero_lt_one.trans (ha.trans_le hx.1))).mpr
+    simpa only [mul_div_right_comm] using (hπ x hx).2
+  dsimp
+  rw [primeReciprocal_eq (zero_lt_one.trans ha) hab]
+  constructor <;> linarith [hend a ⟨le_rfl, hab⟩, hend b ⟨hab, le_rfl⟩,
+    div_nonneg (Nat.cast_nonneg (π ⌊a⌋₊)) (zero_lt_one.trans ha).le,
+    div_nonneg (Nat.cast_nonneg (π ⌊b⌋₊)) ((zero_lt_one.trans ha).le.trans hab)]
 
 /-- The reciprocal mass between the two cutoffs is bounded by a difference of log logs. -/
 theorem exists_primeReciprocal_bounds :
@@ -86,60 +134,14 @@ theorem exists_primeReciprocal_bounds :
         c * D - C / Real.log a ≤ H ∧ H ≤ C * D + C / Real.log b := by
   obtain ⟨C, c, hC, hc, h⟩ := eventually_primeCounting_bounds
   obtain ⟨B, hB⟩ := eventually_atTop.mp h
-  refine ⟨max 2 ⌈B⌉₊, by omega, C, c, hC, hc, ?_, ?_⟩
-  · intro x hx
-    exact (hB x ((Nat.le_ceil B).trans ((Nat.cast_le.mpr (le_max_right _ _)).trans hx))).2
-  · intro a b ha hab
-    have hB' (x : ℝ) (hx : (a : ℝ) ≤ x) :=
-      hB x ((Nat.le_ceil B).trans ((Nat.cast_le.mpr ((le_max_right _ _).trans ha)).trans hx))
-    have ha1 : 1 < a := by omega
-    have haR : (1 : ℝ) < a := by exact_mod_cast ha1
-    have habR : (a : ℝ) ≤ b := by exact_mod_cast hab
-    have hbR := haR.trans_le habR
-    have hmem (x : ℝ) (hx : x ∈ Set.uIcc (a : ℝ) b) : 1 < x :=
-      haR.trans_le ((Set.uIcc_of_le habR ▸ hx).1)
-    let g (x : ℝ) := (x * Real.log x)⁻¹
-    have hg : IntervalIntegrable g volume (a : ℝ) (b : ℝ) := by
-      apply ContinuousOn.intervalIntegrable
-      exact (continuous_id.continuousOn.mul (Real.continuousOn_log.mono
-        (fun x hx ↦ (show 0 < x by linarith [hmem x hx]).ne'))).inv₀
-        (fun x hx ↦ mul_ne_zero (show x ≠ 0 from (zero_lt_one.trans (hmem x hx)).ne')
-          (Real.log_pos (hmem x hx)).ne')
-    have hI : (∫ x in (a : ℝ)..b, g x) = Real.log (Real.log b) - Real.log (Real.log a) := by
-      convert integral_inv_div_log haR hbR using 1
-      apply intervalIntegral.integral_congr
-      intro x _
-      simp [g, div_eq_mul_inv, mul_comm]
-    have hf : IntervalIntegrable (fun x : ℝ ↦ (π ⌊x⌋₊ : ℝ) / x ^ 2) volume (a : ℝ) (b : ℝ) := by
-      apply IntervalIntegrable.mul_continuousOn
-      · apply Monotone.intervalIntegrable
-        exact fun x y hxy ↦ Nat.cast_le.mpr (Nat.monotone_primeCounting (Nat.floor_le_floor hxy))
-      · exact (continuous_pow 2).continuousOn.inv₀
-          (fun x hx ↦ pow_ne_zero _ (by linarith [hmem x hx]))
-    have hcomp (x : ℝ) (hx : x ∈ Set.Icc (a : ℝ) b) :
-        c * g x ≤ (π ⌊x⌋₊ : ℝ) / x ^ 2 ∧ (π ⌊x⌋₊ : ℝ) / x ^ 2 ≤ C * g x := by
-      have hx1 := haR.trans_le hx.1
-      have hx0 : 0 < x := by linarith
-      have hnorm (v : ℝ) : v * g x * x ^ 2 = v * x / Real.log x := by
-        dsimp [g]
-        field_simp
-      constructor
-      · rw [le_div_iff₀ (sq_pos_of_pos hx0), hnorm]
-        exact (hB' x hx.1).1
-      · rw [div_le_iff₀ (sq_pos_of_pos hx0), hnorm]
-        exact (hB' x hx.1).2
-    have hlow := intervalIntegral.integral_mono_on habR (hg.const_mul c) hf
-      (fun x hx ↦ (hcomp x hx).1)
-    have hupp := intervalIntegral.integral_mono_on habR hf (hg.const_mul C)
-      (fun x hx ↦ (hcomp x hx).2)
-    rw [intervalIntegral.integral_const_mul, hI] at hlow hupp
-    have hend (n : ℕ) (hn : a ≤ n) : (π n : ℝ) / n ≤ C / Real.log n := by
-      have hn0 : (0 : ℝ) < n := by exact_mod_cast (Nat.zero_lt_of_lt (ha1.trans_le hn))
-      apply (div_le_iff₀ hn0).mpr
-      simpa [mul_div_right_comm, mul_comm (C / Real.log n)] using (hB' n (by exact_mod_cast hn)).2
-    dsimp
-    rw [primeReciprocal_eq ha1 hab]
-    constructor <;> linarith [hend a le_rfl, hend b hab,
-      show (0 : ℝ) ≤ (π a : ℝ) / a by positivity, show (0 : ℝ) ≤ (π b : ℝ) / b by positivity]
+  let A := max 2 ⌈B⌉₊
+  have hA : B ≤ (A : ℝ) := (Nat.le_ceil B).trans (Nat.cast_le.mpr (le_max_right _ _))
+  have hA1 : 1 < A := lt_of_lt_of_le (by decide : 1 < 2) (le_max_left _ _)
+  refine ⟨A, hA1, C, c, hC, hc, fun x hx ↦ (hB x (hA.trans hx)).2, ?_⟩
+  intro a b ha hab
+  have haR : (1 : ℝ) < a := by exact_mod_cast hA1.trans_le ha
+  have habR : (a : ℝ) ≤ b := by exact_mod_cast hab
+  simpa only [Nat.floor_natCast] using primeReciprocal_bounds_of_primeCounting haR habR
+    (fun x hx ↦ hB x ((hA.trans (Nat.cast_le.mpr ha)).trans hx.1))
 
 end ErdosSwarm.Erdos69
