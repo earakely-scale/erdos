@@ -119,6 +119,7 @@ import ErdosSwarm.Erdos530BoxOccupancy
 import ErdosSwarm.Erdos530DigitLevel
 import ErdosSwarm.Erdos530DigitTuple
 import ErdosSwarm.Erdos530DigitRank
+import ErdosSwarm.Erdos530DigitMoments
 import ErdosSwarm.Erdos530AugmentedDigitLevel
 import ErdosSwarm.Erdos530DigitEnergy
 import ErdosSwarm.Erdos530FullRows

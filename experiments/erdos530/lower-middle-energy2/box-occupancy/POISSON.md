@@ -60,6 +60,14 @@ $$
 $$
 Every fixed-order error tends to zero uniformly. The collision probability increases by a factor $q$ each time the affine rank drops by one, which is why (1) counts each rank separately.
 
+Lean proves the uniform fixed-order conclusion of (3) using unordered subsets. For every $j\ge1$ and every prime $p>7$ it gives the finite estimate
+$$
+ \left|\frac{\mathbb E C_j}{q}-\frac{\rho^j}{j!}\right|
+ \le \frac{\binom j2\rho^{j-1}}{j!\,q}
+       +\sum_{d<j-1}\frac{B_{j,d}}{q^{d+1}}.
+$$
+The first term bounds the tuples with a repeated pair. Each summand bounds the excess from one dependent rank in (2). For fixed $b,\varepsilon>0$, one dimension threshold makes the error less than $\varepsilon$ for all primes and all samples satisfying the density hypothesis and $\rho\le b$. Indeed, $n$ grows uniformly and $q\ge n/b$, so the prime eventually exceeds $\max(49,j)$ as required in §1. This also covers sequences with $\rho\to0$. The four points $(i,i)$ for $0\le i\le3$ over $\mathbb F_{53}$ have normalized triple mean $4/2809^2$. [Lean fixed-order estimates](../../../../ErdosSwarm/Erdos530DigitMoments.lean) · [Root-import checks](CheckDigitMoments.lean)
+
 Let $P_h(z)=\sum_{j=1}^h(-1)^{j+1}z^j/j!$. A fibre of size $s$ contributes $\binom{s}{j}$ to $C_j$. For $s\ge1$ the alternating sum through order $h$ is $1-(-1)^h\binom{s-1}{h}$, with binomial coefficients zero above the top index. Empty fibres contribute zero. Summing these even lower and odd upper bounds for the occupied-cell indicator, taking expectations and using (3) gives, for every fixed $m\ge1$ and all sufficiently large $r$,
 $$
  P_{2m}(\rho)-\sum_{j=1}^{2m}R_j(r,b)
@@ -68,7 +76,7 @@ $$
 $$
 Taylor's remainder gives $|P_h(\rho)-(1-e^{-\rho})|\le b^{h+1}/(h+1)!$ on $[a,b]$. Choose $m$ to make both Taylor remainders small, then $r$ to control the finitely many errors in (4). This proves Theorem 1.
 
-Lean checks the finite Bonferroni step in (4). For any map $f$ on a finite set $X$, subtracting the alternating sum of $C_j(f)$ through order $h$ from $|f(X)|$ gives $(-1)^h\sum_{y\in f(X)}\binom{|X\cap f^{-1}(y)|-1}{h}$. Averaging over all linear maps gives an even lower bound and an odd upper bound in terms of the exact collision means. Both become equalities at orders $h\ge |X|$. For the six-point ternary example in §4, Lean checks that the fourth-order sum, the mean image size and the third-order sum are $380/81$, $385/81$ and $395/81$, respectively. The uniform errors in (3) and the Poisson limit are proved on paper. [Lean Bonferroni bounds](../../../../ErdosSwarm/Erdos530Bonferroni.lean) · [Root-import example](CheckBonferroni.lean)
+Lean checks the finite Bonferroni step in (4). For any map $f$ on a finite set $X$, subtracting the alternating sum of $C_j(f)$ through order $h$ from $|f(X)|$ gives $(-1)^h\sum_{y\in f(X)}\binom{|X\cap f^{-1}(y)|-1}{h}$. Averaging over all linear maps gives an even lower bound and an odd upper bound in terms of the exact collision means. Both become equalities at orders $h\ge |X|$. For the six-point ternary example in §4, Lean checks that the fourth-order sum, the mean image size and the third-order sum are $380/81$, $385/81$ and $395/81$, respectively. The passage from these fixed-order estimates to the Poisson mean limit is proved on paper. [Lean Bonferroni bounds](../../../../ErdosSwarm/Erdos530Bonferroni.lean) · [Root-import example](CheckBonferroni.lean)
 
 ## 3. A Sidon subset inside every largest level
 
