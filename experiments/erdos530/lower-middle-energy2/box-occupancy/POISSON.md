@@ -246,6 +246,19 @@ Conditional on $L$, each $H_j/p$ has mean $J/p^2$ and variance at most $(p-1)/(2
 
 Take $c=1-e^{-n/p^2}$. For every envelope $k(p)/p\to0$ and every $B,\delta,\varepsilon>0$, there is one $R$ such that the probability of any deviation of at least $\delta$ is less than $\varepsilon$ for all $r\ge R$, $8^r\le(49r+1)n$, $n/p^2\le B$, and $K\le k(p)$. Indeed, set $\eta=\delta/3$. The translation term is at most $k(p)/(2p\eta^2)$, the image probability tends to zero by the projection concentration theorem, and the kernel probability is eventually at most $(24/25)^r/(2\eta)$. The empty list has bad probability zero. An index chosen after seeing both $L$ and $z$, including an index attaining the largest $M_j$ in a nonempty list, obeys the same probability bound. The conclusion concerns the full integer preimages of this list in the dense digit model. [Root-import checks of the thresholds, counts and selector](CheckTemplateConcentration.lean)
 
+### A fixed image with exact shared-shift probability
+
+Let $F$ be a finite field of odd characteristic and order $q\ge5$. Write $Q=\{u^2:u\in F\}$, including zero. Take $I=F\times Q$ and the vertical translates $T_d=\{(u,u^2+d):u\in F\}$ of the Sidon parabola. Every $T_d$ has $q$ points and $|I|=q(q+1)/2$, since each nonzero square has two roots. For any set $D\subseteq F$ of distinct offsets and **one** uniform shift $z\in F^2$, Lean proves
+$$
+ \Pr_z\!\left(\exists d\in D,\;
+ \left|\frac{|I\cap(z+T_d)|}{q}-\frac{|I|}{q^2}\right|\ge\frac14\right)=\frac{|D|}{q}.
+$$
+The graph and its strict Sidon property are the ones used in the October report's modular projection. [Lean proof](../../../../ErdosSwarm/Erdos530SquareStrip.lean) · [October report, Proposition 7.2](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L763-L794)
+
+Put $b=z_2+d$ and $H=|I\cap(z+T_d)|$. The horizontal shift can be arbitrary, since membership in $I$ depends only on the ordinate. At $b=0$ all $q$ points hit. At $b\ne0$, the equation $v^2=u^2+b$ has exactly $q-1$ ordered solutions. Each choice $t=v-u\ne0$ determines $v+u=b/t$ and hence both coordinates. Each hit contributes two solutions except when $u^2=-b$, when it contributes one. Thus $2H=q-1+|\{u:u^2=-b\}|$, giving $H=(q-1)/2$ or $(q+1)/2$. These counts are within $1/q$ of the density after normalization. The full hit deviates by $(q-1)/(2q)$. At tolerance $1/4$ the exceptional shifts are precisely those with $z_2=-d$, and distinct offsets give disjoint sets of $q$ shifts. [Root-import calculations](CheckSquareStrip.lean)
+
+Consequently a deviation bound uniform over fixed plane images can tend to zero for every such family only when $|D|/q\to0$. With all $q$ offsets, choosing $d=-z_2$ after the shift selects a full parabola every time. The joint probability over a uniform digit projection $L$ and a shift at list size proportional to $p$ remains open. Over $\mathbb F_7$ the hits at $b=0,\ldots,6$ are $7,3,3,4,3,4,4$. The offsets $0,2,5$ give 21 exceptional shifts out of 49. Over $\mathbb F_{17}$ a single offset has $8,9,17$ hits on $136,136,17$ shifts respectively. Direct enumeration over five prime fields verified the union count for all 141,472 offset subsets. [Exact intersection checker](check_square_strip.py)
+
 ## 4. Exact finite checks and scope
 
 From the repository root, run the exact checker, build and audit the Lean proofs, and check the examples for both theorems.
@@ -254,6 +267,7 @@ From the repository root, run the exact checker, build and audit the Lean proofs
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_slice.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_sidon_translate.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_square_strip.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_preimage.py
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
@@ -264,6 +278,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonfe
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaSlice.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckSidonTranslate.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckSquareStrip.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTemplateConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaPreimage.lean
