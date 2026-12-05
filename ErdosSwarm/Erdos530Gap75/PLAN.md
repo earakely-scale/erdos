@@ -4,9 +4,11 @@
 cover and `visible_gap_75_720` gives the unconditional bound at `N ≥ 2^720`.
 [Main75.lean](Main75.lean)
 
-At `N ≥ 2^512`, the plan derives `visible_gap_75` from two outstanding lemmas,
-`three_pass_cover` and `pair_tail_75_512`. Check it after `lake build` with
-`lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean`. [Plan.lean](Plan.lean)
+At `N ≥ 2^512`, the plan derives `visible_gap_75` from the three-pass cover
+`three_pass_cover`, its one outstanding lemma, and the pair tail `pair_tail_75_512`, which is
+proved. Check it after `lake build` with
+`lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean`. [Plan.lean](Plan.lean) ·
+[Parameters512.lean](Parameters512.lean)
 
 ```lean
 theorem visible_gap_75_720 :   -- milestone
@@ -95,7 +97,7 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 | B4′ | `pair_tail_75 : PairTail75` | note §4, `tail75_check.py` | D0 | **proved** in `Parameters.lean` (imported from the root; no longer a `sorry` of `Plan.lean`) |
 | B5′ | `visible_gap_75_720_of_parts` | note §4 | D0 | proved in [Assembly.lean](Assembly.lean) |
 | C | `three_pass_cover : … → Cover75At512` | upper-threshold §§1–4, 6; upper-threshold-k7 §1; note §4 | A-inputs as hypotheses | split C0 … C6 below, 15–25 in total |
-| C7 | `pair_tail_75_512 : PairTail75At512` | note §4, `tail75_check.py` | D0 | 1–2 |
+| C7 | `pair_tail_75_512 : PairTail75At512` | note §4, `tail75_check.py` | D0 | proved in [Parameters512.lean](Parameters512.lean) (imported from the root; no longer a `sorry` of `Plan.lean`) |
 | C8 | `visible_gap_75_of_parts` | note §4 | D0, B5′ | **proved** in `Assembly.lean` with B5′ (same lemmas at `2^512`; no longer a `sorry` of `Plan.lean`) |
 
 **B5′ and C8 are proved** in `Assembly.lean` (imported from the root; no longer `sorry`s of
@@ -271,4 +273,4 @@ proved in a new file of `ErdosSwarm/Erdos530Gap75/` imported from `ErdosSwarm.le
    `g_z = g_x⁻¹`.
 7. **A3b-1 … A3b-4** after A3b-0 is accepted.
 8. **Main75.lean** exports the proved `cover75` and `visible_gap_75_720`.
-9. **C0**, then **C1 … C6**, **C7**, **C8**, then `visible_gap_75` exported.
+9. **C0**, then **C1 … C6**, then `visible_gap_75` exported (**C7** and **C8** are proved: [Parameters512.lean](Parameters512.lean), [Assembly.lean](Assembly.lean)).

@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap75.Main75
 import ErdosSwarm.Erdos530Gap78.Main78
+import ErdosSwarm.Erdos530Gap75.Parameters512
 
 /-!
 # The remaining plan for the 74/75 upper bound at `N ≥ 2^512`
@@ -9,8 +10,9 @@ import ErdosSwarm.Erdos530Gap78.Main78
 and their stage 1–2 inputs under their original names.
 
 At the smaller threshold, `visible_gap_75_of_parts` still needs the three-pass cover
-and its pair tail. The two outstanding proofs below correspond to C1–C6 and C7 in
-`PLAN.md`. Check the plan with `lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean`.
+and its pair tail. The pair tail (C7 in `PLAN.md`) is proved in `Parameters512.lean`; the
+one outstanding proof below, `three_pass_cover`, corresponds to C1–C6. Check the plan with
+`lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean` (one `sorry` warning).
 -/
 
 namespace ErdosSwarm.Erdos530Gap75
@@ -28,10 +30,9 @@ theorem three_pass_cover {P : Allocation} (hch : Charging P) (hen : MissingEnerg
     (hlow : SeedLower P) : Cover75At512 := by
   sorry
 
-/-- **C7.** The pair tail at `m ≥ 2^256` (`tail75_check.py`, second table: worst vertex plus
-`outerRate` plus the refined count is `−4.1·10⁻⁹·m`). -/
-theorem pair_tail_75_512 : PairTail75At512 := by
-  sorry
+/- **C7**, the pair tail `pair_tail_75_512 : PairTail75At512` at `m ≥ 2^256`
+(`tail75_check.py`, second table: worst vertex plus `outerRate` plus the refined count is
+`−4.1·10⁻⁹·m`), is proved in `Erdos530Gap75/Parameters512.lean`. -/
 
 /- **C8**, the assembly `visible_gap_75_of_parts` at `N ≥ 2^512` (as
 `visible_gap_75_720_of_parts`, with the host bounds and the short-host probability at the
