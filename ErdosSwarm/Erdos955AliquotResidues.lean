@@ -17,7 +17,8 @@ open Filter Finset
 open _root_.Erdos955 (s)
 open scoped Topology ArithmeticFunction.sigma
 
-private theorem partialDensity_le_add_of_subset_union {A B E : Set ℕ} (h : A ⊆ B ∪ E) (N : ℕ) :
+/-- A two-set cover bounds the partial density at every cutoff. -/
+theorem partialDensity_le_add_of_subset_union {A B E : Set ℕ} (h : A ⊆ B ∪ E) (N : ℕ) :
     A.partialDensity Set.univ N ≤ B.partialDensity Set.univ N + E.partialDensity Set.univ N := by
   simp only [Set.partialDensity, Set.inter_univ, Set.univ_inter, Set.ncard_Iio_nat, ← add_div]
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)

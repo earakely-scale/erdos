@@ -129,6 +129,12 @@ private theorem partialDensity_mono_nat {A B : Set ℕ} (h : A ⊆ B) (N : ℕ) 
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (Set.ncard_le_ncard
     (Set.inter_subset_inter_left _ h) ((Set.finite_Iio N).inter_of_right _))) (Nat.cast_nonneg N)
 
+/-- Inclusion of sets of naturals preserves the order of their lower densities. -/
+theorem lowerDensity_mono_nat {A B : Set ℕ} (h : A ⊆ B) : A.lowerDensity ≤ B.lowerDensity :=
+  liminf_le_liminf (.of_forall (partialDensity_mono_nat h))
+    (isBoundedUnder_of ⟨0, fun _ => by positivity⟩)
+    (isCoboundedUnder_ge_of_le atTop (B.partialDensity_le_one Set.univ))
+
 /-- A set contained in supersets of arbitrarily small natural density has density zero. -/
 theorem hasDensity_zero_of_arbitrarily_small_supersets {A : Set ℕ}
     (h : ∀ ε > 0, ∃ (B : Set ℕ) (d : ℝ), A ⊆ B ∧ B.HasDensity d ∧ d < ε) :

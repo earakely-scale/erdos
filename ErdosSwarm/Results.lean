@@ -8,6 +8,8 @@ import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos955AliquotResidues
 import ErdosSwarm.Erdos955AliquotTwoSquares
 import ErdosSwarm.Erdos955DivisorWindowBound
+import ErdosSwarm.Erdos955Untouchable
+import FormalConjectures.ErdosProblems.«418»
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
@@ -81,6 +83,16 @@ theorem erdos_955_variants_pollack_pomerance_thompson_bound : type_of% @Erdos955
 /-- Troupe's sum-of-two-squares case of the aliquot-sum conjecture. -/
 theorem erdos_955_variants_troupe_sum_of_two_squares : type_of% @Erdos955.erdos_955.variants.troupe_sum_of_two_squares :=
   ErdosSwarm.Erdos955.hasDensity_zero_aliquot_sum_two_squares
+
+/-- Untouchable numbers have positive lower density by the explicit bound `1/48`. -/
+theorem erdos_418_variants_sigma : type_of% @Erdos418.erdos_418.variants.sigma :=
+  lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1 / 48)
+    ErdosSwarm.Erdos955.one_div_48_le_lowerDensity_untouchable
+
+/-- The untouchables witness positive lower density with empty aliquot preimage. -/
+theorem erdos_955_variants_empty_preimage : type_of% @Erdos955.erdos_955.variants.empty_preimage :=
+  ⟨{y : ℕ | y.IsUntouchable}, erdos_418_variants_sigma,
+    ErdosSwarm.Erdos955.preimage_untouchable_eq_empty⟩
 
 theorem erdos_859_variants_positive_density : type_of% @Erdos859.erdos_859.variants.positive_density :=
   ErdosSwarm.Erdos859.positive_density
