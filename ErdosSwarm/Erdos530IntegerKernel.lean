@@ -29,8 +29,9 @@ then combined by `Erdos530IntegerModel.exists_int_model_of_family`.  The family 
 rather than at most `k`, so the diameter bound is `2 k² C(k,2) 4^k ≤ k⁴ 4^k` in place of the
 note's `k³ 4^k`; `log D = O(k)` either way.
 
-Status.  The integer model is Lean-checked as stated above.  Not in this file: its use in the
-row estimate, that is, (4) and (4′) of the note for real row labels when `k³ = o(L)`.
+Status.  The integer model is Lean-checked as stated above.  Its use in the row estimates,
+that is, (4′) and (4) of the note for real row labels when `k³ = o(L)`, is in
+`Erdos530RealRows`.
 -/
 
 namespace ErdosSwarm.Erdos530IntegerKernel

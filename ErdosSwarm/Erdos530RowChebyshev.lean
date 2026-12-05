@@ -25,7 +25,8 @@ asymptotic evaluation, which is Lean-checked in `ErdosSwarm/Erdos530RowAsymptoti
 `μ ↓ 2` gives the coefficient `6 √14 / 49 · √σ`, with no unproved input; the sharper coefficient
 `c₀ √(2σ)` of (4) is proved there only conditionally on a hypothesis about primes in
 `(y, μ y]` for every `μ > 1`, a consequence of the prime number theorem, which is not proved in
-this repository). Not Lean-checked anywhere: the integer model for real labels.
+this repository). The integer model for real labels is in `Erdos530IntegerKernel`, and the
+estimates for real row labels are in `Erdos530RealRows`.
 -/
 
 namespace ErdosSwarm.Erdos530RowChebyshev

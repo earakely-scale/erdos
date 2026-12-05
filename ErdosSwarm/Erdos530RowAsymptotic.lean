@@ -20,7 +20,8 @@ least its smaller endpoint value (`min_rowCoeff_le`).
   is NOT proved in this repository; it is an explicit hypothesis of the theorem.
 
 Sequences are indexed by `n : ℕ`; the sets `B n` live in one additive commutative monoid and have
-integer row labels. Not in this file: the integer model for real labels (a paper proof).
+integer row labels. Not in this file: the integer model for real labels
+(`Erdos530IntegerKernel`) and the same estimates for real row labels (`Erdos530RealRows`).
 -/
 
 namespace ErdosSwarm.Erdos530RowAsymptotic
