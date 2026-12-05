@@ -35,8 +35,11 @@ accepted `Erdos530RowResidues.holes_summand_le` and `Erdos530RowPairs.two_mul_su
 exact summand `L ^ 2 + v * (g - v)`, `v = L % g`, for full rows
 (`exists_sidon_subset_of_full_int_rows`, from `Erdos530RowResidues.full_row_residue_sq_sum`).
 
-Not in this file: the choice of the prime in the asymptotic (4) (prime number theorem) and the
-integer model for real labels. Those remain paper proofs.
+Not in this file: the choice of the prime in the asymptotic (4) and the integer model for real
+labels. The note chooses the prime in a short interval `[Q₁, (1 + η) Q₁]` by the prime number
+theorem, a paper proof; `ErdosSwarm.Erdos530RowChebyshev` chooses it in Lean in a window
+`(Q₁, μ Q₁]`, `μ > 2`, by Chebyshev's bounds, for inequality (3). The integer model remains a
+paper proof.
 -/
 
 namespace ErdosSwarm.Erdos530RowGcd

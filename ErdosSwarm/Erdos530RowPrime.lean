@@ -24,7 +24,9 @@ in `ZMod p`) and applying inequality (3)
 Display (5) only counts the prime divisors of the label differences. The prime number theorem
 enters the note in the next step and is not in this file: the number of primes in `[Q, (1 + η) Q]`,
 which the note uses to conclude that some prime `q ∼ √(3kL/2)` loses `o(k)` rows, and hence the
-asymptotic (4). Inequality (2) with the gcd count (Lean-checked in `ErdosSwarm.Erdos530RowGcd`)
+asymptotic (4). `ErdosSwarm.Erdos530RowChebyshev` chooses the prime in Lean without that input,
+by Chebyshev's bounds in a window `(Q₁, μ Q₁]` with `μ > 2`, at the cost of a smaller constant.
+Inequality (2) with the gcd count (Lean-checked in `ErdosSwarm.Erdos530RowGcd`)
 and the integer model for real labels (a paper proof) are not in this file either.
 -/
 
