@@ -117,6 +117,7 @@ import ErdosSwarm.Erdos530Fibre
 import ErdosSwarm.Erdos530Interval
 import ErdosSwarm.Erdos530RowWindows
 import ErdosSwarm.Erdos530BinaryRows
+import ErdosSwarm.Erdos530RowProjection
 import ErdosSwarm.Erdos530Chernoff
 import ErdosSwarm.Erdos530Occupancy
 import ErdosSwarm.Erdos530Gap.DeletionKernel
