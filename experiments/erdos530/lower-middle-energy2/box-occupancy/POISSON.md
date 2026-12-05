@@ -32,6 +32,12 @@ $$
 $$
 This includes collinear tuples ($d=1$). For $j>1$ there are no distinct tuples of rank $0$. The affine-space cap is the accepted `card_filter_affineSubspace_le` of task `t-ec692fff25`. [Lean affine box bound](../../../../ErdosSwarm/Erdos530BoxSpan.lean)
 
+Lean proves the unordered form of (1). Let $B_{j,d}$ count the $j$-element subsets of the reduced sample of affine rank $d$, and let $E_{d+1}(X)$ be the exceptional ordered tuples in $X^{d+1}$. For $d+1<j$ and $p>\max(49,j)$, the bound is
+$$
+ B_{j,d}\le |E_{d+1}(X)|\,(8^d)^{j-d-1}.
+$$
+Choose an ordered affine basis from each counted subset. Its span contains a further digit point, so the basis belongs to $E_{d+1}(X)$. The set of the $j-d-1$ remaining points determines the subset once the basis is fixed. For each fixed $j,d$ and $\varepsilon>0$, Lean gives one threshold in $r$ for which $B_{j,d}<\varepsilon n^{d+1}$ holds for every such prime and every $X$ with $8^r\le (49r+1)n$. The four digits $0,1,2,3$ in one coordinate over $\mathbb F_{53}$ give four rank-one triples and zero rank-zero triples. [Lean finite and uniform bounds](../../../../ErdosSwarm/Erdos530DigitRank.lean) · [Root-import example](CheckDigitRank.lean)
+
 ## 2. Collision moments and mean occupancy
 
 Let $C_j(L)$ count the unordered $j$-element subsets of $X$ on which $L$ is constant. A tuple of affine rank $d$ collides exactly when $L$ vanishes on the span of its differences from its first point. Complete a basis of this direction space to a basis of $\mathbb F_p^r$. The images of the first $d$ basis vectors must be zero, and the other $r-d$ images are arbitrary. Thus exactly $q^{r-d}$ maps give a collision, with probability $q^{-d}$. In particular the zero map and every rank-deficient map have their full weight. By (1) a dependent rank stratum contributes $A_{j,d}q^{-d}=o(n)$ ordered collisions in expectation, since $n^{d+1}q^{-d}=n\rho^d$.
