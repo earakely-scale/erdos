@@ -30,8 +30,10 @@ other row. This gives the same bound (3). A translate of Ruzsa's Sidon set
 preimage per point is Sidon (`Erdos530PrimeField.exists_sidon_of_image_sidon`).
 
 Not in this file: inequality (2) of Theorem 2 with the exact gcd count, the choice of the prime
-(display (5), which uses the prime number theorem), the integer model for real labels and the
-asymptotic (4). Those remain paper proofs.
+(display (5), which counts prime divisors of the label differences, is Lean-checked in
+`ErdosSwarm.Erdos530RowPrime`; the count of primes in a short interval, from the prime number
+theorem, is not), the integer model for real labels and the asymptotic (4). Those remain paper
+proofs.
 -/
 
 namespace ErdosSwarm.Erdos530RowProjection
