@@ -6,15 +6,62 @@ import Mathlib.NumberTheory.SmoothNumbers
 /-!
 # Smooth inputs and large prime squares for Erdős problem 955
 
-Two exceptional sets occur when counting aliquot preimages by a large prime factor.
-The first consists of smooth inputs. Above `√X` each contributes at least half of
-`log X` to the sum of their logarithms. The second consists of inputs divisible by
-the square of a prime above the cutoff.
+The logarithm of the small-prime part has sum at most `4 X log Y` over all
+positive inputs up to `X`. This bounds its upper tail in the divisor-window
+argument. For smooth inputs the small-prime part is the whole input, so each
+smooth input above `√X` contributes at least half of `log X`. A separate
+count bounds the inputs divisible by the square of a prime above the cutoff.
 -/
 
 namespace ErdosSwarm.Erdos955
 
 open Finset ArithmeticFunction
+
+/-- The part of `n` supported on primes at most `Y`, retaining their multiplicities. -/
+def smallPrimePart (Y n : ℕ) : ℕ :=
+  ∏ p ∈ Y.primesLE, p ^ n.factorization p
+
+@[simp] theorem smallPrimePart_one_left (n : ℕ) : smallPrimePart 1 n = 1 := by
+  simp [smallPrimePart]
+
+theorem smallPrimePart_pos (Y n : ℕ) : 0 < smallPrimePart Y n :=
+  prod_pos fun _ hp => pow_pos (Nat.prime_of_mem_primesLE hp).pos _
+
+/-- Taking the small-prime part preserves divisibility between positive integers. -/
+theorem smallPrimePart_dvd_of_dvd {Y d n : ℕ} (hdn : d ∣ n) (hn : 0 < n) :
+    smallPrimePart Y d ∣ smallPrimePart Y n := by
+  have hd := Nat.pos_of_dvd_of_pos hdn hn
+  exact prod_dvd_prod_of_dvd _ _ fun p _ =>
+    pow_dvd_pow p ((Nat.factorization_le_iff_dvd hd.ne' hn.ne').2 hdn p)
+
+/-- An integer supported on primes at most `Y` equals its small-prime part. -/
+theorem smallPrimePart_eq_self {Y n : ℕ} (hn : 0 < n)
+    (hs : ∀ p : ℕ, p.Prime → p ∣ n → p ≤ Y) : smallPrimePart Y n = n := by
+  calc
+    smallPrimePart Y n = n.factorization.prod (· ^ ·) := by
+      symm
+      apply Finsupp.prod_of_support_subset
+      · intro p hp
+        obtain ⟨hprime, hdvd, _⟩ := Nat.mem_primeFactors.mp hp
+        exact Nat.mem_primesLE.mpr ⟨hs p hprime hdvd, hprime⟩
+      · simp
+    _ = n := Nat.prod_factorization_pow_eq_self hn.ne'
+
+/-- A divisor larger than the entire small-prime part contains a prime above the cutoff. -/
+theorem exists_prime_dvd_of_smallPrimePart_lt {Y d n : ℕ} (hdn : d ∣ n) (hn : 0 < n)
+    (hd : smallPrimePart Y n < d) : ∃ p : ℕ, p.Prime ∧ p ∣ d ∧ Y < p := by
+  by_contra! h
+  have hdvd := smallPrimePart_dvd_of_dvd (Y := Y) hdn hn
+  rw [smallPrimePart_eq_self (Nat.pos_of_dvd_of_pos hdn hn) h] at hdvd
+  exact hd.not_ge (Nat.le_of_dvd (smallPrimePart_pos Y n) hdvd)
+
+private theorem log_smallPrimePart (Y n : ℕ) :
+    Real.log (smallPrimePart Y n) =
+      ∑ p ∈ Y.primesLE, (n.factorization p : ℝ) * Real.log p := by
+  simp only [smallPrimePart, Nat.cast_prod, Nat.cast_pow]
+  rw [Real.log_prod (fun p hp =>
+    pow_ne_zero _ (Nat.cast_ne_zero.mpr (Nat.prime_of_mem_primesLE hp).ne_zero))]
+  simp only [Real.log_pow]
 
 /-- The multiples of primes up to `Y` already contribute their logarithms to `log (Y!)`. -/
 private theorem sum_log_div_prime_pred_le {Y : ℕ} (hY : 0 < Y) :
@@ -51,29 +98,19 @@ private theorem sum_log_div_prime_pred_le {Y : ℕ} (hY : 0 < Y) :
         mul_le_mul_of_nonneg_left (Real.log_le_log (by positivity) hpow) (by norm_num : (0 : ℝ) ≤ 4)
     _ = _ := by ring
 
-/-- In a set of distinct smooth inputs up to `X`, the total exponent of each prime
-is bounded by its exponent in `X!`. -/
-private theorem sum_log_smooth_le {X Y : ℕ} {S : Finset ℕ} (hY : 0 < Y)
-    (hS : S ⊆ Nat.smoothNumbersUpTo X (Y + 1)) :
-    ∑ n ∈ S, Real.log n ≤ 4 * X * Real.log Y := by
-  have hI : S ⊆ Ico 1 (X + 1) := by
-    intro n hn
-    obtain ⟨hnX, hsmooth⟩ := Nat.mem_smoothNumbersUpTo.mp (hS hn)
-    exact mem_Ico.mpr ⟨Nat.pos_of_ne_zero (Nat.ne_zero_of_mem_smoothNumbers hsmooth),
-      Nat.lt_succ_of_le hnX⟩
+/-- The exponent of each prime among distinct inputs in `(0, X]` is at most its
+exponent in `X!`. Only primes up to `Y` contribute to the small-prime part. -/
+private theorem sum_log_smallPrimePart_le_of_subset {X Y : ℕ} {S : Finset ℕ}
+    (hY : 0 < Y) (hS : S ⊆ Ioc 0 X) :
+    ∑ n ∈ S, Real.log (smallPrimePart Y n) ≤ 4 * X * Real.log Y := by
   have hval (p : ℕ) : ∑ n ∈ S, n.factorization p ≤ X.factorial.factorization p := by
     rw [← prod_Ico_id_eq_factorial,
       Nat.factorization_prod_apply (fun _ hn => Nat.ne_zero_of_lt (mem_Ico.mp hn).1)]
-    exact sum_le_sum_of_subset hI
+    rw [← Ico_add_one_add_one_eq_Ioc 0 X] at hS
+    exact sum_le_sum_of_subset hS
   calc
     _ = ∑ n ∈ S, ∑ p ∈ Y.primesLE, (n.factorization p : ℝ) * Real.log p := by
-      apply sum_congr rfl
-      intro n hn
-      rw [Real.log_nat_eq_sum_factorization]
-      apply Finsupp.sum_of_support_subset
-      · simpa only [Nat.support_factorization, Nat.primesLE] using
-          Nat.primeFactors_subset_of_mem_smoothNumbers (Nat.mem_smoothNumbersUpTo.mp (hS hn)).2
-      · simp
+      simp only [log_smallPrimePart]
     _ = ∑ p ∈ Y.primesLE, (↑(∑ n ∈ S, n.factorization p) : ℝ) * Real.log p := by
       rw [sum_comm]
       simp only [Nat.cast_sum, sum_mul]
@@ -92,6 +129,39 @@ private theorem sum_log_smooth_le {X Y : ℕ} {S : Finset ℕ} (hY : 0 < Y)
       rw [← mul_sum]
       exact mul_le_mul_of_nonneg_left (sum_log_div_prime_pred_le hY) (Nat.cast_nonneg X)
     _ = _ := by ring
+
+/-- The logarithmic first moment of the small-prime part over all positive inputs up to `X`. -/
+theorem sum_log_smallPrimePart_le (X : ℕ) {Y : ℕ} (hY : 0 < Y) :
+    ∑ n ∈ Ioc 0 X, Real.log (smallPrimePart Y n) ≤ 4 * X * Real.log Y :=
+  sum_log_smallPrimePart_le_of_subset hY Subset.rfl
+
+/-- Count inputs for which the logarithm of the small-prime part strictly exceeds `T`. -/
+theorem card_filter_log_smallPrimePart_gt_le (X : ℕ) {Y : ℕ} {T : ℝ}
+    (hY : 0 < Y) (hT : 0 < T) :
+    (((Ioc 0 X).filter fun n => T < Real.log (smallPrimePart Y n)).card : ℝ) ≤
+      4 * X * Real.log Y / T := by
+  let S := (Ioc 0 X).filter fun n => T < Real.log (smallPrimePart Y n)
+  apply (le_div_iff₀ hT).2
+  calc
+    (S.card : ℝ) * T ≤ ∑ n ∈ S, Real.log (smallPrimePart Y n) := by
+      rw [← nsmul_eq_mul]
+      exact card_nsmul_le_sum _ _ _ fun n hn => (mem_filter.mp hn).2.le
+    _ ≤ _ := sum_log_smallPrimePart_le_of_subset hY (filter_subset _ _)
+
+private theorem sum_log_smooth_le {X Y : ℕ} {S : Finset ℕ} (hY : 0 < Y)
+    (hS : S ⊆ Nat.smoothNumbersUpTo X (Y + 1)) :
+    ∑ n ∈ S, Real.log n ≤ 4 * X * Real.log Y := by
+  have hmem n (hn : n ∈ S) := Nat.mem_smoothNumbersUpTo.mp (hS hn)
+  have hpos n (hn : n ∈ S) : 0 < n :=
+    Nat.pos_of_ne_zero (Nat.ne_zero_of_mem_smoothNumbers (hmem n hn).2)
+  calc
+    _ = ∑ n ∈ S, Real.log (smallPrimePart Y n) := by
+      apply sum_congr rfl
+      intro n hn
+      have hs := Nat.mem_smoothNumbers'.mp (hmem n hn).2
+      rw [smallPrimePart_eq_self (hpos n hn) (fun p hp hdvd => Nat.le_of_lt_succ (hs p hp hdvd))]
+    _ ≤ _ := sum_log_smallPrimePart_le_of_subset hY fun n hn =>
+      mem_Ioc.mpr ⟨hpos n hn, (hmem n hn).1⟩
 
 /-- Count positive integers at most `X` whose prime divisors are all at most `Y`. -/
 theorem card_smoothNumbersUpTo_le_sqrt_add_log {X Y : ℕ} (hY : 2 ≤ Y) (hYX : Y ≤ X) :
