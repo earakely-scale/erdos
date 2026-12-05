@@ -59,8 +59,9 @@ compact witness format (briefs A3b-0 … A3b-4 of `PLAN.md`). -/
 theorem grid_lower : ∃ P : Allocation, GridLower P := by
   sorry
 
-/- **A3a + A3c** is proved: `seed_lower_of_grid : GridLower P → SeedLower P` in
-`Erdos530Gap75/SeedLower.lean` (the grid inequality at every rounding shift, averaged). -/
+/- **A3a + A3c** follows from `seed_lower_of_grid : GridLower P → SeedLower P` in
+`Erdos530Gap75/SeedLower.lean`. The grid inequality holds at almost every rounding shift,
+and `integral_pos_off_point` handles the possible exception when averaging. -/
 
 /- **A4** is proved: `cover_of_inputs` in `Erdos530Gap75/Cover.lean` (the outsider bound
 `|U ∖ S| < (s + ε)τm` from (3) against (2), then `Erdos530Gap103.cover_of_outsider_bound`). -/

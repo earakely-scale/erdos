@@ -366,10 +366,23 @@ theorem iso_gridIso_mem {t r v : ℝ} (neg : Bool) (hgt : isoR neg r t ∈ Set.I
           Int.lt_floor_add_one (-v - 16 * r)]
       omega
 
+/-- For the reflection `y ↦ -y + 1/32` at `t = 1/32`, the shift `1/2` sends the
+rounded outsider to node `-1`, just outside the host. -/
+theorem gridIso_exceptional_shift :
+    Erdos530Gap103.iso (gridIso true (1 / 32) (1 / 2)) ⌊16 * (1 / 32 : ℝ) + 1 / 2⌋ = -1 := by
+  norm_num [gridIso, Erdos530Gap103.iso]
+
+/-- For the same reflection at `t = 1/32`, the shift `1/4` sends the rounded outsider
+to the host's left endpoint, node `0`. -/
+theorem gridIso_regular_shift :
+    Erdos530Gap103.iso (gridIso true (1 / 32) (1 / 4)) ⌊16 * (1 / 32 : ℝ) + 1 / 4⌋ = 0 := by
+  norm_num [gridIso, Erdos530Gap103.iso]
+
 /- ## The seed lower bound -/
 
-/-- **Brief A3ac.** §2–§3 of the note: the reverse strict inequality of (2) at every seed,
-centre and isometry, from the grid inequality at every rounding shift. -/
+/-- **Brief A3ac.** For every seed, centre and isometry, the reverse strict inequality
+of (2) in §2–§3 follows by averaging the grid inequality over almost every rounding shift
+using `integral_pos_off_point`. -/
 theorem seed_lower_of_grid {P : Allocation} (hgrid : GridLower P) : SeedLower P := by
   intro ι S y w hw hy hmass t ht neg r hgt
   -- the rounded functional at shift `v`
