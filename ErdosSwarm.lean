@@ -110,6 +110,7 @@ import ErdosSwarm.Erdos530SymbolAsymptotic
 import ErdosSwarm.Erdos530ClassCountExample
 import ErdosSwarm.Erdos530Scaffolding
 import ErdosSwarm.Erdos530BoxModel
+import ErdosSwarm.Erdos530DigitLevel
 import ErdosSwarm.Erdos530FullRows
 import ErdosSwarm.Erdos530RowResidues
 import ErdosSwarm.Erdos530PairFamily
