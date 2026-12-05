@@ -134,6 +134,7 @@ import ErdosSwarm.Erdos530RowResidues
 import ErdosSwarm.Erdos530PairFamily
 import ErdosSwarm.Erdos530RowPairs
 import ErdosSwarm.Erdos530PrimeField
+import ErdosSwarm.Erdos530ParabolaSlice
 import ErdosSwarm.Erdos530TripleSpan
 import ErdosSwarm.Erdos530Window
 import ErdosSwarm.Erdos530Lift

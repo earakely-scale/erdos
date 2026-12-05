@@ -142,12 +142,24 @@ $$
 $$
 Consequently $s(B)>(63/100)\sqrt N$. The chosen representatives all lie in $B$, and every estimate used the same lower bound on $n$ for every maximizing $t$. The Lean theorem `eventually_exists_sidon_subset_of_max_digitLevel_63_div_100` combines the prime-window projection, the parabola extraction and this squared comparison. The root-import example applies it to a level supplied by `exists_max_digitLevel`. [Lean Theorem 2](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean) · [Maximizing-level example](CheckPoissonDigitLevel.lean)
 
+### How many points a random parabola retains
+
+Fix the image $I\subseteq\mathbb F_p^2$. For any profile $f:\mathbb F_p\to\mathbb F_p$, choose a slope $m$ and intercept $b$ independently and uniformly. Let $H$ count the points of $I$ on $y=f(x)+mx+b$, and let $j_x$ count the points above $x$. Then
+$$
+\mathbb E H=\frac{|I|}{p},\qquad
+\operatorname{Var}(H)=\frac1{p^2}\sum_x j_x(p-j_x)\le\frac p4.
+$$
+At each $x$, the graph hits $I$ with probability $j_x/p$. At two distinct abscissas, specifying both heights determines exactly one slope and intercept. The hit indicators are therefore pairwise independent, so their variances add. Each contributes at most $1/4$. Lean proves both formulas over every finite field. [Lean proof](../../../../ErdosSwarm/Erdos530ParabolaSlice.lean)
+
+For $f(x)=x^2$ and odd $p$, the slope and intercept terms cancel when comparing two pair sums with equal first coordinate. The quadratic Sidon argument above applies to every choice of $(m,b)$. If $I$ is the image of a source set under a map preserving equal pair sums, Lean gives a Sidon subset of the source mapping bijectively onto this particular slice, of size exactly $H$. On the six-point ternary triangle, two parabolas retain one point, five retain two and two retain three, giving mean $2$ and variance $4/9$. The checker enumerates all $512$ plane subsets and $27$ profiles over $\mathbb F_3$. [Root-import calculations](CheckParabolaSlice.lean) · [Exact enumeration](check_parabola_slice.py)
+
 ## 4. Exact finite checks and scope
 
 From the repository root, run the exact checker, build and audit the Lean proofs, and check the examples for both theorems.
 
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_slice.py
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
@@ -155,6 +167,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTagge
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckProjectionConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaSlice.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonDigitLevel.lean
 ~~~
 
