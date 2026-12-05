@@ -116,6 +116,7 @@ import ErdosSwarm.Erdos530BoxSpan
 import ErdosSwarm.Erdos530LevelSpan
 import ErdosSwarm.Erdos530BoxOccupancy
 import ErdosSwarm.Erdos530DigitLevel
+import ErdosSwarm.Erdos530AugmentedDigitLevel
 import ErdosSwarm.Erdos530DigitEnergy
 import ErdosSwarm.Erdos530FullRows
 import ErdosSwarm.Erdos530IntegerModel

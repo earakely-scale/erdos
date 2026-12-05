@@ -5,6 +5,7 @@ import ErdosSwarm
 
 The examples check the endpoints for each cap and both exact margins.
 The dimension, level and source monoid can vary with the cardinality.
+The augmented-level examples allow arbitrary choices among tied maxima.
 -/
 
 namespace Erdos530BoxOccupancyCheck
@@ -52,5 +53,29 @@ example (α : ℕ → Type u) [∀ n, AddCommMonoid (α n)] (r : ℕ → ℕ) (t
   obtain ⟨n₀, h₀⟩ := exists_threshold_sidon_subset_of_eight_digit_level.{u}
   exact eventually_atTop.mpr ⟨n₀, fun n hn =>
     h₀ n hn (A n) (hcard n) (f n) (hinj n) (hdigit n) (hsums n) (hlevel n)⟩
+
+open ErdosSwarm.Erdos530DigitLevel
+
+example {r t : ℕ} (hmax : ∀ s, (digitLevel r s).card ≤ (digitLevel r t).card) :
+    ((augmentedDigitLevel r t).card : ℝ) / (digitLevel r t).card ∈
+      Set.Icc 1 (1 + 2 * (49 * (r : ℝ) + 1) / 2 ^ r) :=
+  card_ratio_augmentedDigitLevel_of_max hmax
+
+example (t : ℕ → ℕ) (hmax : ∀ᶠ r : ℕ in atTop,
+    ∀ s, (digitLevel r s).card ≤ (digitLevel r (t r)).card) :
+    ∀ᶠ r : ℕ in atTop, ∃ S ⊆ digitLevel r (t r), IsSidon (S : Set ℕ) ∧
+      (11 / 20 : ℝ) * Real.sqrt (augmentedDigitLevel r (t r)).card < S.card := by
+  filter_upwards [eventually_exists_sidon_subset_of_max_digitLevel, hmax] with r hr ht
+  exact hr (t r) ht
+
+-- Two tied one-digit levels have different augmented cardinalities.
+example : (∀ s, (digitLevel 1 s).card ≤ (digitLevel 1 4).card ∧
+      (digitLevel 1 s).card ≤ (digitLevel 1 25).card) ∧
+    (augmentedDigitLevel 1 4).card = 8 ∧ (augmentedDigitLevel 1 25).card = 9 := by
+  obtain ⟨t, ht, hmax, _⟩ := exists_max_digitLevel 1
+  have htable : ∀ j : Fin 50, (digitLevel 1 j).card ≤ 1 := by decide
+  have hone := htable ⟨t, by omega⟩
+  exact ⟨fun s => ⟨(hmax s).trans (hone.trans (by decide)), (hmax s).trans (hone.trans (by decide))⟩,
+    by decide⟩
 
 end Erdos530BoxOccupancyCheck

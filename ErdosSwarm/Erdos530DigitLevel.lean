@@ -73,6 +73,28 @@ theorem digit_sums_eq {r : ℕ} {a b c d : Fin r → ℕ}
     exact Nat.add_lt_add (Behrend.mem_box.mp hx i) (Behrend.mem_box.mp hy i)
   exact Behrend.map_injOn (hlt ha hb) (hlt hc hd) (by simpa only [map_add] using h)
 
+/-- The base-16 representatives of a restriction give an injective, sum-preserving
+integer digit map. Choosing the representatives on a sphere also keeps their squared norm. -/
+theorem digit_model_of_encoding {r : ℕ} {S : Finset ℕ} (digits : S → Fin r → ℕ)
+    (hbox : ∀ a, digits a ∈ Behrend.box r 8) (hencode : ∀ a, Behrend.map 16 (digits a) = a.val) :
+    Function.Injective (fun a i => (digits a i : ℤ)) ∧
+      (∀ a i, 0 ≤ (digits a i : ℤ) ∧ (digits a i : ℤ) ≤ 7) ∧
+      PreservesSums S (fun a i => (digits a i : ℤ)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro a b hab
+    apply Subtype.ext
+    rw [← hencode a, ← hencode b]
+    apply congrArg (Behrend.map 16)
+    funext i
+    exact Nat.cast_injective (R := ℤ) (congrFun hab i)
+  · intro a i
+    have := Behrend.mem_box.mp (hbox a) i
+    omega
+  · intro a b c d h
+    have hs := digit_sums_eq (hbox a) (hbox b) (hbox c) (hbox d) (by simpa only [hencode] using h)
+    funext i
+    simpa only [Pi.add_apply, Nat.cast_add] using congrArg (Nat.cast (R := ℤ)) (congrFun hs i)
+
 /-- Reducing each digit modulo `p` gives injective sum-preserving labels on any restriction. -/
 theorem classCount_of_subset_digitBox {r p : ℕ} [Fact p.Prime] (hp : 7 < p)
     {S : Finset ℕ} (hS : S ⊆ digitBox r) : classCount (ZMod p) S = S.card := by
@@ -80,25 +102,13 @@ theorem classCount_of_subset_digitBox {r p : ℕ} [Fact p.Prime] (hp : 7 < p)
   have repr (a : S) : ∃ x ∈ Behrend.box r 8, Behrend.map 16 x = a.val :=
     mem_image.mp (hS a.property)
   choose digits hbox hencode using repr
-  let f (a : S) : Fin r → ℤ := fun i => (digits a i : ℤ)
-  apply classCount_eq_card_of_int_box S f
-  · intro a b c d h
-    have hs := digit_sums_eq (hbox a) (hbox b) (hbox c) (hbox d) (by simpa only [hencode] using h)
-    funext i
-    simpa only [f, Pi.add_apply, Nat.cast_add] using
-      congrArg (Nat.cast (R := ℤ)) (congrFun hs i)
-  · intro a b hab
-    apply Subtype.ext
-    rw [← hencode a, ← hencode b]
-    apply congrArg (Behrend.map 16)
-    funext i
-    exact Nat.cast_injective (R := ℤ) (congrFun hab i)
-  · intro a b i
-    have ha := Behrend.mem_box.mp (hbox a) i
-    have hb := Behrend.mem_box.mp (hbox b) i
-    dsimp only [f]
-    rw [abs_lt]
-    omega
+  obtain ⟨hinj, hdigit, hsums⟩ := digit_model_of_encoding digits hbox hencode
+  apply classCount_eq_card_of_int_box S _ hsums hinj
+  intro a b i
+  rw [abs_lt]
+  have ha := hdigit a i
+  have hb := hdigit b i
+  omega
 
 theorem classCount_digitLevel (r t p : ℕ) [Fact p.Prime] (hp : 7 < p) :
     classCount (ZMod p) (digitLevel r t) = (digitLevel r t).card :=
