@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap75.Cover
 import ErdosSwarm.Erdos530Gap75.Data
+import ErdosSwarm.Erdos530Gap75.Parameters
 import ErdosSwarm.Erdos530Gap75.Energy
 import ErdosSwarm.Erdos530Gap78.Main78
 import ErdosSwarm.Erdos530Gap75.Share
@@ -72,10 +73,8 @@ theorem cover75 : Cover75 := by
 
 /- ## Stage 2: `74/75` for `N ≥ 2^720` -/
 
-/-- **B4′.** The pair tail at `m ≥ 2^360`: `Erdos530Gap78/Parameters.lean` with new
-numerals (`upper-smaller-k3/tail75_check.py`: worst vertex plus counts `−6.6·10⁻⁹·m`). -/
-theorem pair_tail_75 : PairTail75 := by
-  sorry
+/- **B4′**, the pair tail `pair_tail_75 : PairTail75` at `m ≥ 2^360`, is proved in
+`Erdos530Gap75/Parameters.lean`. -/
 
 /-- **B5′.** The assembly: `Erdos530Gap78/Assembly.lean` with the cover width `1 + Kτ`,
 `δ = 0.03596`, `M = ⌊N/(1 − δ − η)⌋` and `(31/32)² < (1 − δ − η)(74/75)²`. -/

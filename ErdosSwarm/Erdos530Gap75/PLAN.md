@@ -91,7 +91,7 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 | A3b | `grid_lower : ∃ P, GridLower P` | note §3, `allocations-32.json`, `check.py` | D0 | split A3b-0 … A3b-4 below, 7–10 in total |
 | A3ac | `seed_lower_of_grid : GridLower P → SeedLower P` | note §2 (4), §3 last ¶ | D0 | 3 |
 | A4 | `cover_of_inputs : Charging P → MissingEnergy → SeedLower P → Cover75` | note §1 (3), Theorem 1 | D0 (inputs are hypotheses) | **proved** in `Cover.lean` (imported from the root; removed from `Plan.lean`) |
-| B4′ | `pair_tail_75 : PairTail75` | note §4, `tail75_check.py` | D0 | 1–2 (copy of `Parameters.lean`, new cubic Taylor numerals) |
+| B4′ | `pair_tail_75 : PairTail75` | note §4, `tail75_check.py` | D0 | **proved** in `Parameters.lean` (imported from the root; no longer a `sorry` of `Plan.lean`) |
 | B5′ | `visible_gap_75_720_of_parts` | note §4 | D0 | 2 (copy of `Assembly.lean` l. 212–450; or first generalise it over `(K, δ, c)`) |
 | C | `three_pass_cover : … → Cover75At512` | upper-threshold §§1–4, 6; upper-threshold-k7 §1; note §4 | A-inputs as hypotheses | split C0 … C6 below, 15–25 in total |
 | C7 | `pair_tail_75_512 : PairTail75At512` | note §4, `tail75_check.py` | D0 | 1–2 |
