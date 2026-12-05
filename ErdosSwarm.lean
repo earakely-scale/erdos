@@ -133,6 +133,10 @@ import ErdosSwarm.Erdos530Gap428.GridConvolution
 import ErdosSwarm.Erdos530Gap75.SeedLower
 import ErdosSwarm.Erdos530Gap428.WindowEnergy
 import ErdosSwarm.Erdos530Gap75.Alloc32
+import ErdosSwarm.Erdos530Gap75.GridBridge
+import ErdosSwarm.Erdos530Gap75.GridSound
+import ErdosSwarm.Erdos530Gap75.GridSpec
+import ErdosSwarm.Erdos530Gap75.GridWitness
 import ErdosSwarm.Erdos530Gap75.Assembly
 import ErdosSwarm.Erdos530Gap75.Energy
 import ErdosSwarm.Erdos530Gap75.Cover

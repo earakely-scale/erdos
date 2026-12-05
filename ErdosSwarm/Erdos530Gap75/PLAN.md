@@ -178,8 +178,25 @@ stage 1. If no compact format is found, the fallback is to shard the 29 MB (abou
 * **A3b-2.** **Proved** in `GridCheck.lean` (`gridCheck75_spec`: a passing test gives `BlockOK75` for each block; kernel samples in `GridCheckSample.lean`, Python mirror `emit_lean.py --check`): `gridCheck75` (`ℕ`/`ℤ` only) for the A3b-0 format, in the style of
   `Erdos530Gap78/GridCheck.lean` (packed evaluation, `Nat.rec` loops, no `match` on numerals
   in the inner loop). 2 turns.
-* **A3b-3.** The bridge: `gridCheck75 … = true` gives `GridLower alloc32` on the covered
-  `(i, l)`; the algebra is the seven-box inequality above. 2–3 turns.
+* **A3b-3.** The bridge. **Proved up to the checker's specification**:
+  `gridLower_alloc32_of_cert` in `GridBridge.lean` gives `GridLower alloc32` from
+  `PlacementCert l i` for every `0 ≤ i ≤ l ≤ 512`. `PlacementCert` lists the comparisons of
+  `verify.py` for one placement, all between natural numbers (`gridK`, `conv`,
+  `alloc32ShareNum`); the seven-box inequality, the rounding and the reflection of the
+  numbering are in `GridWitness.lean`. `check_spec.py` in the certificate's directory replays
+  `row.json` against exactly these comparisons. `GridSpec.lean` carries this down to one
+  block on natural indices: `numberedLower_of_block` gives `NumberedLower alloc32 l i` on a
+  whole rectangle `(a, b, c, d)` of a table row from the witness quantities `xN`, `penN`
+  (direct sums over `range 513`), lower bounds `Y s` for the positive parts, bounds `m s` for
+  the share numerators meeting `ShareOK` (interval bounds on the row's two profiles, as in
+  `own_minimum`/`coefficient_bounds`), and the final test. `check_block_hyps.py` replays the
+  interval bounds on all 7,348 blocks. **The checker is sound** (`GridSound.lean`):
+  `numberedLower_of_gridCheck75` gives `NumberedLower alloc32 l i` at every placement of every
+  block listed in a successful `gridCheck75 r last PL PR ws blocks`, for a table row with
+  `RowShape row r last` whose profiles are the packed digits `prof75 PL/PR (last + 1)`
+  (`shareOK_coefS75`: the range minima `own75` and maxima `partner75` meet `ShareOK`). What
+  remains for A3b-4: the shards, the profile digits, coverage of all `0 ≤ i ≤ l ≤ 512`, and
+  `gridLower_of_numbered_nat` (`NumberedLower alloc32 l i` for all `i ≤ l ≤ 512` gives `GridLower alloc32`).
 * **A3b-4.** The data shards (`decide +kernel`), the coverage lemma and `grid_lower`. 1 turn.
 
 ### Stage 3 (`2^512`): the three-pass cover
