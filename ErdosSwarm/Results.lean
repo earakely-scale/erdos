@@ -6,6 +6,7 @@ import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos955AliquotResidues
+import ErdosSwarm.Erdos955AliquotTwoSquares
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
@@ -71,6 +72,10 @@ theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :
 /-- Pollack's prime-target case of the aliquot-sum conjecture. -/
 theorem erdos_955_variants_pollack_primes : type_of% @Erdos955.erdos_955.variants.pollack_primes :=
   ErdosSwarm.Erdos955.hasDensity_zero_prime_aliquot
+
+/-- Troupe's sum-of-two-squares case of the aliquot-sum conjecture. -/
+theorem erdos_955_variants_troupe_sum_of_two_squares : type_of% @Erdos955.erdos_955.variants.troupe_sum_of_two_squares :=
+  ErdosSwarm.Erdos955.hasDensity_zero_aliquot_sum_two_squares
 
 theorem erdos_859_variants_positive_density : type_of% @Erdos859.erdos_859.variants.positive_density :=
   ErdosSwarm.Erdos859.positive_density

@@ -129,6 +129,16 @@ private theorem partialDensity_mono_nat {A B : Set ℕ} (h : A ⊆ B) (N : ℕ) 
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (Set.ncard_le_ncard
     (Set.inter_subset_inter_left _ h) ((Set.finite_Iio N).inter_of_right _))) (Nat.cast_nonneg N)
 
+/-- A set contained in supersets of arbitrarily small natural density has density zero. -/
+theorem hasDensity_zero_of_arbitrarily_small_supersets {A : Set ℕ}
+    (h : ∀ ε > 0, ∃ (B : Set ℕ) (d : ℝ), A ⊆ B ∧ B.HasDensity d ∧ d < ε) :
+    A.HasDensity 0 := by
+  apply tendsto_order.2
+  refine ⟨fun a ha => .of_forall fun N => ha.trans_le (by positivity), ?_⟩
+  intro ε hε
+  obtain ⟨B, d, hsub, hden, hd⟩ := h ε hε
+  exact (hden.eventually_lt_const hd).mono fun N hN => (partialDensity_mono_nat hsub N).trans_lt hN
+
 section
 
 variable {P : Set ℕ} (hP : ∀ p ∈ P, Nat.Prime p)
@@ -153,13 +163,10 @@ theorem exists_finset_no_prime_divides_once_density_lt (Y : ℕ) {ε : ℝ} (hε
 a prime divisor from `P` with exponent one. -/
 theorem hasDensity_zero_no_prime_divides_once :
     {n : ℕ | ∀ p ∈ P, p ∣ n → p ^ 2 ∣ n}.HasDensity 0 := by
-  apply tendsto_order.2
-  refine ⟨fun a ha => .of_forall fun N => ha.trans_le (by positivity), ?_⟩
+  apply hasDensity_zero_of_arbitrarily_small_supersets
   intro ε hε
   obtain ⟨S, hS, d, hd, hden⟩ := exists_finset_no_prime_divides_once_density_lt hP htail 0 hε
-  have hsub : {n : ℕ | ∀ p ∈ P, p ∣ n → p ^ 2 ∣ n} ⊆
-      {n : ℕ | ∀ p ∈ S, p ∣ n → p ^ 2 ∣ n} := fun _ hn p hp => hn p (hS p hp).1
-  exact (hden.eventually_lt_const hd).mono fun N hN => (partialDensity_mono_nat hsub N).trans_lt hN
+  exact ⟨_, d, fun _ hn p hp => hn p (hS p hp).1, hden, hd⟩
 
 end
 
