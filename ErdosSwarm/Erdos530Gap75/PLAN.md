@@ -86,7 +86,7 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 |---|---|---|---|---|
 | D0 | move the definitions (`K` … `isoShift`, `Allocation`, `delta`, `eta`) to `Erdos530Gap75/Data.lean`, imported from the root | — | — | 1, starter |
 | A1a | `share_add_share` | note §2 (5) | D0 | proved in [Share.lean](Share.lean) |
-| A1b | `charging : Charging P` | note §1 property 1, §2 (4) and last ¶ | A1a | 3–4 |
+| A1b | `charging : Charging P` | note §1 property 1, §2 (4) and last ¶ | A1a | **proved** in `Charging.lean` (imported from the root; removed from `Plan.lean`) |
 | A2 | `missing_energy : MissingEnergy` | note §1, display before (3) | D0 | 1, starter (`missing_energy_of_kernel` + the right-endpoint sum of eight tents, as `Energy.lean`) |
 | A3b | `grid_lower : ∃ P, GridLower P` | note §3, `allocations-32.json`, `check.py` | D0 | split A3b-0 … A3b-4 below, 7–10 in total |
 | A3ac | `seed_lower_of_grid : GridLower P → SeedLower P` | note §2 (4), §3 last ¶ | D0 | **proved** in `SeedLower.lean` (imported from the root; removed from `Plan.lean`) |
@@ -243,7 +243,11 @@ proved in a new file of `ErdosSwarm/Erdos530Gap75/` imported from `ErdosSwarm.le
 6. **A1b** `charging` after A1a; **A3ac** `seed_lower_of_grid` after D0. A3ac is **proved**
    in `SeedLower.lean` (imported from the root; removed from `Plan.lean`). Its shift-average
    lemmas `integral_floor_sub`, `integral_gridWeight_floor` (the rounded kernel weight has
-   mean `W(y − y')`) and `intervalIntegrable_roundedScore` are there for A1b.
+   mean `W(y − y')`) and `intervalIntegrable_roundedScore` are used by A1b. A1b is **proved**
+   in `Charging.lean` (imported from the root; removed from `Plan.lean`): `score_le_kernel`
+   for a single incidence, `roundedScore_add_partner` (the coupled shifts, pointwise off at
+   most three shifts) and `score_add_score` for a double, `eq_isoInv_of_fix` for
+   `g_z = g_x⁻¹`.
 7. **A3b-1 … A3b-4** after A3b-0 is accepted.
 8. **Main75.lean**: `cover75`, `visible_gap_75_720` exported (the milestone), after 2–7.
 9. **C0**, then **C1 … C6**, **C7**, **C8**, then `visible_gap_75` exported.

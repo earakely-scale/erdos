@@ -140,6 +140,7 @@ import ErdosSwarm.Erdos530Gap75.Share
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined
+import ErdosSwarm.Erdos530Gap75.Charging
 import ErdosSwarm.Erdos530Gap78.SignedCount
 import ErdosSwarm.Erdos530Gap78.Selection
 import ErdosSwarm.Erdos530Gap78.WindowMargin

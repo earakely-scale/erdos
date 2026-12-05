@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos530Gap75.Assembly
+import ErdosSwarm.Erdos530Gap75.Charging
 import ErdosSwarm.Erdos530Gap75.Cover
 import ErdosSwarm.Erdos530Gap75.Data
 import ErdosSwarm.Erdos530Gap75.Parameters
@@ -45,11 +46,10 @@ set_option exponentiation.threshold 1024
 
 /- A1a, `share_add_share`, is proved in `Share.lean`. -/
 
-/-- **A1b.** The charging lemma (§1 property 1, §2 last paragraph): the coupled shifts
-`v' = {σv − 16r}` give the two occurrences of a distance the same rounded weight, their
-shares add to one by `share_add_share`, and `E w_{r_v(y) − r_v(t)} = W(y − t)`. -/
-theorem charging (P : Allocation) : Charging P := by
-  sorry
+/- **A1b** is proved: `charging (P : Allocation) : Charging P` in
+`Erdos530Gap75/Charging.lean` (the coupled shifts `v' = {σv − 16r}` give the two occurrences
+of a distance the same rounded weight, their shares add to one by `share_add_share`, and
+`E w_{r_v(y) − r_v(t)} = W(y − t)`). -/
 
 /- **A2** is proved by `missing_energy` in `Erdos530Gap75/Energy.lean`. -/
 
