@@ -143,6 +143,7 @@ import ErdosSwarm.Erdos530ParabolaSlice
 import ErdosSwarm.Erdos530SidonTranslate
 import ErdosSwarm.Erdos530TemplateConcentration
 import ErdosSwarm.Erdos530SquareStrip
+import ErdosSwarm.Erdos530ParabolaUnion
 import ErdosSwarm.Erdos530TripleSpan
 import ErdosSwarm.Erdos530Window
 import ErdosSwarm.Erdos530Lift

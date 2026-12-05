@@ -92,17 +92,31 @@ $$
 $$
 Applying this to $f=g\overline\phi$ bounds the supremum of the absolute correlations over all such phases by the same random norm.
 
+## Exact vacancies and full translates in a union of parabolas
+
+Let $F$ be a field of order $Q$. Choose a function $b:F\to F$ and put $I_b=\bigcup_m G(m,b(m))$, where $G(m,c)$ is the graph of $x\mapsto x^2+mx+c$. For a prescribed mask $B\subseteq F^2$, its forbidden intercepts at slope $m$ are $V_m(B)=\{y-x^2-mx:(x,y)\in B\}$. Each $b(m)$ can be chosen independently from the complement of $V_m(B)$, so
+$$
+\#\{b:I_b\cap B=\varnothing\}=\prod_{m\in F}(Q-|V_m(B)|).
+$$
+Also, $G(m,c)\subseteq I_b$ exactly when $c=b(m)$. For $c\ne b(m)$ the selected graph at slope $m$ is disjoint from $G(m,c)$, and each other slope covers just one of its $Q$ abscissas. These two identities hold for every common profile $f(x)$ in place of $x^2$. [Lean proof](../../../../ErdosSwarm/Erdos530ParabolaUnion.lean)
+
+Write $T_d=G(0,d)$. At $z=(a,h)$, expansion gives $z+T_d=G(-2a,a^2+h+d)$. For each $a$ and allowed offset $d\in D$, exactly one height $h=b(-2a)-a^2-d$ retains the whole graph. Distinct offsets give distinct heights, so precisely $Q|D|$ of the $Q^2$ common shifts have a full member. This count holds in every characteristic. In odd characteristic each translated template is Sidon, as in the parabolic extraction of the October report. The sets $I_b$ here are specified by their intercept functions. The adaptive-list question for uniform linear images of a fixed digit sample remains open. [Graph slices](../../../../ErdosSwarm/Erdos530ParabolaSlice.lean) · [Vertical templates](../../../../ErdosSwarm/Erdos530SquareStrip.lean) · [October report, Proposition 7.2](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L763-L794)
+
+Lean checks both counts and the individual shift criterion. Over $\mathbb F_3$, direct enumeration of the 27 intercept functions gives 8 misses for $\{(0,0)\}$, 2 for $\{(0,0),(1,1)\}$, and 1 for $\{(0,0),(0,1)\}$. The checker tests every mask and intercept function in fields of orders 2, 3 and 4. At order 5 it tests 383 masks and all 3,125 intercept functions. It checks all offset sets by translating the parabola points directly in each field. [Root-import examples](CheckParabolaUnion.lean) · [Exact enumeration](check_parabola_union.py)
+
 ## Exact finite checks
 
 Run from the repository root.
 
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_local_patterns.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_union.py
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckAffineMask.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaUnion.lean
 ~~~
 
-The checker uses integers and rational numbers. In $\mathbb F_3^2$ take the six points with nonnegative representatives $x+y\le2$. It enumerates all 81 matrices and all nine translations per matrix. The zero matrix gives a one-cell image, the 32 rank-one matrices give three cells each, and the 48 invertible matrices give six each. For two four-cell targets it gives the following probabilities that the indicated source shape lands entirely in the target.
+The local-pattern checker uses integers and rational numbers. In $\mathbb F_3^2$ take the six points with nonnegative representatives $x+y\le2$. It enumerates all 81 matrices and all nine translations per matrix. The zero matrix gives a one-cell image, the 32 rank-one matrices give three cells each, and the 48 invertible matrices give six each. For two four-cell targets it gives the following probabilities that the indicated source shape lands entirely in the target.
 
 | Target | Collinear triple | Affinely independent triple | Unit parallelogram |
 | --- | ---: | ---: | ---: |
