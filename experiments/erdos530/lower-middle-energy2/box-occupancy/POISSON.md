@@ -82,6 +82,18 @@ Lean checks the finite Bonferroni step in (4). For any map $f$ on a finite set $
 
 For the uniform limit, the Lean proof bounds the absolute value of each exponential series term by $b^j/j!$ on $[0,b]$. This summable majorant gives even and odd truncations whose errors are each less than $\varepsilon/2$ on the whole interval. With those orders fixed, (3) gives a single $R$ such that for $r\ge R$ each alternating sum of collision means differs from its polynomial by less than $\varepsilon/2$. Applying both sides of (4) yields the claimed error. The root-import examples also realize $n=p^2$ in arbitrarily large dimensions using Bertrand’s postulate, giving mean occupied fraction tending to $1-e^{-1}$. [Lean uniform estimate and sequence limit](../../../../ErdosSwarm/Erdos530PoissonOccupancy.lean) · [Root-import examples](CheckPoissonOccupancy.lean)
 
+### Affine images in a prescribed target set
+
+Let $W$ have $q$ elements and fix $B\subseteq W$ of density $s=|B|/q$. Choose a uniform linear map $L$ and an independent uniform $z\in W$, and put $A(x)=Lx+z$. For a nonempty source set $T$ of affine rank $d$, a linear map constant on $T$ has exactly one shift that sends all of $T$ to zero. The rank count in (2) therefore gives probability $q^{-(d+1)}$ for this zero assignment. Each realizable assignment has the same number of affine maps as the zero assignment, by translation in the group of maps. If $|T|=d+1$, counting all maps shows that all $q^{|T|}$ assignments occur. Consequently $\Pr[A(T)\subseteq B]=s^{|T|}$ for an affinely independent $T$. In general, asking the $d+1$ members of an affine basis to land in $B$ gives the upper bound $s^{d+1}$. For a singleton $B$ this bound is exact at every rank. [Lean proof](../../../../ErdosSwarm/Erdos530AffineMask.lean) · [Root-import checks](CheckAffineMask.lean)
+
+For $X$ of size $n$, let $H$ count its source points sent to $B$, including multiplicities at each cell. Each $j$-subset of $X$ contributes once to $\binom Hj$ if all its points land in $B$. The full-rank terms agree with the independent prediction. For every lower rank $d$, both the true containment probability and the prediction $s^j$ lie in $[0,s^{d+1}]$. This gives the Lean-checked bound for every $j\ge1$,
+$$
+\left|\mathbb E\binom Hj-\binom nj s^j\right|
+\le\sum_{d<j-1}B_{j,d}\,s^{d+1}.
+$$
+
+The two signs already occur for four-cell targets in $\mathbb F_3^2$. For the source $\{(0,0),(1,0),(2,0)\}$, the images are $z,z+u,z+2u$, where $u,z$ are independent uniform plane points. With $B=\{0,1\}^2$, only $u=0$ works, giving probability $4/81$. With $B=\{(0,0),(1,0),(2,0),(0,1)\}$, six more choices of $(u,z)$ traverse the horizontal line, giving $10/81$. An independent source triple has probability $64/729$ for either target. The exact checker enumerates every affine map, every source subset and every target subset for source planes over $\mathbb F_2$ and $\mathbb F_3$ and target dimensions zero through two. [Exact enumeration](check_affine_mask.py)
+
 ### A second moment from one extra coordinate
 
 For finite samples $A,B$ in an $F$-vector space $V$, take a uniform linear map $L$ into a finite $F$-vector space $W$ of size $q$. Write $J_A=|L(A)|$ and $J_B=|L(B)|$, using the same $L$ for both. Form $T=(\{0\}\times A)\cup(\{1\}\times B)$ in $F\times V$. For a uniform linear map on this larger space the exact mean is
@@ -280,6 +292,7 @@ From the repository root, run the exact checker, build and audit the Lean proofs
 
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_affine_mask.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_slice.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_sidon_translate.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_kernel_variance.py
@@ -290,6 +303,7 @@ python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parab
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckAffineMask.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTaggedProjection.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckProjectionConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean

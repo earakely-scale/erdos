@@ -110,6 +110,7 @@ import ErdosSwarm.Erdos530KernelDifferences
 import ErdosSwarm.Erdos530KernelVariance
 import ErdosSwarm.Erdos530ProjectionMoments
 import ErdosSwarm.Erdos530RankMoments
+import ErdosSwarm.Erdos530AffineMask
 import ErdosSwarm.Erdos530SymbolSpace
 import ErdosSwarm.Erdos530SymbolAsymptotic
 import ErdosSwarm.Erdos530ClassCountExample
