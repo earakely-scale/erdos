@@ -105,6 +105,30 @@ The exact fraction $|D|/p$ counts **full containment**. For $0<\tau<1-\alpha$ it
 
 The construction concerns finite plane sets. For a fixed eligible digit sample $X\subseteq\{0,\ldots,7\}^r$ and a uniform linear projection $L$, the shared-shift question for a list of order $p$ chosen after observing $L(X)$ remains open. [Projection and shared-shift question](POISSON.md#simultaneous-concentration-for-a-list-of-translated-sidon-templates)
 
+## Exact intersection law for one candidate graph
+
+Let $F$ be any finite field of order $q$. Replace $x^2$ by an arbitrary common profile $f(x)$ and fix a candidate graph $G_f(m,c)$. Write $H_b$ for the set of its abscissas covered by the union. The graph meets the union in $|H_b|$ points. When $b(m)=c$, all $q$ points are covered. There are $q^{q-1}$ such intercept functions.
+
+When $b(m)\ne c$, the graph at each other slope $n$ crosses the candidate at $x_n=(b(n)-c)/(m-n)$. Conversely, assigning $x_n$ determines $b(n)=c+(m-n)x_n$. Thus $H_b=\{x_n:n\ne m\}$, and the list of crossings runs over all $q^{q-1}$ ordered lists for each of the $q-1$ choices of $b(m)$. In particular, for every $S\subseteq F$,
+$$
+\#\{b:b(m)\ne c,\ H_b\subseteq S\}=(q-1)|S|^{q-1},\qquad
+\#\{b:b(m)\ne c,\ H_b=S\}=(q-1)\sum_{T\subseteq S}(-1)^{|T|}|S\setminus T|^{q-1}.
+$$
+The second formula excludes every list missing a site of $S$ by inclusion–exclusion. For $0\le k<q$, summing over the $\binom qk$ possible covered sets gives the unconditional count
+$$
+\#\{b:|H_b|=k\}=\binom qk(q-1)\sum_{j=0}^k(-1)^j\binom kj(k-j)^{q-1}.
+$$
+At $k=q$ only the selected graphs contribute. Lean proves the bijection, both set counts and the unconditional distribution for arbitrary $f$, including characteristic two. [Finite intersection theorems](../../../../ErdosSwarm/Erdos530ParabolaCrossings.lean)
+
+For a fixed candidate graph, the rows below count intercept functions by the number of covered points. Direct enumeration used every common profile in fields of orders $2$, $3$ and $4$, and the zero and quadratic profiles over $\mathbb F_5$. In each case the checker tested every intercept function, candidate graph and abscissa mask. [Exact checker](check_parabola_crossings.py) · [Root-import fixture](CheckParabolaCrossings.lean)
+
+| Field | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| $\mathbb F_2$ | 0 | 2 | 2 | | | |
+| $\mathbb F_3$ | 0 | 6 | 12 | 9 | | |
+| $\mathbb F_4$ | 0 | 12 | 108 | 72 | 64 | |
+| $\mathbb F_5$ | 0 | 20 | 560 | 1,440 | 480 | 625 |
+
 ## Verification
 
 The asymptotic estimates and the simultaneous deterministic choice above are proved on paper. The avoidance product, the full-graph equivalence, the shift criterion and the $p|D|$ count are Lean-checked in companion task `t-24227defc8` as `card_disjoint_graphUnion`, `graphSlice_subset_graphUnion_iff`, `vadd_verticalParabola_subset_iff` and `card_full_shifts`. [Finite union identities](../../../../ErdosSwarm/Erdos530ParabolaUnion.lean)
@@ -113,7 +137,9 @@ Run these commands from the repository root.
 
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_patterns.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_crossings.py
 ./scripts/check.sh
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaCrossings.lean
 ~~~
 
 The checker enumerates every one of the $27$ intercept functions on $\mathbb F_3$. It verifies (1) and the exact avoidance product on all $512$ masks, and compares inclusion–exclusion with direct membership on all $3^9=19{,}683$ empty, occupied or unspecified labellings. For $E=\{(0,0)\}$ and $O=\{(1,0),(0,1)\}$ it counts the following numbers of shifts among the nine possible. [Exact checker](check_parabola_patterns.py)
