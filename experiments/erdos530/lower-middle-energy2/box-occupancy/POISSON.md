@@ -116,6 +116,8 @@ Both are positive, giving $F_6(x)>127/200=63/100+1/200$ on the full closed inter
 
 Lean proves the strict $127/200$ inequality on this entire interval. In the variable $y=1/x$, the polynomial $G(y)=P_6(y^2)-(127/200)y$ has second derivative $2((1-2y^2)E_4(y^2)-y^{10}/120)$. The sum of squares above gives concavity for $y\ge1$, so positivity at $16/15$ and $20/17$ gives $G(y)>0$ throughout the reciprocal interval. The root-import examples check the two endpoint margins in the table, the prime-window slack, and the squared augmentation margin below. [Lean interval theorem](../../../../ErdosSwarm/Erdos530BonferroniInterval.lean) · [Exact Lean examples](CheckBonferroniInterval.lean)
 
+Lean also proves the image bound used in (5). For all sufficiently large $r$, every sample with $8^r\le(49r+1)n$ and every prime in the closed window satisfy $\mathbb E J>(253/400)p\sqrt n$. The sixth-order sum of normalized collision means differs from $P_6(\rho)$ by less than $1/400$, and the even Bonferroni inequality bounds that sum by $\mathbb E J/p^2$. Since $x\le15/16$, scaling this error by $x$ costs at most $1/400$. At least one plane map therefore has more than $(253/400)p\sqrt n$ occupied cells. The root-import example supplies such a prime and map for every sufficiently large full box. [Lean prime-window bound](../../../../ErdosSwarm/Erdos530PrimeWindowOccupancy.lean) · [Root-import examples](CheckPrimeWindowOccupancy.lean)
+
 The two progressions meet exactly at $0$ and $H$, so together they add at most $2H$ points to $B$. The accepted `card_ratio_augmentedDigitLevel_of_max` (task `t-02aeb34582`) gives
 $$
  1\le N/n\le1+2(49r+1)2^{-r}.
@@ -138,11 +140,14 @@ python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poiss
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
 ~~~
 
 Take the six points $(u,v)$ with nonnegative representatives $u+v\le2$ in $\mathbb F_3^2$. The checker applies every one of the 81 matrices to the points and tests each of the 63 nonempty subsets for equal images. A separate determinant computation gives the affine dimension of each subset and verifies its predicted number of collisions. Of the 20 triples, three are collinear. The totals at orders one through six are $486,135,44,15,6,1$. Direct image counts give one map occupying one cell, 32 occupying three and 48 occupying six. Their mean is $385/81$, also the alternating sum of the six totals divided by 81. The checker verifies both Bonferroni inequalities for each individual map. [Exact checker](check_poisson.py)
 
 The Lean example independently counts the 44 triple collisions over the 81 maps. Substituting their mean $44/81$ into (2), whose left side is $44/729$, gives three rank-one triples and seventeen rank-two triples. [Root-import examples](CheckRankMoments.lean)
+
+For a finite example inside the prime window, take the $8\times6\times3$ digit box over $\mathbb F_{11}$. It has $n=144$, so $p/\sqrt n=11/12$. Counting all $11^6$ plane maps gives mean image size $154295641/1771561$, above the threshold $8349/100$. The checker groups matrix rows up to nonzero scalar multiples, which preserve image size. Lean independently counts 100 image points for $(i,j,k)\mapsto(i+k,j+5k)$. [Exact mean calculation](check_poisson.py) · [Lean map and image count](CheckPrimeWindowOccupancy.lean)
 
 As an independent check on the closed interval, put $x=(1-t)(17/20)+t(15/16)$ for $0\le t\le1$. The checker expands $x^{11}(F_6(x)-127/200)$ in the basis $\binom{11}{k}t^k(1-t)^{11-k}$. These weights are nonnegative and sum to one. The least of the twelve rational coefficients is $39119601339481/368640000000000000>0$. The same run checks the prime-window slack and the squared margin after augmentation. [Exact interval calculation](check_poisson.py)
 

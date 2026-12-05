@@ -69,7 +69,8 @@ theorem eventually_bonferroniSum_close (h : ℕ) {b ε : ℝ} (hb : 0 < b) (hε 
     _ < ((h : ℝ) + 1) * δ := by linarith
     _ = ε := by dsimp [δ]; field_simp
 
-private theorem bonferroniSum_normalizedMoment {r p : ℕ} [Fact p.Prime]
+/-- Normalizing each collision moment divides the whole alternating sum by the plane size. -/
+theorem bonferroniSum_normalizedMoment {r p : ℕ} [Fact p.Prime]
     [maps : Fintype ((Fin r → ZMod p) →ₗ[ZMod p] ZMod p × ZMod p)]
     (X : Finset (Fin r → Fin 8)) (h : ℕ) :
     bonferroniSum h (normalizedMoment p X) =

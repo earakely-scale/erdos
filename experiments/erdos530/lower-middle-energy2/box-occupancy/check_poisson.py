@@ -61,6 +61,28 @@ def check_collisions():
     print(f"Collision totals {totals}, mean occupied cells {mean}")
 
 
+def check_prime_window_sample():
+    """Mean over all plane maps on the 8-by-6-by-3 digit sample over F_11."""
+    p = 11
+    points = list(product(range(8), range(6), range(3)))
+    assert len(points) == 12**2 and Fraction(17, 20) <= Fraction(p, 12) <= Fraction(15, 16)
+    # Scaling either output coordinate by a nonzero scalar preserves image size.
+    # Represent each nonzero row by its multiple with first nonzero entry one.
+    rows = [([0] * len(points), 1)]
+    for a, b, c in product(range(p), repeat=3):
+        if next((v for v in (a, b, c) if v), 0) == 1:
+            rows.append(([(a*x + b*y + c*z) % p for x, y, z in points], p - 1))
+    maps = sum(weight for _, weight in rows)**2
+    assert maps == p**6
+    total = sum(wx * wy * len(set(zip(xs, ys))) for xs, wx in rows for ys, wy in rows)
+    mean = Fraction(total, maps)
+    bound = Fraction(253, 400) * p * 12
+    witness = len({((x + z) % p, (y + 5*z) % p) for x, y, z in points})
+    assert bound == Fraction(8349, 100) < mean == Fraction(154295641, 1771561)
+    assert bound < witness == 100
+    print(f"F_11 digit sample: {maps} maps, mean {mean}, witness {witness}, threshold {bound}")
+
+
 def sixth_order_bound(x):
     return sum((-1)**(j + 1) * x**(1 - 2*j) / factorial(j) for j in range(1, 7))
 
@@ -103,3 +125,4 @@ def check_interval():
 if __name__ == "__main__":
     check_collisions()
     check_interval()
+    check_prime_window_sample()
