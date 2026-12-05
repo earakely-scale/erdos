@@ -186,6 +186,30 @@ $$
 $$
 Since $N/n\le257/256$ and $(1263/2000)^2-(63/100)^2(257/256)=21879/64000000>0$, this exceeds $(63/100)\sqrt N$. The integer representatives project bijectively onto the sampled slice after reading their base-16 digits. Thus the probability bound counts triples with a Sidon subset inside the level itself, with one dimension threshold for all tied maximizers. [Lean digit-level theorem](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean) · [Root-import examples](CheckParabolaConcentration.lean)
 
+### The maximum in the full integer preimage
+
+For a digit sample $X\subseteq\{0,\ldots,7\}^r$, write $n=|X|$, $e(x)=\sum_{i=0}^{r-1}16^i x_i\in\mathbb Z$ and $A=X\bmod p$. For each triple $(L,m,b)$, let $T$ be the graph $y=x^2+mx+b$, let $H=|L(A)\cap T|$, and form the full preimage $Q=\{e(x):x\in X,\ L(x\bmod p)\in T\}$. Let $M$ be the maximum of $|S|$ over every strict Sidon subset $S\subseteq Q$, with repeated summands included in the Sidon condition.
+
+**Finite comparison.** For every prime $p>14$ and every triple, with $D=((A-A)\setminus\{0\})\cap\ker L$,
+$$
+0\le M-H\le |D|/2,\qquad
+\mathbb E[M-H]\le\frac{15^r-1}{2p^2}.
+$$
+Each coordinate of a two-row sum lies in $[0,14]$. Base-16 encoding introduces no carry, and reduction modulo $p$ distinguishes all fifteen possible sums. Thus the integer and modular models have the same pair-sum equalities and the same Sidon maximum on every row subset. The occupied graph points form a Sidon set, so choosing one source representative of each gives $H\le M$. The fibre bound above applies to every Sidon subset of the same preimage. The coordinate differences lie in $[-7,7]$, giving at most $15^r-1$ distinct nonzero differences. Each is killed with probability $1/p^2$ over all plane maps. Averaging over the independent slope and intercept gives the displayed mean. [Lean proof](../../../../ErdosSwarm/Erdos530ParabolaPreimage.lean) · [October report, Proposition 7.2 and box-model corollary](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L763-L819)
+
+**Uniform concentration.** Fix $B,\varepsilon,\delta>0$. There is one $R$ such that for every $r\ge R$, every $X$ satisfying $8^r\le(49r+1)n$, and every prime with $n/p^2\le B$, each variable
+$$
+Z=\frac{M-H}{p}\quad\text{or}\quad
+Z=\frac Mp-\bigl(1-e^{-n/p^2}\bigr)
+$$
+satisfies $\mathbb E|Z|<\varepsilon$ and $\Pr(|Z|\ge\delta)<\varepsilon$. Indeed, $B(49r+1)(25/32)^r\to0$. Eventually $(25/4)^r\le8^r/(B(49r+1))\le p^2$, uniformly in $X,p$. Dividing the finite bound by $p$ then gives
+$$
+\mathbb E\left|\frac{M-H}{p}\right|\le\frac{15^r}{2p^3}\le\tfrac12(24/25)^r.
+$$
+The mean-square estimate for $H/p$ in the previous section gives a mean absolute error bound by Cauchy–Schwarz. The triangle inequality transfers it to $M/p$, and Markov's inequality bounds both deviation probabilities. The sampling denominator is $p^{2r+2}$ throughout. [Lean theorem and quantifier checks](CheckParabolaPreimage.lean)
+
+For any finite field of size $q$, the same comparison holds for a finite source $A$ in a vector space and a uniform linear map to the field plane. The target $T(L)$ may be chosen after seeing $L$, provided $L(A)\cap T(L)$ is Sidon. Then $\mathbb E|(M-H)/q|\le |(A-A)\setminus\{0\}|/(2q^3)$. Along any family with $|(A-A)\setminus\{0\}|=o(q^3)$ the normalized excess tends to zero in mean absolute value and in probability. For the parent problem, the digit result describes the best lift of one uniformly sampled graph. A bound on the best graph across all triples, on Sidon subsets spanning several graphs, or on arbitrary integer hosts would require further estimates. [Lean finite-field limit](../../../../ErdosSwarm/Erdos530ParabolaPreimage.lean)
+
 ## 4. Exact finite checks and scope
 
 From the repository root, run the exact checker, build and audit the Lean proofs, and check the examples for both theorems.
@@ -193,6 +217,7 @@ From the repository root, run the exact checker, build and audit the Lean proofs
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_slice.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_preimage.py
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
@@ -202,6 +227,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonfe
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaSlice.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaConcentration.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaPreimage.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonDigitLevel.lean
 ~~~
 
@@ -210,6 +236,14 @@ Take the six points $(u,v)$ with nonnegative representatives $u+v\le2$ in $\math
 The Lean example independently counts the 44 triple collisions over the 81 maps. Substituting their mean $44/81$ into (2), whose left side is $44/729$, gives three rank-one triples and seventeen rank-two triples. [Root-import examples](CheckRankMoments.lean)
 
 For the six-point triangle, the $729$ triples give $H=0,1,2,3$ with counts $84,237,306,102$. At center $1/2$, the two mean-square errors for $H/p$ and $J/p^2$ are $739/8748$ and $769/26244$. Their difference, $362/6561$, is the average conditional variance of $H/p$. The checker chooses one base-16 integer per point of each slice and checks every unordered integer pair sum, including repeated summands. [Exact enumeration](check_parabola_slice.py) · [Lean calculations](CheckParabolaConcentration.lean)
+
+At $p=17$, the six rows $(i,j)$ with $i,j\ge0$ and $i+j\le2$ give the following histogram. For each of the 64 possible integer preimages, the checker finds its maximum by testing all its subsets, including all doubled pair sums. It then enumerates the $17^6$ triples and checks $0\le 2(M-H)\le|D|$ on each.
+
+| $M-H$ | 0 | 1 | 2 | 3 |
+|---|---:|---:|---:|---:|
+| Number of triples | 24,094,304 | 42,432 | 816 | 17 |
+
+The mean excess is $2595/1419857$. All gains of one or two occur for maps of rank one. For example, $L(i,j)=(i,0)$ and $y=x^2-x$ retain the integers $\{0,1,16,17,32\}$, with $H=2$ and $M=4$. The 17 gains of three occur for the zero map with intercept zero. [Exhaustive integer-subset search](check_parabola_preimage.py) · [Lean checks of both maps](CheckParabolaPreimage.lean)
 
 For those same six points, direct enumeration gives $\mathbb E[J^2]=2017/81$. Applying every one of the $729$ two-by-three matrices to the twelve points with binary prefixes gives mean image size $4913/729$. For the overlapping triangle $\{(0,0),(1,0),(0,1)\}$ and line $\{(0,0),(1,0),(2,0)\}$ the tagged mean is $3361/729$. In that example the common-map product moment is $617/81$, while the product of the two means is $5425/729$. [Exact enumeration](check_poisson.py) · [Lean calculations](CheckTaggedProjection.lean)
 
