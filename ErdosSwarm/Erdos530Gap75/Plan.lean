@@ -1,91 +1,25 @@
-import ErdosSwarm.Erdos530Gap75.Assembly
-import ErdosSwarm.Erdos530Gap75.Charging
-import ErdosSwarm.Erdos530Gap75.Cover
-import ErdosSwarm.Erdos530Gap75.Data
-import ErdosSwarm.Erdos530Gap75.Parameters
-import ErdosSwarm.Erdos530Gap75.Energy
-import ErdosSwarm.Erdos530Gap75.GridLower
+import ErdosSwarm.Erdos530Gap75.Main75
 import ErdosSwarm.Erdos530Gap78.Main78
-import ErdosSwarm.Erdos530Gap75.SeedLower
-import ErdosSwarm.Erdos530Gap75.Share
 
 /-!
-# Plan for `ℓ(N) < (74/75)·√N` in Erdős #530 (the `K = 5.998` cover)
+# The remaining plan for the 74/75 upper bound at `N ≥ 2^512`
 
-This file is a **plan**: it is not imported from `ErdosSwarm.lean`, and every `sorry` in it
-is one of the new lemmas listed in `PLAN.md` (same folder). The wiring theorems
-`cover75`, `visible_gap_75_720`, `cover75At512` and `visible_gap_75` have no `sorry` of
-their own, so the file shows that the lemmas imply the targets. Check it with
-`lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean` after `lake build`.
+`Main75.lean` exports the two-stage cover `cover75` and the unconditional bound
+`visible_gap_75_720` at `N ≥ 2^720`. Importing this plan also exposes those theorems
+and their stage 1–2 inputs under their original names.
 
-Paper proof: `experiments/erdos530/upper-smaller-k3/NOTES.md` (Theorem 1 at `R = 32`,
-`K = 2999/500`; Theorem 2 gives `0.986629 < 74/75` for `N ≥ 2^512`). The formalization keeps
-the whole second stage of the 77/78 proof (`Erdos530Gap78`): the refined pairs, the size
-bound `graph_size_96` and the exponential moment are used unchanged. Three things are new:
-
-* the kernel (1) of the note and the **coupled-shift score**: the share of a repeated
-  distance is read from an allocation table chosen by the overlap of the two rounded hosts
-  (§2 of the note), and the continuous score is its average over the rounding shift;
-* the grid inequality for that table (§3, the `R = 32` certificate);
-* the deletion parameters (`δ = 0.03596`), and for `2^512` the three-pass outer cover of
-  `experiments/erdos530/upper-threshold-k7/NOTES.md` §1 in place of the two-stage cover.
-
-Targets: `visible_gap_75_720` (milestone, `N ≥ 2^720`, the cover of `Erdos530Gap103`) and
-`visible_gap_75` (`N ≥ 2^512`).
+At the smaller threshold, `visible_gap_75_of_parts` still needs the three-pass cover
+and its pair tail. The two outstanding proofs below correspond to C1–C6 and C7 in
+`PLAN.md`. Check the plan with `lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap75
 
-open ErdosSwarm.Erdos530Gap78 (IndepTail RefinedCount RefinedLeaf GraphSize96
-  indepTail_holds refined_count refined_leaf graphSize96_holds)
+open ErdosSwarm.Erdos530Gap78 (indepTail_holds refined_count refined_leaf graphSize96_holds)
 
 noncomputable section
 
 set_option exponentiation.threshold 1024
-
-/- ## Stage 1: the cover with `K = 5.998` -/
-
-/- A1a, `share_add_share`, is proved in `Share.lean`. -/
-
-/- **A1b** is proved: `charging (P : Allocation) : Charging P` in
-`Erdos530Gap75/Charging.lean` (the coupled shifts `v' = {σv − 16r}` give the two occurrences
-of a distance the same rounded weight, their shares add to one by `share_add_share`, and
-`E w_{r_v(y) − r_v(t)} = W(y − t)`). -/
-
-/- **A2** is proved by `missing_energy` in `Erdos530Gap75/Energy.lean`. -/
-
-/- **A3b** is proved by `grid_lower` in `GridLower.lean`, with the published
-`alloc32` as its witness. -/
-
-/- **A3a + A3c** follows from `seed_lower_of_grid : GridLower P → SeedLower P` in
-`Erdos530Gap75/SeedLower.lean`. The grid inequality holds at almost every rounding shift,
-and `integral_pos_off_point` handles the possible exception when averaging. -/
-
-/- **A4** is proved: `cover_of_inputs` in `Erdos530Gap75/Cover.lean` (the outsider bound
-`|U ∖ S| < (s + ε)τm` from (3) against (2), then `Erdos530Gap103.cover_of_outsider_bound`). -/
-
-/-- The `K = 5.998` cover, from the lemmas above. -/
-theorem cover75 : Cover75 := by
-  obtain ⟨P, hP⟩ := grid_lower
-  exact cover_of_inputs (charging P) missing_energy (seed_lower_of_grid hP)
-
-/- ## Stage 2: `74/75` for `N ≥ 2^720` -/
-
-/- **B4′**, the pair tail `pair_tail_75 : PairTail75` at `m ≥ 2^360`, is proved in
-`Erdos530Gap75/Parameters.lean`. -/
-
-/- **B5′**, the assembly `visible_gap_75_720_of_parts` (the cover width `1 + Kτ`,
-`δ = 0.03596`, `M = ⌊N/(1 − δ − η)⌋` and `(31/32)² < (1 − δ − η)(74/75)²`), is proved in
-`Erdos530Gap75/Assembly.lean`. -/
-
-/-- **Milestone.** `ℓ(N) < (74/75)·√N` for every `N ≥ 2^720`. -/
-theorem visible_gap_75_720 :
-    ∀ N : ℕ, 2 ^ 720 ≤ N → (Erdos530FC.ell N : ℝ) < (74 / 75) * Real.sqrt N :=
-  fun N hN =>
-    visible_gap_75_720_of_parts cover75 indepTail_holds @refined_count @refined_leaf
-      graphSize96_holds pair_tail_75 N hN
-
-/- ## Stage 3: the threshold `2^512` -/
 
 /-- **C1–C6.** The three-pass cover: fingerprints, the heavy-map packing lemma and the
 transcript count of `upper-threshold/NOTES.md` §§1–4 (not in Lean yet), with the final pass

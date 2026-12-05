@@ -1,11 +1,12 @@
 # Erdős #530 in Lean: the plan for 74/75 (`visible_gap_75`)
 
-**Status: plan only.** `Plan.lean` (same folder, not imported from `ErdosSwarm.lean`) states
-every lemma below and compiles with `sorry` only in the new lemmas that the table below does
-not mark as proved (eleven at the start; `lake env lean` lists the remaining ones). Check it with
-`lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean` after `lake build`.
+**Stages 1–2 are proved.** Through `import ErdosSwarm`, `cover75` gives the two-stage
+cover and `visible_gap_75_720` gives the unconditional bound at `N ≥ 2^720`.
+[Main75.lean](Main75.lean)
 
-**Targets** (`Plan.lean`, both proved there from the lemmas, with no `sorry` of their own):
+At `N ≥ 2^512`, the plan derives `visible_gap_75` from two outstanding lemmas,
+`three_pass_cover` and `pair_tail_75_512`. Check it after `lake build` with
+`lake env lean ErdosSwarm/Erdos530Gap75/Plan.lean`. [Plan.lean](Plan.lean)
 
 ```lean
 theorem visible_gap_75_720 :   -- milestone
@@ -84,15 +85,15 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 
 | Brief | Lemma (`Plan.lean`) | Source | Deps | Estimate |
 |---|---|---|---|---|
-| D0 | move the definitions (`K` … `isoShift`, `Allocation`, `delta`, `eta`) to `Erdos530Gap75/Data.lean`, imported from the root | — | — | 1, starter |
+| D0 | definitions (`K` … `isoShift`, `Allocation`, `delta`, `eta`) | — | — | [Data.lean](Data.lean) |
 | A1a | `share_add_share` | note §2 (5) | D0 | proved in [Share.lean](Share.lean) |
 | A1b | `charging : Charging P` | note §1 property 1, §2 (4) and last ¶ | A1a | **proved** in `Charging.lean` (imported from the root; removed from `Plan.lean`) |
-| A2 | `missing_energy : MissingEnergy` | note §1, display before (3) | D0 | 1, starter (`missing_energy_of_kernel` + the right-endpoint sum of eight tents, as `Energy.lean`) |
+| A2 | `missing_energy : MissingEnergy` | note §1, display before (3) | D0 | proved in [Energy.lean](Energy.lean) |
 | A3b | `grid_lower : ∃ P, GridLower P` | note §3, `allocations-32.json`, `check.py` | D0 | proved for `alloc32` in [GridLower.lean](GridLower.lean) |
 | A3ac | `seed_lower_of_grid : GridLower P → SeedLower P` | note §2 (4), §3 last ¶ | D0 | **proved** in `SeedLower.lean` (imported from the root; removed from `Plan.lean`) |
 | A4 | `cover_of_inputs : Charging P → MissingEnergy → SeedLower P → Cover75` | note §1 (3), Theorem 1 | D0 (inputs are hypotheses) | **proved** in `Cover.lean` (imported from the root; removed from `Plan.lean`) |
 | B4′ | `pair_tail_75 : PairTail75` | note §4, `tail75_check.py` | D0 | **proved** in `Parameters.lean` (imported from the root; no longer a `sorry` of `Plan.lean`) |
-| B5′ | `visible_gap_75_720_of_parts` | note §4 | D0 | 2 (copy of `Assembly.lean` l. 212–450; or first generalise it over `(K, δ, c)`) |
+| B5′ | `visible_gap_75_720_of_parts` | note §4 | D0 | proved in [Assembly.lean](Assembly.lean) |
 | C | `three_pass_cover : … → Cover75At512` | upper-threshold §§1–4, 6; upper-threshold-k7 §1; note §4 | A-inputs as hypotheses | split C0 … C6 below, 15–25 in total |
 | C7 | `pair_tail_75_512 : PairTail75At512` | note §4, `tail75_check.py` | D0 | 1–2 |
 | C8 | `visible_gap_75_of_parts` | note §4 | D0, B5′ | **proved** in `Assembly.lean` with B5′ (same lemmas at `2^512`; no longer a `sorry` of `Plan.lean`) |
@@ -102,8 +103,8 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 hold for `N ≥ 2^512`, and `large_sidon_probability_of_cover` takes any cover of width
 `1 + Kτ` with its log count at `√M ≥ 2^256`, so both assemblies are instances of it.
 
-Stage 1 + stage 2 (the milestone `visible_gap_75_720`): about 22–27 turns, most of them in
-A1b, A3ac and A3b. Stage 3: 17–29 more.
+Stages 1 and 2 are assembled in [Main75.lean](Main75.lean). Stage 3 was estimated at
+17–29 more turns.
 
 ### Notes on the statements
 
@@ -269,5 +270,5 @@ proved in a new file of `ErdosSwarm/Erdos530Gap75/` imported from `ErdosSwarm.le
    most three shifts) and `score_add_score` for a double, `eq_isoInv_of_fix` for
    `g_z = g_x⁻¹`.
 7. **A3b-1 … A3b-4** after A3b-0 is accepted.
-8. **Main75.lean**: `cover75`, `visible_gap_75_720` exported (the milestone), after 2–7.
+8. **Main75.lean** exports the proved `cover75` and `visible_gap_75_720`.
 9. **C0**, then **C1 … C6**, **C7**, **C8**, then `visible_gap_75` exported.
