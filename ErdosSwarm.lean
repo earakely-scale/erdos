@@ -99,6 +99,7 @@ import ErdosSwarm.Erdos530
 import ErdosSwarm.Erdos530Real
 import ErdosSwarm.Erdos530Spread
 import ErdosSwarm.Erdos530Mono
+import ErdosSwarm.Erdos530Baseline
 import ErdosSwarm.Erdos530Bertrand
 import ErdosSwarm.Erdos530Liminf
 import ErdosSwarm.Erdos530Restriction
