@@ -143,21 +143,33 @@ theorem mem_largePrimeSquareInputs {X Y n : ℕ} :
     have hpn := Nat.le_of_dvd hn ((dvd_pow_self p (by decide : 2 ≠ 0)).trans hdvd)
     exact ⟨p, ⟨⟨hYp, hpn.trans hnX⟩, hp⟩, ⟨hn, hnX⟩, hdvd⟩
 
+/-- Positive inputs up to `X` divisible by a square with base greater than `Y`. -/
+def largeSquareInputs (X Y : ℕ) : Finset ℕ :=
+  (Ioc Y X).biUnion fun t => (Ioc 0 X).filter (t ^ 2 ∣ ·)
+
+theorem mem_largeSquareInputs {X Y n : ℕ} :
+    n ∈ largeSquareInputs X Y ↔ n ∈ Ioc 0 X ∧ ∃ t > Y, t ^ 2 ∣ n := by
+  simp only [largeSquareInputs, mem_biUnion, mem_filter, mem_Ioc]
+  constructor
+  · rintro ⟨t, ⟨hYt, _⟩, hn, hdvd⟩
+    exact ⟨hn, t, hYt, hdvd⟩
+  · rintro ⟨⟨hn, hnX⟩, t, hYt, hdvd⟩
+    have htn := Nat.le_of_dvd hn ((dvd_pow_self t (by decide : 2 ≠ 0)).trans hdvd)
+    exact ⟨t, ⟨hYt, htn.trans hnX⟩, ⟨hn, hnX⟩, hdvd⟩
+
 /-- Sum the number of multiples of each square and bound the reciprocal-square tail. -/
-theorem card_largePrimeSquareInputs_le {X Y : ℕ} (hY : 0 < Y) (hYX : Y ≤ X) :
-    ((largePrimeSquareInputs X Y).card : ℝ) ≤ (X : ℝ) / Y := by
-  have hcard : (largePrimeSquareInputs X Y).card ≤
-      ∑ p ∈ (Ioc Y X).filter Nat.Prime, X / p ^ 2 := calc
-    _ ≤ ∑ p ∈ (Ioc Y X).filter Nat.Prime, ((Ioc 0 X).filter (p ^ 2 ∣ ·)).card :=
+theorem card_largeSquareInputs_le {X Y : ℕ} (hY : 0 < Y) (hYX : Y ≤ X) :
+    ((largeSquareInputs X Y).card : ℝ) ≤ (X : ℝ) / Y := by
+  have hcard : (largeSquareInputs X Y).card ≤ ∑ t ∈ Ioc Y X, X / t ^ 2 := calc
+    _ ≤ ∑ t ∈ Ioc Y X, ((Ioc 0 X).filter (t ^ 2 ∣ ·)).card :=
       card_biUnion_le
-    _ = _ := sum_congr rfl fun p _ => Nat.Ioc_filter_dvd_card_eq_div X (p ^ 2)
+    _ = _ := sum_congr rfl fun t _ => Nat.Ioc_filter_dvd_card_eq_div X (t ^ 2)
   calc
-    _ ≤ (↑(∑ p ∈ Ioc Y X, X / p ^ 2) : ℝ) :=
-      Nat.cast_le.mpr (hcard.trans (sum_le_sum_of_subset (filter_subset _ _)))
-    _ ≤ ∑ p ∈ Ioc Y X, (X : ℝ) * ((p : ℝ) ^ 2)⁻¹ := by
+    _ ≤ (↑(∑ t ∈ Ioc Y X, X / t ^ 2) : ℝ) := Nat.cast_le.mpr hcard
+    _ ≤ ∑ t ∈ Ioc Y X, (X : ℝ) * ((t : ℝ) ^ 2)⁻¹ := by
       rw [Nat.cast_sum]
       apply sum_le_sum
-      intro p _
+      intro t _
       rw [← Nat.cast_pow, ← div_eq_mul_inv]
       exact Nat.cast_div_le
     _ ≤ (X : ℝ) / Y := by
@@ -165,6 +177,14 @@ theorem card_largePrimeSquareInputs_le {X Y : ℕ} (hY : 0 < Y) (hYX : Y ≤ X) 
       exact mul_le_mul_of_nonneg_left
         ((sum_Ioc_inv_sq_le_sub (α := ℝ) hY.ne' hYX).trans
           (sub_le_self _ (by positivity))) (Nat.cast_nonneg X)
+
+/-- The all-square tail also bounds inputs divisible by a large prime square. -/
+theorem card_largePrimeSquareInputs_le {X Y : ℕ} (hY : 0 < Y) (hYX : Y ≤ X) :
+    ((largePrimeSquareInputs X Y).card : ℝ) ≤ (X : ℝ) / Y := by
+  apply le_trans (Nat.cast_le.mpr (card_le_card ?_)) (card_largeSquareInputs_le hY hYX)
+  intro n hn
+  obtain ⟨hnX, p, _, hYp, hdvd⟩ := mem_largePrimeSquareInputs.mp hn
+  exact mem_largeSquareInputs.mpr ⟨hnX, p, hYp, hdvd⟩
 
 open scoped Classical in
 /-- The large-prime-square estimate with the prime witness stated directly. -/

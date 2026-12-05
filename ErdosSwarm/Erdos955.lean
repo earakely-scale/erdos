@@ -260,7 +260,8 @@ theorem card_preimage_sq_le_card_mul_sum_fiber_sq (X Y : ℕ) (A : Set ℕ) [Dec
 
 open scoped Classical
 
-private theorem partialDensity_eq_filter (A : Set ℕ) (X : ℕ) :
+/-- Natural partial density counts members strictly below the cutoff. -/
+theorem partialDensity_eq_filter (A : Set ℕ) (X : ℕ) [DecidablePred (· ∈ A)] :
     A.partialDensity Set.univ X = (((range X).filter (· ∈ A)).card : ℝ) / X := by
   have heq : A ∩ Set.Iio X = (↑((range X).filter (· ∈ A)) : Set ℕ) := by
     ext n
