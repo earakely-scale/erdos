@@ -142,6 +142,25 @@ $$
 $$
 Consequently $s(B)>(63/100)\sqrt N$. The chosen representatives all lie in $B$, and every estimate used the same lower bound on $n$ for every maximizing $t$. The Lean theorem `eventually_exists_sidon_subset_of_max_digitLevel_63_div_100` combines the prime-window projection, the parabola extraction and this squared comparison. The root-import example applies it to a level supplied by `exists_max_digitLevel`. [Lean Theorem 2](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean) · [Maximizing-level example](CheckPoissonDigitLevel.lean)
 
+### Keeping several points in a projection fibre
+
+Let $A$ be a finite subset of an additive abelian group and $L$ an additive map. Write $D=((A-A)\setminus\{0\})\cap\ker L$, counting each difference once. For every Sidon set $S\subseteq A$, let $s_y$ count its points above $y$. Then
+$$
+2(|S|-|L(S)|)\ \le\ \sum_{y\in L(S)}s_y(s_y-1)\ \le\ |D|.
+$$
+Each ordered pair of distinct points in a fibre has a difference in $D$. Equality $a-b=c-d$ gives $a+d=c+b$, and the Sidon condition forces $(a,b)=(c,d)$ because $a\ne b$. This uses the equal-pair-sum condition with repeated summands. The other inequality follows from $2(k-1)\le k(k-1)$ for every positive fibre size $k$. [Lean proof](../../../../ErdosSwarm/Erdos530KernelDifferences.lean)
+
+For a target set $T$, put $H=|L(A)\cap T|$ and let $M$ be the largest size of a Sidon subset of $A\cap L^{-1}(T)$. The bound gives $M\le H+\lfloor |D|/2\rfloor$. If $L$ is uniform among all linear maps to a finite vector space $W$, each nonzero difference has probability $1/|W|$ of lying in its kernel. By linearity of expectation,
+$$
+\mathbb E|D|=\frac{|(A-A)\setminus\{0\}|}{|W|},\qquad
+\mathbb E\max(0,M-H)\le\frac{|(A-A)\setminus\{0\}|}{2|W|}.
+$$
+The template may depend on $L$. The upper bound counts differences in the additive group containing the Sidon set. Applying it in another model requires that model to reflect pair-sum equalities on the source. The uniform collision count is the one used in the October 2026 modular separation argument. [October report, Proposition 7.2](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L763-L794)
+
+For $A=\mathbb F_3^2$ and $L(x,y)=x$, the set $\{(0,0),(0,1),(1,0)\}$ attains both inequalities with $|D|=2$. Across all 81 endomorphisms of the plane, $|D|$ takes values $0,2,8$ with multiplicities $48,32,1$, giving mean $8/9$. Lean checks these counts. [Root-import checks](CheckKernelDifferences.lean)
+
+An independent enumeration over $\mathbb F_2$ and $\mathbb F_3$ checks every source subset, every endomorphism and the true maximum for every target intersection with the image. On the full ternary plane, maximizing the excess over $T$ for each map gives a mean of $34/81$, below the bound $4/9$. Run `python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_kernel_differences.py` from the repository root. [Exact enumeration](check_kernel_differences.py)
+
 ### How many points a random parabola retains
 
 Fix the image $I\subseteq\mathbb F_p^2$. For any profile $f:\mathbb F_p\to\mathbb F_p$, choose a slope $m$ and intercept $b$ independently and uniformly. Let $H$ count the points of $I$ on $y=f(x)+mx+b$, and let $j_x$ count the points above $x$. Then

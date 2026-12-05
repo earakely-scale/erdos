@@ -106,6 +106,7 @@ import ErdosSwarm.Erdos530Restriction
 import ErdosSwarm.Erdos530Parabola
 import ErdosSwarm.Erdos530Projection
 import ErdosSwarm.Erdos530ConditionalProjection
+import ErdosSwarm.Erdos530KernelDifferences
 import ErdosSwarm.Erdos530ProjectionMoments
 import ErdosSwarm.Erdos530RankMoments
 import ErdosSwarm.Erdos530SymbolSpace
