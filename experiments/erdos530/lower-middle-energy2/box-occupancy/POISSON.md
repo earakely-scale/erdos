@@ -62,6 +62,8 @@ $$
 $$
 Taylor's remainder gives $|P_h(\rho)-(1-e^{-\rho})|\le b^{h+1}/(h+1)!$ on $[a,b]$. Choose $m$ to make both Taylor remainders small, then $r$ to control the finitely many errors in (4). This proves Theorem 1.
 
+Lean checks the finite Bonferroni step in (4). For any map $f$ on a finite set $X$, subtracting the alternating sum of $C_j(f)$ through order $h$ from $|f(X)|$ gives $(-1)^h\sum_{y\in f(X)}\binom{|X\cap f^{-1}(y)|-1}{h}$. Averaging over all linear maps gives an even lower bound and an odd upper bound in terms of the exact collision means. Both become equalities at orders $h\ge |X|$. For the six-point ternary example in §4, Lean checks that the fourth-order sum, the mean image size and the third-order sum are $380/81$, $385/81$ and $395/81$, respectively. The uniform errors in (3) and the Poisson limit are proved on paper. [Lean Bonferroni bounds](../../../../ErdosSwarm/Erdos530Bonferroni.lean) · [Root-import example](CheckBonferroni.lean)
+
 ## 3. A Sidon subset inside every largest level
 
 Write $B$ for the integers $\sum_{i=0}^{r-1}v_i16^i$ with $v\in D^r$ and $\sum_i v_i^2=t$, where $t$ maximizes the level size. The encoding is injective. There are $8^r$ vectors and at most $49r+1$ levels, so every maximizing $t$ gives $n=|B|\ge8^r/(49r+1)$. In an integer pair sum each coordinate sum is at most $14$. Uniqueness of base-16 expansion shows that equal pair sums in $B$ give equal coordinate sums. Decoding and reducing modulo $p>7$ therefore gives an injective map onto a digit set $X$ preserving all source pair-sum equalities. These are the digit model and largest-level estimates of task `t-d5df2636e5`. [Lean digit-level results](../../../../ErdosSwarm/Erdos530DigitLevel.lean)
