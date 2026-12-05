@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap75.Cover
 import ErdosSwarm.Erdos530Gap75.Data
+import ErdosSwarm.Erdos530Gap75.Energy
 import ErdosSwarm.Erdos530Gap78.Main78
 import ErdosSwarm.Erdos530Gap75.Share
 
@@ -47,10 +48,7 @@ shares add to one by `share_add_share`, and `E w_{r_v(y) − r_v(t)} = W(y − t
 theorem charging (P : Allocation) : Charging P := by
   sorry
 
-/-- **A2** (starter). The display before (3): from the accepted
-`Erdos530Gap78.missing_energy_of_kernel` and the right-endpoint sum of the eight tents. -/
-theorem missing_energy : MissingEnergy := by
-  sorry
+/- **A2** is proved by `missing_energy` in `Erdos530Gap75/Energy.lean`. -/
 
 /-- **A3b.** The `R = 32` certificate of §3 for the published table
 (`upper-smaller-k3/allocations-32.json`), brought into Lean by `decide +kernel` on a
