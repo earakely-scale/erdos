@@ -138,16 +138,16 @@ theorem card_goodFactorizationInput_fiber_le {L K X a : ℕ} (hLX : L ^ 2 ≤ X)
   gcongr
   exact Real.nat_sqrt_le_real_sqrt
 
-/-- Count the exceptional inputs once, then sum the good fibers over the target set. -/
-private theorem card_truncated_preimage_le_exceptional_add (A : Set ℕ) (L K X T : ℕ)
+/-- Count the inputs failing `good` once, then sum the retained fibers over the target set. -/
+private theorem card_truncated_preimage_le_exceptional_add (A : Set ℕ) (good : ℕ → Prop)
+    [DecidablePred good] (X T : ℕ)
     {B : ℝ} (hB : 0 ≤ B) (hfiber : ∀ a, 1 < a → a < T →
-      (((Ioc 0 X).filter fun n => GoodFactorizationInput L K n ∧ s n = a).card : ℝ) ≤ B) :
+      (((Ioc 0 X).filter fun n => good n ∧ s n = a).card : ℝ) ≤ B) :
     (((range X).filter fun n => 1 < s n ∧ s n < T ∧ s n ∈ A).card : ℝ) ≤
-      ((Ioc 0 X).filter fun n => ¬GoodFactorizationInput L K n).card +
-        (Nat.count (· ∈ A) T : ℝ) * B := by
-  let bad := (Ioc 0 X).filter fun n => ¬GoodFactorizationInput L K n
+      ((Ioc 0 X).filter fun n => ¬good n).card + (Nat.count (· ∈ A) T : ℝ) * B := by
+  let bad := (Ioc 0 X).filter fun n => ¬good n
   let outputs := (range T).filter fun a => 1 < a ∧ a ∈ A
-  let fiber (a : ℕ) := (Ioc 0 X).filter fun n => GoodFactorizationInput L K n ∧ s n = a
+  let fiber (a : ℕ) := (Ioc 0 X).filter fun n => good n ∧ s n = a
   have hcover : ((range X).filter fun n => 1 < s n ∧ s n < T ∧ s n ∈ A) ⊆
       bad ∪ outputs.biUnion fiber := by
     intro n hn
@@ -156,7 +156,7 @@ private theorem card_truncated_preimage_le_exceptional_add (A : Set ℕ) (L K X 
       by_contra! hz
       simp [Nat.eq_zero_of_le_zero hz, _root_.Erdos955.s] at hs
     have hnI := mem_Ioc.mpr ⟨hpos, (mem_range.mp hnX).le⟩
-    by_cases hgood : GoodFactorizationInput L K n
+    by_cases hgood : good n
     · exact mem_union_right _ (mem_biUnion.mpr ⟨s n, mem_filter.mpr ⟨mem_range.mpr hT, hs, hA⟩,
         mem_filter.mpr ⟨hnI, hgood, rfl⟩⟩)
     · exact mem_union_left _ (mem_filter.mpr ⟨hnI, hgood⟩)
@@ -174,54 +174,61 @@ private theorem card_truncated_preimage_le_exceptional_add (A : Set ℕ) (L K X 
         hfiber a (mem_filter.mp ha).2.1 (mem_range.mp (mem_filter.mp ha).1))
     _ ≤ _ := add_le_add le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr houtputs) hB)
 
-/-- Absorb the harmonic sum into an arbitrarily small positive power. -/
-private theorem harmonic_sqrt_le_mul_rpow {X : ℕ} (hX : 0 < X) {δ : ℝ} (hδ : 0 < δ) :
-    (harmonic X.sqrt : ℝ) ≤ (1 + δ⁻¹) * (X : ℝ) ^ δ := by
+/-- Absorb the harmonic sum up to any `D ≤ X` into a small positive power of `X`. -/
+private theorem harmonic_le_mul_rpow {D X : ℕ} (hX : 0 < X) (hDX : D ≤ X)
+    {δ : ℝ} (hδ : 0 < δ) : (harmonic D : ℝ) ≤ (1 + δ⁻¹) * (X : ℝ) ^ δ := by
+  rcases Nat.eq_zero_or_pos D with rfl | hD
+  · simp only [harmonic_zero, Rat.cast_zero]
+    positivity
   have hx : (1 : ℝ) ≤ X := by exact_mod_cast hX
   calc
-    _ ≤ 1 + Real.log X.sqrt := harmonic_le_one_add_log _
+    _ ≤ 1 + Real.log D := harmonic_le_one_add_log _
     _ ≤ 1 + Real.log X := add_le_add le_rfl (Real.log_le_log
-      (Nat.cast_pos.mpr (Nat.sqrt_pos.mpr hX)) (Nat.cast_le.mpr (Nat.sqrt_le_self X)))
+      (Nat.cast_pos.mpr hD) (Nat.cast_le.mpr hDX))
     _ ≤ 1 + (X : ℝ) ^ δ / δ := add_le_add le_rfl (Real.log_le_rpow_div (Nat.cast_nonneg X) hδ)
     _ ≤ (X : ℝ) ^ δ + (X : ℝ) ^ δ / δ :=
       add_le_add (Real.one_le_rpow hx hδ.le) le_rfl
     _ = _ := by ring
 
-/-- The constant is independent of the output and cutoff. The three powers of `X ^ δ`
-come from the two divisor counts and the harmonic sum. -/
-private theorem exists_good_fiber_le_rpow (L K C : ℕ) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ M : ℝ, 0 ≤ M ∧ ∀ X : ℕ, 0 < X → L ^ 2 ≤ X → ∀ a : ℕ, 0 < a → a ≤ C * X →
-      (((Ioc 0 X).filter fun n => GoodFactorizationInput L K n ∧ s n = a).card : ℝ) ≤
-        M * (X : ℝ) ^ ((1 / 2 : ℝ) + 3 * δ) := by
+/-- For a divisor gap down to `D ≤ X ^ θ`, each good fiber costs at most a constant
+times `X ^ (θ + 3 * δ)`. The three extra powers of `X ^ δ` bound the two divisor
+counts and the harmonic sum. The constant is uniform in the cutoff and the output. -/
+private theorem exists_divisorGap_fiber_le_rpow (L K C : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ (X D : ℕ) (θ : ℝ), 0 < X → L ^ 2 ≤ X → θ ≤ 1 →
+      (D : ℝ) ≤ (X : ℝ) ^ θ → ∀ a : ℕ, 0 < a → a ≤ C * X →
+      (((Ioc 0 X).filter fun n =>
+        GoodFactorizationInput L K n ∧ DivisorGap X D n ∧ s n = a).card : ℝ) ≤
+        M * (X : ℝ) ^ (θ + 3 * δ) := by
   obtain ⟨B, hB, hdiv⟩ := exists_divisors_card_le_cutoff_rpow hδ
   have hB₀ : 0 ≤ B := zero_le_one.trans hB
   let P := (L : ℝ) * (K : ℝ) ^ 2 * B * (B * (C : ℝ) ^ δ) * (1 + δ⁻¹)
-  refine ⟨1 + P, by dsimp [P]; positivity, fun X hX hLX a ha haX => ?_⟩
+  refine ⟨1 + P, by dsimp [P]; positivity, fun X D θ hX hLX hθ hcut a ha haX => ?_⟩
   have hx : 0 < (X : ℝ) := Nat.cast_pos.mpr hX
+  have hx₁ : 1 ≤ (X : ℝ) := by exact_mod_cast hX
+  have hDX : (D : ℝ) ≤ X :=
+    hcut.trans (by simpa using Real.rpow_le_rpow_of_exponent_le hx₁ hθ)
   have htau : (a.divisors.card : ℝ) ≤ (B * (C : ℝ) ^ δ) * (X : ℝ) ^ δ := by
     calc
       _ ≤ B * (↑(C * X) : ℝ) ^ δ := hdiv _ _ ha haX
       _ = _ := by rw [Nat.cast_mul, Real.mul_rpow (Nat.cast_nonneg C) hx.le, mul_assoc]
-  have hH := harmonic_sqrt_le_mul_rpow hX hδ
-  have hH₀ : 0 ≤ (harmonic X.sqrt : ℝ) := by
-    exact_mod_cast (harmonic_pos (Nat.sqrt_pos.mpr hX).ne').le
-  have hD : (X.sqrt : ℝ) ≤ (X : ℝ) ^ ((1 / 2 : ℝ) + 3 * δ) := by
-    refine Real.nat_sqrt_le_real_sqrt.trans ?_
-    rw [Real.sqrt_eq_rpow]
-    exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hX) (by linarith)
-  have hexp : (X : ℝ) ^ ((1 / 2 : ℝ) + 3 * δ) =
-      Real.sqrt X * (X : ℝ) ^ δ * (X : ℝ) ^ δ * (X : ℝ) ^ δ := by
-    rw [show (1 / 2 : ℝ) + 3 * δ = 1 / 2 + δ + δ + δ by ring, Real.rpow_add hx,
-      Real.rpow_add hx, Real.rpow_add hx, Real.sqrt_eq_rpow]
+  have hH := harmonic_le_mul_rpow hX (Nat.cast_le.mp hDX) hδ
+  have hH₀ : 0 ≤ (harmonic D : ℝ) := by
+    simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
+    positivity
+  have hD : (D : ℝ) ≤ (X : ℝ) ^ (θ + 3 * δ) :=
+    hcut.trans (Real.rpow_le_rpow_of_exponent_le hx₁ (by linarith))
+  have hexp : (X : ℝ) ^ (θ + 3 * δ) =
+      (X : ℝ) ^ θ * (X : ℝ) ^ δ * (X : ℝ) ^ δ * (X : ℝ) ^ δ := by
+    rw [show θ + 3 * δ = θ + δ + δ + δ by ring, Real.rpow_add hx,
+      Real.rpow_add hx, Real.rpow_add hx]
   calc
-    _ ≤ X.sqrt + (L : ℝ) * ((K : ℝ) ^ 2 * Real.sqrt X * (B * (X : ℝ) ^ δ)) *
-        a.divisors.card * (harmonic X.sqrt : ℝ) :=
-      card_goodFactorizationInput_fiber_le hLX ha (by positivity) (hdiv X)
-    _ ≤ (X : ℝ) ^ ((1 / 2 : ℝ) + 3 * δ) +
-        (L : ℝ) * ((K : ℝ) ^ 2 * Real.sqrt X * (B * (X : ℝ) ^ δ)) *
+    _ ≤ D + (L : ℝ) * ((K : ℝ) ^ 2 * D * (B * (X : ℝ) ^ δ)) *
+        a.divisors.card * (harmonic D : ℝ) :=
+      card_goodFactorizationInput_divisorGap_fiber_le hLX ha (by positivity) (hdiv X)
+    _ ≤ (X : ℝ) ^ (θ + 3 * δ) +
+        (L : ℝ) * ((K : ℝ) ^ 2 * (X : ℝ) ^ θ * (B * (X : ℝ) ^ δ)) *
           ((B * (C : ℝ) ^ δ) * (X : ℝ) ^ δ) * ((1 + δ⁻¹) * (X : ℝ) ^ δ) :=
-      add_le_add hD (mul_le_mul (mul_le_mul_of_nonneg_left htau (by positivity))
-        hH hH₀ (by positivity))
+      add_le_add hD (by gcongr)
     _ = _ := by rw [hexp]; dsimp [P]; ring
 
 /-- At the inclusive cutoff `C*X`, the counting function is evaluated at `C*X+1`. -/
@@ -246,6 +253,41 @@ private theorem eventually_count_linear_le_mul_rpow {A : Set ℕ} {β : ℝ}
       linarith
     _ = _ := Real.mul_rpow (by positivity) (Nat.cast_nonneg X)
 
+/-- If the target exponent and the divisor cutoff leave a power saving, the retained
+fibers together account for at most `η * X` inputs eventually. All rejected inputs
+are counted once, independently of the inclusive output cutoff `C * X`. -/
+theorem eventually_card_truncated_preimage_le_of_divisorGap {A : Set ℕ} {C : ℕ}
+    (hC : 0 < C) (L K : ℕ) (D : ℕ → ℕ) {β θ κ : ℝ} (hθ : θ ≤ 1) (hκ : 0 < κ)
+    (hsum : max β 0 + (θ + 3 * κ) < 1)
+    (hA : ∀ᶠ t : ℕ in atTop, (Nat.count (· ∈ A) t : ℝ) ≤ (t : ℝ) ^ β)
+    (hD : ∀ᶠ X : ℕ in atTop, (D X : ℝ) ≤ (X : ℝ) ^ θ) {η : ℝ} (hη : 0 < η) :
+    ∀ᶠ X : ℕ in atTop,
+      (((range X).filter fun n => 1 < s n ∧ s n < C * X + 1 ∧ s n ∈ A).card : ℝ) ≤
+        ((Ioc 0 X).filter fun n => ¬(GoodFactorizationInput L K n ∧ DivisorGap X (D X) n)).card +
+          η * X := by
+  let b := max β 0
+  let α := θ + 3 * κ
+  let Q := ((C : ℝ) + 1) ^ b
+  obtain ⟨M, hM, hfib⟩ := exists_divisorGap_fiber_le_rpow L K C hκ
+  have hdecay : Tendsto (fun X : ℕ => Q * M * (X : ℝ) ^ (-(1 - (b + α)))) atTop (𝓝 0) := by
+    simpa using (((tendsto_rpow_neg_atTop (sub_pos.mpr hsum)).comp
+      tendsto_natCast_atTop_atTop).const_mul (Q * M))
+  filter_upwards [hD, eventually_count_linear_le_mul_rpow hA hC, hdecay.eventually_lt_const hη,
+    eventually_ge_atTop (L ^ 2), eventually_gt_atTop (0 : ℕ)] with X hDX hcount hsmall hLX hX
+  have hx : 0 < (X : ℝ) := Nat.cast_pos.mpr hX
+  have hmiddle := card_truncated_preimage_le_exceptional_add A
+    (fun n => GoodFactorizationInput L K n ∧ DivisorGap X (D X) n)
+    X (C * X + 1) (show 0 ≤ M * (X : ℝ) ^ α by positivity) (fun a ha hT => by
+      simpa only [and_assoc] using hfib X (D X) θ hX hLX hθ hDX a (by omega) (by omega))
+  refine hmiddle.trans (add_le_add le_rfl ?_)
+  calc
+    _ ≤ (Q * (X : ℝ) ^ b) * (M * (X : ℝ) ^ α) :=
+      mul_le_mul_of_nonneg_right hcount (by positivity)
+    _ = (Q * M * (X : ℝ) ^ (-(1 - (b + α)))) * X := by
+      rw [neg_sub, Real.rpow_sub hx, Real.rpow_add hx b α, Real.rpow_one]
+      field_simp
+    _ ≤ η * X := mul_le_mul_of_nonneg_right hsmall.le hx.le
+
 /-- Aliquot preimages have density zero for any target with counting function eventually
 bounded by a fixed power strictly below the square-root exponent. -/
 theorem preimage_hasDensity_zero_of_exponent_lt_half {A : Set ℕ} {β : ℝ} (hβ : β < 1 / 2)
@@ -259,32 +301,17 @@ theorem preimage_hasDensity_zero_of_exponent_lt_half {A : Set ℕ} {β : ℝ} (h
   have hb : b < 1 / 2 := max_lt hβ (by norm_num)
   let δ := (1 / 2 - b) / 4
   have hδ : 0 < δ := by dsimp [δ]; linarith
-  let α := (1 / 2 : ℝ) + 3 * δ
-  have hgap : 0 < 1 - (b + α) := by dsimp [α, δ]; linarith
+  have hgap : b + (1 / 2 + 3 * δ) < 1 := by dsimp [δ]; linarith
   obtain ⟨L, _, K, _, hbad⟩ :=
     exists_cutoffs_card_not_goodFactorizationInput_lt (show 0 < ε / 2 by positivity)
-  obtain ⟨M, hM, hfib⟩ := exists_good_fiber_le_rpow L K C hδ
-  let Q := ((C : ℝ) + 1) ^ b
-  have hdecay : Tendsto (fun X : ℕ => Q * M * (X : ℝ) ^ (-(1 - (b + α)))) atTop (𝓝 0) := by
-    simpa using (((tendsto_rpow_neg_atTop hgap).comp tendsto_natCast_atTop_atTop).const_mul (Q * M))
-  filter_upwards [hbad, eventually_ge_atTop (L ^ 2), eventually_gt_atTop (0 : ℕ),
-    eventually_count_linear_le_mul_rpow hA hC,
-    hdecay.eventually_lt_const (show 0 < ε / 2 by positivity)] with X hbadX hLX hX hcount hsmall
-  have hx : 0 < (X : ℝ) := Nat.cast_pos.mpr hX
-  have hmiddle := card_truncated_preimage_le_exceptional_add A L K X (C * X + 1)
-    (show 0 ≤ M * (X : ℝ) ^ α by positivity)
-    (fun a ha hT => hfib X hX hLX a (by omega) (by omega))
-  have hpow : (X : ℝ) ^ (-(1 - (b + α))) = (X : ℝ) ^ b * (X : ℝ) ^ α / X := by
-    rw [neg_sub, Real.rpow_sub hx, Real.rpow_add hx, Real.rpow_one]
-  calc
-    _ ≤ _ := div_le_div_of_nonneg_right hmiddle hx.le
-    _ < (ε / 2 * X + (Q * (X : ℝ) ^ b) * (M * (X : ℝ) ^ α)) / X :=
-      div_lt_div_of_pos_right (add_lt_add_of_lt_of_le hbadX
-        (mul_le_mul_of_nonneg_right hcount (by positivity))) hx
-    _ = ε / 2 + Q * M * (X : ℝ) ^ (-(1 - (b + α))) := by
-      rw [hpow]
-      field_simp
-    _ < ε := by linarith
+  have hmiddle := eventually_card_truncated_preimage_le_of_divisorGap hC L K Nat.sqrt
+    (by norm_num : (1 / 2 : ℝ) ≤ 1) hδ hgap hA
+    (.of_forall fun X => Real.sqrt_eq_rpow X ▸ Real.nat_sqrt_le_real_sqrt)
+    (show 0 < ε / 2 by positivity)
+  filter_upwards [hbad, hmiddle, eventually_gt_atTop (0 : ℕ)] with X hbadX hm hX
+  simp only [divisorGap_sqrt, and_true] at hm
+  apply (div_lt_iff₀ (Nat.cast_pos.mpr hX : 0 < (X : ℝ))).2 (hm.trans_lt ?_)
+  linarith
 
 /-- In particular, an eventual cube-root bound on the target count suffices. -/
 theorem preimage_hasDensity_zero_of_cube_root {A : Set ℕ}

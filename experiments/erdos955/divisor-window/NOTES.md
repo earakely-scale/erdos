@@ -211,13 +211,15 @@ For the one-sided application set $D=\lfloor X^{1/2-t}\rfloor$.
 Outside $W_X(t,0)$, every divisor of $n$ at most $\lfloor\sqrt X\rfloor$
 is at most $D$. This applies both to the maximal unitary
 factor in the accepted construction and to the complementary divisor after
-moving a full prime power. This estimate and (1) are proved on paper.
-The existing Lean results give the factorization with a $\sqrt X$
-cofactor bound and preimage density zero for each fixed target exponent
-below $1/2$. The sharper cofactor bound and the pinned $1/2+o(1)$
-aliquot-preimage theorem require separate formalizations.
+moving a full prime power. The window estimate and (1) are proved on paper.
+The Lean factorization bounds the cofactor's aliquot sum by $K^2D\tau(e)$.
+The fixed-exponent theorem (t-6de91446a2) gives preimage density zero
+unconditionally for each fixed target exponent below $1/2$. The Lean theorem
+`pollack_pomerance_thompson_bound_of_divisorWindow` uses the one-sided
+window estimate as its sole hypothesis to reach the pinned $1/2+o(1)$ bound.
 [Maximal factorization](../../../ErdosSwarm/Erdos955MaximalFactor.lean) ·
-[Fixed-exponent theorem](../../../ErdosSwarm/Erdos955FixedExponent.lean)
+[Fixed-exponent theorem](../../../ErdosSwarm/Erdos955FixedExponent.lean) ·
+[Conditional Pollack–Pomerance–Thompson bound](../../../ErdosSwarm/Erdos955DivisorWindow.lean)
 
 ## Exact finite checks
 
