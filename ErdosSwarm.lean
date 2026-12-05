@@ -131,6 +131,7 @@ import ErdosSwarm.Erdos530Gap428.RowCertificate
 import ErdosSwarm.Erdos530Gap75.GridCheck
 import ErdosSwarm.Erdos530Gap75.GridCheckSample
 import ErdosSwarm.Erdos530Gap75.HeavyPacking
+import ErdosSwarm.Erdos530Gap75.FixedLevel
 import ErdosSwarm.Erdos530Gap.Main
 import ErdosSwarm.Erdos530Gap428.Main
 import ErdosSwarm.Erdos530Gap428.Coin
