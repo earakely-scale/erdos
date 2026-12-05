@@ -11,9 +11,9 @@ If `U` is the sum of the occupancy surpluses, then `3 * T^2 ≤ U * (3 * T + 4 *
 The same bound holds for the uniform averages of the three counts.
 The per-cell surplus comes from `experiments/erdos530/lower-middle-energy2/full-rows/NOTES.md`.
 The October 2026 sidon-palomar report illustrates the effect of a rare large fibre in
-“Triple independence does not control heavy fibers”. The triple and quadruple collision
-estimates for a random linear map that turn this inequality into a Sidon bound in
-`experiments/erdos530/lower-middle-energy2/box-occupancy/NOTES.md` remain paper proofs.
+“Triple independence does not control heavy fibers”. `Erdos530ProjectionMoments` checks the triple and quadruple collision estimates
+for a random linear map. Their application to Sidon subsets has a paper proof in
+`experiments/erdos530/lower-middle-energy2/box-occupancy/NOTES.md`.
 -/
 
 namespace ErdosSwarm.Erdos530Occupancy

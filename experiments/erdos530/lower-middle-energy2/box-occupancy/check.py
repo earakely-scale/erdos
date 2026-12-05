@@ -47,7 +47,7 @@ def check_fibre_profiles():
     print(f"{count:,} fibre-size profiles with total at most 24")
 
 
-def check_all_maps(points, p, dimension, report=False):
+def check_all_maps(points, p, dimension, report=False, expected_profile=None):
     """Compare all linear projections with conditional counts from actual affine spans."""
     n = len(points)
     encodings = [sum(x * (2 * p)**i for i, x in enumerate(a)) for a in points]
@@ -84,14 +84,15 @@ def check_all_maps(points, p, dimension, report=False):
     assert p * most_selected * maps >= occupied
     if n >= 3:
         expected_triples = expected_ordered_extras = F(0)
-        m = 0
+        span_counts = Counter()
         for triple in combinations(points, 3):
             span = triple_span(triple, p)
             inside = len(span.intersection(points))
             hit = F(1, len(span)**2)
-            m = max(m, inside)
+            span_counts[inside] += 1
             expected_triples += hit
             expected_ordered_extras += hit * (inside - 3 + F(n - inside, p**2))
+        m = max(span_counts)
         assert triples == maps * expected_triples
         assert 4 * quadruples == maps * expected_ordered_extras
         total_surplus = occupied - maps * n + pairs
@@ -100,15 +101,23 @@ def check_all_maps(points, p, dimension, report=False):
         if report:
             print(f"F_{p}^{dimension}, n={n}, M={m}: mean occupied {F(occupied, maps)}, "
                   f"lower bound {occupancy_bound(n, p, m)}")
+        if expected_profile is not None:
+            means = tuple(F(total, maps) for total in (pairs, triples, quadruples))
+            assert (means, span_counts) == expected_profile
+            print(f"Mean pairs {means[0]}, triples {means[1]}, quadruples {means[2]} over {maps} maps. "
+                  f"Triples by span intersection {dict(sorted(span_counts.items()))}.")
     return maps, lifts
 
 
 def check_projections():
     plane = tuple(product(range(3), repeat=2))
     counts = [check_all_maps(s, 3, 2) for s in PRIOR["all_subsets"](plane)]
-    # A plane and a point outside it, a line with off-line points, and the field parabola.
+    # A full plane plus a point outside it has three different triple-span sizes.
+    plane_plus_point = tuple((x, y, 0) for x, y in plane) + ((0, 0, 1),)
+    counts.append(check_all_maps(plane_plus_point, 3, 3, report=True,
+                                 expected_profile=((5, F(8, 3), F(146, 81)), {3: 12, 4: 36, 9: 72})))
+    # A line with off-line points, and the field parabola.
     for case in [
-        (tuple((x, y, 0) for x, y in plane) + ((0, 0, 1),), 3, 3),
         (tuple((x, 0, 0) for x in range(5)) + ((0, 1, 0), (0, 0, 1), (1, 1, 1)), 5, 3),
         (tuple((x, x * x % 7) for x in range(7)), 7, 2),
     ]:
