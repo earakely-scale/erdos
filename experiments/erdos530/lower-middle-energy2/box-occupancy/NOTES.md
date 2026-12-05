@@ -46,7 +46,7 @@ $$
 $$
 Equations (2)–(4) imply $\mathbb E U\ge3\mathbb E T/(M+(n-3)/p^2)$. Substituting this in $p\,s(A)\ge\mathbb E J=n-\mathbb E P+\mathbb E U$ proves (1).
 
-Lean checks the count behind the first equality of (4) for one fixed map: $P,T,Q$ are the sums of $\binom k2,\binom k3,\binom k4$ over the fibre sizes, and $4Q$ is the sum, over colliding triples, of the number of further points in the triple's fibre. The conditional probabilities and the average over $L$ are not Lean-checked. [Lean monochromatic subset counts](../../../../ErdosSwarm/Erdos530Monochromatic.lean)
+Lean checks the count behind the first equality of (4) for one fixed map: $P,T,Q$ are the sums of $\binom k2,\binom k3,\binom k4$ over the fibre sizes, and $4Q$ is the sum, over colliding triples, of the number of further points in the triple's fibre. Lean also checks each triple's collision probability in (3) and the two conditional counts for a fourth point in (4). The sums over random maps in (3)–(4) and the Sidon gain in (1) have paper proofs here. [Lean monochromatic subset counts](../../../../ErdosSwarm/Erdos530Monochromatic.lean) · [Lean conditional projection counts](../../../../ErdosSwarm/Erdos530ConditionalProjection.lean)
 
 **Comparison with heavy fibres.** The October report studies a uniform scalar affine character on $X=\{(x,x^2):x\in I\}\subseteq\mathbb F_q^2$. With $n=|I|$, the identically zero character puts all $n$ points in the zero fibre. Every other character has at most two zeros on the parabola. For $n\ge3$, every three distinct points span the whole plane, so $m_D=n$ for each triple $D$ in (4). The conditional number of additional points can thus grow with $n$ even though the values at three distinct points are independent. The bounded triple spans in the applications below give the uniform control on the fourth moment. [October report, “Triple independence does not control heavy fibers”](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L1541-L1596)
 
@@ -100,12 +100,15 @@ using the strict margin in the second row of the table. The distinction between 
 
 ## 4. Exact computations
 
-Run the checker and the repository audit from the repository root.
+Run the checker, the repository audit and the Lean examples from the repository root.
 
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check.py
 ./scripts/check.sh
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckConditionalProjection.lean
 ~~~
+
+The Lean examples recover the pair count from a singleton and check all four kinds of collision in the three-dimensional space over the field of order three. Among its 729 maps to the plane, 81 collapse a specified collinear triple and nine collapse a specified noncollinear triple. All nine also collapse a fourth point in that plane, and only one collapses a specified fourth point outside it. [Lean examples](CheckConditionalProjection.lean)
 
 The checker enumerates all 7,338 fibre-size profiles of total size at most 24. It computes the exact mean occupancy on every subset of $\mathbb F_3^2$ and on three further sets, totalling 60,227 linear maps. For instance, a nine-point plane and one point outside it in $\mathbb F_3^3$ give mean occupancy $4961/729$, above the bound $60/11$ from (1). The checker compares triple and quadruple counts with direct affine-span enumeration and checks all 221,535 parabola pullbacks using the accepted Sidon test. It also checks the October report's scalar formula at four primes, box intersections with lines and planes, all 4,308 triple spans on three-dimensional digit levels modulo $101$, and the rational endpoint calculations. The largest plane intersection among those levels has 12 points. [Exact checker](check.py)
 
