@@ -170,10 +170,11 @@ stage 1. If no compact format is found, the fallback is to shard the 29 MB (abou
   exact integer verifier, the data file, and the measured size and integer-replay time.
   Acceptance: every `(i, l)`, `0 ≤ i ≤ l ≤ 512` (both numberings at `l = 512`), covered with
   margin above `32 + 2/1000`; data below 1 MB; estimated kernel time below 60 minutes.
-* **A3b-1.** `alloc32 : Allocation` in Lean: the table as integer data (denominator `2^14`),
-  its decoder (bands `0, 12, 24, 40, 56, 80`, sign row, floor of the interpolated numerator,
-  radius entries) and `mem`. A Python cross-check that the Lean decoder and
-  `verify_k3.py` agree on every `(l, i, d)`. 2 turns.
+* **A3b-1.** `alloc32 : Allocation` uses the published integer table. Its range proof
+  puts every height in `[0,1]`. After `lake build`, run
+  `python3 -IB experiments/erdos530/grid-certificate-75/check_alloc32.py` from the repository
+  root to compare Lean's signed bands and every decoded numerator with `verify_k3.Table.P`.
+  [Lean decoder](Alloc32.lean)
 * **A3b-2.** `gridCheck75` (`ℕ`/`ℤ` only) for the A3b-0 format, in the style of
   `Erdos530Gap78/GridCheck.lean` (packed evaluation, `Nat.rec` loops, no `match` on numerals
   in the inner loop). 2 turns.
