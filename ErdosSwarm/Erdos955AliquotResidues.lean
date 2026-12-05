@@ -1,5 +1,5 @@
 import ErdosSwarm.Erdos5
-import ErdosSwarm.Erdos955
+import ErdosSwarm.Erdos955CoprimeCofactor
 import ErdosSwarm.Erdos955PrimeDivisorSieve
 
 /-!
@@ -31,7 +31,7 @@ theorem partialDensity_le_add_of_subset_union {A B E : Set ℕ} (h : A ⊆ B ∪
       exact Set.ncard_union_le _ _
 
 /-- Changing membership on a set of density zero preserves natural density. -/
-private theorem hasDensity_of_agree_off {A B E : Set ℕ} {d : ℝ} (hB : B.HasDensity d)
+theorem hasDensity_of_agree_off {A B E : Set ℕ} {d : ℝ} (hB : B.HasDensity d)
     (hE : E.HasDensity 0) (h : ∀ n, n ∉ E → (n ∈ A ↔ n ∈ B)) : A.HasDensity d := by
   have hAB : A ⊆ B ∪ E := fun n hn => or_iff_not_imp_right.mpr fun he => (h n he).mp hn
   have hBA : B ⊆ A ∪ E := fun n hn => or_iff_not_imp_right.mpr fun he => (h n he).mpr hn
@@ -62,22 +62,22 @@ private theorem hasDensity_neg_residues {m : ℕ} (hm : 0 < m) (S : Finset (ZMod
       simp
   simpa only [hcount] using ErdosSwarm.Erdos929.hasDensity_of_periodic hm hper
 
+/-- If the modulus divides the divisor sum, the aliquot sum is the negative
+of its input modulo that modulus. -/
+theorem s_cast_eq_neg_of_dvd_sigma_one {m n : ℕ} (hd : m ∣ σ 1 n) :
+    (s n : ZMod m) = -(n : ZMod m) := by
+  apply eq_neg_of_add_eq_zero_left
+  rw [← Nat.cast_add, ← sigma_one_eq_s_add]
+  exact (CharP.cast_eq_zero_iff (ZMod m) m _).mpr hd
+
 /-- The aliquot sum visits a finite set of residue classes with its uniform density. -/
 theorem hasDensity_aliquot_residues {m : ℕ} (hm : 0 < m) (S : Finset (ZMod m)) :
     {n : ℕ | (s n : ZMod m) ∈ S}.HasDensity ((S.card : ℝ) / m) := by
   apply hasDensity_of_agree_off (hasDensity_neg_residues hm S)
     (hasDensity_zero_not_dvd_sigma_one hm)
   intro n hn
-  have hd : m ∣ σ 1 n := not_not.mp hn
-  have hsum : s n + n = σ 1 n := by
-    rw [s_eq_sum_properDivisors, ArithmeticFunction.sigma_one_apply,
-      Nat.sum_divisors_eq_sum_properDivisors_add_self]
-  have hcast : (s n : ZMod m) = -(n : ZMod m) := by
-    apply eq_neg_of_add_eq_zero_left
-    rw [← Nat.cast_add, hsum]
-    exact (CharP.cast_eq_zero_iff (ZMod m) m _).mpr hd
   change (s n : ZMod m) ∈ S ↔ -(n : ZMod m) ∈ S
-  rw [hcast]
+  rw [s_cast_eq_neg_of_dvd_sigma_one (not_not.mp hn)]
 
 /-- Pollack's prime-target theorem. The units modulo a primorial have arbitrarily
 small density, and the finitely many primes dividing it contribute density zero. -/

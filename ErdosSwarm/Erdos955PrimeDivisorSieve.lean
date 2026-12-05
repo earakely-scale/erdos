@@ -145,6 +145,27 @@ theorem hasDensity_zero_of_arbitrarily_small_supersets {A : Set ℕ}
   obtain ⟨B, d, hsub, hden, hd⟩ := h ε hε
   exact (hden.eventually_lt_const hd).mono fun N hN => (partialDensity_mono_nat hsub N).trans_lt hN
 
+/-- A set has upper Buck density zero if periodic sets of arbitrarily small natural
+density contain it. Each period must be positive. -/
+def HasBuckDensityZero (A : Set ℕ) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ (m : ℕ) (P : ℕ → Prop) (d : ℝ),
+    0 < m ∧ Function.Periodic P m ∧ A ⊆ {n | P n} ∧ {n | P n}.HasDensity d ∧ d < ε
+
+/-- A periodic cover also covers every subset. -/
+theorem HasBuckDensityZero.mono {A B : Set ℕ} (hB : HasBuckDensityZero B) (hAB : A ⊆ B) :
+    HasBuckDensityZero A := by
+  intro ε hε
+  obtain ⟨m, P, d, hm, hP, hsub, hd, hlt⟩ := hB ε hε
+  exact ⟨m, P, d, hm, hP, hAB.trans hsub, hd, hlt⟩
+
+/-- Upper Buck density zero implies natural density zero. -/
+theorem HasBuckDensityZero.hasDensity_zero {A : Set ℕ} (hA : HasBuckDensityZero A) :
+    A.HasDensity 0 := by
+  apply hasDensity_zero_of_arbitrarily_small_supersets
+  intro ε hε
+  obtain ⟨_, P, d, _, _, hsub, hd, hlt⟩ := hA ε hε
+  exact ⟨{n | P n}, d, hsub, hd, hlt⟩
+
 section
 
 variable {P : Set ℕ} (hP : ∀ p ∈ P, Nat.Prime p)
@@ -165,14 +186,20 @@ theorem exists_finset_no_prime_divides_once_density_lt (Y : ℕ) {ε : ℝ} (hε
     _ < Real.exp (Real.log ε) := Real.exp_lt_exp.mpr (by linarith)
     _ = ε := Real.exp_log hε
 
+/-- Each finite prime-square sieve is a periodic cover of the integers that avoid a
+prime divisor of exponent one from `P`. -/
+theorem hasBuckDensityZero_no_prime_divides_once :
+    HasBuckDensityZero {n : ℕ | ∀ p ∈ P, p ∣ n → p ^ 2 ∣ n} := by
+  intro ε hε
+  obtain ⟨S, hS, d, hd, hden⟩ := exists_finset_no_prime_divides_once_density_lt hP htail 0 hε
+  exact ⟨_, _, d, prod_pos (fun p hp => pow_pos (hP p (hS p hp).1).pos 2),
+    periodic_no_prime_divides_once S, fun _ hn p hp => hn p (hS p hp).1, hden, hd⟩
+
 /-- If the reciprocal primes in `P` have unbounded tails, almost every integer has
 a prime divisor from `P` with exponent one. -/
 theorem hasDensity_zero_no_prime_divides_once :
-    {n : ℕ | ∀ p ∈ P, p ∣ n → p ^ 2 ∣ n}.HasDensity 0 := by
-  apply hasDensity_zero_of_arbitrarily_small_supersets
-  intro ε hε
-  obtain ⟨S, hS, d, hd, hden⟩ := exists_finset_no_prime_divides_once_density_lt hP htail 0 hε
-  exact ⟨_, d, fun _ hn p hp => hn p (hS p hp).1, hden, hd⟩
+    {n : ℕ | ∀ p ∈ P, p ∣ n → p ^ 2 ∣ n}.HasDensity 0 :=
+  (hasBuckDensityZero_no_prime_divides_once hP htail).hasDensity_zero
 
 end
 
@@ -187,11 +214,11 @@ theorem succ_dvd_sigma_one_of_prime_dvd_once {p n : ℕ} (hp : p.Prime)
     (hp.coprime_iff_not_dvd.mpr hk), hσ]
   exact dvd_mul_right _ _
 
-/-- Every positive modulus divides the sum of divisors of almost every natural number. -/
-theorem hasDensity_zero_not_dvd_sigma_one {m : ℕ} (hm : 0 < m) :
-    {n : ℕ | ¬m ∣ σ 1 n}.HasDensity 0 := by
+/-- The exception to divisibility of the divisor sum has upper Buck density zero. -/
+theorem hasBuckDensityZero_not_dvd_sigma_one {m : ℕ} (hm : 0 < m) :
+    HasBuckDensityZero {n : ℕ | ¬m ∣ σ 1 n} := by
   let P : Set ℕ := {p | p.Prime ∧ (p : ZMod m) = -1}
-  have hden := hasDensity_zero_no_prime_divides_once (P := P) (fun _ hp => hp.1) (by
+  have hden := hasBuckDensityZero_no_prime_divides_once (P := P) (fun _ hp => hp.1) (by
     intro Y B
     obtain ⟨S, hS, hsum⟩ := exists_finset_prime_reciprocals_in_residueClass_gt hm
       (a := (-1 : ZMod m)) isUnit_one.neg Y B
@@ -201,6 +228,11 @@ theorem hasDensity_zero_not_dvd_sigma_one {m : ℕ} (hm : 0 < m) :
     by_contra hsq
     have hd : m ∣ p + 1 := (CharP.cast_eq_zero_iff (ZMod m) m _).mp (by simp [hp.2])
     exact hn (hd.trans (succ_dvd_sigma_one_of_prime_dvd_once hp.1 hpn hsq))
-  exact tendsto_const_nhds.squeeze hden (fun _ => by positivity) (partialDensity_mono_nat hsub)
+  exact hden.mono hsub
+
+/-- Every positive modulus divides the sum of divisors of almost every natural number. -/
+theorem hasDensity_zero_not_dvd_sigma_one {m : ℕ} (hm : 0 < m) :
+    {n : ℕ | ¬m ∣ σ 1 n}.HasDensity 0 :=
+  (hasBuckDensityZero_not_dvd_sigma_one hm).hasDensity_zero
 
 end ErdosSwarm.Erdos955
