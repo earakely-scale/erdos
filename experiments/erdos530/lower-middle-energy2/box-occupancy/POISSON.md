@@ -94,6 +94,8 @@ $$
 
 The two signs already occur for four-cell targets in $\mathbb F_3^2$. For the source $\{(0,0),(1,0),(2,0)\}$, the images are $z,z+u,z+2u$, where $u,z$ are independent uniform plane points. With $B=\{0,1\}^2$, only $u=0$ works, giving probability $4/81$. With $B=\{(0,0),(1,0),(2,0),(0,1)\}$, six more choices of $(u,z)$ traverse the horizontal line, giving $10/81$. An independent source triple has probability $64/729$ for either target. The exact checker enumerates every affine map, every source subset and every target subset for source planes over $\mathbb F_2$ and $\mathbb F_3$ and target dimensions zero through two. [Exact enumeration](check_affine_mask.py)
 
+For a prescribed set $B$ of bounded size, the void probability is $e^{-|B|\rho}+o(1)$ uniformly for $\rho\le b$. For each prescribed empty and occupied pattern of bounded size, the fraction of shifts realizing it converges in mean square over $L$ to its independent Bernoulli probability. The normalized Gowers $U^s$ norm of the centered indicator of $L(X)$ tends to zero in probability for every fixed $s\ge2$. [Paper proof and exact checks](LOCAL_PATTERNS.md)
+
 ### A second moment from one extra coordinate
 
 For finite samples $A,B$ in an $F$-vector space $V$, take a uniform linear map $L$ into a finite $F$-vector space $W$ of size $q$. Write $J_A=|L(A)|$ and $J_B=|L(B)|$, using the same $L$ for both. Form $T=(\{0\}\times A)\cup(\{1\}\times B)$ in $F\times V$. For a uniform linear map on this larger space the exact mean is
@@ -293,6 +295,7 @@ From the repository root, run the exact checker, build and audit the Lean proofs
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_affine_mask.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_local_patterns.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_slice.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_sidon_translate.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_kernel_variance.py
