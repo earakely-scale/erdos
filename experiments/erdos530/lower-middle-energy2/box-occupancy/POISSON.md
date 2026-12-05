@@ -259,6 +259,8 @@ Put $b=z_2+d$ and $H=|I\cap(z+T_d)|$. The horizontal shift can be arbitrary, sin
 
 Consequently a deviation bound uniform over fixed plane images can tend to zero for every such family only when $|D|/q\to0$. With all $q$ offsets, choosing $d=-z_2$ after the shift selects a full parabola every time. The joint probability over a uniform digit projection $L$ and a shift at list size proportional to $p$ remains open. Over $\mathbb F_7$ the hits at $b=0,\ldots,6$ are $7,3,3,4,3,4,4$. The offsets $0,2,5$ give 21 exceptional shifts out of 49. Over $\mathbb F_{17}$ a single offset has $8,9,17$ hits on $136,136,17$ shifts respectively. Direct enumeration over five prime fields verified the union count for all 141,472 offset subsets. [Exact intersection checker](check_square_strip.py)
 
+For a prescribed projection of a dense digit sample, the same $K/p$ probability holds for the largest strict Sidon subsets of the full integer preimages, with deviation measured from $1-e^{-n/p^2}$. A translated parabola gains one extra integer representative exactly when it meets a doubled cell. [Construction, proof and finite checks](PRESCRIBED_PROJECTION.md)
+
 ## 4. Exact finite checks and scope
 
 From the repository root, run the exact checker, build and audit the Lean proofs, and check the examples for both theorems.
@@ -268,6 +270,7 @@ python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poiss
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_slice.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_sidon_translate.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_square_strip.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_prescribed_projection.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_preimage.py
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonOccupancy.lean
