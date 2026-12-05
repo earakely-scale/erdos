@@ -113,6 +113,7 @@ import ErdosSwarm.Erdos530ClassCountExample
 import ErdosSwarm.Erdos530Scaffolding
 import ErdosSwarm.Erdos530BoxModel
 import ErdosSwarm.Erdos530BoxSpan
+import ErdosSwarm.Erdos530LevelSpan
 import ErdosSwarm.Erdos530BoxOccupancy
 import ErdosSwarm.Erdos530DigitLevel
 import ErdosSwarm.Erdos530DigitEnergy
