@@ -1,0 +1,28 @@
+(N0)  ok    W(0) = 2929/700 = 2929/700 (kernel_zero)
+(L2)  ok    0.6931471803 < log 2 < 0.6931471808 (the bounds of Real.log_two_gt_d9 / lt_d9)
+(N1)  ok    pool: (s+eps) tau + 1/m = 2.186812e-01 + 2^-256 <= 1/3
+(N2a) ok    h^2 = 10^6 > 2 beta = 2/3
+(N2b) ok    theta = 2 (beta h/(h^2 - 2 beta))^2 = 2*10^6/2999998^2 = 2.222225e-07 < 1/4000000
+(N2c) ok    theta <= eps tau = 2.500000e-05 and <= 16/9/18^4 = 1.693509e-05 (hypothesis of outsider_samples)
+(N2d) ok    C(2j,2) + C(r,2) + 4jr <= 2(j+r)^2 for 0 <= j, r < 60 (identity: difference = j + r/2 + 3r^2/2 >= 0)
+(N3)  ok    l = 2^48 >= 3, rho = 18/2^48 in (0,1], rho l = 18; |F| <= 5 rho m = 3.197442e-13 m
+(N4a) ok    |F| <= k:  5 rho <= 31/32
+(N4b) ok    mass: 31 - 160 rho = 31 - 1.023182e-11 >= 31 - 10^-5
+(N4c) ok    |S'| <= k < (31/32) m + 1 <= m
+(N6a) ok    sqrt(2/3) <= 1 and (1/3) sqrt(4/3) <= 1 (squares compared)
+(N6b) ok    D <= c1 m^(3/2) + c2 m <= 2^62 m^(3/2):  c1 = 2.814750e+18, c2 = 1.338045e+45, c1 + c2/2^128 = 2.814750e+18 <= 2^62 = 4.611686e+18
+(N7)  ok    D/m^2 <= 8.271806e-21;  1024 W(0) (1/m + 2D/m^2) <= 7.088456e-17 <= 2/1000 (ratio 2.821489e+13)
+(N8)  ok    (K + 1 - s - eps) tau = 1/160000 and m/160000 >= 1;  (1 - tau) + (s + eps) tau = 1.18743125, 1 + K tau = 1.1874375
+(N9a) ok    3240000*32*64 = 6635520000 <= 296^3 * 256 = 6639190016  (fingerprintRate <= 296 y^-10, y = m^(1/32) >= 256)
+(N9b) ok    coverLog(M, tau)/m <= 37888/2^72 + 64/2^248 = 8.023096e-18 < 10^-17
+(N9c) ok    leaf rate 5 rho (1 + log(1/rho)) <= (90/2^48)(1 + 48 log2 - 4 log2) <= 1.007146e-11 < 1.03e-11
+(N9d) ok    total log count per m <= 1.007146e-11 <= outerRate = 1.401200e-09 (ratio 1.391258e+02)
+(N10) ok    10^14 / tau^2 = 1.024000e+17 <= 2^256
+
+Controls at m = 2^256 (exact evaluations of the same bounds; not part of the proof):
+  levels l = 2^j for which the bounds (N7) and (N9d) both hold: j = 41 .. 76
+(C1)  ok    the passing levels form an interval containing j = 48
+(C2)  ok    level 2^32 = m^(1/8): the record rate 5 rho (1 + log(1/rho)) is at least 4.131225e-07 > outerRate, so that level cannot meet the count
+(C3)  ok    with H = 18 m^(3/4) the term 2H|E| of the estimate at l = 2^48 is 2.353661e+01 > 2/1000: the estimate (N7) needs the sqrt-scale packing
+
+ALL 23 CHECKS PASSED
