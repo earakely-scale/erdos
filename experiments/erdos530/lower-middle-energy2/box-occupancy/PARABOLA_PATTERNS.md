@@ -103,6 +103,8 @@ Each $T_d$ is a translate of the strict Sidon parabola in Proposition 7.2 of the
 
 The exact fraction $|D|/p$ counts **full containment**. For $0<\tau<1-\alpha$ it gives a lower bound for the fraction of shifts at which some $d\in D$ has $\big||I_b\cap(z+T_d)|/p-\alpha\big|>\tau$. For example, $b\equiv0$ fills every column with first coordinate $x\ne0$ and contains only $(0,0)$ in the remaining column. Every partial template then has $p-1$ occupied points. For a single offset and all sufficiently large $p$, every shift gives a deviation exceeding $\tau$, while the full fraction is $1/p$.
 
+One can choose the intercepts so every unselected affine parabola has density $\alpha+o(1)$ uniformly while retaining the pattern and line bounds. On that sequence the fraction of shared shifts with discrepancy exceeding any fixed $0<\tau<e^{-1}$ equals $|D|/p$ for all sufficiently large $p$. [Affine parabola estimates and exact orientation counts](AFFINE_PARABOLAS.md)
+
 The construction concerns finite plane sets. For a fixed eligible digit sample $X\subseteq\{0,\ldots,7\}^r$ and a uniform linear projection $L$, the shared-shift question for a list of order $p$ chosen after observing $L(X)$ remains open. [Projection and shared-shift question](POISSON.md#simultaneous-concentration-for-a-list-of-translated-sidon-templates)
 
 ## Exact intersection law for one candidate graph
