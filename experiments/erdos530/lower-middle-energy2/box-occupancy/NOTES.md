@@ -60,6 +60,16 @@ For the plane $z=0$ in $\mathbb F_3^3$ together with $(0,0,1)$, the identity map
 
 **Level bound.** Suppose in addition that the integer digit vectors lie on a common level of $\sum_i x_i^2$. A real line meets this sphere in at most two points, by the positive quadratic leading coefficient of the squared norm along the line. For three distinct digit vectors $a,b,c$, some two-by-two minor of $(b-a,c-a)$ is consequently a nonzero integer. Its absolute value is at most $2\cdot7^2=98$. At every prime $p>98$ this minor survives, so the reduction of the level has no three collinear points. In the plane spanned by a triple, choose a nonconstant coordinate. Each of its at most eight digit values cuts the plane in a line, and each such line contains at most two points of the level. Hence $M=16$ works, uniformly in the dimension and the level. The Lean theorems `not_collinear_of_digit_level` and `spanCount_le_16_of_digit_level` take the squared norm of the least residues in the natural numbers. The slicing lemma `spanCount_le_two_mul_of_no_collinear` applies over any field when each coordinate takes at most $b$ values and no three points are collinear. It gives $2b$ for every triple span. [Lean level bounds](../../../../ErdosSwarm/Erdos530LevelSpan.lean)
 
+### Typical affine spans in dense subsets of the box
+
+Let $D=\{0,\ldots,7\}$ and take $k\ge1$ ordered rows from $X\subseteq D^r$, with replacement. Write $e_i$ for the $i$th unit word in $D^k$. If the coordinate columns of the rows include both $e_i$ and $7e_i$ for every $i$, the rows are affinely independent over $\mathbb F_p$ for every prime $p>\max(49,k)$. Their affine span meets the entire box $D^r$ exactly in those $k$ rows. To see this, write a point of the span with affine coefficients $w_i$. The two columns read off $w_i$ and $7w_i$. The unit columns give linear independence. If the point belongs to the box, the least residue of $w_i$ is at most seven. Its product with seven is at most $49<p$ and is itself a digit, so $w_i$ is zero or one. The number of ones is congruent to one modulo $p$ and is at most $k<p$. Thus exactly one row has coefficient one. [Lean affine-span characterization](../../../../ErdosSwarm/Erdos530DigitTuple.lean)
+
+There are exactly $(8^k-1)^r$ ordered tuples in the full box missing a prescribed column word, since each of the $r$ columns independently takes one of the other $8^k-1$ values. The union bound over the $2k$ required words applies to every $X$. If $8^r\le M|X|$, the fraction of exceptional tuples in $X^k$ is at most
+$$
+2k\,M^k(1-8^{-k})^r.
+$$
+For $M=Cr^m+b$ with fixed $k,C,m,b$, the exponential factor makes this bound tend to zero. Lean checks both the finite bound and its limit. Every maximizing squared-norm level satisfies the size hypothesis with $M=49r+1$, so a single dimension threshold works for all ties. At $p=53$, the root-import examples check a line meeting the box in exactly its two defining rows and a second line containing an extra digit. The two-point sample on the first line has four ordered pairs, with exactly its two diagonals exceptional. [Lean counting and density bounds](../../../../ErdosSwarm/Erdos530DigitTuple.lean) · [Root-import examples](CheckDigitTuple.lean)
+
 ## 3. The constants on a fixed prime interval
 
 Put $x=p/\sqrt n$. Dividing (1) by $p\sqrt n$ gives
@@ -121,6 +131,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTripl
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBoxSpan.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckLevelSpan.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBoxOccupancy.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckDigitTuple.lean
 ~~~
 
 In the eight-by-eight square over $\mathbb F_{11}$, the origin and the two unit vectors attain the cap 64. The affine span of $(0,0),(1,0),(2,0)$ meets the same square in eight points. [Lean box examples](CheckBoxSpan.lean)
