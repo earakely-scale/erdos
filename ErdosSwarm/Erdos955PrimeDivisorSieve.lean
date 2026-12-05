@@ -214,15 +214,23 @@ theorem succ_dvd_sigma_one_of_prime_dvd_once {p n : ℕ} (hp : p.Prime)
     (hp.coprime_iff_not_dvd.mpr hk), hσ]
   exact dvd_mul_right _ _
 
+/-- Almost every integer has a prime factor of exponent one in any given
+invertible residue class, with an exceptional set of upper Buck density zero. -/
+theorem hasBuckDensityZero_no_prime_divides_once_in_residueClass {m : ℕ} (hm : 0 < m)
+    {a : ZMod m} (ha : IsUnit a) :
+    HasBuckDensityZero {n : ℕ | ∀ p : ℕ, p.Prime ∧ (p : ZMod m) = a → p ∣ n → p ^ 2 ∣ n} := by
+  apply hasBuckDensityZero_no_prime_divides_once
+    (P := {p : ℕ | p.Prime ∧ (p : ZMod m) = a}) (fun _ hp => hp.1)
+  intro Y B
+  obtain ⟨S, hS, hsum⟩ := exists_finset_prime_reciprocals_in_residueClass_gt hm ha Y B
+  exact ⟨S, fun p hp => ⟨⟨(hS p hp).1, (hS p hp).2.2⟩, (hS p hp).2.1⟩, hsum⟩
+
 /-- The exception to divisibility of the divisor sum has upper Buck density zero. -/
 theorem hasBuckDensityZero_not_dvd_sigma_one {m : ℕ} (hm : 0 < m) :
     HasBuckDensityZero {n : ℕ | ¬m ∣ σ 1 n} := by
   let P : Set ℕ := {p | p.Prime ∧ (p : ZMod m) = -1}
-  have hden := hasBuckDensityZero_no_prime_divides_once (P := P) (fun _ hp => hp.1) (by
-    intro Y B
-    obtain ⟨S, hS, hsum⟩ := exists_finset_prime_reciprocals_in_residueClass_gt hm
-      (a := (-1 : ZMod m)) isUnit_one.neg Y B
-    exact ⟨S, fun p hp => ⟨⟨(hS p hp).1, (hS p hp).2.2⟩, (hS p hp).2.1⟩, hsum⟩)
+  have hden := hasBuckDensityZero_no_prime_divides_once_in_residueClass hm
+    (a := (-1 : ZMod m)) isUnit_one.neg
   have hsub : {n : ℕ | ¬m ∣ σ 1 n} ⊆ {n : ℕ | ∀ p ∈ P, p ∣ n → p ^ 2 ∣ n} := by
     intro n hn p hp hpn
     by_contra hsq
