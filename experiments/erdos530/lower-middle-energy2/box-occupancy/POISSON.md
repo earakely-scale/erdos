@@ -13,7 +13,7 @@ Lean proves Theorem 1 for $0\le n/q\le b$ with any fixed $b>0$. Its sequence for
 $$
  |S|>\frac{63}{100}\sqrt{N}.
 $$
-Here $N$ counts the union of the encoded level and the two progressions $\{0,\ldots,H\}$ and $H\{0,\ldots,H\}$ for $H=4^r$. The dimension threshold applies to every tie. Section 3 proves Theorem 2 on paper. The existing Lean theorem for these same augmented levels gives the strict coefficient $11/20$. [Lean augmented-level theorem](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean)
+Here $N$ counts the union of the encoded level and the two progressions $\{0,\ldots,H\}$ and $H\{0,\ldots,H\}$ for $H=4^r$. Lean proves Theorem 2 with one dimension threshold for every maximizing level, including ties. The Sidon subset lies inside the encoded level itself. [Lean proof](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean) · [Root-import checks](CheckPoissonDigitLevel.lean)
 
 ## 1. Counting tuples whose affine span contains an extra point
 
@@ -128,11 +128,11 @@ $$
  -\left(\frac{63}{100}\right)^2\frac{257}{256}
  =\frac{4111}{2560000}>0.
 $$
-Consequently $s(B)>(63/100)\sqrt N$. The chosen representatives all lie in $B$, and every estimate used the same lower bound on $n$ for every maximizing $t$. This proves Theorem 2. [Lean augmentation estimate and Sidon theorem](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean)
+Consequently $s(B)>(63/100)\sqrt N$. The chosen representatives all lie in $B$, and every estimate used the same lower bound on $n$ for every maximizing $t$. The Lean theorem `eventually_exists_sidon_subset_of_max_digitLevel_63_div_100` combines the prime-window projection, the parabola extraction and this squared comparison. The root-import example applies it to a level supplied by `exists_max_digitLevel`. [Lean Theorem 2](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean) · [Maximizing-level example](CheckPoissonDigitLevel.lean)
 
 ## 4. Exact finite checks and scope
 
-From the repository root, run the exact checker, build and audit the Lean proofs, and check the rank-moment and interval examples.
+From the repository root, run the exact checker, build and audit the Lean proofs, and check the examples for both theorems.
 
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
@@ -141,6 +141,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoiss
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonDigitLevel.lean
 ~~~
 
 Take the six points $(u,v)$ with nonnegative representatives $u+v\le2$ in $\mathbb F_3^2$. The checker applies every one of the 81 matrices to the points and tests each of the 63 nonempty subsets for equal images. A separate determinant computation gives the affine dimension of each subset and verifies its predicted number of collisions. Of the 20 triples, three are collinear. The totals at orders one through six are $486,135,44,15,6,1$. Direct image counts give one map occupying one cell, 32 occupying three and 48 occupying six. Their mean is $385/81$, also the alternating sum of the six totals divided by 81. The checker verifies both Bonferroni inequalities for each individual map. [Exact checker](check_poisson.py)
