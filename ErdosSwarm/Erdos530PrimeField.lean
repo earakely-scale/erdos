@@ -29,14 +29,13 @@ subset `S` with
   `exists_sidon_subset_real_of_modular_classes`: the case `F = ZMod p`, `p` an odd prime, with
   `p` in place of `|F|`, and its real form as written in (8).
 
-## What is and is not Lean-checked
+## Formalization status
 
-Lean-checked: the finite inequality (8) for a given map into an `F`-vector space that preserves
-equal pair sums. Not Lean-checked: that the note's symbol map into `V_p(B)` is such a map with
-`d_p(B)` distinct values (this file takes `V` and `f` as given and does not construct them); the
-asymptotic consequences stated after (8), namely the threshold `ρ > 1/2` at `p ~ √(3N/4)` and
-the gain `c₀(ε - 2ε²)`; and the remaining implication of the open task on the middle-energy
-lower bound, which is open. Nothing here is the Formal Conjectures statement of problem 530.
+This file proves the finite inequality (8) for a given map into an `F`-vector space that
+preserves equal pair sums. `Erdos530SymbolSpace.lean` constructs the note's space `V_p(B)` and
+proves the universal property of the symbol map with `d_p(B)` distinct values. Specializing
+(8) to that count is a follow-up task. The threshold `ρ > 1/2` and gain `c₀(ε - 2ε²)` at
+`p ~ √(3N/4)` have paper proofs. The structural implication in t-6d127193c0 remains open.
 -/
 
 namespace ErdosSwarm.Erdos530PrimeField
@@ -121,9 +120,8 @@ a map from `B` into a finite-dimensional `F`-vector space that preserves equal p
 If `f` takes at least `h` distinct values on `B`, then `B` has a Sidon subset `S` with
 `q ^ 2 * h ≤ q ^ 3 * |S| + h choose 2`, that is `|S| ≥ (h - (h choose 2) / q ^ 2) / q`.
 
-The space `V` and the map `f` are hypotheses: that the note's symbol map into `V_p(B)` is such a
-map with `d_p(B)` distinct values is not Lean-checked, and neither are the asymptotic
-consequences of (8). -/
+The space `V` and the map `f` are hypotheses here. The canonical space and its symbol map
+are constructed in `Erdos530SymbolSpace.lean`. -/
 theorem exists_sidon_subset_of_modular_classes {F : Type*} [Field F] [Fintype F] [DecidableEq F]
     (h2 : (2 : F) ≠ 0) {α V : Type*} [AddCommMonoid α] [AddCommGroup V] [Module F V]
     [FiniteDimensional F V] [DecidableEq V] (B : Finset α) (f : α → V)
