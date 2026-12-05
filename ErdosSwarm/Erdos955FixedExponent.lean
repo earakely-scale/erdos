@@ -190,27 +190,53 @@ private theorem harmonic_le_mul_rpow {D X : ℕ} (hX : 0 < X) (hDX : D ≤ X)
       add_le_add (Real.one_le_rpow hx hδ.le) le_rfl
     _ = _ := by ring
 
-/-- For a divisor gap down to `D ≤ X ^ θ`, each good fiber costs at most a constant
-times `X ^ (θ + 3 * δ)`. The three extra powers of `X ^ δ` bound the two divisor
-counts and the harmonic sum. The constant is uniform in the cutoff and the output. -/
-private theorem exists_divisorGap_fiber_le_rpow (L K C : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+/-- The proper divisors lie below `n`, so both their number and their size are at most `n`. -/
+private theorem s_le_sq (n : ℕ) : s n ≤ n ^ 2 := by
+  have hsub : n.properDivisors ⊆ range n :=
+    fun _ hd => mem_range.mpr (Nat.mem_properDivisors.mp hd).2
+  rw [s_eq_sum_properDivisors, pow_two]
+  calc
+    _ ≤ ∑ _d ∈ n.properDivisors, n :=
+      sum_le_sum fun _ hd => (Nat.mem_properDivisors.mp hd).2.le
+    _ = n.properDivisors.card * n := by simp
+    _ ≤ n * n := Nat.mul_le_mul_right _ (by simpa using card_le_card hsub)
+
+/-- For a divisor gap down to `D ≤ X ^ θ`, each good fiber has size at most a constant
+times `X ^ (θ + 3 * δ)`. An attained output is at most `X²`, so a divisor bound
+with exponent `δ / 2` costs at most `X ^ δ` for either divisor count.
+The constant and cutoff are uniform over all natural outputs. -/
+theorem exists_divisorGap_fiber_le_rpow (L K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ (X D : ℕ) (θ : ℝ), 0 < X → L ^ 2 ≤ X → θ ≤ 1 →
-      (D : ℝ) ≤ (X : ℝ) ^ θ → ∀ a : ℕ, 0 < a → a ≤ C * X →
+      (D : ℝ) ≤ (X : ℝ) ^ θ → ∀ a : ℕ,
       (((Ioc 0 X).filter fun n =>
         GoodFactorizationInput L K n ∧ DivisorGap X D n ∧ s n = a).card : ℝ) ≤
         M * (X : ℝ) ^ (θ + 3 * δ) := by
-  obtain ⟨B, hB, hdiv⟩ := exists_divisors_card_le_cutoff_rpow hδ
+  obtain ⟨B, hB, hdiv⟩ := exists_divisors_card_le_cutoff_rpow (half_pos hδ)
   have hB₀ : 0 ≤ B := zero_le_one.trans hB
-  let P := (L : ℝ) * (K : ℝ) ^ 2 * B * (B * (C : ℝ) ^ δ) * (1 + δ⁻¹)
-  refine ⟨1 + P, by dsimp [P]; positivity, fun X D θ hX hLX hθ hcut a ha haX => ?_⟩
+  let P := (L : ℝ) * (K : ℝ) ^ 2 * B * B * (1 + δ⁻¹)
+  refine ⟨1 + P, by dsimp [P]; positivity, fun X D θ hX hLX hθ hcut a => ?_⟩
   have hx : 0 < (X : ℝ) := Nat.cast_pos.mpr hX
   have hx₁ : 1 ≤ (X : ℝ) := by exact_mod_cast hX
   have hDX : (D : ℝ) ≤ X :=
     hcut.trans (by simpa using Real.rpow_le_rpow_of_exponent_le hx₁ hθ)
-  have htau : (a.divisors.card : ℝ) ≤ (B * (C : ℝ) ^ δ) * (X : ℝ) ^ δ := by
+  obtain hempty | ⟨n, hn⟩ := ((Ioc 0 X).filter fun n =>
+    GoodFactorizationInput L K n ∧ DivisorGap X D n ∧ s n = a).eq_empty_or_nonempty
+  · rw [hempty, card_empty, Nat.cast_zero]
+    positivity
+  obtain ⟨hnI, hgood, _, hout⟩ := mem_filter.mp hn
+  obtain ⟨hn₀, hnX⟩ := mem_Ioc.mp hnI
+  obtain ⟨p, hp, _, hpn, _⟩ := hgood.1
+  have ha : 0 < a := by
+    rw [← hout, s_eq_sum_properDivisors]
+    exact single_le_sum (f := id) (fun _ _ => Nat.zero_le _)
+      (Nat.one_mem_properDivisors_iff_one_lt.mpr (hp.one_lt.trans_le (Nat.le_of_dvd hn₀ hpn)))
+  have htau (m : ℕ) (hm : 0 < m) (hmX : m ≤ X ^ 2) :
+      (m.divisors.card : ℝ) ≤ B * (X : ℝ) ^ δ := by
     calc
-      _ ≤ B * (↑(C * X) : ℝ) ^ δ := hdiv _ _ ha haX
-      _ = _ := by rw [Nat.cast_mul, Real.mul_rpow (Nat.cast_nonneg C) hx.le, mul_assoc]
+      _ ≤ B * (↑(X ^ 2) : ℝ) ^ (δ / 2) := hdiv _ _ hm hmX
+      _ = _ := by
+        rw [Nat.cast_pow, ← Real.rpow_natCast_mul hx.le]
+        norm_num [show (2 : ℝ) * (δ / 2) = δ by ring]
   have hH := harmonic_le_mul_rpow hX (Nat.cast_le.mp hDX) hδ
   have hH₀ : 0 ≤ (harmonic D : ℝ) := by
     simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
@@ -224,11 +250,13 @@ private theorem exists_divisorGap_fiber_le_rpow (L K C : ℕ) {δ : ℝ} (hδ : 
   calc
     _ ≤ D + (L : ℝ) * ((K : ℝ) ^ 2 * D * (B * (X : ℝ) ^ δ)) *
         a.divisors.card * (harmonic D : ℝ) :=
-      card_goodFactorizationInput_divisorGap_fiber_le hLX ha (by positivity) (hdiv X)
+      card_goodFactorizationInput_divisorGap_fiber_le hLX ha (by positivity)
+        (fun e he heX => htau e he (heX.trans (Nat.le_self_pow (by decide) X)))
     _ ≤ (X : ℝ) ^ (θ + 3 * δ) +
         (L : ℝ) * ((K : ℝ) ^ 2 * (X : ℝ) ^ θ * (B * (X : ℝ) ^ δ)) *
-          ((B * (C : ℝ) ^ δ) * (X : ℝ) ^ δ) * ((1 + δ⁻¹) * (X : ℝ) ^ δ) :=
-      add_le_add hD (by gcongr)
+          (B * (X : ℝ) ^ δ) * ((1 + δ⁻¹) * (X : ℝ) ^ δ) := by
+      have haX : a ≤ X ^ 2 := hout ▸ (s_le_sq n).trans (Nat.pow_le_pow_left hnX 2)
+      exact add_le_add hD (by gcongr; exact htau a ha haX)
     _ = _ := by rw [hexp]; dsimp [P]; ring
 
 /-- At the inclusive cutoff `C*X`, the counting function is evaluated at `C*X+1`. -/
@@ -268,7 +296,7 @@ theorem eventually_card_truncated_preimage_le_of_divisorGap {A : Set ℕ} {C : �
   let b := max β 0
   let α := θ + 3 * κ
   let Q := ((C : ℝ) + 1) ^ b
-  obtain ⟨M, hM, hfib⟩ := exists_divisorGap_fiber_le_rpow L K C hκ
+  obtain ⟨M, hM, hfib⟩ := exists_divisorGap_fiber_le_rpow L K hκ
   have hdecay : Tendsto (fun X : ℕ => Q * M * (X : ℝ) ^ (-(1 - (b + α)))) atTop (𝓝 0) := by
     simpa using (((tendsto_rpow_neg_atTop (sub_pos.mpr hsum)).comp
       tendsto_natCast_atTop_atTop).const_mul (Q * M))
@@ -277,8 +305,8 @@ theorem eventually_card_truncated_preimage_le_of_divisorGap {A : Set ℕ} {C : �
   have hx : 0 < (X : ℝ) := Nat.cast_pos.mpr hX
   have hmiddle := card_truncated_preimage_le_exceptional_add A
     (fun n => GoodFactorizationInput L K n ∧ DivisorGap X (D X) n)
-    X (C * X + 1) (show 0 ≤ M * (X : ℝ) ^ α by positivity) (fun a ha hT => by
-      simpa only [and_assoc] using hfib X (D X) θ hX hLX hθ hDX a (by omega) (by omega))
+    X (C * X + 1) (show 0 ≤ M * (X : ℝ) ^ α by positivity) (fun a _ _ => by
+      simpa only [and_assoc] using hfib X (D X) θ hX hLX hθ hDX a)
   refine hmiddle.trans (add_le_add le_rfl ?_)
   calc
     _ ≤ (Q * (X : ℝ) ^ b) * (M * (X : ℝ) ^ α) :=
