@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos955AliquotResidues
 import ErdosSwarm.Erdos955AliquotTwoSquares
+import ErdosSwarm.Erdos955DivisorWindowBound
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
@@ -72,6 +73,10 @@ theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :
 /-- Pollack's prime-target case of the aliquot-sum conjecture. -/
 theorem erdos_955_variants_pollack_primes : type_of% @Erdos955.erdos_955.variants.pollack_primes :=
   ErdosSwarm.Erdos955.hasDensity_zero_prime_aliquot
+
+/-- The Pollack–Pomerance–Thompson bound for targets of growth at most X^(1/2+o(1)). -/
+theorem erdos_955_variants_pollack_pomerance_thompson_bound : type_of% @Erdos955.erdos_955.variants.pollack_pomerance_thompson_bound :=
+  ErdosSwarm.Erdos955.pollack_pomerance_thompson_bound
 
 /-- Troupe's sum-of-two-squares case of the aliquot-sum conjecture. -/
 theorem erdos_955_variants_troupe_sum_of_two_squares : type_of% @Erdos955.erdos_955.variants.troupe_sum_of_two_squares :=
