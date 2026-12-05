@@ -101,6 +101,8 @@ For \(L>14\), disjoint aligned shift sets stay disjoint after rounding, since ea
 
 **What remains open.** A distribution of admissible packings at one signed column difference supplies marginal counts. Constructing column sets requires these counts at different differences to arise from the same fibres. The parent task still needs either a construction with mean \((\beta+\eta)\sqrt M\) for infinitely many \(M\) and fixed \(\eta>0\), or an inequality excluding that mean for the worst partition. The present test leaves both possibilities open. The geometric window argument follows the cited swarm notes and the sliding-window method of Phal and Gemini. The literature comparison was limited to the offline sources. [Structured-host reduction](../upper-fibre-pairs/NOTES.md) · [Phal and Gemini, paper](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
 
+The three-type calibration system \((04)|2|6\) is examined in [three-type/NOTES.md](three-type/NOTES.md); it decides none of the 34 partitions.
+
 ## Reproduction
 
 From the repository root run

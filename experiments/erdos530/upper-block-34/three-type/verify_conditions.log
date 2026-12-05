@@ -1,0 +1,11 @@
+systems 60000 admissible 17734 mismatches 0
+exhaustive L = 1 systems 8 admissible 7 mismatches 0
+exhaustive L = 2 systems 64 admissible 44 mismatches 0
+exhaustive L = 3 systems 512 admissible 173 mismatches 0
+exhaustive L = 4 systems 4096 admissible 681 mismatches 0
+exhaustive L = 5 systems 32768 admissible 2067 mismatches 0
+exhaustive L = 6 systems 262144 admissible 6014 mismatches 0
+
+real	0m23.748s
+user	0m11.892s
+sys	0m0.008s

@@ -1,0 +1,2 @@
+k = 2, N = 12, 0 in A: (A, X) with 2k^2 distinct differences: 96; tilings (T): 96; of these with A Sidon: 32; of these satisfying (i)-(iv): 0; Proposition 2 confirmed on 96 of 96 tilings (T)
+k = 3, N = 27, 0 in A: (A, X) with 2k^2 distinct differences: 50328; tilings (T): 25596; of these with A Sidon: 108; of these satisfying (i)-(iv): 0; Proposition 2 confirmed on 25596 of 25596 tilings (T)

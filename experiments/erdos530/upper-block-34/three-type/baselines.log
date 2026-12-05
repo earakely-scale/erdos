@@ -1,0 +1,15 @@
+single-shift budgets of (1,1,1) at s = 0..7: ['3', '0', '3', '0', '2', '0', '1', '0']
+  s = 0 quadratic form: [['1', '0', '0'], ['0', '1', '0'], ['0', '0', '1']]
+  s = 2 quadratic form: [['0', '1', '1/2'], ['1', '0', '0'], ['1/2', '0', '0']]
+  s = 4 quadratic form: [['1', '0', '0'], ['0', '0', '1/2'], ['0', '1/2', '0']]
+joint packing: 3 packings of mass 1 cover each of the 9 ordered type pairs once; total mass 3 = budget at s = 0
+p =  7  L = m =  21  slices 3 + 3  admissible: True (A = S0, X ⊔ Y = S1), True (A = ∅, X = S0, Y = S1)  total/sqrt(L) = 1.3093
+p = 11  L = m =  55  slices 5 + 5  admissible: True (A = S0, X ⊔ Y = S1), True (A = ∅, X = S0, Y = S1)  total/sqrt(L) = 1.3484
+p = 19  L = m = 171  slices 9 + 9  admissible: True (A = S0, X ⊔ Y = S1), True (A = ∅, X = S0, Y = S1)  total/sqrt(L) = 1.3765
+p = 23  L = m = 253  slices 11 + 11  admissible: True (A = S0, X ⊔ Y = S1), True (A = ∅, X = S0, Y = S1)  total/sqrt(L) = 1.3831
+p = 31  L = m = 465  slices 15 + 15  admissible: True (A = S0, X ⊔ Y = S1), True (A = ∅, X = S0, Y = S1)  total/sqrt(L) = 1.3912
+baselines: all checks passed
+
+real	0m0.058s
+user	0m0.046s
+sys	0m0.006s

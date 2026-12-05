@@ -1,0 +1,40 @@
+LP status 0 orbits 666 least mass on {alpha = 0} on this support grid: 0.206349
+support 7 orbits, pivots 7 ; wrote moment_point.json
+
+real	0m8.026s
+user	0m3.418s
+sys	0m0.117s
+  E 1           = 1      ok
+  E |a|^2       = 1      ok
+  E |x|^2       = 1      ok
+  E |y|^2       = 1      ok
+  E |a|^4       = 5/3    ok
+  E |x|^4       = 5/3    ok
+  E |y|^4       = 5/3    ok
+  E |a|^2|x|^2  = 2/3    ok
+  E |a|^2|y|^2  = 2/3    ok
+  E |x|^2|y|^2  = 2/3    ok
+  E a^2 x*^2    = -1/3   ok
+  E a^2 x* y*   = -1/3   ok
+  E |a|^2 x y*  = -1/3   ok
+  E a x*        = 0      ok
+  E x y*        = 0      ok
+  E a y*        = 0      ok
+  E a^2 y*^2    = 2/3                    >= -1/3  ok
+  E x^2 y*^2    = 20/39                  >= -1/3  ok
+  E a^2 a* x*   = 0                      >= -1/3  ok
+  E a^2 a* y*   = 0                      >= -1/3  ok
+  E x^2 a* x*   = 0                      >= -1/3  ok
+  E x^2 a* y*   = 0                      >= -1/3  ok
+  E x^2 x* y*   = 5/39                   >= -1/3  ok
+  E y^2 a* x*   = 0                      >= -1/3  ok
+  E y^2 a* y*   = 0                      >= -1/3  ok
+  E y^2 x* y*   = 8/39                   >= -1/3  ok
+  E a x x* y*   = 0                      >= -1/3  ok
+  E a y x* y*   = 0                      >= -1/3  ok
+orbits 7 (N: 6, Z: 1); mass on {alpha = 0} = 13/63 = 0.206349
+moment point: all 16 equalities and 12 inequalities hold exactly
+
+real	0m0.164s
+user	0m0.093s
+sys	0m0.006s

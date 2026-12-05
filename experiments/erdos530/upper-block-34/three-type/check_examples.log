@@ -1,0 +1,10 @@
+12 (2, 2, 2) admissible: True  (i)-(iv) mod N: True  total/sqrt(N) = 1.7321  shift-2 cover: 9 of 12 residues, max mult 2  zeros of A^: [2, 6, 10]
+27 (3, 3, 3) admissible: True  (i)-(iv) mod N: True  total/sqrt(N) = 1.7321  shift-2 cover: 22 of 27 residues, max mult 2  zeros of A^: [9, 18]
+48 (4, 4, 4) admissible: True  (i)-(iv) mod N: True  total/sqrt(N) = 1.7321  shift-2 cover: 37 of 48 residues, max mult 2  zeros of A^: [8, 12, 24, 36, 40]
+49 (4, 4, 4) admissible: True  (i)-(iv) mod N: True  total/sqrt(N) = 1.7143  shift-2 cover: 41 of 49 residues, max mult 2  zeros of A^: []
+regression N=12 A={0,6} X={9,11} Y={10,11}: admissible over the integers: True  (i)-(iv) mod 12: False  -> OK
+unbalanced N=31 A={0,7,12} X={10,12,13,21} Y={13,23,27}: total 10  admissible: True  (i)-(iv) mod 31: True  -> OK
+Prop 3 at N=12: 39.713 <= 168.846 ; 83.000 = 83.000 >= 8.250 ; OK
+Prop 3 at N=27: 137.105 <= 718.712 ; 338.000 = 338.000 >= 110.370 ; OK
+Prop 3 at N=48: 560.665 <= 1994.537 ; 1647.000 = 1647.000 >= 528.938 ; OK
+Prop 3 at N=49: 358.383 <= 2086.372 ; 1214.000 = 1214.000 >= 531.918 ; OK
