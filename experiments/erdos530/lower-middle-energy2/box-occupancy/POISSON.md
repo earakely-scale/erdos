@@ -161,6 +161,17 @@ For $A=\mathbb F_3^2$ and $L(x,y)=x$, the set $\{(0,0),(0,1),(1,0)\}$ attains bo
 
 An independent enumeration over $\mathbb F_2$ and $\mathbb F_3$ checks every source subset, every endomorphism and the true maximum for every target intersection with the image. On the full ternary plane, maximizing the excess over $T$ for each map gives a mean of $34/81$, below the bound $4/9$. Run `python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_kernel_differences.py` from the repository root. [Exact enumeration](check_kernel_differences.py)
 
+### Variance of weighted kernel collisions
+
+Let $D$ be a finite set of nonzero source vectors with real weights $w_d$. For a uniform linear map $L$ to a space of order $q$, put $C(L)=\sum_{d\in D\cap\ker L}w_d$. On each source line $U$ through zero, let $s_U=\sum_{d\in D\cap U}w_d$. Then
+$$
+\mathbb E C=\frac{\sum_{d\in D}w_d}{q},\qquad
+\operatorname{Var} C=\frac{q-1}{q^2}\sum_{U:D\cap U\ne\varnothing}s_U^2.
+$$
+The mean uses the single-difference probability from the October 2026 sidon-palomar report. Two nonzero vectors on the same line have identical kernel indicators. For vectors on distinct lines, the probability that both map to zero is $q^{-2}$, so the two indicators have zero covariance. Summing over ordered vector pairs gives the stated sum of squares. If each line meets $D$ in at most $m$ points, Cauchy–Schwarz bounds the variance by $m(q-1)q^{-2}\sum_{d\in D}w_d^2$. [October report, Proposition 7.2](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L763-L794) · [Lean proof](../../../../ErdosSwarm/Erdos530KernelVariance.lean)
+
+For $D=(A-A)\setminus\{0\}$, weight $d$ by the number of ordered pairs $(a,b)\in A^2$ with $a-b=d$. Then $C(L)$ counts all ordered pairs of distinct points of $A$ with equal images and has mean $|A|(|A|-1)/q$. Signed weights can cancel on a line. For example, in $\mathbb F_3^2$ put weights $2,-1,3,1,-2$ at $(1,0),(2,0),(0,1),(0,2),(1,1)$ respectively. The three line totals are $1,4,-2$. The nine scalar maps have mean $1$ and variance $14/3$. The 81 plane maps have mean $1/3$ and variance $56/27$. Lean checks these finite moments by direct enumeration. The independent checker also compares the joint kernel indicators for every pair of nonzero vectors. [Root-import checks](CheckKernelVariance.lean) · [Exact enumeration](check_kernel_variance.py)
+
 ### How many points a random parabola retains
 
 Fix the image $I\subseteq\mathbb F_p^2$. For any profile $f:\mathbb F_p\to\mathbb F_p$, choose a slope $m$ and intercept $b$ independently and uniformly. Let $H$ count the points of $I$ on $y=f(x)+mx+b$, and let $j_x$ count the points above $x$. Then
@@ -269,6 +280,7 @@ From the repository root, run the exact checker, build and audit the Lean proofs
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_slice.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_sidon_translate.py
+python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_kernel_variance.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_square_strip.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_prescribed_projection.py
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_parabola_preimage.py
@@ -281,6 +293,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonfe
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaSlice.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckSidonTranslate.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckKernelVariance.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckSquareStrip.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTemplateConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaConcentration.lean
