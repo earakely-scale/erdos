@@ -12,8 +12,9 @@ For a target plane over a field of order `p`, a collinear triple collides with p
 of a colliding set joins its fibre with conditional probability `1 / p²`.
 
 These counts give the individual terms in equations (3) and (4) of
-`experiments/erdos530/lower-middle-energy2/box-occupancy/NOTES.md`. `Erdos530ProjectionMoments` checks
-the sums over all maps. The resulting Sidon bound is proved on paper there.
+`experiments/erdos530/lower-middle-energy2/box-occupancy/NOTES.md`.
+`Erdos530ProjectionMoments` checks the sums over all maps, and `Erdos530TripleSpan`
+deduces the finite Sidon bound (1).
 -/
 
 namespace ErdosSwarm.Erdos530ConditionalProjection
