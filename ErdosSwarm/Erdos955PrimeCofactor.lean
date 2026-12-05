@@ -1,4 +1,4 @@
-import ErdosSwarm.Erdos955
+import ErdosSwarm.Erdos955CoprimeCofactor
 
 /-!
 # Counting aliquot preimages by a prime factor
@@ -17,19 +17,8 @@ open scoped ArithmeticFunction.sigma
 /-- Multiplication by a new prime makes the aliquot sum affine in that prime. -/
 theorem s_mul_prime_of_not_dvd {m p : ℕ} (hp : p.Prime) (hpm : ¬p ∣ m) :
     s (m * p) = p * s m + σ 1 m := by
-  have hσ (n : ℕ) : σ 1 n = s n + n := by
-    rw [s_eq_sum_properDivisors, ArithmeticFunction.sigma_one_apply,
-      Nat.sum_divisors_eq_sum_properDivisors_add_self]
-  have hprod := (ArithmeticFunction.isMultiplicative_sigma (k := 1)).map_mul_of_coprime
-    (hp.coprime_iff_not_dvd.mpr hpm).symm
-  rw [hσ (m * p), hσ m, hσ p, s_prime hp] at hprod
-  rw [hσ m]
-  nlinarith only [hprod]
-
-private theorem s_pos_of_one_lt {m : ℕ} (hm : 1 < m) : 0 < s m := by
-  rw [s_eq_sum_properDivisors]
-  exact Finset.single_le_sum (f := id) (fun _ _ => Nat.zero_le _)
-    (Nat.one_mem_properDivisors_iff_one_lt.mpr hm)
+  rw [s_mul_of_coprime (hp.coprime_iff_not_dvd.mpr hpm).symm, s_prime hp, mul_one]
+  ac_rfl
 
 /-- For a fixed cofactor above one, eligible primes and their aliquot sums have the same order. -/
 theorem s_mul_prime_lt_iff {m p q : ℕ} (hm : 1 < m) (hp : p.Prime) (hq : q.Prime)
