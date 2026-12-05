@@ -19,6 +19,22 @@ namespace ErdosSwarm.Erdos955
 open Finset
 open _root_.Erdos955 (s)
 
+/-- Counting solutions to `P` below `m` counts the residues modulo `m` whose
+least natural representatives satisfy `P`. -/
+theorem card_filter_zmod_val_eq_count {m : ℕ} [NeZero m] (P : ℕ → Prop) [DecidablePred P] :
+    (univ.filter fun r : ZMod m => P r.val).card = Nat.count P m := by
+  rw [Nat.count_eq_card_filter_range]
+  apply card_nbij' ZMod.val (Nat.cast : ℕ → ZMod m)
+  · intro r hr
+    exact mem_filter.mpr ⟨mem_range.mpr (ZMod.val_lt _), (mem_filter.mp hr).2⟩
+  · intro n hn
+    obtain ⟨hnm, hPn⟩ := mem_filter.mp hn
+    exact mem_filter.mpr ⟨mem_univ _, by rwa [ZMod.val_natCast_of_lt (mem_range.mp hnm)]⟩
+  · intro r _
+    exact ZMod.natCast_zmod_val r
+  · intro n hn
+    exact ZMod.val_natCast_of_lt (mem_range.mp (mem_filter.mp hn).1)
+
 /-- A periodic predicate has the same natural density on aliquot sums as on the naturals. -/
 theorem hasDensity_aliquot_of_periodic {P : ℕ → Prop} {m : ℕ} {d : ℝ} (hm : 0 < m)
     (hP : Function.Periodic P m) (hd : {n : ℕ | P n}.HasDensity d) :
@@ -26,18 +42,7 @@ theorem hasDensity_aliquot_of_periodic {P : ℕ → Prop} {m : ℕ} {d : ℝ} (h
   classical
   let _ : NeZero m := ⟨hm.ne'⟩
   let R := univ.filter fun r : ZMod m => P r.val
-  have hcard : R.card = Nat.count P m := by
-    rw [Nat.count_eq_card_filter_range]
-    apply card_nbij' ZMod.val (Nat.cast : ℕ → ZMod m)
-    · intro r hr
-      exact mem_filter.mpr ⟨mem_range.mpr (ZMod.val_lt _), (mem_filter.mp hr).2⟩
-    · intro n hn
-      obtain ⟨hnm, hPn⟩ := mem_filter.mp hn
-      exact mem_filter.mpr ⟨mem_univ _, by rwa [ZMod.val_natCast_of_lt (mem_range.mp hnm)]⟩
-    · intro r _
-      exact ZMod.natCast_zmod_val r
-    · intro n hn
-      exact ZMod.val_natCast_of_lt (mem_range.mp (mem_filter.mp hn).1)
+  have hcard : R.card = Nat.count P m := card_filter_zmod_val_eq_count P
   rw [tendsto_nhds_unique hd (ErdosSwarm.Erdos929.hasDensity_of_periodic hm hP), ← hcard]
   simpa only [R, mem_filter, mem_univ, true_and, ZMod.val_natCast, hP.map_mod_nat] using
     hasDensity_aliquot_residues hm R
