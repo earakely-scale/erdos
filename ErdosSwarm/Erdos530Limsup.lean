@@ -1,3 +1,4 @@
+import ErdosSwarm.Erdos530Gap75.Main75
 import ErdosSwarm.Erdos530Gap78.Main78
 
 /-!
@@ -5,7 +6,8 @@ import ErdosSwarm.Erdos530Gap78.Main78
 
 Phal and Gemini deduce a limsup bound for `ℓ(N) / √N` from their eventual bound on
 `ℓ(N)` (Corollary 1.2). Here the same implication applies to any coefficient `c`,
-including the `77 / 78` of `Erdos530Gap78.visible_gap_78`.
+including `77 / 78` from `Erdos530Gap78.visible_gap_78` and `74 / 75` from
+`Erdos530Gap75.visible_gap_75_720`.
 -/
 
 namespace ErdosSwarm.Erdos530Limsup
@@ -27,5 +29,10 @@ theorem limsup_ell_div_sqrt_le_of_gap {c : ℝ} {N₀ : ℕ}
 theorem limsup_ell_div_sqrt_le :
     limsup (fun N : ℕ => (Erdos530FC.ell N : ℝ) / Real.sqrt N) atTop ≤ 77 / 78 :=
   limsup_ell_div_sqrt_le_of_gap Erdos530Gap78.visible_gap_78
+
+/-- The unconditional `74 / 75` upper bound for the limsup of `ℓ(N) / √N`. -/
+theorem limsup_ell_div_sqrt_le_74_75 :
+    limsup (fun N : ℕ => (Erdos530FC.ell N : ℝ) / Real.sqrt N) atTop ≤ 74 / 75 :=
+  limsup_ell_div_sqrt_le_of_gap Erdos530Gap75.visible_gap_75_720
 
 end ErdosSwarm.Erdos530Limsup
