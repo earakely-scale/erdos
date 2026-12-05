@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos530Gap75.Cover
 import ErdosSwarm.Erdos530Gap75.Data
 import ErdosSwarm.Erdos530Gap75.Parameters
 import ErdosSwarm.Erdos530Gap75.Energy
+import ErdosSwarm.Erdos530Gap75.GridLower
 import ErdosSwarm.Erdos530Gap78.Main78
 import ErdosSwarm.Erdos530Gap75.SeedLower
 import ErdosSwarm.Erdos530Gap75.Share
@@ -53,11 +54,8 @@ of a distance the same rounded weight, their shares add to one by `share_add_sha
 
 /- **A2** is proved by `missing_energy` in `Erdos530Gap75/Energy.lean`. -/
 
-/-- **A3b.** The `R = 32` certificate of §3 for the published table
-(`upper-smaller-k3/allocations-32.json`), brought into Lean by `decide +kernel` on a
-compact witness format (briefs A3b-0 … A3b-4 of `PLAN.md`). -/
-theorem grid_lower : ∃ P : Allocation, GridLower P := by
-  sorry
+/- **A3b** is proved by `grid_lower` in `GridLower.lean`, with the published
+`alloc32` as its witness. -/
 
 /- **A3a + A3c** follows from `seed_lower_of_grid : GridLower P → SeedLower P` in
 `Erdos530Gap75/SeedLower.lean`. The grid inequality holds at almost every rounding shift,

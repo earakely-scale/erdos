@@ -10,7 +10,7 @@ $$
 
 **Exact computation.** The verifier checked 131,841 pairs $(i,l)$ and the 513 reflected placements at full overlap. The certificate uses 490 witnesses, 7,348 blocks and 265,754 bytes. Three standalone replays took 1.64, 1.63 and 1.64 seconds. The projected Lean kernel time is about 30 minutes using the plan’s calibration, within the one-hour target. [Certificate](row.json) · [Exact verifier](verify.py) · [Allocation table](../upper-smaller-k3/allocations-32.json)
 
-**Proof on paper.** The argument below transfers the integer checks to all real mass vectors. This supplies the finite grid input to the coupled-shift refinement of the Phal–Gemini container argument. Formalizing that transfer and evaluating the certificate in Lean are subsequent briefs in the 74/75 plan. [Coupled-shift cover, §§2–3](../upper-smaller-k3/NOTES.md) · [Lean plan](../../../ErdosSwarm/Erdos530Gap75/PLAN.md) · [Phal and Gemini, §4](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
+**Lean proof.** The theorem `gridLower_alloc32` gives the strict bound $32+2/1000$ for every admissible placement and real mass vector. Lean checks the compact witnesses at this threshold, applies the seven-box inequality below, and averages the two numberings at full overlap. This supplies the finite grid input to the coupled-shift refinement of the Phal–Gemini container argument. [Grid bound](../../../ErdosSwarm/Erdos530Gap75/GridLower.lean) · [Coupled-shift cover, §§2–3](../upper-smaller-k3/NOTES.md) · [Phal and Gemini, §4](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
 
 ## The witness inequality
 
@@ -103,4 +103,25 @@ Five interleaved single-core replays with inputs in memory gave the following me
 | 77/78, plan estimate 7.208 min | 0.3857 s | 30.08 | 30.58 |
 | 102/103, plan reference 40 min | 2.1519 s | 29.92 | 30.31 |
 
-The data meet the 1 MB target, and both calibrations put the projected kernel replay below 60 minutes. The Lean kernel time for this particular certificate remains to be measured.
+The 265,754-byte certificate fits the 1 MB data budget. The Lean replay is split into separately compiled files as described below.
+
+## Lean data and geometric coverage
+
+The Lean data store each witness once, with the mass at bin zero in the least significant 16 bits. Rectangles sharing a witness and an allocation row form a batch. The 7,348 rectangles occupy 50 shards, each with at most 192 rectangles. After building the library, run the following commands in this directory to reproduce the source files and to compare the compiled data with `row.json`. The readback compares the interval, bounds, level and all 65 mass bins of every rectangle. [Emitter](gen_shards.py) · [Lean readback](DumpShards.lean)
+
+~~~sh
+python3 -IB gen_shards.py --verify
+python3 -IB gen_shards.py --check-lean
+~~~
+
+The kernel checks geometric coverage separately in each of the 48 published allocation rows. Bit $513i+k$ represents centre $i$ at overlap $l=i+k$. Intersecting the union of the rectangle masks with the required diagonal strip gives the strip itself. The theorem `grid_cells75` recovers a containing rectangle and its witness batch for every $0\le i\le l\le512$. At full overlap, `grid_cells75_full` supplies rectangles for both $i$ and $512-i$. [Mask proof](../../../ErdosSwarm/Erdos530Gap75/GridCoverage.lean) · [Coverage theorems](../../../ErdosSwarm/Erdos530Gap75/GridCells.lean)
+
+The checker receives a packed left profile for each allocation row and a packed right profile for each radius row. Within one profile, the ordinate at signed band $s$ and position $x$ is the 16-bit digit at $s(\mathrm{last}+1)+x$. Here $\mathrm{last}$ is the last knot or the radius. The 23 profile files certify all 70,092 ordinates against `Alloc32Row.profile` in the Lean kernel. A knot row passes zero as its unused right profile. The theorem `grid_inputs75` locates each placement in the five-integer block list of a shard, including the local witness index. [Packed profile specification](../../../ErdosSwarm/Erdos530Gap75/GridProfiles.lean) · [Checker input lists](../../../ErdosSwarm/Erdos530Gap75/GridData75/Format.lean)
+
+The numerical proofs in `K00.lean` through `K49.lean` apply `decide +kernel` to each of the 71 parts. To run them from the repository root, use `lake build ErdosSwarm.Erdos530Gap75.GridData75.Passed`. Lake saves each completed file so an interrupted build can resume. On the two-CPU worker, Lake reported 3.2 to 69 seconds of elapsed build time per numerical file, with a median of 20.5 seconds while jobs ran concurrently. The theorem `all_rows_passed` combines the part proofs. The theorem `grid_blocks75` then gives a witness satisfying `BlockOK75` on a rectangle containing each placement. [Numerical test](../../../ErdosSwarm/Erdos530Gap75/GridData75/CheckPart.lean) · [All parts](../../../ErdosSwarm/Erdos530Gap75/GridData75/Passed.lean) · [Witness for each placement](../../../ErdosSwarm/Erdos530Gap75/GridBlocks.lean)
+
+From the repository root, `scripts/check.sh` builds the grid theorem and audits its axioms. The following command checks the public existential and its concrete witness through `import ErdosSwarm`. It also checks both full-overlap numberings and shows that deleting a batch breaks coverage and lowering a witness level breaks its numerical certificate. [Public examples](CheckGridLower.lean)
+
+~~~sh
+lake env lean experiments/erdos530/grid-certificate-75/CheckGridLower.lean
+~~~

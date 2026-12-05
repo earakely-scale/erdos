@@ -74,7 +74,7 @@ reusable: the score is a different object.
 | score | deterministic `score t y gy` from one endpoint profile `ψ` | `score P t y neg r = ∫₀¹ roundedScore`, the share read from the table `P` at the overlap `l` of the two rounded hosts; both occurrences see the same rounded distance |
 | rounding | "some shift is at most the mean" (`rounding`) | the grid bound holds at **every** shift and is integrated (`seed_lower_of_grid`) |
 | grid threshold | `32 + 15/1000` (cover uses `14/1000`) | `32 + 2/1000` for both (cover error `0.001465`) |
-| certificate | 113 box witnesses, 92 KB | to be measured (A3b-0), see below |
+| certificate | 113 box witnesses, 92 KB | 490 witnesses, 7,348 rectangles, 265,754 bytes of JSON |
 | `δ` | `0.036925` | `0.03596` |
 | outer cover at the final threshold | two-stage, `m ≥ 2^240`, tail at `m ≥ 2^360` | the same for the milestone; three passes for `2^512` |
 
@@ -88,7 +88,7 @@ Estimates are agent turns (about one hour) for a member who knows the `Erdos530G
 | A1a | `share_add_share` | note §2 (5) | D0 | proved in [Share.lean](Share.lean) |
 | A1b | `charging : Charging P` | note §1 property 1, §2 (4) and last ¶ | A1a | **proved** in `Charging.lean` (imported from the root; removed from `Plan.lean`) |
 | A2 | `missing_energy : MissingEnergy` | note §1, display before (3) | D0 | 1, starter (`missing_energy_of_kernel` + the right-endpoint sum of eight tents, as `Energy.lean`) |
-| A3b | `grid_lower : ∃ P, GridLower P` | note §3, `allocations-32.json`, `check.py` | D0 | split A3b-0 … A3b-4 below, 7–10 in total |
+| A3b | `grid_lower : ∃ P, GridLower P` | note §3, `allocations-32.json`, `check.py` | D0 | proved for `alloc32` in [GridLower.lean](GridLower.lean) |
 | A3ac | `seed_lower_of_grid : GridLower P → SeedLower P` | note §2 (4), §3 last ¶ | D0 | **proved** in `SeedLower.lean` (imported from the root; removed from `Plan.lean`) |
 | A4 | `cover_of_inputs : Charging P → MissingEnergy → SeedLower P → Cover75` | note §1 (3), Theorem 1 | D0 (inputs are hypotheses) | **proved** in `Cover.lean` (imported from the root; removed from `Plan.lean`) |
 | B4′ | `pair_tail_75 : PairTail75` | note §4, `tail75_check.py` | D0 | **proved** in `Parameters.lean` (imported from the root; no longer a `sorry` of `Plan.lean`) |
@@ -160,10 +160,10 @@ What makes a compact certificate likely:
   a block of peaks. The case count is 2.2 times smaller than for 77/78 (131,841 pairs against
   about 296,000 centre–peak pairs: 385 centres with about 770 admissible peaks each).
 
-By that analogy I expect 100–300 witnesses, 100–400 KB and a few kernel-minutes. **This is an
-estimate, not a measurement**; A3b-0 has to produce the number, and it is the main risk of
-stage 1. If no compact format is found, the fallback is to shard the 29 MB (about 60 files of
-500 KB), which costs hours of `check.sh` and should be refused.
+The compact certificate uses 490 witnesses with 65 mass bins each. Its 7,348 rectangles
+cover all 131,841 placements. The exact integer replay gives a minimum of
+`1718207086456169/53687091200000`. The Lean kernel checks the strict threshold
+`32 + 2/1000` for every rectangle. [Certificate and reproduction commands](../../experiments/erdos530/grid-certificate-75/NOTES.md)
 
 * **A3b-0** (experiment, Python, do first). `experiments/erdos530/grid-certificate-75/`:
   a generator of seven-box witnesses for the `R = 32` table at threshold `32 + 2/1000`, an
@@ -194,10 +194,13 @@ stage 1. If no compact format is found, the fallback is to shard the 29 MB (abou
   `numberedLower_of_gridCheck75` gives `NumberedLower alloc32 l i` at every placement of every
   block listed in a successful `gridCheck75 r last PL PR ws blocks`, for a table row with
   `RowShape row r last` whose profiles are the packed digits `prof75 PL/PR (last + 1)`
-  (`shareOK_coefS75`: the range minima `own75` and maxima `partner75` meet `ShareOK`). What
-  remains for A3b-4: the shards, the profile digits, coverage of all `0 ≤ i ≤ l ≤ 512`, and
-  `gridLower_of_numbered_nat` (`NumberedLower alloc32 l i` for all `i ≤ l ≤ 512` gives `GridLower alloc32`).
-* **A3b-4.** The data shards (`decide +kernel`), the coverage lemma and `grid_lower`. 1 turn.
+  (`shareOK_coefS75`: the range minima `own75` and maxima `partner75` meet `ShareOK`).
+  The theorem `gridLower_of_numbered_nat` includes both numberings at full overlap.
+* **A3b-4.** The 50 numerical shards certify every rectangle. For `i ≤ l ≤ 512`,
+  `grid_blocks75` supplies a checked rectangle containing `(i, l - i)` in the selected
+  allocation row. Applying the soundness theorem gives `numberedLower_alloc32`.
+  The root exports `gridLower_alloc32 : GridLower alloc32` and the plan's existential
+  `grid_lower`. [Coverage](GridCells.lean) · [Checked rectangles](GridBlocks.lean) · [Grid bound](GridLower.lean)
 
 ### Stage 3 (`2^512`): the three-pass cover
 
