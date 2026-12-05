@@ -287,6 +287,7 @@ import ErdosSwarm.Erdos69SurvivingTail
 import ErdosSwarm.Erdos69Truncation
 import ErdosSwarm.Erdos955
 import ErdosSwarm.Erdos955AliquotResidues
+import ErdosSwarm.Erdos955AliquotSquares
 import ErdosSwarm.Erdos955AliquotTwoSquares
 import ErdosSwarm.Erdos955CoprimeCofactor
 import ErdosSwarm.Erdos955MaximalFactor
