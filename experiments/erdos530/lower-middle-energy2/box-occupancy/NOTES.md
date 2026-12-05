@@ -1,6 +1,6 @@
 # Sidon subsets from triple collisions in finite-field projections
 
-Every sufficiently large $n$-point set with an injective sum-preserving map into $\{0,\ldots,7\}^r$ has a Sidon subset of size at least $(49/90)\sqrt n$, uniformly in $r$. For the augmented largest digit levels of §6 of the middle-energy note, the guarantee is $(11/20)\sqrt N$ on the scale of the entire augmented set. Both coefficients exceed $\sqrt{8/27}$, the coefficient obtained for box models by counting pair collisions in the October 2026 sidon-palomar report. The improvement comes from counting how many additional points can join a triple in a projection fibre. Lean checks the finite projection bound (1) for additive commutative monoids and the uniform triple-span cap of 64 for eight-digit boxes. The asymptotic corollaries for boxes and digit levels have paper proofs below. [October report, Proposition 7.2 and box-model corollary](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L763-L820) · [Middle-energy note, §6](../../lower-middle-energy/NOTES.md#6-what-a-decomposition-would-still-need-to-prove)
+Every sufficiently large $n$-point set with an injective sum-preserving map into $\{0,\ldots,7\}^r$ has a Sidon subset of size at least $(25655/47097)\sqrt n$, uniformly in $r$. For the augmented largest digit levels of §6 of the middle-energy note, the guarantee is $(11/20)\sqrt N$ on the scale of the entire augmented set. Both coefficients exceed $\sqrt{8/27}$, the coefficient obtained for box models by counting pair collisions in the October 2026 sidon-palomar report. The improvement comes from counting how many additional points can join a triple in a projection fibre. Lean checks the finite projection bound (1) for additive commutative monoids, the triple-span cap of 64 and the uniform coefficient for eight-digit boxes. The squared-norm-level and augmented-set bounds have paper proofs below. [October report, Proposition 7.2 and box-model corollary](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L763-L820) · [Middle-energy note, §6](../../lower-middle-energy/NOTES.md#6-what-a-decomposition-would-still-need-to-prove)
 
 ## 1. A finite projection bound
 
@@ -90,6 +90,8 @@ This quadratic has one negative root and one positive root, and is positive at z
 
 **Corollary for boxes.** Every sufficiently large set of size $n$ with the integer box model of §2 satisfies $s(A)\ge(25655/47097)\sqrt n>(49/90)\sqrt n$. For a squared-norm level, the corresponding lower bound is $(6671/12105)\sqrt n$. Both applications satisfy $Mx^2\ge2$ on the whole interval. The two target coefficients exceed $\sqrt{8/27}$ since $27(49/90)^2-8=1/300$ and $27(11/20)^2-8=67/400$.
 
+The Lean theorem `exists_threshold_sidon_subset_of_eight_digit_box` chooses a single $n_0$ before the dimension, source monoid and integer coordinate map. Its finite estimate keeps the exact pair and triple counts in (1). For $M=64$, clearing the positive denominators in $F_{64}(x)-25655/47097$ gives $(9-7x)(234560x^2-129024x-162223)$. The quadratic is positive for $x\ge 7/6$, and the first factor vanishes at $x=9/7$. This proves the coefficient at the closed endpoint. The root-import examples check both endpoint fractions, the exact margin over $49/90$ and a family of varying box models. [Lean box theorem](../../../../ErdosSwarm/Erdos530BoxOccupancy.lean) · [Root-import examples](CheckBoxOccupancy.lean)
+
 **Corollary for the augmented digit level.** Take any largest squared-norm level of the $r$-digit box, encode its points in base 16 and call the resulting integer set $B$. Put $n=|B|$, $H=4^r$, $G=\{0,\ldots,H\}\cup H\{0,\ldots,H\}$ and $N=|B\cup G|$. Equal pair sums in $B$ give equal digit sums in every coordinate because the largest digit sum is $14$. The accepted digit-level theorem gives $8^r/(49r+1)\le n\le8^r$. In particular $n\to\infty$. The two progressions in $G$ meet in $\{0,H\}$, so $|G|=2H$ and
 $$
  1\le\frac{N}{n}\le 1+2(49r+1)2^{-r}.
@@ -113,6 +115,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckCondi
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckProjectionMoments.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTripleSpan.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBoxSpan.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBoxOccupancy.lean
 ~~~
 
 In the eight-by-eight square over $\mathbb F_{11}$, the origin and the two unit vectors attain the cap 64. The affine span of $(0,0),(1,0),(2,0)$ meets the same square in eight points. [Lean box examples](CheckBoxSpan.lean)
