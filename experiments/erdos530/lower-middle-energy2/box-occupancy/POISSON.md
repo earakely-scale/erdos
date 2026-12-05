@@ -290,6 +290,12 @@ For a prescribed projection of a dense digit sample, the same $K/p$ probability 
 
 For a uniform projection and $0<a\le n/p^2\le b$, every affine square strip simultaneously leaves at least $a/(4(1+a))-o_{\mathbb P}(1)$ of all plane cells occupied outside it. The proof uses the collision variances for scalar and plane projections of the same digit sample. [Proof and exact enumeration](UNIFORM_SQUARE_STRIP.md)
 
+### Worst shared-shift probability for a fixed image
+
+Let $u$ be the largest single-template failure probability in a nonempty translation-closed family in a finite abelian group of order $v$. The test may depend on the shifted template and the fixed image. If $B$ is the bad-shift set of a template attaining $u$, then $|B|=uv$. For each $z$, exactly $(v-|B|)^K$ ordered offset tuples have $z\notin\bigcup_j(a_j+B)$. Thus some tuple covers at least $1-(1-u)^K$ of the group. Translating the maximizing template by $-a_j$ makes its bad-shift set $a_j+B$. The union bound gives the other inequality, so the largest failure probability of a length-$K$ list lies between $1-(1-u)^K$ and $\min(1,Ku)$. Single-translate intersection averaging also appears in the October report's pullback lemma. [Lean proof](../../../../ErdosSwarm/Erdos530TranslateCovering.lean) · [October report, Singer extraction](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L305-L321)
+
+For $I=\{0,1,3\}\subset\mathbb Z/7\mathbb Z$, take all singleton templates and the failure test $|H-3/7|\ge1/2$. The single-template failure probability is $3/7$. Repeated entries give three bad shifts and distinct entries give five. Among all 49 ordered pairs the maximum covered fraction is $5/7$ and the mean uncovered fraction is $16/49$. [Root-import enumeration](CheckTranslateCovering.lean)
+
 ## 4. Exact finite checks and scope
 
 From the repository root, run the exact checker, build and audit the Lean proofs, and check the examples for both theorems.
@@ -318,6 +324,7 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckSidon
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckKernelVariance.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckSquareStrip.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTemplateConcentration.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckTranslateCovering.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaPreimage.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonDigitLevel.lean

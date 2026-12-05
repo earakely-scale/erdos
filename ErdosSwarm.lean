@@ -142,6 +142,7 @@ import ErdosSwarm.Erdos530PrimeField
 import ErdosSwarm.Erdos530ParabolaSlice
 import ErdosSwarm.Erdos530SidonTranslate
 import ErdosSwarm.Erdos530TemplateConcentration
+import ErdosSwarm.Erdos530TranslateCovering
 import ErdosSwarm.Erdos530SquareStrip
 import ErdosSwarm.Erdos530ParabolaUnion
 import ErdosSwarm.Erdos530ParabolaCrossings
