@@ -30,6 +30,8 @@ $$
  \ \ge\ 3(\mathbb E T)^2.                                            \tag{2}
 $$
 
+Lean checks the identity for $U$, the single-profile inequality, and the bound $3(\mathbb E T)^2\le(\mathbb E U)(3\mathbb E T+4\mathbb E Q)$ for uniform finite averages. [Lean fibre inequalities](../../../../ErdosSwarm/Erdos530OccupancyMoments.lean)
+
 The images of any independent vectors are independent and uniform in $\mathbb F_p^2$, by completing them to a basis. A given pair therefore collides with probability $p^{-2}$. A given triple $D$ collides precisely when $L$ vanishes on the direction space of its affine span. Its collision probability $w_D$ is $p^{-2}$ for a collinear triple and $p^{-4}$ otherwise. In particular
 $$
  \mathbb E P=\binom n2/p^2,\qquad

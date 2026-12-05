@@ -132,6 +132,7 @@ import ErdosSwarm.Erdos530RowChebyshev
 import ErdosSwarm.Erdos530RowAsymptotic
 import ErdosSwarm.Erdos530Chernoff
 import ErdosSwarm.Erdos530Occupancy
+import ErdosSwarm.Erdos530OccupancyMoments
 import ErdosSwarm.Erdos530Gap.DeletionKernel
 import ErdosSwarm.Erdos530Gap.Fingerprint
 import ErdosSwarm.Erdos530Gap.Hoeffding
