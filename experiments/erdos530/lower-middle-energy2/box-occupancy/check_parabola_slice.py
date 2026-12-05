@@ -53,9 +53,53 @@ def check_triangle():
           f"mean {mean}, variance {variance}")
 
 
+def check_projected_triangle():
+    """Check the conditional variance and integer representatives for every triple."""
+    p = 3
+    rows = [(x, y) for x, y in product(range(p), repeat=2) if x + y <= 2]
+    curves = graphs(tuple(x*x % p for x in range(p)))
+    center = Fraction(1, 2)
+    histogram = Counter()
+    variance_sum = Fraction()
+    occupancy_error_sum = Fraction()
+    for a, b, c, d in product(range(p), repeat=4):
+        labels = {x + 16*y: ((a*x + b*y) % p, (c*x + d*y) % p) for x, y in rows}
+        representatives = {}
+        for n, point in labels.items():
+            representatives.setdefault(point, n)
+        image = set(representatives)
+        occupied = Fraction(len(image), p**2)
+        occupancy_error_sum += (occupied - center)**2
+        sizes = []
+        for curve in curves:
+            section = image & curve
+            source = [representatives[z] for z in section]
+            assert len(source) == len(set(source)) == len(section)
+            assert {labels[n] for n in source} == section
+            sums = {u + v for u, v in combinations_with_replacement(source, 2)}
+            assert len(sums) == len(source) * (len(source) + 1) // 2
+            sizes.append(Fraction(len(section), p))
+            histogram[len(section)] += 1
+        assert sum(sizes) / len(curves) == occupied
+        variance_sum += sum((s - occupied)**2 for s in sizes) / len(curves)
+
+    maps = p**4
+    triples = maps * len(curves)
+    assert sum(histogram.values()) == triples == 729
+    assert histogram == {0: 84, 1: 237, 2: 306, 3: 102}
+    slice_error = sum(k * (Fraction(h, p) - center)**2 for h, k in histogram.items()) / triples
+    occupancy_error = occupancy_error_sum / maps
+    variance = variance_sum / maps
+    assert slice_error - occupancy_error == variance == Fraction(362, 6561) < Fraction(1, 4*p)
+    print(f"All {triples} ternary triangle triples give counts {dict(sorted(histogram.items()))}")
+    print(f"At center {center}, slice error {slice_error}, occupancy error {occupancy_error}, "
+          f"mean conditional variance {variance}. All integer lifts are bijective and Sidon.")
+
+
 if __name__ == "__main__":
     check_all_subsets(2)
     check_all_subsets(3)
     check_triangle()
+    check_projected_triangle()
     for prime in (3, 5, 7):
         check_parabolas(prime)

@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530BoxOccupancy
 import ErdosSwarm.Erdos530DigitLevel
+import ErdosSwarm.Erdos530ParabolaConcentration
 import ErdosSwarm.Erdos530PrimeWindowOccupancy
 
 /-!
@@ -10,7 +11,9 @@ of size greater than `(63/100) √N` for all sufficiently large dimensions.
 Here `N` counts the level together with the two progressions at scale `4 ^ r`.
 The dimension threshold works for every choice among tied levels. This is
 Theorem 2 of `experiments/erdos530/lower-middle-energy2/box-occupancy/POISSON.md`.
-The triple-span bound also gives the coefficient `11/20`.
+Uniform sampling of the plane map, slope and intercept attains the same strict
+bound with probability tending to one. The triple-span bound also gives the
+coefficient `11/20`.
 -/
 
 namespace ErdosSwarm.Erdos530DigitLevel
@@ -195,5 +198,158 @@ theorem eventually_exists_sidon_subset_of_max_digitLevel_63_div_100 :
   have hn := (pow_pos (by decide : 0 < (4 : ℕ)) r).trans_le hsize
   exact ⟨S, hS, hsid,
     (sqrt_lt_of_augmentation hn hN (by norm_num) (by norm_num) (by norm_num)).trans hlevel⟩
+
+open Erdos530ParabolaConcentration Erdos530ParabolaSlice
+
+/-- Read the base-16 digits of an integer, reduce them modulo the prime and
+apply the sampled linear map. -/
+def projectLevelDigits {r p : ℕ} [Fact p.Prime]
+    (L : (Fin r → ZMod p) →ₗ[ZMod p] ZMod p × ZMod p) (n : ℕ) : ZMod p × ZMod p :=
+  L fun i => ((n / 16 ^ (i : ℕ) % 16 : ℕ) : ZMod p)
+
+private theorem digit_at_encoding {r : ℕ} (v : Fin r → ℕ) (hv : ∀ i, v i < 16) (i : Fin r) :
+    Behrend.map 16 v / 16 ^ (i : ℕ) % 16 = v i := by
+  induction r with
+  | zero => exact Fin.elim0 i
+  | succ r ih =>
+    refine Fin.cases ?_ (fun j => ?_) i
+    · simp only [Fin.val_zero, pow_zero, Nat.div_one, Behrend.map_mod, Nat.mod_eq_of_lt (hv 0)]
+    · have hdiv : Behrend.map 16 v / 16 = Behrend.map 16 (v ∘ Fin.succ) := by
+        rw [Behrend.map_succ', Nat.add_mul_div_right _ _ (by decide), Nat.div_eq_of_lt (hv 0),
+          Nat.zero_add]
+      rw [Fin.val_succ, pow_succ', ← Nat.div_div_eq_div_mul, hdiv]
+      exact ih (v ∘ Fin.succ) (fun j => hv j.succ) j
+
+private theorem projectLevelDigits_encode {r p : ℕ} [Fact p.Prime]
+    (L : (Fin r → ZMod p) →ₗ[ZMod p] ZMod p × ZMod p) {v : Fin r → ℕ}
+    (hv : v ∈ Behrend.box r 8) :
+    projectLevelDigits L (Behrend.map 16 v) = L (fun i => (v i : ZMod p)) := by
+  unfold projectLevelDigits
+  apply congrArg L
+  funext i
+  rw [digit_at_encoding v (fun j => (Behrend.mem_box.mp hv j).trans (by decide)) i]
+
+/-- Every sample in odd characteristic has Sidon representatives in the
+integer level, with a bijection onto precisely the slice of that sample. -/
+theorem exists_sidon_representatives_digitLevel {r t p : ℕ} [Fact p.Prime] (hp : p ≠ 2)
+    (u : ParabolaSample r p) :
+    ∃ S ⊆ digitLevel r t, IsSidon (S : Set ℕ) ∧
+      Set.BijOn (projectLevelDigits u.1) (S : Set ℕ) (projectedSlice (levelRows r t) u) ∧
+      S.card = (projectedSlice (levelRows r t) u).card := by
+  let g := projectLevelDigits u.1
+  have hg {v : Fin r → ℕ} (hv : v ∈ Behrend.sphere r 8 t) :
+      g (Behrend.map 16 v) = u.1 (fun i => (v i : ZMod p)) :=
+    projectLevelDigits_encode u.1 (Behrend.sphere_subset_box hv)
+  have himage : (digitLevel r t).image g = ((levelRows r t).image (modRow p)).image u.1 := by
+    rw [digitLevel, image_image, image_image]
+    ext y
+    constructor
+    · rintro hy
+      obtain ⟨v, hv, rfl⟩ := mem_image.mp hy
+      let row (i) : Fin 8 := ⟨v i, Behrend.mem_box.mp (Behrend.sphere_subset_box hv) i⟩
+      exact mem_image.mpr ⟨row, mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hv).2⟩, (hg hv).symm⟩
+    · rintro hy
+      obtain ⟨row, hrow, rfl⟩ := mem_image.mp hy
+      have hv : (fun i => (row i).val) ∈ Behrend.sphere r 8 t := mem_filter.mpr
+        ⟨Behrend.mem_box.mpr fun i => (row i).isLt, (mem_filter.mp hrow).2⟩
+      exact mem_image.mpr ⟨_, hv, hg hv⟩
+  have hadd : ∀ a ∈ digitLevel r t, ∀ b ∈ digitLevel r t, ∀ c ∈ digitLevel r t,
+      ∀ d ∈ digitLevel r t, a + b = c + d → g a + g b = g c + g d := by
+    intro a ha b hb c hc d hd heq
+    simp only [digitLevel, mem_image] at ha hb hc hd
+    obtain ⟨v, hv, rfl⟩ := ha
+    obtain ⟨w, hw, rfl⟩ := hb
+    obtain ⟨x, hx, rfl⟩ := hc
+    obtain ⟨y, hy, rfl⟩ := hd
+    have h := digit_sums_eq (Behrend.sphere_subset_box hv) (Behrend.sphere_subset_box hw)
+      (Behrend.sphere_subset_box hx) (Behrend.sphere_subset_box hy) heq
+    rw [hg hv, hg hw, hg hx, hg hy, ← map_add, ← map_add]
+    apply congrArg u.1
+    funext i
+    simpa only [Pi.add_apply, Nat.cast_add] using congrArg (Nat.cast (R := ZMod p)) (congrFun h i)
+  obtain ⟨S, hS, hsid, himg, hinj, hcard⟩ :=
+    exists_sidon_representatives_parabolaSlice (Erdos530PrimeField.two_ne_zero_zmod hp)
+      (digitLevel r t) g hadd u.2
+  rw [himage] at himg hcard
+  refine ⟨S, hS, hsid, ?_, hcard⟩
+  have himg' : S.image g = projectedSlice (levelRows r t) u := himg
+  rw [← himg', coe_image]
+  exact hinj.bijOn_image
+
+/-- Samples whose particular parabola slice has a Sidon lift exceeding
+`(63/100) √N`, with `N` counting the augmented level. -/
+noncomputable def successfulLevelSamples (r t p : ℕ) [Fact p.Prime]
+    [Fintype ((Fin r → ZMod p) →ₗ[ZMod p] ZMod p × ZMod p)] : Finset (ParabolaSample r p) := by
+  classical
+  exact univ.filter fun u => ∃ S ⊆ digitLevel r t, IsSidon (S : Set ℕ) ∧
+    Set.BijOn (projectLevelDigits u.1) (S : Set ℕ) (projectedSlice (levelRows r t) u) ∧
+    (63 / 100 : ℝ) * Real.sqrt (augmentedDigitLevel r t).card < S.card
+
+private theorem large_slice_of_close {n p H : ℕ} {M a : ℝ} (hp : 0 < (p : ℝ))
+    (hhi : (p : ℝ) ≤ 15 / 16 * Real.sqrt n) (hmean : (253 / 400 : ℝ) * p * Real.sqrt n < M)
+    (hM : |M / (p : ℝ) ^ 2 - a| < 1 / 2000) (hH : |(H : ℝ) / p - a| < 1 / 2000) :
+    (1263 / 2000 : ℝ) * Real.sqrt n < H := by
+  have hlower : 253 / 400 * Real.sqrt n < M / p :=
+    (lt_div_iff₀ hp).2 (by linarith only [hmean])
+  have herr : M / (p : ℝ) ^ 2 - 1 / 1000 < (H : ℝ) / p := by
+    linarith only [(abs_lt.mp hM).2, (abs_lt.mp hH).1]
+  have hshift := mul_lt_mul_of_pos_right herr hp
+  rw [sub_mul, show M / (p : ℝ) ^ 2 * p = M / p by field_simp, div_mul_cancel₀ _ hp.ne'] at hshift
+  linarith only [hlower, hshift, hhi, Real.sqrt_nonneg (n : ℝ)]
+
+/-- With probability tending to one, the sampled slice lifts bijectively to
+a Sidon subset of size strictly greater than `(63/100) √N`. One dimension
+threshold works for all maximizing levels and all primes in the closed window. -/
+theorem eventually_fraction_successfulLevelSamples_gt {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ r : ℕ in atTop, ∀ t : ℕ, (∀ s, (digitLevel r s).card ≤ (digitLevel r t).card) →
+      ∀ (p : ℕ) [Fact p.Prime] [Fintype ((Fin r → ZMod p) →ₗ[ZMod p] ZMod p × ZMod p)],
+      (17 / 20 : ℝ) * Real.sqrt (digitLevel r t).card ≤ p →
+      (p : ℝ) ≤ 15 / 16 * Real.sqrt (digitLevel r t).card →
+        1 - ε < ((successfulLevelSamples r t p).card : ℝ) / Fintype.card (ParabolaSample r p) := by
+  classical
+  have hB : (0 : ℝ) < 2 := by norm_num
+  have hδ : (0 : ℝ) < 1 / 2000 := by norm_num
+  filter_upwards [eventually_ge_atTop 19, Erdos530DigitMoments.eventually_lt_prime 2 hB,
+    eventually_lt_meanImageSize, Erdos530PoissonOccupancy.eventually_meanImageSize_div_close hB hδ,
+    eventually_sliceFraction_concentration hB hε hδ] with r hr hprime hmean happrox hconc
+  intro t hmax p hp maps hlo hhi
+  let X := levelRows r t
+  have hcard : X.card = (digitLevel r t).card := card_levelRows r t
+  have hdense := pow_eight_le_of_max hmax
+  rw [← hcard] at hdense hlo hhi
+  have hp' : (0 : ℝ) < p := by exact_mod_cast hp.out.pos
+  have hρ : (X.card : ℝ) / (p : ℝ) ^ 2 ≤ 2 := by
+    apply (div_le_iff₀ (sq_pos_of_pos hp')).2
+    have hsq := pow_le_pow_left₀ (mul_nonneg (by norm_num) (Real.sqrt_nonneg _)) hlo 2
+    rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)] at hsq
+    linarith only [hsq, Nat.cast_nonneg (α := ℝ) X.card]
+  have hodd : p ≠ 2 := (hprime p X hdense hρ).ne'
+  obtain ⟨hsize, hN⟩ := card_bounds_of_max hr hmax
+  rw [← hcard] at hsize hN
+  have hn := (pow_pos (by decide : 0 < (4 : ℕ)) r).trans_le hsize
+  have hgap : (63 / 100 : ℝ) * Real.sqrt (augmentedDigitLevel r t).card <
+      (1263 / 2000 : ℝ) * Real.sqrt X.card :=
+    sqrt_lt_of_augmentation hn hN (by norm_num) (by norm_num) (by norm_num)
+  let a := 1 - Real.exp (-((X.card : ℝ) / (p : ℝ) ^ 2))
+  let bad := univ.filter fun u : ParabolaSample r p => 1 / 2000 ≤ |sliceFraction X u - a|
+  let good := successfulLevelSamples r t p
+  have hbad : (bad.card : ℝ) / Fintype.card (ParabolaSample r p) < ε := (hconc p X hdense hρ).2
+  have hcover : goodᶜ ⊆ bad := by
+    intro u hu
+    by_contra h
+    have hclose : |sliceFraction X u - a| < 1 / 2000 := by simpa [bad] using h
+    have hlarge := large_slice_of_close hp' hhi (hmean p X hdense hlo hhi)
+      (happrox p X hdense hρ) (H := (projectedSlice X u).card) hclose
+    obtain ⟨S, hS, hsid, hbij, hc⟩ := exists_sidon_representatives_digitLevel (t := t) hodd u
+    apply (mem_compl.mp hu)
+    exact mem_filter.mpr ⟨mem_univ _, S, hS, hsid, hbij, by rw [hc]; exact hgap.trans hlarge⟩
+  have htotal : (0 : ℝ) < Fintype.card (ParabolaSample r p) := by exact_mod_cast Fintype.card_pos
+  have hcount : Fintype.card (ParabolaSample r p) ≤ good.card + bad.card :=
+    (card_add_card_compl good).symm.le.trans (Nat.add_le_add_left (card_le_card hcover) _)
+  apply (lt_div_iff₀ htotal).2
+  have hcount' : (Fintype.card (ParabolaSample r p) : ℝ) ≤ good.card + (bad.card : ℝ) := by
+    exact_mod_cast hcount
+  change (1 - ε) * Fintype.card (ParabolaSample r p) < (good.card : ℝ)
+  linarith only [hcount', (div_lt_iff₀ htotal).mp hbad]
 
 end ErdosSwarm.Erdos530DigitLevel

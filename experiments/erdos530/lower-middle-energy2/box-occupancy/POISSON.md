@@ -153,6 +153,20 @@ At each $x$, the graph hits $I$ with probability $j_x/p$. At two distinct abscis
 
 For $f(x)=x^2$ and odd $p$, the slope and intercept terms cancel when comparing two pair sums with equal first coordinate. The quadratic Sidon argument above applies to every choice of $(m,b)$. If $I$ is the image of a source set under a map preserving equal pair sums, Lean gives a Sidon subset of the source mapping bijectively onto this particular slice, of size exactly $H$. On the six-point ternary triangle, two parabolas retain one point, five retain two and two retain three, giving mean $2$ and variance $4/9$. The checker enumerates all $512$ plane subsets and $27$ profiles over $\mathbb F_3$. [Root-import calculations](CheckParabolaSlice.lean) · [Exact enumeration](check_parabola_slice.py)
 
+### Probability of exceeding the bound on a largest digit level
+
+Choose all three parameters $(L,m,b)$ uniformly from the $p^{2r+2}$ possibilities, including the zero map and every map of deficient rank. Conditional on $L$, the mean of $H/p$ is $J/p^2$ and its variance is at most $1/(4p)$. Expanding around the conditional mean gives, for every real center $c$,
+$$
+ \mathbb E[(H/p-c)^2]\le \frac{1}{4p}+\mathbb E[(J/p^2-c)^2].
+$$
+Take $c=1-e^{-n/p^2}$. For every $B,\delta,\varepsilon>0$ there is one dimension threshold above which both $\mathbb E[(H/p-c)^2]$ and $\Pr(|H/p-c|\ge\delta)$ are less than $\varepsilon$ for every $X$ and prime $p$ with $8^r\le(49r+1)n$ and $n/p^2\le B$. These two conditions force $p$ to grow uniformly, and the squared error of the occupied fraction tends to zero by §2. [Lean concentration theorem](../../../../ErdosSwarm/Erdos530ParabolaConcentration.lean)
+
+For every maximizing level $t$ and every prime in the closed window $[(17/20)\sqrt n,(15/16)\sqrt n]$, we have $n/p^2\le2$. The normalized mean $\mathbb E J/p^2$ is eventually within $1/2000$ of $c$. With probability greater than $1-\varepsilon$, $H/p$ is also within $1/2000$ of $c$. On this event, the prime-window lower bound and $p\le\sqrt n$ give
+$$
+ H>\mathbb E J/p-p/1000>(1263/2000)\sqrt n.
+$$
+Since $N/n\le257/256$ and $(1263/2000)^2-(63/100)^2(257/256)=21879/64000000>0$, this exceeds $(63/100)\sqrt N$. The integer representatives project bijectively onto the sampled slice after reading their base-16 digits. Thus the probability bound counts triples with a Sidon subset inside the level itself, with one dimension threshold for all tied maximizers. [Lean digit-level theorem](../../../../ErdosSwarm/Erdos530AugmentedDigitLevel.lean) · [Root-import examples](CheckParabolaConcentration.lean)
+
 ## 4. Exact finite checks and scope
 
 From the repository root, run the exact checker, build and audit the Lean proofs, and check the examples for both theorems.
@@ -168,12 +182,15 @@ lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckProje
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPrimeWindowOccupancy.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaSlice.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckParabolaConcentration.lean
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckPoissonDigitLevel.lean
 ~~~
 
 Take the six points $(u,v)$ with nonnegative representatives $u+v\le2$ in $\mathbb F_3^2$. The checker applies every one of the 81 matrices to the points and tests each of the 63 nonempty subsets for equal images. A separate determinant computation gives the affine dimension of each subset and verifies its predicted number of collisions. Of the 20 triples, three are collinear. The totals at orders one through six are $486,135,44,15,6,1$. Direct image counts give one map occupying one cell, 32 occupying three and 48 occupying six. Their mean is $385/81$, also the alternating sum of the six totals divided by 81. The checker verifies both Bonferroni inequalities for each individual map. [Exact checker](check_poisson.py)
 
 The Lean example independently counts the 44 triple collisions over the 81 maps. Substituting their mean $44/81$ into (2), whose left side is $44/729$, gives three rank-one triples and seventeen rank-two triples. [Root-import examples](CheckRankMoments.lean)
+
+For the six-point triangle, the $729$ triples give $H=0,1,2,3$ with counts $84,237,306,102$. At center $1/2$, the two mean-square errors for $H/p$ and $J/p^2$ are $739/8748$ and $769/26244$. Their difference, $362/6561$, is the average conditional variance of $H/p$. The checker chooses one base-16 integer per point of each slice and checks every unordered integer pair sum, including repeated summands. [Exact enumeration](check_parabola_slice.py) · [Lean calculations](CheckParabolaConcentration.lean)
 
 For those same six points, direct enumeration gives $\mathbb E[J^2]=2017/81$. Applying every one of the $729$ two-by-three matrices to the twelve points with binary prefixes gives mean image size $4913/729$. For the overlapping triangle $\{(0,0),(1,0),(0,1)\}$ and line $\{(0,0),(1,0),(2,0)\}$ the tagged mean is $3361/729$. In that example the common-map product moment is $617/81$, while the product of the two means is $5425/729$. [Exact enumeration](check_poisson.py) · [Lean calculations](CheckTaggedProjection.lean)
 
