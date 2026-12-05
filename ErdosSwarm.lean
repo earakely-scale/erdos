@@ -288,6 +288,7 @@ import ErdosSwarm.Erdos69Truncation
 import ErdosSwarm.Erdos955
 import ErdosSwarm.Erdos955PrimeCofactor
 import ErdosSwarm.Erdos955PrimeReciprocals
+import ErdosSwarm.Erdos955PrimeDivisorSieve
 import ErdosSwarm.Erdos955SmoothNumbers
 import ErdosSwarm.Erdos955Subpolynomial
 import ErdosSwarm.Results
