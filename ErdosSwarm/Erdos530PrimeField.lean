@@ -33,9 +33,10 @@ subset `S` with
 
 This file proves the finite inequality (8) for a given map into an `F`-vector space that
 preserves equal pair sums. `Erdos530SymbolSpace.lean` constructs the note's space `V_p(B)` and
-proves the universal property of the symbol map with `d_p(B)` distinct values. Specializing
-(8) to that count is a follow-up task. The threshold `ρ > 1/2` and gain `c₀(ε - 2ε²)` at
-`p ~ √(3N/4)` have paper proofs. The structural implication in t-6d127193c0 remains open.
+proves the universal property of the symbol map with `d_p(B)` distinct values. It applies
+(8) to every `h ≤ d_p(B)` on every restriction `B ⊆ A`. The threshold `ρ > 1/2` and gain
+`c₀(ε - 2ε²)` at `p ~ √(3N/4)` have paper proofs. The structural implication in
+t-6d127193c0 remains open.
 -/
 
 namespace ErdosSwarm.Erdos530PrimeField

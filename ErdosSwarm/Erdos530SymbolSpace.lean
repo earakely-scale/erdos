@@ -1,3 +1,4 @@
+import ErdosSwarm.Erdos530PrimeField
 import Mathlib.Algebra.Module.Presentation.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.SetTheory.Cardinal.Finite
@@ -12,9 +13,10 @@ of the October 2026 sidon-palomar report. The span is formed directly over `F`.
 
 Lean checks the construction, its universal property and the count `classCount F B` of distinct
 symbols. This count bounds the number of distinct labels of any sum-preserving map into an
-`F`-vector space. Applying inequality (8) with `h ≤ classCount F B` is a follow-up task. The
-asymptotic consequences of (8) are proved on paper. The implication from popular differences
-to a fixed gain in task t-6d127193c0 remains open.
+`F`-vector space. For a finite field of odd characteristic, inequality (8) is Lean-checked
+for every `h ≤ classCount F B`, including its real form for a restriction `B ⊆ A` at an odd
+prime. The asymptotic threshold `ρ > 1/2` and gain `c₀(ε - 2ε²)` at `p ~ √(3N/4)` have paper
+proofs. The implication from popular differences to a fixed gain in t-6d127193c0 remains open.
 -/
 
 namespace ErdosSwarm.Erdos530SymbolSpace
@@ -79,6 +81,17 @@ theorem existsUnique_lift (f : B → V) (hf : PreservesSums B f) :
   intro L hL
   exact Module.Relations.Quotient.linearMap_ext fun b => (hL b).trans (hs b).symm
 
+/-- If two symbols coincide in the relation space of a restriction `C ⊆ B`, their images
+coincide in the relation space of `B`. -/
+theorem symbol_eq_of_subset (F : Type*) [Field F] {α : Type*} [AddCommMonoid α]
+    {C B : Finset α} (hCB : C ⊆ B) (c c' : C) (h : symbol F C c = symbol F C c') :
+    symbol F B ⟨c, hCB c.2⟩ = symbol F B ⟨c', hCB c'.2⟩ := by
+  let i (a : C) : B := ⟨a, hCB a.property⟩
+  have hf : PreservesSums C (fun a => symbol F B (i a)) := fun a b c d hsum =>
+    symbol_preservesSums F B (i a) (i b) (i c) (i d) hsum
+  obtain ⟨L, hL, _⟩ := existsUnique_lift F C _ hf
+  simpa only [hL] using congrArg L h
+
 /-- The number of distinct symbols, denoted `d_p(B)` over the field of order `p`. -/
 noncomputable def classCount : ℕ := by
   classical
@@ -113,5 +126,55 @@ theorem classCount_eq_card_of_injective (f : B → V) (hf : PreservesSums B f)
   classical
   apply le_antisymm (classCount_le_card F B)
   simpa [card_image_of_injective _ hinj] using card_image_le_classCount F B f hf
+
+/-- Inequality (8), cleared of denominators, for any `h ≤ d_F(B)` over a finite field
+of odd characteristic. Extend the canonical symbol map by zero off `B` to apply the
+finite-field projection bound. -/
+theorem exists_sidon_subset_of_classCount {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+    (h2 : (2 : F) ≠ 0) {α : Type*} [AddCommMonoid α] (B : Finset α)
+    (h : ℕ) (hh : h ≤ classCount F B) :
+    ∃ S ⊆ B, IsSidon (S : Set α) ∧
+      (Fintype.card F) ^ 2 * h ≤ (Fintype.card F) ^ 3 * S.card + h.choose 2 := by
+  classical
+  let f (a : α) : SymbolSpace F B := if ha : a ∈ B then symbol F B ⟨a, ha⟩ else 0
+  apply Erdos530PrimeField.exists_sidon_subset_of_modular_classes h2 B f ?_ h (hh.trans ?_)
+  · intro a ha b hb c hc d hd hsum
+    simpa only [f, dif_pos ha, dif_pos hb, dif_pos hc, dif_pos hd] using
+      symbol_preservesSums F B ⟨a, ha⟩ ⟨b, hb⟩ ⟨c, hc⟩ ⟨d, hd⟩ hsum
+  · unfold classCount
+    apply card_le_card
+    intro y hy
+    obtain ⟨b, _, rfl⟩ := mem_image.mp hy
+    exact mem_image.mpr ⟨b, b.property, dif_pos b.property⟩
+
+/-- Inequality (8) for a restriction `B ⊆ A` of a finite real set and every `h ≤ d_p(B)`
+at an odd prime `p`. The asymptotic threshold and gain have paper proofs. The structural
+implication of t-6d127193c0 remains open. -/
+theorem exists_sidon_subset_real_of_classCount {p : ℕ} [Fact p.Prime] (hp : p ≠ 2)
+    (A B : Finset ℝ) (hBA : B ⊆ A) (h : ℕ) (hh : h ≤ classCount (ZMod p) B) :
+    ∃ S ⊆ A, IsSidon (S : Set ℝ) ∧
+      ((h : ℝ) - (h.choose 2 : ℝ) / (p : ℝ) ^ 2) / p ≤ S.card := by
+  obtain ⟨S, hSB, hSidon, hcard⟩ :=
+    exists_sidon_subset_of_classCount (Erdos530PrimeField.two_ne_zero_zmod hp) B h hh
+  rw [ZMod.card] at hcard
+  refine ⟨S, hSB.trans hBA, hSidon, ?_⟩
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
+  have hreal : (p : ℝ) ^ 2 * h ≤ (p : ℝ) ^ 3 * S.card + h.choose 2 := by exact_mod_cast hcard
+  field_simp
+  linarith only [hreal]
+
+-- Four of the nine classes in the plane over F₃ give 36 ≤ 27|S| + 6.
+example : ∃ S ⊆ (Finset.univ : Finset (ZMod 3 × ZMod 3)),
+    IsSidon (S : Set (ZMod 3 × ZMod 3)) ∧ 2 ≤ S.card := by
+  let B := (Finset.univ : Finset (ZMod 3 × ZMod 3))
+  have hB : classCount (ZMod 3) B = 9 := by
+    rw [classCount_eq_card_of_injective (ZMod 3) B Subtype.val
+      (fun _ _ _ _ h => h) Subtype.val_injective]
+    simp [B, Fintype.card_prod, ZMod.card]
+  obtain ⟨S, hSB, hS, hcard⟩ :=
+    exists_sidon_subset_of_classCount (F := ZMod 3) (by decide) B 4 (by omega)
+  refine ⟨S, hSB, hS, ?_⟩
+  norm_num [ZMod.card, Nat.choose] at hcard
+  omega
 
 end ErdosSwarm.Erdos530SymbolSpace
