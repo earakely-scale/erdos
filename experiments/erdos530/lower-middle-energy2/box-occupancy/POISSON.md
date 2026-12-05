@@ -110,6 +110,8 @@ Here $u>1$, so $F_6''(x)<0$ throughout the interval. A concave function is bound
 
 Both are positive, giving $F_6(x)>127/200=63/100+1/200$ on the full closed interval. Take $r$ large enough that the error in (5) is at most $1/400$. This is uniform since $x\le15/16$. It follows that $s(B)/\sqrt n>253/400$.
 
+Lean proves the strict $127/200$ inequality on this entire interval. In the variable $y=1/x$, the polynomial $G(y)=P_6(y^2)-(127/200)y$ has second derivative $2((1-2y^2)E_4(y^2)-y^{10}/120)$. The sum of squares above gives concavity for $y\ge1$, so positivity at $16/15$ and $20/17$ gives $G(y)>0$ throughout the reciprocal interval. The root-import examples check the two endpoint margins in the table, the prime-window slack, and the squared augmentation margin below. [Lean interval theorem](../../../../ErdosSwarm/Erdos530BonferroniInterval.lean) · [Exact Lean examples](CheckBonferroniInterval.lean)
+
 The two progressions meet exactly at $0$ and $H$, so together they add at most $2H$ points to $B$. The accepted `card_ratio_augmentedDigitLevel_of_max` (task `t-02aeb34582`) gives
 $$
  1\le N/n\le1+2(49r+1)2^{-r}.
@@ -124,12 +126,13 @@ Consequently $s(B)>(63/100)\sqrt N$. The chosen representatives all lie in $B$, 
 
 ## 4. Exact finite checks and scope
 
-From the repository root, run the exact checker, build and audit the Lean proofs, and check the rank-moment examples.
+From the repository root, run the exact checker, build and audit the Lean proofs, and check the rank-moment and interval examples.
 
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/box-occupancy/check_poisson.py
 ./scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckRankMoments.lean
+lake env lean experiments/erdos530/lower-middle-energy2/box-occupancy/CheckBonferroniInterval.lean
 ~~~
 
 Take the six points $(u,v)$ with nonnegative representatives $u+v\le2$ in $\mathbb F_3^2$. The checker applies every one of the 81 matrices to the points and tests each of the 63 nonempty subsets for equal images. A separate determinant computation gives the affine dimension of each subset and verifies its predicted number of collisions. Of the 20 triples, three are collinear. The totals at orders one through six are $486,135,44,15,6,1$. Direct image counts give one map occupying one cell, 32 occupying three and 48 occupying six. Their mean is $385/81$, also the alternating sum of the six totals divided by 81. The checker verifies both Bonferroni inequalities for each individual map. [Exact checker](check_poisson.py)
