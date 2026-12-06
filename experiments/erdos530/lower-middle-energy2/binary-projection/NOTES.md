@@ -11,11 +11,12 @@ space over \(\mathbb F_2\). For every such restriction,
 \]
 Consequently a sequence approaching the known universal coefficient
 \(2/(3\sqrt3)\) must have \(\max_{B\subseteq A}d_2(B)/|A|\) at most
-\(0.4335718213\ldots+o(1)\). Lean checks the weak Sidon cubic and the
-strict Sidon extraction from a given plane map in §2. A 17-point example
-over \(\mathbb F_4\) verifies the extraction with a repeated label. The
-projection occupancy estimate, the optimized coefficient and the asymptotic
+\(0.4335718213\ldots+o(1)\). Lean checks both projection bounds in §1, the weak
+Sidon cubic and the strict extraction from a given plane map in §2.
+A 17-point example over \(\mathbb F_4\) verifies the extraction with
+a repeated label. The optimized coefficient and its asymptotic
 consequences have paper proofs with exact finite checks.
+[Binary projection bounds](../../../../ErdosSwarm/Erdos530BinaryProjection.lean) ·
 [Cubic and extraction](../../../../ErdosSwarm/Erdos530BinaryCubic.lean) ·
 [Four-element field example](../../../../ErdosSwarm/Erdos530BinaryCubicExample.lean) ·
 [Accepted definition of the point labels](../../../../ErdosSwarm/Erdos530SymbolSpace.lean) ·
@@ -51,6 +52,17 @@ quotient gives (3). This includes \(v=m\) with no choices. Now
 \((1-h/v)^{v/m}\le e^{-h/m}\). For \(v<m\) a linear injection retains all
 \(h\) points, and \(1-e^{-h/m}\le h/m\). The argument includes the empty
 set and the zero-dimensional space. ∎
+
+The Lean proof of (2) and (3) uses one binary coordinate. Write
+\(A_0,A_1\subseteq U\) for the missing slices of \(X\subseteq U\times\mathbb F_2\).
+For the surjective map \((u,b)\mapsto u+bz\), the missed cells are
+\(A_0\cap(z+A_1)\). Their average count over \(z\in U\) is
+\(|A_0||A_1|/|U|\). Division by \(|U|\) and the arithmetic-geometric
+mean inequality give the required square. In the six-dimensional example
+\(x_0x_1+x_2x_3+x_4x_5=1\), Lean counts 28 points. For a four-dimensional target,
+(3) gives \(|L(X)|\ge 58975/4096>14\), hence at least 15 occupied cells. Keeping the first
+four coordinates fills all 16 cells on this example.
+[Root-import examples and axiom checks](CheckBinaryProjection.lean)
 
 Choosing the direction matters. For \(X=V=\mathbb F_2^4\), the mean
 image size over all linear maps \(V\to V\) is \(654811/65536<10\).
@@ -346,6 +358,7 @@ From the repository root run
 ~~~sh
 python3 -ISB experiments/erdos530/lower-middle-energy2/binary-projection/check.py
 scripts/check.sh
+lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryProjection.lean
 ~~~
 
 The checker enumerates every subset in binary dimensions zero through

@@ -15,8 +15,8 @@ The vertical translates partition the finite plane, so one of them meets at leas
 This formalizes the plane-map assertion of Theorem 2 in
 `experiments/erdos530/lower-middle-energy2/binary-projection/NOTES.md`. The real
 corollary also uses the odd-characteristic parabola in `Erdos530PrimeField`, following
-Proposition 7.2 of the October 2026 sidon-palomar report. The projection occupancy
-estimate and the asymptotic bounds in the binary note have paper proofs.
+Proposition 7.2 of the October 2026 sidon-palomar report. `Erdos530BinaryProjection`
+formalizes Theorem 1 on projection occupancy. The asymptotic bounds have paper proofs.
 -/
 
 namespace ErdosSwarm.Erdos530BinaryCubic

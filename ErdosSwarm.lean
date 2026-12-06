@@ -144,6 +144,7 @@ import ErdosSwarm.Erdos530RowPairs
 import ErdosSwarm.Erdos530PrimeField
 import ErdosSwarm.Erdos530ParabolaSlice
 import ErdosSwarm.Erdos530SidonTranslate
+import ErdosSwarm.Erdos530BinaryProjection
 import ErdosSwarm.Erdos530TemplateConcentration
 import ErdosSwarm.Erdos530TranslateCovering
 import ErdosSwarm.Erdos530SquareStrip
