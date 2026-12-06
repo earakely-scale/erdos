@@ -1,15 +1,20 @@
 import ErdosSwarm.Erdos955AliquotItineraries
 import ErdosSwarm.Erdos955AliquotRatioConcentration
-import ErdosSwarm.Erdos955OrbitVisits
+import ErdosSwarm.Erdos955InjectiveVisits
+import Mathlib.Dynamics.PeriodicPts.Lemmas
 
 /-!
 # Stability of the aliquot ratio and bounded-period returns
 
-Assuming Erdős #955, the aliquot ratios through any fixed time stay within
-any prescribed positive tolerance of the initial ratio outside a set of
-natural density zero. The alternating residues give all these inputs the
-same gcd with a chosen factorial. The conjectural visit bound controls the
-orbits on which this gcd approximates any of the ratios poorly.
+For periodic starting points, an aliquot ratio change of at least a fixed
+positive tolerance through any fixed time occurs on a set of natural density
+zero. This estimate covers all positive periods. The same conclusion holds for all
+starting points assuming Erdős #955.
+
+Outside the alternating-residue exceptions, all iterates through the given
+time have the same gcd with a chosen factorial. A visit bound controls the
+orbits on which this gcd approximates any of the ratios poorly. On periodic
+points this bound follows from injectivity of the aliquot sum.
 
 On a positive returning orbit some step is nonincreasing and some step is
 nondecreasing. Stability therefore puts the initial ratio near one. The
@@ -54,13 +59,15 @@ private theorem gcd_eq_of_alternating_natCast {M a n j : ℕ}
   simp only [Int.gcd_emod] at hgcd
   simpa [Int.gcd, Int.natAbs_mul, Int.natAbs_pow, Nat.gcd_comm M] using hgcd
 
-/-- Assuming the pinned Erdős #955 conjecture, an absolute ratio change of at
-least `ε > 0` through any fixed horizon has natural density zero. -/
-theorem hasDensity_zero_aliquotRatioDeviationSet (h : type_of% @_root_.Erdos955.erdos_955)
-    (k : ℕ) {ε : ℝ} (hε : 0 < ε) : (aliquotRatioDeviationSet k ε).HasDensity 0 := by
+-- The gcd approximation works on any set of starts with a uniform bound on visits.
+private theorem hasDensity_zero_aliquotRatioDeviationSet_of_visits {P : Set ℕ}
+    (k : ℕ) {ε : ℝ} (hε : 0 < ε)
+    (hvisits : ∀ δ > (0 : ℝ), ∃ b > (0 : ℝ), ∀ A : Set ℕ, A.upperDensity < b →
+      (P ∩ {n : ℕ | ∃ j ≤ k, s^[j] n ∈ A}).upperDensity < δ) :
+    (P ∩ aliquotRatioDeviationSet k ε).HasDensity 0 := by
   apply hasDensity_zero_of_upperDensity_lt
   intro δ hδ
-  obtain ⟨b, hb, hvisits⟩ := exists_upperDensity_aliquot_orbit_visits_lt h k hδ
+  obtain ⟨b, hb, hvisit⟩ := hvisits δ hδ
   obtain ⟨Y, hY, hsmall⟩ := ((eventually_gt_atTop (0 : ℕ)).and
     ((tendsto_const_div_atTop_nhds_zero_nat (1 / ε)).eventually_lt_const hb)).exists
   let M := Y.factorial
@@ -72,15 +79,15 @@ theorem hasDensity_zero_aliquotRatioDeviationSet (h : type_of% @_root_.Erdos955.
       (isCoboundedUnder_le_of_le atTop (x := 0) fun _ => by positivity)
       (.of_forall fun X => partialDensity_aliquotRatio_sub_gcd_ge_le X hY
         (fun _ hd hdY => Nat.dvd_factorial hd hdY) hε)
-  have hV : V.upperDensity < δ := by
-    apply hvisits
+  have hV : (P ∩ V).upperDensity < δ := by
+    apply hvisit
     apply ((upperDensity_insert_zero_le E).trans hE).trans_lt
     simpa only [div_div, mul_comm ε] using hsmall
-  have hcover : aliquotRatioDeviationSet k ε ⊆ R ∪ V := by
-    rintro n ⟨j, hj, hdev⟩
+  have hcover : P ∩ aliquotRatioDeviationSet k ε ⊆ R ∪ (P ∩ V) := by
+    rintro n ⟨hnP, j, hj, hdev⟩
     by_cases hr : n ∈ R
     · exact Or.inl hr
-    right
+    refine Or.inr ⟨hnP, ?_⟩
     by_contra hv
     have hbounds (i : ℕ) (hi : i ≤ k) :
         aliquotRatio (M.gcd n) ≤ aliquotRatio (s^[i] n) ∧
@@ -103,6 +110,25 @@ theorem hasDensity_zero_aliquotRatioDeviationSet (h : type_of% @_root_.Erdos955.
     (hasBuckDensityZero_aliquot_orbit_exceptions (Nat.factorial_pos Y) k).hasDensity_zero.limsup_eq,
     zero_add]
   exact hV
+
+/-- Assuming the pinned Erdős #955 conjecture, an absolute ratio change of at
+least `ε > 0` through any fixed horizon has natural density zero. -/
+theorem hasDensity_zero_aliquotRatioDeviationSet (h : type_of% @_root_.Erdos955.erdos_955)
+    (k : ℕ) {ε : ℝ} (hε : 0 < ε) : (aliquotRatioDeviationSet k ε).HasDensity 0 := by
+  rw [← Set.univ_inter (aliquotRatioDeviationSet k ε)]
+  apply hasDensity_zero_aliquotRatioDeviationSet_of_visits k hε
+  intro δ hδ
+  simpa only [Set.univ_inter] using exists_upperDensity_aliquot_orbit_visits_lt h k hδ
+
+/-- Among all natural numbers, the periodic starts whose aliquot ratio changes
+by at least `ε > 0` by time `k` have density zero, with no bound on the period. -/
+theorem hasDensity_zero_periodic_aliquotRatioDeviationSet (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    (Function.periodicPts s ∩ aliquotRatioDeviationSet k ε).HasDensity 0 := by
+  apply hasDensity_zero_aliquotRatioDeviationSet_of_visits k hε
+  intro δ hδ
+  obtain ⟨b, hb, hvisit⟩ := exists_upperDensity_aliquot_orbit_visits_lt_of_injOn k hδ
+  have hbij := Function.bijOn_periodicPts s
+  exact ⟨b, hb, hvisit _ hbij.mapsTo hbij.injOn⟩
 
 -- The steps around a positive cycle have the same sum before and after a cyclic shift.
 -- Consequently the step ratios attain values on both sides of one, allowing equality.
