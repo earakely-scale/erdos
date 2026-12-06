@@ -11,11 +11,12 @@ differences forces $\widehat{1_A}$ to vanish somewhere (Proposition 2, with a ve
 near the budget, Proposition 3); the fourth-order counts fixed by Lemma 1 are consistent with
 saturation (§4, an exact rational point); small searches are uninformative (§5).
 
-A follow-up (task t-b0b14edd81, §3a) settles the exact case in the cyclic model: a Sidon set in
-$\mathbb Z_N$ has $N^{1/2+o(1)}$ spectral zeros (Lemma Z), hence no balanced system with (i) and the
-exact tiling exists in $\mathbb Z_{3k^2}$ for any $k\ge2$ outside an explicit list of 2,526 values, the
-largest being 380,380; the list contains no prime above 89 (Theorem E). Systems within $o(N)$ of the
-budget, which are what the constant depends on, are not addressed by it.
+No balanced system with (i) and the exact tiling exists in $\mathbb Z_{3k^2}$ for **any $k\ge2$**.
+Theorem E and Corollary E′ (§3a, t-b0b14edd81) first proved this outside 2,526 sizes using
+the number of spectral zeros. A paper proof for all sizes uses the character orders and the
+value at zero of the difference count in Proposition 2. Whether admissible systems can cover
+$N-o(N)$ residues as $k\to\infty$ remains open.
+[Balanced exact tiling theorem](EXACT_CYCLIC.md)
 
 | Claim | Status |
 |---|---|
@@ -30,6 +31,7 @@ budget, which are what the constant depends on, are not addressed by it.
 | Lemma Z: a Sidon set of size $k$ in an abelian group of order $N$ has $\hat a(\chi)\ne0$ when $k\varphi(n)\ge N2^{\omega(n)-1}$, $n$ the order of $\chi$; fewer than $\tau(N)2^{\omega(N)-1}N/k$ zeros in $\mathbb Z_N$ | proved on paper (§3a); checked on 2,275 random maximal Sidon sets, $N\le120$ (`sidon_zeros.py`, floating point) |
 | Theorem E: no $(A,X,Y)$ with $\lvert A\rvert=\lvert X\rvert=\lvert Y\rvert=k$, (i) and the exact tiling (T) in $\mathbb Z_{3k^2}$, for every prime $k\ge97$, and for every $k\ge100$ with $48\,\tau(9k^4)\le k$, in particular every $k\ge131{,}606{,}784$ | proved on paper (§3a), from Proposition 2 and Lemma Z; exact case and cyclic groups only |
 | The same for every $k\ge2$ outside a list $U$ of 2,526 values (`undecided_k.txt`), $\max U=380{,}380$; so for every $k>380{,}380$ | paper proof (criterion (6), Corollary E′, completeness of the enumeration) together with an exact integer computation: the 60,308 values with $48\,\tau(9k^4)>k$ enumerated and (6) evaluated on each (`tiling_threshold.py`) |
+| No balanced system with (i) and (T) in $\mathbb Z_{3k^2}$ for every $k\ge2$, including all of $U$ | [Paper proof for all sizes](EXACT_CYCLIC.md) and [independent exact checks](exact_cyclic.py) |
 | No system with (i) and (T) in $\mathbb Z_N$, $6\le N\le26$ (three size triples skipped) | computation, exact enumeration (`tilings_i.py`) |
 | At most $\tfrac25(1+o(1))$ of the characters are zeros of $\widehat{1_A}$, $A$ Sidon of size $\sqrt{N/3}$ | proved on paper (§4), for any abelian group; in $\mathbb Z_N$ superseded by Lemma Z |
 | "A saturating sequence needs $\widehat{1_A}\approx0$ on a proportion at least $1/24$ of the frequencies" | **heuristic**, not proved |
@@ -38,7 +40,7 @@ budget, which are what the constant depends on, are not addressed by it.
 | Balanced $(k,k,k)$ in $\mathbb Z_{3k^2}$ exist for $k=2,3,4$ | computation, exact (witnesses rechecked by `check_examples.py`: (i)–(iv) modulo $N$, and the definition over the integers) |
 | No exact tiling (T) with (i)–(iv) in $\mathbb Z_{3k^2}$ for $k=2,3$ | computation, exact, two independent ways (`sat3.py` with cadical; `tiling_bruteforce.py`) |
 | Maximum shift-2 coverage for admissible $(k,k,k)$ at $N=3k^2$, $k=2,3,4$ | 11 of 12, 24 of 27 and 41 of 48 residues by [exact enumeration](NEAR_TILING.md). At $k=4$ every system has one common point of $X,Y$. |
-| $(5,5,5)$ at $N=67,71,75,79$ | **undecided** (300 s each) |
+| $(5,5,5)$ with the permitted coincidences at $N=67,71,75,79$ | **undecided** in the 300 s searches |
 | $\limsup_L\max(\lvert A\rvert+\lvert X\rvert+\lvert Y\rvert)/\sqrt L\in[\sqrt2,\sqrt3]$: its value | **open** |
 | The 34 partitions and t-6e4b61e654 | **open**, not addressed |
 
@@ -422,17 +424,15 @@ $\psi(n)=n\prod_{p\mid n}(1+\frac1p)$) with the definition for $k\le300$. Run as
 and finds the same 2,526 values; so $S$ and its completeness are needed only for
 $400{,}000<k<131{,}606{,}784$.
 
-"Undecided" means only that this criterion is silent: no system with (i) and (T) is known for any
-$k$, and for $k\in U$ a sharper count of the zeros of $\hat a$ (the true number instead of the bound
-$Z$), or a sharper pointwise bound than $\gamma B$, might exclude more. The estimate that costs most
-is (Z) itself at orders $n$ with many prime factors, where $2^{\omega(n)-1}$ is lost.
+The file name `undecided_k.txt` records the sizes left by criterion (6). The subsequent
+character-order argument excludes every one of them. [Proof for all sizes](EXACT_CYCLIC.md)
 
 **What this does and does not say.** The exact form of the question of §6 has the answer no in
 cyclic groups: $\hat a$ cannot vanish on a positive proportion of the characters, a Sidon set of
 size $c\sqrt N$ has $N^{1/2+o(1)}$ spectral zeros. So for exact tilings the obstruction of
 Proposition 2 is decisive outside the finite set $U$. The criterion (6) excludes no
 $k\le96$. The [finite computation](NEAR_TILING.md) in §5 decides $k=4$ separately.
-It does **not** address:
+The following questions remain open.
 
 - near-tilings. A realization of $\sqrt3$ needs (T) only up to $o(N)$ elements, and a defect of
   $\ell^1$ size of order $k$ already makes (1) uninformative (§3, Corollary). Lemma Z has no robust
@@ -440,9 +440,6 @@ It does **not** address:
   (a nonzero rational integer), which with $|\hat a|\le k$ gives no more than
   $|\hat a(\chi)|\ge k^{-(\varphi(n)-1)}$; nothing proved here prevents $|\hat a|^2<\delta k$ on a
   positive proportion of the characters;
-- the 2,526 values of $U$: all $2\le k\le96$, $k=98,99$, and 2,429 composite $k$ with many small prime
-  factors up to $380{,}380$ (for instance $k=2310$); there (6) holds with the bound $Z(3k^2,k)$, so the
-  criterion decides nothing;
 - groups other than $\mathbb Z_N$ with small exponent, where (Z) fails for most characters;
 - integer systems (§3, caveat), the three-type constant, and the 34 partitions.
 
@@ -540,6 +537,7 @@ integers, with integer arithmetic.
 |---|---|
 | $(k,k,k)$ in $\mathbb Z_{3k^2}$, $k=2,3,4$ | exist. $N=12$: $A=\{0,3\}$, $X=\{9,11\}$, $Y=\{10,11\}$. $N=27$: $A=\{0,13,17\}$, $X=\{1,8,19\}$, $Y=\{0,1,3\}$. $N=48$: $A=\{0,2,5,27\}$, $X=\{3,7,15,45\}$, $Y=\{15,16,31,44\}$ |
 | the same with the permitted coincidences forbidden (exact (T) with (i)–(iv)) | none for $k=2$ and $k=3$: UNSAT by cadical; and by exhaustive enumeration (`tiling_bruteforce.py`): with $0\in A$ and $|A|=|X|=|Y|=k$ there are 96 and 25,596 tilings (T), of which 32 and 108 have $A$ Sidon, and none satisfies (i)–(iv). These 25,692 tilings are the only exact instances of Proposition 2 at hand; its conclusions hold on each (in particular each has a nontrivial zero of $\hat a$) |
+| exact (T) with (i), $k=4$, $N=48$ | excluded on paper. Among all 10,214,400 ordered Sidon pairs $A,Y$ containing zero with disjoint internal differences, none has $Y-A=A-Y$. [Proof and exact check](EXACT_CYCLIC.md) |
 | Maximum shift-2 coverage with (i)–(iv), $k=4$, $N=48$ | 41 of 48. All 9,216 admissible triples lie in twelve affine orbits. [Witness and exhaustive counts](NEAR_TILING.md) |
 | $(5,5,5)$ at $N=67,71,75,79$ | **undecided** in 300 s each |
 | largest total found in $\mathbb Z_N$, $N=25,31,37,41$ (earlier runs, not part of Reproduction) | $9,10,11,11$; the next value undecided in 200 s. The witnesses returned in those runs had $|A|\le2$, which is not forced: at $N=31$ the total 10 is also reached with $|A|=3$, by $A=\{0,7,12\}$, $X=\{10,12,13,21\}$, $Y=\{13,23,27\}$ (found by the reviewer, entry 12892; rechecked by `check_examples.py`) |
@@ -549,13 +547,12 @@ attained coverages are 37, 38, 39 and 41. The asymptotic constant remains open.
 The earlier time-limited solver searches used a 4-core shared machine.
 [Exact counts and reproduction](NEAR_TILING.md) · [Solver log](undecided.log)
 
-Since the first version of this note, §3a shows that exact tilings with (i) do not exist in
-$\mathbb Z_{3k^2}$ for any $k$ outside the 2,526 values of $U$ (so for every $k>380{,}380$ and every prime
-$k\ge97$), and `tilings_i.py` finds none with (i) and (T) in
-any $\mathbb Z_N$, $N\le26$, for any sizes (three size triples skipped). At $k=4$
-the criterion (6) holds ($Z(48,4)=31$). The [coverage enumeration](NEAR_TILING.md)
-excludes exact tiling there, since (T) makes all three shift-2 lists disjoint and
-therefore implies (ii)–(iv).
+Section 3a excludes exact tilings with (i) for every $k$ outside $U$, and the
+[balanced exact tiling theorem](EXACT_CYCLIC.md) covers all $k\ge2$.
+The earlier `tilings_i.py` search found no triples with (i) and (T) among the sizes it
+enumerated for $6\le N\le26$ (three size triples skipped). At $k=4$ criterion (6)
+holds ($Z(48,4)=31$). The coverage enumeration independently excludes an exact tiling
+there, since (T) makes all three shift-2 lists disjoint and therefore implies (ii)–(iv).
 
 ## 6. Where it stops
 
@@ -571,11 +568,9 @@ What a realization of $\sqrt3$ in the model must look like: the tiling (T) up to
 of $X-Y$ inside $D_X\cup D_Y$; and, heuristically, $\hat a$ nearly zero on a positive proportion of
 frequencies while $A$ is Sidon and $D_A$ fills a third of the group.
 
-**The exact form of the next test is answered (§3a).** $\hat a$ cannot vanish on a positive
-proportion of the characters of $\mathbb Z_N$, and exact tilings with (i) do not exist in
-$\mathbb Z_{3k^2}$ for any $k>380{,}380$, nor for any smaller $k\ge2$ outside the 2,526 values of $U$
-(exact case and cyclic model only; proved on paper for $k\ge131{,}606{,}784$ and for each $k\ge100$
-with $48\,\tau(9k^4)\le k$, by exact computation of the criterion at the other $k$).
+**The exact form of the next test is answered.** Section 3a bounds the number of spectral zeros of
+a Sidon set of size comparable to $\sqrt N$ in $\mathbb Z_N$. The [balanced exact tiling theorem](EXACT_CYCLIC.md)
+excludes (i) and (T) together in $\mathbb Z_{3k^2}$ for every $k\ge2$.
 The quantitative form below is open, and it is the one the constant depends on.
 
 **Proposed next test.** A quantitative form of §3: bound the $\ell^2$ mass of
@@ -614,7 +609,7 @@ python3 -IB $D/tiling_threshold.py          # part 1: True, True; part 2: S has 
 python3 -IB $D/tiling_threshold.py direct 400000   # "2526 undecided, largest 380380; equals undecided_k.txt up to 400000: True; stored values above 400000: 0" (20 s)
 python3 -IB $D/tilings_i.py                 # "systems with (i) and (T) in Z_N, 6 <= N <= 26, 0 in A: 0", three skipped triples (2 s)
 python3 -IB $D/sat3.py p3c 75 5,5,5 300     # UNKNOWN = undecided within 300 s (also N = 67, 71, 79)
-python3 -IB $D/sat3.py p3tc 48 4,4,4 300    # UNKNOWN = undecided within 300 s
+python3 -ISB $D/exact_cyclic.py             # all 2,526 old exceptions and the necessary (A,Y) pairs for k <= 4
 scripts/check.sh
 ```
 
