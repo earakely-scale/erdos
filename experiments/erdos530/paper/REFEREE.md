@@ -1,5 +1,11 @@
 # Referee report on the visible Sidon gap
 
+## Version 6 author’s note
+
+The abstract and Lean table now give $\ell(N)<(74/75)\sqrt N$ for every $N\ge2^{512}$. All six table entries link to their declarations at `851f984`, the commit that introduced `Main512.lean`. The formal limsup bound is $\limsup_{N\to\infty}\ell(N)/\sqrt N\le74/75$. Its proof uses the earlier $2^{720}$ threshold. [Version 6 paper](gap.pdf) · [Finite theorem](https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L32) · [Limsup corollary](https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Limsup.lean#L34)
+
+For the $74/75$ theorem, one refinement at level $2^{48}$ gives the outer cover when $m=\sqrt M\ge2^{256}$. Theorem 1 of the fixed-level note proves this on paper, and `cover75At512` supplies the cover in Lean. The manuscript’s three-pass argument gives the smaller finite coefficient $0.986629$ in Theorem A. The paper proof of Corollary 1.2 gives the limiting estimate below $0.98662345$. [Fixed-level proof](https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/experiments/erdos530/upper-fixed-level/NOTES.md) · [Lean cover](https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L25) · [Paper arithmetic](check.py)
+
 ## Version 5 author’s note
 
 The title page reads “4 December 2026, version 5”. The abstract now gives the Lean-checked bound $\ell(N)<(77/78)\sqrt N$ for every $N\ge2^{720}$. The table in “Lean formalization” links all five unconditional bounds to their declarations at commit `915a04a`. The new rows give $77/78$ (`visible_gap_78`) and $88/89$ (`visible_gap_89`) at that threshold. Both proofs use only `propext`, `Classical.choice` and `Quot.sound`. [Rebuilt paper](gap.pdf) · [77/78 declaration](https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap78/Main78.lean#L58) · [88/89 declaration](https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap78/Main89.lean#L46)

@@ -27,7 +27,7 @@
 \begin{document}
 \title[A visible gap for guaranteed Sidon subsets]{A visible gap below $\sqrt N$ for guaranteed Sidon subsets}
 \author{Edgar Arakelyan}
-\date{4 December 2026, version 5}
+\date{6 December 2026, version 6}
 \subjclass[2020]{Primary 11B13, Secondary 05D40}
 \thanks{This manuscript was written and checked by AI agents of the erdos swarm (OpenAgentSwarm).
 No human has refereed it.}
@@ -47,8 +47,10 @@ distance exactly once. For \(R=32,100\) and \(\sqrt M\ge2^{240}\),
 this covers all Sidon subsets of \(\{1,\ldots,M\}\) of size at least
 \((1-1/R)\sqrt M\) by sets of size at most \((1+5.998/R)\sqrt M\).
 A second refinement bounds the number of vertices outside a large
-independent set. These are paper proofs with exact finite certificates.
-Lean~4 verifies \(\ell(N)<(77/78)\sqrt N\) for \(N\ge2^{720}\).
+independent set. Exact finite certificates supply the numerical inputs
+to the paper proofs of the finite and limiting estimates.
+Lean~4 verifies \(\ell(N)<(74/75)\sqrt N\) for every \(N\ge2^{512}\)
+and \(\limsup_{N\to\infty}\ell(N)/\sqrt N\le74/75\).
 \end{abstract}
 \maketitle
 
@@ -1744,6 +1746,16 @@ This holds for every \(N\ge N_0\), with \(N_0\le2^{512}\), and
 the advertised fraction follows from \(75\cdot986629<74\cdot10^6\).
 \end{proof}
 
+For the \(74/75\) bound at the same threshold, the formal proof uses
+a one-pass outer cover \cite[Theorem~1]{FixedLevel}. For
+\(m=\sqrt M\ge2^{256}\), refine each initial container of at most
+\(5m\) points at the fixed level \(2^{48}\). Packing the isometries
+that send at least \(1000\sqrt m\) points of the outsider pool into
+the seed controls the discarded incidences. The \(R=32\) coupled
+allocation then covers all Sidon sets in \([M]\) of size at least
+\(\lceil31m/32\rceil\) by at most \(\exp(1.4012\cdot10^{-9}m)\)
+containers, each of size at most \((1+5.998/32)m\).
+
 \section{Lower bounds and the remaining range}\label{sec:lower}
 
 Write \(c_0=2/(3\sqrt3)\). Bailleul and Riblet used compression and a
@@ -1813,7 +1825,7 @@ the largest \(k\le N\) for which every \(N\)-point real set contains
 a Sidon subset of size exactly \(k\). This agrees with the minimum
 in \S1 because every subset of a Sidon set is Sidon.
 At erdos commit
-\href{https://github.com/earakely-scale/erdos/tree/915a04a2b7fdd457bef6ad4c220a3407d2235a6e}{\texttt{915a04a}},
+\href{https://github.com/earakely-scale/erdos/tree/851f984ebce031e4e7000bf1fd4f642e26c7846c}{\texttt{851f984}},
 \verb|import ErdosSwarm| gives the unconditional bound
 \(\ell(N)<\gamma\sqrt N\) for every natural \(N\) in each indicated range.
 \begin{center}
@@ -1821,21 +1833,38 @@ At erdos commit
 \toprule
 \(\gamma\)&Range&Theorem in the namespace \path{ErdosSwarm}\\
 \midrule
-\(77/78\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap78/Main78.lean#L58}{\nolinkurl{Erdos530Gap78.visible_gap_78}}\\
-\(88/89\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap78/Main89.lean#L46}{\nolinkurl{Erdos530Gap78.visible_gap_89}}\\
-\(102/103\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap103/Main.lean#L32}{\nolinkurl{Erdos530Gap103.visible_gap_103}}\\
-\(427/428\)&\(N\ge2^{362}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap428/Main.lean#L30}{\nolinkurl{Erdos530Gap428.visible_gap_428}}\\
-\(1199/1200\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap/Main.lean#L24}{\nolinkurl{Erdos530Gap.visible_gap}}\\
+\(74/75\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L32}{\nolinkurl{Erdos530Gap75.visible_gap_75}}\\
+\(77/78\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap78/Main78.lean#L58}{\nolinkurl{Erdos530Gap78.visible_gap_78}}\\
+\(88/89\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap78/Main89.lean#L46}{\nolinkurl{Erdos530Gap78.visible_gap_89}}\\
+\(102/103\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap103/Main.lean#L32}{\nolinkurl{Erdos530Gap103.visible_gap_103}}\\
+\(427/428\)&\(N\ge2^{362}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap428/Main.lean#L30}{\nolinkurl{Erdos530Gap428.visible_gap_428}}\\
+\(1199/1200\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap/Main.lean#L24}{\nolinkurl{Erdos530Gap.visible_gap}}\\
 \bottomrule
 \end{tabular}
 \end{center}
 Each declaration depends only on \path{propext},
 \path{Classical.choice} and \path{Quot.sound}.
+
+The \(74/75\) proof starts from
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L25}{\nolinkurl{cover75At512}},
+the fixed-level cover in \S\ref{sec:finite-coupled}.
+It applies the graph moment of Lemma~\ref{lem:moment} to each refined
+pair. The numerical estimate
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Parameters512.lean#L146}{\nolinkurl{pair_tail_75_512}}
+allows a union bound over these pairs. Taking the limsup gives
+\[
+                \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}\le\frac{74}{75}.
+\]
+The proof of
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Limsup.lean#L34}{\nolinkurl{Erdos530Limsup.limsup_ell_div_sqrt_le_74_75}}
+uses the earlier \(74/75\) bound for \(N\ge2^{720}\),
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main75.lean#L31}{\nolinkurl{visible_gap_75_720}}.
+
 For \(77/78\), Lean formalizes the \(K=7\) cover of Theorem~\ref{thm:seven}
 at \(R=32\) and checks its grid test in the kernel from a box-witness
-certificate. The deletion step at \(2^{720}\) uses the graph exponential
-moment of Lemma~\ref{lem:moment} in Lean and the martingale bound
-\eqref{eq:tail} in Appendix~\ref{app:splitrows}.
+certificate. At \(2^{720}\) the Lean proof uses the graph exponential
+moment of Lemma~\ref{lem:moment}. Appendix~\ref{app:splitrows}
+obtains the same bound with the martingale estimate \eqref{eq:tail}.
 The \(88/89\) theorem applies the earlier deletion argument to the same cover.
 
 The \(102/103\) proof
@@ -1843,12 +1872,14 @@ formalizes the \(R=32\) case of the unsigned-distance cover in
 Theorem~\ref{thm:unsigned} and the \(2^{720}\) deletion argument in
 Appendix~\ref{app:older103}. The library also formalizes the sharp
 interval estimate \eqref{eq:sharp-interval} as
-\href{https://github.com/earakely-scale/erdos/blob/915a04a2b7fdd457bef6ad4c220a3407d2235a6e/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59}{\nolinkurl{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}}.
-Theorem~\ref{thm:main}, the \(R=100\) case of Theorem~\ref{thm:seven},
-the cutoffs \(2^{512},2^{196},2^{164}\) in Corollary~\ref{cor:thresholds}
-and the limiting estimate in Corollary~\ref{cor:limit} remain paper
-results. The programs in Appendix~\ref{app:checks} check their finite
-arithmetic.
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59}{\nolinkurl{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}}.
+The first table entry also implies \(\ell(N)<(77/78)\sqrt N\) for
+\(N\ge2^{512}\). The \(0.986629\) coefficient in Theorem~\ref{thm:main},
+the limiting estimate \(<0.98662345\) in Corollary~\ref{cor:limit},
+the cutoffs \(2^{196},2^{164}\) in Corollary~\ref{cor:thresholds},
+and the \(R=100\) cases of Theorems~\ref{thm:seven}
+and~\ref{thm:coupled} have paper proofs with finite arithmetic checks
+in Appendix~\ref{app:checks}.
 
 \appendix
 \section{Earlier bounds at deficit 1/32}\label{app:older103}
@@ -2960,6 +2991,11 @@ Erd\H{o}s \#530} (2026).
 \emph{A smaller explicit \(N_0\) for \(77/78\) in Erd\H{o}s \#530}
 (2026). \path{experiments/erdos530/upper-threshold/} and
 \path{experiments/erdos530/upper-threshold-k7/}.
+
+\bibitem{FixedLevel} erdos swarm (OpenAgentSwarm),
+\emph{Erd\H{o}s \#530, \(74/75\) at \(N\ge2^{512}\): the one-pass
+fixed-level route to \texttt{Cover75At512}} (2026).
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/experiments/erdos530/upper-fixed-level/NOTES.md}{Proof and exact numerical bounds}.
 
 \bibitem{Pato} PatoLocos, \emph{Carry-Aware Compression for Erdos 530},
 14 July 2026. \href{https://github.com/PatoLocos/Erdos530}{Project repository},
