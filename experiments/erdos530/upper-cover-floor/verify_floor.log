@@ -1,0 +1,24 @@
+[    0.1s] kernel: w0 = 2929/700, DEN = 28224000, max integer weight 118097280 < 2^31: True
+[    0.1s] root: s=6.8076172, b=0.181488037: q* in (0.9642741653882, 0.9642741653882) within (48213708269/50000000000, 4821370827/5000000000); (31/32)/sqrt(q*) in (98653261/100000000, 98653263/100000000)
+[    0.1s] root: s=6.8084000, b=0.181512500: q* in (0.9642734365637, 0.9642734365637) within (19285468731/20000000000, 48213671829/50000000000); (31/32)/sqrt(q*) in (98653299/100000000, 986533/1000000)
+[    0.2s] finite: s=6.8076172, gamma=986539/1000000: N0=ceil(q 2^512) has floor(N0/q)=2^512; residuals -2.8320e-02, -1.7200e-01, -1.0000e-05; a=1.181488172; count 1.40116e-09 < corner rates 1.82249e-09, 1.34081e-06
+[    0.2s] finite: published a < 1.181489, count < 1.4012e-9 < 1.5427e-9 < both rates: confirmed
+[    0.2s] finite: s=6.8100000, gamma=49327/50000: N0=ceil(q 2^512) has floor(N0/q)=2^512; residuals -2.8320e-02, -1.7200e-01, -1.0000e-05; a=1.181562635; count 1.40116e-09 < corner rates 1.75679e-09, 1.34140e-06
+[    1.1s] R=32: rows loaded and G U computed exactly (513x513)
+[    2.0s] R=32: mean energy 29.348438935, D <= 0.389455415
+[    2.0s] R=32: full-overlap dual  s >= 6.808381557   (T=R, mass 31)
+[    2.0s] R=32: finite-test dual   s >= 6.818703127   (T=R+1/250, mass 31-1e-5)
+[    2.0s] R=32: Part B OK: K_* > 11616763/2000000 (published), finite-test coefficient > 58187031/10000000
+[    2.9s] R=32: full-overlap plain  s=17021/2500 (6.808400), mass loss 0: all 513 rows exceed R+0; least excess 3.943e-06 at row 0
+[    3.4s] R=32: full-overlap fixed  s=68189/10000 (6.818900), mass loss 1/100000: all 513 rows exceed R+1/250; least excess 4.018e-03 at row 0
+[    4.4s] R=32: full-overlap degree s=6971/1024 (6.807617), mass loss 1/100000: all 513 rows exceed R+1/100000; least excess 8.376e-05 at row 118, caps used {0: 154, 1: 227, 4: 56, 10: 52, 20: 24}
+[    5.2s] R=32: full-overlap plain  s=681/100 (6.810000), mass loss 1/100000: all 513 rows exceed R+1/100000; least excess 5.216e-04 at row 0
+[   10.6s] R=100: rows loaded and G U computed exactly (1601x1601)
+[   15.1s] R=100: mean energy 97.348915751, D <= 0.398063648
+[   15.1s] R=100: full-overlap dual  s >= 6.659950651   (T=R, mass 99)
+[   15.1s] R=100: finite-test dual   s >= 6.670049375   (T=R+1/250, mass 99-1e-5)
+[   15.1s] R=100: Part B OK: K_* > 28299753/5000000 (published), finite-test coefficient > 56700493/10000000
+[   20.2s] R=100: full-overlap plain  s=333/50 (6.660000), mass loss 0: all 1601 rows exceed R+0; least excess 1.236e-05 at row 9
+[   27.2s] R=100: full-overlap fixed  s=66703/10000 (6.670300), mass loss 1/100000: all 1601 rows exceed R+1/250; least excess 4.020e-03 at row 0
+[   32.1s] R=100: full-overlap degree s=6819/1024 (6.659180), mass loss 1/100000: all 1601 rows exceed R+1/100000; least excess 2.909e-05 at row 94, caps used {0: 170, 1: 1209, 4: 124, 10: 86, 20: 12}
+[   32.2s] done
