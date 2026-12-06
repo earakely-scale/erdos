@@ -354,11 +354,10 @@ theorem card_rough_translated_interval_le {R : ℕ} (hR : 1 ≤ R) (u H : ℕ) :
       apply (div_le_div_iff₀ hG₀ hlog₀).mpr
       linarith only [mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg (α := ℝ) H)]
 
-/-- Uniformly over natural starts and lengths, primes strictly above `Y`
-in the half-open interval `(u,u+H]` have count at most
-`16 H / log Y + √Y`. This includes length zero and every cutoff `Y ≥ 2`. -/
-theorem card_prime_translated_interval_le {Y : ℕ} (hY : 2 ≤ Y) (u H : ℕ) :
-    (((Ioc u (u + H)).filter fun p => p.Prime ∧ Y < p).card : ℝ) ≤
+/-- At any translated interval, the integers avoiding all prime divisors
+through `Y` obey the square-root error bound used for primes above `Y`. -/
+theorem card_rough_translated_interval_le_sqrt {Y : ℕ} (hY : 2 ≤ Y) (u H : ℕ) :
+    (((Ioc u (u + H)).filter fun n => ∀ p : ℕ, p.Prime → p ≤ Y → ¬p ∣ n).card : ℝ) ≤
       16 * H / Real.log Y + Real.sqrt Y := by
   let R := ⌊(Y : ℝ) ^ (1 / 8 : ℝ)⌋₊
   have hy : 1 < (Y : ℝ) := by exact_mod_cast hY
@@ -367,12 +366,11 @@ theorem card_prime_translated_interval_le {Y : ℕ} (hY : 2 ≤ Y) (u H : ℕ) :
     simpa using Real.one_le_rpow hy.le (by norm_num : 0 ≤ (1 / 8 : ℝ)))
   have hRY : R ≤ Y := Nat.floor_le_of_le
     (Real.rpow_le_self_of_one_le hy.le (by norm_num : (1 / 8 : ℝ) ≤ 1))
-  have hcover : (Ioc u (u + H)).filter (fun p => p.Prime ∧ Y < p) ⊆
+  have hcover : (Ioc u (u + H)).filter (fun n => ∀ p : ℕ, p.Prime → p ≤ Y → ¬p ∣ n) ⊆
       (Ioc u (u + H)).filter fun n => ∀ p : ℕ, p.Prime → p ≤ R → ¬p ∣ n := by
     intro n hn
-    obtain ⟨hI, hprime, hYn⟩ := mem_filter.mp hn
-    refine mem_filter.mpr ⟨hI, fun p hp hpR hpn => ?_⟩
-    exact hYn.not_ge ((Nat.prime_dvd_prime_iff_eq hp hprime).mp hpn ▸ hpR.trans hRY)
+    obtain ⟨hI, hrough⟩ := mem_filter.mp hn
+    exact mem_filter.mpr ⟨hI, fun p hp hpR => hrough p hp (hpR.trans hRY)⟩
   have hlog : Real.log Y / 8 ≤ Real.log ((R : ℝ) + 1) := calc
     _ = Real.log ((Y : ℝ) ^ (1 / 8 : ℝ)) := by rw [Real.log_rpow hy₀]; ring
     _ ≤ _ := Real.log_le_log (Real.rpow_pos_of_pos hy₀ _) (Nat.lt_floor_add_one _).le
@@ -386,6 +384,19 @@ theorem card_prime_translated_interval_le {Y : ℕ} (hY : 2 ≤ Y) (u H : ℕ) :
   have hly := Real.log_pos hy
   apply (div_le_div_iff₀ (by linarith only [hly, hlog]) hly).mpr
   linarith only [mul_le_mul_of_nonneg_left hlog (Nat.cast_nonneg (α := ℝ) H)]
+
+/-- Uniformly over natural starts and lengths, primes strictly above `Y`
+in the half-open interval `(u,u+H]` have count at most
+`16 H / log Y + √Y`. This includes length zero and every cutoff `Y ≥ 2`. -/
+theorem card_prime_translated_interval_le {Y : ℕ} (hY : 2 ≤ Y) (u H : ℕ) :
+    (((Ioc u (u + H)).filter fun p => p.Prime ∧ Y < p).card : ℝ) ≤
+      16 * H / Real.log Y + Real.sqrt Y := by
+  apply le_trans _ (card_rough_translated_interval_le_sqrt hY u H)
+  apply Nat.cast_le.mpr (card_le_card _)
+  intro n hn
+  obtain ⟨hnI, hprime, hYn⟩ := mem_filter.mp hn
+  refine mem_filter.mpr ⟨hnI, fun p hp hpY hpn => ?_⟩
+  exact hYn.not_ge ((Nat.prime_dvd_prime_iff_eq hp hprime).mp hpn ▸ hpY)
 
 /-- A single constant and cutoff work simultaneously for every translated
 interval and every larger prime threshold. One can take `C = 16` and `Y₀ = 2`. -/
