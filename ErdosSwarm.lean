@@ -323,6 +323,7 @@ import ErdosSwarm.Erdos955PrimeIntervals
 import ErdosSwarm.Erdos955PrimeReciprocals
 import ErdosSwarm.Erdos955PrimeDivisorSieve
 import ErdosSwarm.Erdos955SmoothNumbers
+import ErdosSwarm.Erdos955SquareDivisorLoss
 import ErdosSwarm.Erdos955DivisorBound
 import ErdosSwarm.Erdos955Subpolynomial
 import ErdosSwarm.Erdos955EvenAliquotMultiples
