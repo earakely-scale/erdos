@@ -339,6 +339,7 @@ import ErdosSwarm.Erdos955AliquotGrowthRuns
 import ErdosSwarm.Erdos955OrbitStability
 import ErdosSwarm.Erdos955InjectiveContraction
 import ErdosSwarm.Erdos955PeriodicOddAbundant
+import ErdosSwarm.Erdos955OddAbundantBound
 import ErdosSwarm.Erdos955CycleMinima
 import ErdosSwarm.Erdos955PersistentMultiples
 import ErdosSwarm.Results
