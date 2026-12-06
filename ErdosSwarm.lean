@@ -329,6 +329,7 @@ import ErdosSwarm.Erdos955MarkedPrimes
 import ErdosSwarm.Erdos955PrimeCofactor
 import ErdosSwarm.Erdos955PrimeIntervals
 import ErdosSwarm.Erdos955TranslatedPrimeSieve
+import ErdosSwarm.Erdos955SubpolynomialIntervalCovers
 import ErdosSwarm.Erdos955PrimeReciprocals
 import ErdosSwarm.Erdos955PrimeDivisorSieve
 import ErdosSwarm.Erdos955SmoothNumbers
