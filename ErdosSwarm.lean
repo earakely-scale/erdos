@@ -113,6 +113,7 @@ import ErdosSwarm.Erdos530ProjectionMoments
 import ErdosSwarm.Erdos530RankMoments
 import ErdosSwarm.Erdos530AffineMask
 import ErdosSwarm.Erdos530SymbolSpace
+import ErdosSwarm.Erdos530BinaryPairCount
 import ErdosSwarm.Erdos530BinaryCubic
 import ErdosSwarm.Erdos530BinaryCubicExample
 import ErdosSwarm.Erdos530SymbolAsymptotic

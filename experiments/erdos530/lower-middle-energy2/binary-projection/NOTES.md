@@ -12,7 +12,8 @@ space over \(\mathbb F_2\). For every such restriction,
 Consequently a sequence approaching the known universal coefficient
 \(2/(3\sqrt3)\) must have \(\max_{B\subseteq A}d_2(B)/|A|\) at most
 \(0.4335718213\ldots+o(1)\). Lean checks both projection bounds in §1, the weak
-Sidon cubic and the strict extraction from a given plane map in §2.
+Sidon cubic and the strict extraction from a given plane map in §2, and the
+pair-count and restriction bounds in §4.
 A 17-point example over \(\mathbb F_4\) verifies the extraction with
 a repeated label. The optimized coefficient and its asymptotic
 consequences have paper proofs with exact finite checks.
@@ -176,6 +177,12 @@ symbols. For finite sets of real differences \(D\) and sums \(S\),
        \ \le\ \sqrt{h\,|D|\,|S|}.                                  \tag{5}
 \]
 In particular \(d_2(B)^3\le |A-A|\,|A+A|\) on every restriction.
+
+Lean verifies (5) for every injective labelling into a binary vector space
+that preserves equal pair sums, including doubles. It also verifies the
+restriction bound with the symbols computed on \(B\).
+[Lean proof](../../../../ErdosSwarm/Erdos530BinaryPairCount.lean) ·
+[Equality examples](CheckBinaryPairCount.lean)
 
 **Proof.** We may intersect \(D,S\) with \(C-C,C+C\), respectively.
 Each realized sum \(a+b\) determines a label \(w=u_a+u_b\). Each signed
@@ -359,6 +366,7 @@ From the repository root run
 python3 -ISB experiments/erdos530/lower-middle-energy2/binary-projection/check.py
 scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryProjection.lean
+lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryPairCount.lean
 ~~~
 
 The checker enumerates every subset in binary dimensions zero through
