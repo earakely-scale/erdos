@@ -5,6 +5,7 @@ import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos954
+import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos955AliquotResidues
 import ErdosSwarm.Erdos955AliquotTwoSquares
 import ErdosSwarm.Erdos955DivisorWindowBound
@@ -71,6 +72,10 @@ theorem erdos_91_variants_four : type_of% @Erdos91.erdos_91.variants.four :=
 
 theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :=
   ErdosSwarm.Erdos954.lower
+
+/-- Erdős's sublinear bound for the number of amicable pairs. -/
+theorem erdos_830_variants_erdos : type_of% @Erdos830.erdos_830.variants.erdos :=
+  ErdosSwarm.Erdos830.A_isLittleO
 
 /-- Pollack's prime-target case of the aliquot-sum conjecture. -/
 theorem erdos_955_variants_pollack_primes : type_of% @Erdos955.erdos_955.variants.pollack_primes :=
