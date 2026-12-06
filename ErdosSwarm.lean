@@ -337,6 +337,7 @@ import ErdosSwarm.Erdos955PersistentRange
 import ErdosSwarm.Erdos955AliquotRatioDistribution
 import ErdosSwarm.Erdos955AliquotGrowthRuns
 import ErdosSwarm.Erdos955OrbitStability
+import ErdosSwarm.Erdos955InjectiveContraction
 import ErdosSwarm.Erdos955CycleMinima
 import ErdosSwarm.Erdos955PersistentMultiples
 import ErdosSwarm.Results

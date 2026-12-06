@@ -6,15 +6,15 @@ import Mathlib.Dynamics.PeriodicPts.Lemmas
 /-!
 # Stability of the aliquot ratio and bounded-period returns
 
-For periodic starting points, an aliquot ratio change of at least a fixed
-positive tolerance through any fixed time occurs on a set of natural density
-zero. This estimate covers all positive periods. The same conclusion holds for all
-starting points assuming Erdős #955.
+On any forward-invariant domain where the aliquot sum is injective, a ratio
+change of at least a fixed positive tolerance through any fixed time occurs
+on a set of natural density zero. This includes periodic points of arbitrary
+period. The same conclusion holds for all starting points assuming Erdős #955.
 
 Outside the alternating-residue exceptions, all iterates through the given
 time have the same gcd with a chosen factorial. A visit bound controls the
-orbits on which this gcd approximates any of the ratios poorly. On periodic
-points this bound follows from injectivity of the aliquot sum.
+orbits on which this gcd approximates any of the ratios poorly. On an
+invariant injective domain the restricted visit estimate supplies this bound.
 
 On a positive returning orbit some step is nonincreasing and some step is
 nondecreasing. Stability therefore puts the initial ratio near one. The
@@ -120,15 +120,22 @@ theorem hasDensity_zero_aliquotRatioDeviationSet (h : type_of% @_root_.Erdos955.
   intro δ hδ
   simpa only [Set.univ_inter] using exists_upperDensity_aliquot_orbit_visits_lt h k hδ
 
+/-- On a forward-invariant domain where the aliquot sum is injective, starts
+with a fixed positive ratio deviation through a fixed horizon have density zero. -/
+theorem hasDensity_zero_aliquotRatioDeviationSet_of_injOn {P : Set ℕ}
+    (hmap : Set.MapsTo s P P) (hinj : Set.InjOn s P) (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    (P ∩ aliquotRatioDeviationSet k ε).HasDensity 0 := by
+  apply hasDensity_zero_aliquotRatioDeviationSet_of_visits k hε
+  intro δ hδ
+  obtain ⟨b, hb, hvisit⟩ := exists_upperDensity_aliquot_orbit_visits_lt_of_injOn k hδ
+  exact ⟨b, hb, hvisit P hmap hinj⟩
+
 /-- Among all natural numbers, the periodic starts whose aliquot ratio changes
 by at least `ε > 0` by time `k` have density zero, with no bound on the period. -/
 theorem hasDensity_zero_periodic_aliquotRatioDeviationSet (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
     (Function.periodicPts s ∩ aliquotRatioDeviationSet k ε).HasDensity 0 := by
-  apply hasDensity_zero_aliquotRatioDeviationSet_of_visits k hε
-  intro δ hδ
-  obtain ⟨b, hb, hvisit⟩ := exists_upperDensity_aliquot_orbit_visits_lt_of_injOn k hδ
-  have hbij := Function.bijOn_periodicPts s
-  exact ⟨b, hb, hvisit _ hbij.mapsTo hbij.injOn⟩
+  exact hasDensity_zero_aliquotRatioDeviationSet_of_injOn (Function.bijOn_periodicPts s).mapsTo
+    (Function.bijOn_periodicPts s).injOn k hε
 
 -- The steps around a positive cycle have the same sum before and after a cyclic shift.
 -- Consequently the step ratios attain values on both sides of one, allowing equality.
