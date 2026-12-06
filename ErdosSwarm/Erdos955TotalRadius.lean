@@ -19,36 +19,38 @@ open Filter Finset
 open _root_.Erdos955 (s)
 open scoped Classical Topology
 
-/-- In a union of closed intervals, inputs with large gcd approximation error
-are charged once. For each remaining interval the one-sided error adds at
-most `η * X` to its length, and each residue class costs one rounding unit. -/
-theorem card_aliquot_output_intervals_le_of_common_multiple (X : ℕ) {M Y : ℕ}
-    (hM : 0 < M) (hY : 0 < Y) (hdvd : ∀ d, 0 < d → d ≤ Y → d ∣ M)
-    {a η : ℝ} (ha : 0 < a) (hη : 0 < η) (C : Finset (ℝ × ℝ))
-    (hw : ∀ I ∈ C, 0 ≤ I.2) :
+/-- Each interval may restrict the input to a periodic set of density `d i`.
+Its interval length and its rounding error are both weighted by that density.
+The gcd approximation has one exceptional set for the entire family. -/
+theorem card_aliquot_output_intervals_le_on_periodic {ι : Type*} (X : ℕ) {M Y : ℕ}
+    (hM : 0 < M) (hY : 0 < Y) (hdvd : ∀ k, 0 < k → k ≤ Y → k ∣ M)
+    {a η : ℝ} (ha : 0 < a) (hη : 0 < η) (C : Finset ι) (t w d : ι → ℝ)
+    (P : ι → ℕ → Prop) (hw : ∀ i ∈ C, 0 ≤ w i)
+    (hP : ∀ i ∈ C, Function.Periodic (P i) M)
+    (hd : ∀ i ∈ C, {n | P i n}.HasDensity (d i)) :
     (((Ioc 0 X).filter fun n => a * X ≤ (s n : ℝ) ∧
-      ∃ I ∈ C, |(s n : ℝ) - I.1| ≤ I.2).card : ℝ) ≤
-      (X : ℝ) / ((Y : ℝ) * η) + (2 / a) * (∑ I ∈ C, I.2) +
-        C.card * (η * X / a + M) := by
+      ∃ i ∈ C, |(s n : ℝ) - t i| ≤ w i ∧ P i n).card : ℝ) ≤
+      (X : ℝ) / ((Y : ℝ) * η) + (2 / a) * (∑ i ∈ C, d i * w i) +
+        (∑ i ∈ C, d i) * (η * X / a + M) := by
   let g (n : ℕ) := aliquotRatio (M.gcd n)
   let v (n : ℕ) := max a (g n)
   let b := η * X / 2
   let bad := (Ioc 0 X).filter fun n => η ≤ aliquotRatio n - g n
-  let row (I : ℝ × ℝ) := (Ioc 0 X).filter fun n =>
-    a ≤ v n ∧ |v n * n - (I.1 - b)| ≤ I.2 + b
+  let row (i : ι) := (Ioc 0 X).filter fun n =>
+    P i n ∧ a ≤ v n ∧ |v n * n - (t i - b)| ≤ w i + b
   have hbad : (bad.card : ℝ) ≤ X / ((Y : ℝ) * η) :=
     card_aliquotRatio_sub_gcd_ge_le X hY hdvd hη
   have hper : Function.Periodic v M := fun n => by simp [v, g]
-  have hrow (I : ℝ × ℝ) (hI : I ∈ C) :
-      ((row I).card : ℝ) ≤ (2 / a) * I.2 + (η * X / a + M) := calc
-    _ ≤ 2 * (I.2 + b) / a + M :=
-      card_periodic_slope_window_le hM hper _ (I.1 - b)
-        (add_nonneg (hw I hI) (by dsimp [b]; positivity)) ha
+  have hrow (i : ι) (hi : i ∈ C) :
+      ((row i).card : ℝ) ≤ (2 / a) * (d i * w i) + d i * (η * X / a + M) := calc
+    _ ≤ d i * (2 * (w i + b) / a + M) :=
+      card_periodic_slope_window_le_on hM hper (P i) (hP i hi) (hd i hi) _ (t i - b)
+        (add_nonneg (hw i hi) (by dsimp [b]; positivity)) ha
     _ = _ := by dsimp [b]; ring
   have hsub : (Ioc 0 X).filter (fun n => a * X ≤ (s n : ℝ) ∧
-      ∃ I ∈ C, |(s n : ℝ) - I.1| ≤ I.2) ⊆ bad ∪ C.biUnion row := by
+      ∃ i ∈ C, |(s n : ℝ) - t i| ≤ w i ∧ P i n) ⊆ bad ∪ C.biUnion row := by
     intro n hn
-    obtain ⟨hnI, hscale, I, hI, hwin⟩ := mem_filter.mp hn
+    obtain ⟨hnI, hscale, i, hi, hwin, hmem⟩ := mem_filter.mp hn
     by_cases herr : η ≤ aliquotRatio n - g n
     · exact mem_union_left _ (mem_filter.mpr ⟨hnI, herr⟩)
     obtain ⟨hn0, hnX⟩ := mem_Ioc.mp hnI
@@ -65,7 +67,7 @@ theorem card_aliquot_output_intervals_le_of_common_multiple (X : ℕ) {M Y : ℕ
         (Nat.cast_le.mpr hnX) hnr.le hη.le
     apply mem_union_right
     apply mem_biUnion.mpr
-    refine ⟨I, hI, mem_filter.mpr ⟨hnI, le_max_left .., abs_le.mpr ⟨?_, ?_⟩⟩⟩
+    refine ⟨i, hi, mem_filter.mpr ⟨hnI, hmem, le_max_left .., abs_le.mpr ⟨?_, ?_⟩⟩⟩
     · dsimp [b]
       linarith only [(abs_le.mp hwin).1, hlower]
     · linarith only [(abs_le.mp hwin).2, hupper]
@@ -74,9 +76,25 @@ theorem card_aliquot_output_intervals_le_of_common_multiple (X : ℕ) {M Y : ℕ
   calc
     _ ≤ (bad.card : ℝ) + (C.biUnion row).card := by
       exact_mod_cast (card_le_card hsub).trans (card_union_le ..)
-    _ ≤ (X : ℝ) / ((Y : ℝ) * η) + ∑ I ∈ C, ((2 / a) * I.2 + (η * X / a + M)) :=
+    _ ≤ (X : ℝ) / ((Y : ℝ) * η) +
+        ∑ i ∈ C, ((2 / a) * (d i * w i) + d i * (η * X / a + M)) :=
       add_le_add hbad (hunion.trans (sum_le_sum hrow))
-    _ = _ := by rw [sum_add_distrib, ← mul_sum, sum_const, nsmul_eq_mul, add_assoc]
+    _ = _ := by rw [sum_add_distrib, ← mul_sum, ← sum_mul, add_assoc]
+
+/-- In a union of closed intervals, inputs with large gcd approximation error
+are charged once. For each remaining interval the one-sided error adds at
+most `η * X` to its length, and each residue class costs one rounding unit. -/
+theorem card_aliquot_output_intervals_le_of_common_multiple (X : ℕ) {M Y : ℕ}
+    (hM : 0 < M) (hY : 0 < Y) (hdvd : ∀ d, 0 < d → d ≤ Y → d ∣ M)
+    {a η : ℝ} (ha : 0 < a) (hη : 0 < η) (C : Finset (ℝ × ℝ))
+    (hw : ∀ I ∈ C, 0 ≤ I.2) :
+    (((Ioc 0 X).filter fun n => a * X ≤ (s n : ℝ) ∧
+      ∃ I ∈ C, |(s n : ℝ) - I.1| ≤ I.2).card : ℝ) ≤
+      (X : ℝ) / ((Y : ℝ) * η) + (2 / a) * (∑ I ∈ C, I.2) +
+        C.card * (η * X / a + M) := by
+  simpa using card_aliquot_output_intervals_le_on_periodic X hM hY hdvd ha hη C
+    Prod.fst Prod.snd (fun _ => 1) (fun _ _ => True) hw (fun _ _ _ => rfl)
+    (fun _ _ => (Set.HasDensity.univ : (Set.univ : Set ℕ).HasDensity 1))
 
 /-- The factorial period bound for a finite union of closed intervals. -/
 theorem card_aliquot_output_intervals_le (X : ℕ) {Y : ℕ} (hY : 0 < Y)
@@ -89,7 +107,8 @@ theorem card_aliquot_output_intervals_le (X : ℕ) {Y : ℕ} (hY : 0 < Y)
   card_aliquot_output_intervals_le_of_common_multiple X (Nat.factorial_pos Y) hY
     (fun _ hd hdY => Nat.dvd_factorial hd hdY) ha hη C hw
 
-private theorem exists_lcmUpto_le_sqrt {X : ℕ} (hX : 32 ≤ Real.log X) :
+/-- A common multiple for all divisors through a logarithmic cutoff fits below `√X`. -/
+theorem exists_lcmUpto_le_sqrt {X : ℕ} (hX : 32 ≤ Real.log X) :
     ∃ Y : ℕ, 0 < Y ∧ Real.log X ≤ 32 * Y ∧ (Nat.lcmUpto Y : ℝ) ≤ Real.sqrt X := by
   let Y := ⌊Real.log X / 16⌋₊
   have hlo : Real.log X / 16 < (Y : ℝ) + 1 := Nat.lt_floor_add_one _

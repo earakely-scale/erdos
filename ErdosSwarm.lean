@@ -320,6 +320,7 @@ import ErdosSwarm.Erdos955SmallOutputs
 import ErdosSwarm.Erdos955OutputIntervals
 import ErdosSwarm.Erdos955ShortIntervalCovers
 import ErdosSwarm.Erdos955TotalRadius
+import ErdosSwarm.Erdos955ResidueIntervals
 import ErdosSwarm.Erdos955CantorLayers
 import ErdosSwarm.Erdos955SpacedBlockLayers
 import ErdosSwarm.Erdos955DivisorWindowExceptions

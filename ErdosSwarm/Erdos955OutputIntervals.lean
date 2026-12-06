@@ -16,14 +16,15 @@ open Filter Finset
 open _root_.Erdos955 (s)
 open scoped Classical Topology
 
-/-- For a slope of positive period `M`, the inputs of slope at least `c`
-whose products land in a closed interval of radius `w` number at most
-`2*w/c + M`. Each occupied residue contributes at most one rounding error. -/
-theorem card_periodic_slope_window_le {M : ℕ} (hM : 0 < M) {a : ℕ → ℝ}
-    (ha : Function.Periodic a M) (S : Finset ℕ) (t : ℝ) {w c : ℝ}
+/-- Restricting to a periodic set of inputs with the same period multiplies
+the spacing bound by the density of that set. -/
+theorem card_periodic_slope_window_le_on {M : ℕ} (hM : 0 < M) {a : ℕ → ℝ}
+    (ha : Function.Periodic a M) (P : ℕ → Prop) (hP : Function.Periodic P M)
+    {d : ℝ} (hd : {n | P n}.HasDensity d) (S : Finset ℕ) (t : ℝ) {w c : ℝ}
     (hw : 0 ≤ w) (hc : 0 < c) :
-    ((S.filter fun n => c ≤ a n ∧ |a n * n - t| ≤ w).card : ℝ) ≤ 2 * w / c + M := by
-  let hits := S.filter fun n => c ≤ a n ∧ |a n * n - t| ≤ w
+    ((S.filter fun n => P n ∧ c ≤ a n ∧ |a n * n - t| ≤ w).card : ℝ) ≤
+      d * (2 * w / c + M) := by
+  let hits := S.filter fun n => P n ∧ c ≤ a n ∧ |a n * n - t| ≤ w
   let row (r : ℕ) := hits.filter fun n => n % M = r
   let W := 2 * w / c
   have hMr : 0 < (M : ℝ) := Nat.cast_pos.mpr hM
@@ -38,7 +39,7 @@ theorem card_periodic_slope_window_le {M : ℕ} (hM : 0 < M) {a : ℕ → ℝ}
         n % M = r ∧ c ≤ a r ∧ |a r * n - t| ≤ w := by
       obtain ⟨h₁, h₂⟩ := mem_filter.mp hn
       have heq : a r = a n := h₂ ▸ ha.map_mod_nat n
-      exact ⟨h₂, heq.symm ▸ (mem_filter.mp h₁).2⟩
+      exact ⟨h₂, heq.symm ▸ (mem_filter.mp h₁).2.2⟩
     have hsub : row r ⊆ (range (⌊W / M⌋₊ + 1)).image (fun q => b + M * q) := by
       intro n hn
       have hbn : b ≤ n := min'_le _ _ hn
@@ -62,15 +63,32 @@ theorem card_periodic_slope_window_le {M : ℕ} (hM : 0 < M) {a : ℕ → ℝ}
     exact (Nat.cast_le.mpr hcount).trans (by
       push_cast
       exact add_le_add_left (Nat.floor_le (div_nonneg hW hMr.le)) _)
-  have hmaps : Set.MapsTo (· % M) (↑hits) (↑(range M)) := fun n _ =>
-    mem_range.mpr (Nat.mod_lt n hM)
+  let classes := (range M).filter P
+  have hmaps : Set.MapsTo (· % M) (↑hits) (↑classes) := by
+    intro n hn
+    exact mem_filter.mpr ⟨mem_range.mpr (Nat.mod_lt n hM),
+      (hP.map_mod_nat n).symm ▸ (mem_filter.mp hn).2.1⟩
+  have hmean : (classes.card : ℝ) / M = d := by
+    simpa only [classes, ← Nat.count_eq_card_filter_range] using
+      tendsto_nhds_unique (ErdosSwarm.Erdos929.hasDensity_of_periodic hM hP) hd
   calc
-    (hits.card : ℝ) = ∑ r ∈ range M, ((row r).card : ℝ) := by
+    (hits.card : ℝ) = ∑ r ∈ classes, ((row r).card : ℝ) := by
       exact_mod_cast card_eq_sum_card_fiberwise hmaps
-    _ ≤ ∑ _r ∈ range M, (W / M + 1) := sum_le_sum fun r _ => hrow r
-    _ = W + M := by
-      rw [sum_const, card_range, nsmul_eq_mul, mul_add, mul_one, mul_comm (M : ℝ) (W / M),
-        div_mul_cancel₀ W hMr.ne']
+    _ ≤ ∑ _r ∈ classes, (W / M + 1) := sum_le_sum fun r _ => hrow r
+    _ = d * (W + M) := by
+      rw [sum_const, nsmul_eq_mul, ← hmean]
+      field_simp
+
+/-- For a slope of positive period `M`, the inputs of slope at least `c`
+whose products land in a closed interval of radius `w` number at most
+`2*w/c + M`. Each occupied residue contributes at most one rounding error. -/
+theorem card_periodic_slope_window_le {M : ℕ} (hM : 0 < M) {a : ℕ → ℝ}
+    (ha : Function.Periodic a M) (S : Finset ℕ) (t : ℝ) {w c : ℝ}
+    (hw : 0 ≤ w) (hc : 0 < c) :
+    ((S.filter fun n => c ≤ a n ∧ |a n * n - t| ≤ w).card : ℝ) ≤ 2 * w / c + M := by
+  simpa only [true_and, one_mul] using card_periodic_slope_window_le_on hM ha
+    (fun _ => True) (fun _ => rfl) (Set.HasDensity.univ : (Set.univ : Set ℕ).HasDensity 1)
+    S t hw hc
 
 /-- A finite bound for the closed output interval `[t-w,t+w]`. The terms
 count small outputs, gcd approximation errors, and inputs on the remaining
