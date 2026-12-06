@@ -14,7 +14,7 @@ namespace ErdosSwarm.Erdos91
 open _root_.Erdos91 EuclideanGeometry
 
 /-- Integer coordinates in units of `1/2` horizontally and `√3/2` vertically. -/
-private noncomputable def gridPoint : (ℤ × ℤ) ↪ ℝ² where
+noncomputable def gridPoint : (ℤ × ℤ) ↪ ℝ² where
   toFun p := !₂[(p.1 : ℝ) / 2, (p.2 : ℝ) * (Real.sqrt 3 / 2)]
   inj' := by
     intro p q h
@@ -24,7 +24,8 @@ private noncomputable def gridPoint : (ℤ × ℤ) ↪ ℝ² where
     · exact_mod_cast (div_left_inj' (by norm_num : (2 : ℝ) ≠ 0)).mp hx
     · exact_mod_cast mul_right_cancel₀ (by positivity : Real.sqrt 3 / 2 ≠ 0) hy
 
-private def hexagonSites : Finset (ℤ × ℤ) :=
+/-- Grid coordinates of the six vertices around the center `(2, 1)`. -/
+def hexagonSites : Finset (ℤ × ℤ) :=
   {(4, 1), (3, 2), (1, 2), (0, 1), (1, 0), (3, 0)}
 
 private def centeredSites : Finset (ℤ × ℤ) := insert (2, 1) (hexagonSites.erase (3, 0))
@@ -44,7 +45,7 @@ theorem centeredSix_card : centeredSix.card = 6 := by
   decide
 
 /-- Four times the squared Euclidean distance, computed in integer coordinates. -/
-private def gridWeight (p q : ℤ × ℤ) : ℕ :=
+def gridWeight (p q : ℤ × ℤ) : ℕ :=
   ((p.1 - q.1) ^ 2 + 3 * (p.2 - q.2) ^ 2).toNat
 
 private noncomputable def gridLength : ℕ ↪ ℝ where
@@ -85,7 +86,8 @@ private lemma distanceSet_grid (s : Finset (ℤ × ℤ)) :
       ⟨Finset.mem_map_of_mem _ hp, Finset.mem_map_of_mem _ hq, gridPoint.injective.ne hne⟩,
       dist_grid p q⟩
 
-private lemma distances_of_gridWeights {s : Finset (ℤ × ℤ)}
+/-- Grid weights `4, 12, 16` give exactly the three squared Euclidean distances `1, 3, 4`. -/
+lemma distances_of_gridWeights {s : Finset (ℤ × ℤ)}
     (h : (s.offDiag.image fun pq => gridWeight pq.1 pq.2) = {4, 12, 16}) :
     ((distanceSet (s.map gridPoint)).image (fun d => d ^ 2) = {1, 3, 4}) ∧
       distinctDistances (s.map gridPoint) = 3 := by
@@ -118,7 +120,8 @@ theorem hexagonSix_optimal : IsOptimal hexagonSix 6 :=
 theorem centeredSix_optimal : IsOptimal centeredSix 6 :=
   ⟨centeredSix_card, centeredSix_distances.2.trans minimalDistinctDistances_six.symm⟩
 
-private lemma distinctDistancesFrom_grid (s : Finset (ℤ × ℤ)) (p : ℤ × ℤ) :
+/-- Count distances from a grid point by counting the weights from its site. -/
+lemma distinctDistancesFrom_grid (s : Finset (ℤ × ℤ)) (p : ℤ × ℤ) :
     distinctDistancesFrom (s.map gridPoint) (gridPoint p) =
       ((s.erase p).image fun q => gridWeight q p).card := by
   let : DecidableEq ℝ² := Classical.decEq _
@@ -159,17 +162,24 @@ theorem distinctDistancesFrom_dilation (f : ℝ² ≃ᵈ ℝ²) (A : Finset ℝ�
         Dilation.dist_eq, scale, Function.Embedding.coeFn_mk]
     _ = _ := Finset.card_map _
 
-theorem not_dilationEquivSimilar_hexagonSix_centeredSix :
-    ¬ DilationEquivSimilar hexagonSix centeredSix := by
-  rintro ⟨f, hf⟩
-  obtain ⟨c, hc, hcenter⟩ := centeredSix_equidistant_center
-  have hc' : c ∈ f '' (hexagonSix : Set ℝ²) := by rw [hf]; exact hc
+/-- Under a similarity, every vertex has a preimage seeing the same number of distances. -/
+theorem exists_distinctDistancesFrom_eq_of_similar {A B : Finset ℝ²}
+    (h : DilationEquivSimilar A B) {c : ℝ²} (hc : c ∈ B) :
+    ∃ p ∈ A, distinctDistancesFrom A p = distinctDistancesFrom B c := by
+  obtain ⟨f, hf⟩ := h
+  have hc' : c ∈ f '' (A : Set ℝ²) := by rw [hf]; exact hc
   obtain ⟨p, hp, rfl⟩ := hc'
-  have himage : hexagonSix.map f.toEquiv.toEmbedding = centeredSix := by
+  have himage : A.map f.toEquiv.toEmbedding = B := by
     apply Finset.coe_injective
     simpa only [Finset.coe_map, Equiv.coe_toEmbedding, DilationEquiv.coe_toEquiv] using hf
-  have h := distinctDistancesFrom_dilation f hexagonSix p
-  rw [himage, hcenter, hexagonSix_distinctDistancesFrom hp] at h
+  exact ⟨p, hp, himage ▸ (distinctDistancesFrom_dilation f A p).symm⟩
+
+theorem not_dilationEquivSimilar_hexagonSix_centeredSix :
+    ¬ DilationEquivSimilar hexagonSix centeredSix := by
+  intro h
+  obtain ⟨c, hc, hcenter⟩ := centeredSix_equidistant_center
+  obtain ⟨p, hp, heq⟩ := exists_distinctDistancesFrom_eq_of_similar h hc
+  rw [hexagonSix_distinctDistancesFrom hp, hcenter] at heq
   contradiction
 
 /-- Six-point minimizers of the number of distinct planar distances have at least two

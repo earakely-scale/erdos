@@ -5,6 +5,7 @@ import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91Six
+import ErdosSwarm.Erdos91Seven
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos955AliquotResidues
@@ -74,6 +75,19 @@ theorem erdos_91_variants_four : type_of% @Erdos91.erdos_91.variants.four :=
 /-- The regular hexagon and the center with five consecutive vertices are dissimilar minimizers. -/
 theorem erdos_91_variants_six : type_of% @Erdos91.erdos_91.variants.six :=
   ErdosSwarm.Erdos91.not_uniqueMinimizer_six
+
+theorem erdos_91_test_circleSeven_optimal : type_of% @Erdos91.erdos_91.test.circleSeven_optimal :=
+  ErdosSwarm.Erdos91.circleSeven_optimal
+
+theorem erdos_91_test_wheelSeven_optimal : type_of% @Erdos91.erdos_91.test.wheelSeven_optimal :=
+  ErdosSwarm.Erdos91.wheelSeven_optimal
+
+theorem erdos_91_test_dissimilar_circleSeven_wheelSeven : type_of% @Erdos91.erdos_91.test.dissimilar_circleSeven_wheelSeven :=
+  ErdosSwarm.Erdos91.not_dilationEquivSimilar_circleSeven_wheelSeven
+
+/-- The regular heptagon and the wheel both minimize the number of distances for seven points. -/
+theorem erdos_91_variants_seven : type_of% @Erdos91.erdos_91.variants.seven :=
+  ErdosSwarm.Erdos91.not_uniqueMinimizer_seven
 
 theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :=
   ErdosSwarm.Erdos954.lower

@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91TwoDistances
 import ErdosSwarm.Erdos91Six
+import ErdosSwarm.Erdos91Seven
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos859
