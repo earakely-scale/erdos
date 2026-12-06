@@ -310,6 +310,12 @@ parallelogram constraint (b) above, formulated as a law on pairs $(\delta,\delta
 exact search for systems at sizes where the profile is visible; the degenerate terms of
 Theorem 3 are the error terms such a formulation needs.
 
+The follow-up settles the localized counting test at the exact maximizing
+profile. Rational packing laws agree for both differences and for the sum
+at every specified quadruple of distinct columns. The relaxed mean remains
+\(0.5384040\ldots\sqrt M\). Realization by one fibre family remains open.
+[Localized certificates and proof](../last-case/NOTES.md)
+
 ## Reproduction
 
 From the repository root (standard library only, no network):
