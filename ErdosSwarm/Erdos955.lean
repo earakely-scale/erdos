@@ -384,7 +384,8 @@ theorem preimage_hasDensity_zero_of_truncated_counts {A : Set ℕ}
 /-- A linear second-moment bound on fibres with `1 < y ≤ C * X` would imply the
 Erdős–Granville–Pomerance–Spiro conjecture.
 
-The hypothesis fails already at `C = 1` by a paper counting argument.
+The module `Erdos955SemiprimeCollisions` proves that at `C = 1` the second moment divided by
+`X` tends to infinity.
 Products of two distinct primes up to `T` give `π(T) * (π(T) - 1) / 2` distinct inputs
 below `X = T² + 1`. Their outputs are at most `2 * T + 1` by `s_mul_prime`. Cauchy–Schwarz
 and Chebyshev's lower bound give a second moment at least a positive constant times
