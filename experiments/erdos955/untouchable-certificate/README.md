@@ -54,8 +54,17 @@ exact fractions.
 | 5,040 | 60 | 40 | 5,040 | 50,191,320 |
 | 18,839,176,317,604,843,200 | 172,032 | 146,226 | 18,839,176,317,604,843,200 | 60,126,877 |
 
-The repository proves the $1/48$ lower-density bound in Lean using the
-even-input count. The pinned statement of Erdős #418 attributes $1/48$ to
+The Lean theorem `UntouchableCertificate.numerator_eq_sum` identifies the
+integer computed from the prime powers with the rounded sum over even
+abundant divisors. Its companion `UntouchableCertificate.le_lowerDensity`
+bounds the lower natural density from below by that numerator divided by
+$Q$. The Lean kernel checks the first four numerators in the table. At modulus
+5040 this gives $50191320/10^9 > 1/20$. The final row is certified by the
+Python command above.
+[Factorized certificate](../../../ErdosSwarm/Erdos955UntouchableCertificate.lean) ·
+[Lean fixtures for the four moduli](../CheckUntouchableCertificate.lean)
+
+The pinned statement of Erdős #418 attributes $1/48$ to
 Banks and Luca, *Nonaliquots and Robbins numbers* (2005), and $0.06$ to
 Chen and Zhao, *Nonaliquot numbers* (2011).
 [Even-input count](../../../ErdosSwarm/Erdos955EvenAliquotMultiples.lean) ·
