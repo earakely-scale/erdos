@@ -86,6 +86,11 @@ private lemma distanceSet_grid (s : Finset (ℤ × ℤ)) :
       ⟨Finset.mem_map_of_mem _ hp, Finset.mem_map_of_mem _ hq, gridPoint.injective.ne hne⟩,
       dist_grid p q⟩
 
+/-- The number of distinct distances on the grid is the number of distinct integer weights. -/
+theorem distinctDistances_grid (s : Finset (ℤ × ℤ)) :
+    distinctDistances (s.map gridPoint) = (s.offDiag.image fun pq => gridWeight pq.1 pq.2).card := by
+  rw [distinctDistances, distanceSet_grid, Finset.card_map]
+
 /-- Grid weights `4, 12, 16` give exactly the three squared Euclidean distances `1, 3, 4`. -/
 lemma distances_of_gridWeights {s : Finset (ℤ × ℤ)}
     (h : (s.offDiag.image fun pq => gridWeight pq.1 pq.2) = {4, 12, 16}) :
