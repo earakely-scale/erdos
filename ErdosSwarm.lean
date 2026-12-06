@@ -293,6 +293,7 @@ import ErdosSwarm.Erdos955FiberRanks
 import ErdosSwarm.Erdos955AliquotGrowth
 import ErdosSwarm.Erdos955AliquotItineraries
 import ErdosSwarm.Erdos955AliquotRatio
+import ErdosSwarm.Erdos955AliquotRatioIntervals
 import ErdosSwarm.Erdos955AliquotResidues
 import ErdosSwarm.Erdos955AliquotSquares
 import ErdosSwarm.Erdos955AliquotTwoSquares
