@@ -344,6 +344,7 @@ import ErdosSwarm.Erdos955BoundedDecreases
 import ErdosSwarm.Erdos955LargeDecreaseImage
 import ErdosSwarm.Erdos955PeriodicOddAbundant
 import ErdosSwarm.Erdos955OddAbundantBound
+import ErdosSwarm.Erdos955CycleHeight
 import ErdosSwarm.Erdos955CycleMinima
 import ErdosSwarm.Erdos955PersistentMultiples
 import ErdosSwarm.Results
