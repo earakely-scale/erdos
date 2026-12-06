@@ -182,6 +182,12 @@ Squaring (1) gives \(c^2 D(A)\le s(A)^2\). Once \(N>0\), division by
 \(c^2N\) bounds \(D(A)/N\) by \((s(A)/\sqrt N)^2/c^2\), whose limit is
 \(4/(27c^2)\).
 
+The additive energy of the binary labels improves this bound. If \(h>0\)
+distinct labels have \(E\) ordered equalities of two pair sums, extraction
+gives \(s(A)\ge c\sqrt{(1+(E/h^3)^2/64)h}\). On a sequence approaching
+\(2/(3\sqrt3)\), any such sections whose density tends to \(4/(27c^2)\)
+must have \(E/h^3\to0\). [Energy-dependent projection and extraction](ENERGY_PROJECTION.md)
+
 Lean proves the finite gain, takes both maxima over powersets in the
 sequence theorem, and certifies the displayed interval. The root-import
 examples include the empty set and

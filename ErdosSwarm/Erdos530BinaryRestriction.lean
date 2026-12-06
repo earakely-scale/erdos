@@ -155,17 +155,15 @@ private theorem coefficient_mul_le {y : ℝ}
   rw [left, right, min_self] at hmin
   exact sub_nonneg.mp hmin
 
-/-- At some dyadic scale the finite extraction bound reaches the exact coefficient
-times the square root of the number of symbols. -/
-theorem exists_dyadic_scale (h : ℕ) :
-    ∃ a : ℕ, coefficient * Real.sqrt h ≤
-      (2 : ℝ) ^ a * (1 - Real.exp (-(h : ℝ) / ((2 : ℝ) ^ a) ^ 2)) := by
-  rcases Nat.eq_zero_or_pos h with rfl | hpos
-  · exact ⟨0, by simp⟩
+/-- At any real effective load of at least one the coefficient is attained at
+a dyadic scale whose target plane has at most twice that load in cells. -/
+theorem exists_dyadic_scale_of_one_le {h : ℝ} (hpos : 1 ≤ h) :
+    ∃ a : ℕ, ((2 : ℝ) ^ a) ^ 2 ≤ 2 * h ∧ coefficient * Real.sqrt h ≤
+      (2 : ℝ) ^ a * (1 - Real.exp (-h / ((2 : ℝ) ^ a) ^ 2)) := by
   let b := Real.sqrt (-Real.log cubicRoot)
   have hb : 0 < b := Real.sqrt_pos.mpr (by linarith [load_bounds.1])
-  have hr : 1 ≤ Real.sqrt h := by
-    simpa using Real.sqrt_le_sqrt (show (1 : ℝ) ≤ h by exact_mod_cast hpos)
+  have hnonneg : 0 ≤ h := by linarith only [hpos]
+  have hr : 1 ≤ Real.sqrt h := by simpa using Real.sqrt_le_sqrt hpos
   have hb1 : b ≤ 1 := by simpa [b] using Real.sqrt_le_sqrt load_bounds.2
   obtain ⟨a, hlo, hhi⟩ := exists_nat_pow_near
     ((one_le_div hb).mpr (hb1.trans hr)) (by norm_num : (1 : ℝ) < 2)
@@ -181,11 +179,27 @@ theorem exists_dyadic_scale (h : ℕ) :
       change Real.sqrt h < q * 2 * b at hhi'
       linarith only [hhi']
   have hbound := mul_le_mul_of_nonneg_left (coefficient_mul_le hy) hq.le
-  rw [div_pow, Real.sq_sqrt (Nat.cast_nonneg h), ← neg_div] at hbound
-  refine ⟨a, ?_⟩
+  rw [div_pow, Real.sq_sqrt hnonneg, ← neg_div] at hbound
+  have hsize := pow_le_pow_left₀ (mul_nonneg hq.le hb.le) hlo' 2
+  rw [mul_pow, Real.sq_sqrt hnonneg] at hsize
+  have hbsq : b ^ 2 = -Real.log cubicRoot := Real.sq_sqrt (by linarith only [load_bounds.1])
+  rw [hbsq] at hsize
+  refine ⟨a, ?_, ?_⟩
+  · change q ^ 2 ≤ 2 * h
+    linarith only [hsize, mul_le_mul_of_nonneg_left load_bounds.1 (sq_nonneg q)]
   calc
     coefficient * Real.sqrt h = q * (coefficient * (Real.sqrt h / q)) := by field_simp
     _ ≤ _ := hbound
+
+/-- At some dyadic scale the finite extraction bound reaches the exact coefficient
+times the square root of the number of symbols. -/
+theorem exists_dyadic_scale (h : ℕ) :
+    ∃ a : ℕ, coefficient * Real.sqrt h ≤
+      (2 : ℝ) ^ a * (1 - Real.exp (-(h : ℝ) / ((2 : ℝ) ^ a) ^ 2)) := by
+  rcases Nat.eq_zero_or_pos h with rfl | hpos
+  · exact ⟨0, by simp⟩
+  obtain ⟨a, _, ha⟩ := exists_dyadic_scale_of_one_le (show (1 : ℝ) ≤ h by exact_mod_cast hpos)
+  exact ⟨a, ha⟩
 
 /-- Every finite restriction in a source with injective doubling contains a strict Sidon
 subset of size at least `coefficient * √(d₂(B))`. -/
