@@ -300,6 +300,7 @@ import ErdosSwarm.Erdos955DivisorWindow
 import ErdosSwarm.Erdos955DivisorWindowBound
 import ErdosSwarm.Erdos955RetainedFibers
 import ErdosSwarm.Erdos955MovingTargets
+import ErdosSwarm.Erdos955SmallOutputs
 import ErdosSwarm.Erdos955DivisorWindowExceptions
 import ErdosSwarm.Erdos955DivisorTuples
 import ErdosSwarm.Erdos955DivisorTupleBound
