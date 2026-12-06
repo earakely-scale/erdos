@@ -231,6 +231,16 @@ of global multiplicity at least \(\varepsilon\sqrt N\) therefore tends
 to zero.
 [Popular-difference hypothesis, §6](../../lower-middle-energy/NOTES.md#6-what-a-decomposition-would-still-need-to-prove)
 
+For a section \(C\) of size \(h\), a weighted form of (5) controls the
+product of the two ambient multiplicities. With intrinsic multiplicities,
+\(\sum_{a,b\in C}r_C^-(a-b)r_C^+(a+b)\le h^3\), with equality on
+nonempty sets exactly for additive binary cubes whose two-fold digit
+sums are distinct. Under the popular-difference hypothesis above,
+\(\sup_{B,C,t}|C\cap(t-A)|=o(N)\). Lean verifies the
+weighted, sextuple and finite reflection estimates. The equality
+classification and asymptotic reflection bound have paper proofs.
+[Weighted bounds, equality cases and reflected sets](WEIGHTED_PAIRS.md)
+
 ## 5. Sharpness on the modular space of a real set
 
 **Theorem 6.** There are finite integer sets \(A_j\) of sizes \(N_j\to\infty\)
