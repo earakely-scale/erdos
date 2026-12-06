@@ -321,6 +321,7 @@ import ErdosSwarm.Erdos955Subpolynomial
 import ErdosSwarm.Erdos955EvenAliquotMultiples
 import ErdosSwarm.Erdos955Untouchable
 import ErdosSwarm.Erdos955UntouchableGcd
+import ErdosSwarm.Erdos955IteratedImages
 import ErdosSwarm.Erdos955UntouchableGcdSum
 import ErdosSwarm.Erdos955UntouchableCertificate
 import ErdosSwarm.Erdos955UntouchableThreeFiftieths
