@@ -19,7 +19,7 @@ open Finset Filter
 open _root_.Erdos955 (s)
 
 /-- Add the lower natural densities of disjoint fibers in a set of naturals. -/
-private theorem sum_lowerDensity_fibers_le {ι : Type*} (f : ℕ → ι) (S : Set ℕ) (D : Finset ι) :
+theorem sum_lowerDensity_fibers_le {ι : Type*} (f : ℕ → ι) (S : Set ℕ) (D : Finset ι) :
     ∑ d ∈ D, {y : ℕ | f y = d ∧ y ∈ S}.lowerDensity ≤ S.lowerDensity := by
   classical
   let A (d : ι) : Set ℕ := {y | f y = d ∧ y ∈ S}

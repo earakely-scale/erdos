@@ -325,6 +325,7 @@ import ErdosSwarm.Erdos955IteratedImages
 import ErdosSwarm.Erdos955UntouchableGcdSum
 import ErdosSwarm.Erdos955UntouchableCertificate
 import ErdosSwarm.Erdos955UntouchableThreeFiftieths
+import ErdosSwarm.Erdos955PersistentRange
 import ErdosSwarm.Results
 import ErdosSwarm.Erdos91Three
 

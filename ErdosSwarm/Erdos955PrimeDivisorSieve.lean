@@ -123,7 +123,8 @@ private theorem sieve_product_le_exp (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime
     nlinarith only [mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg p)) (sub_nonneg.mpr (hhalf p hp)),
       Real.add_one_le_exp (-(p : ℝ)⁻¹ / 2)]
 
-private theorem partialDensity_mono_nat {A B : Set ℕ} (h : A ⊆ B) (N : ℕ) :
+/-- Inclusion of sets of naturals preserves their partial densities at every cutoff. -/
+theorem partialDensity_mono_nat {A B : Set ℕ} (h : A ⊆ B) (N : ℕ) :
     A.partialDensity Set.univ N ≤ B.partialDensity Set.univ N := by
   simp only [Set.partialDensity, Set.inter_univ, Set.univ_inter, Set.ncard_Iio_nat]
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (Set.ncard_le_ncard
