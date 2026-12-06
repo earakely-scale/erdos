@@ -357,6 +357,19 @@ energy range. ∎
 [Energy and gap counts](../../lower-synthesis/NOTES.md) ·
 [Roth bound for finite rows](../../../../ErdosSwarm/Erdos530Progression.lean)
 
+Given a sum-preserving binary labelling, Lean proves that choosing one
+point per label gives a progression-free set when doubling is injective. Applying this
+to the symbols computed on \(B\subseteq A\) gives \(d_2(B)\le r_3(A)\),
+in particular over the integers and the reals. For natural-number sets
+covered by a finite family \(P\) of length-\(L\) rows with positive steps,
+Lean proves \(d_2(B)\le |P|\,r_3(\{0,\ldots,L-1\})\), allowing overlaps
+and empty covers. At \(L=8\) the factor is four. The restriction
+\(\{0,1,3,4\}\) attains it on a single row, as its two ternary digits give
+an injective, sum-preserving map to \(\mathbb F_2^2\). The asymptotic
+\(o(|A_k|)\) estimate then follows on paper from Roth's theorem.
+[Lean proof](../../../../ErdosSwarm/Erdos530BinaryRoth.lean) ·
+[Root-import examples and axiom checks](CheckBinaryRoth.lean)
+
 The binary test supplies one sufficient condition for a gain over
 \(c_0\). Deriving a fixed gain for every middle-range source with popular
 differences remains open. The October report contains the earliest
@@ -378,6 +391,7 @@ python3 -ISB experiments/erdos530/lower-middle-energy2/binary-projection/check.p
 scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryProjection.lean
 lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryPairCount.lean
+lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryRoth.lean
 ~~~
 
 The checker enumerates every subset in binary dimensions zero through
