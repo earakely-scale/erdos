@@ -41,7 +41,9 @@ private theorem reflected_density {q : ℕ} (hq : 0 < q) (I : ResidueInterval q)
   have hp : Function.Periodic (fun n : ℕ => (n : ZMod q) ∈ I.residues) q := fun n => by simp
   simpa using hasDensity_reflected_of_periodic hq hp (residue_density hq I)
 
-private theorem eventually_card_reflection_exceptions_le {q : ℕ} (hq : 0 < q)
+/-- Failures of reflection modulo a fixed positive integer have density zero
+in the positive input interval through `X`. -/
+theorem eventually_card_reflection_exceptions_le {q : ℕ} (hq : 0 < q)
     {e : ℝ} (he : 0 < e) : ∀ᶠ X : ℕ in atTop,
       (((Ioc 0 X).filter fun n => ¬q ∣ σ 1 n).card : ℝ) ≤ e * X := by
   let E := {n : ℕ | ¬q ∣ σ 1 n}
@@ -279,19 +281,20 @@ theorem HasResidueIntervalCover.preimage_s {A : Set ℕ} (hA : HasResidueInterva
       dsimp only [e] at houtX hhits hzero
       linarith only [houtX, hhits, hzero]
 
-/-- The full residue set modulo one has weight one, giving every
-sublogarithmic interval cover a residue-interval cover. -/
-theorem HasSublogIntervalCover.hasResidueIntervalCover {A : Set ℕ} (hA : HasSublogIntervalCover A) :
-    HasResidueIntervalCover A := by
-  intro D hD δ hδ
-  refine ⟨1, Nat.one_pos, ?_⟩
+/-- Lift any finite interval cover to the full mask modulo one, preserving
+the count, the radius budget, and all covered points. -/
+theorem exists_residue_cover_mod_one {A : Set ℕ} {D X : ℕ} {k w : ℝ}
+    {C : Finset (ℝ × ℝ)} (hc : (C.card : ℝ) ≤ k) (hw : ∀ I ∈ C, 0 ≤ I.2)
+    (hsum : (∑ I ∈ C, I.2) ≤ w) (hcover : ∀ n ∈ A, X < D * n → n ≤ D * X →
+      ∃ I ∈ C, |(n : ℝ) - I.1| ≤ I.2) :
+    ∃ F : Finset (ResidueInterval 1), (∑ I ∈ F, I.weight) ≤ k ∧
+      (∀ I ∈ F, 0 ≤ I.radius) ∧ (∑ I ∈ F, I.weight * I.radius) ≤ w ∧
+      ∀ n ∈ A, X < D * n → n ≤ D * X → ∃ I ∈ F, I.Matches n := by
   let f : (ℝ × ℝ) ↪ ResidueInterval 1 :=
     ⟨fun I => ⟨I.1, I.2, univ⟩, fun I J h =>
       Prod.ext (congrArg ResidueInterval.center h) (congrArg ResidueInterval.radius h)⟩
   have hrad (I : ℝ × ℝ) : (f I).radius = I.2 := rfl
   have hwt (I : ℝ × ℝ) : (f I).weight = 1 := by simp [f, ResidueInterval.weight]
-  filter_upwards [hA D hD δ hδ] with X hX
-  obtain ⟨C, hc, hw, hsum, hcover⟩ := hX
   refine ⟨C.map f, ?_, ?_, ?_, ?_⟩
   · simpa only [sum_map, hwt, sum_const, nsmul_eq_mul, mul_one] using hc
   · intro J hJ
@@ -301,5 +304,15 @@ theorem HasSublogIntervalCover.hasResidueIntervalCover {A : Set ℕ} (hA : HasSu
   · intro n hn hlo hhi
     obtain ⟨I, hI, hhit⟩ := hcover n hn hlo hhi
     exact ⟨f I, mem_map.mpr ⟨I, hI, rfl⟩, hhit, mem_univ _⟩
+
+/-- The full residue set modulo one has weight one, giving every
+sublogarithmic interval cover a residue-interval cover. -/
+theorem HasSublogIntervalCover.hasResidueIntervalCover {A : Set ℕ} (hA : HasSublogIntervalCover A) :
+    HasResidueIntervalCover A := by
+  intro D hD δ hδ
+  refine ⟨1, Nat.one_pos, ?_⟩
+  filter_upwards [hA D hD δ hδ] with X hX
+  obtain ⟨C, hc, hw, hsum, hcover⟩ := hX
+  exact exists_residue_cover_mod_one hc hw hsum hcover
 
 end ErdosSwarm.Erdos955
