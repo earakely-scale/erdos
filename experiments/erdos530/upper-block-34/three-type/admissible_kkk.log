@@ -1,0 +1,49 @@
+N=12 k=2: Sidon k-sets 60, affine orbits of A 4
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 2304
+labelled admissible triples: 5280
+coverage distribution: 9:3072 10:1344 11:864
+|X n Y| distribution: 0:1728 1:3552
+first witness: A={0,1} X={0,2} Y={4,7}
+elapsed 0.00s
+N=27 k=3: Sidon k-sets 2592, affine orbits of A 6
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 928260
+labelled admissible triples: 130248
+coverage distribution: 21:22842 22:35964 23:45198 24:26244
+|X n Y| distribution: 0:5346 1:124902
+first witness: A={0,1,3} X={0,5,13} Y={5,9,21}
+elapsed 0.00s
+N=48 k=4: Sidon k-sets 119040, affine orbits of A 184
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 104003328
+labelled admissible triples: 9216
+coverage distribution: 37:1536 38:1536 39:3072 41:3072
+|X n Y| distribution: 1:9216
+first witness: A={0,1,3,22} X={0,6,36,44} Y={11,20,31,36}
+elapsed 0.50s
+N=67 k=5: Sidon k-sets 4333560, affine orbits of A 980
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 82956720
+labelled admissible triples: 0
+coverage distribution:
+|X n Y| distribution:
+no admissible triple
+elapsed 7.01s
+N=71 k=5: Sidon k-sets 6163794, affine orbits of A 1241
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 846355216
+labelled admissible triples: 0
+coverage distribution:
+|X n Y| distribution:
+no admissible triple
+elapsed 18.10s
+N=75 k=5: Sidon k-sets 8619750, affine orbits of A 2916
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 6925380000
+labelled admissible triples: 0
+coverage distribution:
+|X n Y| distribution:
+no admissible triple
+elapsed 59.00s
+N=79 k=5: Sidon k-sets 11652342, affine orbits of A 1891
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 42015584676
+labelled admissible triples: 0
+coverage distribution:
+|X n Y| distribution:
+no admissible triple
+elapsed 74.33s

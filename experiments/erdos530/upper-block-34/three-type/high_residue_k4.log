@@ -1,0 +1,15 @@
+== akkk
+N=65 k=4: Sidon k-sets 523900, affine orbits of A 175
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 18483170680
+labelled admissible triples: 38464459800
+coverage distribution: 38:108054960 39:604980480 40:2318659200 41:4493620560 42:10606110840 43:7029094800 44:11053099200 45:705347760 46:939216720 47:327465840 48:278809440
+|X n Y| distribution: 0:3725699640 1:34738760160
+first witness: A={0,1,3,7} X={0,9,14,22} Y={9,27,37,48}
+elapsed 143.97s
+== akkkx
+N=65 k=4: Sidon k-sets (by sums) 523900, affine orbits of X 175
+complete triples rechecked by full(): 12817151, rejected by full(): 0
+labelled admissible triples: 38464459800
+coverage distribution: 38:108054960 39:604980480 40:2318659200 41:4493620560 42:10606110840 43:7029094800 44:11053099200 45:705347760 46:939216720 47:327465840 48:278809440
+first witness: A={0,5,13,22} X={0,1,3,7} Y={1,30,40,54}
+elapsed 197.79s

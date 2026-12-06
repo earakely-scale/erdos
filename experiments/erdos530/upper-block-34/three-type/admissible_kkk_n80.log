@@ -1,0 +1,7 @@
+N=80 k=5: Sidon k-sets 10903040, affine orbits of A 4380
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 44205514240
+labelled admissible triples: 0
+coverage distribution:
+|X n Y| distribution:
+no admissible triple
+elapsed 219.96s

@@ -9,7 +9,9 @@ four explicit conditions (Lemma 1); the total is at most $(\sqrt3+o(1))\sqrt L$ 
 constructions reach $\sqrt2\,\sqrt L$ (§1); in the cyclic model, an exact tiling by the shift-2
 differences forces $\widehat{1_A}$ to vanish somewhere (Proposition 2, with a version for systems
 near the budget, Proposition 3); the fourth-order counts fixed by Lemma 1 are consistent with
-saturation (§4, an exact rational point); small searches are uninformative (§5).
+saturation (§4, an exact rational point); small searches are uninformative (§5), except that no
+$(5,5,5)$ system exists in $\mathbb Z_{75}$, so the balanced family of §5 stops at $k=4$
+([exhaustive enumeration](ADMISSIBLE_555.md)).
 
 No balanced system with (i) and the exact tiling exists in $\mathbb Z_{3k^2}$ for **any $k\ge2$**.
 Theorem E and Corollary E′ (§3a, t-b0b14edd81) first proved this outside 2,526 sizes using
@@ -40,7 +42,7 @@ $N-o(N)$ residues as $k\to\infty$ remains open.
 | Balanced $(k,k,k)$ in $\mathbb Z_{3k^2}$ exist for $k=2,3,4$ | computation, exact (witnesses rechecked by `check_examples.py`: (i)–(iv) modulo $N$, and the definition over the integers) |
 | No exact tiling (T) with (i)–(iv) in $\mathbb Z_{3k^2}$ for $k=2,3$ | computation, exact, two independent ways (`sat3.py` with cadical; `tiling_bruteforce.py`) |
 | Maximum shift-2 coverage for admissible $(k,k,k)$ at $N=3k^2$, $k=2,3,4$ | 11 of 12, 24 of 27 and 41 of 48 residues by [exact enumeration](NEAR_TILING.md). At $k=4$ every system has one common point of $X,Y$. |
-| $(5,5,5)$ with the permitted coincidences at $N=67,71,75,79$ | **undecided** in the 300 s searches |
+| No $(5,5,5)$ with (i)–(iv) in $\mathbb Z_N$, permitted coincidences allowed, at $N=67,71,75,79$; so no balanced system in $\mathbb Z_{3k^2}$ at $k=5$ | computation, exact: two independent exhaustive enumerations at $N=75$, one at $67,71,79$; both reproduce the accepted $k=2,3,4$ tables (t-e264bde10d, [ADMISSIBLE_555.md](ADMISSIBLE_555.md)); cyclic model only |
 | $\limsup_L\max(\lvert A\rvert+\lvert X\rvert+\lvert Y\rvert)/\sqrt L\in[\sqrt2,\sqrt3]$: its value | **open** |
 | The 34 partitions and t-6e4b61e654 | **open**, not addressed |
 
@@ -542,7 +544,7 @@ integers, with integer arithmetic.
 | the same with the permitted coincidences forbidden (exact (T) with (i)–(iv)) | none for $k=2$ and $k=3$: UNSAT by cadical; and by exhaustive enumeration (`tiling_bruteforce.py`): with $0\in A$ and $|A|=|X|=|Y|=k$ there are 96 and 25,596 tilings (T), of which 32 and 108 have $A$ Sidon, and none satisfies (i)–(iv). These 25,692 tilings are the only exact instances of Proposition 2 at hand; its conclusions hold on each (in particular each has a nontrivial zero of $\hat a$) |
 | exact (T) with (i), $k=4$, $N=48$ | excluded on paper. Among all 10,214,400 ordered Sidon pairs $A,Y$ containing zero with disjoint internal differences, none has $Y-A=A-Y$. [Proof and exact check](EXACT_CYCLIC.md) |
 | Maximum shift-2 coverage with (i)–(iv), $k=4$, $N=48$ | 41 of 48. All 9,216 admissible triples lie in twelve affine orbits. [Witness and exhaustive counts](NEAR_TILING.md) |
-| $(5,5,5)$ at $N=67,71,75,79$ | **undecided** in 300 s each |
+| $(5,5,5)$ at $N=67,71,75,79$ | **none**: 0 labelled triples with (i)–(iv) at each $N$ by exhaustive enumeration (t-e264bde10d). At $N=75$ two independent programs agree, and both reproduce the $k=2,3,4$ rows above. The 300 s cadical runs had timed out. [Method and counts](ADMISSIBLE_555.md) |
 | largest total found in $\mathbb Z_N$, $N=25,31,37,41$ (earlier runs, not part of Reproduction) | $9,10,11,11$; the next value undecided in 200 s. The witnesses returned in those runs had $|A|\le2$, which is not forced: at $N=31$ the total 10 is also reached with $|A|=3$, by $A=\{0,7,12\}$, $X=\{10,12,13,21\}$, $Y=\{13,23,27\}$ (found by the reviewer, entry 12892; rechecked by `check_examples.py`) |
 
 The earlier $N=48$ example covers 37 residues. The maximum is 41, and the
@@ -610,7 +612,9 @@ python3 -IB $D/sidon_zeros.py 1             # part 1: 2275 sets, 0 failed checks
 python3 -IB $D/tiling_threshold.py          # part 1: True, True; part 2: S has 60308 elements, largest 77597520, sieve agrees; 56639.207 < 57121; part 3: 0 mismatches, 1042 values <= 3000, 0 violations; 2526 undecided, largest 380380; "undecided_k.txt equals the computed list: True" (35 s; with the argument "write" it rewrites the list)
 python3 -IB $D/tiling_threshold.py direct 400000   # "2526 undecided, largest 380380; equals undecided_k.txt up to 400000: True; stored values above 400000: 0" (20 s)
 python3 -IB $D/tilings_i.py                 # "systems with (i) and (T) in Z_N, 6 <= N <= 26, 0 in A: 0", three skipped triples (2 s)
-python3 -IB $D/sat3.py p3c 75 5,5,5 300     # UNKNOWN = undecided within 300 s (also N = 67, 71, 79)
+python3 -IB $D/sat3.py p3c 75 5,5,5 300     # UNKNOWN within 300 s (also N = 67, 71, 79); decided by the enumeration below
+gcc -O2 -o "$TMPDIR/akkk" $D/admissible_kkk.c && "$TMPDIR/akkk" 75 5      # "labelled admissible triples: 0" (30-60 s); with 12 2, 27 3, 48 4 it prints the NEAR_TILING tables
+gcc -O2 -o "$TMPDIR/akkkx" $D/admissible_kkk_x.c && "$TMPDIR/akkkx" 75 5   # independent program: "labelled admissible triples: 0" (3 min)
 python3 -ISB $D/exact_cyclic.py             # all 2,526 old exceptions and the necessary (A,Y) pairs for k <= 4
 scripts/check.sh
 ```
