@@ -380,6 +380,7 @@ import ErdosSwarm.Erdos955CycleMinima
 import ErdosSwarm.Erdos955PersistentMultiples
 import ErdosSwarm.Results
 import ErdosSwarm.Erdos91Three
+import ErdosSwarm.Erdos91Five
 
 /-!
 # The erdos swarm's proofs
