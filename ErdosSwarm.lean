@@ -289,6 +289,7 @@ import ErdosSwarm.Erdos955
 import ErdosSwarm.Erdos955SemiprimeCollisions
 import ErdosSwarm.Erdos955SparseBlocks
 import ErdosSwarm.Erdos955FiniteTargets
+import ErdosSwarm.Erdos955OrbitVisits
 import ErdosSwarm.Erdos955FiberRanks
 import ErdosSwarm.Erdos955AliquotGrowth
 import ErdosSwarm.Erdos955AliquotItineraries

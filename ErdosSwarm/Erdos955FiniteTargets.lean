@@ -29,16 +29,17 @@ def HeavyFiberBound : Prop :=
   ∀ η : ℝ, 0 < η → ∃ K : ℕ, ∀ᶠ X : ℕ in atTop,
     (((Ioc 0 X).filter fun n => K < aliquotFiberCard X (s n)).card : ℝ) ≤ η * X
 
-/-- The strict density cutoff `C * X + 1` includes the endpoint `C * X`.
-For fixed positive `C`, its count in a density-zero set is still sublinear in `X`. -/
-private theorem eventually_card_below_linear_le {A : Set ℕ} (hA : A.HasDensity 0)
-    {C : ℕ} (hC : 0 < C) {δ : ℝ} (hδ : 0 < δ) :
+/-- A small upper density bounds the count through the inclusive endpoint `C * X`.
+For positive `X`, the strict cutoff `C * X + 1` is at most `(C + 1) * X`. -/
+theorem eventually_card_below_linear_le_of_upperDensity_lt {A : Set ℕ}
+    {C : ℕ} (hC : 0 < C) {δ : ℝ} (hδ : 0 < δ) (hA : A.upperDensity < δ / (C + 1 : ℝ)) :
     ∀ᶠ X : ℕ in atTop, (((range (C * X + 1)).filter (· ∈ A)).card : ℝ) ≤ δ * X := by
   have hlim : Tendsto (fun X : ℕ => C * X + 1) atTop atTop :=
     tendsto_atTop_mono (f := id) (fun X => (Nat.le_mul_of_pos_left X hC).trans
       (Nat.le_succ _)) tendsto_id
   have hpos : 0 < (C : ℝ) + 1 := by positivity
-  filter_upwards [(hA.comp hlim).eventually_lt_const (div_pos hδ hpos),
+  filter_upwards [hlim.eventually (eventually_lt_of_limsup_lt hA
+    (isBoundedUnder_of ⟨1, A.partialDensity_le_one Set.univ⟩)),
     eventually_gt_atTop (0 : ℕ)] with X hd hX
   change A.partialDensity Set.univ (C * X + 1) < δ / (C + 1 : ℝ) at hd
   rw [partialDensity_eq_filter] at hd
@@ -51,6 +52,12 @@ private theorem eventually_card_below_linear_le {A : Set ℕ} (hA : A.HasDensity
       rw [add_mul, one_mul]
       exact add_le_add le_rfl (by exact_mod_cast hX : 1 ≤ (X : ℝ))
     _ = _ := by rw [← mul_assoc, div_mul_cancel₀ _ hpos.ne']
+
+private theorem eventually_card_below_linear_le {A : Set ℕ} (hA : A.HasDensity 0)
+    {C : ℕ} (hC : 0 < C) {δ : ℝ} (hδ : 0 < δ) :
+    ∀ᶠ X : ℕ in atTop, (((range (C * X + 1)).filter (· ∈ A)).card : ℝ) ≤ δ * X :=
+  eventually_card_below_linear_le_of_upperDensity_lt hC hδ
+    (hA.limsup_eq.trans_lt (div_pos hδ (by positivity)))
 
 private theorem finiteTargetBound_of_erdos_955 (h : type_of% @_root_.Erdos955.erdos_955) :
     FiniteTargetBound := by
