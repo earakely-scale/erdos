@@ -17,22 +17,35 @@ open Filter Finset
 open _root_.Erdos955 (s)
 open scoped ArithmeticFunction.sigma Classical Topology
 
-/-- For positive `k`, each scaled proper divisor contributes to `s (k * a)`.
-The inequality also holds at `k = 0`. -/
-theorem mul_s_le_s_mul (k a : ℕ) : k * s a ≤ s (k * a) := by
-  rcases eq_or_ne k 0 with rfl | hk
-  · simp
+/-- The scaled proper divisors of a positive integer miss the divisor `1`
+whenever the scale is greater than one. -/
+theorem mul_s_lt_s_mul {k a : ℕ} (hk : 1 < k) (ha : 0 < a) : k * s a < s (k * a) := by
+  have hk₀ : 0 < k := Nat.zero_lt_one.trans hk
   rw [s_eq_sum_properDivisors, s_eq_sum_properDivisors, mul_sum]
   calc
     _ = ∑ d ∈ a.properDivisors.image (k * ·), d :=
-      (sum_image (f := id) (mul_right_injective₀ hk).injOn).symm
-    _ ≤ _ := by
-      apply sum_le_sum_of_subset
-      intro d hd
-      obtain ⟨e, he, rfl⟩ := mem_image.mp hd
-      obtain ⟨hea, hlt⟩ := Nat.mem_properDivisors.mp he
-      exact Nat.mem_properDivisors.mpr
-        ⟨Nat.mul_dvd_mul_left k hea, Nat.mul_lt_mul_of_pos_left hlt (Nat.pos_of_ne_zero hk)⟩
+      (sum_image (f := id) (mul_right_injective₀ hk₀.ne').injOn).symm
+    _ < _ := by
+      refine sum_lt_sum_of_subset (i := 1) ?_ ?_ ?_ (by decide) (fun j _ _ => Nat.zero_le j)
+      · intro d hd
+        obtain ⟨e, he, rfl⟩ := mem_image.mp hd
+        obtain ⟨hea, hlt⟩ := Nat.mem_properDivisors.mp he
+        exact Nat.mem_properDivisors.mpr
+          ⟨Nat.mul_dvd_mul_left k hea, Nat.mul_lt_mul_of_pos_left hlt hk₀⟩
+      · exact Nat.one_mem_properDivisors_iff_one_lt.mpr (hk.trans_le (Nat.le_mul_of_pos_right k ha))
+      · intro h
+        obtain ⟨e, _, he⟩ := mem_image.mp h
+        exact (Nat.not_dvd_of_pos_of_lt Nat.one_pos hk) (he ▸ dvd_mul_right k e)
+
+/-- For positive `k`, each scaled proper divisor contributes to `s (k * a)`.
+The inequality also holds at `k = 0`. -/
+theorem mul_s_le_s_mul (k a : ℕ) : k * s a ≤ s (k * a) := by
+  rcases Nat.eq_zero_or_pos a with rfl | ha
+  · simp [s_eq_sum_properDivisors]
+  rcases k with _ | (_ | k)
+  · simp
+  · simp
+  · exact (mul_s_lt_s_mul (by omega) ha).le
 
 /-- At an odd input an even aliquot sum forces the input to be a square. -/
 theorem isSquare_of_odd_of_even_s {n : ℕ} (hn : Odd n) (hs : Even (s n)) : IsSquare n := by
