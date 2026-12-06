@@ -37,7 +37,8 @@ budget, which are what the constant depends on, are not addressed by it.
 | Range $[0.206,0.400]$ of the mass on $\{\alpha=0\}$ | computation, floating point, on one grid only (`moment_lp.py`); not a bound |
 | Balanced $(k,k,k)$ in $\mathbb Z_{3k^2}$ exist for $k=2,3,4$ | computation, exact (witnesses rechecked by `check_examples.py`: (i)–(iv) modulo $N$, and the definition over the integers) |
 | No exact tiling (T) with (i)–(iv) in $\mathbb Z_{3k^2}$ for $k=2,3$ | computation, exact, two independent ways (`sat3.py` with cadical; `tiling_bruteforce.py`) |
-| $k=4$ exact tiling at $N=48$; $(5,5,5)$ at $N=67,71,75,79$ | **undecided** (300 s each); Theorem E does not cover $k=4$ |
+| Maximum shift-2 coverage for admissible $(k,k,k)$ at $N=3k^2$, $k=2,3,4$ | 11 of 12, 24 of 27 and 41 of 48 residues by [exact enumeration](NEAR_TILING.md). At $k=4$ every system has one common point of $X,Y$. |
+| $(5,5,5)$ at $N=67,71,75,79$ | **undecided** (300 s each) |
 | $\limsup_L\max(\lvert A\rvert+\lvert X\rvert+\lvert Y\rvert)/\sqrt L\in[\sqrt2,\sqrt3]$: its value | **open** |
 | The 34 partitions and t-6e4b61e654 | **open**, not addressed |
 
@@ -429,8 +430,8 @@ is (Z) itself at orders $n$ with many prime factors, where $2^{\omega(n)-1}$ is 
 **What this does and does not say.** The exact form of the question of §6 has the answer no in
 cyclic groups: $\hat a$ cannot vanish on a positive proportion of the characters, a Sidon set of
 size $c\sqrt N$ has $N^{1/2+o(1)}$ spectral zeros. So for exact tilings the obstruction of
-Proposition 2 is decisive outside the finite set $U$, to which the undecided row "$k=4$" of §5
-belongs (the criterion (6) excludes no $k\le96$).
+Proposition 2 is decisive outside the finite set $U$. The criterion (6) excludes no
+$k\le96$. The [finite computation](NEAR_TILING.md) in §5 decides $k=4$ separately.
 It does **not** address:
 
 - near-tilings. A realization of $\sqrt3$ needs (T) only up to $o(N)$ elements, and a defect of
@@ -539,21 +540,22 @@ integers, with integer arithmetic.
 |---|---|
 | $(k,k,k)$ in $\mathbb Z_{3k^2}$, $k=2,3,4$ | exist. $N=12$: $A=\{0,3\}$, $X=\{9,11\}$, $Y=\{10,11\}$. $N=27$: $A=\{0,13,17\}$, $X=\{1,8,19\}$, $Y=\{0,1,3\}$. $N=48$: $A=\{0,2,5,27\}$, $X=\{3,7,15,45\}$, $Y=\{15,16,31,44\}$ |
 | the same with the permitted coincidences forbidden (exact (T) with (i)–(iv)) | none for $k=2$ and $k=3$: UNSAT by cadical; and by exhaustive enumeration (`tiling_bruteforce.py`): with $0\in A$ and $|A|=|X|=|Y|=k$ there are 96 and 25,596 tilings (T), of which 32 and 108 have $A$ Sidon, and none satisfies (i)–(iv). These 25,692 tilings are the only exact instances of Proposition 2 at hand; its conclusions hold on each (in particular each has a nontrivial zero of $\hat a$) |
-| exact (T) with (i)–(iv), $k=4$, $N=48$ | **undecided** in 300 s |
+| Maximum shift-2 coverage with (i)–(iv), $k=4$, $N=48$ | 41 of 48. All 9,216 admissible triples lie in twelve affine orbits. [Witness and exhaustive counts](NEAR_TILING.md) |
 | $(5,5,5)$ at $N=67,71,75,79$ | **undecided** in 300 s each |
 | largest total found in $\mathbb Z_N$, $N=25,31,37,41$ (earlier runs, not part of Reproduction) | $9,10,11,11$; the next value undecided in 200 s. The witnesses returned in those runs had $|A|\le2$, which is not forced: at $N=31$ the total 10 is also reached with $|A|=3$, by $A=\{0,7,12\}$, $X=\{10,12,13,21\}$, $Y=\{13,23,27\}$ (found by the reviewer, entry 12892; rechecked by `check_examples.py`) |
 
-The balanced examples exist only through the $O(k)$ permitted coincidences: at $N=48$ the 48 shift-2
-differences cover 37 residues. At these sizes lower-order terms dominate every bound, so **the
-searches say nothing about the constant**; they are recorded so that nobody repeats them. The
-undecided rows were run with four other solver processes on a 4-core shared machine
-(`undecided.log`); a longer limit might decide them.
+The earlier $N=48$ example covers 37 residues. The maximum is 41, and the
+attained coverages are 37, 38, 39 and 41. The asymptotic constant remains open.
+The earlier time-limited solver searches used a 4-core shared machine.
+[Exact counts and reproduction](NEAR_TILING.md) · [Solver log](undecided.log)
 
 Since the first version of this note, §3a shows that exact tilings with (i) do not exist in
 $\mathbb Z_{3k^2}$ for any $k$ outside the 2,526 values of $U$ (so for every $k>380{,}380$ and every prime
 $k\ge97$), and `tilings_i.py` finds none with (i) and (T) in
-any $\mathbb Z_N$, $N\le26$, for any sizes (three size triples skipped). The row "$k=4$, $N=48$" stays
-undecided: the criterion (6) holds there ($Z(48,4)=31$).
+any $\mathbb Z_N$, $N\le26$, for any sizes (three size triples skipped). At $k=4$
+the criterion (6) holds ($Z(48,4)=31$). The [coverage enumeration](NEAR_TILING.md)
+excludes exact tiling there, since (T) makes all three shift-2 lists disjoint and
+therefore implies (ii)–(iv).
 
 ## 6. Where it stops
 
