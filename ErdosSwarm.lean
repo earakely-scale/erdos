@@ -318,6 +318,7 @@ import ErdosSwarm.Erdos955RetainedSemiprimes
 import ErdosSwarm.Erdos955MovingTargets
 import ErdosSwarm.Erdos955SmallOutputs
 import ErdosSwarm.Erdos955OutputIntervals
+import ErdosSwarm.Erdos955ShortIntervalCovers
 import ErdosSwarm.Erdos955DivisorWindowExceptions
 import ErdosSwarm.Erdos955DivisorTuples
 import ErdosSwarm.Erdos955DivisorTupleBound
