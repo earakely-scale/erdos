@@ -302,6 +302,7 @@ import ErdosSwarm.Erdos955FixedExponent
 import ErdosSwarm.Erdos955DivisorWindow
 import ErdosSwarm.Erdos955DivisorWindowBound
 import ErdosSwarm.Erdos955RetainedFibers
+import ErdosSwarm.Erdos955RetainedCollisions
 import ErdosSwarm.Erdos955MovingTargets
 import ErdosSwarm.Erdos955SmallOutputs
 import ErdosSwarm.Erdos955DivisorWindowExceptions
