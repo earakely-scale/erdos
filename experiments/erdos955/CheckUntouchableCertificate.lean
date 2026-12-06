@@ -43,7 +43,16 @@ example : (50191320 / 1000000000 : ℝ) ≤ {y : ℕ | y.IsUntouchable}.lowerDen
   rw [numerator5040] at h
   exact_mod_cast h
 
+example : modulus factorsThrough43 = 18839176317604843200 := by decide +kernel
+
+example : numerator (10 ^ 9) factorsThrough43 = 60126877 := numerator_factorsThrough43
+
+example : (3 / 50 : ℝ) ≤ {n : ℕ | n.IsUntouchable}.lowerDensity :=
+  three_div_50_le_lowerDensity_untouchable
+
 #print axioms numerator_eq_sum
 #print axioms le_lowerDensity
+#print axioms numerator_factorsThrough43
+#print axioms three_div_50_le_lowerDensity_untouchable
 
 end CheckUntouchableCertificate

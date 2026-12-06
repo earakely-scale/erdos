@@ -323,6 +323,7 @@ import ErdosSwarm.Erdos955Untouchable
 import ErdosSwarm.Erdos955UntouchableGcd
 import ErdosSwarm.Erdos955UntouchableGcdSum
 import ErdosSwarm.Erdos955UntouchableCertificate
+import ErdosSwarm.Erdos955UntouchableThreeFiftieths
 import ErdosSwarm.Results
 import ErdosSwarm.Erdos91Three
 

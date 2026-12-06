@@ -58,11 +58,26 @@ The Lean theorem `UntouchableCertificate.numerator_eq_sum` identifies the
 integer computed from the prime powers with the rounded sum over even
 abundant divisors. Its companion `UntouchableCertificate.le_lowerDensity`
 bounds the lower natural density from below by that numerator divided by
-$Q$. The Lean kernel checks the first four numerators in the table. At modulus
-5040 this gives $50191320/10^9 > 1/20$. The final row is certified by the
-Python command above.
+$Q$. The Lean kernel checks all five numerators in the table. For the final
+row, fixing the exponents of 2, 3 and 5 gives $7\cdot4\cdot3=84$ subtotals
+of $2^{11}=2048$ divisors each. Lean checks each subtotal against the
+factorized sum, adds them to obtain $60\,126\,877$, and proves
+`three_div_50_le_lowerDensity_untouchable` using the density inequality.
 [Factorized certificate](../../../ErdosSwarm/Erdos955UntouchableCertificate.lean) ·
-[Lean fixtures for the four moduli](../CheckUntouchableCertificate.lean)
+[Lean proof of $3/50$](../../../ErdosSwarm/Erdos955UntouchableThreeFiftieths.lean)
+
+From the repository root, build the proof and run the fixture that checks the
+exported statements and prints their axioms.
+
+```sh
+scripts/check.sh
+lake env lean experiments/erdos955/CheckUntouchableCertificate.lean
+```
+
+With imports already built, running
+`lake env lean ErdosSwarm/Erdos955UntouchableThreeFiftieths.lean` on the
+two-CPU worker took 82 seconds. The Python checker took 0.82 seconds.
+[Root-import fixture](../CheckUntouchableCertificate.lean)
 
 The pinned statement of Erdős #418 attributes $1/48$ to
 Banks and Luca, *Nonaliquots and Robbins numbers* (2005), and $0.06$ to
