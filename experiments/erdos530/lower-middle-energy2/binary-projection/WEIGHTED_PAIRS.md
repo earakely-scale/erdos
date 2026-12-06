@@ -152,6 +152,10 @@ the row degrees are \(|S_w|\) and the column degrees are \(|D_w|\).
 Their product is \(n_w=h\) in the equality case. This proves (6)
 also for \(h=0\). ∎
 
+The exact maximum of \(\sum_w n_w^2\) at each cardinality \(h\) gives
+a stronger upper bound on \(T(C)\) between consecutive powers of two.
+[Maximum binary label energy](MAX_LABEL_ENERGY.md)
+
 Each individual gap \(d\in D_w\) satisfies the sharper local estimate
 \[
  \sum_{a-b=d} r_C^+(a+b)\le n_w\le h \qquad (a,b\in C).
