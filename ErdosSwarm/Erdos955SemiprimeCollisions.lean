@@ -21,6 +21,46 @@ def truncatedAliquotCollisions (X : ℕ) : ℕ :=
   ∑ a ∈ (range (X + 1)).filter (fun a => 1 < a),
     ((range X).filter (fun n => s n = a)).card ^ 2
 
+/-- Products of two distinct primes, both at most `T`. -/
+def distinctPrimeProducts (T : ℕ) : Finset ℕ :=
+  ((T.primesLE ×ˢ T.primesLE).filter fun pq => pq.1 < pq.2).image fun pq => pq.1 * pq.2
+
+/-- Multiplication gives one distinct input for each unordered pair of primes. -/
+theorem card_distinctPrimeProducts (T : ℕ) :
+    (distinctPrimeProducts T).card = T.primeCounting.choose 2 := by
+  unfold distinctPrimeProducts
+  rw [card_image_of_injOn]
+  · rw [card_product_filter_lt, Nat.primesLE_card_eq_primeCounting]
+  · rintro ⟨p, q⟩ hpq ⟨r, t⟩ hrt (heq : p * q = r * t)
+    obtain ⟨⟨hp, _⟩, hpq'⟩ : (p ∈ T.primesLE ∧ q ∈ T.primesLE) ∧ p < q := by
+      simpa using hpq
+    obtain ⟨⟨hr, ht⟩, hrt'⟩ : (r ∈ T.primesLE ∧ t ∈ T.primesLE) ∧ r < t := by
+      simpa using hrt
+    have hp' := Nat.prime_of_mem_primesLE hp
+    have hd : p ∣ r * t := heq ▸ dvd_mul_right p q
+    rcases hp'.dvd_mul.mp hd with h | h
+    · obtain rfl := (Nat.prime_dvd_prime_iff_eq hp' (Nat.prime_of_mem_primesLE hr)).mp h
+      exact Prod.ext rfl (Nat.eq_of_mul_eq_mul_left hp'.pos heq)
+    · obtain rfl := (Nat.prime_dvd_prime_iff_eq hp' (Nat.prime_of_mem_primesLE ht)).mp h
+      rw [Nat.mul_comm r p] at heq
+      have := Nat.eq_of_mul_eq_mul_left hp'.pos heq
+      omega
+
+/-- These inputs lie in `(0, T²]` and their aliquot sums lie in `(1, 2T + 1]`. -/
+theorem bounds_of_mem_distinctPrimeProducts {n T : ℕ} (hn : n ∈ distinctPrimeProducts T) :
+    n ∈ Ioc 0 (T ^ 2) ∧ s n ∈ Ioc 1 (2 * T + 1) := by
+  obtain ⟨⟨p, q⟩, hpq, rfl⟩ := mem_image.mp hn
+  obtain ⟨⟨hp, hq⟩, hlt⟩ : (p ∈ T.primesLE ∧ q ∈ T.primesLE) ∧ p < q := by
+    simpa using hpq
+  obtain ⟨hpT, hp'⟩ := Nat.mem_primesLE.mp hp
+  obtain ⟨hqT, hq'⟩ := Nat.mem_primesLE.mp hq
+  change p * q ∈ Ioc 0 (T ^ 2) ∧ s (p * q) ∈ Ioc 1 (2 * T + 1)
+  rw [s_mul_prime hp' hq' hlt.ne]
+  refine ⟨mem_Ioc.mpr ⟨Nat.mul_pos hp'.pos hq'.pos, ?_⟩, mem_Ioc.mpr ⟨?_, ?_⟩⟩
+  · simpa only [sq] using Nat.mul_le_mul hpT hqT
+  · omega
+  · omega
+
 /-- The products of distinct primes through `T` force collisions among the
 outputs in `(1, 2T + 1]`. Each unordered pair of primes supplies one input. -/
 theorem primePairs_sq_le_mul_truncatedAliquotCollisions {T X : ℕ}
@@ -28,37 +68,14 @@ theorem primePairs_sq_le_mul_truncatedAliquotCollisions {T X : ℕ}
     (T.primeCounting.choose 2) ^ 2 ≤ 2 * T * truncatedAliquotCollisions X := by
   let A := Set.Iic (2 * T + 1)
   let D := (range X).filter (fun n => 1 < s n ∧ s n < X + 1 ∧ s n ∈ A)
-  let pairs := (T.primesLE ×ˢ T.primesLE).filter (fun pq => pq.1 < pq.2)
-  have hpairs : pairs.card = T.primeCounting.choose 2 := by
-    simp only [pairs, card_product_filter_lt, Nat.primesLE_card_eq_primeCounting]
   have hin : T.primeCounting.choose 2 ≤ D.card := by
-    rw [← hpairs]
-    apply card_le_card_of_injOn (fun pq : ℕ × ℕ => pq.1 * pq.2)
-    · rintro ⟨p, q⟩ hpq
-      obtain ⟨⟨hp, hq⟩, hlt⟩ : (p ∈ T.primesLE ∧ q ∈ T.primesLE) ∧ p < q := by
-        simpa [pairs] using hpq
-      obtain ⟨hpT, hp'⟩ := Nat.mem_primesLE.mp hp
-      obtain ⟨hqT, hq'⟩ := Nat.mem_primesLE.mp hq
-      apply mem_filter.mpr
-      refine ⟨mem_range.mpr ((Nat.mul_le_mul hpT hqT).trans_lt (by simpa [pow_two] using hinput)), ?_⟩
-      rw [s_mul_prime hp' hq' hlt.ne]
-      change 1 < p + q + 1 ∧ p + q + 1 < X + 1 ∧ p + q + 1 ≤ 2 * T + 1
-      have := hp'.pos
-      omega
-    · rintro ⟨p, q⟩ hpq ⟨r, t⟩ hrt (heq : p * q = r * t)
-      obtain ⟨⟨hp, _⟩, hpq'⟩ : (p ∈ T.primesLE ∧ q ∈ T.primesLE) ∧ p < q := by
-        simpa [pairs] using hpq
-      obtain ⟨⟨hr, ht⟩, hrt'⟩ : (r ∈ T.primesLE ∧ t ∈ T.primesLE) ∧ r < t := by
-        simpa [pairs] using hrt
-      have hp' := Nat.prime_of_mem_primesLE hp
-      have hd : p ∣ r * t := heq ▸ dvd_mul_right p q
-      rcases hp'.dvd_mul.mp hd with h | h
-      · obtain rfl := (Nat.prime_dvd_prime_iff_eq hp' (Nat.prime_of_mem_primesLE hr)).mp h
-        exact Prod.ext rfl (Nat.eq_of_mul_eq_mul_left hp'.pos heq)
-      · obtain rfl := (Nat.prime_dvd_prime_iff_eq hp' (Nat.prime_of_mem_primesLE ht)).mp h
-        rw [Nat.mul_comm r p] at heq
-        have := Nat.eq_of_mul_eq_mul_left hp'.pos heq
-        omega
+    rw [← card_distinctPrimeProducts]
+    apply card_le_card
+    intro n hn
+    obtain ⟨hi, ho⟩ := bounds_of_mem_distinctPrimeProducts hn
+    obtain ⟨hlo, hhi⟩ := mem_Ioc.mp ho
+    exact mem_filter.mpr ⟨mem_range.mpr ((mem_Ioc.mp hi).2.trans_lt hinput),
+      hlo, Nat.lt_succ_of_le (hhi.trans houtput), hhi⟩
   have htargets : (range (X + 1)).filter (fun a => 1 < a ∧ a ∈ A) = Ioc 1 (2 * T + 1) := by
     ext a
     simp only [mem_filter, mem_range, A, Set.mem_Iic, mem_Ioc]
@@ -82,7 +99,7 @@ private theorem eventually_le_primeCounting_mul_log :
 
 /-- The fourth power of the logarithm in the denominator of the prime-pair
 estimate grows more slowly than the remaining power of `T`. -/
-private theorem eventually_mul_cube_le_primePairs_sq {K : ℝ} (hK : 0 < K) :
+theorem eventually_mul_cube_le_primePairs_sq {K : ℝ} (hK : 0 < K) :
     ∀ᶠ T : ℕ in atTop, K * (T : ℝ) ^ 3 ≤ (T.primeCounting.choose 2 : ℝ) ^ 2 := by
   let c := Real.log 2 / 2
   have hc : 0 < c := by dsimp [c]; positivity
