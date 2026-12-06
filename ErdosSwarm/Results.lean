@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
+import ErdosSwarm.Erdos91Six
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos955AliquotResidues
@@ -69,6 +70,10 @@ theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitS
 A solved small case, not the open problem. -/
 theorem erdos_91_variants_four : type_of% @Erdos91.erdos_91.variants.four :=
   ErdosSwarm.Erdos91.not_uniqueMinimizer_four
+
+/-- The regular hexagon and the center with five consecutive vertices are dissimilar minimizers. -/
+theorem erdos_91_variants_six : type_of% @Erdos91.erdos_91.variants.six :=
+  ErdosSwarm.Erdos91.not_uniqueMinimizer_six
 
 theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :=
   ErdosSwarm.Erdos954.lower
