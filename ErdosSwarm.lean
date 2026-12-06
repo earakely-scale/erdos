@@ -339,6 +339,7 @@ import ErdosSwarm.Erdos955IteratedImages
 import ErdosSwarm.Erdos955UntouchableGcdSum
 import ErdosSwarm.Erdos955UntouchableCertificate
 import ErdosSwarm.Erdos955UntouchableThreeFiftieths
+import ErdosSwarm.Erdos955UpperBuckDensity
 import ErdosSwarm.Erdos955PersistentRange
 import ErdosSwarm.Erdos955AliquotRatioDistribution
 import ErdosSwarm.Erdos955AliquotGrowthRuns
