@@ -295,6 +295,7 @@ import ErdosSwarm.Erdos955InjectiveVisits
 import ErdosSwarm.Erdos955FiberRanks
 import ErdosSwarm.Erdos955AliquotGrowth
 import ErdosSwarm.Erdos955AliquotItineraries
+import ErdosSwarm.Erdos955UniformIntervals
 import ErdosSwarm.Erdos955OrbitPolynomials
 import ErdosSwarm.Erdos955OrbitGaps
 import ErdosSwarm.Erdos955AliquotRatio
