@@ -21,7 +21,9 @@ theorem hasBuckDensityZero_empty : HasBuckDensityZero ∅ := by
   refine ⟨1, fun _ => False, 0, Nat.zero_lt_one, fun _ => rfl, Set.empty_subset _, ?_, hε⟩
   simp
 
-private theorem periodic_union_density {P Q : ℕ → Prop} {m k : ℕ} {a b : ℝ}
+/-- The union of two periodic sets has a common period and a density bounded
+by the sum of their densities. -/
+theorem periodic_union_density {P Q : ℕ → Prop} {m k : ℕ} {a b : ℝ}
     (hm : 0 < m) (hk : 0 < k) (hP : Function.Periodic P m) (hQ : Function.Periodic Q k)
     (ha : {n | P n}.HasDensity a) (hb : {n | Q n}.HasDensity b) :
     ∃ d, Function.Periodic (fun n => P n ∨ Q n) (m * k) ∧
