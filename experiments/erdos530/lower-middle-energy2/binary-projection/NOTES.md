@@ -11,8 +11,13 @@ space over \(\mathbb F_2\). For every such restriction,
 \]
 Consequently a sequence approaching the known universal coefficient
 \(2/(3\sqrt3)\) must have \(\max_{B\subseteq A}d_2(B)/|A|\) at most
-\(0.4335718213\ldots+o(1)\). These are paper proofs with exact finite
-checks. The binary estimates have not been formalized in Lean.
+\(0.4335718213\ldots+o(1)\). Lean checks the weak Sidon cubic and the
+strict Sidon extraction from a given plane map in §2. A 17-point example
+over \(\mathbb F_4\) verifies the extraction with a repeated label. The
+projection occupancy estimate, the optimized coefficient and the asymptotic
+consequences have paper proofs with exact finite checks.
+[Cubic and extraction](../../../../ErdosSwarm/Erdos530BinaryCubic.lean) ·
+[Four-element field example](../../../../ErdosSwarm/Erdos530BinaryCubicExample.lean) ·
 [Accepted definition of the point labels](../../../../ErdosSwarm/Erdos530SymbolSpace.lean) ·
 [Earlier tests in odd characteristic](../../lower-synthesis/NOTES.md)
 
