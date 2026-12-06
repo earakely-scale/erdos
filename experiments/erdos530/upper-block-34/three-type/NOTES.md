@@ -34,9 +34,9 @@ $N-o(N)$ residues as $k\to\infty$ remains open.
 | No balanced system with (i) and (T) in $\mathbb Z_{3k^2}$ for every $k\ge2$, including all of $U$ | [Paper proof for all sizes](EXACT_CYCLIC.md) and [independent exact checks](exact_cyclic.py) |
 | No system with (i) and (T) in $\mathbb Z_N$, $6\le N\le26$ (three size triples skipped) | computation, exact enumeration (`tilings_i.py`) |
 | At most $\tfrac25(1+o(1))$ of the characters are zeros of $\widehat{1_A}$, $A$ Sidon of size $\sqrt{N/3}$ | proved on paper (§4), for any abelian group; in $\mathbb Z_N$ superseded by Lemma Z |
-| "A saturating sequence needs $\widehat{1_A}\approx0$ on a proportion at least $1/24$ of the frequencies" | **heuristic**, not proved |
-| The degree-four moment conditions of §4 are jointly satisfiable | computation, exact rationals (`moment_point.json`, `verify_moment_point.py`) |
-| Range $[0.206,0.400]$ of the mass on $\{\alpha=0\}$ | computation, floating point, on one grid only (`moment_lp.py`); not a bound |
+| Small Fourier coefficients along a sequence approaching the group bound $\sqrt3$ | [The finite inequalities and their limit](SMALL_SPECTRUM.md) give a fraction at least $(\sqrt5-1)/6$ at shrinking normalized cutoffs, also for overlapping $X,Y$ and asymptotically equal sizes. |
+| The degree-four moment conditions of §4 are jointly satisfiable | Exact rational witness with mass $13/63$ at $\alpha=0$ (`moment_point.json`, `verify_moment_point.py`). |
+| Full attainable range of the mass on $\{\alpha=0\}$ in the degree-four relaxation | $[(\sqrt5-1)/6,2/5]$ by [two explicit endpoint measures](SMALL_SPECTRUM.md#both-endpoints-are-attained-in-the-moment-problem), checked over $\mathbb Q(\sqrt5)$. |
 | Balanced $(k,k,k)$ in $\mathbb Z_{3k^2}$ exist for $k=2,3,4$ | computation, exact (witnesses rechecked by `check_examples.py`: (i)–(iv) modulo $N$, and the definition over the integers) |
 | No exact tiling (T) with (i)–(iv) in $\mathbb Z_{3k^2}$ for $k=2,3$ | computation, exact, two independent ways (`sat3.py` with cadical; `tiling_bruteforce.py`) |
 | Maximum shift-2 coverage for admissible $(k,k,k)$ at $N=3k^2$, $k=2,3,4$ | 11 of 12, 24 of 27 and 41 of 48 residues by [exact enumeration](NEAR_TILING.md). At $k=4$ every system has one common point of $X,Y$. |
@@ -302,8 +302,10 @@ balanced regime $|A|=|X|=|Y|=k$, $N-P=\eta N$ with $\eta$ fixed, the right side 
 $(1+\sqrt2)\sqrt{\eta/3}\,N^2(1+o(1))$ and the right side of (4) is
 $\tfrac13(1-\eta)\bigl(1+(1-\eta)^2\bigr)N^2(1+o(1))$. So when $\eta$ is small, all but a fraction
 $O(\sqrt\eta\,T/\delta)$ of the $\ell^2$ mass of $|\hat w|^2-|\hat x|^2$ lies where
-$|\hat a|^2<\delta k$ or where $\bigl||\hat w|^2-|\hat x|^2\bigr|>Tk$. Nothing proved here controls
-the second set; that is the missing step of §6. `check_examples.py` evaluates both sides of (3)
+$|\hat a|^2<\delta k$ or where $\bigl||\hat w|^2-|\hat x|^2\bigr|>Tk$. The shift-zero discrepancy controls
+the contribution from the second set
+in the near-saturating regime. [Untruncated bound and explicit small-coefficient density](SMALL_SPECTRUM.md#finite-estimates)
+`check_examples.py` evaluates both sides of (3)
 and (4) on four examples.
 
 ## 3a. Exact tilings do not exist for large $k$ (cyclic model)
@@ -455,17 +457,20 @@ $\mathbb Z_N$ for $6\le N\le26$ (all size triples, three skipped as too large:
 $(N,|A|,|X|,|Y|)=(24,3,3,2),(24,4,2,2),(25,5,2,1)$), so the chain of the proof could not be tested
 on an actual system: no system with (i) and (T) is known at all.
 
-## 4. Degree four does not decide (heuristic and computation)
+<a id="4-degree-four-does-not-decide-heuristic-and-computation"></a>
 
-*The limit description in this section is a heuristic; the computation is exact but concerns the
-moment problem only.* Take systems in groups of order $N=3k^2(1+o(1))$ with $|A|=|X|=|Y|=k$, shift 0
-and shift 2 both tight up to $o(N)$ elements. On the nontrivial characters, with the uniform
-probability, put $(\alpha,\chi,\upsilon)=(\hat a,\hat x,\hat y)/\sqrt k$ (here $\chi$ is a random
-variable, not a character). The limit of their joint law should be a probability measure $\mu$ on
+## 4. The degree-four moment problem
+
+For admissible systems in finite abelian groups of order $N=3k^2(1+o(1))$ with
+$|A|=|X|=|Y|=k\to\infty$, put $(\alpha,\chi,\upsilon)=(\hat a,\hat x,\hat y)/\sqrt k$
+on the nontrivial characters with the uniform probability.
+Every subsequential limit of their joint laws is supported on
 $$V=\bigl\{(\alpha,\chi,\upsilon)\in\mathbb C^3:\ |\alpha|^2+|\chi|^2+|\upsilon|^2=3,\quad
-2\operatorname{Re}(\chi\bar\alpha)+\upsilon\bar\alpha=0\bigr\},$$
-the two pointwise identities being the transforms of $D_A\sqcup D_X\sqcup D_Y=G\setminus\{0\}$ and of
-(T) (identity (1)). I have not written the compactness argument, so "should be" is the status.
+2\operatorname{Re}(\chi\bar\alpha)+\upsilon\bar\alpha=0\bigr\}.$$
+The two finite mean-square discrepancies give tightness, both identities and convergence of all
+moments through degree four along each weakly convergent subsequence.
+[Compactness and moments](SMALL_SPECTRUM.md#the-limiting-moment-problem)
+
 A moment of bidegree $(2,2)$ is a count of solutions of one of the 21 families of §2, divided by
 $k^2$, minus $k^2/N=1/3$ for the trivial character; a moment of bidegree $(1,1)$ is an intersection
 size divided by $k$. Lemma 1 therefore gives:
@@ -503,23 +508,21 @@ discrete measure is a measure; the stored point is the exact form of this. An in
 would have proved nothing. On that grid the mass on $\{\alpha=0\}$ ranges over $[0.206,0.400]$
 (floating point); these two numbers are properties of the grid, not bounds. Feasibility does **not**
 show that any system, or sequence of systems, has these moments: the conditions are necessary
-ones for the limit described above, and only those of degree at most four. The conclusion is
-negative: no inequality between the fourth-order counts of Lemma 1, even combined with the two
+ones for the limit described above, through degree four. The conclusion is
+negative: no inequality using only the listed fourth-order counts of Lemma 1, even combined with the two
 pointwise identities, excludes the profile $(1,1,1)/\sqrt3$. Sixth-order counts are in a different
 regime ($k^3\gg N$: the trivial character dominates and the remainder has no sign).
 
-**Zeros of $\hat a$: one proved bound and one heuristic.** *Proved:* if $A$ is a Sidon set of size $k$
-in a group of order $N$, then $\sum_{\chi\ne1}|\hat a|^2=Nk-k^2$ and
-$\sum_{\chi\ne1}|\hat a|^4=N(2k^2-k)-k^4$, so by Cauchy–Schwarz at least
-$(Nk-k^2)^2/(N(2k^2-k)-k^4)$ nontrivial characters have $\hat a\ne0$; for $N=3k^2$ this is
-$\tfrac35N(1+o(1))$, so at most $\tfrac25N(1+o(1))$ are zeros. *Heuristic:* in the limit,
-$E\bigl(|\upsilon|^2+2\operatorname{Re}\chi\bar\upsilon\bigr)^2=5-4p+2q\ge1$, where $p$ is the share
-of $X-Y$ inside $D_X$ and $q=\#\{x+x'=y+y'\}/k^2$; by (1) this mass sits on $\{\alpha=0\}$, where the
-integrand is at most $\tfrac92(3+\sqrt5)<23.6$. This suggests that a saturating sequence needs
-$|\hat a|^2=o(k)$ on a proportion at least $1/24$ of the frequencies (about $1/12$ if the lower
-bound $2$ suggested by (4) is used instead of $1$). The statement "the proportion lies in
-$[1/24,2/5]$" of entry 12648 is therefore a **heuristic** at its lower end: the passage from
-"$|\hat a|^2$ small" to "$\alpha=0$ in the limit" is exactly the uncontrolled set of (5).
+**Exact zeros and small coefficients.** A Sidon $k$-set satisfies
+$\sum_{\chi\ne1}|\hat a|^2=Nk-k^2$ and
+$\sum_{\chi\ne1}|\hat a|^4=N(2k^2-k)-k^4$. At $N\sim3k^2$ these moments give the
+upper endpoint $2/5$ for the mass at $\alpha=0$ in a limiting law. For the lower endpoint,
+$F=|\upsilon|^2+2\operatorname{Re}(\chi\bar\upsilon)$ has mean one, vanishes on $\{\alpha\ne0\}$,
+and is at most $3(1+\sqrt5)/2$ on the limiting sphere. Hence the lower endpoint is
+$(\sqrt5-1)/6$. Both endpoints are attained in the moment relaxation. In the cyclic model
+Lemma Z bounds the proportion of *exact* zeros by $o(1)$; the positive-density assertion
+concerns coefficients of size $o(\sqrt k)$.
+[Proof and endpoint certificates](SMALL_SPECTRUM.md)
 
 ## 5. Small exact searches
 
@@ -564,24 +567,21 @@ there, since (T) makes all three shift-2 lists disjoint and therefore implies (i
   types of this note are a sub-configuration of it used as a calibration only.
 - Everything in §3 is in the cyclic model; by the caveat there it gives no bound for integer systems.
 
-What a realization of $\sqrt3$ in the model must look like: the tiling (T) up to $o(N)$; almost all
-of $X-Y$ inside $D_X\cup D_Y$; and, heuristically, $\hat a$ nearly zero on a positive proportion of
-frequencies while $A$ is Sidon and $D_A$ fills a third of the group.
+A sequence approaching $\sqrt3$ in the group model has nearly full shift-two coverage and
+almost all of $X-Y$ in $D_X\cup D_Y$. Its first set also needs $|\hat a|=o(\sqrt k)$
+at a positive proportion of the frequencies. This applies to unequal sizes approaching
+the same total bound. [Quantified small-coefficient condition](SMALL_SPECTRUM.md)
 
-**The exact form of the next test is answered.** Section 3a bounds the number of spectral zeros of
-a Sidon set of size comparable to $\sqrt N$ in $\mathbb Z_N$. The [balanced exact tiling theorem](EXACT_CYCLIC.md)
-excludes (i) and (T) together in $\mathbb Z_{3k^2}$ for every $k\ge2$.
-The quantitative form below is open, and it is the one the constant depends on.
+Section 3a bounds the number of exact spectral zeros of a Sidon set of size comparable to
+$\sqrt N$ in $\mathbb Z_N$. The exact balanced tiling is excluded for every $k\ge2$.
+[Balanced exact tiling theorem](EXACT_CYCLIC.md)
 
-**Proposed next test.** A quantitative form of §3: bound the $\ell^2$ mass of
-$|\hat w|^2-|\hat x|^2$ on the set where $|\hat a|^2\ge\delta k$, without the truncation $T$ of (5)
-(equivalently, control the frequencies where $|\hat w|^2-|\hat x|^2$ is much larger than $k$), and
-decide whether a Sidon set $A$ of size $\sqrt{N/3}$, whose difference set is one cell of a partition
-of the nonzero elements into three Sidon difference sets, can have $|\hat a|^2<\delta k$ on a positive
-proportion of the frequencies. A negative answer with explicit constants would bound the model
-constant below $\sqrt3$ through (3) and (4). To matter for t-6e4b61e654 it would then have to be
-redone in the integers (windows instead of a group) and with the six types of the worst partition,
-where the margin to beat is 1.5% (relaxation $1.5228$ against $3/2$).
+It remains open whether a growing Sidon set whose internal differences occupy one cell of a
+near-partition can attain the required small-coefficient proportion. Every admissible sequence at the finite-group bound requires at least $(\sqrt5-1)/6$, and the quartic constraints
+allow it. A smaller upper bound from additional structure would exclude saturation. Transferring
+a finite-group exclusion to the integer windows and treating the six types of the worst
+partition would still be required for t-6e4b61e654.
+[Finite inequalities and limiting moment problem](SMALL_SPECTRUM.md)
 
 ## Reproduction
 
@@ -593,6 +593,8 @@ NumPy and SciPy; the other scripts use the standard library only.
 D=experiments/erdos530/upper-block-34/three-type
 python3 -IB $D/baselines.py                 # budgets 3,0,3,0,2,0,1,0; packing; 5 Ruzsa instances (< 1 s)
 python3 -IB $D/verify_conditions.py 1       # seed 1; 7 lines, each "mismatches 0" (12-25 s)
+python3 -ISB $D/small_spectrum.py           # exact finite Fourier checks and shrinking-cutoff inequality
+python3 -ISB $D/spectrum_endpoints.py       # both endpoints over Q(sqrt(5))
 python3 -IB $D/verify_moment_point.py       # "all 16 equalities and 12 inequalities hold exactly" (< 1 s)
 p=$(mktemp) && python3 -IB $D/moment_point.py "$p" && python3 -IB $D/verify_moment_point.py "$p"   # regenerate and recheck (10 s)
 python3 -IB $D/moment_lp.py                 # min z 0.2060..., max z 0.3999... (3 s)
