@@ -18,18 +18,24 @@ namespace ErdosSwarm.Erdos955
 open Finset Filter
 open _root_.Erdos955 (s)
 
+/-- At every cutoff, the partial density over finitely many fibers equals the
+sum of the partial densities over the individual fibers. -/
+theorem partialDensity_finset_fibers {ι : Type*} (f : ℕ → ι) (S : Set ℕ)
+    (D : Finset ι) (X : ℕ) :
+    {n : ℕ | f n ∈ D ∧ n ∈ S}.partialDensity Set.univ X =
+      ∑ d ∈ D, {n : ℕ | f n = d ∧ n ∈ S}.partialDensity Set.univ X := by
+  classical
+  simp only [partialDensity_eq_filter, ← sum_div, ← Nat.cast_sum]
+  congr 2
+  simpa only [Set.mem_ofPred_eq, filter_filter, and_comm] using
+    (sum_card_fiberwise_eq_card_filter ((range X).filter (· ∈ S)) D f).symm
+
 /-- Add the lower natural densities of disjoint fibers in a set of naturals. -/
 theorem sum_lowerDensity_fibers_le {ι : Type*} (f : ℕ → ι) (S : Set ℕ) (D : Finset ι) :
     ∑ d ∈ D, {y : ℕ | f y = d ∧ y ∈ S}.lowerDensity ≤ S.lowerDensity := by
   classical
   let A (d : ι) : Set ℕ := {y | f y = d ∧ y ∈ S}
   let B (T : Finset ι) : Set ℕ := {y | f y ∈ T ∧ y ∈ S}
-  have hcut (T : Finset ι) (X : ℕ) :
-      (B T).partialDensity Set.univ X = ∑ d ∈ T, (A d).partialDensity Set.univ X := by
-    simp only [partialDensity_eq_filter, ← sum_div, ← Nat.cast_sum]
-    congr 2
-    simpa only [A, B, Set.mem_ofPred_eq, filter_filter, and_comm] using
-      (sum_card_fiberwise_eq_card_filter ((range X).filter (· ∈ S)) T f).symm
   suffices h : ∑ d ∈ D, (A d).lowerDensity ≤ (B D).lowerDensity from
     h.trans (lowerDensity_mono_nat fun _ hy => hy.2)
   induction D using Finset.induction_on with
@@ -39,7 +45,7 @@ theorem sum_lowerDensity_fibers_le {ι : Type*} (f : ℕ → ι) (S : Set ℕ) (
     have hadd : (B (insert d D)).partialDensity Set.univ =
         (A d).partialDensity Set.univ + (B D).partialDensity Set.univ := by
       funext X
-      simp only [Pi.add_apply, hcut, sum_insert hd]
+      simp only [Pi.add_apply, B, A, partialDensity_finset_fibers, sum_insert hd]
     refine (add_le_add (le_refl (A d).lowerDensity) ih).trans ?_
     unfold Set.lowerDensity
     rw [hadd]

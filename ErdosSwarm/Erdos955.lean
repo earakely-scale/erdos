@@ -144,7 +144,8 @@ theorem preimage_hasDensity_zero_of_finite {A : Set ℕ} (hA : A.Finite) :
 
 open Finset
 
-private theorem sigma_div_eq_sum_inv {n : ℕ} (hn : 0 < n) :
+/-- The normalized divisor sum is the sum of the reciprocals of all divisors. -/
+theorem sigma_div_eq_sum_inv {n : ℕ} (hn : 0 < n) :
     (σ 1 n : ℝ) / n = ∑ d ∈ n.divisors, (d : ℝ)⁻¹ := by
   rw [ArithmeticFunction.sigma_one_apply, Nat.cast_sum, sum_div,
     ← Nat.sum_div_divisors n (fun d => (d : ℝ) / n)]
@@ -162,6 +163,30 @@ private theorem sum_inv_sq_le_two (X : ℕ) :
     simp
   simpa [hinterval, inv_pow] using (sum_Ioo_inv_sq_le (α := ℝ) 0 (X + 1))
 
+/-- Count multiples to bound the contribution of reciprocal divisors in `(Y, X]`
+over the positive inputs through `X`. -/
+theorem sum_reciprocal_divisors_Ioc_le (X Y : ℕ) :
+    (∑ n ∈ Ioc 0 X, ∑ d ∈ Ioc Y X, if d ∣ n then (d : ℝ)⁻¹ else 0) ≤
+      X * ∑ d ∈ Ioc Y X, (d : ℝ)⁻¹ ^ 2 := by
+  calc
+    _ = ∑ d ∈ Ioc Y X, (↑(X / d : ℕ) : ℝ) * (d : ℝ)⁻¹ := by
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro d _
+      rw [← sum_filter, sum_const, nsmul_eq_mul, Nat.Ioc_filter_dvd_card_eq_div]
+    _ ≤ _ := by
+      rw [mul_sum]
+      apply sum_le_sum
+      intro d hd
+      have hd0 : 0 < (d : ℝ) := by exact_mod_cast (Nat.zero_le Y).trans_lt (mem_Ioc.mp hd).1
+      have hquot : (↑(X / d : ℕ) : ℝ) ≤ (X : ℝ) / d := by
+        apply (le_div_iff₀ hd0).2
+        exact_mod_cast Nat.div_mul_le_self X d
+      calc
+        _ ≤ (X : ℝ) / d * (d : ℝ)⁻¹ :=
+          mul_le_mul_of_nonneg_right hquot (inv_nonneg.mpr hd0.le)
+        _ = _ := by ring
+
 private theorem sum_sigma_div_le (X : ℕ) :
     ∑ n ∈ Ioc 0 X, (σ 1 n : ℝ) / n ≤ 2 * X := by
   calc
@@ -176,24 +201,9 @@ private theorem sum_sigma_div_le (X : ℕ) :
       exact ⟨fun ⟨hd, _⟩ => ⟨⟨Nat.pos_of_mem_divisors
         (Nat.mem_divisors.mpr ⟨hd, hn0.ne'⟩), (Nat.le_of_dvd hn0 hd).trans hnX⟩, hd⟩,
         fun ⟨_, hd⟩ => ⟨hd, hn0.ne'⟩⟩
-    _ = ∑ d ∈ Ioc 0 X, (↑(X / d : ℕ) : ℝ) * (d : ℝ)⁻¹ := by
-      rw [sum_comm]
-      apply sum_congr rfl
-      intro d _
-      rw [← sum_filter, sum_const, nsmul_eq_mul, Nat.Ioc_filter_dvd_card_eq_div]
-    _ ≤ ∑ d ∈ Ioc 0 X, (X : ℝ) * (d : ℝ)⁻¹ ^ 2 := by
-      apply sum_le_sum
-      intro d hd
-      have hd0 : 0 < (d : ℝ) := by exact_mod_cast (mem_Ioc.mp hd).1
-      have hquot : (↑(X / d : ℕ) : ℝ) ≤ (X : ℝ) / d := by
-        apply (le_div_iff₀ hd0).2
-        exact_mod_cast Nat.div_mul_le_self X d
-      calc
-        _ ≤ (X : ℝ) / d * (d : ℝ)⁻¹ :=
-          mul_le_mul_of_nonneg_right hquot (inv_nonneg.mpr hd0.le)
-        _ = _ := by ring
+    _ ≤ _ := sum_reciprocal_divisors_Ioc_le X 0
     _ ≤ 2 * X := by
-      rw [← mul_sum, mul_comm (2 : ℝ)]
+      rw [mul_comm (2 : ℝ)]
       exact mul_le_mul_of_nonneg_left
         (sum_inv_sq_le_two X) (by positivity)
 

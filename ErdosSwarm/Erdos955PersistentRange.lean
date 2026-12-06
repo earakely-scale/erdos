@@ -1,3 +1,4 @@
+import ErdosSwarm.Erdos955AliquotRatio
 import ErdosSwarm.Erdos955IteratedImages
 import ErdosSwarm.Erdos955UntouchableGcdSum
 
@@ -12,7 +13,9 @@ of all the ranges has density zero in each such class.
 
 For `M = 5040`, the 40 even abundant gcd classes occupy 888 residues. Hence
 the integers without arbitrarily long finite aliquot prehistories have lower
-density at least `37/210`. The preimage conjecture of Erdős #955 remains open.
+density at least `37/210`. For every fixed ε > 0 the persistent range meets the
+even inputs satisfying `s n ≥ (1 + ε) * n` in density zero. The preimage
+conjecture of Erdős #955 remains open.
 -/
 
 namespace ErdosSwarm.Erdos955
@@ -119,5 +122,60 @@ theorem thirty_seven_div_210_le_lowerDensity_compl_persistentAliquotRange :
     _ ≤ _ := sum_totient_le_lowerDensity_compl_persistentAliquotRange (by decide : 0 < 5040) D
       (fun _ hd => Nat.dvd_of_mem_divisors (mem_filter.mp hd).1)
       (fun _ hd => (mem_filter.mp hd).2.1) (fun _ hd => (mem_filter.mp hd).2.2)
+
+/-- For every fixed positive margin above abundance, the even numbers with that
+margin and aliquot prehistories of every finite length have natural density zero. -/
+theorem hasDensity_zero_persistentAliquotRange_inter_strongly_abundant {ε : ℝ} (hε : 0 < ε) :
+    (persistentAliquotRange ∩ {n : ℕ | Even n ∧ (1 + ε) * (n : ℝ) ≤ s n}).HasDensity 0 := by
+  let A := persistentAliquotRange ∩ {n : ℕ | Even n ∧ (1 + ε) * (n : ℝ) ≤ s n}
+  apply tendsto_order.2
+  refine ⟨fun a ha => .of_forall fun X => ha.trans_le (by positivity), ?_⟩
+  intro δ hδ
+  obtain ⟨Y, hYlarge⟩ := exists_nat_gt (2 / (δ * ε))
+  have hYreal : 0 < (Y : ℝ) := (by positivity : 0 < 2 / (δ * ε)).trans hYlarge
+  have hY : 0 < Y := Nat.cast_pos.mp hYreal
+  have hsmall : 1 / ((Y : ℝ) * ε) < δ / 2 := by
+    apply (div_lt_iff₀ (mul_pos hYreal hε)).mpr
+    nlinarith only [(div_lt_iff₀ (mul_pos hδ hε)).mp hYlarge]
+  let M := (Y + 2).factorial
+  have hM : 0 < M := Nat.factorial_pos _
+  have hdM (d : ℕ) (hd : 0 < d) (hle : d ≤ Y) : d ∣ M :=
+    Nat.dvd_factorial hd (by omega)
+  let D := evenAbundantDivisors M
+  let C := {n : ℕ | M.gcd n ∈ D ∧ n ∈ persistentAliquotRange}
+  have hC : C.HasDensity 0 := by
+    have hf (d : ℕ) (hd : d ∈ D) :
+        {n : ℕ | M.gcd n = d ∧ n ∈ persistentAliquotRange}.HasDensity 0 := by
+      obtain ⟨hddiv, heven, hab⟩ := mem_filter.mp hd
+      exact hasDensity_zero_gcdClass_inter_persistentAliquotRange
+        hM (Nat.dvd_of_mem_divisors hddiv) heven hab
+    simpa only [Set.HasDensity, C, partialDensity_finset_fibers, sum_const_zero] using
+      tendsto_finsetSum D hf
+  have hC0 : (C ∪ {0}).HasDensity 0 :=
+    hasDensity_of_agree_off hC (Nat.hasDensity_zero_of_finite (Set.finite_singleton 0))
+      fun _ hn => or_iff_left hn
+  let E := {n : ℕ | 0 < n ∧ ε ≤ aliquotRatio n - aliquotRatio (M.gcd n)}
+  have hcover : A ⊆ (C ∪ {0}) ∪ E := by
+    intro n hn
+    by_cases hn0 : n = 0
+    · exact Or.inl (Or.inr hn0)
+    have hpos := Nat.pos_of_ne_zero hn0
+    by_cases herr : ε ≤ aliquotRatio n - aliquotRatio (M.gcd n)
+    · exact Or.inr ⟨hpos, herr⟩
+    have hr : 1 + ε ≤ aliquotRatio n := (le_div_iff₀ (Nat.cast_pos.mpr hpos)).mpr hn.2.2
+    have hg : 1 < aliquotRatio (M.gcd n) := by linarith only [hr, lt_of_not_ge herr]
+    have hgp := Nat.gcd_pos_of_pos_left n hM
+    have hab : M.gcd n < s (M.gcd n) := by
+      exact_mod_cast (show (M.gcd n : ℝ) < s (M.gcd n) by
+        simpa only [one_mul] using (lt_div_iff₀ (Nat.cast_pos.mpr hgp)).mp hg)
+    have heven : Even (M.gcd n) := even_iff_two_dvd.mpr (Nat.dvd_gcd
+      (Nat.dvd_factorial (by decide : 0 < 2) (by omega)) (even_iff_two_dvd.mp hn.2.1))
+    have hdD : M.gcd n ∈ D := mem_filter.mpr
+      ⟨Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_left M n, hM.ne'⟩, heven, hab⟩
+    exact Or.inl (Or.inl ⟨hdD, hn.1⟩)
+  filter_upwards [hC0.eventually_lt_const (half_pos hδ)] with X hX
+  have he : E.partialDensity Set.univ X < δ / 2 :=
+    (partialDensity_aliquotRatio_sub_gcd_ge_le X hY hdM hε).trans_lt hsmall
+  exact (partialDensity_le_add_of_subset_union hcover X).trans_lt (by linarith only [hX, he])
 
 end ErdosSwarm.Erdos955
