@@ -15,9 +15,10 @@ Consequently a sequence approaching the known universal coefficient
 Sidon cubic and the strict extraction from a given plane map in §2, and the
 pair-count and restriction bounds in §4.
 A 17-point example over \(\mathbb F_4\) verifies the extraction with
-a repeated label. Lean also checks the dyadic bound (4) and the optimized
-finite bound (1). The sharpness and asymptotic conclusions have paper proofs,
-with rational bounds on the constants verified by the exact checker.
+a repeated label. Lean also proves the dyadic bound (4), the optimized finite
+bound (1), and the finite gain and limsup in Corollary 4. Lean and the exact
+checker both certify the rational endpoints for the density cap. The dyadic
+sharpness assertion in Theorem 3 has a paper proof.
 [Binary projection bounds](../../../../ErdosSwarm/Erdos530BinaryProjection.lean) ·
 [Cubic and extraction](../../../../ErdosSwarm/Erdos530BinaryCubic.lean) ·
 [Four-element field example](../../../../ErdosSwarm/Erdos530BinaryCubicExample.lean) ·
@@ -172,9 +173,25 @@ c_0=2/(3\sqrt3)\), then
  \limsup_{N\to\infty}\ \max_{B\subseteq A}\frac{d_2(B)}N
  \ \le\ \frac{4}{27c^2}\ \in\ (0.4335718212,0.4335718214).
 \]
-Indeed (1) holds simultaneously for all \(B\). More explicitly,
-\(d_2(B)\ge (4/(27c^2)+\varepsilon)N\) yields the fixed coefficient
-\(\sqrt{4/27+c^2\varepsilon}\). The earlier fixed-characteristic
+For every \(\varepsilon>0\), if a restriction \(B\subseteq A\) satisfies
+\(d_2(B)\ge (4/(27c^2)+\varepsilon)N\), extraction in \(B\) gives a
+strict Sidon subset \(S\subseteq B\) with
+\(|S|\ge\sqrt{4/27+c^2\varepsilon}\sqrt N\).
+Choose a restriction attaining \(D(A)=\max_{B\subseteq A}d_2(B)\).
+Squaring (1) gives \(c^2 D(A)\le s(A)^2\). Once \(N>0\), division by
+\(c^2N\) bounds \(D(A)/N\) by \((s(A)/\sqrt N)^2/c^2\), whose limit is
+\(4/(27c^2)\).
+
+Lean proves the finite gain, takes both maxima over powersets in the
+sequence theorem, and certifies the displayed interval. The root-import
+examples include the empty set and
+\(A=\{0,1,2,3\}\), where deleting \(2\) gives three binary classes and
+attains \(D(A)=3\). In \(A\), the relations \(0+2=1+1\) and \(1+3=2+2\)
+leave at most two classes.
+[Lean proof and rational bounds](../../../../ErdosSwarm/Erdos530BinaryDensity.lean) ·
+[Root-import checks](CheckBinaryDensity.lean)
+
+The earlier fixed-characteristic
 tests give caps \(343/486\) for \(d_3\) and \(1331/1350\) for \(d_5\).
 Each cap concerns the labels computed over its own field.
 [Earlier restriction tests and constants](../../lower-synthesis/NOTES.md)
@@ -400,6 +417,8 @@ From the repository root run
 python3 -ISB experiments/erdos530/lower-middle-energy2/binary-projection/check.py
 scripts/check.sh
 lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryProjection.lean
+lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryRestriction.lean
+lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryDensity.lean
 lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryPairCount.lean
 lake env lean experiments/erdos530/lower-middle-energy2/binary-projection/CheckBinaryRoth.lean
 ~~~

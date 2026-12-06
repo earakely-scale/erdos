@@ -73,41 +73,9 @@ example : ∃ S ⊆ source, IsSidon (S : Set ℕ) ∧ 3 ≤ S.card := by
   have ht : (2 : ℝ) < S.card := by linarith [Real.exp_neg_one_lt_half]
   exact ⟨S, hS, hs, by exact_mod_cast ht⟩
 
--- Isolate the cubic by rational signs and enclose −log x by two degree-13 Taylor sums.
-private theorem coefficient_bounds : 0.5845445142 < coefficient ∧ coefficient < 0.5845445144 := by
-  have hx : 0 < cubicRoot := by linarith [cubicRoot_mem.1]
-  have xlo : (0.5436890126920 : ℝ) < cubicRoot := by
-    by_contra! h
-    have hp : cubicRoot + cubicRoot ^ 2 + cubicRoot ^ 3 ≤
-        0.5436890126920 + 0.5436890126920 ^ 2 + 0.5436890126920 ^ 3 := by gcongr
-    rw [cubicRoot_equation] at hp
-    norm_num at hp
-  have xhi : cubicRoot < (0.5436890126921 : ℝ) := by
-    by_contra! h
-    have hp : 0.5436890126921 + 0.5436890126921 ^ 2 + 0.5436890126921 ^ 3 ≤
-        cubicRoot + cubicRoot ^ 2 + cubicRoot ^ 3 := by gcongr
-    rw [cubicRoot_equation] at hp
-    norm_num at hp
-  have left : 0.5436890126921 < Real.exp (-0.60937786343) := by
-    have h := (abs_le.mp (Real.exp_bound (x := -0.60937786343)
-      (by norm_num) (n := 14) (by decide))).1
-    norm_num [sum_range_succ, Nat.factorial] at h
-    linarith only [h]
-  have right : Real.exp (-0.60937786344) < 0.5436890126920 := by
-    have h := (abs_le.mp (Real.exp_bound (x := -0.60937786344)
-      (by norm_num) (n := 14) (by decide))).2
-    norm_num [sum_range_succ, Nat.factorial] at h
-    linarith only [h]
-  have tlo := (Real.log_lt_iff_lt_exp hx).mpr (xhi.trans left)
-  have thi := (Real.lt_log_iff_exp_lt hx).mpr (right.trans xlo)
-  have h0 : 0 < -Real.log cubicRoot := by linarith
-  have sqr := Real.sq_sqrt h0.le
-  have hlo : 0.780626583860 < Real.sqrt (-Real.log cubicRoot) := by
-    nlinarith only [sqr, tlo, Real.sqrt_nonneg (-Real.log cubicRoot)]
-  have hhi : Real.sqrt (-Real.log cubicRoot) < 0.780626583868 := by
-    nlinarith only [sqr, thi, Real.sqrt_nonneg (-Real.log cubicRoot)]
-  rw [coefficient, lt_div_iff₀ (Real.sqrt_pos.mpr h0), div_lt_iff₀ (Real.sqrt_pos.mpr h0)]
-  constructor <;> linarith only [xlo, xhi, hlo, hhi]
+-- The exported rational bounds imply the enclosure in Theorem 3.
+example : 0.5845445142 < coefficient ∧ coefficient < 0.5845445144 := by
+  constructor <;> linarith [coefficient_bounds.1, coefficient_bounds.2]
 
 -- The optimized inequality independently gives at least three points on the same source.
 example : ∃ S ⊆ source, IsSidon (S : Set ℕ) ∧ 3 ≤ S.card := by
@@ -117,7 +85,7 @@ example : ∃ S ⊆ source, IsSidon (S : Set ℕ) ∧ 3 ≤ S.card := by
     _ ≤ _ := Real.sqrt_le_sqrt (by exact_mod_cast sixteen_classes)
   have hpos : 0 ≤ coefficient := by linarith [coefficient_bounds.1]
   have ht : (2 : ℝ) < S.card := calc
-    _ < 0.5845445142 * 4 := by norm_num
+    _ < 0.58454451428 * 4 := by norm_num
     _ ≤ _ := mul_le_mul coefficient_bounds.1.le hfour (by norm_num) hpos
     _ ≤ _ := hc
   exact ⟨S, hS, hs, by exact_mod_cast ht⟩
