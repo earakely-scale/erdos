@@ -15,8 +15,9 @@ Consequently a sequence approaching the known universal coefficient
 Sidon cubic and the strict extraction from a given plane map in §2, and the
 pair-count and restriction bounds in §4.
 A 17-point example over \(\mathbb F_4\) verifies the extraction with
-a repeated label. The optimized coefficient and its asymptotic
-consequences have paper proofs with exact finite checks.
+a repeated label. Lean also checks the dyadic bound (4) and the optimized
+finite bound (1). The sharpness and asymptotic conclusions have paper proofs,
+with rational bounds on the constants verified by the exact checker.
 [Binary projection bounds](../../../../ErdosSwarm/Erdos530BinaryProjection.lean) ·
 [Cubic and extraction](../../../../ErdosSwarm/Erdos530BinaryCubic.lean) ·
 [Four-element field example](../../../../ErdosSwarm/Erdos530BinaryCubicExample.lean) ·
@@ -154,6 +155,16 @@ large \(j\), larger powers of two decrease the score from the first
 load, and smaller powers decrease it from the second. Both displayed
 scores tend to \(c\). The checker certifies
 \(0.5845445142<c<0.5845445144\). ∎
+
+The Lean proof of (1) uses the variable \(y=\sqrt h/q\).
+Writing \(b=\sqrt{-\log x}\), the curve \(1-e^{-y^2}\) agrees with
+\(cy\) at \(b\) and \(2b\). Its second derivative is
+\((2-4y^2)e^{-y^2}\le0\) throughout this interval, since \(b^2\ge1/2\).
+Concavity gives the bound at every intermediate scale. The root-import
+examples also verify the decimal enclosure for \(c\) using rational
+polynomial signs and degree-13 Taylor sums.
+[Lean proof of (4) and (1)](../../../../ErdosSwarm/Erdos530BinaryRestriction.lean) ·
+[Root-import examples](CheckBinaryRestriction.lean)
 
 **Corollary 4.** If \(|A|=N\to\infty\) and \(s(A)/\sqrt N\to
 c_0=2/(3\sqrt3)\), then

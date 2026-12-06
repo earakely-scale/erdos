@@ -116,6 +116,7 @@ import ErdosSwarm.Erdos530SymbolSpace
 import ErdosSwarm.Erdos530BinaryPairCount
 import ErdosSwarm.Erdos530BinaryCubic
 import ErdosSwarm.Erdos530BinaryCubicExample
+import ErdosSwarm.Erdos530BinaryRestriction
 import ErdosSwarm.Erdos530SymbolAsymptotic
 import ErdosSwarm.Erdos530ClassCountExample
 import ErdosSwarm.Erdos530Scaffolding
