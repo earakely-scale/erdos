@@ -460,6 +460,7 @@ import ErdosSwarm.Erdos944SmallK
 import ErdosSwarm.Erdos944Count
 import ErdosSwarm.Erdos944EdgeCount
 import ErdosSwarm.Erdos944Mono
+import ErdosSwarm.Erdos944DiracRange
 import ErdosSwarm.Erdos944Iso
 import ErdosSwarm.Erdos944Finite
 import ErdosSwarm.Erdos944Degree
