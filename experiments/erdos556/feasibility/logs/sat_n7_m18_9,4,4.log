@@ -1,0 +1,4 @@
+n=7 m=18 cubes=1 maxdeg=True cap=1000 seed=1 full=False lex=True
+{"profile": [9, 4, 4], "result": "TIMEOUT", "rounds": 50, "cycles": 120684, "clauses": 381902, "solve_s": 262.49, "wall_s": 299.77}
+{"n": 7, "m": 18, "verdict": "UNDECIDED", "SAT": 0, "UNSAT": 0, "TIMEOUT": 1, "DUMPED": 0, "total_s": 299.9}
+exit 0

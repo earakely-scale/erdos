@@ -1,0 +1,5 @@
+n=6 m=12: 94752 cycle clauses appended to 6167 base clauses
+s UNSATISFIABLE
+c total process time since initialization:        54.11    seconds
+c maximum resident set size of process:           32.91    MB
+n=6 m=12 cube=7,2,2 wall_s=78

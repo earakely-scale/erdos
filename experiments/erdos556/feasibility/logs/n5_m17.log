@@ -1,0 +1,32 @@
+n=5 m=17 cubes=30 maxdeg=True cap=200 seed=1 full=True lex=True
+{"profile": [16, 0, 0], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 233048, "base_clauses": 233048, "solve_s": 0.86, "wall_s": 1.19, "cnf": "cnf/n5_m17_16-0-0.cnf"}
+{"profile": [15, 1, 0], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 253433, "base_clauses": 253433, "solve_s": 1.23, "wall_s": 1.58, "cnf": "cnf/n5_m17_15-1-0.cnf"}
+{"profile": [14, 2, 0], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 250988, "base_clauses": 250988, "solve_s": 0.71, "wall_s": 1.06, "cnf": "cnf/n5_m17_14-2-0.cnf"}
+{"profile": [14, 1, 1], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 250907, "base_clauses": 250907, "solve_s": 1.21, "wall_s": 1.54, "cnf": "cnf/n5_m17_14-1-1.cnf"}
+{"profile": [13, 3, 0], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 248705, "base_clauses": 248705, "solve_s": 1.09, "wall_s": 1.43, "cnf": "cnf/n5_m17_13-3-0.cnf"}
+{"profile": [13, 2, 1], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 248543, "base_clauses": 248543, "solve_s": 1.63, "wall_s": 2.21, "cnf": "cnf/n5_m17_13-2-1.cnf"}
+{"profile": [12, 4, 0], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 246584, "base_clauses": 246584, "solve_s": 1.4, "wall_s": 1.74, "cnf": "cnf/n5_m17_12-4-0.cnf"}
+{"profile": [12, 3, 1], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 246341, "base_clauses": 246341, "solve_s": 1.04, "wall_s": 1.37, "cnf": "cnf/n5_m17_12-3-1.cnf"}
+{"profile": [12, 2, 2], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 246260, "base_clauses": 246260, "solve_s": 1.2, "wall_s": 1.5, "cnf": "cnf/n5_m17_12-2-2.cnf"}
+{"profile": [11, 5, 0], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 244625, "base_clauses": 244625, "solve_s": 1.42, "wall_s": 1.88, "cnf": "cnf/n5_m17_11-5-0.cnf"}
+{"profile": [11, 4, 1], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 244301, "base_clauses": 244301, "solve_s": 1.37, "wall_s": 1.69, "cnf": "cnf/n5_m17_11-4-1.cnf"}
+{"profile": [11, 3, 2], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 244139, "base_clauses": 244139, "solve_s": 1.38, "wall_s": 1.72, "cnf": "cnf/n5_m17_11-3-2.cnf"}
+{"profile": [10, 6, 0], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 242828, "base_clauses": 242828, "solve_s": 1.72, "wall_s": 2.05, "cnf": "cnf/n5_m17_10-6-0.cnf"}
+{"profile": [10, 5, 1], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 242423, "base_clauses": 242423, "solve_s": 2.08, "wall_s": 2.41, "cnf": "cnf/n5_m17_10-5-1.cnf"}
+{"profile": [10, 4, 2], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 242180, "base_clauses": 242180, "solve_s": 1.82, "wall_s": 2.15, "cnf": "cnf/n5_m17_10-4-2.cnf"}
+{"profile": [10, 3, 3], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 242099, "base_clauses": 242099, "solve_s": 1.98, "wall_s": 2.31, "cnf": "cnf/n5_m17_10-3-3.cnf"}
+{"profile": [9, 7, 0], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 241193, "base_clauses": 241193, "solve_s": 3.57, "wall_s": 3.9, "cnf": "cnf/n5_m17_9-7-0.cnf"}
+{"profile": [9, 6, 1], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 240707, "base_clauses": 240707, "solve_s": 3.95, "wall_s": 4.19, "cnf": "cnf/n5_m17_9-6-1.cnf"}
+{"profile": [9, 5, 2], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 240383, "base_clauses": 240383, "solve_s": 3.86, "wall_s": 4.13, "cnf": "cnf/n5_m17_9-5-2.cnf"}
+{"profile": [9, 4, 3], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 240221, "base_clauses": 240221, "solve_s": 3.99, "wall_s": 4.3, "cnf": "cnf/n5_m17_9-4-3.cnf"}
+{"profile": [8, 8, 0], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 239720, "base_clauses": 239720, "solve_s": 5.67, "wall_s": 5.95, "cnf": "cnf/n5_m17_8-8-0.cnf"}
+{"profile": [8, 7, 1], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 239153, "base_clauses": 239153, "solve_s": 5.9, "wall_s": 6.17, "cnf": "cnf/n5_m17_8-7-1.cnf"}
+{"profile": [8, 6, 2], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 238748, "base_clauses": 238748, "solve_s": 5.22, "wall_s": 5.5, "cnf": "cnf/n5_m17_8-6-2.cnf"}
+{"profile": [8, 5, 3], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 238505, "base_clauses": 238505, "solve_s": 7.88, "wall_s": 8.17, "cnf": "cnf/n5_m17_8-5-3.cnf"}
+{"profile": [8, 4, 4], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 238424, "base_clauses": 238424, "solve_s": 9.14, "wall_s": 9.44, "cnf": "cnf/n5_m17_8-4-4.cnf"}
+{"profile": [7, 7, 2], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 237275, "base_clauses": 237275, "solve_s": 6.54, "wall_s": 7.0, "cnf": "cnf/n5_m17_7-7-2.cnf"}
+{"profile": [7, 6, 3], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 236951, "base_clauses": 236951, "solve_s": 11.56, "wall_s": 11.91, "cnf": "cnf/n5_m17_7-6-3.cnf"}
+{"profile": [7, 5, 4], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 236789, "base_clauses": 236789, "solve_s": 18.54, "wall_s": 18.89, "cnf": "cnf/n5_m17_7-5-4.cnf"}
+{"profile": [6, 6, 4], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 235316, "base_clauses": 235316, "solve_s": 11.8, "wall_s": 12.11, "cnf": "cnf/n5_m17_6-6-4.cnf"}
+{"profile": [6, 5, 5], "result": "UNSAT", "rounds": 1, "cycles": 74256, "clauses": 235235, "base_clauses": 235235, "solve_s": 16.89, "wall_s": 17.17, "cnf": "cnf/n5_m17_6-5-5.cnf"}
+{"n": 5, "m": 17, "verdict": "NO-MONO-FREE-COLOURING", "SAT": 0, "UNSAT": 30, "TIMEOUT": 0, "total_s": 178.56}

@@ -1,0 +1,17 @@
+n=6 m=12 cubes=1 maxdeg=True cap=1000 seed=1 full=False lex=True
+  round 10: +129 cycles, 3766 total, 17465 clauses, solve 0.3s
+  round 20: +95 cycles, 5074 total, 21389 clauses, solve 0.7s
+  round 30: +102 cycles, 6276 total, 24995 clauses, solve 1.2s
+  round 40: +124 cycles, 7327 total, 28148 clauses, solve 1.7s
+  round 50: +71 cycles, 8161 total, 30650 clauses, solve 2.4s
+  round 60: +45 cycles, 8872 total, 32783 clauses, solve 3.3s
+  round 70: +48 cycles, 9514 total, 34709 clauses, solve 6.1s
+  round 80: +29 cycles, 10132 total, 36563 clauses, solve 10.9s
+  round 90: +45 cycles, 10568 total, 37871 clauses, solve 16.1s
+  round 100: +36 cycles, 11069 total, 39374 clauses, solve 30.2s
+  round 110: +28 cycles, 11536 total, 40775 clauses, solve 61.9s
+  round 120: +65 cycles, 11933 total, 41966 clauses, solve 100.3s
+  round 130: +60 cycles, 12297 total, 43058 clauses, solve 181.5s
+  round 140: +39 cycles, 12641 total, 44090 clauses, solve 305.8s
+{"profile": [7, 2, 2], "result": "TIMEOUT", "rounds": 144, "cycles": 12733, "clauses": 44366, "solve_s": 344.59, "wall_s": 360.0}
+{"n": 6, "m": 12, "verdict": "UNDECIDED", "SAT": 0, "UNSAT": 0, "TIMEOUT": 1, "DUMPED": 0, "total_s": 360.02}

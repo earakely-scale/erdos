@@ -1,0 +1,4 @@
+n=7 m=12 cubes=1 maxdeg=True cap=1000 seed=1 full=False lex=True
+{"profile": [6, 3, 2], "result": "SAT", "rounds": 16, "cycles": 5931, "clauses": 23129, "solve_s": 0.31, "wall_s": 0.89, "colouring": "000000111220002212222012222211122222112221111011100111001100100000"}
+{"n": 7, "m": 12, "verdict": "COLOURING-FOUND", "SAT": 1, "UNSAT": 0, "TIMEOUT": 0, "DUMPED": 0, "total_s": 0.9}
+exit 0

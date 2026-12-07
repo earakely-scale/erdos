@@ -1,0 +1,8 @@
+n=6 m=12 cubes=1 maxdeg=True cap=1000 seed=1 full=False lex=True
+  round 10: +260 cycles, 8775 total, 29405 clauses, solve 0.1s
+  round 20: +88 cycles, 10360 total, 34160 clauses, solve 0.5s
+  round 30: +220 cycles, 11862 total, 38666 clauses, solve 1.2s
+  round 40: +95 cycles, 12863 total, 41669 clauses, solve 3.1s
+  round 50: +73 cycles, 13665 total, 44075 clauses, solve 11.6s
+{"profile": [11, 0, 0], "result": "UNSAT", "rounds": 59, "cycles": 14172, "clauses": 45596, "base_clauses": 3080, "solve_s": 119.48, "wall_s": 122.95}
+{"n": 6, "m": 12, "verdict": "NO-MONO-FREE-COLOURING", "SAT": 0, "UNSAT": 1, "TIMEOUT": 0, "DUMPED": 0, "total_s": 122.97}

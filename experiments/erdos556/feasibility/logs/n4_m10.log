@@ -1,0 +1,10 @@
+n=4 m=10 cubes=12 maxdeg=True cap=200 seed=1 full=True lex=True
+{"profile": [9, 0, 0], "result": "UNSAT", "rounds": 1, "cycles": 630, "clauses": 3483, "base_clauses": 3483, "solve_s": 0.01, "wall_s": 0.01}
+{"profile": [8, 1, 0], "result": "UNSAT", "rounds": 1, "cycles": 630, "clauses": 6627, "base_clauses": 6627, "solve_s": 0.01, "wall_s": 0.01}
+{"profile": [7, 2, 0], "result": "UNSAT", "rounds": 1, "cycles": 630, "clauses": 5988, "base_clauses": 5988, "solve_s": 0.01, "wall_s": 0.01}
+{"profile": [7, 1, 1], "result": "UNSAT", "rounds": 1, "cycles": 630, "clauses": 5949, "base_clauses": 5949, "solve_s": 0.01, "wall_s": 0.01}
+{"profile": [6, 3, 0], "result": "UNSAT", "rounds": 1, "cycles": 630, "clauses": 5427, "base_clauses": 5427, "solve_s": 0.01, "wall_s": 0.02}
+{"profile": [6, 2, 1], "result": "UNSAT", "rounds": 1, "cycles": 630, "clauses": 5349, "base_clauses": 5349, "solve_s": 0.02, "wall_s": 0.02}
+{"profile": [5, 4, 0], "result": "UNSAT", "rounds": 1, "cycles": 630, "clauses": 4944, "base_clauses": 4944, "solve_s": 0.01, "wall_s": 0.02}
+{"profile": [5, 3, 1], "result": "SAT", "rounds": 1, "cycles": 630, "clauses": 4827, "solve_s": 0.01, "wall_s": 0.02, "colouring": "000001112012201212111220012211212012012102000"}
+{"n": 4, "m": 10, "verdict": "COLOURING-FOUND", "SAT": 1, "UNSAT": 7, "TIMEOUT": 0, "total_s": 0.15}

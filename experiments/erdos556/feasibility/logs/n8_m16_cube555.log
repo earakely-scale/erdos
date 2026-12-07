@@ -1,0 +1,6 @@
+n=8 m=16 cubes=1 maxdeg=True cap=1000 seed=1 full=False lex=True
+  round 10: +3000 cycles, 30000 total, 99450 clauses, solve 0.7s
+  round 20: +3000 cycles, 59877 total, 189081 clauses, solve 14.5s
+  round 30: +3000 cycles, 89877 total, 279081 clauses, solve 195.3s
+{"profile": [5, 5, 5], "result": "TIMEOUT", "rounds": 35, "cycles": 101505, "clauses": 313965, "solve_s": 883.77, "wall_s": 899.36}
+{"n": 8, "m": 16, "verdict": "UNDECIDED", "SAT": 0, "UNSAT": 0, "TIMEOUT": 1, "total_s": 899.52}

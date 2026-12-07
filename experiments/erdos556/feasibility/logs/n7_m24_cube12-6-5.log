@@ -1,0 +1,9 @@
+n=7 m=24 cubes=1 maxdeg=True cap=1000 seed=1 full=False lex=True
+  round 10: +2025 cycles, 21934 total, 115244 clauses, solve 0.6s
+  round 20: +2159 cycles, 44722 total, 183608 clauses, solve 2.1s
+  round 30: +2299 cycles, 70313 total, 260381 clauses, solve 4.2s
+  round 40: +3000 cycles, 97635 total, 342347 clauses, solve 7.8s
+  round 50: +3000 cycles, 127635 total, 432347 clauses, solve 11.9s
+  round 60: +3000 cycles, 157635 total, 522347 clauses, solve 17.4s
+  round 70: +3000 cycles, 187635 total, 612347 clauses, solve 64.4s
+  round 80: +3000 cycles, 217635 total, 702347 clauses, solve 282.5s

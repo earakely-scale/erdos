@@ -1,0 +1,4 @@
+n=8 m=16: 53281800 cycle clauses appended to 9450 base clauses
+c total process time since initialization:      1039.78    seconds
+c maximum resident set size of process:        13202.38    MB
+n=8 m=16 cube=5,5,5 wall_s=1443
