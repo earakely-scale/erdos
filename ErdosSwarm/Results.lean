@@ -46,6 +46,7 @@ import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos252PrimeTuples
+import ErdosSwarm.Erdos252Schinzel
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos36Lower
@@ -371,6 +372,12 @@ of `(k!)^k` with every `n/j + 1` prime, the finite prefix stays near an integer 
 nonintegral Stirling constant `C(k)`. -/
 theorem erdos_252_variants_prime_tuples : type_of% @_root_.Erdos252.erdos_252.variants.prime_tuples :=
   ErdosSwarm.Erdos252.prime_tuples
+
+/-- Erdős #252 under Schinzel's hypothesis H, for every `k` (conditional on H). `k ≤ 2` is
+unconditional; H gives the linear prime tuples behind the cubic criterion (`k = 3`) and the
+`prime_tuples` export (`k ≥ 4`). -/
+theorem erdos_252_variants_schinzel : type_of% @_root_.Erdos252.erdos_252.variants.schinzel :=
+  ErdosSwarm.Erdos252.schinzel_of_prime_tuples_variant erdos_252_variants_prime_tuples
 
 theorem erdos_30_erdos_turan : type_of% @Erdos30.erdos_30.variants.erdos_turan := by
   refine ⟨2, ?_⟩
