@@ -104,6 +104,7 @@ import ErdosSwarm.Erdos5Lower
 import ErdosSwarm.Erdos5Normalization
 import ErdosSwarm.Erdos5Freq
 import ErdosSwarm.Erdos5Limit
+import ErdosSwarm.Erdos5Mean
 import ErdosSwarm.Erdos5Asym
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos627
