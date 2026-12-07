@@ -12,6 +12,7 @@ import ErdosSwarm.Erdos91ProfileSymm
 import ErdosSwarm.Erdos91FiveProfiles
 import ErdosSwarm.Erdos91Six
 import ErdosSwarm.Erdos91EightCert
+import ErdosSwarm.Erdos91NoFiveProfiles
 import ErdosSwarm.Erdos91Hexagon
 import ErdosSwarm.Erdos91Seven
 import ErdosSwarm.Erdos91EightNine
