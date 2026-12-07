@@ -450,6 +450,7 @@ import ErdosSwarm.Erdos944Glue
 import ErdosSwarm.Erdos944LargeKExport
 import ErdosSwarm.Erdos944Blocks
 import ErdosSwarm.Erdos944Uniform
+import ErdosSwarm.Erdos944SmallK
 import ErdosSwarm.Erdos944Count
 
 /-!
