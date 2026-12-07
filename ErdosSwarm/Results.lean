@@ -24,6 +24,7 @@ import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos1088
+import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
@@ -199,6 +200,12 @@ theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
 
 theorem erdos_1088_f_isLeast : type_of% @_root_.Erdos1088.f_isLeast :=
   ErdosSwarm.Erdos1088.f_isLeast
+
+/-- Erdős #1114, textbook (Rolle): if `f` has degree `N + 1` and vanishes at `a + d j` for
+`0 ≤ j ≤ N` (`d > 0`), then `f'` has exactly one zero in each `(a + d k, a + d (k + 1))` and no
+other zeros. -/
+theorem erdos_1114_variants_rolle : type_of% @_root_.Erdos1114.erdos_1114.variants.rolle :=
+  @ErdosSwarm.Erdos1114.rolle
 
 /-- Erdős #667: the growth exponent `c(p, q)` is monotone in `q` on `[1, C(p-1, 2) + 1]` (raising
 `q` strengthens local density, so `H(n; p, q)` can only grow). -/
