@@ -45,6 +45,7 @@ import ErdosSwarm.Erdos91Five
 import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos944
+import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944KGeFive
 import ErdosSwarm.Erdos944LargeKExport
 
@@ -311,6 +312,10 @@ solved variant of Erdős #556. -/
 theorem erdos_556_variants_odd_lower_bound : type_of% @Erdos556.erdos_556.variants.odd_lower_bound :=
   ErdosSwarm.Erdos556.odd_lower_bound
 
+/-- Kitamura's 48-vertex graph witnesses the four-chromatic case of Dirac's conjecture. -/
+theorem erdos_944_variants_dirac_conjecture_k_eq_four : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_eq_four :=
+  ErdosSwarm.Erdos944.dirac_four
+
 /-- Dirac's conjecture for `k = 5` (Brown 1992): a 5-chromatic graph in which every vertex is
 critical but no edge is critical. The witness is the circulant `C₁₇(1, 3, 4, 5)`; a solved variant
 of Erdős #944, not the open problem. -/
@@ -324,6 +329,14 @@ complement of `C_{4m+1}(±{1, 3, 5, 7, 8, 9, 11})` for prime `m = k - 1 ≥ 7`. 
 Erdős #944, not the open problem. -/
 theorem erdos_944_variants_dirac_conjecture_k_ge_five : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_ge_five :=
   @ErdosSwarm.Erdos944.dirac_conjecture_k_ge_five
+
+/-- Dirac's conjecture for every `k ≥ 4`. Deleting any vertex lowers the chromatic number of the
+witness graph, and deleting any single edge preserves it. -/
+theorem erdos_944_variants_dirac_conjecture : type_of% @Erdos944.erdos_944.variants.dirac_conjecture := by
+  intro k hk
+  rcases eq_or_lt_of_le hk with rfl | h
+  · exact erdos_944_variants_dirac_conjecture_k_eq_four
+  · exact erdos_944_variants_dirac_conjecture_k_ge_five k h
 
 /-- Large `k` for every `r` (Martinsson–Steiner): for each `r ≥ 1` and all sufficiently large `k`
 there is a `k`-chromatic graph in which every vertex is critical and every critical edge set has more
