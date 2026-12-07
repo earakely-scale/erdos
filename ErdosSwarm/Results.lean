@@ -61,6 +61,7 @@ import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944KGeFive
 import ErdosSwarm.Erdos944LargeKExport
+import ErdosSwarm.Erdos669PairBound
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
@@ -464,6 +465,14 @@ than `r` edges. Proved with the cyclic binary cubes at radices 4 and 6 glued at 
 `k ≥ 1 + (2 ^ (r+1) - 1) (3 ^ (r+1) - 1)`; a solved variant of Erdős #944, not the open problem. -/
 theorem erdos_944_variants_large_k_for_any_r : type_of% @Erdos944.erdos_944.variants.large_k_for_any_r :=
   @ErdosSwarm.Erdos944.LargeK.large_k_for_any_r
+
+/-- Every line with at least `k` points accounts for at least `k.choose 2` distinct pairs. -/
+theorem erdos_669_variants_upper_bound : type_of% @_root_.Erdos669.erdos_669.variants.upper_bound :=
+  ErdosSwarm.Erdos669.upper_bound
+
+/-- Any limit of the normalized maximum for a fixed `k ≥ 2` is at most `1 / (k * (k - 1))`. -/
+theorem erdos_669_variants_limit_le : type_of% @_root_.Erdos669.erdos_669.variants.limit_le :=
+  ErdosSwarm.Erdos669.limit_le
 
 /-- Tao's two-sided bound for Erdős #673: for `m ∣ n` with `m > 1`, `τ(n / m) / m ≤ G n ≤ τ(n)`.
 Textbook variant, not the open problem. -/
