@@ -42,6 +42,7 @@ import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos329Turan
 import ErdosSwarm.Erdos349Binary
+import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos5Telescope
 import ErdosSwarm.Statements.Erdos112
 import ErdosSwarm.Erdos252

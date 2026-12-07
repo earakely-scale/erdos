@@ -29,6 +29,7 @@ import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos329Turan
 import ErdosSwarm.Erdos349Binary
+import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
@@ -214,6 +215,35 @@ theorem erdos_329_variants_turan_1941 : type_of% @Erdos329.erdos_329.variants.tu
 
 theorem erdos_349_exists_finsetSum_two_pow : type_of% @Erdos349.exists_finsetSum_two_pow :=
   ErdosSwarm.Erdos349.exists_sum_two_pow
+
+/-- Erdős #349: the powers of two `⌊1 · 2^n⌋` are additively complete. -/
+theorem erdos_349_one_two_isGoodPair : type_of% @_root_.Erdos349.one_two_isGoodPair :=
+  ErdosSwarm.Erdos349.one_two_isGoodPair
+
+/-- Erdős #349: `⌊2^n / 2^k⌋` contains every power of two, so `(1 / 2^k, 2)` is good. -/
+theorem erdos_349_dyadic_two_isGoodPair : type_of% @_root_.Erdos349.dyadic_two_isGoodPair :=
+  ErdosSwarm.Erdos349.dyadic_two_isGoodPair
+
+/-- Erdős #349: for `0 < α ≤ 1` the terms are bounded, so the pair is not good. -/
+theorem erdos_349_alpha_le_one_not_isGoodPair : type_of% @_root_.Erdos349.alpha_le_one_not_isGoodPair :=
+  ErdosSwarm.Erdos349.alpha_le_one_not_isGoodPair
+
+/-- Erdős #349: for integers `t ≥ 2` and `α`, every subset sum is a multiple of `t`. -/
+theorem erdos_349_int_coeff_ge_two_not_isGoodPair : type_of% @_root_.Erdos349.int_coeff_ge_two_not_isGoodPair :=
+  ErdosSwarm.Erdos349.int_coeff_ge_two_not_isGoodPair
+
+/-- Erdős #349: the terms of `⌊(3/2) 2^n⌋` are `1` and multiples of `3`, so no subset sum is
+`2 mod 3`. -/
+theorem erdos_349_three_halves_two_not_isGoodPair : type_of% @_root_.Erdos349.three_halves_two_not_isGoodPair :=
+  ErdosSwarm.Erdos349.three_halves_two_not_isGoodPair
+
+/-- Erdős #349: for `α > 2` the gap between a term and the sum of the earlier terms is unbounded. -/
+theorem erdos_349_alpha_gt_two_not_isGoodPair : type_of% @_root_.Erdos349.alpha_gt_two_not_isGoodPair :=
+  ErdosSwarm.Erdos349.alpha_gt_two_not_isGoodPair
+
+/-- Erdős #349: for integers `t, α ≥ 1`, `(t, α)` is good exactly when it is `(1, 2)`. -/
+theorem erdos_349_integer_isGoodPair_iff : type_of% @_root_.Erdos349.integer_isGoodPair_iff :=
+  ErdosSwarm.Erdos349.integer_isGoodPair_iff
 
 /-- Sidon sets of size at least `√N / 2` in `{1, …, N}` (from the #30 bound `N ≤ 2h(h + 1)`). -/
 theorem erdos_44_sidon_set_lower_bound : type_of% @_root_.Erdos44.sidon_set_lower_bound :=
