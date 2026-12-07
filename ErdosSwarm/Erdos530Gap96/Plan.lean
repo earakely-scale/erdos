@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos530Gap96.Energy
 import ErdosSwarm.Erdos530Gap96.Fingerprint
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.InitialRow
+import ErdosSwarm.Erdos530Gap96.LeafDegree
 import ErdosSwarm.Erdos530Gap96.Refined
 import ErdosSwarm.Erdos530Gap96.RepBounds
 import ErdosSwarm.Erdos530Gap96.WidthError
@@ -61,13 +62,7 @@ set_option exponentiation.threshold 1024
 
 /- **B1**, **B2** and **B4** are proved in `Refined.lean`. -/
 
-open scoped Classical in
-/-- **B3.** Terminal degrees are at most the level (`edge_degree_of_query_eq_none` on the state
-of `follow_terminal_bounds`; the census `leaf_census` exports only the total). -/
-theorem leaf_degree96 (C I : Finset ℕ) :
-    let s := (follow C level96 I).1
-    ∀ v ∈ s.live, (s.live.filter (s.leaf.graph.Adj v)).card ≤ level96 := by
-  sorry
+/- **B3** (`leaf_degree96`) is proved in `LeafDegree.lean`. -/
 
 /- ## Stage W: the terminal width `|U| − α < (25/2)λm` (§§2–4 at the finite parameters) -/
 
