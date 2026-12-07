@@ -46,6 +46,7 @@ import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos667Ramsey
 import ErdosSwarm.Erdos667RamseyThreshold
 import ErdosSwarm.Erdos1070
+import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy

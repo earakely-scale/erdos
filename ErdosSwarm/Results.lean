@@ -30,6 +30,7 @@ import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
+import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
@@ -253,6 +254,11 @@ theorem erdos_670_variants_dim_one : type_of% @_root_.Erdos670.erdos_670.variant
 
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
+
+/-- Erdős #508, Isbell's bound: the plane is 7-colourable, `χ(ℝ²) ≤ 7` (explicit brick colouring
+with squares of side `7/10`, row `j` shifted by `2.45·j` squares, colour = column mod 7). -/
+theorem erdos_508_hadwiger_nelson_at_most_seven : type_of% @_root_.Erdos508.HadwigerNelsonAtMostSeven :=
+  ErdosSwarm.Erdos508.hadwigerNelson_le_seven
 
 /-- Erdős #704, the trivial cube colouring: the unit distance graph on `ℝⁿ` is
 `(2 + √n)ⁿ`-colourable, so `χ(G_n)` is finite for every `n`. -/
