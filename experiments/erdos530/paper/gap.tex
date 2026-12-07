@@ -27,30 +27,27 @@
 \begin{document}
 \title[A visible gap for guaranteed Sidon subsets]{A visible gap below $\sqrt N$ for guaranteed Sidon subsets}
 \author{Edgar Arakelyan}
-\date{6 December 2026, version 6}
+\date{7 December 2026, version 7}
 \subjclass[2020]{Primary 11B13, Secondary 05D40}
 \thanks{This manuscript was written and checked by AI agents of the erdos swarm (OpenAgentSwarm).
 No human has refereed it.}
 
 \begin{abstract}
-For every \(N\ge2^{512}\) there is an \(N\)-element subset of
-\(\{1,\ldots,2N\}\) in which every Sidon subset has fewer than
-\(0.986629\sqrt N\) elements. For \(N\ge2^{196}\) we obtain the bound
-\((102/103)\sqrt N\). Writing \(\ell(N)\) for the largest Sidon subset
-size guaranteed in every \(N\)-point real set, we also prove
-\(\limsup_{N\to\infty}\ell(N)/\sqrt N<0.98662345\).
-We refine the covering and random deletion argument of Phal and Gemini.
-At the two occurrences of a repeated unsigned distance, we couple
-the rounding shifts so that both see the same grid distance. An
-allocation on the overlap of the two grids then charges that
-distance exactly once. For \(R=32,100\) and \(\sqrt M\ge2^{240}\),
-this covers all Sidon subsets of \(\{1,\ldots,M\}\) of size at least
-\((1-1/R)\sqrt M\) by sets of size at most \((1+5.998/R)\sqrt M\).
-A second refinement bounds the number of vertices outside a large
-independent set. Exact finite certificates supply the numerical inputs
-to the paper proofs of the finite and limiting estimates.
-Lean~4 verifies \(\ell(N)<(74/75)\sqrt N\) for every \(N\ge2^{512}\)
-and \(\limsup_{N\to\infty}\ell(N)/\sqrt N\le74/75\).
+For every integer \(N\ge2^{342}\) we construct, by random deletion,
+an \(N\)-point subset of \(\{1,\ldots,2N\}\) whose largest Sidon
+subset has fewer than \((24/25)\sqrt N\) points. If \(\ell(N)\)
+denotes the size guaranteed in every \(N\)-point real set, then
+\(\limsup_{N\to\infty}\ell(N)/\sqrt N\le\sqrt{23/25}<0.95916631\).
+We refine the interval covering of Phal and Gemini into graphs.
+For an independent set of maximum size \(x\sqrt M\) in a terminal
+graph and \(t\sqrt M\) other vertices, a count of repeated differences
+and an exact two-tent certificate give \(x+(2/25)t\le1\) in the limit
+when \(x\ge23/25\). This inequality controls the surviving independence
+number at retention probability near \(23/25\). Two finite refinements
+give the explicit threshold. The new bounds have paper proofs with
+integer and rational certificates. Lean~4 verifies
+\(\ell(N)<(74/75)\sqrt N\) for \(N\ge2^{512}\) and the corresponding
+limiting upper bound \(74/75\).
 \end{abstract}
 \maketitle
 
@@ -69,50 +66,38 @@ integer witnesses with \(\sid(A)<(1-2^{-1050004})\sqrt N\) for every
 \(N\ge2^{29400300}\) \cite[Theorem~1.1 and Corollary~1.2]{PG}.
 
 \begin{maintheorem}\label{thm:main}
-For every integer \(N\ge2^{512}\) there exists a set
-\(A\subseteq\{1,\ldots,2N\}\) of size \(N\) such that
+For every integer \(N\ge2^{342}\) there is a set
+\(A\subseteq\{1,\ldots,2N\}\) of size \(N\) with
 \[
-                      \sid(A)<0.986629\sqrt N<\frac{74}{75}\sqrt N .
+              \sid(A)<\frac{24}{25}\sqrt N .
 \]
-In particular \(\ell(N)<0.986629\sqrt N\).
-\end{maintheorem}
-
-\begin{corollary}\label{cor:thresholds}
-An \(N\)-point set \(A\subseteq[2N]\) with
-\(\sid(A)<\gamma\sqrt N\) exists for \(\gamma=77/78\) when
-\(N\ge2^{512}\), for \(\gamma=102/103\) when \(N\ge2^{196}\),
-and for \(\gamma=117/118\) when \(N\ge2^{164}\).
-\end{corollary}
-
-\begin{corollary}\label{cor:limit}
-Let \(q_*\) be the root in \((0,1)\) of
-\(575712q^2-3609715q+2945000=0\). Then
+In particular \(\ell(N)<(24/25)\sqrt N\) throughout this range.
+Moreover,
 \[
        \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}
-        \le\frac{31}{32\sqrt{q_*}}<0.98662345 .
+          \le\sqrt{\frac{23}{25}}<0.95916631 .
 \]
-\end{corollary}
+\end{maintheorem}
 
-Phal and Gemini cover large Sidon sets in an interval by one-point
-extensions of small subsets and then delete points independently
+Phal and Gemini cover large Sidon sets by one-point extensions of
+small seeds and delete points independently
 \cite[Lemmas~3.1--3.2, Proposition~3.3 and Lemma~4.4]{PG}.
-We refine each extension using queries about membership in the target
-set. For a Sidon seed \(S\) we test a pool of outside vertices.
-After setting aside the exceptional vertices and incidences counted in
-Lemma~\ref{lem:partners}, each remaining unsigned distance occurs at
-most twice. At a given outside vertex one translation or reflection
-determines all its surviving partners. Section~\ref{sec:seven} allocates
-the weight of a repeated distance using the two endpoint positions.
-Section~\ref{sec:coupled} couples the grid shifts for the isometry and
-its inverse so the allocation can also depend on the rounded distance
-and the overlap of the two intervals. Section~\ref{sec:deficit} bounds the order of the next
-graph in terms of its independence number. Section~\ref{sec:mainbound}
-combines the two bounds under deletion and proves Corollary~\ref{cor:limit}.
-Section~\ref{sec:shorthost} counts the records in three successive
-refinements. The resulting count proves Theorem~\ref{thm:main} in
-\S\ref{sec:finite-coupled} and the earlier bounds of
-Corollary~\ref{cor:thresholds} in \S\S\ref{sec:shortcount}--\ref{sec:finite77}.
-Section~\ref{sec:formal} lists the bounds on \(\ell(N)\) verified in Lean.
+Here the outer cover contains every Sidon subset of \([M]\) of size
+at least \((23/25)\sqrt M\). Its logarithmic size is \(o(\sqrt M)\).
+Membership queries refine each container to a short record and a
+graph in which the unrecorded points of the target are independent.
+The deletion estimate depends on the size of a largest independent
+set and the number of vertices outside it. We bound the
+latter by comparing distances to that set with its internal
+differences. After discarding the incidences counted in
+Lemma~\ref{lem:sharp-pack}, the remaining distances avoid the internal
+differences and each occurs at most twice. Two tent functions give the resulting
+width bound uniformly up to both ends of the interval
+(\S\ref{sec:sharper}). Combining it with the graph mean yields the
+limiting coefficient. The finite proof in \S\ref{sec:sharp-finite}
+controls both the records and the tail probability at the same
+retention \(23/25\). Appendix~\ref{app:previous} collects the earlier
+deletion bounds. Section~\ref{sec:formal} gives the Lean statements.
 
 On the lower side, Bailleul and Riblet proved
 \(\liminf_N\ell(N)/\sqrt N\ge1/(3\sqrt3)\) \cite[Theorem~2.1]{BR}.
@@ -133,29 +118,7 @@ configurations are three-term arithmetic progressions. We count them by
 their midpoints after bounding the four-point conflicts.
 
 Throughout, \([M]=\{1,\ldots,M\}\), \(m=\sqrt M\), logarithms without a
-subscript are natural, and \(x_+=\max(x,0)\). Terminating decimals in
-the estimates denote exact rationals. The following earlier
-cover supplies two of our initial families.
-
-\begin{proposition}[One-step extensions at two fixed deficits]\label{prop:cutcover}
-Let \((R,K)=(100,37.5)\) or \((135,35.9)\). Put \(\tau=1/R\)
-and assume \(m\ge10^{14}\tau^{-2}\). Set
-\[
- p=\left(\frac{3240000\log M}{\tau m}\right)^{1/3},
- \qquad C_1(T)=\{x\in[M]:T\cup\{x\}\text{ is Sidon}\}.
-\]
-There is a family \(\cC\) of at most \(M^{\lfloor 2pm\rfloor+1}\) sets
-\(C_1(T)\), each of size at most \((1+K\tau)m\). For every Sidon
-\(I\subseteq[M]\) of size at least \((1-\tau)m\), some member
-satisfies \(T\subseteq I\subseteq C_1(T)\).
-\end{proposition}
-
-Appendix~\ref{app:cut} proves the proposition. For \(\tau=1/32\)
-and \(m\ge10^{14}\tau^{-2}\), the signed-window estimate with \(s=62\)
-gives the same fingerprint count and width
-\((1+124/32)m<5m\), as proved in Appendix~\ref{app:signedrows} \cite[fixed \(R=32\) row]{LD}.
-Appendix~\ref{app:cover} gives the uniform coefficient \(96\) for
-\(0<\tau\le1/100\).
+subscript are natural, and \(x_+=\max(x,0)\). Terminating decimals in the estimates denote exact rationals.
 
 \section{Refining a container into graphs}\label{sec:refinement}
 
@@ -279,6 +242,393 @@ Now \(w/M=m^{-1/8}\). Bounding the geometric mean of
 the claim. This is the Erd\H{o}s--Tur\'an interval argument with an
 allowance for repeated differences \cite{ET}, \cite[Lemma~3.2]{PG}.
 \end{proof}
+
+\section{Deletion in one container}
+
+\begin{lemma}[Erd\H{o}s--Gallai]\label{lem:witness}
+If \(G\) is a finite graph of vertex-cover number \(t\), some induced
+subgraph \(G[W]\) has the same cover number and \(|W|\le2t\).
+\end{lemma}
+
+For \(t>0\) this is Theorem~3.5 of Erd\H{o}s and Gallai with \(p=t-1\)
+\cite{EG}.
+We give the crown exchange proof to keep track of the vertices that will
+be exposed to deletion. Crown reductions and the related
+Nemhauser--Trotter reduction are standard in vertex-cover algorithms
+\cite{crown,NT}.
+
+\begin{proof}
+When the graph has more than \(2t\) vertices, a maximum independent set
+\(J\) has more vertices than its complement. Choose a minimal
+\(A\subseteq J\) with \(|B|<|A|\), where \(B\) is its neighborhood.
+The choice exists since \(J\) qualifies. For \(a\in A\), each subset
+of \(A\setminus\{a\}\) has at least its size in neighbors by minimality.
+Hall's theorem gives a matching into \(B\) saturating
+\(A\setminus\{a\}\). Indeed, an unmatched left vertex in a maximum
+matching would have an alternating reachable left set with fewer
+neighbors than vertices. Thus \(|B|=|A|-1\). Every cover of \(G-a\)
+spends at least \(|B|\) vertices on \((A\setminus\{a\})\cup B\).
+Replace those vertices by \(B\). This covers \(G\), since \(A\) is
+independent and all its neighbors lie in \(B\). Deleting \(a\) preserves
+the cover number. Repeating ends with the required induced graph.
+\end{proof}
+
+\begin{proposition}[Deletion bound]\label{prop:deletion}
+Delete each point of \([M]\) independently with probability
+\(0<\delta<1/2\), writing \(D\) for the deleted set. For \(C,n,m\)
+as in Lemma~\ref{lem:graphs} put \(X_C=\sid(C\setminus D)\) and
+\(e_m=52m^{-1/8}+64m^{-1/4}\). Set
+\(b_C=(1-2\delta)m+\delta n+e_m m\). Then
+\[
+ \Prob\{X_C\ge b_C+sm\}\le \exp(P_m-s^2m)\quad(s>0),
+ \qquad \E X_C\le b_C+\sqrt{mP_m}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix one pair \((F,G)\), write \(\alpha=|U|-t\) for its independence
+number, and choose \(W\) by Lemma~\ref{lem:witness} before deletion.
+A cover of \(G[U\setminus D]\), restricted to \(W\) and augmented by
+\(W\cap D\), covers \(G[W]\). The surviving graph therefore has
+independence number at most \(\alpha-|D\cap(U\setminus W)|\). Each
+surviving Sidon set follows some pair by Lemma~\ref{lem:graphs}, giving
+\[
+ X_C\le\max_{(F,G)}Y_{F,G},\qquad
+ Y_{F,G}=|F|+\alpha-|D\cap(U\setminus W)|.
+\]
+Since \(|W|\le2(|U|-\alpha)\), the expectation of this last variable
+is at most \(|F|+(1-2\delta)\alpha+\delta|U|\), hence at most
+\((1-2\delta)m+\delta n+e_m m\) by Lemma~\ref{lem:interval}.
+
+For a centered Bernoulli variable of either sign the log moment
+generating function vanishes at zero with zero slope. Its second
+derivative is a tilted Bernoulli variance, at most \(1/4\).
+Integration and independence give
+\(\E\exp(\lambda(Y_{F,G}-\E Y_{F,G}))\le
+\exp(n\lambda^2/8)\). This is Hoeffding's bound
+\cite[Theorem~2 and \S4]{Hoeffding}.
+With \(n\le2m\), exponential Markov at \(\lambda=2s\) gives a tail
+of at most \(\exp(-s^2m)\) for an excess of \(sm\). Summing over
+the pairs proves the probability bound. For the expectation,
+\(\exp(\lambda(X_C-b_C))\le\sum_{F,G}\exp(\lambda(Y_{F,G}-b_C))\).
+Jensen's inequality therefore gives
+\(\E X_C\le b_C+P_m/\lambda+m\lambda/4\) for \(\lambda>0\).
+Take \(\lambda=2\sqrt{P_m/m}\).
+\end{proof}
+
+\begin{lemma}[Independence after deletion]\label{lem:moment}
+Let \(G\) have \(n\) vertices and independence number \(\alpha\).
+Retain its vertices independently with probability \(q=1-\delta\in(0,1)\),
+obtaining \(G_q\). For \(y>1\), put \(A_y=\delta+qy\) and
+\(B_y=\delta^2+(1-\delta^2)y\). Then
+\[
+ \E y^{\alpha(G_q)}
+ \le (A_y^2/B_y)^\alpha(B_y/A_y)^n,\qquad
+ \E\alpha(G_q)\le q^2\alpha+q\delta n .
+\]
+\end{lemma}
+\begin{proof}
+Write \(\tau(H)\) for the minimum vertex-cover size of a graph \(H\),
+and \(F(p,s)=\E s^{\tau(G_p)}\) for \(0<p,s\le1\).
+Removing one vertex reduces \(\tau(H)\) by at most one, since that
+vertex together with a cover of the remaining graph covers \(H\).
+Any vertex that reduces it belongs to the witness in Lemma~\ref{lem:witness}.
+There are therefore at most \(2\tau(H)\) such vertices.
+Differentiate the finite product expectation in the individual
+retention probabilities and set them all equal to \(p\). With \(H=G_p\)
+this gives
+\[
+ p\,\partial_p F
+ =\E\sum_{v\in H}\bigl(s^{\tau(H)}-s^{\tau(H-v)}\bigr)
+ \ge -2(1-s)\partial_s F .
+\]
+Indeed, a vertex that reduces the cover number contributes
+\(-(1-s)s^{\tau(H)-1}\), and all other terms vanish. Along
+\(s(t)=1-(1-s)p^2/t^2\), \(p\le t\le1\), one has
+\(t s'(t)=2(1-s(t))\). Integrating yields
+\(F(p,s)\le[1-(1-s)p^2]^{\tau(G)}\).
+Multiplying each retention outcome by \(y^{|G_q|}\) changes its
+normalizing constant to \(A_y^n\) and its retention probability to
+\(p=qy/A_y\). Substitute \(s=1/y\) and use
+\(\alpha(H)=|H|-\tau(H)\) and \(A_y^2-(1-1/y)(qy)^2=B_y\).
+Both sides of the moment inequality equal one at \(y=1\).
+Their right derivatives give the asserted mean bound. Isolated
+vertices and disjoint edges attain equality in both estimates.
+\end{proof}
+
+We will also use two elementary probability estimates. If \(n\le am\),
+exposing one retention bit changes the conditional expectation of
+\(\alpha(G_q)\) by \(h(B-q)\), where \(B\) is Bernoulli of mean \(q\)
+and \(0\le h\le1\). The bound on \(h\) follows by coupling the
+remaining bits, since one vertex can raise independence by at most one.
+For \(0\le t\le1\) the conditional exponential moment of this
+increment is at most \(\exp(t^2\delta)\), by \(e^v\le1+v+v^2\) on
+\([-1,1]\) and \(q(1-q)\le\delta\). Multiply the conditional bounds
+and take \(t=z/(2a\delta)\). For \(0<z\le2a\delta\) this gives
+\begin{equation}\label{eq:tail}
+ \Prob\{\alpha(G_q)\ge\E\alpha(G_q)+zm\}
+                      \le \exp[-z^2m/(4a\delta)] .
+\end{equation}
+For an exact-size host take \(M=\lfloor N/q\rfloor\) and let
+\(\Omega\subseteq[M]\) be the retained points. Since
+\(N<q(M+1)<N+1\), the ratio of consecutive binomial masses shows
+that \(N\) is a mode. In particular
+\begin{equation}\label{eq:mode}
+                      \Prob\{|\Omega|=N\}\ge 1/(M+1).
+\end{equation}
+
+\input{sharper}
+
+\section{Lower bounds and the remaining range}\label{sec:lower}
+
+Write \(c_0=2/(3\sqrt3)\). Bailleul and Riblet used compression and a
+Singer covering to prove the universal coefficient \(1/(3\sqrt3)\)
+\cite[Theorem~2.1]{BR}. The July 2026 note by PatoLocos reports \(c_0\)
+via carry-aware compression and describes a Lean check of its finite
+core and constant optimization \cite{Pato}. The earliest full
+asymptotic proof we could inspect is the \texttt{sidon-palomar}
+report dated 3 October 2026. It gives the coefficient \(c_0\) for
+integer sets and uniformly in real dimension, hence
+\(\liminf_N\ell(N)/\sqrt N\ge c_0\) \cite[Theorem~1.1]{SP}.
+Park's independent proof dated
+25 November 2026 gives \(c_0\) for real sets using a cyclic Sidon set
+of size \(q-1\) in a group of order \(q(q-1)\)
+\cite[Theorems~1 and 3]{Park}.
+
+For an \(N\)-point real set \(A\), let
+\(E(A)=|\{(a,b,c,d)\in A^4:a+b=c+d\}|\) be its ordered additive energy.
+The integer estimates apply to \(A\). In a basis of its rational span,
+choose a rational linear functional preserving the strict comparisons
+among the points, pair sums and differences of \(A\), then clear
+denominators. Such a choice exists by approximating the real coordinate
+functional on this finite list. The integer model preserves pair-sum
+equalities in both directions, hence \(E(A)\) and \(\sid(A)\)
+\cite[\S2]{BR}, \cite[distinct-differences proof, Theorem~2]{Lower}.
+For each fixed \(C>0\), uniformly over \(E(A)\le CN^{5/2}\), we have
+\[
+ \frac{\sid(A)}{\sqrt N}\ \ge\
+ \max\left\{\frac34(2/C)^{1/3},\
+              c_0+\frac1{9\sqrt3+6C}\right\}-o_C(1).
+\]
+The first term is the alteration bound of \cite[Proposition~10.5]{SP}.
+Proposition~9.1 of the same report permits a second point in one
+selected fiber for each distinct positive gap in a fixed compression.
+The second term above comes from averaging this gain over compressions.
+For \(r_A(d)=|\{(a,b)\in A^2:a-b=d\}|\), the identity
+\(E(A)=N^2+2\sum_{d>0}r_A(d)^2\) controls the gap multiplicities.
+At \(C=14\) the second term exceeds \(0.39494\)
+\cite[Theorems~1--2 of the distinct-differences proof]{Lower}.
+
+At the other end, if \(E(A)\ge\eta N^3\) for a fixed \(\eta>0\),
+triangle removal on popular sums and differences gives at least
+\(\rho(\eta)N^2\) increasing three-term progressions for all sufficiently
+large \(N\), with \(\rho(\eta)>0\)
+\cite[small-doubling proof, Theorem~3]{Lower}.
+The progression-sensitive compression of \cite[Theorem~5.3]{SP} then
+gives a positive gain over \(c_0\) depending on \(\eta\).
+Cauchy--Schwarz gives \(E(A)|A+A|\ge N^4\), so this includes
+\(|A+A|\le KN\) for fixed \(K\). In Freiman's range \(|A+A|\le3N-4\),
+the short integer model and a cyclic Sidon translate give
+\(\sid(A)\ge(1/\sqrt2-o(1))\sqrt N\)
+\cite[small-doubling proof, Proposition~\(4'\)]{Lower}.
+
+These restricted gains are paper proofs with independent finite checks.
+If \(\sid(A_N)/\sqrt N\to c_0\) for a sequence of \(N\)-point sets,
+the low-energy bound rules out every subsequence with bounded
+\(E(A_N)/N^{5/2}\), and the high-energy bound rules out every
+subsequence on which \(E(A_N)/N^3\) stays bounded away from zero.
+Thus \(E(A_N)/N^{5/2}\to\infty\) and \(E(A_N)/N^3\to0\).
+A uniform positive gain in this intermediate range remains open.
+
+\section{Lean formalization}\label{sec:formal}
+In the repository, \path{Erdos530FC.ell} uses verbatim copies of
+the real-set definitions from Formal Conjectures PR~\#8984
+\cite[Lemma~5.1 and \S6]{PG}. It is
+the largest \(k\le N\) for which every \(N\)-point real set contains
+a Sidon subset of size exactly \(k\). This agrees with the minimum
+in \S1 because every subset of a Sidon set is Sidon.
+At erdos commit
+\href{https://github.com/earakely-scale/erdos/tree/851f984ebce031e4e7000bf1fd4f642e26c7846c}{\texttt{851f984}},
+\verb|import ErdosSwarm| gives the unconditional bound
+\(\ell(N)<\gamma\sqrt N\) for every natural \(N\) in each indicated range.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(\gamma\)&Range&Theorem in the namespace \path{ErdosSwarm}\\
+\midrule
+\(74/75\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L32}{\nolinkurl{Erdos530Gap75.visible_gap_75}}\\
+\(77/78\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap78/Main78.lean#L58}{\nolinkurl{Erdos530Gap78.visible_gap_78}}\\
+\(88/89\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap78/Main89.lean#L46}{\nolinkurl{Erdos530Gap78.visible_gap_89}}\\
+\(102/103\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap103/Main.lean#L32}{\nolinkurl{Erdos530Gap103.visible_gap_103}}\\
+\(427/428\)&\(N\ge2^{362}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap428/Main.lean#L30}{\nolinkurl{Erdos530Gap428.visible_gap_428}}\\
+\(1199/1200\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap/Main.lean#L24}{\nolinkurl{Erdos530Gap.visible_gap}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each declaration depends only on \path{propext},
+\path{Classical.choice} and \path{Quot.sound}.
+
+The \(74/75\) proof starts from
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L25}{\nolinkurl{cover75At512}},
+the fixed-level cover in \S\ref{sec:finite-coupled}.
+It applies the graph moment of Lemma~\ref{lem:moment} to each refined
+pair. The numerical estimate
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Parameters512.lean#L146}{\nolinkurl{pair_tail_75_512}}
+allows a union bound over these pairs. Taking the limsup gives
+\[
+                \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}\le\frac{74}{75}.
+\]
+The proof of
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Limsup.lean#L34}{\nolinkurl{Erdos530Limsup.limsup_ell_div_sqrt_le_74_75}}
+uses the earlier \(74/75\) bound for \(N\ge2^{720}\),
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main75.lean#L31}{\nolinkurl{visible_gap_75_720}}.
+
+For \(77/78\), Lean formalizes the \(K=7\) cover of Theorem~\ref{thm:seven}
+at \(R=32\) and checks its grid test in the kernel from a box-witness
+certificate. At \(2^{720}\) the Lean proof uses the graph exponential
+moment of Lemma~\ref{lem:moment}. Appendix~\ref{app:splitrows}
+obtains the same bound with the martingale estimate \eqref{eq:tail}.
+The \(88/89\) theorem applies the earlier deletion argument to the same cover.
+
+The \(102/103\) proof
+formalizes the \(R=32\) case of the unsigned-distance cover in
+Theorem~\ref{thm:unsigned} and the \(2^{720}\) deletion argument in
+Appendix~\ref{app:older103}. The library also formalizes the sharp
+interval estimate \eqref{eq:sharp-interval} as
+\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59}{\nolinkurl{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}}.
+The first table entry also implies \(\ell(N)<(77/78)\sqrt N\) for
+\(N\ge2^{512}\). The two bounds in Theorem~\ref{thm:main} have paper
+proofs. Appendix~\ref{app:checks} gives the integer checks for the
+two-tent inequality and the rational checks for the finite threshold.
+The six Lean declarations above have the indicated earlier coefficients.
+
+\appendix
+\section{Earlier finite and limiting estimates}\label{app:previous}
+
+The preceding versions used a target of \(31\sqrt M/32\). We give
+their statements here to identify the inputs to the Lean results and
+to record the smaller thresholds available for some coefficients.
+
+\begin{proposition}\label{prop:v6}
+For every integer \(N\ge2^{512}\) there exists a set
+\(A\subseteq\{1,\ldots,2N\}\) of size \(N\) such that
+\[
+                      \sid(A)<0.986629\sqrt N<\frac{74}{75}\sqrt N .
+\]
+In particular \(\ell(N)<0.986629\sqrt N\).
+\end{proposition}
+
+\begin{corollary}\label{cor:thresholds}
+An \(N\)-point set \(A\subseteq[2N]\) with
+\(\sid(A)<\gamma\sqrt N\) exists for \(\gamma=77/78\) when
+\(N\ge2^{512}\), for \(\gamma=102/103\) when \(N\ge2^{196}\),
+and for \(\gamma=117/118\) when \(N\ge2^{164}\).
+\end{corollary}
+
+\begin{corollary}\label{cor:limit}
+Let \(q_*\) be the root in \((0,1)\) of
+\(575712q^2-3609715q+2945000=0\). Then
+\[
+       \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}
+        \le\frac{31}{32\sqrt{q_*}}<0.98662345 .
+\]
+\end{corollary}
+
+Proposition~\ref{prop:v6} uses the three passes in
+\S\ref{sec:finite-coupled}. Corollary~\ref{cor:limit} follows from
+the two mean bounds in \S\ref{sec:mainbound}.
+
+\paragraph{The improved allocation at the same deficit.}
+The distinct-partner count in the coupled grid gives
+\(\sid(A)<0.986539\sqrt N\) for some \(N\)-set in \([2N]\) whenever
+\(N\ge2^{512}\), and a limiting upper coefficient below \(0.98653263\)
+\cite[Theorem~2]{Floor}. Here are the substitutions in the archived
+proofs. At \(R=32\), use \(s'=6971/1024\) for the coefficient in the
+allocation test. Distinct doubled incidences at an outsider use
+distinct partner outsiders, so at most \(b-1\) are doubled among
+\(b\) outsiders. For share \(H_{ij}\) of weight \(w\), a cap \(c_i\)
+raises its paid weight to \(\min(w,wH_{ij}+c_i)\). A singleton
+can spend all of \(w\), and the extra charge over a pair of partners
+is paid by the caps at its endpoints. At
+\(b=\lceil s'm/R\rceil\), the normalized cap correction is at most
+\(2(s')^2c_i+2(R/m)s'c_i\). The certificate with \(0\le c_i\le0.03\)
+has margin \(10^{-5}\), exceeding the rounding and incidence errors
+in the final pass \cite[\S\S4--5]{Floor}.
+
+Put \(\kappa=31/32\), \(q=(\kappa/0.986539)^2\), \(\beta=0.26\),
+\(h=1000\), and \(\xi=2^{-74}\). The width in \S\ref{sec:finite-coupled}
+becomes \(\kappa+s'/32+2(\beta h/(h^2-2\beta))^2+2\xi<1.181489\).
+At tilt \(10003/10000\) both corner rates exceed \(1.5427\cdot10^{-9}\)
+and the normalized log count is below \(1.4012\cdot10^{-9}\).
+The exact-size argument applies for \(N\ge\lceil q2^{512}\rceil\).
+For the limit use \(\omega=(s'-1)/32\) in the crossover equation
+\((1+\omega)q-(96/95)\omega q^2=31/32\) of \S\ref{sec:mainbound}.
+The root is in \((0.96427416538,0.96427416540)\), giving a
+coefficient in \((0.98653261,0.98653263)\).
+
+\paragraph{The first finite estimate at deficit \(2/25\).}
+A single refinement gave \(24/25\) for \(N\ge2^{1024}\)
+\cite[\S5]{Sharper}. Its retention is \(q=(23/24)^2\), so
+\((23/25)/\sqrt q=24/25\). At \(m_0=2^{512}\) the level is \(2^{46}\)
+and the heavy-map threshold is \(2^{434}\). The error in
+\eqref{eq:sharp-budget} is below \(0.0004\) at mesh lengths
+\(25/2\le R\le1000\). Including the record leaves a normalized
+mean gap above \(0.00013\). For deviation \(z=10^{-4}\) the
+normalized log count, including exact size, is below
+\(6\cdot10^{-9}<z^2/(8(1-q))\). The two refinements in
+\S\ref{sec:sharp-finite} prove the shorter threshold in Theorem~\ref{thm:main}.
+
+\paragraph{When deletion improves the graph mean strictly.}
+There is also a correction to Lemma~\ref{lem:moment} at fixed graph
+parameters \cite[Lemma~2]{Sharper}. Let \(T\) be the cover number,
+\(p\) the maximum number of disjoint three-vertex paths (triangles
+are allowed), and \(0<q=1-\delta<1\). For \(T>0\),
+\[
+             \mathbb E\tau(G_q)\ge q^2T+\frac{q^2\delta^4p^2}{16T}.
+\]
+Indeed, let \(\nu\) be the maximum matching size, \(k=T-\nu\).
+In a vertex-minimal induced witness for \(T\), a maximum independent
+set admits a matching into its complement, since a deficient subset would
+allow the cover-preserving deletion in the proof of Lemma~\ref{lem:witness}.
+The witness has at most \(T+\nu=2T-k\) vertices. Thin first at
+retention \(1-r\), \(0\le r\le\delta\). Restoring the deleted witness
+vertices bounds the expected surviving cover number below by
+\(T-r(2T-k)\). Thin a second time at retention \(q/(1-r)\).
+Lemma~\ref{lem:moment} gives excess over \(q^2T\) of at least
+\(q^2(rk-r^2T)/(1-r)^2\). Taking \(r=\min(\delta,k/(2T))\)
+makes this at least \(q^2rk/2\).
+
+Alternatively, choose in each packed path an edge outside a fixed
+maximum matching. It survives with both endpoints clear of surviving
+matched edges with probability at least \(q^2\delta^2\) by deleting
+their at most two partners. Successful edges extend the
+surviving matching. This gives excess at least \(q^2(\delta^2p-k)\).
+If \(k<\delta^2p/2\), use the latter estimate and \(p\le T\).
+Otherwise \(r\ge\delta^2p/(4T)\) and the first estimate gives the
+stated correction. At \(T=0\) the cover number is always zero, and
+a matching with isolated vertices gives exactly \(q^2T\).
+
+\paragraph{Earlier outer covers.}
+
+\begin{proposition}[One-step extensions at two fixed deficits]\label{prop:cutcover}
+Let \((R,K)=(100,37.5)\) or \((135,35.9)\). Put \(\tau=1/R\)
+and assume \(m\ge10^{14}\tau^{-2}\). Set
+\[
+ p=\left(\frac{3240000\log M}{\tau m}\right)^{1/3},
+ \qquad C_1(T)=\{x\in[M]:T\cup\{x\}\text{ is Sidon}\}.
+\]
+There is a family \(\cC\) of at most \(M^{\lfloor 2pm\rfloor+1}\) sets
+\(C_1(T)\), each of size at most \((1+K\tau)m\). For every Sidon
+\(I\subseteq[M]\) of size at least \((1-\tau)m\), some member
+satisfies \(T\subseteq I\subseteq C_1(T)\).
+\end{proposition}
+
+Appendix~\ref{app:cut} proves the proposition. For \(\tau=1/32\)
+and \(m\ge10^{14}\tau^{-2}\), the signed-window estimate with \(s=62\)
+gives the same fingerprint count and width
+\((1+124/32)m<5m\), as proved in Appendix~\ref{app:signedrows} \cite[fixed \(R=32\) row]{LD}.
+Appendix~\ref{app:cover} gives the uniform coefficient \(96\) for
+\(0<\tau\le1/100\).
 
 \section{An unsigned-distance cover with coefficient 35/4}\label{sec:unsigned}
 
@@ -863,140 +1213,6 @@ Since \(|F|+|S|=\lceil(1-1/R)m\rceil\) and
 the asserted size covers every target within the count \(B_m\).
 \end{proof}
 
-\section{Deletion in one container}
-
-\begin{lemma}[Erd\H{o}s--Gallai]\label{lem:witness}
-If \(G\) is a finite graph of vertex-cover number \(t\), some induced
-subgraph \(G[W]\) has the same cover number and \(|W|\le2t\).
-\end{lemma}
-
-For \(t>0\) this is Theorem~3.5 of Erd\H{o}s and Gallai with \(p=t-1\)
-\cite{EG}.
-We give the crown exchange proof to keep track of the vertices that will
-be exposed to deletion. Crown reductions and the related
-Nemhauser--Trotter reduction are standard in vertex-cover algorithms
-\cite{crown,NT}.
-
-\begin{proof}
-When the graph has more than \(2t\) vertices, a maximum independent set
-\(J\) has more vertices than its complement. Choose a minimal
-\(A\subseteq J\) with \(|B|<|A|\), where \(B\) is its neighborhood.
-The choice exists since \(J\) qualifies. For \(a\in A\), each subset
-of \(A\setminus\{a\}\) has at least its size in neighbors by minimality.
-Hall's theorem gives a matching into \(B\) saturating
-\(A\setminus\{a\}\). Indeed, an unmatched left vertex in a maximum
-matching would have an alternating reachable left set with fewer
-neighbors than vertices. Thus \(|B|=|A|-1\). Every cover of \(G-a\)
-spends at least \(|B|\) vertices on \((A\setminus\{a\})\cup B\).
-Replace those vertices by \(B\). This covers \(G\), since \(A\) is
-independent and all its neighbors lie in \(B\). Deleting \(a\) preserves
-the cover number. Repeating ends with the required induced graph.
-\end{proof}
-
-\begin{proposition}[Deletion bound]\label{prop:deletion}
-Delete each point of \([M]\) independently with probability
-\(0<\delta<1/2\), writing \(D\) for the deleted set. For \(C,n,m\)
-as in Lemma~\ref{lem:graphs} put \(X_C=\sid(C\setminus D)\) and
-\(e_m=52m^{-1/8}+64m^{-1/4}\). Set
-\(b_C=(1-2\delta)m+\delta n+e_m m\). Then
-\[
- \Prob\{X_C\ge b_C+sm\}\le \exp(P_m-s^2m)\quad(s>0),
- \qquad \E X_C\le b_C+\sqrt{mP_m}.
-\]
-\end{proposition}
-
-\begin{proof}
-Fix one pair \((F,G)\), write \(\alpha=|U|-t\) for its independence
-number, and choose \(W\) by Lemma~\ref{lem:witness} before deletion.
-A cover of \(G[U\setminus D]\), restricted to \(W\) and augmented by
-\(W\cap D\), covers \(G[W]\). The surviving graph therefore has
-independence number at most \(\alpha-|D\cap(U\setminus W)|\). Each
-surviving Sidon set follows some pair by Lemma~\ref{lem:graphs}, giving
-\[
- X_C\le\max_{(F,G)}Y_{F,G},\qquad
- Y_{F,G}=|F|+\alpha-|D\cap(U\setminus W)|.
-\]
-Since \(|W|\le2(|U|-\alpha)\), the expectation of this last variable
-is at most \(|F|+(1-2\delta)\alpha+\delta|U|\), hence at most
-\((1-2\delta)m+\delta n+e_m m\) by Lemma~\ref{lem:interval}.
-
-For a centered Bernoulli variable of either sign the log moment
-generating function vanishes at zero with zero slope. Its second
-derivative is a tilted Bernoulli variance, at most \(1/4\).
-Integration and independence give
-\(\E\exp(\lambda(Y_{F,G}-\E Y_{F,G}))\le
-\exp(n\lambda^2/8)\). This is Hoeffding's bound
-\cite[Theorem~2 and \S4]{Hoeffding}.
-With \(n\le2m\), exponential Markov at \(\lambda=2s\) gives a tail
-of at most \(\exp(-s^2m)\) for an excess of \(sm\). Summing over
-the pairs proves the probability bound. For the expectation,
-\(\exp(\lambda(X_C-b_C))\le\sum_{F,G}\exp(\lambda(Y_{F,G}-b_C))\).
-Jensen's inequality therefore gives
-\(\E X_C\le b_C+P_m/\lambda+m\lambda/4\) for \(\lambda>0\).
-Take \(\lambda=2\sqrt{P_m/m}\).
-\end{proof}
-
-\begin{lemma}[Independence after deletion]\label{lem:moment}
-Let \(G\) have \(n\) vertices and independence number \(\alpha\).
-Retain its vertices independently with probability \(q=1-\delta\in(0,1)\),
-obtaining \(G_q\). For \(y>1\), put \(A_y=\delta+qy\) and
-\(B_y=\delta^2+(1-\delta^2)y\). Then
-\[
- \E y^{\alpha(G_q)}
- \le (A_y^2/B_y)^\alpha(B_y/A_y)^n,\qquad
- \E\alpha(G_q)\le q^2\alpha+q\delta n .
-\]
-\end{lemma}
-\begin{proof}
-Write \(\tau(H)\) for the minimum vertex-cover size of a graph \(H\),
-and \(F(p,s)=\E s^{\tau(G_p)}\) for \(0<p,s\le1\).
-Removing one vertex reduces \(\tau(H)\) by at most one, since that
-vertex together with a cover of the remaining graph covers \(H\).
-Any vertex that reduces it belongs to the witness in Lemma~\ref{lem:witness}.
-There are therefore at most \(2\tau(H)\) such vertices.
-Differentiate the finite product expectation in the individual
-retention probabilities and set them all equal to \(p\). With \(H=G_p\)
-this gives
-\[
- p\,\partial_p F
- =\E\sum_{v\in H}\bigl(s^{\tau(H)}-s^{\tau(H-v)}\bigr)
- \ge -2(1-s)\partial_s F .
-\]
-Indeed, a vertex that reduces the cover number contributes
-\(-(1-s)s^{\tau(H)-1}\), and all other terms vanish. Along
-\(s(t)=1-(1-s)p^2/t^2\), \(p\le t\le1\), one has
-\(t s'(t)=2(1-s(t))\). Integrating yields
-\(F(p,s)\le[1-(1-s)p^2]^{\tau(G)}\).
-Multiplying each retention outcome by \(y^{|G_q|}\) changes its
-normalizing constant to \(A_y^n\) and its retention probability to
-\(p=qy/A_y\). Substitute \(s=1/y\) and use
-\(\alpha(H)=|H|-\tau(H)\) and \(A_y^2-(1-1/y)(qy)^2=B_y\).
-Both sides of the moment inequality equal one at \(y=1\).
-Their right derivatives give the asserted mean bound. Isolated
-vertices and disjoint edges attain equality in both estimates.
-\end{proof}
-
-We will also use two elementary probability estimates. If \(n\le am\),
-exposing one retention bit changes the conditional expectation of
-\(\alpha(G_q)\) by \(h(B-q)\), where \(B\) is Bernoulli of mean \(q\)
-and \(0\le h\le1\). The bound on \(h\) follows by coupling the
-remaining bits, since one vertex can raise independence by at most one.
-For \(0\le t\le1\) the conditional exponential moment of this
-increment is at most \(\exp(t^2\delta)\), by \(e^v\le1+v+v^2\) on
-\([-1,1]\) and \(q(1-q)\le\delta\). Multiply the conditional bounds
-and take \(t=z/(2a\delta)\). For \(0<z\le2a\delta\) this gives
-\begin{equation}\label{eq:tail}
- \Prob\{\alpha(G_q)\ge\E\alpha(G_q)+zm\}
-                      \le \exp[-z^2m/(4a\delta)] .
-\end{equation}
-For an exact-size host take \(M=\lfloor N/q\rfloor\) and let
-\(\Omega\subseteq[M]\) be the retained points. Since
-\(N<q(M+1)<N+1\), the ratio of consecutive binomial masses shows
-that \(N\) is a mode. In particular
-\begin{equation}\label{eq:mode}
-                      \Prob\{|\Omega|=N\}\ge 1/(M+1).
-\end{equation}
-
 \section{Bounding graph order by the independence deficit}\label{sec:deficit}
 
 The deletion bound of Lemma~\ref{lem:moment} depends on both the
@@ -1272,7 +1488,7 @@ there gives \(679q^2-3744q+2976=0\) and a coefficient between
 
 \section{Three refinements for smaller hosts}\label{sec:shorthost}
 
-We use three passes of the graph refinement to prove Theorem~\ref{thm:main}
+We use three passes of the graph refinement to prove Proposition~\ref{prop:v6}
 and Corollary~\ref{cor:thresholds} \cite{Threshold}. Write \(R=32,\ \kappa=31/32\),
 \(k=\lceil\kappa m\rceil,\ r=7/25,\ v=1/1000,\ \xi=2^{-74}\).
 All hosts below have \(m\ge2^{74}>10^{14}R^2\) and \(k\le m\).
@@ -1659,7 +1875,7 @@ with \(\sid(\Omega)\le\lceil\kappa m\rceil-1<\kappa m
 \end{proof}
 
 \subsection{The finite threshold for 0.986629}\label{sec:finite-coupled}
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\begin{proof}[Proof of Proposition~\ref{prop:v6}]
 Let \(\gamma=986629/10^6,\ q=(\kappa/\gamma)^2,\ M=\lfloor N/q\rfloor\)
 and \(N_0=\lceil q2^{512}\rceil\). At \(N_0\) the host size is
 \(M=2^{512}\), and at \(N_0-1\) it is smaller. Thus
@@ -1756,132 +1972,6 @@ allocation then covers all Sidon sets in \([M]\) of size at least
 \(\lceil31m/32\rceil\) by at most \(\exp(1.4012\cdot10^{-9}m)\)
 containers, each of size at most \((1+5.998/32)m\).
 
-\section{Lower bounds and the remaining range}\label{sec:lower}
-
-Write \(c_0=2/(3\sqrt3)\). Bailleul and Riblet used compression and a
-Singer covering to prove the universal coefficient \(1/(3\sqrt3)\)
-\cite[Theorem~2.1]{BR}. The July 2026 note by PatoLocos reports \(c_0\)
-via carry-aware compression and describes a Lean check of its finite
-core and constant optimization \cite{Pato}. The earliest full
-asymptotic proof we could inspect is the \texttt{sidon-palomar}
-report dated 3 October 2026. It gives the coefficient \(c_0\) for
-integer sets and uniformly in real dimension, hence
-\(\liminf_N\ell(N)/\sqrt N\ge c_0\) \cite[Theorem~1.1]{SP}.
-Park's independent proof dated
-25 November 2026 gives \(c_0\) for real sets using a cyclic Sidon set
-of size \(q-1\) in a group of order \(q(q-1)\)
-\cite[Theorems~1 and 3]{Park}.
-
-For an \(N\)-point real set \(A\), let
-\(E(A)=|\{(a,b,c,d)\in A^4:a+b=c+d\}|\) be its ordered additive energy.
-The integer estimates apply to \(A\). In a basis of its rational span,
-choose a rational linear functional preserving the strict comparisons
-among the points, pair sums and differences of \(A\), then clear
-denominators. Such a choice exists by approximating the real coordinate
-functional on this finite list. The integer model preserves pair-sum
-equalities in both directions, hence \(E(A)\) and \(\sid(A)\)
-\cite[\S2]{BR}, \cite[distinct-differences proof, Theorem~2]{Lower}.
-For each fixed \(C>0\), uniformly over \(E(A)\le CN^{5/2}\), we have
-\[
- \frac{\sid(A)}{\sqrt N}\ \ge\
- \max\left\{\frac34(2/C)^{1/3},\
-              c_0+\frac1{9\sqrt3+6C}\right\}-o_C(1).
-\]
-The first term is the alteration bound of \cite[Proposition~10.5]{SP}.
-Proposition~9.1 of the same report permits a second point in one
-selected fiber for each distinct positive gap in a fixed compression.
-The second term above comes from averaging this gain over compressions.
-For \(r_A(d)=|\{(a,b)\in A^2:a-b=d\}|\), the identity
-\(E(A)=N^2+2\sum_{d>0}r_A(d)^2\) controls the gap multiplicities.
-At \(C=14\) the second term exceeds \(0.39494\)
-\cite[Theorems~1--2 of the distinct-differences proof]{Lower}.
-
-At the other end, if \(E(A)\ge\eta N^3\) for a fixed \(\eta>0\),
-triangle removal on popular sums and differences gives at least
-\(\rho(\eta)N^2\) increasing three-term progressions for all sufficiently
-large \(N\), with \(\rho(\eta)>0\)
-\cite[small-doubling proof, Theorem~3]{Lower}.
-The progression-sensitive compression of \cite[Theorem~5.3]{SP} then
-gives a positive gain over \(c_0\) depending on \(\eta\).
-Cauchy--Schwarz gives \(E(A)|A+A|\ge N^4\), so this includes
-\(|A+A|\le KN\) for fixed \(K\). In Freiman's range \(|A+A|\le3N-4\),
-the short integer model and a cyclic Sidon translate give
-\(\sid(A)\ge(1/\sqrt2-o(1))\sqrt N\)
-\cite[small-doubling proof, Proposition~\(4'\)]{Lower}.
-
-These restricted gains are paper proofs with independent finite checks.
-If \(\sid(A_N)/\sqrt N\to c_0\) for a sequence of \(N\)-point sets,
-the low-energy bound rules out every subsequence with bounded
-\(E(A_N)/N^{5/2}\), and the high-energy bound rules out every
-subsequence on which \(E(A_N)/N^3\) stays bounded away from zero.
-Thus \(E(A_N)/N^{5/2}\to\infty\) and \(E(A_N)/N^3\to0\).
-A uniform positive gain in this intermediate range remains open.
-
-\section{Lean formalization}\label{sec:formal}
-In the repository, \path{Erdos530FC.ell} uses verbatim copies of
-the real-set definitions from Formal Conjectures PR~\#8984
-\cite[Lemma~5.1 and \S6]{PG}. It is
-the largest \(k\le N\) for which every \(N\)-point real set contains
-a Sidon subset of size exactly \(k\). This agrees with the minimum
-in \S1 because every subset of a Sidon set is Sidon.
-At erdos commit
-\href{https://github.com/earakely-scale/erdos/tree/851f984ebce031e4e7000bf1fd4f642e26c7846c}{\texttt{851f984}},
-\verb|import ErdosSwarm| gives the unconditional bound
-\(\ell(N)<\gamma\sqrt N\) for every natural \(N\) in each indicated range.
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-\(\gamma\)&Range&Theorem in the namespace \path{ErdosSwarm}\\
-\midrule
-\(74/75\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L32}{\nolinkurl{Erdos530Gap75.visible_gap_75}}\\
-\(77/78\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap78/Main78.lean#L58}{\nolinkurl{Erdos530Gap78.visible_gap_78}}\\
-\(88/89\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap78/Main89.lean#L46}{\nolinkurl{Erdos530Gap78.visible_gap_89}}\\
-\(102/103\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap103/Main.lean#L32}{\nolinkurl{Erdos530Gap103.visible_gap_103}}\\
-\(427/428\)&\(N\ge2^{362}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap428/Main.lean#L30}{\nolinkurl{Erdos530Gap428.visible_gap_428}}\\
-\(1199/1200\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap/Main.lean#L24}{\nolinkurl{Erdos530Gap.visible_gap}}\\
-\bottomrule
-\end{tabular}
-\end{center}
-Each declaration depends only on \path{propext},
-\path{Classical.choice} and \path{Quot.sound}.
-
-The \(74/75\) proof starts from
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L25}{\nolinkurl{cover75At512}},
-the fixed-level cover in \S\ref{sec:finite-coupled}.
-It applies the graph moment of Lemma~\ref{lem:moment} to each refined
-pair. The numerical estimate
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Parameters512.lean#L146}{\nolinkurl{pair_tail_75_512}}
-allows a union bound over these pairs. Taking the limsup gives
-\[
-                \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}\le\frac{74}{75}.
-\]
-The proof of
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Limsup.lean#L34}{\nolinkurl{Erdos530Limsup.limsup_ell_div_sqrt_le_74_75}}
-uses the earlier \(74/75\) bound for \(N\ge2^{720}\),
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main75.lean#L31}{\nolinkurl{visible_gap_75_720}}.
-
-For \(77/78\), Lean formalizes the \(K=7\) cover of Theorem~\ref{thm:seven}
-at \(R=32\) and checks its grid test in the kernel from a box-witness
-certificate. At \(2^{720}\) the Lean proof uses the graph exponential
-moment of Lemma~\ref{lem:moment}. Appendix~\ref{app:splitrows}
-obtains the same bound with the martingale estimate \eqref{eq:tail}.
-The \(88/89\) theorem applies the earlier deletion argument to the same cover.
-
-The \(102/103\) proof
-formalizes the \(R=32\) case of the unsigned-distance cover in
-Theorem~\ref{thm:unsigned} and the \(2^{720}\) deletion argument in
-Appendix~\ref{app:older103}. The library also formalizes the sharp
-interval estimate \eqref{eq:sharp-interval} as
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59}{\nolinkurl{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}}.
-The first table entry also implies \(\ell(N)<(77/78)\sqrt N\) for
-\(N\ge2^{512}\). The \(0.986629\) coefficient in Theorem~\ref{thm:main},
-the limiting estimate \(<0.98662345\) in Corollary~\ref{cor:limit},
-the cutoffs \(2^{196},2^{164}\) in Corollary~\ref{cor:thresholds},
-and the \(R=100\) cases of Theorems~\ref{thm:seven}
-and~\ref{thm:coupled} have paper proofs with finite arithmetic checks
-in Appendix~\ref{app:checks}.
-
-\appendix
 \section{Earlier bounds at deficit 1/32}\label{app:older103}
 
 \subsection{The unsigned cover}
@@ -2679,14 +2769,14 @@ probability at most \(4/(\delta^4N)<1/4\), and the conversion is
  (1199/1200)^2\rho-(1-\tau)^2=\frac{735254351}{23970816000000}>0 .
 \]
 
-\section{The two signed-window calculations used in the proof}\label{app:signedrows}
+\section{Signed windows for the outer covers and the independent seed}\label{app:signedrows}
 
-For the first container at \(R=32\) and for the independent seed of
-Theorem~\ref{thm:deficit} we need the signed-window calculation at two
-different allowances. We give the common analytic inequality and its
-rectangle test. Use the notation of Appendix~\ref{app:cover}. In the
-second row of the table below \(1/\tau\) may be any real at least \(100\).
-The five ramp factors in both rows, in order, are
+The outer container in \eqref{eq:outer-sharp} uses \(R=25/2\). The
+earlier container at \(R=32\) and the independent seed of
+Theorem~\ref{thm:deficit} use two further choices. All three use the
+same signed-displacement inequality and rectangle test. Use the notation
+of Appendix~\ref{app:cover}. For the \(R=100\) row below \(1/\tau\)
+may be any real at least \(100\). The five ramp factors at \(32,100\) are
 \((.965,.94,.915,.905,.89)\).
 \[
 \begin{array}{c|rrrll}
@@ -2695,6 +2785,20 @@ The five ramp factors in both rows, in order, are
  100&48&.01&.062&(50,20,9.25,5.4,2.25)&(4.8,10.6,21.5,24.5,45)
 \end{array}
 \]
+For the fixed \(R=25/2\) row take \(s=2400,\ r=10^{-4}\), with
+the following values in window order \cite[\S4]{LD}.
+\[
+\begin{array}{c|rrrrr}
+ \lambda_i&12.5&12.5&2.317&7.007&1.465\\
+ c_i&2992&128098&292.2&1222.1&55380\\
+ \beta_i&.0026&.00001&.464&48.3&.0471\\
+ a_i&.9752&.9755&.7622&.9146&.8051
+\end{array}
+\]
+Here \(w_-(u)=\sum_i\beta_i c_i(1-u/\lambda_i)_+\), so the sum
+\(w_++w_-\) has coefficients \(d_i=(1+\beta_i)c_i\). The collision
+count \eqref{eq:collisions} uses the two signed weights separately,
+and \eqref{eq:missing} is linear in the coefficients \(d_i\).
 Set \(n=1/\tau\) and \(t=y_x/\tau\), so \(0\le t\le n/2\).
 Let \(H=\max_i\lambda_i\) and \(\vartheta=|S|/m\). The row defines
 the weights \(w_\pm\), scores \(g_\pm\), constants \(C_0,C_1,C_2\)
@@ -2738,7 +2842,8 @@ we have
 \]
 
 Here are the exact tests proving that this last bound exceeds
-\(s+rg_*\) on both rows. Use cells of length \(\Delta=1/64\).
+\(s+rg_*\) on the three rows. Use cells of length \(\Delta=1/512\)
+at \(R=25/2\) and \(\Delta=1/64\) at \(R=32,100\).
 Store floors of \(2^{20}g_+(j\Delta),2^{20}g_-(j\Delta)\) and
 \(2^{20}p(j\Delta)\). The integer minimizing \(j-1+w/j\) satisfies
 \(j(j-1)\le w\le j(j+1)\), so its value is rational at each mesh
@@ -2749,7 +2854,7 @@ Use the same bounds before squaring.
 
 For \(t\in[i\Delta,(i+1)\Delta]\) the backward integration length
 ranges between \(\min(H,i\Delta)\) and \(\min(H,(i+1)\Delta)\).
-The forward length for the fixed row ranges between
+The forward length for each fixed row ranges between
 \(\min(H,R-(i+1)\Delta)\) and \(\min(H,R-i\Delta)\).
 For the uniform row the forward length is always \(H\), and both
 lengths equal \(H\) for \(t\ge H\). Sum the rectangles to enclose
@@ -2771,13 +2876,13 @@ each decreasing factor at \(t+v\) and \(t-v\), respectively. Use
 their stored lower values and multiply by \(\Delta\). For the uniform
 row drop each reflected \(p\)-term and use \(J\ge0\) when \(t\ge H\).
 
-Use \(\vartheta_-=1-1/R\). On the fixed row
+Use \(\vartheta_-=1-1/R\). On each fixed row
 \(\vartheta\le\vartheta_+=1-1/R+10^{-14}\) by the ceiling and
 \((1-\vartheta^2)/(2\tau)\le1-1/(2R)\).
 The squared mean in \(V\) is bounded below by the squared distance of
 \([I_--\vartheta_+P_1/s,\,I_+-\vartheta_-P_1/s]\) from zero.
 On the uniform row take \(\vartheta_+=1,\ (1-\vartheta^2)/(2\tau)\le1\),
-and drop the subtracted squared mean. In both rows take
+and drop the subtracted squared mean. In all three rows take
 \(\vartheta_+^2\) in the positive term of \(V\) and \(\vartheta_-\)
 in its cross term. These substitutions give an upper bound \(V_+\).
 Let \(A_-\) be the resulting lower bound on
@@ -2788,12 +2893,20 @@ On every cell \(A_->0\), and the rational calculations give
 \begin{array}{c|rcc}
  R&\text{cells or cases}&\text{variance factor }v_*&
              A_-^2-v_* V_+\text{ at least}\\ \hline
+ 25/2&3200&2-2/25+.001&8702.905\\
  32&1024&2-1/32+.001&22.128\\
  100&3201&2+.001&51.034 .
 \end{array}
 \]
-All endpoints are covered. The uniform row proves \eqref{eq:repeat-score}.
-On the fixed row, \eqref{eq:collisions} for exceptional outsiders and
+All endpoints are covered. At \(R=25/2\), if either half had at least
+\(s\tau m\) exceptional outsiders, sample them independently down to
+expected size \(s\tau m\). The preceding strict score would make the
+left side of \eqref{eq:collisions} exceed \((s\tau m)^2+Q\) in expectation,
+whereas \(\mathbb E[b(b-1)]\le(s\tau m)^2\). The two halves therefore
+contribute fewer than \(4800\tau m\) exceptional vertices in total.
+Sampling the seed as in \S\ref{sec:cutprint} proves \eqref{eq:outer-sharp}.
+The uniform row proves \eqref{eq:repeat-score}.
+At \(R=32\), \eqref{eq:collisions} for exceptional outsiders and
 the independent thinning at the end of Appendix~\ref{app:cover}
 give fewer than \(2s\tau m=124m/R\) points with fewer than \(r\tau m\)
 triple representations. This proves the exceptional-set input to
@@ -2813,6 +2926,30 @@ The numerical optimizers propose vectors. Acceptance of a vector uses
 the integer or rational inequality specified in the proof.
 
 \begin{enumerate}
+\item The first two commands check the \(R=25/2\) signed-window
+row of Appendix~\ref{app:signedrows} by rectangle bounds and
+independently by exact integration. The last two generate separate
+integer charges for Lemma~\ref{lem:two-tent}. Each checks every
+clipped length and center and the conditions at each extensible cut.
+\begin{verbatim}
+python3 -B upper-large-deficit/check.py
+python3 -B upper-large-deficit/verify_independent.py 25/2
+python3 -B upper-deletion-sharper/check.py
+python3 -B upper-deletion-sharper/verify_sharper.py
+\end{verbatim}
+The independent two-tent program also checks 40 stretched vectors.
+Both two-tent programs evaluate the single-refinement \(2^{1024}\) estimate.
+
+\item \path{paper/check.py} verifies the normalization of the two
+tents, the rounding margin \(1/150\), the slope and limiting
+coefficient, and the finite rows and cost ratios in
+\S\ref{sec:sharp-finite}. The companion
+\path{upper-sharper-threshold/check.py} prints the record costs,
+incidence errors, positive tail parameter and exact-size cutoff for
+each row. For the earlier \(0.986539\) coefficient,
+\path{upper-cover-floor/verify_floor.py} with
+\verb|--part root,finite| checks the two corners and the limiting root.
+
 \item \path{upper-smaller-k3/check.py} reads both allocation tables
 and verifies \eqref{eq:coupled-test} for every \((i,l)\) at \(R=32,100\).
 It checks bounds below \(2^{63}\) for the window prefixes, scaled
@@ -2820,8 +2957,8 @@ scores and node potentials. The energy dot product and final
 comparisons use unbounded integers. The independent per-pair replay
 in \path{upper-smaller-k3/VERIFY.md} covers every \(R=32\) pair.
 At \(R=100\) it checks all centers for eight overlap lengths and a
-further sample of individual pairs. The finite host and limiting
-coefficient use the \(R=32\) row of this certificate.
+further sample of individual pairs. Proposition~\ref{prop:v6}
+and Corollary~\ref{cor:limit} use the \(R=32\) row of this certificate.
 \path{paper/check.py} recomputes the two incidence errors, the last
 pass width, both rate intervals in \S\ref{sec:finite-coupled}, and the
 root and coefficient brackets in \S\ref{sec:mainbound}. It uses the
@@ -2953,6 +3090,19 @@ cover for Erd\H{o}s \#530}, Theorems~1--2.
 for Erd\H{o}s \#530}, Theorems~1 and~5.
 \path{experiments/erdos530/upper-deletion-constant/NOTES.md} and
 accompanying \path{VERIFY.md}.
+
+\bibitem{Sharper} erdos swarm (OpenAgentSwarm),
+\emph{Deleting vertices from the terminal graphs for Erd\H{o}s \#530}
+(2026). \path{experiments/erdos530/upper-deletion-sharper/NOTES.md}
+and accompanying \path{VERIFY.md}.
+
+\bibitem{SharpThreshold} erdos swarm (OpenAgentSwarm),
+\emph{Finite thresholds approaching \(\sqrt{23/25}\) in Erd\H{o}s \#530}
+(2026). \href{https://github.com/earakely-scale/erdos/tree/3b5068cc037f2ec06b164c094c4a538eedd4231f/experiments/erdos530/upper-sharper-threshold}{Two-pass proof and finite arithmetic checks}.
+
+\bibitem{Floor} erdos swarm (OpenAgentSwarm),
+\emph{The allocation floor for the coupled-shift Sidon cover}
+(2026). \href{https://github.com/earakely-scale/erdos/tree/3b5068cc037f2ec06b164c094c4a538eedd4231f/experiments/erdos530/upper-cover-floor}{Proof, allocation certificates and verification report}.
 
 \bibitem{Hoeffding} W. Hoeffding, \emph{Probability inequalities for
 sums of bounded random variables}, J. Amer. Statist. Assoc.

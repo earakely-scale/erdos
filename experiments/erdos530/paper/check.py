@@ -10,6 +10,95 @@ KAPPA = Fraction(31, 32)
 LAMBDA_MIN = Fraction(4, 10**6)
 OUTER_EXCESS = Fraction(7, 32)
 COUPLED_S = Fraction(6997, 1000)
+CAPPED_S = Fraction(6971, 1024)
+
+
+def check_two_tents():
+    """Recover the discrete kernel, clipped domain, and limiting coefficient."""
+    slope = Fraction(25, 2)
+    sigma = 1 / slope
+    kappa = 1 - sigma
+    narrow, broad = Fraction(1, 12), Fraction(6)
+
+    def tent(width, x):
+        return max(1 - abs(x) / width, 0) / width
+
+    weights = []
+    for d in range(-73, 74):
+        x = Fraction(d, 12)
+        weight = (tent(narrow, x) + 3 * tent(broad, x)) / 4
+        assert 576 * weight == max(72 - abs(d), 0) + 1728 * (d == 0)
+        weights.append(weight)
+    assert sum(weights) == 12 and max(weights) == Fraction(25, 8)
+
+    clipped = sum(1 for a in range(721) for b in range(a, 721) if a + b >= 150)
+    assert clipped == 254581 and 12 * slope == 150
+    assert 1 + 4800 * sigma == 385 < 401
+    assert Fraction(1, 50) - sigma / 6 == Fraction(1, 150)
+    assert kappa == Fraction(23, 25)
+    assert Fraction("0.95916630")**2 < kappa < Fraction("0.95916631")**2
+    print("Two tents on 254581 clipped cases. The rounding margin is 1/150.")
+    print("Slope 25/2 gives sqrt(23/25) strictly between 0.95916630 and 0.95916631.")
+
+
+def check_sharper_thresholds(source):
+    """Recompute both finite tables in the manuscript using the certified arithmetic."""
+    q = Fraction(23, 25)
+    delta = 1 - q
+    slope = 1 / delta
+    rho = source["ROOT_LO"]
+    log_two_upper = Fraction(7, 10)
+    assert rho**2 <= q < (rho + Fraction(1, 10**20))**2
+    assert source["Q"] == q and source["DELTA"] == delta and source["SLOPE"] == slope
+    assert source["PEAK"] == Fraction(25, 8) and source["LOG2_UPPER"] == log_two_upper
+    assert 39 * 401**3 <= 2**32 and 8 * 13**2 * Fraction(9, 8) == 1521
+    assert 1 + log_two_upper + log_two_upper**2 / 2 + log_two_upper**3 / 6 > 2
+    rows = (
+        ("0.96", 342, 27, 13, ".045", ".898", ".994"),
+        ("0.9595", 370, 30, 14, ".029", ".898", ".942"),
+        ("0.95917", 506, 44, 20, ".029", ".898", ".840"),
+        ("0.95916631", 698, 63, 30, ".029", ".898", ".908"),
+        ("0.9591663046627", 1024, 95, 45, ".029", ".160", ".383"),
+    )
+    for coefficient, exponent, level, precision, first_ratio, last_ratio, cost_ratio in rows:
+        b = exponent // 2
+        assert 2 * b == exponent
+        m, L = 2**b, 2**level
+        eta = Fraction(1, 2**precision)
+        target = Fraction(coefficient) * rho
+        max_radius = 3 / eta
+        assert Fraction(1, 2) < q < target <= 1 - Fraction(1, m)
+        assert target**2 <= Fraction(coefficient)**2 * q
+        assert m >= 10**14 / delta**2 and 2 * max_radius <= m and eta <= Fraction(1, 4)
+        first_record, first_cost = source["record"](401, level + 18)
+        second_record, second_cost = source["record"](2, level)
+        assert target - first_record >= q and target - second_record >= q + eta
+        assert Fraction(2 * (1 + 8 * L**3), m) <= eta**2 / 4
+
+        first = source["incidence_coefficients"](m, 401, level + 18, 12, 2)
+        second = source["incidence_coefficients"](m, 2, level, level + 11, 3 * L**2)
+        first_error = source["error"](first, slope)
+        last_error = source["error"](second, max_radius)
+        margin = Fraction(1, 50) - delta / 6
+        assert 50 * first_error < Fraction(first_ratio) < 1
+        assert second[0] / margin < Fraction(".510") < 1
+        assert last_error / (margin + 2 * eta * max_radius) < Fraction(last_ratio) < 1
+
+        z = target - second_record - q * (1 + eta)
+        assert z > 0
+        rate = z**2 / (2 * q * delta * (1 + eta))
+        outer, mode = source["outer_cost"](m, b)
+        cost = outer + first_cost + second_cost + mode
+        assert cost / rate < Fraction(cost_ratio) < 1
+        n = ceil(q * m**2)
+        host = n // q
+        assert (n - 1) // q < m**2 <= host <= 2 * n
+        assert n <= host and n < q * (host + 1) < n + 1
+        if exponent == 342:
+            assert Fraction(coefficient) == Fraction(24, 25)
+            assert z > Fraction(".0006871") and cost < Fraction(".000003188")
+            assert rate > Fraction(".000003207")
+        print(f"{coefficient} from ceil((23/25) 2^{exponent}), cost/rate < {cost_ratio}.")
 
 
 def check_limit(slope, excess, expected_polynomial, root_bracket, coefficient_bracket, endpoint_bound):
@@ -111,9 +200,9 @@ def log_near_one(value):
     return lower, lower + t**5 / 5
 
 
-def check_coupled_host(threshold, peak):
-    """Evaluate the new last pass and enclose both endpoint rates at the first host."""
-    gamma = Fraction(986629, 10**6)
+def check_coupled_host(threshold, peak, coefficient, allocation, width_bound, rate_brackets):
+    """Evaluate the last pass of an earlier row and enclose its two corner rates."""
+    gamma = Fraction(coefficient)
     q = (KAPPA / gamma)**2
     m = 2**256
     e = Fraction(1, m)
@@ -135,12 +224,12 @@ def check_coupled_host(threshold, peak):
         return 2 * (cuts.beta * cuts.heavy / (cuts.heavy**2 - 2 * cuts.beta))**2
 
     second_outsiders = Fraction(1, 2) + set_aside(middle) + xi
-    last_outsiders = COUPLED_S / 32 + set_aside(last) + xi
+    last_outsiders = allocation / 32 + set_aside(last) + xi
     width = KAPPA + last_outsiders + xi
     assert 0 < last_outsiders < min(last.beta, second_outsiders)
     assert second_outsiders < Fraction(".51")
-    assert width == old_width - (threshold["S"] - COUPLED_S) / 32
-    assert width < Fraction("1.187406386") < 2
+    assert width == old_width - (threshold["S"] - allocation) / 32
+    assert width < Fraction(width_bound) < 2
     D, T, V = last.degree, last.triples, last.quadruples
     P = 2 * D
     insert = Fraction(D + P, T) + Fraction(3 * T + (P + 3) * (D + P), V)
@@ -151,7 +240,10 @@ def check_coupled_host(threshold, peak):
     assert 0 < last_record < c_plus * Fraction(".51") < Fraction(1, 32 * 100000)
     discarded = ((4 * last.heavy * last.beta * D + 2) / 2**128
                  + last.beta * (17 * D + 2 * V + 12 * T + 2) / m)
-    assert 32**2 * peak * (e + 2 * discarded) < Fraction("2.62e-20") < Fraction(1, 250)
+    incidence_error = 32**2 * peak * (e + 2 * discarded)
+    assert incidence_error < Fraction("2.62e-20") < Fraction(1, 250)
+    # Every cap is at most .03, including the zero caps of the original table.
+    assert incidence_error + 2 * (32 * e) * allocation * Fraction(".03") < Fraction(1, 100000)
 
     f = Fraction(64, 2**40)
     x0 = 1 + Fraction(52, 2**32)
@@ -166,21 +258,21 @@ def check_coupled_host(threshold, peak):
     log_y = log_near_one(tilt)
     log_A = log_near_one(A)
     log_B = log_near_one(B)
-    for x, u, left, right in (
-        (1 - crossing, width + e, "1.40947e-9", "1.40948e-9"),
-        (x0, 1 + 95 * LAMBDA_MIN + e, "1.3935e-6", "1.3936e-6"),
-    ):
+    corners = ((1 - crossing, width + e), (x0, 1 + 95 * LAMBDA_MIN + e))
+    for (x, u), (left, right) in zip(corners, rate_brackets, strict=True):
         assert x <= u <= 2 * x
         lower = (KAPPA - f) * log_y[0] - (2 * x - u) * log_A[1] - (u - x) * log_B[1]
         upper = (KAPPA - f) * log_y[1] - (2 * x - u) * log_A[0] - (u - x) * log_B[0]
         assert count < Fraction("1.4012e-9") < Fraction(left) < lower <= upper < Fraction(right)
-        print(f"0.986629 from 2^512: log count < 1.4012e-9, {left} < corner rate < {right}.")
+        print(f"{coefficient} from 2^512: log count < 1.4012e-9, {left} < corner rate < {right}.")
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run the arithmetic checks with assertions enabled.")
     experiments = Path(__file__).resolve().parents[1]
+    check_two_tents()
+    check_sharper_thresholds(run_path(str(experiments / "upper-sharper-threshold" / "check.py")))
     threshold = run_path(str(experiments / "upper-threshold-k7" / "check.py"))
     check_limit(96, OUTER_EXCESS, (679, -3744, 2976),
                 ("0.96308683", "0.96308684"), ("0.98714054", "0.98714056"), "0.96313")
@@ -188,6 +280,11 @@ if __name__ == "__main__":
                 ("0.96311489", "0.96311490"), ("0.98712616", "0.98712618"), "0.96313")
     check_finite_host(threshold)
     peak = check_coupled_cover()
-    check_coupled_host(threshold, peak)
+    check_coupled_host(threshold, peak, "0.986629", COUPLED_S, "1.187406386",
+                       (("1.40947e-9", "1.40948e-9"), ("1.3935e-6", "1.3936e-6")))
     check_limit(95, (COUPLED_S - 1) / 32, (575712, -3609715, 2945000),
                 ("0.96409665161", "0.96409665162"), ("0.98662343", "0.98662345"), "0.96412")
+    check_coupled_host(threshold, peak, "0.986539", CAPPED_S, "1.181489",
+                       (("1.5427e-9", "1.83e-9"), ("1.34e-6", "1.35e-6")))
+    check_limit(95, (CAPPED_S - 1) / 32, (30048, -193575, 158720),
+                ("0.96427416538", "0.96427416540"), ("0.98653261", "0.98653263"), "0.96430")

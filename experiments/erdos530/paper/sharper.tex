@@ -1,0 +1,474 @@
+\section{The terminal graph at deficit \texorpdfstring{\(2/25\)}{2/25}}\label{sec:sharper}
+
+Let \(S\) be a largest independent set of the graph produced by the
+five queries of \S\ref{sec:refinement}. Four points in \(S\) can still
+form an additive quadruple. We count these quadruples to control how
+often a distance from an outside vertex to \(S\) can coincide with
+a difference already represented in \(S\) \cite[\S\S2--4]{Sharper}.
+
+\subsection{The initial family and its records}
+
+Put \(\sigma=2/25\), \(m=\sqrt M\). For \(m\ge10^{14}\sigma^{-2}\)
+the signed-window calculation in Appendix~\ref{app:signedrows} gives,
+at the fixed deficit \(\sigma\), at most
+\begin{equation}\label{eq:outer-sharp}
+ M^{\lfloor2p_0m\rfloor+1}\quad\hbox{containers of size at most }
+ (1+4800\sigma)m=385m,\qquad
+ p_0^3=\frac{3240000\log M}{\sigma m}.
+\end{equation}
+Indeed, the test allows fewer than \(2400\sigma m\) exceptional
+vertices in each half of the interval. The sampling argument of
+\S\ref{sec:cutprint} gives the displayed fingerprint count. A
+larger Sidon set contains a seed of size \(\lceil(1-\sigma)m\rceil\)
+and lies in the one-point extension of its fingerprint. Thus the
+family covers all targets of at least this size.
+
+Use \(A=401\) as an upper bound for \(|C|/m\). Run the same five
+queries on each container \(C\), at an integer level \(L\ge3\).
+The insertion counts in Lemma~\ref{lem:graphs} apply for arbitrary
+\(|C|\) and \(L\). They give a record \(F\) with \(|F|\le32|C|/L\)
+and a graph \(G\) on \(U\subseteq C\setminus F\), of maximum degree
+less than \(L\). Each covered target lies in \(F\cup U\), contains
+\(F\), and is independent on \(U\). A query was positive exactly
+when its queried set is contained in \(F\), so \(F\) determines the
+output. For \(L>32\), weighting the binomial sum over records by
+\((32/L)^{|F|}\) gives
+\[
+ m^{-1}\log\#\{\text{outputs from }C\}
+ \le (32A/L)(1+\log(L/32)).
+\]
+At termination there are at most \(|C|L^3/4\) active quadruples and
+\(2|C|L^2/3\) stored triples, each admitting at most three completions.
+Thus at most \(Q_4=AmL^3\) quadruples in \(U\) contain no graph edge.
+
+\subsection{Counting repeated differences}
+
+For an independent \(S\subseteq U\), let \(r_S(d)\) count representations
+\(v-w=d\) with \(v,w\in S\). Two representations of a positive difference
+give a three-term progression if they meet and one of two comparisons
+on an additive quadruple otherwise. At a midpoint with \(j\) progressions,
+each pair of progressions determines a quadruple of endpoints, whose
+common sum fixes the midpoint. Summing \(j\le1+\binom j2\) gives
+\begin{equation}\label{eq:sharp-excess}
+ \sum_{d>0}(r_S(d)-1)_+\le\sum_{d>0}\binom{r_S(d)}2
+ \le |S|+3Q_4\le V,\qquad V=4AmL^3 .
+\end{equation}
+At one sum, \(b\) unordered off-diagonal pairs give \(\binom b2\)
+quadruples. Counting the two orders and at most one diagonal pair,
+and using \eqref{eq:sharp-excess} for differences, bounds each ordered
+sum or nonzero signed difference count by
+\[
+ J=64\sqrt m\,L^{3/2}.
+\]
+Here and below any smaller proven multiplicity bound may be used for \(J\).
+We also need the number of ordered progressions \(v+w=2a\) in all of
+\(U\). Assume \(L^2\le m\). At most \(AmL\) edges belong to at most
+\(3Am\) quadruples each, since a third vertex has at most three completions.
+Hence \(e_4(U)\le Q_4+3A^2m^2L\). If \(r_U^+(j)\) counts ordered
+representations of \(j\) as a sum, the preceding comparison gives
+\[
+ \sum_j r_U^+(j)^2
+ = |U|^2+2\sum_{d>0}r_U(d)^2
+ \le |U|^2+2\binom{|U|}{2}+4(|U|+3e_4(U))\le39A^2m^2L .
+\]
+Cauchy--Schwarz on the \(|U|\) sums \(2a\) bounds the progression count
+by \(P=2^{16}m^{3/2}\sqrt L\), since \(39\cdot401^3<2^{32}\).
+The interval argument in Lemma~\ref{lem:interval}, now with any
+window length \(D>0\), gives
+\begin{equation}\label{eq:sharp-window}
+ \frac{|S|^2}{M+D}\le1+\frac{|S|+2V}{D}.
+\end{equation}
+Indeed the overlap integral of the length-\(D\) intervals involves
+\(\sum_{d>0}(1-d/D)_+r_S(d)\le D/2+V\).
+
+\begin{lemma}[Distances from outside the seed]\label{lem:sharp-pack}
+Let \(B\subseteq U\setminus S\), \(E=|B|L\) and \(H\ge1\) with
+\(2|B|J\le H^2\). One can discard at most
+\begin{equation}\label{eq:sharp-discard}
+ D_{\rm bad}=\frac{8|B|^2J|S|}{H^2}
+       +E(1+300J+8H)+48P+100Q_4
+\end{equation}
+incidences \((b,a)\in B\times S\) so that the remaining unsigned
+distances avoid the positive differences of \(S\) and each occurs
+at most twice.
+\end{lemma}
+
+\begin{proof}
+For an integer isometry \(g(z)=\pm z+c\), call \(g\) heavy if
+\(|B\cap g(S)|\ge H\). Two distinct maps have images of \(S\) meeting
+in at most \(J\) points, since composing with an inverse gives a nonzero
+translation or a reflection, counted by a difference or a sum.
+For each of \(b\) heavy maps mark \(h=\lceil H\rceil\) points of
+\(B\cap g(S)\). Cauchy--Schwarz on the numbers of marks at the points
+of \(B\) gives \((bh)^2\le |B|(bh+b(b-1)J)\), whence \(b\le2|B|/H\).
+Adjoin all inverse maps. Discard the outsiders in two different
+listed images of \(S\). The pairwise intersection bound charges at
+most \(8|B|^2J/H^2\) outsiders, each with \(|S|\) incidences.
+For each remaining outsider \(x\), at most one listed map takes \(x\)
+into \(S\).
+
+There are at most \(E\) edges on \(B\cup S\), since every edge meets
+\(B\). Discard the incidences that are edges. For an incidence whose
+distance is represented inside \(S\), choose such a representation.
+Shared endpoints give a progression. Four distinct vertices give
+an edge-free quadruple or one containing an edge from the outsider
+to a seed point. Fixing this edge prescribes the sum or a nonzero
+signed difference of the other seed pair, with at most \(3J\) completions.
+
+Next compare two distinct incidences \((x,a),(y,c)\) of equal distance.
+Again discard comparisons at three endpoints, on an edge-free
+quadruple, or on a quadruple containing the outsider edge \(xy\).
+The last case costs at most \(3J\) completions per edge. The remaining
+four-point comparisons contain a crossed edge \(xc\) or \(ya\).
+For \(xc\), the sign determines the isometry with \(g(x)=c\), \(g(a)=y\).
+An unlisted \(g\) admits fewer than \(H\) possible \(a\)'s since
+\(y\in B\cap g(S)\). Reversing the comparison handles \(ya\), using
+closure under inversion. Discard both incidences of each such comparison.
+For a crossed edge the two signs, two orientations and two incidences
+cost at most \(8H\). At the other steps six orderings of a progression
+and 24 of a quadruple suffice. Even charging two incidences per
+comparison gives the allowances \(48P,100Q_4,300EJ\) in
+\eqref{eq:sharp-discard}. In every surviving comparison the listed
+map at \(x\) fixes its partner \((g(a),g(x))\). This gives multiplicity
+at most two.
+\end{proof}
+
+For \(R>0\) put \(y_v=R(v-\tfrac12)/M\) and
+\(\mu=(R/m)\sum_{a\in S}\delta_{y_a}\). Let \(W\) be even,
+nonnegative, decreasing on the positive half-line, of integral one.
+Write \(E_W(\mu)=\iint W(y-z)\,d\mu(y)d\mu(z)\). Then
+\begin{equation}\label{eq:sharp-budget}
+ E_W(\mu)+\frac Rm\sum_{b\in B}\int W(y_b-z)\,d\mu(z)
+ \le R+\frac{R^2 W(0)}{m^2}\bigl(D_{\rm bad}+2V+|S|\bigr).
+\end{equation}
+Indeed, distances represented in \(S\) cost two orders, with excess
+at most \(2V W(0)\). Each remaining distance costs at most two
+incidences by Lemma~\ref{lem:sharp-pack}. Their combined budget follows
+from \(\sum_{d\ge1}W(Rd/M)\le M/(2R)\). Restore the discarded incidences
+and the \(|S|\) diagonal terms to obtain \eqref{eq:sharp-budget}.
+
+\subsection{A two-tent certificate for every length and center}
+
+\begin{lemma}\label{lem:two-tent}
+Put \(s=25/2\), \(T_h(z)=(1-|z|/h)_+/h\) and
+\(W=T_{1/12}/4+3T_6/4\). For every integer \(n\ge150\), \(R=n/12\),
+finite nonnegative atomic measure \(\mu\) on \([0,R]\), and \(y\in[0,R]\),
+\begin{equation}\label{eq:two-tent}
+ E_W(\mu)+s\int W(y-z)\,d\mu(z)
+       \ge 2\mu([0,R])-R+2+1/50 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Round each \(z\), including the center, to the node indexed by
+\(\lfloor12z+v\rfloor\) with the same \(v\) uniform in \([0,1)\).
+A rounded difference is one of the adjacent integers with the linear
+interpolation probabilities. The knots of \(W\) lie on the mesh, so
+both terms are exact in expectation. At nodes write \(G_{jk}=w_{j-k}\),
+where
+\[
+ w_d=W(d/12)=\big((72-|d|)_+ +1728\,\mathbf1_{d=0}\big)/576 .
+\]
+The first summand counts the overlaps of integer windows of length 72.
+Thus \(G\) is positive semidefinite and \(\sum_{d\in\mathbb Z}w_d=12\).
+For each center \(i\) the certificate constructs charges \(c_j\)
+at nodes \(0,\ldots,n\) satisfying
+\begin{equation}\label{eq:sharp-charge}
+ (Gc)_j+(25/4)w_{j-i}\ge1\quad(0\le j\le n),\qquad
+ c^TGc\le n/12-2-1/50 .
+\end{equation}
+For any nonnegative rounded mass vector \(v'\), expand
+\((v'-c)^TG(v'-c)\ge0\) and multiply the first inequality in
+\eqref{eq:sharp-charge} by \(2v'_j\). Summing proves
+\eqref{eq:two-tent} on the grid and hence before rounding.
+
+Here are the finite checks and their extension to all \(n\).
+Clip each arm \(i,n-i\) at 720, then reflect the shorter arm to the
+left. The clipped length still lies in \([150,1440]\). At each such
+length \(n'\) the centers range from \(\max(0,n'-720)\) to
+\(\lfloor n'/2\rfloor\). A block \([a,b]\) of centers uses the lower
+score \(w_{\max(|j-a|,|j-b|)}\) at node \(j\). In integer units
+\(D_c=12\cdot2^{16}\), set \(K=576G,\ C=D_c c\), and let
+\(d_j=576 w_{\max(|j-a|,|j-b|)}\). The tests are
+\[
+ 4(KC)_j+25D_c d_j\ge2304D_c,\qquad
+ 300C^TKC\le576D_c^2(25n'-606).
+\]
+Two successive length-72 box sums on a zero extension, plus
+\(1728C\), compute \(KC\). Start with \(C_j=2^{16}\) and perform
+28 updates adding the floor of
+\((576D_c-(KC)_j-(25D_c/4)d_j)/(576\cdot12)\), clipping at zero.
+At each extensible cut specified below, reset the entries within
+144 nodes to \(2^{16}\). For each positive residual \(r_j\), add
+\(\lceil r_j/1800\rceil\) to \(C_j\), using \(K_{jj}=1800\).
+Check both displayed inequalities and the cut
+conditions on the resulting integers. The initial blocks have at
+most 12 centers, with each cut case tested alone. Bisect a failed
+block. The integer checker in Appendix~\ref{app:checks} verifies all
+254581 reflected cases in 23035 blocks, of which 721 have cuts.
+It checks \(0\le C_j\le4\cdot2^{16}\) after repair. The box-sum
+prefixes are bounded by \(1585\cdot72\cdot4\cdot2^{16}\) and the
+energy dot product by \(1441(4\cdot2^{16})^2(576\cdot12)<2^{63}\).
+The energy comparison first divides its right side by 300, rounding
+down with unbounded integers.
+
+On a clipped arm of length 720 take its midpoint as a cut. All charges
+within 72 nodes equal \(1/12\) there, and the local score vanishes.
+Insert any number of nodes of that charge at the cut. The finite
+range of \(G\) preserves every old potential, and every new node
+has potential \(1\) by the row sum. Each inserted node therefore
+adds \(1/12\) to \(c^TGc\), just the increase of \(n/12\).
+Old local scores are preserved and new ones vanish. Two clipped arms
+can be extended independently. This proves \eqref{eq:sharp-charge}
+for every length.
+\end{proof}
+
+\subsection{The width and the limiting coefficient}
+
+Write \(x_m=\alpha(G)/m\), \(t_m=(|U|-\alpha(G))/m\). Refine with
+\(L=\lceil m^{1/16}\rceil\) as \(m\to\infty\).
+Equation~\eqref{eq:sharp-window} with \(D=\epsilon M\), followed
+by \(\epsilon\downarrow0\), gives \(\limsup x_m\le1\). Consider a
+subsequence with \(x_m\to x\ge23/25\) and \(t_m\to t\). We claim
+\begin{equation}\label{eq:terminal-slope}
+                  x+\frac{2}{25}\,t\le1 .
+\end{equation}
+Equivalently, the normalized order \(u=x+t\) satisfies
+\(u\le1+(23/2)(1-x)\).
+Take a maximum independent \(S\). If \(\lambda=1-x>0\), put
+\(R=\lceil12/\lambda\rceil/12\), so \(R\ge s\) and
+\(1\le R\lambda\le1+\lambda/12\). If \(t>s\lambda\), one can
+choose \(B\) with \(\lceil sm/R\rceil\) outsiders for large \(m\).
+At this fixed \(R\), use \(H=m^{7/8}\). Then
+\(J=O(m^{19/32})\), \(2|B|J\le H^2\) eventually, and
+\eqref{eq:sharp-discard} is \(o(m^2)\). Its first term is
+\(O(m^{59/32})\), and \(EH=O(m^{31/16})\). Also \(V,P,Q_4=o(m^2)\).
+Hence the right side of \eqref{eq:sharp-budget} tends to \(R\).
+As \(R|B|/m\ge s\), its left side dominates the average of the
+left side of \eqref{eq:two-tent} over \(B\). The lower limit of
+this average is at least
+\[
+ 2Rx-R+2+1/50\ge R+1/50-\lambda/6\ge R+1/150 .
+\]
+This contradiction proves the claim for \(\lambda>0\). If \(x=1\)
+and \(t>0\), choose a fixed mesh length \(R\ge s\) with \(Rt>s\).
+The same lower limit is now \(R+2+1/50\), which proves the endpoint.
+
+\begin{proof}[Limiting bound in Theorem~\ref{thm:main}]
+Put \(\kappa=1-\sigma\). Suppose an outer family covers all Sidon
+sets of size at least \(\kappa m\), has bounded normalized width and
+has log count \(o(m)\). Suppose also that the record size and the
+log count per container are \(o(m)\), and that all limiting pairs
+with \(x\ge\kappa\) satisfy \(t\le s(1-x)\) for some \(s>2\).
+For retention \(1/2<q<1\), Lemma~\ref{lem:moment}
+gives \(\mathbb E\alpha(G_q)/m\le q(x_m+(1-q)t_m)\).
+Discard pairs with \(|F|+\alpha(G)<\lceil\kappa m\rceil\).
+The remaining limit pairs have \(0\le1-x\le\sigma\). By compactness,
+choosing a subsequence of maximizing pairs bounds the normalized
+limiting mean, including the record, by
+\[
+                 B_{\sigma,s}(q)=q[1+\sigma(s(1-q)-1)_+] .
+\]
+If this is below \(\kappa\), choose a fixed positive deviation inside
+the gap. Equation~\eqref{eq:tail} gives a failure probability
+\(\exp(-c m)\) for each pair for some \(c>0\). The total over
+\(\exp(o(m))\) pairs is below \(1/(M+1)\). Take \(M=\lfloor N/q\rfloor\).
+By \eqref{eq:mode} there is an \(N\)-point subset of \([M]\subseteq[2N]\)
+whose Sidon subsets have at most \(\lceil\kappa m\rceil-1<\kappa m\)
+points. Thus the limiting coefficient is at most \(\kappa/\sqrt q\).
+
+For \(0<\sigma<1/s\), \(B_{\sigma,s}(q)=q\) for \(q\) sufficiently
+close to \(\kappa\) from below, giving \(\sqrt{1-\sigma}\).
+At the covered deficit \(\sigma=1/s\), put \(q=\kappa-d\) with
+\(d>0\) small. Then \(B_{\sigma,s}(q)=q(1+d)=\kappa-(1-q)d<\kappa\).
+Letting \(q\uparrow\kappa\) after taking the limsup in \(N\) gives
+\(\sqrt{1-1/s}\). For \eqref{eq:outer-sharp} and
+\eqref{eq:terminal-slope}, \(s=25/2\), so the coefficient is
+\(\sqrt{23/25}\). Squaring the endpoints brackets it strictly between
+\(0.95916630\) and \(0.95916631\).
+\end{proof}
+
+\section{Finite host sizes from two refinements}\label{sec:sharp-finite}
+
+For finite \(N\) we retain exactly the limiting proportion
+\(q=23/25\) in expectation. A first refinement uses the actual
+Sidon target to reduce the container to \(2m\) vertices. A second
+refinement controls a maximum independent set of its graph.
+This gives the following rows, with \(N\ge\lceil q2^{2b}\rceil\)
+in each row \cite[Theorem~1]{SharpThreshold}.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Coefficient \(c\) in \(\sid(A)<c\sqrt N\)& \(2b\)&
+\(\log_2 L_2\)& \(\log_2(1/\eta)\)\\
+\midrule
+\(24/25\)&342&27&13\\
+\(0.9595\)&370&30&14\\
+\(0.95917\)&506&44&20\\
+\(0.95916631\)&698&63&30\\
+\(0.9591663046627\)&1024&95&45\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Two estimates at fixed refinement level}
+
+Put \(f(A,L)=12A/L\). For \(L\ge12\) the records of the five queries
+satisfy \(|F|/m\le f(A,L)\) and
+\[
+ m^{-1}\log\#\{\text{outputs from }C\}
+       \le f(A,L)(1+\log(L/12)).
+\]
+Indeed, the first two rules together remove at least \(L\) vertices
+per positive answer and record at most \(2|C|/L\) points. The next
+two together spend at least \(L^2\) new edges per positive answer,
+out of at most \(2|C|L\) insertions, and record at most \(4|C|/L\)
+points. The last rule spends at least \(L^3\) triple insertions from
+a total of \(6|C|L^2\), recording one vertex each time. Weight the
+resulting subset count by \((12/L)^{|F|}\) as in \S\ref{sec:sharper}.
+
+In an independent \(S\subseteq U\) we may now use \(J=3L^2\).
+To see this, take \(k'\ge1\) disjoint pairs representing one sum or
+one positive difference. The \(\binom{k'}2\) unions of two pairs are
+distinct edge-free quadruples. Each active one uses two matched pairs,
+and each matched pair belongs to fewer than \(L^2\) active quadruples
+by rule~4. Each other quadruple contains a stored triple with a full
+matched pair. That pair belongs to fewer than \(L\) stored triples by
+rule~2, and the third vertex fixes its matched partner. Thus
+\(\binom{k'}2\le k'(L^2-1)/2+k'(L-1)\), or \(k'\le L^2+2L-2\).
+At a given sum the off-diagonal pairs form a matching. At a given
+positive difference the edges form paths and split into two matchings
+by alternation. Counting both orders of a sum and at most one diagonal
+gives the claimed bound, since \(2(L^2+2L-2)+1\le3L^2\).
+For a Sidon seed, \(J=2\) suffices.
+
+Take \(H=h\sqrt m\), \(h^2\ge26J\), \(A\le401,\ L^2\le m\) and a
+mesh length \(s\le R\le m/2\). Suppose \(|S|\le9m/8\). If at least
+\(sm/R\) outsiders are available, choose \(|B|=\lceil sm/R\rceil
+\le13m/R\). This ensures \(2|B|J\le H^2\). Averaging
+\eqref{eq:two-tent} over \(B\) and applying \eqref{eq:sharp-budget}
+gives
+\begin{equation}\label{eq:finite-tents}
+  2R|S|/m-R+2+1/50\le R+\mathcal E(R),\qquad
+  \mathcal E(R)=C_0+C_1R+C_2R^2 .
+\end{equation}
+With \(W_0=W(0)=25/8\), the coefficients are
+\begin{align*}
+ C_0 &=W_0\,1521J/h^2,\\
+ C_1 &=13W_0L\big((1+300J)/m+8h/\sqrt m\big),\\
+ C_2 &=W_0\big(48\cdot2^{16}\sqrt{L/m}+A(108L^3+1)/m\big).
+\end{align*}
+The first term uses \(8\cdot13^2\cdot9/8=1521\) in the outsider
+count. The term linear in \(R\) comes from \(|B|L\) graph edges.
+The numerator in the quadratic term is \(48P+100Q_4+2V+Am\) before
+division by \(m^2\).
+
+\subsection{A width bound with finite error}
+
+For one row set \(m_0=2^b,\ \delta=1-q,\ s=1/\delta\),
+\(\rho=10^{-20}\lfloor10^{20}\sqrt q\rfloor\), and \(\kappa=c\rho\).
+Use \(L_1=2^{18}L_2\), \(h_1=2^{12}\), \(h_2=2^{11}L_2\) and
+\(R_*=3/\eta\). Let \(f_1=f(401,L_1)\), \(f_2=f(2,L_2)\).
+Write \(\mathcal E_i\) for \(\mathcal E\) at the \(i\)-th choice
+of \(A,L,h,J\). The target has size \(k=\lceil\kappa m\rceil\), where
+\(q<\kappa\le1-1/m_0\).
+
+In the first refinement, fix a Sidon \(k\)-set \(I\) in an outer
+container. The independent seed \(S=I\setminus F_1\) is itself Sidon
+and \(|S|/m\ge\kappa-f_1\ge q\). If there were at least \(m\)
+outsiders, \eqref{eq:finite-tents} with \(R=s,\ J=2\) would have
+left side at least \(R+1/50\), since \(s(1-q)=1\). The bound
+\(\mathcal E_1(s)<1/50\) excludes this. Therefore the output
+\(F_1\cup U_1\) has fewer than \(k+m\le2m\) points. Use this entire
+output as the next container, so the second record alone is charged
+against the size of a surviving target.
+
+In the second graph take a maximum independent \(S\), put
+\(x=|S|/m,\ t=|U_2|/m-x\), and keep only pairs with
+\(|F_2|+\alpha(G)\ge k\). Now \(x\ge\kappa-f_2\ge q+\eta\).
+At \(A=2,L=L_2,\ D=\eta M/2\), \eqref{eq:sharp-window} gives
+\[
+ x^2\le(1+\eta/2)\left(1+\frac{2A(1+8L^3)}{\eta m}\right)
+       \le(1+\eta/2)^2,
+\]
+using \(A(1+8L^3)/m\le\eta^2/4\). Thus \(x\le9/8\) and
+\(\lambda=1-x+\eta\) satisfies \(\eta/2\le\lambda\le\delta\).
+Take \(R=\lceil12/\lambda\rceil/12\), so \(s\le R\le R_*\) and
+\(R\lambda\le1+\delta/12\). If \(t\ge s\lambda\), there are enough
+outsiders for \eqref{eq:finite-tents}, whose left side is at least
+\[
+ R+1/50-\delta/6+2\eta R=R+1/150+2\eta R .
+\]
+With \(J=3L_2^2\), the two endpoint checks
+\(\mathcal E_2(0)<1/150\) and
+\(\mathcal E_2(R_*)<1/150+2\eta R_*\) contradict this lower
+bound, since \(\mathcal E_2(R)-2\eta R\) is convex and its maximum
+is attained at an endpoint. We conclude that every retained
+second graph satisfies
+\begin{equation}\label{eq:finite-width}
+                           x+\delta t<1+\eta .
+\end{equation}
+
+\subsection{The tail and the exact host size}
+
+\begin{proof}[Finite bound in Theorem~\ref{thm:main}]
+Use Lemma~\ref{lem:moment}, writing \(T=|U_2|-\alpha(G)\) and
+\(X=\alpha(G_q)\). For \(y\ge1\), Bernoulli's inequality gives
+\(B_y\le A_y^{1+\delta}\), because \(q(1+\delta)=1-\delta^2\).
+By \eqref{eq:finite-width},
+\[
+ \mathbb E y^X\le A_y^{\alpha(G)-T}B_y^T
+       \le A_y^{\alpha(G)+\delta T}\le A_y^{(1+\eta)m}.
+\]
+For \(v\ge0\), \(\psi(v)=\log(1-q+qe^v)\) has \(\psi'(0)=q\) and
+\(\psi''(v)=p_v(1-p_v)\le q\delta\), where
+\(p_v=qe^v/(1-q+qe^v)\ge q>1/2\). Set
+\(z=\kappa-f_2-q(1+\eta)>0\). Use exponential Markov with
+\(v=z/[q\delta(1+\eta)]\) and \(\psi(v)\le qv+q\delta v^2/2\).
+The probability that a target survives in this pair is at most
+\(\exp(-mD_*)\), where \(D_*=z^2/[2q\delta(1+\eta)]\).
+
+Put \(M=\lfloor N/q\rfloor\). Including the factor \(M+1\) for exact
+size in \eqref{eq:mode}, the normalized log count is at most
+\[
+ K(m)=(2p_0+1/m)2\log m
+       +\sum_{i=1}^2 f_i(1+\log(L_i/12))+3(\log m)/m .
+\]
+Here \(p_0\) is from \eqref{eq:outer-sharp}. The following rational
+upper bounds at \(m_0\) are rounded outwards. The two columns for the
+second pass divide \(\mathcal E_2(R)\) by \(1/150+2\eta R\).
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(2b\)&\(50\mathcal E_1(s)\)&\(R=0\)&\(R=R_*\)&\(K(m_0)/D_*\)\\
+\midrule
+342 & .045 & .510 & .898 & .994\\
+370 & .029 & .510 & .898 & .942\\
+506 & .029 & .510 & .898 & .840\\
+698 & .029 & .510 & .898 & .908\\
+1024& .029 & .510 & .160 & .383\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the first row has \(z>0.0006871\),
+\(K(m_0)<0.000003188\) and \(D_*>0.000003207\).
+The checker in Appendix~\ref{app:checks} uses rational squaring for
+\(\rho\), rounds \(\sqrt L\) up and \(\sqrt{m_0}\) down, and bounds
+the outer sampling probability by a dyadic rational using its cube.
+It uses \(\log2<7/10\) and
+\(\log(L_i/12)\le\log(L_i/8)\), and checks \(L_i^2\le m_0\),
+\(26J_i\le h_i^2\), \(2R_*\le m_0\), both record margins and the
+seed window. For \(m\ge m_0\) the incidence errors and window bound
+decrease or stay constant. The \(m\)-dependent costs are multiples of
+\((\log m)^{4/3}/m^{1/3}\) and \((\log m)/m\), decreasing for
+\(\log m>4\).
+
+For \(N\ge\lceil q2^{2b}\rceil\) we have \(m\ge m_0\). The union
+bound is strictly below \(1/(M+1)\) since \(K(m)<D_*\), so some
+\(N\)-element set \(A\subseteq[M]\subseteq[2N]\) satisfies
+\[
+    \sid(A)\le k-1<\kappa m\le c\rho\sqrt{N/q}\le c\sqrt N .
+\]
+The first row gives \(c=24/25\) for every \(N\ge2^{342}\).
+\end{proof}
