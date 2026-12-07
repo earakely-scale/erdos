@@ -52,6 +52,7 @@ import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944KGeFive
 import ErdosSwarm.Erdos944LargeKExport
+import ErdosSwarm.Erdos673Tao
 
 /-!
 # Results
@@ -400,5 +401,10 @@ than `r` edges. Proved with the cyclic binary cubes at radices 4 and 6 glued at 
 `k ≥ 1 + (2 ^ (r+1) - 1) (3 ^ (r+1) - 1)`; a solved variant of Erdős #944, not the open problem. -/
 theorem erdos_944_variants_large_k_for_any_r : type_of% @Erdos944.erdos_944.variants.large_k_for_any_r :=
   @ErdosSwarm.Erdos944.LargeK.large_k_for_any_r
+
+/-- Tao's two-sided bound for Erdős #673: for `m ∣ n` with `m > 1`, `τ(n / m) / m ≤ G n ≤ τ(n)`.
+Textbook variant, not the open problem. -/
+theorem erdos_673_variants_tao : type_of% @Erdos673.erdos_673.variants.tao :=
+  @ErdosSwarm.Erdos673.tao
 
 end ErdosSwarm.Results
