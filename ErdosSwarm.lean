@@ -17,6 +17,7 @@ import ErdosSwarm.Erdos91NoFiveProfiles
 import ErdosSwarm.Erdos91Hexagon
 import ErdosSwarm.Erdos91Seven
 import ErdosSwarm.Erdos91EightNine
+import ErdosSwarm.Erdos91Eight
 import ErdosSwarm.Erdos91Small
 import ErdosSwarm.Erdos91Plateau
 import ErdosSwarm.Erdos91Frequency

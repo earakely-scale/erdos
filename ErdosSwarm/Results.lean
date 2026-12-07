@@ -6,6 +6,7 @@ import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91Six
 import ErdosSwarm.Erdos91Seven
+import ErdosSwarm.Erdos91Eight
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos955AliquotResidues
@@ -90,6 +91,16 @@ theorem erdos_91_test_dissimilar_circleSeven_wheelSeven : type_of% @Erdos91.erdo
 /-- The regular heptagon and the wheel both minimize the number of distances for seven points. -/
 theorem erdos_91_variants_seven : type_of% @Erdos91.erdos_91.variants.seven :=
   ErdosSwarm.Erdos91.not_uniqueMinimizer_seven
+
+/-- Eight points determine at least four distances, and the accepted non-similar four-distance
+sets show that the minimizer for eight points is not unique. -/
+theorem erdos_91_variants_eight : type_of% @Erdos91.erdos_91.variants.eight :=
+  ErdosSwarm.Erdos91.not_uniqueMinimizer_eight
+
+/-- Nine points determine at least four distances, and the accepted non-similar four-distance
+sets show that the minimizer for nine points is not unique. -/
+theorem erdos_91_variants_nine : type_of% @Erdos91.erdos_91.variants.nine :=
+  ErdosSwarm.Erdos91.not_uniqueMinimizer_nine
 
 theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :=
   ErdosSwarm.Erdos954.lower
