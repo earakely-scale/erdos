@@ -70,6 +70,7 @@ import ErdosSwarm.Erdos20Product
 import ErdosSwarm.Erdos20Subdivision
 import ErdosSwarm.Erdos20FourPetal
 import ErdosSwarm.Erdos20OddCliques
+import ErdosSwarm.Erdos20SmallGround
 import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28Four
