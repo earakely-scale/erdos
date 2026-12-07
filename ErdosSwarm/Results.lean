@@ -114,6 +114,7 @@ import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
+import ErdosSwarm.Erdos270Linear
 
 /-!
 # Results
@@ -895,5 +896,11 @@ theorem erdos_629_variants_n_two : type_of% @_root_.Erdos629.erdos_629.variants.
 since `B₂(m) ∣ m` gives the bound `(n + 2)^2 ≤ 9 n²`. -/
 theorem erdos_367_variants_k_le_two : type_of% @_root_.Erdos367.erdos_367.variants.k_le_two :=
   ErdosSwarm.Erdos367.k_le_two
+
+/-- Erdős #270, `variants.linear` (Crmarić–Kovač): `∑_{m ≥ 1} 1/((m+1)⋯(2m))` is irrational.
+Its `N`-th denominator `P N` is a multiple of all earlier ones, and `P N` times the tail lies in
+`(0, 1/(2N+3)]`, which no rational `a/b` allows once `N = b`. -/
+theorem erdos_270_variants_linear : type_of% @_root_.Erdos270.erdos_270.variants.linear :=
+  ErdosSwarm.Erdos270.linear
 
 end ErdosSwarm.Results
