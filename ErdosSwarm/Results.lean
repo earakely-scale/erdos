@@ -102,6 +102,7 @@ import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos436TwoTwo
+import ErdosSwarm.Erdos436EvenThree
 
 /-!
 # Results
@@ -156,6 +157,12 @@ theorem erdos_934_variants_h_one : type_of% @_root_.Erdos934.erdos_934.variants.
 `4, 5` or `9, 10`), with equality for the infinitely many primes `p ≡ 43 (mod 840)`. -/
 theorem erdos_436_variants_two_two : type_of% @_root_.Erdos436.erdos_436.variants.two_two :=
   ErdosSwarm.Erdos436.runLimsup_two_two
+
+/-- Erdős #436, `Λ(k, 3) = ∞` for even `k` (Lehmer–Lehmer): `k`th powers are squares, and for
+primes `p ≡ 3 (mod 4 ∏ m)` over `m ≤ N + 2`, `m ≡ 2 (mod 3)`, Jacobi reciprocity makes every such
+`m` a non-square, so no run of three residues starts in `[1, N]`; Dirichlet gives such `p`. -/
+theorem erdos_436_variants_even_three : type_of% @_root_.Erdos436.erdos_436.variants.even_three :=
+  ErdosSwarm.Erdos436.even_three
 
 /-- Van der Waerden's theorem: some `N` forces a monochromatic `k`-term progression in every
 `r`-colouring of `{1, …, N}` (from Mathlib's Hales–Jewett theorem). -/

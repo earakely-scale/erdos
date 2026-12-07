@@ -553,6 +553,7 @@ import ErdosSwarm.Erdos712Limit
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos436TwoTwo
+import ErdosSwarm.Erdos436EvenThree
 
 /-!
 # The erdos swarm's proofs
