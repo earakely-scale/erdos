@@ -81,6 +81,7 @@ import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
+import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos640Three
@@ -675,6 +676,11 @@ theorem erdos_1182_variants_F_ge_pred : type_of% @_root_.Erdos1182.erdos_1182.va
 all denominators available terminates (the numerator of the remainder strictly decreases). -/
 theorem erdos_282_variants_fibonacci : type_of% @_root_.Erdos282.erdos_282.variants.fibonacci :=
   @ErdosSwarm.Erdos282.fibonacci
+
+/-- Erdős #295, textbook helper `exists_k`: for every `N`, `1` is a sum `1/n₁ + ⋯ + 1/n_k` with
+`N ≤ n₁ < ⋯ < n_k`. Take `1/N' + ⋯ + 1/(K-1)` just below `1` and expand the rest greedily. -/
+theorem erdos_295_exists_k : type_of% @_root_.Erdos295.exists_k :=
+  @ErdosSwarm.Erdos295.exists_k
 
 /-- Erdős #640, `k = 3`: every finite graph of chromatic number at least 3 has an odd cycle whose
 vertices induce a graph of chromatic number at least 3. -/
