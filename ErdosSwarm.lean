@@ -10,6 +10,7 @@ import ErdosSwarm.Erdos91TwoDistances
 import ErdosSwarm.Erdos91Six
 import ErdosSwarm.Erdos91Hexagon
 import ErdosSwarm.Erdos91Seven
+import ErdosSwarm.Erdos91EightNine
 import ErdosSwarm.Erdos91Small
 import ErdosSwarm.Erdos91Plateau
 import ErdosSwarm.Erdos91Frequency
