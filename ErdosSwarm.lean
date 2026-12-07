@@ -126,6 +126,7 @@ import ErdosSwarm.Erdos669ParallelRows
 import ErdosSwarm.Erdos669PairBound
 import ErdosSwarm.Erdos669RichLineDensity
 import ErdosSwarm.Erdos669BurrGrunbaumSloane
+import ErdosSwarm.Erdos507Four
 import ErdosSwarm.Erdos507Upper
 import ErdosSwarm.Erdos507Lower
 import ErdosSwarm.Erdos670Separated
