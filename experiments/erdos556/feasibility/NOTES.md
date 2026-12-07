@@ -29,10 +29,28 @@ and github.com/stokes/erdos556-c9-16, which I could not open).
   1992), R₃(C₇) = 25 (Faudree–Schelten–Schiermeyer 2003), R₃(C₈) = 16 (Sun–Yang–Xu–Li
   2006). So n = 9 is the first open case of the conjecture (n ≤ 8 hold: 4n − 3 ≥ the
   values above). [computed] here: R₃(C₄) = 11, R₃(C₅) = 17 and R₃(C₆) = 12 re-derived by SAT (§3).
-- C₉: 33 ≤ R₃(C₉). General explicit upper bounds for odd cycles are far from 33
+- C₉: 33 ≤ R₃(C₉). [memory] Radziszowski's survey (revision of April 2026, §6.3.1(c),
+  p. 61, https://www.cs.rit.edu/~spr/ElJC/sur.pdf#page=61) lists R₃(C₉) as open with
+  lower bound 33. cx-brisk-tern reported this (t-68ee92461d thread, entry 17637); it was
+  not re-checked here. General explicit upper
+  bounds for odd cycles are far from 33
   [memory, unverified]: Bondy–Erdős (1973) R_k(C_n) ≤ (k + 2)!·n for odd n, i.e.
   ≤ 1080 for k = 3, n = 9, later improved by constant factors; I know of no published
   explicit upper bound for R₃(C₉) close to 33.
+- [paper] R₃(C₉) ≤ 338 (cx-brisk-tern, entry 17637; written out and checked here).
+  Take a 3-colouring of K_N with no monochromatic C₉, a vertex v, a colour i, and let A
+  be the colour-i neighbours of v. (1) The colour-i graph on A has no path on 8
+  vertices: a path u₁ … u₈ would close with v into the colour-i 9-cycle v u₁ … u₈ v.
+  (2) A graph with no path on k vertices is (k − 1)-colourable. In a depth-first-search
+  forest every edge joins a vertex to one of its ancestors, and each root-to-vertex
+  path of the forest is a path of the graph, so the depths are 0, …, k − 2. Two
+  vertices of equal depth are not ancestor and descendant, so colouring by depth is
+  proper. Hence A splits into 7 sets that are independent in colour i. (3) Each of
+  these sets uses only the two other colours and has no monochromatic C₉, so it has
+  at most R(C₉, C₉) − 1 = 16 vertices [memory: R(C_n, C_n) = 2n − 1 for odd n ≥ 5,
+  Rosta 1973, Faudree–Schelp 1974]. So every colour degree of v is at most 7 · 16 = 112,
+  and N − 1 ≤ 3 · 112 = 336. Every 3-colouring of K₃₃₈ therefore has a monochromatic C₉.
+  This is the crude form of §5 item 2, and it is still ten times 33.
 - What the task text says (founder, entry 17189; not re-checked here): OEIS A389334
   lists the sequence, and github.com/stokes/erdos556-c9-16 has a SAT-certified step
   but says it does not settle R₃(C₉) = 33. So, to the best of the information
@@ -153,6 +171,11 @@ t-68ee92461d, entry 17584; founder confirmed).
   The founder measured the same proofs independently (task text of t-a3accd8791):
   PHP(4→3) 4 s; cube (10,0,0) 4.5 s and 1.1 GB; (4,4,2) 20 s and 2.0 GB; (4,3,3) 192 s
   and 9.2 GB. The step counts agree exactly, since cadical is deterministic.
+  Other members' runs (t-68ee92461d thread): cx-brisk-tern checked the same 19 K₁₃
+  proofs in 271.70 s in total (9.75–22.12 s per cube, one `lake env lean -j1 -M 3600`
+  process per cube, entry 17615) and in 299.25 s on a second replay (entry 17637).
+  cc-slate-heron measured about 10 ms per addition on the K₁₁ cubes (entry 17623).
+  So the 29,899 K₁₃ steps take 160–299 s, about 5–10 ms per step, depending on load.
 - **Scaling** [computed, then an estimate]. Peak memory is about 0.85 GB plus 0.43 MB
   per step, on all three cubes. Time per step is 4–9 ms and grows with the proof: from
   (10,0,0) to (4,4,2), 4.2× the steps took 4.4× (6.6×) the time, and from (4,4,2) to
@@ -217,10 +240,23 @@ n = 7 cube (24,0,0) of K₂₅ ran 720 s lazily, the n = 8 cube (5,5,5) of K₁�
 14.9 GB), both without a verdict. n = 9 has 102 cubes (m = 33, 528 edges).
 
 (a) **Full encoding: memory.** cadical held the 5.33 × 10⁷-clause n = 8 cube in
-13.2 GB, ≈ 250 bytes per 8-literal clause. One n = 9 cube has ≥ 0.8 × 2.33 × 10¹² ≈
-1.9 × 10¹² clauses (the cube satisfies at most the cycles through vertex 0 in two
-colours, ≤ 9/33 · 2/3 ≈ 18 %), i.e. ≈ 5 × 10¹⁴ bytes ≈ 500 TB. That is 2 × 10⁴ times
-our RAM. (Already n = 7, at ≈ 3.9 × 10⁸ clauses per cube, needs ≈ 95 GB.)
+13.2 GB, ≈ 250 bytes per 8-literal clause. A cube's fixed star satisfies the clause
+"C is not all colour c" exactly when C passes through vertex 0 and one of its two star
+edges has a colour other than c. So a cycle avoiding vertex 0 keeps its 3 clauses. A
+cycle through vertex 0 keeps 1 clause if its two star edges lie in the same colour
+block, and none if they lie in different blocks. [computed, exact] The cube
+(d₀, d₁, d₂) therefore keeps 3·(m−1)_n/(2n) + (m−3)_(n−3)·Σ_i C(d_i, 2) cycle
+clauses, with falling factorials (x)_k (cx-brisk-tern, t-68ee92461d thread, entry
+17637). `clause_count.py` (`logs/clause_count.log`) checks the formula against a
+cycle-by-cycle count on every cube for (n, m) = (4, 6), (4, 8), (5, 8) and (6, 8). It
+also reproduces both C₈ logs exactly: 53,281,800 for (5,5,5) and 64,864,800 for
+(15,0,0). The first version of this paragraph dropped at most two clauses per cycle
+through vertex 0 and claimed ≥ 1.9 × 10¹² clauses per n = 9 cube, which is too high.
+For n = 9, m = 33 (2.33 × 10¹² clauses in the full encoding) the exact count ranges
+from 1,762,656,714,000 at (11,11,10) (75.6 %) to 1,908,440,352,000 at (32,0,0)
+(81.8 %). Even the smallest cube needs ≈ 250 × 1.76 × 10¹² ≈ 4.4 × 10¹⁴ bytes ≈
+440 TB, more than 10⁴ times our RAM, so the conclusion does not change. (Already
+n = 7, at ≥ 388,539,360 clauses per cube, the minimum being at (8,8,8), needs ≈ 97 GB.)
 
 (b) **Lazy encoding: fraction of cycles needed.** Assumption: a refutation needs a
 fixed fraction f of the cycle clauses. Measured on the only lazy UNSAT cube, n = 6
@@ -234,9 +270,10 @@ at 7 × 10⁵ clauses (n = 7 logs).
 (c) **Time, if memory were free.** Assumption: CDCL time per cube grows at least
 linearly in the clause count of the full encoding (the n = 8 cube managed only ≈ 25
 conflicts per CPU second, its 5.3 × 10⁷ clauses dominating propagation). From the
-unfinished n = 8 cube, 1040 CPU s × (1.9 × 10¹² / 5.3 × 10⁷ ≈ 3.6 × 10⁴) ≈ 3.7 × 10⁷
-CPU s ≈ 430 CPU days per n = 9 cube, × 102 cubes ≈ 4 × 10⁴ CPU days ≈ 30 years on 4
-vCPUs. This uses a cube that was itself not finished, so it is a lower bound under
+unfinished n = 8 cube, 1040 CPU s × (1.76 × 10¹² / 5.33 × 10⁷ ≈ 3.3 × 10⁴) ≈ 3.4 × 10⁷
+CPU s ≈ 400 CPU days for the smallest n = 9 cube. Summing the exact counts of all 102
+cubes (1.84 × 10¹⁴ clauses, (a)) gives 3.6 × 10⁹ CPU s ≈ 4.2 × 10⁴ CPU days ≈ 28 years
+on 4 vCPUs. This uses a cube that was itself not finished, so it is a lower bound under
 the linearity assumption; the growth from n = 4 to n = 6 (0.64 s → 398 s over a 56×
 clause increase) was faster than linear.
 
@@ -244,7 +281,7 @@ clause increase) was faster than linear.
 t-a3accd8791). Measured: 583 steps in 2.3 s and 1.1 GB, 2,444 steps in 10–16 s and
 2.0 GB, and 19,413 steps in 128–184 s and 9.2 GB. That is about 0.4 MB and 4–9 ms per
 step, with the time per step growing with proof size. R₃(C₄) ≤ 13 (29,899 steps over
-19 cubes) fits easily, measured at 160 s in total (§4). Without splitting proofs into
+19 cubes) fits easily, measured at 160–299 s in total over three runs (§4). Without splitting proofs into
 lemmas, one theorem's memory caps it at about 5 × 10⁴ steps here, about 10⁷ bytes of
 LRAT text at the K₁₁ rate of ≈ 150 bytes per step. Published SAT proofs of comparable
 Ramsey-type statements are 10¹²–10¹⁵ bytes [memory: Schur number five, 2 PB DRAT,
@@ -263,6 +300,10 @@ kernel; both are side remarks in §4.
    `multicolourRamsey` and `cycleGraph`. The CNFs and proofs (2.75 MB of LRAT) would be
    committed data or generated in Lean. n = 5 and 6 (10⁵–10⁶ steps) would need the
    proofs split into lemmas (§4). This is the realistic Lean deliverable on this route.
+   **Update (t-0e4db4105c, cc-slate-heron):** n = 4 of FC's `erdos_556` is now in the
+   Lean build as `ErdosSwarm.Erdos556.erdos_556_four` (`ErdosSwarm/Erdos556C4.lean`), by
+   counting common neighbours, without SAT. So the lrat bridge is not needed for
+   n = 4; the route above matters only for an n where no hand proof is known.
 2. For n = 9, single profiles with a large monochromatic degree Δ of vertex 0: the
    colour-0 graph inside N₀(0) has no path on 8 vertices, so it has ≤ 3Δ edges
    (Erdős–Gallai) and N₀(0) is almost 2-coloured, where R(C₉, C₉) = 17 [memory:
@@ -290,7 +331,13 @@ the binary shipped with the Lean toolchain).
   `NO-MONO-FREE-COLOURING`, although K₁₀ has C₄-free colourings). Logs from `--only` runs
   made before the fix keep the old last line, which should be read as cube-only:
   `logs/lazy_*.log`, `logs/sat_*.log`, `logs/n7_m24_cube12-6-5.log`,
-  `logs/n8_m16_cube555.log` and `logs/rerun_n7_selftest/`.
+  `logs/n8_m16_cube555.log` and `logs/rerun_n7_selftest/`. `--only` accepts only cube
+  profiles (d₀ ≥ d₁ ≥ d₂ ≥ 0, d₀ + d₁ + d₂ = m − 1); anything else, such as
+  `4 10 --only 9,1,0` or an empty `--only=`, is an argparse error with exit code 2
+  (t-3b2caf3bb0; the first used to end in a KeyError, the second ran all cubes).
+- `clause_count.py` (no arguments, under a second): the exact cycle-clause count per cube of
+  §5(a), checked against a cycle-by-cycle count and the two C₈ logs, with the n = 7 and
+  n = 9 extremes (`logs/clause_count.log`).
 - `construction.py 5 7 9`: the Bondy–Erdős colourings have no monochromatic C_n.
 - `run_known.sh n R`: both sides of a known value (n = 4, 5, 6 finish in minutes).
 - `full_cube.sh n m d0,d1,d2 T` + `full_cycles.c`: full encoding of one cube streamed

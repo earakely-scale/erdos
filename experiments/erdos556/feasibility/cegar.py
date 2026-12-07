@@ -17,7 +17,8 @@ Variables: x(e, c) = edge e has colour c (c = 0, 1, 2).  Clauses:
 Last line: the verdict for K_m over all cubes (NO-MONO-FREE-COLOURING, COLOURING-FOUND or
 UNDECIDED); with --only d0,d1,d2 it is CUBE-UNSAT, CUBE-SAT, CUBE-TIMEOUT or CUBE-DUMPED
 for that cube alone (a CUBE-SAT colouring is a colouring of K_m; CUBE-UNSAT is not a
-statement about K_m).
+statement about K_m).  --only takes only cube profiles, d0 >= d1 >= d2 >= 0 with
+d0 + d1 + d2 = m - 1; any other value, empty included, is an argparse error (exit code 2).
 
 The loop calls the cadical binary afresh each round (no incremental API here), so run
 times are an upper bound on what an incremental solver would need.
@@ -291,12 +292,22 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--verbose", type=int, default=0)
     args = ap.parse_args()
-    if args.dump_base and not args.only:
+    if args.dump_base and args.only is None:
         ap.error("--dump-base needs --only")
     rng = random.Random(args.seed)
     profs = profiles(args.m, args.maxdeg)
-    if args.only:
-        profs = [tuple(int(t) for t in args.only.split(","))]
+    if args.only is not None:
+        # Only cubes of the cover are accepted: d0 >= d1 >= d2 >= 0 with d0 + d1 + d2 = m - 1
+        # (any other triple used to crash later with a KeyError on a missing star edge).
+        # An empty value (--only= or --only "$unset") is an error too, not "all cubes".
+        try:
+            prof = tuple(int(t) for t in args.only.split(","))
+        except ValueError:
+            prof = ()
+        if prof not in profiles(args.m, args.maxdeg):
+            ap.error(f"--only {args.only!r}: not a cube profile for m={args.m}; need three integers "
+                     f"d0 >= d1 >= d2 >= 0 with d0+d1+d2 = m-1 = {args.m - 1}")
+        profs = [prof]
     print(f"n={args.n} m={args.m} cubes={len(profs)} maxdeg={args.maxdeg} cap={args.cap} "
           f"seed={args.seed} full={args.full} lex={args.lex}", flush=True)
     t0 = time.time()
@@ -307,7 +318,7 @@ def main():
         print(json.dumps(r), flush=True)
         if r["result"] == "SAT" and args.stop_sat:
             break
-    if args.only:
+    if args.only is not None:
         # One cube says nothing about K_m as a whole unless it is SAT: an UNSAT cube only
         # excludes colourings with that profile at vertex 0.
         verdict = "CUBE-" + r["result"]

@@ -1,0 +1,9 @@
+brute force n=4 m=6: formula matches on all 5 cubes: True
+brute force n=4 m=8: formula matches on all 8 cubes: True
+brute force n=5 m=8: formula matches on all 8 cubes: True
+brute force n=6 m=8: formula matches on all 8 cubes: True
+n=8 m=16 cube (5, 5, 5): formula 53,281,800, log 53,281,800, equal: True
+n=8 m=16 cube (15, 0, 0): formula 64,864,800, log 64,864,800, equal: True
+n=7 m=25: 61 cubes; full encoding 519,156,000 clauses; left per cube: min 388,539,360 at (8, 8, 8) (0.7484), max 422,246,880 at (24, 0, 0) (0.8133); sum over all cubes 24,276,035,520
+n=9 m=33: 102 cubes; full encoding 2,332,538,208,000 clauses; left per cube: min 1,762,656,714,000 at (11, 11, 10) (0.7557), max 1,908,440,352,000 at (32, 0, 0) (0.8182); sum over all cubes 183,846,420,576,000
+ALL CHECKS PASS
