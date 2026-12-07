@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap75.Main512
 import ErdosSwarm.Erdos530Gap96.Charge
+import ErdosSwarm.Erdos530Gap96.Cover
 import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Energy
@@ -53,10 +54,7 @@ set_option exponentiation.threshold 1024
 
 /- **A2** and **A3** are proved in `Fingerprint.lean`. -/
 
-/-- **A4.** The cover: `𝒞 = (fingerprints96 M).image (extension M)`, from A1–A3 and a
-`seedSize`-element subset of a larger Sidon set. -/
-theorem cover96 : Cover96 := by
-  sorry
+/- **A4** (`cover96`) is proved in `Cover.lean`. -/
 
 /- ## Stage B: the refinement at the fixed level `2^46` -/
 
