@@ -22,6 +22,7 @@ import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos667Monotone
+import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
@@ -201,6 +202,11 @@ theorem erdos_1088_f_isLeast : type_of% @_root_.Erdos1088.f_isLeast :=
 `q` strengthens local density, so `H(n; p, q)` can only grow). -/
 theorem erdos_667_variants_monotoneOn : type_of% @_root_.Erdos667.erdos_667.variants.monotoneOn :=
   ErdosSwarm.Erdos667.monotoneOn
+
+/-- Erdős #667: at the right endpoint `q = C(p-1, 2) + 1` the exponent is `c(p, q) = 1` (each vertex
+misses at most `p - 2` others, so a greedy clique has `n / (p - 1)` vertices). -/
+theorem erdos_667_variants_endpoint : type_of% @_root_.Erdos667.erdos_667.variants.endpoint :=
+  ErdosSwarm.Erdos667.endpoint
 
 /-- Erdős's conditional counterexample: if `2183 + 30030d` and `2201 + 30030d` are both prime,
 they are consecutive primes and every number between them has least prime factor `< 18`. -/
