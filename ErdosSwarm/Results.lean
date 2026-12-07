@@ -41,6 +41,7 @@ import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Cubic
 import ErdosSwarm.Erdos588Sylvester
+import ErdosSwarm.Erdos588Karteszi
 import ErdosSwarm.Erdos69Irrationality
 import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
@@ -310,6 +311,12 @@ theorem erdos_588_variants_sylvester : type_of% @Erdos588.erdos_588.variants.syl
 finite bound `n² - 3n ≤ 6 f₃(n)`. -/
 theorem erdos_588_variants_three_lower : type_of% @Erdos588.erdos_588.variants.three_lower :=
   ErdosSwarm.Erdos588.three_lower_eventually
+
+/-- Kárteszi (1963): `f_k(n) ≫_k n log n` for `k ≥ 4`. The grid `{0, …, k-1}^d` has `d k^(d-1)`
+coordinate lines with `k` points each; a faithful projection to the plane gives
+`d k^(d-1) ≤ f_k(k^d)`, and monotonicity of `f_k` fills in the other `n`. -/
+theorem erdos_588_variants_karteszi : type_of% @_root_.Erdos588.erdos_588.variants.karteszi :=
+  ErdosSwarm.Erdos588.karteszi_lower_bound
 
 /-- Irrationality of the binary series of distinct prime-factor counts. -/
 theorem erdos_69_main : type_of% @Erdos69.erdos_69 :=
