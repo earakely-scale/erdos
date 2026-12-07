@@ -55,6 +55,7 @@ import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944KGeFive
 import ErdosSwarm.Erdos944LargeKExport
 import ErdosSwarm.Erdos673Tao
+import ErdosSwarm.Erdos261
 
 /-!
 # Results
@@ -421,5 +422,23 @@ theorem erdos_944_variants_large_k_for_any_r : type_of% @Erdos944.erdos_944.vari
 Textbook variant, not the open problem. -/
 theorem erdos_673_variants_tao : type_of% @Erdos673.erdos_673.variants.tao :=
   @ErdosSwarm.Erdos673.tao
+
+/-- Borwein–Loring for Erdős #261: with `n = 2^(m+1) - m - 2`, `n/2^n = ∑_{n<k≤n+m} k/2^k`.
+Textbook variant, not the open problem. -/
+theorem erdos_261_variants_borwein_loring : type_of% @Erdos261.erdos_261.variants.borwein_loring :=
+  fun m _ => ErdosSwarm.Erdos261.borwein_loring m
+
+/-- For `m ≥ 2`, `n = 2^(m+1) - m - 2` has the Erdős #261 property. Textbook variant. -/
+theorem erdos_261_variants_borwein_loring_property : type_of% @Erdos261.erdos_261.variants.borwein_loring_property :=
+  fun _ hm => ErdosSwarm.Erdos261.borwein_loring_property hm
+
+/-- Erdős #261 (i): infinitely many `n > 0` have the property (solved; Cusick, Borwein–Loring). -/
+theorem erdos_261_parts_i : type_of% @Erdos261.erdos_261.parts.i :=
+  ErdosSwarm.Erdos261.infinite_erdos261Prop
+
+/-- Erdős #261, weak form of (iii): `7/4` has at least two representations `∑ a_k/2^(a_k)` by
+strictly increasing positive integers. Solved variant; the continuum version is open. -/
+theorem erdos_261_variants_two_representations : type_of% @Erdos261.erdos_261.variants.two_representations :=
+  ErdosSwarm.Erdos261.two_le_card_representations
 
 end ErdosSwarm.Results
