@@ -1,0 +1,5 @@
+25/2 row, mesh 32: margin 18626.3  score margin/s^2 0.00323373  min surplus 1002.56  worst cell t=0.0
+25/2 row, mesh 128: margin 18366.8  score margin/s^2 0.00318868  min surplus 1002.5  worst cell t=0.0
+13 row, mesh 32: margin 7526.94  score margin/s^2 0.0145196  min surplus 310.877  worst cell t=0.0
+13 row, mesh 128: margin 7504.7  score margin/s^2 0.0144767  min surplus 310.861  worst cell t=0.0
+both published rows have positive float margin: True
