@@ -148,6 +148,7 @@ import ErdosSwarm.Erdos252PrescribedTail
 import ErdosSwarm.Erdos252OneFormDirichlet
 import ErdosSwarm.Erdos252Combination
 import ErdosSwarm.Erdos252RangeCombination
+import ErdosSwarm.Erdos252LowTriple
 import ErdosSwarm.Erdos30Lower
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos36Lower
