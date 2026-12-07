@@ -82,6 +82,7 @@ import ErdosSwarm.Erdos627RamseyGrowth
 import ErdosSwarm.Erdos627RamseyProduct
 import ErdosSwarm.Erdos627RamseyThreshold
 import ErdosSwarm.Erdos670Separated
+import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos252Tail
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1

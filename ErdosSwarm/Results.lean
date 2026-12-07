@@ -22,6 +22,7 @@ import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos682Dickson
+import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
@@ -180,6 +181,11 @@ theorem erdos_1088_f_isLeast : type_of% @_root_.Erdos1088.f_isLeast :=
 they are consecutive primes and every number between them has least prime factor `< 18`. -/
 theorem erdos_682_variants_dickson_counterexample : type_of% @_root_.Erdos682.erdos_682.variants.dickson_counterexample :=
   ErdosSwarm.Erdos682.dickson_counterexample
+
+/-- Erdős #670, the trivial lower bound: `n ≠ 2` points in `ℝ^d` with separated distances have
+diameter at least `C(n, 2)`. -/
+theorem erdos_670_variants_choose_two : type_of% @_root_.Erdos670.erdos_670.variants.choose_two :=
+  ErdosSwarm.Erdos670.choose_two_le_diam_euclidean
 
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
