@@ -100,6 +100,7 @@ import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos10Grechuk
+import ErdosSwarm.Erdos436TwoTwo
 
 /-!
 # Results
@@ -149,6 +150,11 @@ theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants
 disjoint edges is a star or lies in a triangle; the star `K_{1,d}` shows `d` edges do not suffice. -/
 theorem erdos_934_variants_h_one : type_of% @_root_.Erdos934.erdos_934.variants.h_one :=
   ErdosSwarm.Erdos934.erdos_934_variants_h_one
+
+/-- Erdős #436, `Λ(2, 2) = 9` (Lehmer–Lehmer): `r 2 2 p ≤ 9` for primes `p ≥ 11` (via `1, 2`,
+`4, 5` or `9, 10`), with equality for the infinitely many primes `p ≡ 43 (mod 840)`. -/
+theorem erdos_436_variants_two_two : type_of% @_root_.Erdos436.erdos_436.variants.two_two :=
+  ErdosSwarm.Erdos436.runLimsup_two_two
 
 /-- Van der Waerden's theorem: some `N` forces a monochromatic `k`-term progression in every
 `r`-colouring of `{1, …, N}` (from Mathlib's Hales–Jewett theorem). -/
