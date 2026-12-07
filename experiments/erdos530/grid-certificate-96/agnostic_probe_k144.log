@@ -1,0 +1,13 @@
+bulk saving of one centre with h == 6: 2.679699 (needs 2.02 + end costs)
+end profile on windows [-71,144]: cost = n/12 - 2*-1.122583
+  interior slack 2*D_E + S_bulk - 2.02 = -1.585467
+  n=1440: min per-centre slack -2.17525 at centres [0 1 2 3 4]; slack at 0,10,50,100,200,400,720: [-2.17524998 -1.99003162 -1.24323365 -1.64690132 -1.58629555 -1.58546735
+ -1.58546735]
+  n=150: agnostic optimum, min per-centre slack -2.16417 at centre 0; centre-adapted optimum at that centre: +0.02223
+  n=160: agnostic optimum, min per-centre slack -2.17002 at centre 0; centre-adapted optimum at that centre: +0.01511
+  n=178: agnostic optimum, min per-centre slack -2.17739 at centre 0; centre-adapted optimum at that centre: +0.01022
+  n=200: agnostic optimum, min per-centre slack -2.17663 at centre 0; centre-adapted optimum at that centre: +0.01295
+  n=250: agnostic optimum, min per-centre slack -2.17519 at centre 0; centre-adapted optimum at that centre: +0.01341
+  n=300: agnostic optimum, min per-centre slack -2.17523 at centre 0; centre-adapted optimum at that centre: +0.01354
+  n=350: agnostic optimum, min per-centre slack -2.17526 at centre 0; centre-adapted optimum at that centre: +0.01350
+  n=400: agnostic optimum, min per-centre slack -2.17525 at centre 0; centre-adapted optimum at that centre: +0.01350

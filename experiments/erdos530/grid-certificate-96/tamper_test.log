@@ -1,0 +1,7 @@
+rejected: centre height +40
+rejected: LC[0] height +2
+rejected: LC[1] replaced
+rejected: no end profile
+rejected: end profile one window longer (cuts fail)
+rejected: threshold 120 (no cut)
+TAMPER TESTS PASSED

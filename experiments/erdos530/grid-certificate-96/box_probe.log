@@ -1,0 +1,7 @@
+(n,i)=(1440,720) optimal box cost slack 2.18174
+  |h-6|>0.1: left end support up to v=49, centre support [576, 793] (centre 720)
+  |h-6|>0.01: left end support up to v=515, centre support [504, 865] (centre 720)
+  |h-6|>0.001: left end support up to v=519, centre support [453, 916] (centre 720)
+  |h-6|>0.0001: left end support up to v=519, centre support [379, 990] (centre 720)
+  h near left end v=-71..: [0.165 0.325 0.482 0.635 0.785 0.931 1.074 1.214 1.351 1.485 1.616 1.744] ... [6.196 6.272 6.349 6.426 6.503 6.58  6.658 6.736 6.814 6.893 6.973 7.053 6.969 6.889 6.814 6.743 6.676 6.612 6.552 6.496 6.443 6.393 6.346 6.302]
+  h near centre: [2.749 2.834 2.924 3.015 3.108 3.202 3.299 3.398 3.498 3.601 3.702 3.802 3.901 3.998 4.095 4.19  4.284]

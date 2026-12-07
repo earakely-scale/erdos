@@ -1,0 +1,4 @@
+4,833 checked cases (948,527 nodes), least slack 0.000495 at arms (0, 176) [direct]
+generic stretched slack 1.855997; least base slack 0.001928
+replay: all 117,501 cases with 150 <= n <= 700 pass; stretched ones equal their base slack exactly
+ALL CHECKS PASSED

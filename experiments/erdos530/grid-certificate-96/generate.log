@@ -1,0 +1,9 @@
+arm 0: K=72, least float slack +0.000495
+arm 1: K=6, least float slack +0.011356
+arm 2: K=0, least float slack +0.022899
+arm 3: K=0, least float slack +0.102048
+arm 4: K=0, least float slack +0.180172
+arm 5: K=0, least float slack +0.257198
+arm 6: K=0, least float slack +0.333062
+arm 7: K=0, least float slack +0.407706
+row.json: 72 + 72 + 682 integers, 5712 bytes

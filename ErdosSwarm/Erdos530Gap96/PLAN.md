@@ -163,7 +163,10 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 * **W5b: the charge inequality.** `G` is positive semidefinite (box structure: the broad tent
   counts windows of length 72; the narrow tent is diagonal). Expanding
   `(v′ − c)ᵀG(v′ − c) ≥ 0` gives (9) from (10). 1 turn.
-* **W5c: the certificate (Python, first).** See the next section. 2–4 turns.
+* **W5c: the certificate (Python, first).** See the next section. 2–4 turns. *Done (pending
+  review):* [grid-certificate-96](../../experiments/erdos530/grid-certificate-96/NOTES.md) uses box
+  witnesses built from three shared profile types (826 integers, 4,833 checked cases, about 11
+  kernel-minutes). W5b then uses its Lemma A (box form), and W5e its Lemma S (stretching).
 * **W5d: the checker.** `ℕ`/`ℤ` only, together with `checker_spec`. 2 turns.
 * **W5e: bridge and cut stretching.** The bridge to (10) for every case, plus cut stretching:
   inserting nodes of charge `1/12` at a cut preserves the old potentials, gives the new nodes

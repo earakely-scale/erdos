@@ -1,0 +1,4 @@
+old 102/103 replay CPU s: 3.642 3.619 3.897 3.749 3.520
+new W5c replay CPU s:     0.831 0.964 0.936 0.948 0.948
+plan reference 2400 s: median ratio 0.2603 -> 10.41 kernel-minutes; slowest new / fastest old 0.2739 -> 10.96 kernel-minutes
+local lean calibration 193.52 s: median ratio 0.2603 -> 0.84 kernel-minutes; slowest new / fastest old 0.2739 -> 0.88 kernel-minutes

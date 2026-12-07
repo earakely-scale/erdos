@@ -1,0 +1,12 @@
+unconstrained: slack 2.18174
+KE=  0 KC=  0: slack -1.60615
+KE= 18 KC= 18: slack +0.62381
+KE= 36 KC= 36: slack +1.87742
+KE= 54 KC= 54: slack +2.15577
+KE= 72 KC= 72: slack +2.17636
+KE=100 KC=100: slack +2.18046
+KE=144 KC=144: slack +2.18171
+KE= 36 KC= 72: slack +2.17515
+KE= 72 KC= 36: slack +1.87863
+KE= 18 KC= 72: slack +2.17385
+KE= 72 KC= 18: slack +0.62632
