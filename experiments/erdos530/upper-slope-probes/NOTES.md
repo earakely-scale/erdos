@@ -17,8 +17,8 @@ the worst position in each is x (or the centre y) at an end of the interval.
 | Script | What it does | Logs | Time |
 |---|---|---|---|
 | `slope_probe.py scan N` / `table N` / `edge N` | best constant C(s, i, n) in (9) for §4's kernel | `slope-scan-240.log`, `slope-scan-480.log`, `slope-table-480.log`, `slope-edge-480.log` | < 1 min in total |
-| `rowfloat.py` | float copy of upper-large-deficit/check.py; reruns the published 25/2 and 13 rows | `rowfloat.log` | ~10 s |
-| `verify_kernels.py` | recomputes every saved kernel in `kernels/*.json` | `verify_kernels.log` | ~1 s |
+| `rowfloat.py` | evaluates cell surpluses and squared margins and reruns the published 25/2 and 13 rows | `rowfloat.log` | ~10 s |
+| `verify_kernels.py` | replays the saved kernel scores and reports the full-range surplus and squared margin when positivity fails | `verify_kernels.log` | ~1 s |
 | `search.py R T0 EXTRA SEED ROUNDS [MESH] [OUT]` | Nelder–Mead search that produced `kernels/*.json` | `search-*.log` | 2–10 min per run on 1 core |
 | `run_searches.sh` (optional) | the seven searches, in parallel | `search-*.log`, `kernels/*.json` | ~10 min wall on 4 vCPUs |
 
@@ -81,15 +81,22 @@ centres, not a minimum over all centres.
 
 **Setting.** upper-large-deficit §1–§4: a row is (s, β_i, λ_i ≤ R, c_i, a_i ≥ 0). For every cell
 t = y_x/τ ∈ [0, R/2], (7) must be positive and its square must exceed (2 − τ + σ)V_x with V_x from
-(6). `rowfloat.margin` evaluates min over cells of (7)² − (2 − τ + σ)V_x with the same constants
-(SMOOTH, HOST, VARIANCE_SLACK, CUTOFF) as check.py, using float midpoint sums in place of
-check.py's rational rectangle bounds. The score is that margin divided by s², which makes it
-scale-free for large weights. A cell t is the point x at distance tτM from the left end of [M]
-(by the reflection in §1, likewise from the right end).
+(6). `rowfloat.margin` uses float midpoint sums with the same constants (SMOOTH, HOST,
+VARIANCE_SLACK, CUTOFF) as the exact checker. At a cell with surplus S = (7) > 0 the optimizer
+uses the squared margin S² − (2 − τ + σ)V_x. At S ≤ 0 the cell fails positivity and the optimizer
+uses the penalty −10⁶|S|. The search score is the minimum of these cell objectives divided by s².
+Among the saved kernels, a normalized objective below about −1 signals this penalty. The sign of
+the minimum surplus tests positivity directly. A cell t is the point x at distance tτM from the
+left end of [M] (by the reflection in §1, likewise from the right end).
 
 *(float)* `rowfloat.log`: the float copy gives the two published rows positive margins. The 25/2
 row scores +0.00323 at mesh 32 and +0.00319 at mesh 128. The 13 row scores +0.0145 at mesh 32 and
 +0.0145 at mesh 128. The worst cell is t = 0 in both.
+
+For R = 13, s = 720 and mesh 128, the rational rectangle bounds with 2⁻²⁰ floors certify a
+squared margin of at least 4119.428 (normalized bound 0.0079). The float midpoint calculation
+gives 7504.7 (0.0145). The difference is 0.00653·s², or about 0.0066·s² using the displayed
+normalized values. [Exact row checker](../upper-large-deficit/check.py)
 
 *(float)* Searches over 5-tent rows and 9-tent rows (the 25/2 row plus 4 extra tents), started
 from the published 25/2 row (`search-*.log`, saved kernels in `kernels/`, rechecked by
@@ -112,7 +119,11 @@ of [M]) in every run.
 |---:|---:|---:|---:|---:|---:|
 | 12 | 1 | +0.1434 | +0.1434 | −0.137 (cell t = 0) | 0.5 |
 | 11 | 2 | +0.2149 | +0.2149 | −0.367 (cell t = 0) | 1.375 |
-| 10 | 3 | +0.3031 | +0.3031 | −4.73 (cell t = 0) | 2.375 |
+| 10 | 3 | +0.3031 | +0.3031 | fails positivity for mesh-32 cells t < 1/2 (surplus −7817.21 at t = 0) | 2.375 |
+
+For R = 10 the normalized squared margin is −0.520745 at t = 0 and reaches its minimum of
+−0.567712 at t = 15/32. Both cells fail the surplus condition before squaring. The normalized
+optimizer penalty at t = 0 is −4.734020.
 
 At mesh 32 the worst remaining cell is t₀ itself in all three runs. At mesh 128 the R = 10
 kernel's worst cell is t = 5, but its score there differs by less than 3·10⁻⁵, so the margin is

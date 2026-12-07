@@ -2,9 +2,10 @@
 
 FLOAT EVIDENCE ONLY, NOT A CERTIFICATE.  Nelder-Mead over (s, beta_i, lambda_i <= R, c_i, a_i),
 started from the published 25/2 row of upper-large-deficit/check.py (lengths scaled to R) plus
-EXTRA additional tents.  Objective: min over cells t >= t0 of (surplus^2 - vf*v)/s^2 from
-rowfloat.margin (scale-free for large weights).  Positive = the row would certify those cells, up
-to the float/midpoint approximations listed in rowfloat.py.
+EXTRA additional tents. The objective is the minimum over cells t >= t0 of the normalized
+squared margin (surplus^2 - vf*v)/s^2 when surplus > 0, with the penalty -1e6*abs(surplus)/s^2
+at a cell where positivity fails. A positive objective means all sampled cells pass the float
+test in rowfloat.py.
 
 Usage: python3 -B search.py R T0 EXTRA SEED ROUNDS [MESH] [OUT.json]
 Fixed seeds: the run is deterministic (numpy default_rng(SEED), scipy Nelder-Mead).

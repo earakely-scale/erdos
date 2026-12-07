@@ -6,11 +6,9 @@ of Fractions; midpoint sums on the mesh instead of the checker's rectangle (lowe
 CUTOFF and the formulas for cost, the variance v and the surplus follow check.py and
 upper-large-deficit/NOTES.md (1)-(3) and §3-§4.
 
-margin(R, s, betas, lengths, weights, ramps, mesh, t0) returns (m, min surplus, worst cell index)
-where m = min over cells i/mesh with t0 <= i/mesh <= R/2 of surplus^2 - (2 - tau + VSLACK) v
-(positive = the row would certify those cells up to rounding).  A cell t corresponds to a point x
-with y_x = t/R, i.e. x at distance t*tau*M from the left end of [M]; t0 > 0 skips the cells within
-t0*tau*M of the end (by reflection, of either end).  t0 = 0 is the full float check.
+A cell t = i/mesh corresponds to a point x with y_x = t/R, at distance t*tau*M from the left end
+of [M]. By reflection it suffices to check t <= R/2. A positive t0 skips cells within t0*tau*M
+of either end. The full float check uses t0 = 0.
 """
 import numpy as np
 
@@ -24,12 +22,22 @@ def score(w):
 
 
 def margin(R, s, betas, lengths, weights, ramps, mesh=64, detail=False, t0=0.0):
+    """Return the minimum optimizer objective, minimum surplus, and worst objective cell index.
+
+    A cell with positive surplus uses the squared margin surplus^2 - (2 - tau + VSLACK)*v.
+    A cell with surplus <= 0 fails positivity and uses the optimizer penalty -1e6*abs(surplus).
+    Among the saved kernels, normalized objectives below about -1 come from this penalty. A row
+    passes when every surplus and squared margin is positive. With detail=True, a fourth return
+    value maps each cell index to (surplus, squared margin) before the penalty is applied.
+    """
     lengths, weights = np.asarray(lengths, float), np.asarray(weights, float)
     betas = np.broadcast_to(np.asarray(betas, float), lengths.shape)
     ramps = np.asarray(ramps, float)
     tau = 1 / R
     H = lengths.max()
     if H > R or lengths.min() <= 0 or weights.min() <= 0 or betas.min() < 0 or ramps.min() < 0:
+        if detail:
+            raise ValueError("cell diagnostics require valid tent parameters")
         return -1e9, -1e9, 0
     agg = weights * (1 + betas)
     k_lo = 1 - tau
@@ -61,6 +69,7 @@ def margin(R, s, betas, lengths, weights, ramps, mesh=64, detail=False, t0=0.0):
     plus2 = np.concatenate([[0], np.cumsum(plus**2)]) * dz
     minus2 = np.concatenate([[0], np.cumsum(minus**2)]) * dz
     worst = (np.inf, None); wsur = np.inf
+    cells = {}
     pn = lambda u: np.interp(u, zz, p, left=0, right=0) + np.interp(R - u, zz, p, left=0, right=0)
     for i in range(int(round(t0 * mesh)), n // 2 + 1):
         t = i / mesh
@@ -71,11 +80,16 @@ def margin(R, s, betas, lengths, weights, ramps, mesh=64, detail=False, t0=0.0):
         v = I2 + k_hi**2 * p_sq / s**2 - 2 * k_lo * J / s
         v -= tau * (I - k_lo * p_mass / s)**2
         sur = k_lo * I - cost - s - CUTOFF * g_max - ferr
-        m = (sur**2 - vf * v) if sur > 0 else -abs(sur) * 1e6
+        positive = sur > 0
+        squared_margin = sur**2 - vf * v if positive or detail else None
+        m = squared_margin if positive else -abs(sur) * 1e6
+        if detail:
+            cells[i] = (sur, squared_margin)
         wsur = min(wsur, sur)
         if m < worst[0]:
             worst = (m, i)
-    return worst[0], wsur, worst[1]
+    result = (worst[0], wsur, worst[1])
+    return (*result, cells) if detail else result
 
 
 if __name__ == "__main__":

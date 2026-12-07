@@ -1,7 +1,7 @@
 kernels/R10-t3.json: R=10.0 t0=3.0 tents=5 seed=0
   mesh 32: score 0.303099 (saved 0.303099, |diff| 0.0e+00 OK), worst cell t=3.0, min surplus 3.229e+04
   mesh 128: score 0.303076, worst cell t=5.0
-  full range (t0=0), mesh 32: score -4.734020, worst cell t=0.0
+  full range (t0=0), mesh 32: positivity failed, min surplus -7817.21 at t=0.0, squared margin/s^2 -0.520745 there (min -0.567712 at t=0.46875), optimizer penalty/s^2 -4.734020 at t=0.0
   smallest skip in steps of 1/8 with score >= 0: t0' = 2.375
 kernels/R11-t2.json: R=11.0 t0=2.0 tents=5 seed=0
   mesh 32: score 0.214912 (saved 0.214912, |diff| 0.0e+00 OK), worst cell t=2.0, min surplus 7321

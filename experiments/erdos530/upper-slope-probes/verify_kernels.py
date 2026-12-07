@@ -1,9 +1,12 @@
 """Recompute the scores of the saved kernels in kernels/*.json (FLOAT EVIDENCE ONLY, NOT A CERTIFICATE).
 
-For each kernel: the score min_{cells t >= t0} (surplus^2 - vf*v)/s^2 at the search mesh (must
-equal the saved score within 1e-3), the same at mesh 128, the full-range score (t0 = 0) with its
-worst cell, and the smallest skip t0' in steps of 1/8 (up to the saved t0) at which the score is
-still >= 0, i.e. how close to the end of [M] (in units of tau*M) the kernel stops working.
+The search objective takes the minimum over cells t >= t0. Each cell contributes
+(surplus^2 - vf*v)/s^2 for positive surplus and the penalty -1e6*abs(surplus)/s^2 otherwise.
+For the saved kernels, values below about -1 signal this penalty. Check each saved score within
+1e-3, then evaluate mesh 128. For kernels with t0 > 0, also check the full range at the search
+mesh. When positivity fails there, report the surplus, squared margin, and optimizer objective.
+The smallest skip in steps of 1/8 requires positive surplus and nonnegative squared margin on
+every remaining cell.
 
 Usage: python3 -B verify_kernels.py [kernels/*.json ...]
 """
@@ -24,7 +27,6 @@ for p in paths:
     m, sur, cell = margin(*args, mesh=mesh, t0=t0)
     score = m / s**2
     m128, sur128, cell128 = margin(*args, mesh=128, t0=t0)
-    mf, surf, cellf = margin(*args, mesh=mesh, t0=0.0)
     close = abs(score - k["score"]) <= 1e-3
     ok &= close
     print(f"{p}: R={R} t0={t0} tents={k['tents']} seed={k['seed']}")
@@ -32,11 +34,22 @@ for p in paths:
           f" {'OK' if close else 'MISMATCH'}), worst cell t={cell / mesh}, min surplus {sur:.4g}")
     print(f"  mesh 128: score {m128 / s**2:.6f}, worst cell t={cell128 / 128}")
     if t0 > 0:
-        print(f"  full range (t0=0), mesh {mesh}: score {mf / s**2:.6f}, worst cell t={cellf / mesh}")
+        mf, surf, cellf, cells = margin(*args, mesh=mesh, detail=True)
+        prefix = f"  full range (t0=0), mesh {mesh}"
+        if surf > 0:
+            print(f"{prefix}: score {mf / s**2:.6f}, worst cell t={cellf / mesh}")
+        else:
+            surplus_cell = min(cells, key=lambda i: cells[i][0])
+            margin_cell = min(cells, key=lambda i: cells[i][1])
+            kind = "penalty" if cells[cellf][0] <= 0 else "squared margin"
+            print(f"{prefix}: positivity failed, min surplus {surf:.2f} at t={surplus_cell / mesh}"
+                  f", squared margin/s^2 {cells[surplus_cell][1] / s**2:.6f} there"
+                  f" (min {cells[margin_cell][1] / s**2:.6f} at t={margin_cell / mesh})"
+                  f", optimizer {kind}/s^2 {mf / s**2:.6f} at t={cellf / mesh}")
         first = None
         for j in range(int(round(8 * t0)) + 1):
-            mj, _, _ = margin(*args, mesh=mesh, t0=j / 8)
-            if mj >= 0:
+            mj, surplus, _ = margin(*args, mesh=mesh, t0=j / 8)
+            if surplus > 0 and mj >= 0:
                 first = j / 8
                 break
         print(f"  smallest skip in steps of 1/8 with score >= 0: t0' = {first}")
