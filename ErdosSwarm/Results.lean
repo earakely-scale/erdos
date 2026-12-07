@@ -66,6 +66,7 @@ import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos358
+import ErdosSwarm.Erdos669KTwo
 
 /-!
 # Results
@@ -505,5 +506,11 @@ theorem erdos_828_variants_phi_dvd_self_iff_pow2_pow3 : type_of% @Erdos828.erdos
 consecutive positive integers) is the number of odd divisors of `n`. -/
 theorem erdos_358_f_id : type_of% @_root_.Erdos358.f_id :=
   ErdosSwarm.Erdos358.f_id_eq_card_odd_divisors
+
+/-- `f₂(n) = F₂(n) = n.choose 2` (Erdős #669, `k = 2`): an `n`-point set with no three collinear
+points has exactly `n.choose 2` lines, each with exactly two points, and no `n`-point set has more
+lines through two or more of its points. -/
+theorem erdos_669_variants_k_two : type_of% @_root_.Erdos669.erdos_669.variants.k_two :=
+  ErdosSwarm.Erdos669.KTwo.k_two
 
 end ErdosSwarm.Results
