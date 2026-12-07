@@ -231,6 +231,7 @@ import ErdosSwarm.Erdos530Gap96.Charge
 import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Energy
+import ErdosSwarm.Erdos530Gap96.Fingerprint
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.InitialNumbers
 import ErdosSwarm.Erdos530Gap96.InitialRow

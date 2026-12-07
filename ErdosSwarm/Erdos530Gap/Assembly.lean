@@ -245,21 +245,23 @@ private theorem geom_sum_le {n : ℕ} (hn : 2 ≤ n) (k : ℕ) :
     rw [sum_range_succ, pow_succ n (k + 1)]
     nlinarith only [ih, Nat.mul_le_mul_left (n ^ (k + 1)) hn]
 
-/-- The integer fingerprint count and its exponential form, including the log loss. -/
-theorem fingerprint_count {M : ℕ} {τ : ℝ} (hM : 2 ≤ M) (hτ : 0 < τ) :
-    (fingerprints M τ).card ≤ M ^ (⌊2 * fingerprintRate M τ * Real.sqrt M⌋₊ + 1) ∧
-      ((fingerprints M τ).card : ℝ) ≤ Real.exp (coverLog M τ) := by
+/-- Count any family of subsets of the host satisfying the fingerprint size bound. -/
+theorem fingerprint_count_of_card_le {M : ℕ} {τ : ℝ} {F : Finset (Finset ℕ)}
+    (hM : 2 ≤ M) (hτ : 0 < τ)
+    (hF : ∀ T ∈ F, T ⊆ host M ∧ (T.card : ℝ) ≤ 2 * fingerprintRate M τ * Real.sqrt M) :
+    F.card ≤ M ^ (⌊2 * fingerprintRate M τ * Real.sqrt M⌋₊ + 1) ∧
+      (F.card : ℝ) ≤ Real.exp (coverLog M τ) := by
   let x := 2 * fingerprintRate M τ * Real.sqrt M
   have hM' : (1 : ℝ) ≤ M := by exact_mod_cast (show 1 ≤ M by omega)
   have hlog := Real.log_nonneg hM'
   have hx : 0 ≤ x := by unfold x fingerprintRate; positivity
-  have hnum : (fingerprints M τ).card ≤ M ^ (⌊x⌋₊ + 1) := by
+  have hnum : F.card ≤ M ^ (⌊x⌋₊ + 1) := by
     refine (small_family_card (B := host M) (k := ⌊x⌋₊) (fun T hT => ?_)).trans ?_
-    · have ht := mem_filter.mp hT
-      exact ⟨mem_powerset.mp ht.1, Nat.le_floor ht.2.1⟩
+    · obtain ⟨hsub, hcard⟩ := hF T hT
+      exact ⟨hsub, Nat.le_floor hcard⟩
     · simpa [host] using geom_sum_le hM ⌊x⌋₊
   refine ⟨hnum, ?_⟩
-  calc ((fingerprints M τ).card : ℝ) ≤ (M : ℝ) ^ (⌊x⌋₊ + 1) := by exact_mod_cast hnum
+  calc (F.card : ℝ) ≤ (M : ℝ) ^ (⌊x⌋₊ + 1) := by exact_mod_cast hnum
        _ = Real.exp (((⌊x⌋₊ + 1 : ℕ) : ℝ) * Real.log M) := by
          rw [Real.exp_nat_mul, Real.exp_log (by positivity : 0 < (M : ℝ))]
        _ ≤ Real.exp (coverLog M τ) := by
@@ -267,6 +269,15 @@ theorem fingerprint_count {M : ℕ} {τ : ℝ} (hM : 2 ≤ M) (hτ : 0 < τ) :
          unfold coverLog
          push_cast
          exact mul_le_mul_of_nonneg_right (by change (⌊x⌋₊ : ℝ) + 1 ≤ x + 1; linarith [Nat.floor_le hx]) hlog
+
+/-- The integer fingerprint count and its exponential form, including the log loss. -/
+theorem fingerprint_count {M : ℕ} {τ : ℝ} (hM : 2 ≤ M) (hτ : 0 < τ) :
+    (fingerprints M τ).card ≤ M ^ (⌊2 * fingerprintRate M τ * Real.sqrt M⌋₊ + 1) ∧
+      ((fingerprints M τ).card : ℝ) ≤ Real.exp (coverLog M τ) := by
+  apply fingerprint_count_of_card_le hM hτ
+  intro T hT
+  obtain ⟨hhost, hcard, _⟩ := mem_filter.mp hT
+  exact ⟨mem_powerset.mp hhost, hcard⟩
 
 /-- Proposition 1.2 of the paper, indexed by actual fingerprints. -/
 theorem covering96 (windows : WindowBounds) (sampling : type_of% @exists_fingerprint_of_few_exceptions)

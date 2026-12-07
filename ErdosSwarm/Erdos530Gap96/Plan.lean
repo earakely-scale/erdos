@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos530Gap96.Charge
 import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Energy
+import ErdosSwarm.Erdos530Gap96.Fingerprint
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.InitialRow
 import ErdosSwarm.Erdos530Gap96.Refined
@@ -49,18 +50,7 @@ set_option exponentiation.threshold 1024
 
 /- **A1** (`exceptional_card_96`) is proved in `InitialRow.lean`. -/
 
-/-- **A2.** The fingerprint lemma for the `2/25` row. Port of
-`Erdos530Gap.exists_fingerprint_of_few_exceptions` (stated for `τ ≤ 1/100` and `96τm`). -/
-theorem exists_fingerprint_96 {M : ℕ} {S : Finset ℕ} (hm : 10 ^ 14 / sigma ^ 2 ≤ Real.sqrt M)
-    (hS : S ⊆ host M) (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M sigma)
-    (hE : ((exceptional M sigma S).card : ℝ) < 4800 * sigma * Real.sqrt M) :
-    ∃ T ∈ fingerprints96 M, T ⊆ S ∧ S ⊆ extension M T := by
-  sorry
-
-/-- **A3.** The fingerprint count. Port of `Erdos530Gap.fingerprint_count`. -/
-theorem fingerprint_count_96 {M : ℕ} (hM : 2 ≤ M) :
-    ((fingerprints96 M).card : ℝ) ≤ Real.exp (coverLog M sigma) := by
-  sorry
+/- **A2** and **A3** are proved in `Fingerprint.lean`. -/
 
 /-- **A4.** The cover: `𝒞 = (fingerprints96 M).image (extension M)`, from A1–A3 and a
 `seedSize`-element subset of a larger Sidon set. -/

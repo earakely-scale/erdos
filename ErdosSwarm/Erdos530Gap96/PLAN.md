@@ -1,12 +1,13 @@
 # Erdős #530 in Lean: the plan for 24/25 (`visible_gap_96`)
 
-**The library root exports nine proved plan lemmas.** A1 is in [InitialRow.lean](InitialRow.lean).
+**The library root exports eleven proved plan lemmas.** A1 is in [InitialRow.lean](InitialRow.lean).
+A2 and A3 are in [Fingerprint.lean](Fingerprint.lean).
 B1, B2 and B4 are in [Refined.lean](Refined.lean).
 T2, T3 and T5 are in [Host.lean](Host.lean). T1 is in [PairTail.lean](PairTail.lean).
 W4 is in [Energy.lean](Energy.lean). The brief W5b (the charge inequality, a step of W5 with
 no lemma of its own in `Plan.lean`) is in [Charge.lean](Charge.lean).
 
-The standalone plan derives `visible_gap_96` from these proofs, the 11 remaining lemmas
+The standalone plan derives `visible_gap_96` from these proofs, the nine remaining lemmas
 and the accepted `Erdos530Gap78.indepTail_holds`. [Plan.lean](Plan.lean)
 Running `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports one
 `declaration uses 'sorry'` warning for each remaining lemma.
@@ -140,8 +141,8 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 |---|---|---|---|---|
 | A1-0 | certificate for the `2/25` row in the format of `InitialNumbers.lean` (Python) | large-deficit §4, `check.py` row `25/2` | — | 1–2 |
 | A1 | `exceptional_card_96` — **proved**, [InitialRow.lean](InitialRow.lean) | large-deficit §§1–4 | A1-0 | 3–4 |
-| A2 | `exists_fingerprint_96` | large-deficit §5 | — (A1 as hypothesis) | 1–2 |
-| A3 | `fingerprint_count_96` | large-deficit §5 | — | 1 |
+| A2 | `exists_fingerprint_96` — **proved**, [Fingerprint.lean](Fingerprint.lean) | large-deficit §5 | — (A1 as hypothesis) | 1–2 |
+| A3 | `fingerprint_count_96` — **proved**, [Fingerprint.lean](Fingerprint.lean) | large-deficit §5 | — | 1 |
 | A4 | `cover96` | large-deficit §5 | A1–A3 | 1 |
 | B1+B2 | `leaf96`, `leaf_count96` — **proved**, [Refined.lean](Refined.lean) | note §2 ¶1, §5 ¶1 | — | 1 (starter) |
 | B3 | `leaf_degree96` | note §2 ¶1 | — | 1 |

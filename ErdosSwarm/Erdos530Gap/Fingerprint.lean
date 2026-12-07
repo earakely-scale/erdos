@@ -312,20 +312,19 @@ private lemma exists_small_sample {M : ℕ} {S X : Finset ℕ} {m : ℝ} (p : un
   intro x hx hxT
   exact hω (Or.inl (Set.mem_iUnion.mpr ⟨x, Set.mem_iUnion.mpr ⟨hx, hxT⟩⟩))
 
-/-- If at most `96 τ √M` points are exceptional, every seed admits a fingerprint
-whose extension contains the seed and has size at most `(1 + 96 τ) √M`. -/
-theorem exists_fingerprint_of_few_exceptions {M : ℕ} {τ : ℝ} {S : Finset ℕ}
-    (hτ : 0 < τ) (hτ' : τ ≤ 1 / 100) (hm : 10 ^ 14 / τ ^ 2 ≤ Real.sqrt M)
-    (hS : S ⊆ host M) (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M τ)
-    (hE : ((exceptional M τ S).card : ℝ) ≤ 96 * τ * Real.sqrt M) :
-    ∃ T ∈ fingerprints M τ, T ⊆ S ∧ S ⊆ extension M T := by
+/-- Every Sidon seed has a small fingerprint whose extension covers the seed
+and has size at most `√M` plus the number of exceptional points. -/
+theorem exists_fingerprint_le_add_exceptional {M : ℕ} {τ : ℝ} {S : Finset ℕ}
+    (hτ : 0 < τ) (hτ1 : τ ≤ 1) (hm : 10 ^ 14 / τ ^ 2 ≤ Real.sqrt M)
+    (hS : S ⊆ host M) (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M τ) :
+    ∃ T ⊆ S, (T.card : ℝ) ≤ 2 * fingerprintRate M τ * Real.sqrt M ∧
+      S ⊆ extension M T ∧ ((extension M T).card : ℝ) ≤ Real.sqrt M + (exceptional M τ S).card := by
   classical
   let m := Real.sqrt M
   let q := fingerprintRate M τ
   let E := exceptional M τ S
   let X := host M \ (S ∪ E)
   have hmpos : 0 < m := (div_pos (by norm_num) (sq_pos_of_pos hτ)).trans_le hm
-  have hτ1 : τ ≤ 1 := by linarith
   have hscale : 10 ^ 14 ≤ τ * m := by
     have hτsq : τ ^ 2 ≤ τ := by nlinarith only [mul_nonneg hτ.le (sub_nonneg.mpr hτ1)]
     have h := (div_le_iff₀ (sq_pos_of_pos hτ)).mp hm
@@ -382,12 +381,21 @@ theorem exists_fingerprint_of_few_exceptions {M : ℕ} {τ : ℝ} {S : Finset �
   have hc : (extension M T).card ≤ S.card + E.card :=
     (card_le_card hcontainer).trans (card_union_le _ _)
   have hcR : ((extension M T).card : ℝ) ≤ (S.card : ℝ) + E.card := by exact_mod_cast hc
-  refine ⟨T, mem_filter.mpr ⟨mem_powerset.mpr (hTS.trans hS), hTcard, ?_⟩, hTS, ?_⟩
-  · change ((extension M T).card : ℝ) ≤ (1 + 96 * τ) * m
-    change (E.card : ℝ) ≤ 96 * τ * m at hE
-    linarith only [hcR, hsize, hE]
-  · intro x hx
-    exact mem_filter.mpr ⟨hS hx, Set.IsSidon.subset hsid (insert_subset hx hTS)⟩
+  refine ⟨T, hTS, hTcard, ?_, hcR.trans (add_le_add_left hsize _)⟩
+  intro x hx
+  exact mem_filter.mpr ⟨hS hx, Set.IsSidon.subset hsid (insert_subset hx hTS)⟩
+
+/-- If at most `96 τ √M` points are exceptional, every seed admits a fingerprint
+whose extension contains the seed and has size at most `(1 + 96 τ) √M`. -/
+theorem exists_fingerprint_of_few_exceptions {M : ℕ} {τ : ℝ} {S : Finset ℕ}
+    (hτ : 0 < τ) (hτ' : τ ≤ 1 / 100) (hm : 10 ^ 14 / τ ^ 2 ≤ Real.sqrt M)
+    (hS : S ⊆ host M) (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M τ)
+    (hE : ((exceptional M τ S).card : ℝ) ≤ 96 * τ * Real.sqrt M) :
+    ∃ T ∈ fingerprints M τ, T ⊆ S ∧ S ⊆ extension M T := by
+  obtain ⟨T, hTS, hTcard, hST, hsize⟩ :=
+    exists_fingerprint_le_add_exceptional hτ (by linarith) hm hS hsid hk
+  refine ⟨T, mem_filter.mpr ⟨mem_powerset.mpr (hTS.trans hS), hTcard, ?_⟩, hTS, hST⟩
+  linarith only [hsize, hE]
 
 end
 
