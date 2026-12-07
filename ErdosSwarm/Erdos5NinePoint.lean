@@ -1,4 +1,4 @@
-import FormalConjectures.ErdosProblems.«5»
+import ErdosSwarm.Erdos5DifferenceCover
 
 /-!
 # Erdős #5: from the nine-point difference property to the measure bound
@@ -80,62 +80,19 @@ theorem eventually_ofReal_le_volume (S : Set ℝ) (A : Finset ℝ) {C : ℝ} {k 
 def NinePoint (S : Set ℝ) : Prop :=
   ∀ β : Fin 9 → ℝ, (∀ i, 0 ≤ β i) → Monotone β → ∃ i j, i < j ∧ β j - β i ∈ S
 
-/-- A finite set of nonnegative reals none of whose differences lies in `S`. -/
-def Spread (S : Set ℝ) (A : Finset ℝ) : Prop :=
-  (∀ a ∈ A, 0 ≤ a) ∧ ∀ a ∈ A, ∀ b ∈ A, a < b → b - a ∉ S
-
 theorem card_le_eight_of_spread {S : Set ℝ} (h9 : NinePoint S) {A : Finset ℝ}
-    (hA : Spread S A) : A.card ≤ 8 := by
-  by_contra hlt
-  push Not at hlt
-  let e := A.orderEmbOfFin rfl
-  let β : Fin 9 → ℝ := fun i => e (Fin.castLE hlt i)
-  have hβmem : ∀ i, β i ∈ A := fun i => A.orderEmbOfFin_mem rfl _
-  have hβmono : StrictMono β := fun i j hij => e.strictMono (by simpa using hij)
-  obtain ⟨i, j, hij, hS⟩ := h9 β (fun i => hA.1 _ (hβmem i)) hβmono.monotone
-  exact hA.2 _ (hβmem i) _ (hβmem j) (hβmono hij) hS
+    (hA : Spread S A) : A.card ≤ 8 :=
+  card_le_of_spread (k := 8) h9 hA
 
-theorem zero_mem_of_nine {S : Set ℝ} (h9 : NinePoint S) : (0 : ℝ) ∈ S := by
-  obtain ⟨i, j, -, h⟩ := h9 (fun _ => 0) (fun _ => le_rfl) monotone_const
-  simpa using h
+theorem zero_mem_of_nine {S : Set ℝ} (h9 : NinePoint S) : (0 : ℝ) ∈ S :=
+  zero_mem_of_finite_differences (k := 8) h9
 
 /-- The nine-point property gives at most eight translates covering a half-line. -/
 theorem exists_cover_of_nine {S : Set ℝ} (h9 : NinePoint S) :
     ∃ A : Finset ℝ, ∃ C : ℝ, 0 ≤ C ∧ A.card ≤ 8 ∧ (∀ a ∈ A, a ∈ Icc 0 C) ∧
       ∀ x ≥ C, ∃ a ∈ A, x - a ∈ S := by
-  classical
-  let P : ℕ → Prop := fun n => ∃ A : Finset ℝ, Spread S A ∧ A.card = n
-  have hP0 : P 0 := ⟨∅, ⟨by simp, by simp⟩, rfl⟩
-  obtain ⟨A, hA, hAcard⟩ : P (Nat.findGreatest P 8) := Nat.findGreatest_spec (Nat.zero_le 8) hP0
-  have hmax : ∀ x, 0 ≤ x → x ∉ A → ¬ Spread S (insert x A) := by
-    intro x hx hxA hins
-    have hle : (insert x A).card ≤ 8 := card_le_eight_of_spread h9 hins
-    rw [Finset.card_insert_of_notMem hxA] at hle
-    refine Nat.findGreatest_is_greatest (P := P) (k := A.card + 1) ?_ hle
-      ⟨insert x A, hins, Finset.card_insert_of_notMem hxA⟩
-    omega
-  set C : ℝ := (insert 0 A).max' (Finset.insert_nonempty _ _) with hCdef
-  have hC0 : 0 ≤ C := (insert 0 A).le_max' 0 (Finset.mem_insert_self _ _)
-  have haC : ∀ a ∈ A, a ≤ C := fun a ha => (insert 0 A).le_max' a (Finset.mem_insert_of_mem ha)
-  refine ⟨A, C, hC0, card_le_eight_of_spread h9 hA, fun a ha => ⟨hA.1 a ha, haC a ha⟩, ?_⟩
-  intro x hx
-  by_cases hxA : x ∈ A
-  · exact ⟨x, hxA, by simpa using zero_mem_of_nine h9⟩
-  have hns := hmax x (hC0.trans hx) hxA
-  by_contra hno
-  push Not at hno
-  apply hns
-  refine ⟨?_, ?_⟩
-  · intro a ha
-    rcases Finset.mem_insert.1 ha with rfl | ha
-    · exact hC0.trans hx
-    · exact hA.1 a ha
-  · intro a ha b hb hab
-    rcases Finset.mem_insert.1 ha with rfl | ha' <;> rcases Finset.mem_insert.1 hb with rfl | hb'
-    · exact absurd hab (lt_irrefl _)
-    · exact absurd ((haC b hb').trans hx) (not_le.2 hab)
-    · exact hno a ha'
-    · exact hA.2 a ha' b hb' hab
+  obtain ⟨A, C, hC, hA, hcard, hcov⟩ := exists_cover_of_finite_differences (k := 8) h9
+  exact ⟨A, C, hC, hcard, hA, hcov⟩
 
 /-- The general consequence: the nine-point property for `S` gives
 `λ(S ∩ [0, T]) ≥ (1 - ε) T / 8` for all large `T`. -/
