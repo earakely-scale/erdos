@@ -16,6 +16,7 @@ import ErdosSwarm.Erdos91Eight
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos955AliquotResidues
+import ErdosSwarm.Erdos1205Upper
 import ErdosSwarm.Erdos955AliquotTwoSquares
 import ErdosSwarm.Erdos955DivisorWindowBound
 import ErdosSwarm.Erdos955Untouchable
@@ -622,6 +623,12 @@ theorem erdos_707_variants_counterexample_prime : type_of% @Erdos707.erdos_707.v
   subst hA
   exact ⟨inferInstance, ErdosSwarm.Erdos707.MianChowla.isSidon_one_two_four_eight,
     fun B p hp hAB => ErdosSwarm.Erdos707.MianChowla.not_isPerfectDifferenceSet_of_prime B p hp hAB⟩
+
+/-- Erdős #1205, the pigeonhole bound `F(x) ≤ H_x + 1`: a class `a mod n` holds at most
+`x/n + 1` of the integers in `{1, …, x}`, so if every one of them meets `k` of the chosen
+congruences then `x k ≤ Σ_{n ≤ x} (x/n + 1) = x (H_x + 1)`. -/
+theorem erdos_1205_variants_upper_bound : type_of% @_root_.Erdos1205.erdos_1205.variants.upper_bound :=
+  ErdosSwarm.Erdos1205.F_le_harmonic_add_one
 
 /-- Hall's `{1, 3, 9, 10, 13}` is a finite Sidon set contained in no perfect difference set modulo a
 positive integer (Hall 1947). -/
