@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
+import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91Six
@@ -80,6 +81,11 @@ theorem erdos_311_delta_ge_inv_lcm : type_of% @Erdos311.delta_ge_inv_lcm :=
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper
+
+/-- Van der Waerden's theorem: some `N` forces a monochromatic `k`-term progression in every
+`r`-colouring of `{1, …, N}` (from Mathlib's Hales–Jewett theorem). -/
+theorem erdos_138_monoAP_guarantee_set_nonempty : type_of% @Erdos138.monoAP_guarantee_set_nonempty :=
+  ErdosSwarm.Erdos138.monoAP_guarantee_set_nonempty
 
 theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitSquare_optimal :=
   ErdosSwarm.Erdos91.unitSquare_optimal
