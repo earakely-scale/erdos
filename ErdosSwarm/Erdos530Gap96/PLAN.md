@@ -8,10 +8,10 @@ W2 is in [Progressions.lean](Progressions.lean). W4 is in [Energy.lean](Energy.l
 The brief W5b (the charge inequality, a step of W5 with
 no lemma of its own in `Plan.lean`) is in [Charge.lean](Charge.lean).
 
-The standalone plan derives `visible_gap_96` from these proofs, the remaining lemmas
+The standalone plan derives `visible_gap_96` from these proofs
 and the accepted `Erdos530Gap78.indepTail_holds`. [Plan.lean](Plan.lean)
-Running `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports one
-`declaration uses 'sorry'` warning for each remaining lemma.
+Every plan lemma is now proved (W3 last, in [Discard.lean](Discard.lean)), so running
+`lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports no `sorry`.
 
 ```lean
 theorem visible_gap_96 :
@@ -150,9 +150,9 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | B4 | `indepNum_le_96` — **proved**, [Refined.lean](Refined.lean) | note §5 (5) | — | < 1 (starter) |
 | W1 | `rep_bounds` ((3), (4)) — **proved**, [RepBounds.lean](RepBounds.lean) | note §2 | — | 2 |
 | W2 | `prog_bound` (`P`) — **proved**, [Progressions.lean](Progressions.lean) | note §2 | — | 1–2 |
-| W3 | `distance_packing` ((7)) | note §3, Lemma | W1 (`J`), W2 (`P`) as inputs | 4–6 |
+| W3 | `distance_packing` ((7)) — **proved**, [Discard.lean](Discard.lean) (heavy list W3a in [HeavyPacking.lean](HeavyPacking.lean), common hits in [CommonHits.lean](CommonHits.lean)) | note §3, Lemma | W1 (`J`), W2 (`P`) as inputs | 4–6 |
 | W4 | `energy_inequality` ((8)) — **proved**, [Energy.lean](Energy.lean) | note §3, last ¶ | — | 2 |
-| W5 | `two_tent` (Lemma 4, (9)) | note §4 | W5a–W5e | see below |
+| W5 | `two_tent` (Lemma 4, (9)) — **proved**, [TwoTent.lean](TwoTent.lean) | note §4 | W5a–W5e | see below |
 | W6 | `width_error_96` ((12) and the packing side conditions) — **proved**, [WidthError.lean](WidthError.lean) | note §5 | — | 1–2 |
 | W7 | `graph_width_96` — **proved from W3 and W5**, [Width.lean](Width.lean) (`graph_width_96_of_parts`, W3 and W5 as the hypotheses `DistancePacking96`, `TwoTent96`) | note §4 corollary, §5 | W1–W6, B4 | 2–3 |
 | T1 | `pair_tail_96` — **proved**, [PairTail.lean](PairTail.lean) (`tail96_check.py`) | note §5, `tilt_probe.py` | — | 1–2 |

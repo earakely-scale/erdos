@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos530Gap96.Cover
 import ErdosSwarm.Erdos530Gap96.Width
 import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
+import ErdosSwarm.Erdos530Gap96.Discard
 import ErdosSwarm.Erdos530Gap96.Energy
 import ErdosSwarm.Erdos530Gap96.Fingerprint
 import ErdosSwarm.Erdos530Gap96.Host
@@ -24,10 +25,10 @@ The paper proof is `experiments/erdos530/upper-deletion-sharper/NOTES.md`, Theor
 `experiments/erdos530/upper-large-deficit/NOTES.md` (§§4–5, `R = 25/2`, `s = 2400`).
 `PLAN.md` gives each lemma's source, dependencies, estimate and brief.
 
-This file is **not** imported from the library root. Every `sorry` below is in a new lemma
-of the plan. The target `visible_gap_96` is proved from those lemmas and from the accepted
-`Erdos530Gap78.indepTail_holds`, so `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean`
-reports only `declaration uses 'sorry'` warnings, and none of them for `visible_gap_96`.
+This file is **not** imported from the library root. Every lemma of the plan is now proved
+in an imported module, so `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports no
+`sorry`: the target `visible_gap_96` follows from those lemmas and from the accepted
+`Erdos530Gap78.indepTail_holds`.
 
 Changes from the paper's finite calculation (§5), each discussed in `PLAN.md`:
 
@@ -74,23 +75,8 @@ set_option exponentiation.threshold 1024
 
 /- **W2** (`prog_bound`) is proved in `Progressions.lean`. -/
 
-open scoped Classical in
-/-- **W3.** The distance packing lemma (7). -/
-theorem distance_packing {M : ℕ} {U S B : Finset ℕ} {G : SimpleGraph ℕ} {H : ℝ}
-    (hm : (2 : ℝ) ^ 512 ≤ Real.sqrt M) (hU : U ⊆ host M)
-    (hn : (U.card : ℝ) ≤ width * Real.sqrt M) (hS : S ⊆ U) (hind : G.IsIndepSet (S : Set ℕ))
-    (hB : B ⊆ U \ S) (hdeg : ∀ v ∈ U, (U.filter (G.Adj v)).card ≤ level96)
-    (hquads : 4 * ((edgeFreeQuadruples G U).card : ℝ) ≤
-      width * Real.sqrt M * ((level96 : ℝ) ^ 3 + 8 * (level96 : ℝ) ^ 2))
-    (hH : 1 ≤ H) (hBJ : 2 * (B.card : ℝ) * multBound (Real.sqrt M) ≤ H ^ 2) :
-    ∃ Good ⊆ B ×ˢ S,
-      (((B ×ˢ S) \ Good).card : ℝ) ≤
-          8 * (B.card : ℝ) ^ 2 * multBound (Real.sqrt M) * S.card / H ^ 2 +
-          B.card * level96 * (1 + 300 * multBound (Real.sqrt M) + 8 * H) +
-          48 * progBound (Real.sqrt M) + 100 * quadBound (Real.sqrt M) ∧
-      ∀ d, 0 < d →
-        (Good.filter fun p => Nat.dist p.1 p.2 = d).card ≤ if 0 < diffCount S d then 0 else 2 := by
-  sorry
+/- **W3** (`distance_packing`) is proved in `Discard.lean`, from W1, W2, W3a
+(`HeavyPacking.lean`) and the common-hit bound (`CommonHits.lean`). -/
 
 /- **W4** (`energy_inequality`) is proved in `Energy.lean`. -/
 
