@@ -36,6 +36,7 @@ import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944K6
 import ErdosSwarm.Erdos1055
+import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329Spacing

@@ -21,6 +21,7 @@ import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
+import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
@@ -194,6 +195,11 @@ theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
 
 theorem erdos_1088_f_isLeast : type_of% @_root_.Erdos1088.f_isLeast :=
   ErdosSwarm.Erdos1088.f_isLeast
+
+/-- Erdős #667: the growth exponent `c(p, q)` is monotone in `q` on `[1, C(p-1, 2) + 1]` (raising
+`q` strengthens local density, so `H(n; p, q)` can only grow). -/
+theorem erdos_667_variants_monotoneOn : type_of% @_root_.Erdos667.erdos_667.variants.monotoneOn :=
+  ErdosSwarm.Erdos667.monotoneOn
 
 /-- Erdős's conditional counterexample: if `2183 + 30030d` and `2201 + 30030d` are both prime,
 they are consecutive primes and every number between them has least prime factor `< 18`. -/
