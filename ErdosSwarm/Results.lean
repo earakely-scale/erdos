@@ -44,6 +44,7 @@ import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos329Turan
 import ErdosSwarm.Erdos1084Line
+import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos252K0
@@ -758,6 +759,12 @@ theorem erdos_261_variants_two_representations : type_of% @Erdos261.erdos_261.va
 `0, 1, …, n - 1` attain it, so `f₁(n) = n - 1`. -/
 theorem erdos_1084_variants_upper_d1 : type_of% @_root_.Erdos1084.erdos_1084.variants.upper_d1 :=
   fun {n} => ErdosSwarm.Erdos1084.f_one n
+
+/-- Erdős #1084, `d = 2`: `f₂(n) < 3n`. Orient each unit pair upward; at most three upward unit
+vectors are pairwise `≥ 1` apart (arguments in `[0, π)` binned by `π/3`), and the topmost point
+is never the lower end, so `f₂(n) ≤ 3 (n - 1)`. -/
+theorem erdos_1084_variants_easy_upper_d2 : type_of% @_root_.Erdos1084.erdos_1084.variants.easy_upper_d2 :=
+  fun {_} hn => ErdosSwarm.Erdos1084.f_two_lt hn
 
 /-- Erdős #828, textbook variant: `φ n ∣ n` iff `n ≤ 1` or `n = 2^a·3^b` with `a > 0`. -/
 theorem erdos_828_variants_phi_dvd_self_iff_pow2_pow3 : type_of% @Erdos828.erdos_828.variants.phi_dvd_self_iff_pow2_pow3 :=
