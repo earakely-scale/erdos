@@ -334,6 +334,7 @@ import ErdosSwarm.Erdos588Monotone
 import ErdosSwarm.Erdos588Karteszi
 import ErdosSwarm.Erdos588Paraboloid
 import ErdosSwarm.Erdos588Projection
+import ErdosSwarm.Erdos588Ordinary
 import ErdosSwarm.Erdos588Tangent
 import ErdosSwarm.Erdos588Uniform
 import ErdosSwarm.Erdos588Cubic
