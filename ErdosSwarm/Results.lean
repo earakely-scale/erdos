@@ -23,6 +23,7 @@ import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
+import ErdosSwarm.Erdos1052Unitary
 import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos1088
@@ -229,6 +230,11 @@ theorem erdos_945_variants_equivalence : type_of% @Erdos945.erdos_945.variants.e
 
 theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
   ErdosSwarm.Erdos1055.exists_prime_of_class
+
+/-- Erdős #1052, solved part: every unitary perfect number is even. Splitting off the full power
+`p ^ k` of a prime gives `σ*(p ^ k m) = (1 + p ^ k) σ*(m)`, so `4 ∣ σ*(n) = 2n` for odd `n`. -/
+theorem erdos_1052_even : type_of% @_root_.Erdos1052.even_of_isUnitaryPerfect :=
+  ErdosSwarm.Erdos1052.even_of_unitaryPerfect
 
 theorem erdos_1088_f_isLeast : type_of% @_root_.Erdos1088.f_isLeast :=
   ErdosSwarm.Erdos1088.f_isLeast
