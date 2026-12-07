@@ -56,6 +56,7 @@ import ErdosSwarm.Erdos944KGeFive
 import ErdosSwarm.Erdos944LargeKExport
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
+import ErdosSwarm.Erdos828
 
 /-!
 # Results
@@ -440,5 +441,9 @@ theorem erdos_261_parts_i : type_of% @Erdos261.erdos_261.parts.i :=
 strictly increasing positive integers. Solved variant; the continuum version is open. -/
 theorem erdos_261_variants_two_representations : type_of% @Erdos261.erdos_261.variants.two_representations :=
   ErdosSwarm.Erdos261.two_le_card_representations
+
+/-- Erdős #828, textbook variant: `φ n ∣ n` iff `n ≤ 1` or `n = 2^a·3^b` with `a > 0`. -/
+theorem erdos_828_variants_phi_dvd_self_iff_pow2_pow3 : type_of% @Erdos828.erdos_828.variants.phi_dvd_self_iff_pow2_pow3 :=
+  ErdosSwarm.Erdos828.phi_dvd_self_iff_pow2_pow3
 
 end ErdosSwarm.Results

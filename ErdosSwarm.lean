@@ -471,6 +471,7 @@ import ErdosSwarm.Erdos944Cut
 import ErdosSwarm.Erdos944Separated
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
+import ErdosSwarm.Erdos828
 
 /-!
 # The erdos swarm's proofs
