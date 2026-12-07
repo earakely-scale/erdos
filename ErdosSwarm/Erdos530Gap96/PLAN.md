@@ -1,9 +1,11 @@
 # Erdős #530 in Lean: the plan for 24/25 (`visible_gap_96`)
 
-**The library root exports seven proved plan lemmas.** B1, B2 and B4 are in [Refined.lean](Refined.lean).
+**The library root exports eight proved plan lemmas.** B1, B2 and B4 are in [Refined.lean](Refined.lean).
 T2, T3 and T5 are in [Host.lean](Host.lean). T1 is in [PairTail.lean](PairTail.lean).
+W4 is in [Energy.lean](Energy.lean). The brief W5b (the charge inequality, a step of W5 with
+no lemma of its own in `Plan.lean`) is in [Charge.lean](Charge.lean).
 
-The standalone plan derives `visible_gap_96` from these proofs, the 13 remaining lemmas
+The standalone plan derives `visible_gap_96` from these proofs, the 12 remaining lemmas
 and the accepted `Erdos530Gap78.indepTail_holds`. [Plan.lean](Plan.lean)
 Running `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports one
 `declaration uses 'sorry'` warning for each remaining lemma.
@@ -146,7 +148,7 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | W1 | `rep_bounds` ((3), (4)) | note §2 | — | 2 |
 | W2 | `prog_bound` (`P`) | note §2 | — | 1–2 |
 | W3 | `distance_packing` ((7)) | note §3, Lemma | W1 (`J`), W2 (`P`) as inputs | 4–6 |
-| W4 | `energy_inequality` ((8)) | note §3, last ¶ | — | 2 |
+| W4 | `energy_inequality` ((8)) — **proved**, [Energy.lean](Energy.lean) | note §3, last ¶ | — | 2 |
 | W5 | `two_tent` (Lemma 4, (9)) | note §4 | W5a–W5e | see below |
 | W6 | `width_error_96` ((12) and the side condition) | note §5 | — | 1–2 |
 | W7 | `graph_width_96` | note §4 corollary, §5 | W1–W6, B4 | 2–3 |
@@ -160,11 +162,17 @@ Estimates are agent turns (about one hour) for a member who knows the files name
   The expectation over `v` of the grid functional equals the continuous one, because all
   knots of `W` lie on the mesh `1/12`. Uniform in `v`, so the strict margin survives. 1–2
   turns.
-* **W5b: the charge inequality.** `G` is positive semidefinite (box structure: the broad tent
-  counts windows of length 72; the narrow tent is diagonal). Expanding
-  `(v′ − c)ᵀG(v′ − c) ≥ 0` gives (9) from (10). 1 turn.
-* **W5c: the certificate (Python, first).** See the next section. 2–4 turns. *Done (pending
-  review):* [grid-certificate-96](../../experiments/erdos530/grid-certificate-96/NOTES.md) uses box
+* **W5b: the charge inequality** — **proved**, [Charge.lean](Charge.lean). `G` is positive
+  semidefinite (box structure: the broad tent counts windows of length 72; the narrow tent is
+  diagonal). Expanding `(v′ − c)ᵀG(v′ − c) ≥ 0` gives (9) from (10). In Lean:
+  `gridW d = W96 (d/12)`, `gridForm n x y = Σ_{0≤j,k≤n} x_j y_k w_{j−k}`,
+  `gridPot n c j = (Gc)_j`; `charge_inequality_of_energy` takes `u ≥ 0` on the nodes,
+  `1 ≤ gridPot n c j + (25/4)·gridW (j − i)` for `0 ≤ j ≤ n` and
+  `gridForm n c c ≤ n/12 − 2 − 1/50`, and gives
+  `2Σu − n/12 + 2 + 1/50 ≤ gridForm n u u + (25/2)Σ_j gridW (j − i)·u_j`, for every `n` and `i`.
+  1 turn.
+* **W5c: the certificate (Python, first).** See the next section. 2–4 turns. *Done:*
+  [grid-certificate-96](../../experiments/erdos530/grid-certificate-96/NOTES.md) uses box
   witnesses built from three shared profile types (826 integers, 4,833 checked cases, about 11
   kernel-minutes). W5b then uses its Lemma A (box form), and W5e its Lemma S (stretching).
 * **W5d: the checker.** `ℕ`/`ℤ` only, together with `checker_spec`. 2 turns.

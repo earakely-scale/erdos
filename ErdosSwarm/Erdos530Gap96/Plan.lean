@@ -1,6 +1,8 @@
 import ErdosSwarm.Erdos530Gap75.Main512
+import ErdosSwarm.Erdos530Gap96.Charge
 import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
+import ErdosSwarm.Erdos530Gap96.Energy
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.Refined
 
@@ -125,23 +127,12 @@ theorem distance_packing {M : ℕ} {U S B : Finset ℕ} {G : SimpleGraph ℕ} {H
         (Good.filter fun p => Nat.dist p.1 p.2 = d).card ≤ if 0 < diffCount S d then 0 else 2 := by
   sorry
 
-/-- **W4.** The energy inequality (8) for the discarded incidences of W3. -/
-theorem energy_inequality {M : ℕ} {S B : Finset ℕ} {Good : Finset (ℕ × ℕ)} {R D V : ℝ}
-    (hM : 0 < M) (hR : 0 < R) (hS : S ⊆ host M) (hB : B ⊆ host M) (hdisj : Disjoint B S)
-    (hGood : Good ⊆ B ×ˢ S) (hbad : (((B ×ˢ S) \ Good).card : ℝ) ≤ D)
-    (hpack : ∀ d, 0 < d →
-      (Good.filter fun p => Nat.dist p.1 p.2 = d).card ≤ if 0 < diffCount S d then 0 else 2)
-    (hV : (∑ d ∈ (range (M + 1)).filter (0 < ·), ((diffCount S d).choose 2 : ℝ)) ≤ V) :
-    let m := Real.sqrt M
-    let y : ℕ → ℝ := fun v => R * ((v : ℝ) - 1 / 2) / M
-    (R / m) ^ 2 * ∑ a ∈ S, ∑ b ∈ S, W96 (y a - y b) +
-        (R / m) ^ 2 * ∑ x ∈ B, ∑ a ∈ S, W96 (y x - y a) ≤
-      R + R ^ 2 * W96 0 / m ^ 2 * (D + 2 * V + S.card) := by
-  sorry
+/- **W4** (`energy_inequality`) is proved in `Energy.lean`. -/
 
 /-- **W5.** Lemma 4, the two-tent bound (9), for uniform weights `w` on atoms in `[0, n/12]`.
-Proof: rounding to the mesh `1/12` (W5a), the charge inequality (10) (W5b) and its integer
-certificate with cut stretching (W5c–W5e). -/
+Proof: rounding to the mesh `1/12` (W5a), the charge inequality (10) (W5b, proved in
+`Charge.lean` as `charge_inequality_of_energy`) and its integer certificate with cut
+stretching (W5c–W5e). -/
 theorem two_tent (n : ℕ) (hn : 150 ≤ n) (S : Finset ℕ) (y : ℕ → ℝ) {w : ℝ} (hw : 0 ≤ w)
     (hy : ∀ a ∈ S, y a ∈ Set.Icc (0 : ℝ) (n / 12)) {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) (n / 12)) :
     2 * (S.card * w) - n / 12 + 2 + 1 / 50 ≤
