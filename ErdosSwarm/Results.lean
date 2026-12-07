@@ -77,6 +77,7 @@ import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
+import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos1182Chvatal
 
@@ -627,5 +628,10 @@ theorem erdos_1182_variants_chvatal : type_of% @_root_.Erdos1182.erdos_1182.vari
 with at most `n - 1` edges is a tree, hence `3`-good by Chvátal's theorem. -/
 theorem erdos_1182_variants_F_ge_pred : type_of% @_root_.Erdos1182.erdos_1182.variants.F_ge_pred :=
   @ErdosSwarm.Erdos1182.F_ge_pred
+
+/-- Erdős #282, Fibonacci's observation: for `x ∈ (0, 1)` the greedy unit-fraction algorithm with
+all denominators available terminates (the numerator of the remainder strictly decreases). -/
+theorem erdos_282_variants_fibonacci : type_of% @_root_.Erdos282.erdos_282.variants.fibonacci :=
+  @ErdosSwarm.Erdos282.fibonacci
 
 end ErdosSwarm.Results
