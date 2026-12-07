@@ -458,6 +458,7 @@ import ErdosSwarm.Erdos944SmallK
 import ErdosSwarm.Erdos944Count
 import ErdosSwarm.Erdos944EdgeCount
 import ErdosSwarm.Erdos944Mono
+import ErdosSwarm.Erdos944Iso
 import ErdosSwarm.Erdos944Degree
 import ErdosSwarm.Erdos944Separated
 
