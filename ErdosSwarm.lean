@@ -443,6 +443,7 @@ import ErdosSwarm.Erdos91Lower
 import ErdosSwarm.Erdos944Criterion
 import ErdosSwarm.Erdos944LargeK
 import ErdosSwarm.Erdos944Glue
+import ErdosSwarm.Erdos944LargeKExport
 import ErdosSwarm.Erdos944Count
 
 /-!

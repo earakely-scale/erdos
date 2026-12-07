@@ -46,6 +46,7 @@ import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944KGeFive
+import ErdosSwarm.Erdos944LargeKExport
 
 /-!
 # Results
@@ -323,5 +324,12 @@ complement of `C_{4m+1}(±{1, 3, 5, 7, 8, 9, 11})` for prime `m = k - 1 ≥ 7`. 
 Erdős #944, not the open problem. -/
 theorem erdos_944_variants_dirac_conjecture_k_ge_five : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_ge_five :=
   @ErdosSwarm.Erdos944.dirac_conjecture_k_ge_five
+
+/-- Large `k` for every `r` (Martinsson–Steiner): for each `r ≥ 1` and all sufficiently large `k`
+there is a `k`-chromatic graph in which every vertex is critical and every critical edge set has more
+than `r` edges. Proved with the cyclic binary cubes at radices 4 and 6 glued at one vertex, for every
+`k ≥ 1 + (2 ^ (r+1) - 1) (3 ^ (r+1) - 1)`; a solved variant of Erdős #944, not the open problem. -/
+theorem erdos_944_variants_large_k_for_any_r : type_of% @Erdos944.erdos_944.variants.large_k_for_any_r :=
+  @ErdosSwarm.Erdos944.LargeK.large_k_for_any_r
 
 end ErdosSwarm.Results
