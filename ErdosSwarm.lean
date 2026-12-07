@@ -353,6 +353,7 @@ import ErdosSwarm.Erdos944Box
 import ErdosSwarm.Erdos944Strip
 import ErdosSwarm.Erdos944Square
 import ErdosSwarm.Erdos944Strip2
+import ErdosSwarm.Erdos944Square22
 import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos944Cube
 import ErdosSwarm.Erdos944Odd
