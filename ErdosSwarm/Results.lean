@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos770Odd
+import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
@@ -104,6 +105,12 @@ theorem erdos_770_Nat_Prime_h_eq_add_one : type_of% @Erdos770.Nat.Prime.h_eq_add
 /-- For odd `n`, the values of `h n` are unbounded (a prime `q ≡ -1 (mod 8 · m!)` and `n = q / 2`). -/
 theorem erdos_770_variants_odd_h_unbounded : type_of% @Erdos770.erdos_770.variants.odd_h_unbounded :=
   ErdosSwarm.Erdos770.odd_h_unbounded
+
+/-- Erdős #780, textbook: the bound `kr + (t - 1)(k - 1)` is sharp. On `kr - 1 + (t - 1)(k - 1)`
+points, colour an `r`-set by the block of its largest point (one block of `kr - 1` points, then
+`t - 1` blocks of `k - 1`); no colour class has `k` pairwise disjoint edges. -/
+theorem erdos_780_variants_sharp : type_of% @_root_.Erdos780.erdos_780.variants.sharp :=
+  @ErdosSwarm.Erdos780.sharp
 
 /-- `f(2) = 7` (Erdős #902): Erdős's tournament on `ℤ/7` has property `S_2`, and every tournament
 with property `S_n` on at least `n` vertices has at least `2^(n+1) - 1` vertices. -/

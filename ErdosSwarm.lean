@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos780Inside
 import ErdosSwarm.Erdos780Meeting
+import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos311
