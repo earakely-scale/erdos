@@ -20,13 +20,13 @@ namespace ErdosSwarm.Erdos252
 open scoped Nat ArithmeticFunction.sigma
 open Finset
 
-/-- If the finite prefix at arbitrarily large cutoffs lies within `B/(n+1)` above an
-integer plus a fixed non-integer `C`, the Formal Conjectures sum is irrational. -/
-theorem irrational_of_prefix_near_nonint {k : ℕ} (hk : 2 ≤ k) {C B : ℝ}
+/-- If the finite prefix comes arbitrarily close to an integer plus a fixed
+non-integer from above at arbitrarily large cutoffs, the sum is irrational. -/
+theorem irrational_of_prefix_approaches_nonint {k : ℕ} (hk : 2 ≤ k) {C : ℝ}
     (hC : ∀ z : ℤ, C ≠ (z : ℝ))
-    (hnear : ∀ N : ℕ, ∃ n ≥ N, ∃ z : ℤ,
+    (hnear : ∀ ε > (0 : ℝ), ∀ N : ℕ, ∃ n ≥ N, ∃ z : ℤ,
       0 ≤ sigmaTailPrefix k (n + 1) - z - C ∧
-        sigmaTailPrefix k (n + 1) - z - C ≤ B / ((n : ℝ) + 1)) :
+        sigmaTailPrefix k (n + 1) - z - C ≤ ε) :
     Irrational (_root_.Erdos252.erdos_252_sum k) := by
   set f := Int.fract C with hf
   have hf0 : 0 < f := Int.fract_pos.mpr (hC ⌊C⌋)
@@ -43,14 +43,7 @@ theorem irrational_of_prefix_near_nonint {k : ℕ} (hk : 2 ≤ k) {C B : ℝ}
     linarith [min_le_right f (1 - f)]
   apply irrational_of_sigma_prefix_between hk hε0
   intro N
-  obtain ⟨M, hM⟩ := exists_nat_gt (B / ε)
-  obtain ⟨n, hn, z, hlo, hhi⟩ := hnear (max N M)
-  have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-  have hMn : (M : ℝ) ≤ n := by exact_mod_cast (le_max_right N M).trans hn
-  have herr : B / ((n : ℝ) + 1) ≤ ε := by
-    rw [div_le_iff₀ hn1]
-    have := (div_lt_iff₀ hε0).mp hM
-    nlinarith
+  obtain ⟨n, hn, z, hlo, hhi⟩ := hnear ε hε0 N
   have hCf : C = (⌊C⌋ : ℝ) + f := by rw [hf, Int.floor_add_fract]
   refine ⟨n + 1, by omega, z + ⌊C⌋, ?_, ?_⟩
   · push_cast
@@ -58,19 +51,31 @@ theorem irrational_of_prefix_near_nonint {k : ℕ} (hk : 2 ≤ k) {C B : ℝ}
   · push_cast
     linarith
 
-/-- The tuple hypothesis of Formal Conjectures yields arbitrarily large multiples
-`n` of `(k!)^k` with `n/j + 1` prime for every `j = 1, …, k`. -/
-theorem stirling_pattern_of_prime_tuples {k : ℕ}
+/-- If the finite prefix at arbitrarily large cutoffs lies within `B/(n+1)` above an
+integer plus a fixed non-integer `C`, the Formal Conjectures sum is irrational. -/
+theorem irrational_of_prefix_near_nonint {k : ℕ} (hk : 2 ≤ k) {C B : ℝ}
+    (hC : ∀ z : ℤ, C ≠ (z : ℝ))
+    (hnear : ∀ N : ℕ, ∃ n ≥ N, ∃ z : ℤ,
+      0 ≤ sigmaTailPrefix k (n + 1) - z - C ∧
+        sigmaTailPrefix k (n + 1) - z - C ≤ B / ((n : ℝ) + 1)) :
+    Irrational (_root_.Erdos252.erdos_252_sum k) := by
+  apply irrational_of_prefix_approaches_nonint hk hC
+  intro ε hε N
+  obtain ⟨M, hM⟩ := exists_nat_gt (B / ε)
+  obtain ⟨n, hn, z, hlo, hhi⟩ := hnear (max N M)
+  refine ⟨n, le_of_max_le_left hn, z, hlo, hhi.trans ?_⟩
+  rw [div_le_iff₀ (by positivity : 0 < (n : ℝ) + 1)]
+  have hMn : (M : ℝ) ≤ n := by exact_mod_cast (le_max_right N M).trans hn
+  nlinarith [(div_lt_iff₀ hε).mp hM]
+
+/-- The prime `k`-tuples hypothesis gives the pattern `n/j + 1`, for `1 ≤ j ≤ k`,
+on multiples of any positive common multiple `D` of the denominators. -/
+theorem prime_tuple_pattern_on_multiples {k D : ℕ} (hDpos : 0 < D)
+    (hdvd : ∀ j ∈ Icc 1 k, j ∣ D)
     (hp : ∀ (a : Fin k → ℕ+) (b : Fin k → ℕ),
       (∀ p : ℕ, p.Prime → ∃ n : ℕ, ¬ p ∣ ∏ i, (a i * n + b i)) →
       Set.Infinite {n : ℕ | ∀ i : Fin k, (a i * n + b i).Prime}) :
-    ∀ N : ℕ, ∃ n ≥ N, (k !) ^ k ∣ n ∧ ∀ j ∈ Icc 1 k, (n / j + 1).Prime := by
-  set D := (k !) ^ k with hD
-  have hdvd : ∀ j ∈ Icc 1 k, j ∣ D := by
-    intro j hj
-    obtain ⟨hj1, hjk⟩ := mem_Icc.mp hj
-    exact (Nat.dvd_factorial hj1 hjk).trans (dvd_pow_self _ (by omega))
-  have hDpos : 0 < D := by positivity
+    ∀ N : ℕ, ∃ n ≥ N, D ∣ n ∧ ∀ j ∈ Icc 1 k, (n / j + 1).Prime := by
   let a : Fin k → ℕ+ := fun i =>
     ⟨D / ((i : ℕ) + 1), Nat.div_pos (Nat.le_of_dvd hDpos
       (hdvd _ (mem_Icc.mpr ⟨by omega, i.isLt⟩))) (by omega)⟩
@@ -85,6 +90,18 @@ theorem stirling_pattern_of_prime_tuples {k : ℕ}
     have hi := hm ⟨j - 1, by omega⟩
     have hj' : j - 1 + 1 = j := by omega
     simpa [a, b, hj', Nat.mul_div_right_comm (hdvd j hj)] using hi
+
+/-- The tuple hypothesis of Formal Conjectures yields arbitrarily large multiples
+`n` of `(k!)^k` with `n/j + 1` prime for every `j = 1, …, k`. -/
+theorem stirling_pattern_of_prime_tuples {k : ℕ}
+    (hp : ∀ (a : Fin k → ℕ+) (b : Fin k → ℕ),
+      (∀ p : ℕ, p.Prime → ∃ n : ℕ, ¬ p ∣ ∏ i, (a i * n + b i)) →
+      Set.Infinite {n : ℕ | ∀ i : Fin k, (a i * n + b i).Prime}) :
+    ∀ N : ℕ, ∃ n ≥ N, (k !) ^ k ∣ n ∧ ∀ j ∈ Icc 1 k, (n / j + 1).Prime := by
+  apply prime_tuple_pattern_on_multiples (by positivity) _ hp
+  intro j hj
+  obtain ⟨hj1, hjk⟩ := mem_Icc.mp hj
+  exact (Nat.dvd_factorial hj1 hjk).trans (dvd_pow_self _ (by omega))
 
 /-- The conditional `prime_tuples` variant, given the approximation of the finite prefix
 by an integer plus `C(k)` along the prime pattern. -/
