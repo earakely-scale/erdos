@@ -31,6 +31,7 @@ import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos704Cube
+import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
@@ -380,6 +381,25 @@ theorem erdos_627_variants_conditional : type_of% @Erdos627.erdos_627.variants.c
     ErdosSwarm.Erdos627.eventually_pos_div_logb_sq] with n hl hu hscale
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith only [(le_div_iff₀ hscale).2 hl, (div_le_iff₀ hscale).2 hu, hε]
+
+/-- Erdős #918 with `= ℵ₀` (induced, `ℵ₂`/`ℵ₁`): an `ℵ₀`-colouring of an `ℵ₁`-set has an
+independent colour class of size `ℵ₁`, whose induced graph has chromatic cardinal `≤ 1`. -/
+theorem erdos_918_variants_eq_aleph_0_parts_i : type_of% @_root_.Erdos918.erdos_918.variants.eq_aleph_0.parts.i :=
+  ErdosSwarm.Erdos918.eq_aleph_0_parts_i
+
+/-- Erdős #918 with `= ℵ₀` (induced, `ℵ_{ω+1}`/`ℵ_ω`): an `ℵ₁`-colouring of `V` has an independent
+colour class of size `ℵ_{ω+1}`, and an `ℵ_ω`-subset of it has chromatic cardinal `≤ 1`. -/
+theorem erdos_918_variants_eq_aleph_0_parts_ii : type_of% @_root_.Erdos918.erdos_918.variants.eq_aleph_0.parts.ii :=
+  ErdosSwarm.Erdos918.eq_aleph_0_parts_ii
+
+/-- Erdős #918 with `= ℵ₀` (all subgraphs, `ℵ₂`/`ℵ₁`): an edgeless subgraph on `ℵ₁` vertices. -/
+theorem erdos_918_variants_eq_aleph_0_all_subgraphs_parts_i : type_of% @_root_.Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.i :=
+  ErdosSwarm.Erdos918.eq_aleph_0_all_subgraphs_parts_i
+
+/-- Erdős #918 with `= ℵ₀` (all subgraphs, `ℵ_{ω+1}`/`ℵ_ω`): an edgeless subgraph on `ℵ_ω`
+vertices. -/
+theorem erdos_918_variants_eq_aleph_0_all_subgraphs_parts_ii : type_of% @_root_.Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii :=
+  ErdosSwarm.Erdos918.eq_aleph_0_all_subgraphs_parts_ii
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
