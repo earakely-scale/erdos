@@ -115,6 +115,7 @@ import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos270Linear
+import ErdosSwarm.Erdos318SingleEven
 
 /-!
 # Results
@@ -902,5 +903,17 @@ Its `N`-th denominator `P N` is a multiple of all earlier ones, and `P N` times 
 `(0, 1/(2N+3)]`, which no rational `a/b` allows once `N = b`. -/
 theorem erdos_270_variants_linear : type_of% @_root_.Erdos270.erdos_270.variants.linear :=
   ErdosSwarm.Erdos270.linear
+
+/-- Erdős #318, `variants.contain_single_even` (Erdős, via Sattler): an infinite `A` with exactly
+one positive even element `e` fails `P₁`. Take `f = 1` at `e` and `-1` elsewhere: a sum avoiding
+`e` is negative, and `1/e = ∑_{n ∈ T} 1/n` over odd `n` would make the odd `∏ T` a multiple of `e`.
+-/
+theorem erdos_318_single_even : type_of% @_root_.Erdos318.erdos_318.variants.contain_single_even :=
+  ErdosSwarm.Erdos318.contain_single_even
+
+/-- Erdős #318, `parts.i`: the odd numbers together with `2` have density `1/2` and exactly one
+positive even element, so by `contain_single_even` they fail `P₁`. -/
+theorem erdos_318_parts_i : type_of% @_root_.Erdos318.erdos_318.parts.i :=
+  ErdosSwarm.Erdos318.parts_i
 
 end ErdosSwarm.Results
