@@ -30,6 +30,7 @@ import ErdosSwarm.Erdos1052Unitary
 import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos1088
+import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
@@ -270,6 +271,12 @@ theorem erdos_1052_even : type_of% @_root_.Erdos1052.even_of_isUnitaryPerfect :=
 
 theorem erdos_1088_f_isLeast : type_of% @_root_.Erdos1088.f_isLeast :=
   ErdosSwarm.Erdos1088.f_isLeast
+
+/-- Erdős #1026, Cambie's upper bound `c ≤ 1`: with `k` decreasing blocks of `k` increasing values
+in `[1, 1 + η)`, every monotone subsequence has at most `k` terms, so its sum is below
+`k (1 + η)`, while the whole sequence sums to at least `k²`. -/
+theorem erdos_1026_variants_upper_bound : type_of% @_root_.Erdos1026.erdos_1026.variants.upper_bound :=
+  ErdosSwarm.Erdos1026.one_mem_upperBounds
 
 /-- Erdős #1114, textbook (Rolle): if `f` has degree `N + 1` and vanishes at `a + d j` for
 `0 ≤ j ≤ N` (`d > 0`), then `f'` has exactly one zero in each `(a + d k, a + d (k + 1))` and no

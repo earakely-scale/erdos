@@ -72,6 +72,7 @@ import ErdosSwarm.Statements.Erdos122
 import ErdosSwarm.Statements.Erdos129
 import ErdosSwarm.Statements.Erdos84
 import ErdosSwarm.Erdos1088
+import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos20
