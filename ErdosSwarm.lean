@@ -82,6 +82,7 @@ import ErdosSwarm.Erdos20Separator
 import ErdosSwarm.Erdos20BarrierCount
 import ErdosSwarm.Erdos20ExtremalPairs
 import ErdosSwarm.Erdos20RankTwoExact
+import ErdosSwarm.Erdos20LinkRecurrence
 import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28Four
