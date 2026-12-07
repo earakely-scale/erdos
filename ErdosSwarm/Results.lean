@@ -96,6 +96,7 @@ import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos340Third
+import ErdosSwarm.Erdos934HOne
 
 /-!
 # Results
@@ -140,6 +141,11 @@ theorem erdos_311_delta_ge_inv_lcm : type_of% @_root_.Erdos311.delta_ge_inv_lcm 
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper
+
+/-- Erdős #934, `h_one`: for `d ≠ 2`, `h₁(d) = d + 1`. A graph of maximum degree `≤ d` with no two
+disjoint edges is a star or lies in a triangle; the star `K_{1,d}` shows `d` edges do not suffice. -/
+theorem erdos_934_variants_h_one : type_of% @_root_.Erdos934.erdos_934.variants.h_one :=
+  ErdosSwarm.Erdos934.erdos_934_variants_h_one
 
 /-- Van der Waerden's theorem: some `N` forces a monochromatic `k`-term progression in every
 `r`-colouring of `{1, …, N}` (from Mathlib's Hales–Jewett theorem). -/

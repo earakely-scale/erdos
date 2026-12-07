@@ -543,6 +543,7 @@ import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos712Limit
+import ErdosSwarm.Erdos934HOne
 
 /-!
 # The erdos swarm's proofs
