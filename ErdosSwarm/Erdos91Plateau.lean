@@ -4,8 +4,9 @@ import ErdosSwarm.Erdos91
 # Nonunique minimizers on plateaus of the planar distinct-distance minimum
 
 Write `g(n)` for the minimum number of distances among `n` points in the plane. If
-`g(n+1) = g(n)`, every one-point deletion of an optimal `(n+1)`-point set is optimal and
-retains every distance. If all deletions were similar, their common positive diameter would
+`g(m) = g(n)`, every `n`-point subset of an optimal `m`-point set is optimal. In particular,
+when `g(n+1) = g(n)`, every one-point deletion is optimal and retains every distance.
+If all deletions were similar, their common positive diameter would
 force all the similarities to have scale one. Their squared pair-distance sums would agree,
 putting all the original points on a circle about their centroid. Circle intersections then
 give `n ≤ 2g(n)`. Thus a plateau with `2g(n) < n` gives two non-similar optimal deletions.
@@ -15,6 +16,17 @@ namespace ErdosSwarm.Erdos91
 
 open _root_.Erdos91 EuclideanGeometry
 
+/-- If the minimum is the same at sizes `m` and `n`, every `n`-point subset of an optimal
+`m`-point set is optimal. -/
+theorem isOptimal_of_subset_of_plateau {A B : Finset ℝ²} {n m : ℕ} (hA : IsOptimal A m)
+    (hflat : minimalDistinctDistances ℝ² m = minimalDistinctDistances ℝ² n)
+    (hBA : B ⊆ A) (hB : B.card = n) : IsOptimal B n := by
+  refine ⟨hB, le_antisymm ?_ (Nat.sInf_le ⟨B, hB, rfl⟩)⟩
+  calc
+    distinctDistances B ≤ distinctDistances A :=
+      Finset.card_le_card (Finset.image_subset_image (Finset.offDiag_mono hBA))
+    _ = minimalDistinctDistances ℝ² n := hA.2.trans hflat
+
 /-- On a plateau every deletion of an optimal set stays optimal and retains the full
 distance set. -/
 theorem erase_optimal_of_plateau {A : Finset ℝ²} {n : ℕ} (hA : IsOptimal A (n + 1))
@@ -23,13 +35,12 @@ theorem erase_optimal_of_plateau {A : Finset ℝ²} {n : ℕ} (hA : IsOptimal A 
     IsOptimal (A.erase p) n ∧ distanceSet (A.erase p) = distanceSet A := by
   classical
   have hcard : (A.erase p).card = n := by rw [Finset.card_erase_of_mem hp, hA.1, Nat.add_sub_cancel]
-  have hsub : distanceSet (A.erase p) ⊆ distanceSet A :=
-    Finset.image_subset_image (Finset.offDiag_mono (Finset.erase_subset _ _))
-  have hlo : minimalDistinctDistances ℝ² n ≤ distinctDistances (A.erase p) :=
-    Nat.sInf_le ⟨A.erase p, hcard, rfl⟩
-  have heq : distanceSet (A.erase p) = distanceSet A :=
-    Finset.eq_of_subset_of_card_le hsub (show distinctDistances A ≤ _ from (hA.2.trans hflat) ▸ hlo)
-  exact ⟨⟨hcard, (congrArg Finset.card heq).trans (hA.2.trans hflat)⟩, heq⟩
+  have hsub := Finset.erase_subset p A
+  have hopt := isOptimal_of_subset_of_plateau hA hflat hsub hcard
+  refine ⟨hopt, Finset.eq_of_subset_of_card_le ?_ ?_⟩
+  · exact Finset.image_subset_image (Finset.offDiag_mono hsub)
+  · change distinctDistances A ≤ distinctDistances (A.erase p)
+    rw [hA.2, hflat, hopt.2]
 
 private lemma distinctDistancesFrom_eq_card_image (A : Finset ℝ²) (p : ℝ²) :
     distinctDistancesFrom A p = ((A.erase p).image fun q => dist q p).card := by
