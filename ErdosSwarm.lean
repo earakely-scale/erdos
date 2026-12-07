@@ -85,6 +85,7 @@ import ErdosSwarm.Erdos627RamseyThreshold
 import ErdosSwarm.Erdos669Monotone
 import ErdosSwarm.Erdos669ParallelRows
 import ErdosSwarm.Erdos669PairBound
+import ErdosSwarm.Erdos669RichLineDensity
 import ErdosSwarm.Erdos669BurrGrunbaumSloane
 import ErdosSwarm.Erdos670Separated
 import ErdosSwarm.Erdos669KTwo
