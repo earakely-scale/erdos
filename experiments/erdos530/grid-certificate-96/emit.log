@@ -1,0 +1,14 @@
+R00: arms [0, 36), 507 cases, 82747 nodes
+R01: arms [36, 49), 468 cases, 78949 nodes
+R02: arms [49, 59), 475 cases, 82810 nodes
+R03: arms [59, 67), 452 cases, 80816 nodes
+R04: arms [67, 74), 448 cases, 81774 nodes
+R05: arms [74, 80), 403 cases, 75511 nodes
+R06: arms [80, 86), 369 cases, 72390 nodes
+R07: arms [86, 93), 385 cases, 79268 nodes
+R08: arms [93, 101), 380 cases, 82492 nodes
+R09: arms [101, 110), 351 cases, 80640 nodes
+R10: arms [110, 121), 319 cases, 77990 nodes
+R11: arms [121, 144), 276 cases, 73140 nodes
+total 4833 cases, 948527 nodes
+--check: 4833 cases (948527 nodes): checker arithmetic equals verify.lhs_rhs and LHS <= RHS everywhere

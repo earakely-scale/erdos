@@ -86,6 +86,7 @@ The tightest cases are all at \(a=0\), where even the float optimum leaves only 
 
 * **W5b**: Lemma A (box form) instead of, or besides, the charge expansion. It is one squared norm plus a per-node completion of the square, like `grid_lower_of_check78` in `Erdos530Gap78/GridBridge.lean`.
 * **W5d**: a `Nat`/`Int` test of LHS ≤ RHS for one case, built from the stored profiles, plus the cut test. `verify.lhs_rhs`, `generic`, `special` and `left_cut` are the specification.
+  Done in `ErdosSwarm/Erdos530Gap96/Box*.lean`: `BoxSpec` (spec), `BoxCheck`/`BoxSound` (checker, `caseOK_spec`), `BoxReplay` (`box_replay`, `box_right_cut`, `box_left_cut`). `emit_lean.py` writes `BoxData.lean` and the replay modules from `row.json`.
 * **W5e**: Lemma S, reflection, and the coverage table of §4 (finitely many bases, then induction on the arms).
 
 ## Reproduction
@@ -98,5 +99,6 @@ python3 -B verify.py                # exact check (~1 s); verify.log
 python3 -B verify.py --replay 700   # optional cross-check, ~50 s; replay.log
 python3 -B benchmark.py             # kernel-time estimate (~30 s); benchmark.log
 python3 -B tamper_test.py           # damaged certificates are rejected; tamper_test.log
+python3 -B emit_lean.py --check     # W5d Lean data and replay modules (~2 s); emit.log
 python3 -B support_probe.py; python3 -B agnostic_probe.py 144; python3 -B superpose_probe.py 0 36 400
 ```
