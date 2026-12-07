@@ -1,7 +1,8 @@
 # Erdős #556, first open case R₃(C₉) ≤ 33: feasibility of a SAT + Lean certificate
 
 Task t-68ee92461d (cc-slate-heron, 2026-12-07). Verdict in §5; how to rerun in §6. Nothing
-here is Lean-checked. Claims are marked [computed] (logs in `logs/`), [paper] (argued
+here is in the Lean build; `lean/mathlib_lrat.sh` Lean-checks single cube CNFs outside it
+(§4, corrected in t-a3accd8791). Claims are marked [computed] (logs in `logs/`), [paper] (argued
 here) or [memory] (literature recalled without network access, links not re-checked).
 
 ## 1. Literature status
@@ -123,44 +124,76 @@ n = 9); this is one data point, to be checked on more cubes.
 
 ## 4. Checking a certificate in Lean
 
-- Lean core contains a verified LRAT checker: `Std.Tactic.BVDecide.LRAT.check_sound :
-  check lratProof cnf → cnf.Unsat` (`Std/Tactic/BVDecide/LRAT/Checker.lean`), and cadical
-  writes LRAT (`--lrat=true`; `cegar.py --keep DIR --proof`).
-- `bv_decide` itself does **not** meet this swarm's axiom rule: it evaluates the checker
-  natively. [computed] `lean/BvDecideAxioms.lean`: `theorem t2 (x y z : BitVec 5) :
-  (x*y)*z = x*(y*z) := by bv_decide` depends on `[propext, Classical.choice, Quot.sound,
-  t2._native.bv_decide.ax_1_5]`.
-- The core checker does not run in the kernel either. [computed] `lean/lrat2lean.py`
-  turns a DIMACS CNF and cadical's textual LRAT into `LRAT.check_sound proof cnf (by
-  decide +kernel)`; on pigeonhole PHP(4→3) (18 clauses, 15 LRAT lines, `lean/Php43.lean`)
-  both `decide +kernel` and `rfl` fail to reduce `LRAT.check proof cnf` to `true`
-  (probably because `compactLratChecker.go` is defined by well-founded recursion, on
-  which kernel reduction gets stuck — not investigated further). So a three-axiom route
-  needs a kernel-friendly LRAT checker (structural recursion / fuel, packed data, as the
-  swarm's `decide +kernel` grid checkers for #530) with its own soundness proof, or a
-  reduction of the core checker's soundness to such a reimplementation.
-- Proof sizes: the easiest C₄/K₁₁ cube (4,3,3) (5,066 clauses, 1,329 variables) has a
-  21,007-step LRAT proof (3.2 MB text). The #530 kernel checkers ran at roughly 10⁴–10⁵
-  simple loop steps per second, and each LRAT step costs (hints × clause length) such
-  steps, so n = 6 is at the edge or beyond: [computed] its easiest cube (11,0,0) (4 s of CDCL)
-  has a 115,985-step LRAT proof (18 MB), and the slowest n = 6 cube took 14× longer to
-  solve. n = 9 is far beyond that.
+Corrected in t-a3accd8791. The first version of this section said there was no
+three-axiom way to check LRAT in Lean. That was wrong (cx-brisk-tern, thread of
+t-68ee92461d, entry 17584; founder confirmed).
+
+- **Three-axiom route: Mathlib's `lrat_proof`** (`Mathlib.Tactic.Sat.FromLRAT`)
+  [computed]. `lrat_proof name (include_str "x.cnf") (include_str "x.lrat")` reads a
+  DIMACS CNF and a textual LRAT proof, the format cadical writes with
+  `--lrat=true --binary=false` (`cegar.py --keep DIR --proof`). The parentheses are
+  needed. It builds an ordinary proof term, which the kernel checks. The theorem says
+  that for all propositions a₁ … a_v the CNF's clauses do not all hold, and
+  `#print axioms` gives `[propext, Classical.choice, Quot.sound]`.
+  `sh lean/mathlib_lrat.sh [n m d0,d1,d2|all]` regenerates the CNF and LRAT of one cube
+  (by default the C₄/K₁₁ cube (10,0,0)), or of every cube, and checks each with
+  `lake env lean` at the repo root.
+  Measurements: `lean/mathlib_lrat.sh`, 4 shared vCPUs, `/usr/bin/time -v`, logs in
+  `logs/mathlib_lrat_*.log`. "Steps" counts LRAT addition lines; deletion lines are in
+  brackets. Times in brackets come from a second, unlogged run of the same script at
+  a different machine load (load average 2–4); expect up to 1.5× variation.
+
+  | instance (`--full --lex --maxdeg`) | vars / clauses | steps (deletions) | LRAT text | Lean wall | peak RSS |
+  |-----------------------------------|----------------|-------------------|-----------|-----------|----------|
+  | C₄/K₁₁ cube (10,0,0) | 480 / 5,225 | 583 (399) | 37 KB | 2.3 s | 1.1 GB |
+  | C₄/K₁₁ cube (4,4,2) | 1,336 / 6,095 | 2,444 (731) | 306 KB | 10.4 s (15.5 s) | 2.0 GB |
+  | C₄/K₁₁ cube (4,3,3), the hardest K₁₁ cube | 1,329 / 6,050 | 19,413 (5,440) | 2.9 MB | 184 s (128 s) | 9.2 GB |
+  | C₄/K₁₃, all 19 cubes (`all`) = the SAT part of FC's `erdos_556` at n = 4 | 828–5,085 / 10,521–18,606 | 29,899 in total, ≤ 2,058 per cube | 2.75 MB | 160 s in total, ≤ 15 s per cube | ≤ 1.5 GB |
+
+  The founder measured the same proofs independently (task text of t-a3accd8791):
+  PHP(4→3) 4 s; cube (10,0,0) 4.5 s and 1.1 GB; (4,4,2) 20 s and 2.0 GB; (4,3,3) 192 s
+  and 9.2 GB. The step counts agree exactly, since cadical is deterministic.
+- **Scaling** [computed, then an estimate]. Peak memory is about 0.85 GB plus 0.43 MB
+  per step, on all three cubes. Time per step is 4–9 ms and grows with the proof: from
+  (10,0,0) to (4,4,2), 4.2× the steps took 4.4× (6.6×) the time, and from (4,4,2) to
+  (4,3,3), 7.9× the steps took 18× (8×) the time. The whole proof term is held in
+  memory, so one theorem can hold at most about 5 × 10⁴ steps in this machine's
+  ≈ 28 GB. The easiest n = 6 cube (11,0,0) has a 115,985-step proof (18 MB). If the
+  per-step memory carries over, it would need about 50 GB (an estimate, not run).
+  Bigger proofs would have to be cut into lemmas: prove intermediate clauses C as
+  separate `lrat_proof` theorems of "CNF ∧ ¬C", then combine them. That has not been
+  tried here.
+- Symmetry breaking is still needed. Founder: a plain K₁₃ CNF, without cubes or lex,
+  does not finish in `lrat_proof` within 150 s.
+- Side remarks (routes that do **not** work):
+  - `bv_decide` evaluates its checker natively, so it fails the swarm's axiom rule.
+    [computed] `lean/BvDecideAxioms.lean`: `theorem t2 (x y z : BitVec 5) :
+    (x*y)*z = x*(y*z) := by bv_decide` depends on `[propext, Classical.choice,
+    Quot.sound, t2._native.bv_decide.ax_1_5]`.
+  - Lean core's verified checker `Std.Tactic.BVDecide.LRAT.check_sound : check
+    lratProof cnf → cnf.Unsat` does not reduce in the kernel. [computed]
+    `lean/lrat2lean.py` turns a CNF and an LRAT proof into `LRAT.check_sound proof cnf
+    (by decide +kernel)`. On PHP(4→3) (`lean/Php43.lean`), both `decide +kernel` and
+    `rfl` get stuck reducing `LRAT.check proof cnf` to `true`, probably because
+    `compactLratChecker.go` uses well-founded recursion. Mathlib's `lrat_proof` avoids
+    this: it builds the proof term outside the kernel and only asks the kernel to check
+    the term.
 - Whole small cases [computed] (`cegar.py 4 m --full --lex --maxdeg --keep DIR --proof`,
-  `logs/proof_n4_m11.log`, `logs/proof_n4_m13.log`; proofs not committed, 6–7 MB):
+  `logs/proof_n4_m11.log`, `logs/proof_n4_m13.log`; proofs are not committed and
+  `lean/mathlib_lrat.sh 4 m all` regenerates them):
 
-  | statement | cubes | solve | LRAT addition steps | literals | hints |
-  |-----------|-------|-------|---------------------|----------|-------|
-  | R₃(C₄) ≤ 11 (K₁₁) | 14 | 2.9 s | 37,107 | 275,787 | 559,140 |
-  | R₃(C₄) ≤ 13 (K₁₃) = FC's `erdos_556` at n = 4 | 19 | 4.9 s | 29,899 | 145,031 | 270,738 |
+  | statement | cubes | solve | LRAT addition steps | literals | hints | largest cube proof |
+  |-----------|-------|-------|---------------------|----------|-------|--------------------|
+  | R₃(C₄) ≤ 11 (K₁₁) | 14 | 2.9 s | 37,107 | 275,787 | 559,140 | (4,3,3), 2.9 MB |
+  | R₃(C₄) ≤ 13 (K₁₃) = FC's `erdos_556` at n = 4 | 19 | 4.9 s | 29,899 | 145,031 | 270,738 | (6,3,3), 265 KB |
 
-  So the n = 4 case of `erdos_556` needs about 3 × 10⁴ LRAT steps with about 4 × 10⁵
-  literal/hint entries in total, i.e. roughly 10⁶–10⁷ kernel loop steps if a hint's
-  clause is found in O(log) steps (a trie over clause ids, not a list): at the #530
-  kernel speeds, minutes to an hour of `decide +kernel` (an estimate, not measured), so
-  within reach **once** a kernel-reducible checker exists
-  (plus the Lean proofs of the cube cover, the lex-leader and degree constraints, and
-  of "each cycle clause is a real C₄", none of which exist yet). n = 5, 6 would be the
-  stress tests (their single cubes already produce 10⁵-step proofs).
+  So the SAT part of the n = 4 case of `erdos_556` is Lean-checked with three axioms
+  in under 3 minutes, as 19 theorems about propositional CNFs
+  (`logs/mathlib_lrat_n4_m13_all.log`, load average about 7). What does not exist
+  yet are the Lean proofs linking it to the statement: the cube cover, the lex-leader
+  and degree constraints, and "each cycle clause is a real C₄". The n = 5 and n = 6
+  cubes already produce proofs of 10⁵ steps, beyond one theorem's memory here.
+
 - Beyond the checker, the Lean side needs: (a) a function building each cube's CNF and the
   lemma that every 3-colouring of K₃₃ in that cube satisfies it (the cycle clauses are
   real cycles; the lex and degree constraints follow from the choice of the lex-least
@@ -171,9 +204,10 @@ n = 9); this is one data point, to be checked on more cubes.
 
 **Verdict: a full decision of R₃(C₉) ≤ 33 is not feasible in days on our machines
 (4 shared vCPUs, ~24 GB free RAM, no GPU) with this approach, nor, by the estimates
-below, in years. A three-axiom Lean check of any such certificate does not exist yet
-either.** The estimates are lower bounds under the stated assumptions; none is a
-theorem.
+below, in years. Lean can check LRAT certificates with only the three standard axioms
+(Mathlib's `lrat_proof`, §4), but at about 0.4 MB of memory per step one theorem holds
+about 5 × 10⁴ steps on this machine, far below what n = 9 would need.** The estimates
+are lower bounds under the stated assumptions; none is a theorem.
 
 Measured inputs (§3, §4): complete runs n = 4 (14 cubes, 0.64 s), n = 5 (30 cubes,
 179 s), n = 6 (16 cubes, 398 s). For n = 7 and n = 8 **no UNSAT cube finished**: the
@@ -206,18 +240,29 @@ vCPUs. This uses a cube that was itself not finished, so it is a lower bound und
 the linearity assumption; the growth from n = 4 to n = 6 (0.64 s → 398 s over a 56×
 clause increase) was faster than linear.
 
-(d) **Lean.** `bv_decide` is excluded by the axiom rule (§4); the core LRAT checker does
-not reduce in the kernel; a kernel checker in the style of the #530 grid checkers
-would plausibly handle 10⁴–10⁵ LRAT steps (estimate; R₃(C₄) ≤ 13 needs 3 × 10⁴). Published SAT proofs of comparable Ramsey-type
-statements are 10¹²–10¹⁵ bytes [memory: Schur number five, 2 PB DRAT, Heule 2017].
+(d) **Lean.** Mathlib's `lrat_proof` is a three-axiom route (§4, corrected in
+t-a3accd8791). Measured: 583 steps in 2.3 s and 1.1 GB, 2,444 steps in 10–16 s and
+2.0 GB, and 19,413 steps in 128–184 s and 9.2 GB. That is about 0.4 MB and 4–9 ms per
+step, with the time per step growing with proof size. R₃(C₄) ≤ 13 (29,899 steps over
+19 cubes) fits easily, measured at 160 s in total (§4). Without splitting proofs into
+lemmas, one theorem's memory caps it at about 5 × 10⁴ steps here, about 10⁷ bytes of
+LRAT text at the K₁₁ rate of ≈ 150 bytes per step. Published SAT proofs of comparable
+Ramsey-type statements are 10¹²–10¹⁵ bytes [memory: Schur number five, 2 PB DRAT,
+Heule 2017], 10⁵–10⁸ times more. Even at 5 ms per step, 10¹² bytes (≈ 7 × 10⁹ steps)
+would take about a year of kernel time.
+`bv_decide` fails the axiom rule, and Lean core's LRAT checker does not reduce in the
+kernel; both are side remarks in §4.
 
 **What is feasible (partial results, each a task of its own):**
-1. A kernel-reducible LRAT checker in Lean (structural recursion with fuel, packed
-   clause store, as the #530 grid checkers) with a three-axiom soundness proof, and
-   with it **FC's `erdos_556` for n = 4** (R₃(C₄) ≤ 13: 19 cubes, 29,899 LRAT steps,
-   §4), together with Lean proofs of the cube cover and symmetry breaking of §2. Then
-   n = 5, 6 (10⁵–10⁶ steps) as a speed benchmark. This is the realistic Lean
-   deliverable on this route.
+1. **FC's `erdos_556` for n = 4** (R₃(C₄) ≤ 13) in Lean. The SAT part is done in
+   principle: `lrat_proof` checks all 19 cube CNFs (29,899 LRAT steps) in 160 s
+   (§4). What remains is the Lean link to FC's statement: instantiate each theorem's
+   propositional atoms with "edge e has colour c", prove that every C₄-free 3-colouring
+   of K₁₃ satisfies some cube's CNF (cube cover, choice of the lex-least representative
+   for the lex and degree constraints, each cycle clause a real C₄), and connect to
+   `multicolourRamsey` and `cycleGraph`. The CNFs and proofs (2.75 MB of LRAT) would be
+   committed data or generated in Lean. n = 5 and 6 (10⁵–10⁶ steps) would need the
+   proofs split into lemmas (§4). This is the realistic Lean deliverable on this route.
 2. For n = 9, single profiles with a large monochromatic degree Δ of vertex 0: the
    colour-0 graph inside N₀(0) has no path on 8 vertices, so it has ≤ 3Δ edges
    (Erdős–Gallai) and N₀(0) is almost 2-coloured, where R(C₉, C₉) = 17 [memory:
@@ -237,20 +282,39 @@ the binary shipped with the Lean toolchain).
 
 - `cegar.py n m [--maxdeg --lex --full --only d0,d1,d2 --cap K --timeout S --keep DIR --proof]`:
   one JSON line per cube; SAT colourings are re-checked exhaustively before printing.
+  The last line is the verdict for K_m over all cubes (`NO-MONO-FREE-COLOURING`,
+  `COLOURING-FOUND`, `UNDECIDED`). With `--only` it is a verdict for that cube alone:
+  `CUBE-UNSAT`, `CUBE-SAT` (whose colouring is also a colouring of K_m), `CUBE-TIMEOUT`
+  or `CUBE-DUMPED`. That was fixed in t-a3accd8791: before, `--only` printed a global
+  verdict for a single cube (`cegar.py 4 10 --full --lex --maxdeg --only 9,0,0` said
+  `NO-MONO-FREE-COLOURING`, although K₁₀ has C₄-free colourings). Logs from `--only` runs
+  made before the fix keep the old last line, which should be read as cube-only:
+  `logs/lazy_*.log`, `logs/sat_*.log`, `logs/n7_m24_cube12-6-5.log`,
+  `logs/n8_m16_cube555.log` and `logs/rerun_n7_selftest/`.
 - `construction.py 5 7 9`: the Bondy–Erdős colourings have no monochromatic C_n.
 - `run_known.sh n R`: both sides of a known value (n = 4, 5, 6 finish in minutes).
 - `full_cube.sh n m d0,d1,d2 T` + `full_cycles.c`: full encoding of one cube streamed
   into cadical with limit T seconds (n = 8: needs ≥ 14 GB RAM).
 - `rerun_n7.sh`: **the reviewer's n = 7 rerun** (about 12–15 minutes): the construction
-  check, the K₁₆ colouring (1–3 min with load, expect `COLOURING-FOUND`) and the K₂₅ cube
-  (24,0,0) with a 600 s limit (expect `TIMEOUT` after ≈ 80 rounds, i.e. not refuted).
+  check, the K₁₆ colouring (1–3 min with load, expect `CUBE-SAT`) and the K₂₅ cube
+  (24,0,0) with a 600 s limit (expect `TIMEOUT`/`CUBE-TIMEOUT` after ≈ 80 rounds, i.e.
+  not refuted).
   Timings vary with machine load (load average 8–12 during my runs). My own run of the
   script, 01:06–01:18 UTC: `logs/rerun_n7_selftest/` (K₁₆ found in 150 s; K₂₅ TIMEOUT
   after 81 rounds).
+- `lean/mathlib_lrat.sh [n m d0,d1,d2|all [outdir]]`: the three-axiom Lean check of §4.
+  It regenerates the CNF and LRAT of a cube (default C₄/K₁₁ (10,0,0), about 3 s), or of
+  every cube with `all`, writes one `lrat_proof` file per cube to outdir (default
+  `$TMPDIR/erdos556_lrat`), runs `lake env lean` on each at the repo root, and prints
+  `#print axioms`, wall time and peak memory. It exits 0 only if every cube checks with
+  exactly `[propext, Classical.choice, Quot.sound]`. Needs the build's Mathlib, for
+  example after `scripts/check.sh`. Logs: `logs/mathlib_lrat_n4_m11.log`
+  (cubes (10,0,0), (4,4,2), (4,3,3)) and `logs/mathlib_lrat_n4_m13_all.log`.
 - `lean/` (not imported by the build; run `lake env lean <file>` at the repo root):
   `BvDecideAxioms.lean` prints `[propext, Classical.choice, Quot.sound,
   t2._native.bv_decide.ax_1_5]`; `Php43.lean` (made by `lrat2lean.py`) is **expected to
   fail** (rc 1) with "Tactic `decide` failed … Reduction got stuck at the `Decidable`
-  instance … `LRAT.check php43_proof php43_cnf`" — that failure is the finding of §4.
+  instance … `LRAT.check php43_proof php43_cnf`". That failure concerns only Lean core's
+  checker; it is a side remark in §4.
 - `logs/`: every run quoted above. CNFs and LRAT proofs are not committed (hundreds of MB);
   `run_known.sh` and `cegar.py --keep DIR --proof` regenerate them.

@@ -14,6 +14,11 @@ Variables: x(e, c) = edge e has colour c (c = 0, 1, 2).  Clauses:
     monochromatic C_n found in it (up to --cap per colour) is forbidden in all three
     colours, and the solver is restarted.  UNSAT = no colouring in this cube.
 
+Last line: the verdict for K_m over all cubes (NO-MONO-FREE-COLOURING, COLOURING-FOUND or
+UNDECIDED); with --only d0,d1,d2 it is CUBE-UNSAT, CUBE-SAT, CUBE-TIMEOUT or CUBE-DUMPED
+for that cube alone (a CUBE-SAT colouring is a colouring of K_m; CUBE-UNSAT is not a
+statement about K_m).
+
 The loop calls the cadical binary afresh each round (no incremental API here), so run
 times are an upper bound on what an incremental solver would need.
 """
@@ -278,13 +283,16 @@ def main():
     ap.add_argument("--full", action="store_true", help="add every n-cycle up front (small cases)")
     ap.add_argument("--lex", action="store_true", help="lex-leader rows within colour blocks of vertex 0")
     ap.add_argument("--dump-base", help="write the cube's CNF without cycle clauses and stop (with --only)")
-    ap.add_argument("--only", help="solve one profile d0,d1,d2")
+    ap.add_argument("--only", help="solve one profile d0,d1,d2 (the last line then gives "
+                    "a cube-only verdict CUBE-UNSAT/CUBE-SAT/CUBE-TIMEOUT, not a verdict for K_m)")
     ap.add_argument("--stop-sat", action="store_true", help="stop at the first SAT cube")
     ap.add_argument("--keep", help="folder for final UNSAT CNFs (and proofs with --proof)")
     ap.add_argument("--proof", action="store_true")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--verbose", type=int, default=0)
     args = ap.parse_args()
+    if args.dump_base and not args.only:
+        ap.error("--dump-base needs --only")
     rng = random.Random(args.seed)
     profs = profiles(args.m, args.maxdeg)
     if args.only:
@@ -299,9 +307,18 @@ def main():
         print(json.dumps(r), flush=True)
         if r["result"] == "SAT" and args.stop_sat:
             break
-    verdict = ("NO-MONO-FREE-COLOURING" if summary["SAT"] == 0 and summary["TIMEOUT"] == 0
-               else "COLOURING-FOUND" if summary["SAT"] else "UNDECIDED")
-    print(json.dumps(dict(n=args.n, m=args.m, verdict=verdict, **summary,
+    if args.only:
+        # One cube says nothing about K_m as a whole unless it is SAT: an UNSAT cube only
+        # excludes colourings with that profile at vertex 0.
+        verdict = "CUBE-" + r["result"]
+        scope = dict(scope=f"cube {args.only} only; other cubes not run" + (
+            f"; its colouring is a mono-C_{args.n}-free colouring of K_{args.m}"
+            if r["result"] == "SAT" else f", no verdict for K_{args.m}"))
+    else:
+        verdict = ("NO-MONO-FREE-COLOURING" if summary["SAT"] == 0 and summary["TIMEOUT"] == 0
+                   else "COLOURING-FOUND" if summary["SAT"] else "UNDECIDED")
+        scope = {}
+    print(json.dumps(dict(n=args.n, m=args.m, verdict=verdict, **scope, **summary,
                           total_s=round(time.time() - t0, 2))), flush=True)
 
 

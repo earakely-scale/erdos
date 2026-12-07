@@ -1,0 +1,120 @@
+### sh lean/mathlib_lrat.sh 4 13 all   (02:14:59 UTC, load: 7.08 5.47 6.44)
+== cegar.py 4 13 --full --lex --maxdeg --keep /tmp/claude-1003/erdos556_lrat --proof
+n=4 m=13 cubes=19 maxdeg=True cap=200 seed=1 full=True lex=True
+{"profile": [12, 0, 0], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 10521, "base_clauses": 10521, "solve_s": 0.08, "wall_s": 0.08, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_12-0-0.cnf", "proof_s": 0.02, "proof_bytes": 220868}
+{"profile": [11, 1, 0], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 18606, "base_clauses": 18606, "solve_s": 0.02, "wall_s": 0.04, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_11-1-0.cnf", "proof_s": 0.01, "proof_bytes": 79718}
+{"profile": [10, 2, 0], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 17337, "base_clauses": 17337, "solve_s": 0.01, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_10-2-0.cnf", "proof_s": 0.01, "proof_bytes": 63020}
+{"profile": [10, 1, 1], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 17280, "base_clauses": 17280, "solve_s": 0.02, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_10-1-1.cnf", "proof_s": 0.03, "proof_bytes": 173460}
+{"profile": [9, 3, 0], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 16182, "base_clauses": 16182, "solve_s": 0.02, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_9-3-0.cnf", "proof_s": 0.02, "proof_bytes": 179287}
+{"profile": [9, 2, 1], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 16068, "base_clauses": 16068, "solve_s": 0.02, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_9-2-1.cnf", "proof_s": 0.03, "proof_bytes": 173434}
+{"profile": [8, 4, 0], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 15141, "base_clauses": 15141, "solve_s": 0.02, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_8-4-0.cnf", "proof_s": 0.02, "proof_bytes": 194253}
+{"profile": [8, 3, 1], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 14970, "base_clauses": 14970, "solve_s": 0.01, "wall_s": 0.02, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_8-3-1.cnf", "proof_s": 0.01, "proof_bytes": 76730}
+{"profile": [8, 2, 2], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 14913, "base_clauses": 14913, "solve_s": 0.01, "wall_s": 0.02, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_8-2-2.cnf", "proof_s": 0.01, "proof_bytes": 69520}
+{"profile": [7, 5, 0], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 14214, "base_clauses": 14214, "solve_s": 0.01, "wall_s": 0.02, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_7-5-0.cnf", "proof_s": 0.02, "proof_bytes": 132420}
+{"profile": [7, 4, 1], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 13986, "base_clauses": 13986, "solve_s": 0.02, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_7-4-1.cnf", "proof_s": 0.02, "proof_bytes": 122948}
+{"profile": [7, 3, 2], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 13872, "base_clauses": 13872, "solve_s": 0.01, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_7-3-2.cnf", "proof_s": 0.01, "proof_bytes": 82188}
+{"profile": [6, 6, 0], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 13401, "base_clauses": 13401, "solve_s": 0.01, "wall_s": 0.02, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_6-6-0.cnf", "proof_s": 0.01, "proof_bytes": 61657}
+{"profile": [6, 5, 1], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 13116, "base_clauses": 13116, "solve_s": 0.02, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_6-5-1.cnf", "proof_s": 0.03, "proof_bytes": 205872}
+{"profile": [6, 4, 2], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 12945, "base_clauses": 12945, "solve_s": 0.03, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_6-4-2.cnf", "proof_s": 0.03, "proof_bytes": 212306}
+{"profile": [6, 3, 3], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 12888, "base_clauses": 12888, "solve_s": 0.03, "wall_s": 0.04, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_6-3-3.cnf", "proof_s": 0.03, "proof_bytes": 264890}
+{"profile": [5, 5, 2], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 12132, "base_clauses": 12132, "solve_s": 0.02, "wall_s": 0.02, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_5-5-2.cnf", "proof_s": 0.02, "proof_bytes": 150040}
+{"profile": [5, 4, 3], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 12018, "base_clauses": 12018, "solve_s": 0.01, "wall_s": 0.02, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_5-4-3.cnf", "proof_s": 0.02, "proof_bytes": 117965}
+{"profile": [4, 4, 4], "result": "UNSAT", "rounds": 1, "cycles": 2145, "clauses": 11205, "base_clauses": 11205, "solve_s": 0.02, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m13_4-4-4.cnf", "proof_s": 0.02, "proof_bytes": 169601}
+{"n": 4, "m": 13, "verdict": "NO-MONO-FREE-COLOURING", "SAT": 0, "UNSAT": 19, "TIMEOUT": 0, "DUMPED": 0, "total_s": 1.41}
+== n4_m13_10-1-1: CNF 4599/17280 (vars/clauses), LRAT 2058 additions, 775 deletions, 173460 bytes
+'cube_n4_m13_10_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.91
+	Maximum resident set size (kbytes): 1287764
+lean rc=0
+== n4_m13_10-2-0: CNF 4608/17337 (vars/clauses), LRAT 1113 additions, 747 deletions, 63020 bytes
+'cube_n4_m13_10_2_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.34
+	Maximum resident set size (kbytes): 1287588
+lean rc=0
+== n4_m13_11-1-0: CNF 5085/18606 (vars/clauses), LRAT 1119 additions, 859 deletions, 79718 bytes
+'cube_n4_m13_11_1_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.50
+	Maximum resident set size (kbytes): 1306340
+lean rc=0
+== n4_m13_12-0-0: CNF 828/10521 (vars/clauses), LRAT 2116 additions, 852 deletions, 220868 bytes
+'cube_n4_m13_12_0_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.05
+	Maximum resident set size (kbytes): 1356436
+lean rc=0
+== n4_m13_4-4-4: CNF 1980/11205 (vars/clauses), LRAT 1964 additions, 711 deletions, 169601 bytes
+'cube_n4_m13_4_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.18
+	Maximum resident set size (kbytes): 1307460
+lean rc=0
+== n4_m13_5-4-3: CNF 2385/12018 (vars/clauses), LRAT 1235 additions, 553 deletions, 117965 bytes
+'cube_n4_m13_5_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.52
+	Maximum resident set size (kbytes): 1279876
+lean rc=0
+== n4_m13_5-5-2: CNF 2403/12132 (vars/clauses), LRAT 1715 additions, 614 deletions, 150040 bytes
+'cube_n4_m13_5_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.89
+	Maximum resident set size (kbytes): 1235996
+lean rc=0
+== n4_m13_6-3-3: CNF 2799/12888 (vars/clauses), LRAT 1936 additions, 643 deletions, 264890 bytes
+'cube_n4_m13_6_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.83
+	Maximum resident set size (kbytes): 1308824
+lean rc=0
+== n4_m13_6-4-2: CNF 2808/12945 (vars/clauses), LRAT 1702 additions, 608 deletions, 212306 bytes
+'cube_n4_m13_6_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.91
+	Maximum resident set size (kbytes): 1307384
+lean rc=0
+== n4_m13_6-5-1: CNF 2835/13116 (vars/clauses), LRAT 2197 additions, 706 deletions, 205872 bytes
+'cube_n4_m13_6_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.16
+	Maximum resident set size (kbytes): 1472744
+lean rc=0
+== n4_m13_6-6-0: CNF 2880/13401 (vars/clauses), LRAT 809 additions, 601 deletions, 61657 bytes
+'cube_n4_m13_6_6_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.06
+	Maximum resident set size (kbytes): 1266880
+lean rc=0
+== n4_m13_7-3-2: CNF 3231/13872 (vars/clauses), LRAT 1168 additions, 569 deletions, 82188 bytes
+'cube_n4_m13_7_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.14
+	Maximum resident set size (kbytes): 1325572
+lean rc=0
+== n4_m13_7-4-1: CNF 3249/13986 (vars/clauses), LRAT 1233 additions, 625 deletions, 122948 bytes
+'cube_n4_m13_7_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.84
+	Maximum resident set size (kbytes): 1332084
+lean rc=0
+== n4_m13_7-5-0: CNF 3285/14214 (vars/clauses), LRAT 1579 additions, 692 deletions, 132420 bytes
+'cube_n4_m13_7_5_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.91
+	Maximum resident set size (kbytes): 1370936
+lean rc=0
+== n4_m13_8-2-2: CNF 3672/14913 (vars/clauses), LRAT 1174 additions, 597 deletions, 69520 bytes
+'cube_n4_m13_8_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.90
+	Maximum resident set size (kbytes): 1233772
+lean rc=0
+== n4_m13_8-3-1: CNF 3681/14970 (vars/clauses), LRAT 1153 additions, 622 deletions, 76730 bytes
+'cube_n4_m13_8_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.74
+	Maximum resident set size (kbytes): 1285552
+lean rc=0
+== n4_m13_8-4-0: CNF 3708/15141 (vars/clauses), LRAT 1821 additions, 818 deletions, 194253 bytes
+'cube_n4_m13_8_4_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.48
+	Maximum resident set size (kbytes): 1419800
+lean rc=0
+== n4_m13_9-2-1: CNF 4131/16068 (vars/clauses), LRAT 1972 additions, 704 deletions, 173434 bytes
+'cube_n4_m13_9_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.73
+	Maximum resident set size (kbytes): 1250524
+lean rc=0
+== n4_m13_9-3-0: CNF 4149/16182 (vars/clauses), LRAT 1835 additions, 898 deletions, 179287 bytes
+'cube_n4_m13_9_3_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.82
+	Maximum resident set size (kbytes): 1293744
+lean rc=0
+checked 19 cube(s), 29899 LRAT addition steps in total; failures: 0
+script rc=0 total wall 161 s

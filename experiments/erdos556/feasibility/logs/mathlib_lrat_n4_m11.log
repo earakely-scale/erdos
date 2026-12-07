@@ -1,0 +1,36 @@
+### sh lean/mathlib_lrat.sh 4 11 10,0,0   (02:11:41 UTC, load: 2.42 3.54 6.20)
+== cegar.py 4 11 --full --lex --maxdeg --only 10,0,0 --keep /tmp/claude-1003/erdos556_lrat --proof
+n=4 m=11 cubes=1 maxdeg=True cap=200 seed=1 full=True lex=True
+{"profile": [10, 0, 0], "result": "UNSAT", "rounds": 1, "cycles": 990, "clauses": 5225, "base_clauses": 5225, "solve_s": 0.01, "wall_s": 0.01, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m11_10-0-0.cnf", "proof_s": 0.0, "proof_bytes": 37110}
+{"n": 4, "m": 11, "verdict": "CUBE-UNSAT", "scope": "cube 10,0,0 only; other cubes not run, no verdict for K_11", "SAT": 0, "UNSAT": 1, "TIMEOUT": 0, "DUMPED": 0, "total_s": 0.02}
+== n4_m11_10-0-0: CNF 480/5225 (vars/clauses), LRAT 583 additions, 399 deletions, 37110 bytes
+'cube_n4_m11_10_0_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.35
+	Maximum resident set size (kbytes): 1118320
+lean rc=0
+checked 1 cube(s), 583 LRAT addition steps in total; failures: 0
+script rc=0
+### sh lean/mathlib_lrat.sh 4 11 4,4,2   (02:11:43 UTC, load: 2.30 3.50 6.17)
+== cegar.py 4 11 --full --lex --maxdeg --only 4,4,2 --keep /tmp/claude-1003/erdos556_lrat --proof
+n=4 m=11 cubes=1 maxdeg=True cap=200 seed=1 full=True lex=True
+{"profile": [4, 4, 2], "result": "UNSAT", "rounds": 1, "cycles": 990, "clauses": 6095, "base_clauses": 6095, "solve_s": 0.03, "wall_s": 0.03, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m11_4-4-2.cnf", "proof_s": 0.03, "proof_bytes": 305888}
+{"n": 4, "m": 11, "verdict": "CUBE-UNSAT", "scope": "cube 4,4,2 only; other cubes not run, no verdict for K_11", "SAT": 0, "UNSAT": 1, "TIMEOUT": 0, "DUMPED": 0, "total_s": 0.07}
+== n4_m11_4-4-2: CNF 1336/6095 (vars/clauses), LRAT 2444 additions, 731 deletions, 305888 bytes
+'cube_n4_m11_4_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.37
+	Maximum resident set size (kbytes): 1979140
+lean rc=0
+checked 1 cube(s), 2444 LRAT addition steps in total; failures: 0
+script rc=0
+### sh lean/mathlib_lrat.sh 4 11 4,3,3   (02:11:54 UTC, load: 2.18 3.43 6.12)
+== cegar.py 4 11 --full --lex --maxdeg --only 4,3,3 --keep /tmp/claude-1003/erdos556_lrat --proof
+n=4 m=11 cubes=1 maxdeg=True cap=200 seed=1 full=True lex=True
+{"profile": [4, 3, 3], "result": "UNSAT", "rounds": 1, "cycles": 990, "clauses": 6050, "base_clauses": 6050, "solve_s": 0.2, "wall_s": 0.21, "cnf": "/tmp/claude-1003/erdos556_lrat/n4_m11_4-3-3.cnf", "proof_s": 0.23, "proof_bytes": 2878521}
+{"n": 4, "m": 11, "verdict": "CUBE-UNSAT", "scope": "cube 4,3,3 only; other cubes not run, no verdict for K_11", "SAT": 0, "UNSAT": 1, "TIMEOUT": 0, "DUMPED": 0, "total_s": 0.45}
+== n4_m11_4-3-3: CNF 1329/6050 (vars/clauses), LRAT 19413 additions, 5440 deletions, 2878521 bytes
+'cube_n4_m11_4_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:04.42
+	Maximum resident set size (kbytes): 9246652
+lean rc=0
+checked 1 cube(s), 19413 LRAT addition steps in total; failures: 0
+script rc=0
