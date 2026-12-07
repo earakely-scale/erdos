@@ -245,6 +245,7 @@ import ErdosSwarm.Erdos530Gap96.LeafDegree
 import ErdosSwarm.Erdos530Gap96.Cover
 import ErdosSwarm.Erdos530Gap96.Refined
 import ErdosSwarm.Erdos530Gap96.RepBounds
+import ErdosSwarm.Erdos530Gap96.CommonHits
 import ErdosSwarm.Erdos530Gap96.WidthError
 import ErdosSwarm.Erdos530Gap96.BoxData
 import ErdosSwarm.Erdos530Gap96.BoxSpec
