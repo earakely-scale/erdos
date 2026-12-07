@@ -10,6 +10,8 @@ Fix `k ≥ 2` and `n ≥ k²`. If `(k!)^k ∣ n` and each `n/j + 1` is prime for
 The constant comes from the term of index `j` in the falling-factorial
 expansion of `(n+j)^k`. If only the first `k-1` cofactors are prime, an upper
 bound `σ k q ≤ (1+η)q^k` for the last cofactor adds at most `(σ k k)η` to the error.
+Without such a bound, the prefix is the same integer plus the Stirling constant plus the
+exact excess `σₖ(k)(σₖ(q) - 1 - qᵏ)/(n+k)↓k` of the last cofactor, up to `B/(n+1)`.
 -/
 
 namespace ErdosSwarm.Erdos252
@@ -215,14 +217,12 @@ private theorem one_add_pow_le_sigma {q : ℕ} (hq : 1 < q) (k : ℕ) :
     1 + q ^ k = ∑ d ∈ {1, q}, d ^ k := by rw [sum_pair hq.ne, one_pow]
     _ ≤ _ := sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ => Nat.zero_le _
 
-/-- At the last index `q^k` is at most the whole falling-factorial denominator. -/
-private theorem last_term_sub_model {k n : ℕ} (hk : 2 ≤ k) (hsq : k ^ 2 ≤ n)
-    (hd : (k !) ^ k ∣ n) {η : ℝ} (hη : 0 ≤ η)
-    (hσq : (σ k (n / k + 1) : ℝ) ≤ (1 + η) * (n / k + 1 : ℕ) ^ k) :
-    let e := (σ k (n + k) : ℝ) / ((n + k).descFactorial k : ℝ) - stirlingModelTerm k n k
-    0 ≤ e ∧ e ≤ (σ k k : ℝ) * η := by
+/-- The last term minus its model, through the last cofactor `q = n/k + 1`, coprime to `k`. -/
+private theorem last_term_sub_model_eq {k n : ℕ} (hk : 2 ≤ k) (hd : (k !) ^ k ∣ n) :
+    (σ k (n + k) : ℝ) / ((n + k).descFactorial k : ℝ) - stirlingModelTerm k n k =
+      (σ k k : ℝ) * ((σ k (n / k + 1) : ℝ) - (1 + ((n / k + 1 : ℕ) : ℝ) ^ k)) /
+        ((n + k).descFactorial k : ℝ) := by
   let q := n / k + 1
-  let D := (n + k).descFactorial k
   have hk₀ : 0 < k := by omega
   have hkk : k * k ∣ n := by
     rw [← pow_two]
@@ -235,6 +235,19 @@ private theorem last_term_sub_model {k n : ℕ} (hk : 2 ≤ k) (hsq : k ^ 2 ≤ 
   have hσ : σ k (n + k) = σ k k * σ k q := by
     have he : n + k = k * q := by dsimp [q]; rw [mul_add, Nat.mul_div_cancel' hkn, mul_one]
     rw [he, ArithmeticFunction.isMultiplicative_sigma.map_mul_of_coprime hc]
+  rw [hσ, stirlingModelTerm]
+  push_cast
+  ring
+
+/-- At the last index `q^k` is at most the whole falling-factorial denominator. -/
+private theorem last_term_sub_model {k n : ℕ} (hk : 2 ≤ k) (hsq : k ^ 2 ≤ n)
+    (hd : (k !) ^ k ∣ n) {η : ℝ} (hη : 0 ≤ η)
+    (hσq : (σ k (n / k + 1) : ℝ) ≤ (1 + η) * (n / k + 1 : ℕ) ^ k) :
+    let e := (σ k (n + k) : ℝ) / ((n + k).descFactorial k : ℝ) - stirlingModelTerm k n k
+    0 ≤ e ∧ e ≤ (σ k k : ℝ) * η := by
+  let q := n / k + 1
+  let D := (n + k).descFactorial k
+  have hk₀ : 0 < k := by omega
   have hkq : k ≤ n / k := (Nat.le_div_iff_mul_le hk₀).mpr (by simpa only [pow_two] using hsq)
   have hq : 1 < q := by dsimp [q]; omega
   have hlo : 1 + (q : ℝ) ^ k ≤ (σ k q : ℝ) := by exact_mod_cast one_add_pow_le_sigma hq k
@@ -248,19 +261,26 @@ private theorem last_term_sub_model {k n : ℕ} (hk : 2 ≤ k) (hsq : k ^ 2 ≤ 
       change (σ k q : ℝ) ≤ (1 + η) * (q : ℝ) ^ k at hσq
       linarith only [hσq]
     _ ≤ η * D := mul_le_mul_of_nonneg_left (by exact_mod_cast hD) hη
-  have he : (σ k (n + k) : ℝ) / D - stirlingModelTerm k n k =
-      (σ k k : ℝ) * ((σ k q : ℝ) - (1 + (q : ℝ) ^ k)) / D := by
-    rw [hσ, stirlingModelTerm]
-    change _ / (D : ℝ) - ((σ k k * (1 + q ^ k) : ℕ) : ℝ) / D = _
-    push_cast
-    ring
   dsimp only
-  rw [he]
+  rw [last_term_sub_model_eq hk hd]
   constructor
   · exact div_nonneg (mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.mpr hlo)) hD₀.le
   · apply (div_le_iff₀ hD₀).mpr
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left hgap (Nat.cast_nonneg _)
+
+/-- When the first `k-1` cofactors are prime, the prefix minus the model sum is the last
+term minus its model. -/
+private theorem prefix_sub_model_sum {k n : ℕ} (hk : 2 ≤ k) (hsq : k ^ 2 ≤ n)
+    (hd : (k !) ^ k ∣ n) (hp : ∀ j ∈ Ico 1 k, (n / j + 1).Prime) :
+    sigmaTailPrefix k (n + 1) - (∑ j ∈ Icc 1 k, stirlingModelTerm k n j) =
+      (σ k (n + k) : ℝ) / ((n + k).descFactorial k : ℝ) - stirlingModelTerm k n k := by
+  rw [prefix_eq_sum_descFactorial, ← sum_sub_distrib]
+  apply sum_eq_single k
+  · intro j hj hjk
+    rw [term_eq_model_of_prime hk hj hsq hd (hp j
+      (mem_Ico.mpr ⟨(mem_Icc.mp hj).1, lt_of_le_of_ne (mem_Icc.mp hj).2 hjk⟩)), sub_self]
+  · exact fun h => (h (mem_Icc.mpr ⟨by omega, le_rfl⟩)).elim
 
 /-- If the first `k-1` cofactors are prime and `σ k q ≤ (1+η)q^k` for the last one,
 the prefix lies above an integer translate of the Stirling constant and within
@@ -275,15 +295,27 @@ theorem sigma_tail_prefix_stirling_approx_last {k : ℕ} (hk : 2 ≤ k) :
   obtain ⟨B, hB, h⟩ := stirling_model_approx hk
   refine ⟨B, hB, fun n hsq hd hp η hη hσq => ?_⟩
   obtain ⟨z, hz₀, hz⟩ := h n hd
-  have hdif : sigmaTailPrefix k (n + 1) - (∑ j ∈ Icc 1 k, stirlingModelTerm k n j) =
-      (σ k (n + k) : ℝ) / ((n + k).descFactorial k : ℝ) - stirlingModelTerm k n k := by
-    rw [prefix_eq_sum_descFactorial, ← sum_sub_distrib]
-    apply sum_eq_single k
-    · intro j hj hjk
-      rw [term_eq_model_of_prime hk hj hsq hd (hp j
-        (mem_Ico.mpr ⟨(mem_Icc.mp hj).1, lt_of_le_of_ne (mem_Icc.mp hj).2 hjk⟩)), sub_self]
-    · exact fun h => (h (mem_Icc.mpr ⟨by omega, le_rfl⟩)).elim
+  have hdif := prefix_sub_model_sum hk hsq hd hp
   obtain ⟨he₀, he⟩ := last_term_sub_model hk hsq hd hη hσq
   exact ⟨z, by linarith only [hz₀, hdif, he₀], by linarith only [hz, hdif, he]⟩
+
+/-- If the first `k-1` cofactors are prime, the prefix is an integer plus the Stirling
+constant plus the exact excess `σₖ(k)(σₖ(q) - 1 - qᵏ)/(n+k)↓k` of the last cofactor
+`q = n/k + 1`, up to a nonnegative error at most `B/(n+1)`. -/
+theorem sigma_tail_prefix_stirling_approx_last_exact {k : ℕ} (hk : 2 ≤ k) :
+    ∃ B > (0 : ℝ), ∀ n : ℕ, k ^ 2 ≤ n → (k !) ^ k ∣ n →
+      (∀ j ∈ Ico 1 k, (n / j + 1).Prime) → ∃ z : ℤ,
+        0 ≤ sigmaTailPrefix k (n + 1) - z - sigmaStirlingConstant k -
+          (σ k k : ℝ) * ((σ k (n / k + 1) : ℝ) - (1 + ((n / k + 1 : ℕ) : ℝ) ^ k)) /
+            ((n + k).descFactorial k : ℝ) ∧
+        sigmaTailPrefix k (n + 1) - z - sigmaStirlingConstant k -
+          (σ k k : ℝ) * ((σ k (n / k + 1) : ℝ) - (1 + ((n / k + 1 : ℕ) : ℝ) ^ k)) /
+            ((n + k).descFactorial k : ℝ) ≤ B / ((n : ℝ) + 1) := by
+  obtain ⟨B, hB, h⟩ := stirling_model_approx hk
+  refine ⟨B, hB, fun n hsq hd hp => ?_⟩
+  obtain ⟨z, hz₀, hz⟩ := h n hd
+  have hdif := prefix_sub_model_sum hk hsq hd hp
+  rw [last_term_sub_model_eq hk hd] at hdif
+  exact ⟨z, by linarith only [hz₀, hdif], by linarith only [hz, hdif]⟩
 
 end ErdosSwarm.Erdos252
