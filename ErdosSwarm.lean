@@ -77,6 +77,7 @@ import ErdosSwarm.Erdos20RankTwo
 import ErdosSwarm.Erdos20Product
 import ErdosSwarm.Erdos20Amplification
 import ErdosSwarm.Erdos20TwentyTriples
+import ErdosSwarm.Erdos20Growth
 import ErdosSwarm.Erdos20Subdivision
 import ErdosSwarm.Erdos20FourPetal
 import ErdosSwarm.Erdos20OddCliques
