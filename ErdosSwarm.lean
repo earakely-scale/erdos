@@ -439,6 +439,7 @@ import ErdosSwarm.Erdos91Similarity
 import ErdosSwarm.Erdos91Similar
 import ErdosSwarm.Erdos91Lower
 import ErdosSwarm.Erdos944Criterion
+import ErdosSwarm.Erdos944LargeK
 import ErdosSwarm.Erdos944Count
 
 /-!
