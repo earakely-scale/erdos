@@ -345,6 +345,7 @@ import ErdosSwarm.Erdos69Scales
 import ErdosSwarm.Erdos69SurvivingTail
 import ErdosSwarm.Erdos69Truncation
 import ErdosSwarm.Erdos944Grid
+import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos955
 import ErdosSwarm.Erdos955SemiprimeCollisions
 import ErdosSwarm.Erdos955SparseBlocks

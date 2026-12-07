@@ -15,6 +15,7 @@ import ErdosSwarm.Erdos955DivisorWindowBound
 import ErdosSwarm.Erdos955Untouchable
 import FormalConjectures.ErdosProblems.«418»
 import ErdosSwarm.Erdos859
+import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos1088
@@ -133,6 +134,10 @@ theorem erdos_955_variants_empty_preimage : type_of% @Erdos955.erdos_955.variant
 
 theorem erdos_859_variants_positive_density : type_of% @Erdos859.erdos_859.variants.positive_density :=
   ErdosSwarm.Erdos859.positive_density
+
+/-- Lattanzio's solved variant of Dirac's conjecture for composite `k - 1`. -/
+theorem erdos_944_variants_dirac_conjecture_k_sub_one_not_prime : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_sub_one_not_prime :=
+  @ErdosSwarm.Erdos944.dirac_conjecture_k_sub_one_not_prime
 
 theorem erdos_945_variants_equivalence : type_of% @Erdos945.erdos_945.variants.equivalence :=
   ErdosSwarm.Erdos945.equivalence
