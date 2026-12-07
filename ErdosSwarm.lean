@@ -230,6 +230,7 @@ import ErdosSwarm.Erdos530Gap75.Main512
 import ErdosSwarm.Erdos530Gap96.BoxBridge
 import ErdosSwarm.Erdos530Gap96.Charge
 import ErdosSwarm.Erdos530Gap96.Rounding
+import ErdosSwarm.Erdos530Gap96.Stretch
 import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Energy

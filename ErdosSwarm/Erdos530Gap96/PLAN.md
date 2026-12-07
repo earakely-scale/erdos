@@ -182,7 +182,10 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 * **W5e: bridge and cut stretching.** The bridge to (10) for every case, plus cut stretching:
   inserting nodes of charge `1/12` at a cut preserves the old potentials, gives the new nodes
   potential one, and adds `1/12` of energy per node. This reduces every length to finitely
-  many. 2–3 turns.
+  many. 2–3 turns. *Lemma S done:* [Stretch.lean](Stretch.lean) states the integer box
+  form of grid-certificate-96 §1 for arbitrary heights (`boxLHS`, `boxRHS`, `leftCut`,
+  `rightCut`) and proves that stretching at a cut and reflection keep `boxRHS - boxLHS`
+  (`boxSlack_stretch_both`, `boxLHS_reflect`).
 
 **Total: about 35–50 turns.** The critical path is W5c → W5d → W5e → W7 → T4.
 The remaining risks are the W5c certificate and the length of the W3 combinatorial argument.
