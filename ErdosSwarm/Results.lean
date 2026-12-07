@@ -80,6 +80,7 @@ import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos1182Chvatal
+import ErdosSwarm.Erdos640Three
 
 /-!
 # Results
@@ -633,5 +634,10 @@ theorem erdos_1182_variants_F_ge_pred : type_of% @_root_.Erdos1182.erdos_1182.va
 all denominators available terminates (the numerator of the remainder strictly decreases). -/
 theorem erdos_282_variants_fibonacci : type_of% @_root_.Erdos282.erdos_282.variants.fibonacci :=
   @ErdosSwarm.Erdos282.fibonacci
+
+/-- Erdős #640, `k = 3`: every finite graph of chromatic number at least 3 has an odd cycle whose
+vertices induce a graph of chromatic number at least 3. -/
+theorem erdos_640_variants_three : type_of% @_root_.Erdos640.erdos_640.variants.three :=
+  ErdosSwarm.Erdos640.three
 
 end ErdosSwarm.Results
