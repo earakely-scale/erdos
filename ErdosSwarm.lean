@@ -227,6 +227,7 @@ import ErdosSwarm.Erdos530Gap75.Share
 import ErdosSwarm.Erdos530Gap75.Parameters512
 import ErdosSwarm.Erdos530Gap75.FixedCover
 import ErdosSwarm.Erdos530Gap75.Main512
+import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.Refined

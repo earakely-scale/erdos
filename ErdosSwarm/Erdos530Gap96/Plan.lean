@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos530Gap75.Main512
+import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.Refined
@@ -172,9 +173,7 @@ theorem graph_width_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
 
 /- ## Stage T: the tail and the assembly -/
 
-/-- **T1.** The pair tail (numerics; model `Erdos530Gap75/Parameters512.lean`). -/
-theorem pair_tail_96 : PairTail96 := by
-  sorry
+/- **T1** (`pair_tail_96`) is proved in `PairTail.lean`. -/
 
 /- **T2** (`host96_bounds`) and **T3** (`short_probability_96`) are proved in `Host.lean`. -/
 

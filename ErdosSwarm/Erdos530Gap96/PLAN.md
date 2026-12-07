@@ -1,9 +1,9 @@
 # Erdős #530 in Lean: the plan for 24/25 (`visible_gap_96`)
 
-**The library root exports six proved plan lemmas.** B1, B2 and B4 are in [Refined.lean](Refined.lean).
-T2, T3 and T5 are in [Host.lean](Host.lean).
+**The library root exports seven proved plan lemmas.** B1, B2 and B4 are in [Refined.lean](Refined.lean).
+T2, T3 and T5 are in [Host.lean](Host.lean). T1 is in [PairTail.lean](PairTail.lean).
 
-The standalone plan derives `visible_gap_96` from these proofs, the 14 remaining lemmas
+The standalone plan derives `visible_gap_96` from these proofs, the 13 remaining lemmas
 and the accepted `Erdos530Gap78.indepTail_holds`. [Plan.lean](Plan.lean)
 Running `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports one
 `declaration uses 'sorry'` warning for each remaining lemma.
@@ -150,7 +150,7 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | W5 | `two_tent` (Lemma 4, (9)) | note §4 | W5a–W5e | see below |
 | W6 | `width_error_96` ((12) and the side condition) | note §5 | — | 1–2 |
 | W7 | `graph_width_96` | note §4 corollary, §5 | W1–W6, B4 | 2–3 |
-| T1 | `pair_tail_96` | note §5, `tilt_probe.py` | — | 1–2 |
+| T1 | `pair_tail_96` — **proved**, [PairTail.lean](PairTail.lean) (`tail96_check.py`) | note §5, `tilt_probe.py` | — | 1–2 |
 | T2, T3, T5 | `host96_bounds`, `short_probability_96`, `visible_gap_96_of_large` — **proved**, [Host.lean](Host.lean) | note §5 | — | 1 (starter) |
 | T4 | `large_sidon_probability_96` | note §5 | statement only | 2–3 |
 
