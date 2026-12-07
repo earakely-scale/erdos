@@ -97,6 +97,7 @@ import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos934HOne
+import ErdosSwarm.Erdos10Grechuk
 
 /-!
 # Results
@@ -703,6 +704,11 @@ theorem erdos_459 : type_of% @_root_.Erdos459.erdos_459 :=
 /-- Erdős #459, `upper_tight`: `f p = p²` for a prime `p` (the powers of `p` above `p`). -/
 theorem erdos_459_variants_upper_tight : type_of% @_root_.Erdos459.erdos_459.variants.upper_tight :=
   @ErdosSwarm.Erdos459.f_prime
+
+/-- Erdős #10, Grechuk's example: `1117175146` is not a prime plus at most three powers of `2`
+(every `1117175146 − s` has a divisor from a fixed list of 38 primes; checked by the kernel). -/
+theorem erdos_10_variants_grechuk_example : type_of% @_root_.Erdos10.erdos_10.variants.grechuk_example :=
+  ErdosSwarm.Erdos10.grechuk_example
 
 /-- `f₂(n) = F₂(n) = n.choose 2` (Erdős #669, `k = 2`): an `n`-point set with no three collinear
 points has exactly `n.choose 2` lines, each with exactly two points, and no `n`-point set has more
