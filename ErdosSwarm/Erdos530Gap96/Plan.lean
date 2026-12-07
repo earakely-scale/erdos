@@ -1,6 +1,7 @@
 import ErdosSwarm.Erdos530Gap75.Main512
 import ErdosSwarm.Erdos530Gap96.Charge
 import ErdosSwarm.Erdos530Gap96.Cover
+import ErdosSwarm.Erdos530Gap96.Width
 import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Energy
@@ -99,7 +100,9 @@ theorem distance_packing {M : ℕ} {U S B : Finset ℕ} {G : SimpleGraph ℕ} {H
 
 open scoped Classical in
 /-- **W7.** The terminal width (the corollary of §4 at the finite parameters of §5): from
-W1–W6 with `S` a maximum independent set, `R = ⌈12/λ⌉/12` and `|B| = ⌈(25/2)m/R⌉`. -/
+W1–W6 with `S` a maximum independent set, `R = ⌈12/λ⌉/12` and `|B| = ⌈(25/2)m/R⌉`. Proved
+in `Width.lean` as `graph_width_96_of_parts`, with W3 and W5 as the hypotheses
+`DistancePacking96` and `TwoTent96`; here they are `distance_packing` and `two_tent`. -/
 theorem graph_width_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
     (hm : (2 : ℝ) ^ 512 ≤ Real.sqrt M) (hU : U ⊆ host M)
     (hn : (U.card : ℝ) ≤ width * Real.sqrt M)
@@ -108,8 +111,8 @@ theorem graph_width_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
       width * Real.sqrt M * ((level96 : ℝ) ^ 3 + 8 * (level96 : ℝ) ^ 2))
     {lam : ℝ} (hlam0 : 1 / 1000 ≤ lam) (hlam1 : lam ≤ sigma)
     (hα : (1 - lam - recFrac) * Real.sqrt M ≤ (G.induce (U : Set ℕ)).indepNum) :
-    (U.card : ℝ) < (G.induce (U : Set ℕ)).indepNum + 25 / 2 * lam * Real.sqrt M := by
-  sorry
+    (U.card : ℝ) < (G.induce (U : Set ℕ)).indepNum + 25 / 2 * lam * Real.sqrt M :=
+  graph_width_96_of_parts distance_packing two_tent hm hU hn hdeg hquads hlam0 hlam1 hα
 
 /- ## Stage T: the tail and the assembly -/
 
