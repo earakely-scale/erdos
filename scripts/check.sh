@@ -19,4 +19,6 @@ if [ -n "$bad" ]; then
   echo "$bad" >&2
   exit 1
 fi
+# ...and X must elaborate to an upstream constant, not a swarm lemma that shadows it inside ErdosSwarm.Results.
+lake env lean --run scripts/TypeOfCheck.lean
 lake env lean scripts/AxiomCheck.lean

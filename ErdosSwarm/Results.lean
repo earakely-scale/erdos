@@ -83,7 +83,7 @@ theorem erdos_770_Nat_Prime_h_eq_add_one : type_of% @Erdos770.Nat.Prime.h_eq_add
 theorem erdos_770_variants_odd_h_unbounded : type_of% @Erdos770.erdos_770.variants.odd_h_unbounded :=
   ErdosSwarm.Erdos770.odd_h_unbounded
 
-theorem erdos_311_delta_ge_inv_lcm : type_of% @Erdos311.delta_ge_inv_lcm :=
+theorem erdos_311_delta_ge_inv_lcm : type_of% @_root_.Erdos311.delta_ge_inv_lcm :=
   ErdosSwarm.Erdos311.delta_ge_inv_lcm
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
@@ -91,7 +91,7 @@ theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants
 
 /-- Van der Waerden's theorem: some `N` forces a monochromatic `k`-term progression in every
 `r`-colouring of `{1, …, N}` (from Mathlib's Hales–Jewett theorem). -/
-theorem erdos_138_monoAP_guarantee_set_nonempty : type_of% @Erdos138.monoAP_guarantee_set_nonempty :=
+theorem erdos_138_monoAP_guarantee_set_nonempty : type_of% @_root_.Erdos138.monoAP_guarantee_set_nonempty :=
   ErdosSwarm.Erdos138.monoAP_guarantee_set_nonempty
 
 theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitSquare_optimal :=
@@ -171,7 +171,7 @@ theorem erdos_945_variants_equivalence : type_of% @Erdos945.erdos_945.variants.e
 theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
   ErdosSwarm.Erdos1055.exists_prime_of_class
 
-theorem erdos_1088_f_isLeast : type_of% @Erdos1088.f_isLeast :=
+theorem erdos_1088_f_isLeast : type_of% @_root_.Erdos1088.f_isLeast :=
   ErdosSwarm.Erdos1088.f_isLeast
 
 /-- Erdős's conditional counterexample: if `2183 + 30030d` and `2201 + 30030d` are both prime,
@@ -182,7 +182,7 @@ theorem erdos_682_variants_dickson_counterexample : type_of% @_root_.Erdos682.er
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
 
-theorem erdos_329_exists_sidon_pos_density : type_of% @Erdos329.exists_sidon_pos_density :=
+theorem erdos_329_exists_sidon_pos_density : type_of% @_root_.Erdos329.exists_sidon_pos_density :=
   ErdosSwarm.Erdos329.exists_sidon_pos_density
 
 /-- Erdős' classical lower bound for the upper square-root density of a Sidon set. -/
@@ -204,11 +204,11 @@ theorem erdos_349_exists_finsetSum_two_pow : type_of% @Erdos349.exists_finsetSum
   ErdosSwarm.Erdos349.exists_sum_two_pow
 
 /-- Sidon sets of size at least `√N / 2` in `{1, …, N}` (from the #30 bound `N ≤ 2h(h + 1)`). -/
-theorem erdos_44_sidon_set_lower_bound : type_of% @Erdos44.sidon_set_lower_bound :=
+theorem erdos_44_sidon_set_lower_bound : type_of% @_root_.Erdos44.sidon_set_lower_bound :=
   ErdosSwarm.Erdos44.sidon_set_lower_bound
 
 /-- The greedy bound: a Sidon set `A ⊆ {1, …, N}` with `N ≤ |A|³`. -/
-theorem erdos_44_greedy_sidon_construction : type_of% @Erdos44.greedy_sidon_construction :=
+theorem erdos_44_greedy_sidon_construction : type_of% @_root_.Erdos44.greedy_sidon_construction :=
   ErdosSwarm.Erdos44.greedy_sidon_construction
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
