@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos770
+import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
@@ -67,6 +68,10 @@ namespace ErdosSwarm.Results
 
 theorem erdos_770_Nat_Prime_h_eq_add_one : type_of% @Erdos770.Nat.Prime.h_eq_add_one :=
   @ErdosSwarm.Erdos770.h_eq_add_one
+
+/-- For odd `n`, the values of `h n` are unbounded (a prime `q ≡ -1 (mod 8 · m!)` and `n = q / 2`). -/
+theorem erdos_770_variants_odd_h_unbounded : type_of% @Erdos770.erdos_770.variants.odd_h_unbounded :=
+  ErdosSwarm.Erdos770.odd_h_unbounded
 
 theorem erdos_311_delta_ge_inv_lcm : type_of% @Erdos311.delta_ge_inv_lcm :=
   ErdosSwarm.Erdos311.delta_ge_inv_lcm
