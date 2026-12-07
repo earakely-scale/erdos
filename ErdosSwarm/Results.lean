@@ -39,6 +39,7 @@ import ErdosSwarm.Erdos588Sylvester
 import ErdosSwarm.Erdos69Irrationality
 import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
+import ErdosSwarm.Erdos707MianChowla
 import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
@@ -289,6 +290,34 @@ theorem erdos_707_singer_construction : type_of% @Erdos707.erdos_707.variants.si
     simp only [hcard, Nat.add_sub_cancel, Nat.add_mul, one_mul, sq]
   obtain ⟨hperfect, hsize⟩ := ErdosSwarm.Erdos707.isPerfectDifferenceSet_of_sidon_card_eq S hSidon hcount
   exact ⟨_, hperfect, hsize.trans hcard⟩
+
+/-- Erdős #707 is false: `{1, 2, 4, 8, 13}` is a finite Sidon set lying in no perfect difference set
+modulo any positive integer (the conclusion Alexeev–Mixon state, proved here by Baer's polarity
+count in the cyclic projective plane). -/
+theorem erdos_707_main : type_of% @Erdos707.erdos_707 := by
+  refine iff_false_intro fun h => ?_
+  obtain ⟨B, n, hn, hAB, hB⟩ := h _ (Set.toFinite _) ErdosSwarm.Erdos707.MianChowla.isSidon_mian_chowla
+  exact ErdosSwarm.Erdos707.MianChowla.not_isPerfectDifferenceSet_of_subset B n hn hAB hB
+
+/-- Erdős #707, prime-power moduli `p ^ 2 + p + 1`: false, by the same counterexample. -/
+theorem erdos_707_variants_prime_power : type_of% @Erdos707.erdos_707.variants.prime_power := by
+  refine iff_false_intro fun h => ?_
+  obtain ⟨B, p, -, hAB, hB⟩ := h _ (Set.toFinite _) ErdosSwarm.Erdos707.MianChowla.isSidon_mian_chowla
+  exact ErdosSwarm.Erdos707.MianChowla.not_isPerfectDifferenceSet_of_subset B _ (by positivity) hAB hB
+
+/-- Erdős #707, prime moduli `p ^ 2 + p + 1`: false, by the same counterexample. -/
+theorem erdos_707_variants_prime : type_of% @Erdos707.erdos_707.variants.prime := by
+  refine iff_false_intro fun h => ?_
+  obtain ⟨B, p, -, hAB, hB⟩ := h _ (Set.toFinite _) ErdosSwarm.Erdos707.MianChowla.isSidon_mian_chowla
+  exact ErdosSwarm.Erdos707.MianChowla.not_isPerfectDifferenceSet_of_subset B _ (by positivity) hAB hB
+
+/-- `{1, 2, 4, 8, 13}` is a finite Sidon set contained in no perfect difference set modulo a positive
+integer (Alexeev–Mixon). -/
+theorem erdos_707_variants_counterexample_mian_chowla : type_of% @Erdos707.erdos_707.variants.counterexample_mian_chowla := by
+  intro A hA
+  subst hA
+  exact ⟨inferInstance, ErdosSwarm.Erdos707.MianChowla.isSidon_mian_chowla,
+    fun B n hn hAB => ErdosSwarm.Erdos707.MianChowla.not_isPerfectDifferenceSet_of_subset B n hn hAB⟩
 
 /-- The equilateral triangle is the unique optimal three-point configuration up to similarity. -/
 theorem erdos_91_variants_three : type_of% @Erdos91.erdos_91.variants.three :=

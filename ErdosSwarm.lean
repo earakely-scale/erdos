@@ -326,6 +326,7 @@ import ErdosSwarm.Erdos588Sylvester
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos69
+import ErdosSwarm.Erdos707MianChowla
 import ErdosSwarm.Erdos69AffineAverage
 import ErdosSwarm.Erdos69AffineModel
 import ErdosSwarm.Erdos69CRT
