@@ -113,6 +113,7 @@ import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos436TwoTwo
+import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos270Linear
@@ -923,6 +924,13 @@ one positive even element `e` fails `P₁`. Take `f = 1` at `e` and `-1` elsewhe
 -/
 theorem erdos_318_single_even : type_of% @_root_.Erdos318.erdos_318.variants.contain_single_even :=
   ErdosSwarm.Erdos318.contain_single_even
+
+/-- Erdős #318, `variants.univ` (Erdős–Straus): `ℕ` has `P₁`. Without a signed zero sum,
+`f (2 m) = f m` (a check of the 64 colourings of `m · {1, 2, 3, 4, 6, 12}`). Then the binary
+digits of `u` with `f u = -1` and of `v` with `f v = 1` give sets `{u 2^(a-i)}`, `{v 2^(a-j)}`
+of opposite colour, both with reciprocal sum `2^(-a)`. -/
+theorem erdos_318_variants_univ : type_of% @_root_.Erdos318.erdos_318.variants.univ :=
+  ErdosSwarm.Erdos318.P₁_univ
 
 /-- Erdős #318, `parts.i`: the odd numbers together with `2` have density `1/2` and exactly one
 positive even element, so by `contain_single_even` they fail `P₁`. -/
