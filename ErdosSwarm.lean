@@ -465,6 +465,7 @@ import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos1205Upper
 import ErdosSwarm.Erdos1205Eventually
 import ErdosSwarm.Erdos1203Lower
+import ErdosSwarm.Erdos1119Cover
 import ErdosSwarm.Erdos944Cube
 import ErdosSwarm.Erdos944Odd
 import ErdosSwarm.Erdos944KGeFive
