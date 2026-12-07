@@ -102,4 +102,19 @@ theorem monoAPNumber_mem (r k : ℕ) :
     _root_.Erdos138.monoAPNumber r k ∈ _root_.Erdos138.monoAP_guarantee_set r k :=
   Nat.sInf_mem (monoAP_guarantee_set_nonempty r k)
 
+/-- Every `r`-colouring of `{1, …, N}` contains a monochromatic `k`-term progression
+exactly when `N` is at least the van der Waerden number. -/
+theorem mem_monoAP_guarantee_set_iff (r k N : ℕ) :
+    N ∈ _root_.Erdos138.monoAP_guarantee_set r k ↔ _root_.Erdos138.monoAPNumber r k ≤ N := by
+  refine ⟨Nat.sInf_le, ?_⟩
+  intro hN coloring
+  let incl : Finset.Icc 1 (_root_.Erdos138.monoAPNumber r k) → Finset.Icc 1 N :=
+    Set.inclusion (Finset.Icc_subset_Icc_right hN)
+  obtain ⟨c, ap, hap, hcolor⟩ := monoAPNumber_mem r k (coloring ∘ incl)
+  refine ⟨c, incl '' ap, ?_, ?_⟩
+  · rw [Set.image_image]
+    exact hap
+  · rintro _ ⟨x, hx, rfl⟩
+    exact hcolor x hx
+
 end ErdosSwarm.Erdos138

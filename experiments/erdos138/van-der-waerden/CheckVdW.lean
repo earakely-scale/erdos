@@ -42,6 +42,17 @@ example (r k : ℕ) : ∀ coloring : Finset.Icc 1 (_root_.Erdos138.monoAPNumber 
     ContainsMonoAPofLength coloring k :=
   ErdosSwarm.Erdos138.monoAPNumber_mem r k
 
+example (r k N : ℕ) :
+    N ∈ _root_.Erdos138.monoAP_guarantee_set r k ↔ _root_.Erdos138.monoAPNumber r k ≤ N :=
+  ErdosSwarm.Erdos138.mem_monoAP_guarantee_set_iff r k N
+
+-- A two-colouring avoiding k-term progressions certifies a strict lower bound for W(k).
+example (k N : ℕ) : N < _root_.Erdos138.W k ↔
+    ∃ c : Finset.Icc 1 N → Fin 2, ¬ ContainsMonoAPofLength c k := by
+  simpa only [_root_.Erdos138.monoAP_guarantee_set, Set.mem_ofPred_eq, not_forall, not_le]
+    using (ErdosSwarm.Erdos138.mem_monoAP_guarantee_set_iff 2 k N).not.symm
+
 #print axioms ErdosSwarm.Results.erdos_138_monoAP_guarantee_set_nonempty
 #print axioms ErdosSwarm.Erdos138.monoAP_guarantee_set_nonempty
 #print axioms ErdosSwarm.Erdos138.monoAPNumber_mem
+#print axioms ErdosSwarm.Erdos138.mem_monoAP_guarantee_set_iff
