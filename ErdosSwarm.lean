@@ -479,6 +479,7 @@ import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos588Transfer
 import ErdosSwarm.Erdos588GridBound
+import ErdosSwarm.Erdos358
 
 /-!
 # The erdos swarm's proofs

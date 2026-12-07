@@ -60,6 +60,7 @@ import ErdosSwarm.Erdos944LargeKExport
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
+import ErdosSwarm.Erdos358
 
 /-!
 # Results
@@ -462,5 +463,10 @@ theorem erdos_261_variants_two_representations : type_of% @Erdos261.erdos_261.va
 /-- Erdős #828, textbook variant: `φ n ∣ n` iff `n ≤ 1` or `n = 2^a·3^b` with `a > 0`. -/
 theorem erdos_828_variants_phi_dvd_self_iff_pow2_pow3 : type_of% @Erdos828.erdos_828.variants.phi_dvd_self_iff_pow2_pow3 :=
   ErdosSwarm.Erdos828.phi_dvd_self_iff_pow2_pow3
+
+/-- Erdős #358, textbook fact: for `A = id`, `f id n` (the number of ways to write `n` as a sum of
+consecutive positive integers) is the number of odd divisors of `n`. -/
+theorem erdos_358_f_id : type_of% @_root_.Erdos358.f_id :=
+  ErdosSwarm.Erdos358.f_id_eq_card_odd_divisors
 
 end ErdosSwarm.Results
