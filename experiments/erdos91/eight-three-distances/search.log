@@ -1,0 +1,19 @@
+labels=1, base=1
+  tested:  1 0 0 0 0
+  survive: 0 0 0 0 0
+labels=2, base=1
+  tested:  8 21 0 0 0
+  survive: 7 0 0 0 0
+labels=2, base=x
+  tested:  8 28 0 0 0
+  survive: 8 1 0 0 0
+labels=3, base=1
+  tested:  27 325 96 8 0
+  survive: 26 93 60 8 0
+  wheel: 1 3 5 7
+labels=3, base=x
+  tested:  27 351 92 3 0
+  survive: 27 100 35 3 0
+  wheel: 0 2 4 6
+  regular heptagon: 11 15 23 25
+627 refutations, 17166 arithmetic steps, 473513 bytes.
