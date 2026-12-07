@@ -38,6 +38,7 @@ import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos329Turan
+import ErdosSwarm.Erdos1084Line
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos252K0
@@ -665,6 +666,12 @@ theorem erdos_261_parts_i : type_of% @Erdos261.erdos_261.parts.i :=
 strictly increasing positive integers. Solved variant; the continuum version is open. -/
 theorem erdos_261_variants_two_representations : type_of% @Erdos261.erdos_261.variants.two_representations :=
   ErdosSwarm.Erdos261.two_le_card_representations
+
+/-- Erdős #1084, `d = 1`: `n` points on a line with pairwise distances at least `1` span at most
+`n - 1` unit distances (each unit pair is fixed by its lower endpoint, never the top point), and
+`0, 1, …, n - 1` attain it, so `f₁(n) = n - 1`. -/
+theorem erdos_1084_variants_upper_d1 : type_of% @_root_.Erdos1084.erdos_1084.variants.upper_d1 :=
+  fun {n} => ErdosSwarm.Erdos1084.f_one n
 
 /-- Erdős #828, textbook variant: `φ n ∣ n` iff `n ≤ 1` or `n = 2^a·3^b` with `a > 0`. -/
 theorem erdos_828_variants_phi_dvd_self_iff_pow2_pow3 : type_of% @Erdos828.erdos_828.variants.phi_dvd_self_iff_pow2_pow3 :=
