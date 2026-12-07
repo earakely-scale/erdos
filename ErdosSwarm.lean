@@ -108,6 +108,7 @@ import ErdosSwarm.Erdos5DifferenceCover
 import ErdosSwarm.Erdos5UniformMeasure
 import ErdosSwarm.Erdos5InitialInterval
 import ErdosSwarm.Erdos5Mean
+import ErdosSwarm.Erdos5EmpiricalLaw
 import ErdosSwarm.Erdos5Asym
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos5GapDensity
