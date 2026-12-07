@@ -89,6 +89,7 @@ import ErdosSwarm.Erdos944KGeFive
 import ErdosSwarm.Erdos944LargeKExport
 import ErdosSwarm.Erdos669PairBound
 import ErdosSwarm.Erdos669BurrGrunbaumSloane
+import ErdosSwarm.Erdos507Upper
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
@@ -391,6 +392,11 @@ theorem erdos_36_lower_erdos_1955 : type_of% @_root_.Erdos36.minimum_overlap.var
 its complement in `{1, …, 2N}` have every overlap at most `N - N/2`. -/
 theorem erdos_36_upper_erdos_1955 : type_of% @_root_.Erdos36.minimum_overlap.variants.upper.erdos_1955 :=
   ErdosSwarm.Erdos36.upper_erdos_1955
+
+/-- Erdős #507, the trivial bound `α(n) ≪ 1/n`: cut `[-1, 1]` into `m + 1` strips of width `2/m`
+with `2(m + 1) < n`; some strip holds three points, spanning area at most `4/m ≤ 16/n`. -/
+theorem erdos_507_variants_upper_trivial : type_of% @_root_.Erdos507.erdos_507.variants.upper_trivial :=
+  ErdosSwarm.Erdos507.upper_trivial
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
