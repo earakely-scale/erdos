@@ -323,6 +323,7 @@ import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Acnodal
 import ErdosSwarm.Erdos588Count
 import ErdosSwarm.Erdos588Finite
+import ErdosSwarm.Erdos588Grid
 import ErdosSwarm.Erdos588Monotone
 import ErdosSwarm.Erdos588Tangent
 import ErdosSwarm.Erdos588Uniform
