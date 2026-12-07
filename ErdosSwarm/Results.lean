@@ -23,6 +23,7 @@ import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
+import ErdosSwarm.Erdos1186Random
 import ErdosSwarm.Erdos1052Unitary
 import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos667Endpoint
@@ -405,6 +406,12 @@ theorem erdos_30_lindstrom : type_of% @Erdos30.erdos_30.variants.lindstrom := by
   · norm_num [ErdosSwarm.Erdos30.h_zero]
   · obtain ⟨A, hA, hS, hcard⟩ := ErdosSwarm.Erdos30.exists_eq_h N
     simpa only [hcard] using ErdosSwarm.Erdos30.card_le_sqrt_add_quarter_of_pos hN hA hS
+
+/-- Erdős #1186, the probabilistic bound `δ_k ≤ 1 / ((k - 1) 2^k)`: averaging over the `2^n`
+colourings of `{1, …, n}`, at most `#progressions · 2^(1 - k) ≤ n² / ((k - 1) 2^k)` of the
+`k`-term progressions are monochromatic for some colouring. -/
+theorem erdos_1186_variants_probabilistic : type_of% @_root_.Erdos1186.erdos_1186.variants.probabilistic :=
+  ErdosSwarm.Erdos1186.Random.delta_le
 
 /-- The Balogh–Füredi–Roy bound follows from the Hou–Zhao three-entry certificate
 (arXiv:2607.01169). -/

@@ -28,6 +28,7 @@ import ErdosSwarm.Erdos91EightNine
 import ErdosSwarm.Erdos91Eight
 import ErdosSwarm.Erdos91Small
 import ErdosSwarm.Erdos91Plateau
+import ErdosSwarm.Erdos1186Random
 import ErdosSwarm.Erdos91Frequency
 import ErdosSwarm.Erdos91Density
 import ErdosSwarm.Erdos954
