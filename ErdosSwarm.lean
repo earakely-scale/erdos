@@ -8,6 +8,7 @@ import ErdosSwarm.Erdos91Mono
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91TwoDistances
 import ErdosSwarm.Erdos91ProfileEquations
+import ErdosSwarm.Erdos91FiveProfiles
 import ErdosSwarm.Erdos91Six
 import ErdosSwarm.Erdos91EightCert
 import ErdosSwarm.Erdos91Hexagon
