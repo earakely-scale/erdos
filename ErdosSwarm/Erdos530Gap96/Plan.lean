@@ -8,6 +8,7 @@ import ErdosSwarm.Erdos530Gap96.Fingerprint
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.InitialRow
 import ErdosSwarm.Erdos530Gap96.LeafDegree
+import ErdosSwarm.Erdos530Gap96.Progressions
 import ErdosSwarm.Erdos530Gap96.Refined
 import ErdosSwarm.Erdos530Gap96.RepBounds
 import ErdosSwarm.Erdos530Gap96.WidthError
@@ -68,16 +69,7 @@ set_option exponentiation.threshold 1024
 
 /- **W1** (`rep_bounds`) is proved in `RepBounds.lean`. -/
 
-open scoped Classical in
-/-- **W2.** The progression bound `P` on all of `U` (§2, energy identity and Cauchy–Schwarz). -/
-theorem prog_bound {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
-    (hm : (2 : ℝ) ^ 512 ≤ Real.sqrt M) (hU : U ⊆ host M)
-    (hn : (U.card : ℝ) ≤ width * Real.sqrt M)
-    (hdeg : ∀ v ∈ U, (U.filter (G.Adj v)).card ≤ level96)
-    (hquads : 4 * ((edgeFreeQuadruples G U).card : ℝ) ≤
-      width * Real.sqrt M * ((level96 : ℝ) ^ 3 + 8 * (level96 : ℝ) ^ 2)) :
-    (progCount U : ℝ) ≤ progBound (Real.sqrt M) := by
-  sorry
+/- **W2** (`prog_bound`) is proved in `Progressions.lean`. -/
 
 open scoped Classical in
 /-- **W3.** The distance packing lemma (7). -/
