@@ -139,6 +139,7 @@ import ErdosSwarm.Erdos252StirlingPrefix
 import ErdosSwarm.Erdos252PrimeTuples
 import ErdosSwarm.Erdos252CoprimeCofactor
 import ErdosSwarm.Erdos252PredPrimeTuples
+import ErdosSwarm.Erdos252PrescribedFactor
 import ErdosSwarm.Erdos30Lower
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos36Lower

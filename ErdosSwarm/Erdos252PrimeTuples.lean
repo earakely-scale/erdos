@@ -68,6 +68,50 @@ theorem irrational_of_prefix_near_nonint {k : ℕ} (hk : 2 ≤ k) {C B : ℝ}
   have hMn : (M : ℝ) ≤ n := by exact_mod_cast (le_max_right N M).trans hn
   nlinarith [(div_lt_iff₀ hε).mp hM]
 
+/-- On the progression `n = D(Lt+1)`, the only local obstructions to simultaneous
+primality of `n/j + 1` come from primes dividing `L`. -/
+theorem prime_tuple_pattern_on_progression {k D L : ℕ} (hDpos : 0 < D) (hL : 0 < L)
+    (hdvd : ∀ j ∈ Icc 1 k, j ∣ D)
+    (hlocal : ∀ p : ℕ, p.Prime → p ∣ L → ∀ j ∈ Icc 1 k, ¬p ∣ D / j + 1)
+    (hp : ∀ (a : Fin k → ℕ+) (b : Fin k → ℕ),
+      (∀ p : ℕ, p.Prime → ∃ n : ℕ, ¬ p ∣ ∏ i, (a i * n + b i)) →
+      Set.Infinite {n : ℕ | ∀ i : Fin k, (a i * n + b i).Prime}) :
+    ∀ N : ℕ, ∃ t : ℕ, N ≤ D * (L * t + 1) ∧
+      ∀ j ∈ Icc 1 k, (D * (L * t + 1) / j + 1).Prime := by
+  let c (i : Fin k) := D / ((i : ℕ) + 1)
+  have hmem (i : Fin k) : (i : ℕ) + 1 ∈ Icc 1 k := mem_Icc.mpr ⟨by omega, i.isLt⟩
+  have hc (i : Fin k) : 0 < c i :=
+    Nat.div_pos (Nat.le_of_dvd hDpos (hdvd _ (hmem i))) (by omega)
+  let a (i : Fin k) : ℕ+ := ⟨c i * L, Nat.mul_pos (hc i) hL⟩
+  let b (i : Fin k) := c i + 1
+  have hform (i : Fin k) (t : ℕ) : a i * t + b i = c i * (L * t + 1) + 1 := by
+    change c i * L * t + (c i + 1) = _
+    ring
+  have hinf := hp a b fun p hprime => by
+    by_cases hpL : p ∣ L
+    · refine ⟨0, hprime.prime.not_dvd_finsetProd fun i _ => ?_⟩
+      simpa only [mul_zero, zero_add, b, c] using hlocal p hprime hpL _ (hmem i)
+    · obtain ⟨t, -, ht⟩ := Nat.exists_mul_mod_eq_of_coprime (p - 1)
+        (hprime.coprime_iff_not_dvd.mpr hpL).symm hprime.ne_zero
+      have ht' : L * t ≡ p - 1 [MOD p] := ht
+      have hpt : p ∣ L * t + 1 := by
+        apply Nat.modEq_zero_iff_dvd.mp
+        exact (ht'.add_right 1).trans (by simp [Nat.sub_add_cancel hprime.pos])
+      refine ⟨t, hprime.prime.not_dvd_finsetProd fun i _ hi => hprime.not_dvd_one ?_⟩
+      rw [hform] at hi
+      exact (Nat.dvd_add_right (dvd_mul_of_dvd_right hpt (c i))).mp hi
+  intro N
+  obtain ⟨t, ht, hNt⟩ := hinf.exists_gt N
+  refine ⟨t, ?_, ?_⟩
+  · exact hNt.le.trans ((Nat.le_mul_of_pos_left t hL).trans
+      ((Nat.le_succ _).trans (Nat.le_mul_of_pos_left _ hDpos)))
+  · intro j hj
+    obtain ⟨hj1, hjk⟩ := mem_Icc.mp hj
+    have hi := ht ⟨j - 1, by omega⟩
+    rw [hform] at hi
+    have hj' : j - 1 + 1 = j := by omega
+    simpa only [c, hj', Nat.mul_div_right_comm (hdvd j hj)] using hi
+
 /-- The prime `k`-tuples hypothesis gives the pattern `n/j + 1`, for `1 ≤ j ≤ k`,
 on multiples of any positive common multiple `D` of the denominators. -/
 theorem prime_tuple_pattern_on_multiples {k D : ℕ} (hDpos : 0 < D)
@@ -76,20 +120,10 @@ theorem prime_tuple_pattern_on_multiples {k D : ℕ} (hDpos : 0 < D)
       (∀ p : ℕ, p.Prime → ∃ n : ℕ, ¬ p ∣ ∏ i, (a i * n + b i)) →
       Set.Infinite {n : ℕ | ∀ i : Fin k, (a i * n + b i).Prime}) :
     ∀ N : ℕ, ∃ n ≥ N, D ∣ n ∧ ∀ j ∈ Icc 1 k, (n / j + 1).Prime := by
-  let a : Fin k → ℕ+ := fun i =>
-    ⟨D / ((i : ℕ) + 1), Nat.div_pos (Nat.le_of_dvd hDpos
-      (hdvd _ (mem_Icc.mpr ⟨by omega, i.isLt⟩))) (by omega)⟩
-  let b : Fin k → ℕ := fun _ => 1
-  have hinf := hp a b fun p hp => ⟨0, by simpa [b] using hp.not_dvd_one⟩
   intro N
-  obtain ⟨m, hm, hNm⟩ := hinf.exists_gt N
-  refine ⟨D * m, ?_, dvd_mul_right D m, ?_⟩
-  · exact hNm.le.trans (Nat.le_mul_of_pos_left m hDpos)
-  · intro j hj
-    obtain ⟨hj1, hjk⟩ := mem_Icc.mp hj
-    have hi := hm ⟨j - 1, by omega⟩
-    have hj' : j - 1 + 1 = j := by omega
-    simpa [a, b, hj', Nat.mul_div_right_comm (hdvd j hj)] using hi
+  obtain ⟨t, ht, hprime⟩ := prime_tuple_pattern_on_progression hDpos Nat.one_pos
+    hdvd (fun _ hp hd => (hp.not_dvd_one hd).elim) hp N
+  exact ⟨_, ht, dvd_mul_right D _, hprime⟩
 
 /-- The tuple hypothesis of Formal Conjectures yields arbitrarily large multiples
 `n` of `(k!)^k` with `n/j + 1` prime for every `j = 1, …, k`. -/
