@@ -90,6 +90,7 @@ import ErdosSwarm.Erdos944LargeKExport
 import ErdosSwarm.Erdos669PairBound
 import ErdosSwarm.Erdos669BurrGrunbaumSloane
 import ErdosSwarm.Erdos507Upper
+import ErdosSwarm.Erdos507Lower
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
@@ -397,6 +398,11 @@ theorem erdos_36_upper_erdos_1955 : type_of% @_root_.Erdos36.minimum_overlap.var
 with `2(m + 1) < n`; some strip holds three points, spanning area at most `4/m ≤ 16/n`. -/
 theorem erdos_507_variants_upper_trivial : type_of% @_root_.Erdos507.erdos_507.variants.upper_trivial :=
   ErdosSwarm.Erdos507.upper_trivial
+
+/-- Erdős #507, Erdős's lower bound `α(n) ≫ 1/n²`: the points `(x, x² mod p)/(2p)`, `x < n`, with
+`n < p ≤ 2n` prime, span only triangles of area at least `1/(8p²) ≥ 1/(32n²)`. -/
+theorem erdos_507_variants_lower_erdos : type_of% @_root_.Erdos507.erdos_507.variants.lower_erdos :=
+  ErdosSwarm.Erdos507.lower_erdos
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
