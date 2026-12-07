@@ -1,0 +1,39 @@
+import FormalConjectures.ErdosProblems.«944»
+
+/-! Replay the published proof of Erdős #944 against the pinned Formal Conjectures predicate. -/
+
+namespace Bounty
+
+-- The published challenge supplied this elaborator and used a yes/no answer wrapper.
+local macro "fcTypeOfName%" name:str : term => do
+  unless name.getString == "Erdos944.erdos_944" do
+    Lean.Macro.throwErrorAt name "unexpected challenge name"
+  `(True ↔ (type_of% @_root_.Erdos944.erdos_944))
+
+-- INSERT PUBLISHED PROOF HERE
+
+universe w
+
+example : True ↔ (type_of% @_root_.Erdos944.erdos_944.{w}) := target.{w}
+
+/-- The quantified statement in the current Formal Conjectures revision. -/
+theorem replayTarget : type_of% @_root_.Erdos944.erdos_944.{w} := by
+  intro k hk r _
+  exact Erdos944Proof.erdos944_all hk r
+
+example : type_of% @_root_.Erdos944.erdos_944.{w} := replayTarget.{w}
+
+example : ∃ (V : Type 2) (G : _root_.SimpleGraph V), _root_.Erdos944.SimpleGraph.IsErdos944 G 4 2 :=
+  replayTarget 4 (by decide) 2 (by decide)
+
+example : ∃ (V : Type) (G : _root_.SimpleGraph V), _root_.Erdos944.SimpleGraph.IsErdos944 G 5 2 :=
+  replayTarget 5 (by decide) 2 (by decide)
+
+#print axioms Erdos944Proof.erdos944_four
+#print axioms Erdos944Proof.erdos944_five
+#print axioms Erdos944Proof.erdos944_ge_six
+#print axioms Erdos944Proof.erdos944_all
+#print axioms target
+#print axioms replayTarget
+
+end Bounty
