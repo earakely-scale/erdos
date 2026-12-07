@@ -21,6 +21,7 @@ import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos1088
+import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
@@ -171,6 +172,11 @@ theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
 
 theorem erdos_1088_f_isLeast : type_of% @Erdos1088.f_isLeast :=
   ErdosSwarm.Erdos1088.f_isLeast
+
+/-- Erdős's conditional counterexample: if `2183 + 30030d` and `2201 + 30030d` are both prime,
+they are consecutive primes and every number between them has least prime factor `< 18`. -/
+theorem erdos_682_variants_dickson_counterexample : type_of% @_root_.Erdos682.erdos_682.variants.dickson_counterexample :=
+  ErdosSwarm.Erdos682.dickson_counterexample
 
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
