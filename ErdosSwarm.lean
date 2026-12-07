@@ -423,6 +423,7 @@ import ErdosSwarm.Erdos91SimilarCount
 import ErdosSwarm.Erdos91Many
 import ErdosSwarm.Erdos91Similarity
 import ErdosSwarm.Erdos91Similar
+import ErdosSwarm.Erdos91Lower
 
 /-!
 # The erdos swarm's proofs
