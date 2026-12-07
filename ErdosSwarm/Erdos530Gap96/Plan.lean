@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Energy
 import ErdosSwarm.Erdos530Gap96.Host
+import ErdosSwarm.Erdos530Gap96.InitialRow
 import ErdosSwarm.Erdos530Gap96.Refined
 
 /-!
@@ -46,13 +47,7 @@ set_option exponentiation.threshold 1024
 
 /- ## Stage A: the outer cover (`upper-large-deficit/NOTES.md` §§4–5, row `R = 25/2`) -/
 
-/-- **A1.** The `R = 25/2, s = 2400` row: fewer than `2sσm = 4800σm` exceptional points.
-Port of `Erdos530Gap103.exceptional_card_32` (row `R = 32, s = 62`) with the certificate of
-`upper-large-deficit/check.py` for this row. -/
-theorem exceptional_card_96 {M : ℕ} {S : Finset ℕ} (hm : 10 ^ 14 / sigma ^ 2 ≤ Real.sqrt M)
-    (hS : S ⊆ host M) (hsid : IsSidon (S : Set ℕ)) (hk : S.card = seedSize M sigma) :
-    ((exceptional M sigma S).card : ℝ) < 4800 * sigma * Real.sqrt M := by
-  sorry
+/- **A1** (`exceptional_card_96`) is proved in `InitialRow.lean`. -/
 
 /-- **A2.** The fingerprint lemma for the `2/25` row. Port of
 `Erdos530Gap.exists_fingerprint_of_few_exceptions` (stated for `τ ≤ 1/100` and `96τm`). -/

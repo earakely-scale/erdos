@@ -233,6 +233,7 @@ import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Energy
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.InitialNumbers
+import ErdosSwarm.Erdos530Gap96.InitialRow
 import ErdosSwarm.Erdos530Gap96.Refined
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize

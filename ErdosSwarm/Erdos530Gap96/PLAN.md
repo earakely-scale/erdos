@@ -1,11 +1,12 @@
 # Erdős #530 in Lean: the plan for 24/25 (`visible_gap_96`)
 
-**The library root exports eight proved plan lemmas.** B1, B2 and B4 are in [Refined.lean](Refined.lean).
+**The library root exports nine proved plan lemmas.** A1 is in [InitialRow.lean](InitialRow.lean).
+B1, B2 and B4 are in [Refined.lean](Refined.lean).
 T2, T3 and T5 are in [Host.lean](Host.lean). T1 is in [PairTail.lean](PairTail.lean).
 W4 is in [Energy.lean](Energy.lean). The brief W5b (the charge inequality, a step of W5 with
 no lemma of its own in `Plan.lean`) is in [Charge.lean](Charge.lean).
 
-The standalone plan derives `visible_gap_96` from these proofs, the 12 remaining lemmas
+The standalone plan derives `visible_gap_96` from these proofs, the 11 remaining lemmas
 and the accepted `Erdos530Gap78.indepTail_holds`. [Plan.lean](Plan.lean)
 Running `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports one
 `declaration uses 'sorry'` warning for each remaining lemma.
@@ -138,7 +139,7 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | Brief | Lemma (`Plan.lean`) | Source | Deps | Estimate |
 |---|---|---|---|---|
 | A1-0 | certificate for the `2/25` row in the format of `InitialNumbers.lean` (Python) | large-deficit §4, `check.py` row `25/2` | — | 1–2 |
-| A1 | `exceptional_card_96` | large-deficit §§1–4 | A1-0 | 3–4 |
+| A1 | `exceptional_card_96` — **proved**, [InitialRow.lean](InitialRow.lean) | large-deficit §§1–4 | A1-0 | 3–4 |
 | A2 | `exists_fingerprint_96` | large-deficit §5 | — (A1 as hypothesis) | 1–2 |
 | A3 | `fingerprint_count_96` | large-deficit §5 | — | 1 |
 | A4 | `cover96` | large-deficit §5 | A1–A3 | 1 |
@@ -286,8 +287,8 @@ widen blocks, or use a coarser charge unit away from the ends. Report the best s
 format of Gap103's initial row. Its 65 centres × 130 nodes occupy 36,976 bytes.
 The complete module took 4.66 seconds of profiled type checking. A separate exact
 replay of the published five-tent row gives the squared margin 8702.905.
-Brief A1 uses the new charge table with Gap103's signed-collision and interpolation
-proofs. [Finite Lean input](InitialNumbers.lean) · [Margins and reproduction](../../experiments/erdos530/plan-96/initial-row/README.md)
+Continuous interpolation and the signed-collision bound give the exceptional-set estimate.
+[Proof of A1](InitialRow.lean) · [Finite Lean input](InitialNumbers.lean) · [Margins and reproduction](../../experiments/erdos530/plan-96/initial-row/README.md)
 
 ## Not planned here
 
