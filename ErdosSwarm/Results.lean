@@ -62,6 +62,7 @@ import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos707MianChowla
 import ErdosSwarm.Erdos707Hall
+import ErdosSwarm.Erdos712Limit
 import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
@@ -538,6 +539,11 @@ theorem erdos_707_variants_counterexample_hall : type_of% @Erdos707.erdos_707.va
   subst hA
   exact ⟨inferInstance, ErdosSwarm.Erdos707.MianChowla.isSidon_hall,
     fun B n hn hAB => ErdosSwarm.Erdos707.MianChowla.not_isPerfectDifferenceSet_of_hall_subset B n hn hAB⟩
+
+/-- Erdős #712, textbook (Katona–Nemetz–Simonovits): `ex_r(n, K_k^r) / C(n, r)` converges to a
+limit in `[0, 1]`. Deleting a vertex and averaging shows the ratio is antitone from `n = r` on. -/
+theorem erdos_712_variants_limit_exists : type_of% @_root_.Erdos712.erdos_712.variants.limit_exists :=
+  @ErdosSwarm.Erdos712.limit_exists
 
 /-- The equilateral triangle is the unique optimal three-point configuration up to similarity. -/
 theorem erdos_91_variants_three : type_of% @Erdos91.erdos_91.variants.three :=
