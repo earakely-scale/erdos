@@ -87,6 +87,7 @@ import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos942Limsup
+import ErdosSwarm.Erdos340Third
 
 /-!
 # Results
@@ -698,5 +699,15 @@ theorem erdos_640_variants_three : type_of% @_root_.Erdos640.erdos_640.variants.
 `2k` distinct powerful numbers `a_p² p³` in `[(d - 1)², (d + 1)²)`. -/
 theorem erdos_942_variants_limsup : type_of% @_root_.Erdos942.erdos_942.variants.limsup :=
   @ErdosSwarm.Erdos942.limsup_h_eq_top
+
+/-- Erdős #340, `variants.third`: the greedy Sidon sequence has `≫ n^(1/3)` terms up to `n`,
+since at most `k³ + k²` numbers are blocked by a `k`-element Sidon set. -/
+theorem erdos_340_variants_third : type_of% @_root_.Erdos340.erdos_340.variants.third :=
+  ErdosSwarm.Erdos340.erdos_340_third
+
+/-- Erdős #156, `variants.greedy_lower_bound`: the greedy Sidon set below `N` has `≫ N^(1/3)`
+elements (same count as #340). -/
+theorem erdos_156_variants_greedy_lower_bound : type_of% @_root_.Erdos156.erdos_156.variants.greedy_lower_bound :=
+  ErdosSwarm.Erdos340.erdos_156_greedy_lower_bound
 
 end ErdosSwarm.Results
