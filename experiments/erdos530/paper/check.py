@@ -1,5 +1,6 @@
 """Exact arithmetic for the finite and limiting coefficients in gap.tex."""
 
+import sys
 from fractions import Fraction
 from math import ceil, lcm
 from pathlib import Path
@@ -267,10 +268,60 @@ def check_coupled_host(threshold, peak, coefficient, allocation, width_bound, ra
         print(f"{coefficient} from 2^512: log count < 1.4012e-9, {left} < corner rate < {right}.")
 
 
+def check_slope(experiments):
+    """Recompute the v8 constants: slope, limit, kernel, case count and the four finite rows."""
+    mesh, span, edge, clip, cap, stride = 320, 186, 82, 79, 1860, 4
+    narrow, beta = Fraction(5, 16), Fraction(243, 1000)
+    rho = Fraction(stride, 2 * mesh)
+    slope = 2 / (beta - rho**2)
+    q = 1 - 1 / slope
+    assert rho == Fraction(1, 160) and slope == Fraction(256000, 31099) < Fraction(33, 4)
+    assert q == Fraction(224901, 256000) and 2 * (1 - q) == beta - rho**2
+    assert Fraction("0.93729372")**2 < q < Fraction("0.93729373")**2
+
+    # W(j/d) = d K_j with K_j = a[j = 0] + (1 - a)(k - |j|)_+ / k^2, and V(j/d) = d B_j.
+    kernel = {j: narrow * (j == 0) + (1 - narrow) * max(span - abs(j), 0) / span**2
+              for j in range(-span, span + 1)}
+    transfer = {j: (1 - narrow) * min(clip, max(span - abs(j), 0)) / span**2 for j in kernel}
+    assert sum(kernel.values()) == 1 and all(0 <= transfer[j] <= kernel[j] for j in kernel)
+    peak = mesh * kernel[0]
+    assert peak == Fraction(9410, 93) == mesh * (narrow + (1 - narrow) / span)
+    assert edge < mesh // 2 and cap == 10 * span and cap > 2 * span + 2 * edge + 3
+
+    cases = sum(1 for a in range(cap + 1) for b in range(max(a, mesh - a), cap + 1)
+                if (a + b) % stride == 0)
+    assert cases == 426981
+    print(f"Slope 256000/31099 < 33/4, q = 224901/256000, sqrt(q) < 0.93729373, "
+          f"W(0) = 9410/93, {cases} reflected arm pairs.")
+
+    folder = experiments / "upper-slope"
+    sys.path.insert(0, str(folder))
+    try:
+        source = run_path(str(folder / "check.py"))
+    finally:
+        sys.path.remove(str(folder))
+    assert source["SLOPE"] == slope and source["Q"] == q and source["PEAK"] == peak
+    assert source["BETA"] == beta and source["RADIUS_ERROR"] == rho
+    rows = ((192, "0.011", "0.95"), (224, "0.0025", "0.94"),
+            (256, "0.00065", "0.938"), (384, "0.0000058", "0.9373"))
+    for exponent, gamma, coefficient in rows:
+        # Asserts the outer row (3), the width errors (11) at R = 1 and R_*, and K(m) < D_*.
+        source["finite"](exponent, Fraction(gamma), Fraction(coefficient))
+        kappa, c = q + Fraction(gamma), Fraction(coefficient)
+        assert kappa**2 <= c**2 * q and kappa < c
+        # N >= 2^(2b) and M = floor(N/q) give N <= M <= 2N and sqrt(M) >= 2^b.
+        n = 2**(2 * exponent)
+        host = n // q
+        assert n <= host <= 2 * n and Fraction(1, 2) < q < 1
+    assert Fraction("0.94") < Fraction(24, 25) and Fraction("0.9373")**2 > q
+    source["floor_check"]()
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run the arithmetic checks with assertions enabled.")
     experiments = Path(__file__).resolve().parents[1]
+    check_slope(experiments)
     check_two_tents()
     check_sharper_thresholds(run_path(str(experiments / "upper-sharper-threshold" / "check.py")))
     threshold = run_path(str(experiments / "upper-threshold-k7" / "check.py"))

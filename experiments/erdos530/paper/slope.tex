@@ -1,0 +1,679 @@
+\section{The five queries at any size}\label{sec:refine-any}
+
+The new bounds refine containers whose size grows faster than \(m\).
+This section restates the five queries of Lemma~\ref{lem:graphs} with
+bounds in terms of the actual container size and the level. Fix
+\(C\subseteq[M]\) with \(n\le n_0\) points, an integer level \(L\ge3\),
+and a Sidon target \(I\subseteq C\).
+
+\begin{lemma}[Five queries at any size]\label{lem:refine-any}
+The queries of Lemma~\ref{lem:graphs} at level \(L\) end with a record
+\(F\subseteq I\) and a graph \(G\) on \(U\subseteq C\setminus F\) such
+that \(I\subseteq F\cup U\) and \(I\cap U\) is independent in \(G\).
+Moreover:
+\begin{enumerate}
+\item[(i)] \(|F|\le12n/L\), and \(F\) determines \((F,G)\). For
+\(L\ge12\) at most
+\(\exp[(12n/L)(1+\log(L/12))]\) pairs arise from \(C\).
+\item[(ii)] The maximum degree of \(G\) is less than \(L\). At most
+\(Q_4=n_0L^3\) additive quadruples in \(U\) contain no edge of \(G\).
+\item[(iii)] In an independent \(S\subseteq U\), each ordered sum and each
+nonzero signed difference has at most \(J=3L^2\) representations. If
+\(S\) is Sidon, \(J=2\) suffices.
+\item[(iv)] If \(n_0\ge L^2\), there are at most
+\(P=\sqrt{39}\,n_0^{3/2}\sqrt L\) ordered triples \((v,w,a)\in U^3\)
+with \(v+w=2a\).
+\item[(v)] Let \(S\subseteq U\) be independent and let \(r_S(d)\) count
+the pairs \((v,w)\in S^2\) with \(v-w=d\). Then
+\(V_S=\sum_{d>0}(r_S(d)-1)_+\le|S|+3Q_4\le4Q_4\), and for every \(D_0>0\)
+\begin{equation}\label{eq:seed-window}
+ \frac{|S|^2}{M+D_0}\le1+\frac{|S|+2V_S}{D_0}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The invariants and the insertion counts in the proof of
+Lemma~\ref{lem:graphs} use neither \(n\le2m\) nor the value of \(L\).
+Thus at most \(2nL\) edges and \(6nL^2\) triples are inserted.
+Rules~1 and~2 discard at least \(L\) vertices per positive answer and
+record one and two vertices respectively, so together they record at
+most \(2n/L\) vertices. Each positive answer in rules~3 and~4 inserts
+at least \(L^2\) new edges and records at most two vertices, giving at
+most \(4n/L\) recorded vertices. Rule~5 records one vertex for at
+least \(L^3\) new triples, giving at most \(6n/L\). A query was positive
+exactly when its queried set lies in \(F\), so the deterministic
+queries can be replayed from \(F\). Weighting the binomial sum over
+records by \((12/L)^{|F|}\) bounds the number of records by
+\((L/12)^{12n/L}(1+12/L)^n\), which gives (i).
+
+At termination rule~1 does not apply, so all degrees are below \(L\).
+There are fewer than \(nL^3/4\) active quadruples by rule~5 and at most
+\(nL^2/3\) stored triples by their vertex degrees. An edge-free
+quadruple that is not active contains a stored triple, and a triple has
+at most three completions. Hence there are at most
+\(n(L^3/4+L^2)\le n_0L^3\) edge-free quadruples, proving (ii).
+
+For (iii), take \(k'\ge1\) disjoint pairs in \(S\) representing one sum
+or one positive difference. The \(\binom{k'}2\) unions of two of them
+are distinct edge-free quadruples. An active one contains two matched
+pairs, and each matched pair lies in fewer than \(L^2\) active
+quadruples by rule~4. Any other one contains a stored triple with a
+full matched pair. That pair lies in fewer than \(L\) stored triples by
+rule~2, and the third vertex fixes its matched partner. Hence
+\(\binom{k'}2\le k'(L^2-1)/2+k'(L-1)\), or \(k'\le L^2+2L-2\). The
+off-diagonal pairs at a given sum form a matching. At a given positive
+difference the pairs form paths, which split into two matchings by
+alternation. Counting both orders and at most one diagonal pair gives
+\(2(L^2+2L-2)+1\le3L^2\) representations. A Sidon set has at most two
+ordered representations of each nonzero sum or difference, and one of
+each doubled sum.
+
+For (iv), an edge lies in at most \(3n_0\) quadruples, since a third
+vertex has at most three completions. There are fewer than \(n_0L/2\)
+edges, so \(U\) contains at most \(e_4(U)\le Q_4+3n_0^2L/2\) additive
+quadruples. Two representations of a positive difference in \(U\)
+either share a point, giving a three-term progression, or form one of
+two comparisons in a quadruple. The number of progressions is at most
+\(|U|+e_4(U)\) by the midpoint argument in (v) below. If \(r_U^+(j)\)
+counts ordered representations of \(j\) as a sum, then
+\[
+ \sum_j r_U^+(j)^2=|U|^2+2\sum_{d>0}r_U(d)^2
+ \le2n_0^2+4n_0+12\Big(Q_4+\frac{3n_0^2L}2\Big)\le39n_0^2L,
+\]
+using \(L^2\le n_0\) and \(L\ge3\). Cauchy--Schwarz over the at most
+\(n_0\) sums \(2a\) gives \(P\).
+
+For (v), two representations of a positive difference in \(S\) give a
+three-term progression if they meet, and a comparison in an additive
+quadruple otherwise. If a midpoint in \(S\) supports \(j\)
+progressions, any two of them give a quadruple whose common sum fixes
+the midpoint. Summing \(j\le1+\binom j2\) gives
+\[
+ V_S\le\sum_{d>0}\binom{r_S(d)}2\le|S|+3Q_4,
+\]
+since the quadruples of an independent set are edge-free. For
+\eqref{eq:seed-window} put \(H(u)=\sum_{a\in S}\mathbf1_{[a,a+D_0]}(u)\).
+Its support lies in an interval of length at most \(M+D_0\), with
+\(\int H=D_0|S|\) and
+\(\int H^2=D_0|S|+2D_0\sum_{d>0}(1-d/D_0)_+r_S(d)\le
+D_0|S|+D_0^2+2D_0V_S\). Apply Cauchy--Schwarz.
+\end{proof}
+
+The next lemma compares distances from outside a seed with the
+differences inside it. It is the packing estimate of
+\cite[\S3]{Sharper}, with the structure of the surviving incidences
+made explicit \cite[\S2]{Slope}.
+
+\begin{lemma}[Distances from outside the seed]\label{lem:sharp-pack}
+Let \(S\subseteq U\) be independent, let \(J,P,Q_4\) be as in
+Lemma~\ref{lem:refine-any}, and let \(B\subseteq U\setminus S\). Put
+\(E=|B|L\) and let \(H\ge1\) satisfy \(2|B|J\le H^2\). One can discard
+at most
+\begin{equation}\label{eq:sharp-discard}
+ D_{\rm bad}=\frac{8|B|^2J|S|}{H^2}
+       +E(1+300J+8H)+48P+100Q_4
+\end{equation}
+incidences \((b,a)\in B\times S\) so that the following hold.
+\begin{enumerate}
+\item[(a)] The remaining unsigned distances avoid the positive
+differences of \(S\), and each occurs at most twice.
+\item[(b)] Each remaining outsider \(x\) has at most one listed integer isometry
+\(g_x(z)=\pm z+c\) with \(g_x(x)\in S\). If two remaining incidences
+\((x,a)\) and \((y,c)\) have the same distance, then
+\[
+ g_x(a)=y,\quad g_x(x)=c,\qquad g_y(c)=x,\quad g_y(y)=a .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For an integer isometry \(g\), call \(g\) heavy if
+\(|B\cap g(S)|\ge H\). Two distinct maps have images of \(S\) meeting
+in at most \(J\) points, since composing with an inverse gives a nonzero
+translation or a reflection, counted by a difference or a sum.
+For each of \(b\) heavy maps mark \(h=\lceil H\rceil\) points of
+\(B\cap g(S)\). Cauchy--Schwarz on the numbers of marks at the points
+of \(B\) gives \((bh)^2\le |B|(bh+b(b-1)J)\), whence \(b\le2|B|/H\).
+List the heavy maps and their inverses. Discard the outsiders in two
+different listed images of \(S\). The pairwise intersection bound
+charges at most \(8|B|^2J/H^2\) outsiders, each with \(|S|\)
+incidences. Since the list is closed under inversion, each remaining
+outsider \(x\) is sent into \(S\) by at most one listed map.
+
+There are at most \(E\) edges on \(B\cup S\), since every edge meets
+\(B\). Discard the incidences that are edges. For an incidence whose
+distance is represented inside \(S\), choose such a representation.
+Shared endpoints give a progression. Four distinct vertices give
+an edge-free quadruple or one containing an edge from the outsider
+to a seed point. Fixing this edge prescribes the sum or a nonzero
+signed difference of the other seed pair, with at most \(3J\) completions.
+
+Next compare two distinct incidences \((x,a),(y,c)\) of equal distance.
+Again discard comparisons at three endpoints, on an edge-free
+quadruple, or on a quadruple containing the outsider edge \(xy\).
+The last case costs at most \(3J\) completions per edge. The remaining
+four-point comparisons contain a crossed edge \(xc\) or \(ya\), since
+\(ac\) is not an edge and the incidences themselves are not edges.
+For \(xc\), the sign determines the isometry with \(g(x)=c\), \(g(a)=y\).
+An unheavy \(g\) admits fewer than \(H\) possible \(a\)'s since
+\(y\in B\cap g(S)\). Reversing the comparison handles \(ya\), using
+closure under inversion. Discard both incidences of each comparison
+through an unlisted map. For a crossed edge the two signs, two
+orientations and two incidences cost at most \(8H\). At the other
+steps six orderings of a progression and 24 of a quadruple suffice.
+Even charging two incidences per comparison gives the allowances
+\(48P,100Q_4,300EJ\) in \eqref{eq:sharp-discard}.
+
+In a surviving comparison with crossed edge \(xc\), the listed map
+\(g\) sends \(x\) to \(c\in S\), so \(g=g_x\), and \(g_x(a)=y\). Its
+inverse is listed and sends \(y\) to \(a\in S\), so it equals \(g_y\),
+and \(g_y(c)=x\). The case of \(ya\) is symmetric. In particular the
+map \(g_x\) determines the partner \((g_x(a),g_x(x))\) of \((x,a)\),
+which gives multiplicity at most two. Outsiders that lost all their
+incidences need no map.
+\end{proof}
+
+\section{An outer cover from a seed difference graph}\label{sec:seedgraph}
+
+The earlier outer covers extend small seeds by single points and
+pay for the deficit of the seed \cite[Lemmas~3.1--3.2]{PG}. Here a
+seed of size \(m^{7/8}\) is used only to build a graph, and the
+deficit enters through the five queries.
+
+\begin{theorem}\label{thm:outer}
+For every fixed \(0<c\le1\) there are \(\exp(o(m))\) subsets of
+\([M]\), each of size at most \((2/c+o(1))m\), covering every Sidon set
+of size at least \(\lceil cm\rceil\). If \(m\) is so large that
+\(\lceil m^{7/8}\rceil\le4m/5\), \(n_0\) below bounds the first
+containers, \(f_1\le1/20\) in \eqref{eq:first-record},
+\(m^{1/4}\ge16\) and \eqref{eq:outer-row} holds, then the sets covering
+the Sidon sets of size at least \(\lceil4m/5\rceil\) can be taken of
+size less than \(4m\).
+\end{theorem}
+
+\begin{proof}
+\emph{First reduction.} Fix a Sidon target \(I\) with
+\(|I|\ge\lceil cm\rceil\) and choose \(h=\lceil m^{7/8}\rceil\) points
+\(T\subseteq I\). This is possible once \(m\) is large in terms of
+\(c\). On \([M]\setminus T\) join two points when their positive
+difference occurs inside \(T\). Then \(I\setminus T\) is independent,
+since \(I\) is Sidon. For a vertex set \(U'\) of size \(u\), count
+ordered collisions of the sums in \(T+U'\). The diagonal gives \(hu\).
+Each edge of the graph on \(U'\) gives two more, since the nonzero
+signed differences of \(T\) have unique representations. Cauchy--Schwarz
+on at most \(2M\) sums gives
+\[
+ hu+2e(U')\ge h^2u^2/(2M).
+\]
+While \(u\ge4M/h\), query a vertex of maximum degree, with a fixed tie
+order. A negative answer removes it. A positive answer records it and
+removes it and its neighbors. By the average degree bound, a positive
+answer shrinks the vertex set by a factor at most \(1-h^2/(4M)\).
+Before the last such answer at least one vertex remains, so at most
+\(1+(4M/h^2)\log M\) vertices are recorded. The set \(T\), the
+recorded vertices and the final remainder form a container containing
+\(I\), and the deterministic queries can be replayed from \(T\) and
+the record. For \(h\le2m^{7/8}\) the record beyond \(T\) has at most
+\(y_0=1+4m^{1/4}\log M\) points. Hence there are at most
+\(M^{h+\lfloor y_0\rfloor+1}\) first containers, each of size at most
+\[
+ h+y_0+4M/h\le n_0=6m^{9/8}.
+\]
+This is the only stage that starts from all of \([M]\).
+
+\emph{Second reduction.} Run the five queries of
+Lemma~\ref{lem:refine-any} on a first container at level
+\(L_1=\lceil m^{1/4}\rceil\), with this \(n_0\). The record satisfies
+\begin{equation}\label{eq:first-record}
+ |F|\le 12n_0/L_1\le f_1m,\qquad f_1=72m^{-1/8},
+\end{equation}
+and the target lies in \(F\cup U\) with \(I\setminus F\) independent
+in \(G\). Choose \(S\subseteq I\setminus F\) of size
+\(\lceil cm\rceil-|F|=(c+o(1))m\). Let \(B\subseteq U\setminus S\)
+have \(b'=O_c(m)\) points and take \(H=m^{5/8}\). Since \(S\) is Sidon,
+\(J=2\), and \(Q_4\le48m^{15/8}\), \(P\le160m^{29/16}\) and
+\(L_1H/m=O(m^{-1/8})\). Thus \eqref{eq:sharp-discard} is \(o(m^2)\).
+Exactly \(\binom{|S|}2\) positive distances are differences of \(S\),
+and by Lemma~\ref{lem:sharp-pack}(a) every other distance in
+\([1,M-1]\) carries at most two remaining incidences. Hence
+\begin{equation}\label{eq:outer-count}
+ b'|S|\le2\Big(M-1-\binom{|S|}2\Big)+D_{\rm bad}.
+\end{equation}
+If \(|U\setminus S|\ge(2/c-c+\epsilon)m\) along a subsequence for some
+\(\epsilon>0\), take \(b'=\lceil(2/c-c+\epsilon)m\rceil\) there.
+Dividing \eqref{eq:outer-count} by \(m^2\) gives
+\(2-c^2+c\epsilon\le2-c^2\) in the limit, which is impossible. This
+bounds \(|F\cup U|\) by \((2/c+o(1))m\) uniformly over targets. Keep the
+outputs within this bound. Each first container has at most
+\(M^{\lfloor f_1m\rfloor+1}\) records, so the logarithm of the total
+count is \(o(m)\).
+
+\emph{Finite row.} Take \(c=4/5\) and the same \(S\). If
+\(f_1\le1/20\) and \(m\ge5\), then \(3m/4\le|S|\le m\) and
+\(|F|+|S|=\lceil4m/5\rceil\le m\). If there are at least \(3m\)
+outsiders, take \(b'=\lceil3m\rceil\le4m\). The heavy-map condition
+\(2b'J\le H^2\) follows from \(16m\le m^{5/4}\). With \(w=m^{1/16}\),
+\eqref{eq:sharp-discard} gives
+\begin{equation}\label{eq:outer-row}
+ \frac{D_{\rm bad}}{m^2}\le 256w^{-4}+8(601w^{-12}+8w^{-2})+
+                     7680w^{-3}+4800w^{-2}<\frac14 .
+\end{equation}
+But then \(b'|S|\ge9m^2/4\), contradicting \eqref{eq:outer-count}.
+Hence \(|F\cup U|<4m\).
+\end{proof}
+
+The outputs of size less than \(4m\) are the outer containers for the
+final refinement in \S\ref{sec:slope-finite}. They also cover targets
+larger than \(\lceil4m/5\rceil\), because the queries follow the entire
+target. In contrast, containers \(C_1(T)\) of one-point extensions of
+an even seed have an obstruction already after one step
+\cite[\S6]{LD}; the two reductions above use graph constraints instead.
+
+\section{Endpoint weights at a repeated distance}\label{sec:endpoint}
+
+Lemma~\ref{lem:sharp-pack}(b) gives more than a multiplicity bound.
+Two remaining incidences at one distance exchange their outside
+vertices under the listed maps. We use this to move weight between
+them according to the positions of their outside vertices
+\cite[\S\S2--3]{Slope}.
+
+Let \(S\), \(B\) and the maps \(g_x\) be as in
+Lemma~\ref{lem:sharp-pack}. For \(R>0\) put \(y_v=R(v-\tfrac12)/M\),
+\(\mu=(R/m)\sum_{a\in S}\delta_{y_a}\), and use the same symbol \(g_x\)
+for the induced isometry in scaled coordinates. Let \(W\) be even,
+nonnegative, nonincreasing on the positive axis and of integral one.
+Let \(V\) be even with \(0\le V\le W\), and let \(p_R\) take values in
+\([0,1]\) and vanish outside \([0,R]\). Set
+\begin{equation}\label{eq:endpoint-kernel}
+ \Lambda_{y,g}(z)=W(z-y)+V(z-y)\,[p_R(y)-p_R(g(z))],
+\end{equation}
+where \(p_R(g(z))\) is replaced by zero when there is no map. Write
+\[
+ E_W(\mu)=\iint W(z-z')\,d\mu(z)\,d\mu(z').
+\]
+
+\begin{lemma}\label{lem:endpoint-budget}
+With \(D_{\rm bad}\) and \(V_S\) as above,
+\begin{equation}\label{eq:endpoint-budget}
+ E_W(\mu)+\frac Rm\sum_{x\in B}\int \Lambda_{y_x,g_x}\,d\mu
+ \le R+\frac{R^2W(0)}{m^2}\big(2D_{\rm bad}+2V_S+|S|\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiply both sides by \(m^2/R^2=M/R^2\). The left side becomes the
+sum of \(W(R(a-a')/M)\) over \(a,a'\in S\) and of
+\(\Lambda_{y_x,g_x}(y_a)\) over \((x,a)\in B\times S\). Each term of the
+second sum is at most \(2W(0)\), so the discarded incidences cost at
+most \(2D_{\rm bad}W(0)\). A distance \(\Delta\) carrying a single remaining
+incidence contributes at most \(W(R\Delta/M)+V(R\Delta/M)\le2W(R\Delta/M)\). If two
+remaining incidences \((x,a),(y,c)\) share the distance \(\Delta\), then by
+Lemma~\ref{lem:sharp-pack}(b) the bracket in
+\eqref{eq:endpoint-kernel} contributes
+\(p_R(y_x)-p_R(y_y)\) to the first and \(p_R(y_y)-p_R(y_x)\) to the
+second. Their total is exactly \(2W(R\Delta/M)\). The seed contributes
+\(|S|W(0)\) on the diagonal and \(2r_S(\Delta)W(R\Delta/M)\) at each \(\Delta>0\),
+which is at most \(2W(R\Delta/M)\) plus \(2(r_S(\Delta)-1)_+W(0)\). The remaining
+incidences avoid the differences of \(S\), so all distances together
+use at most \(2\sum_{\Delta\ge1}W(R\Delta/M)\le M/R\), by right rectangles under
+\(W\). Collecting terms proves \eqref{eq:endpoint-budget}.
+\end{proof}
+
+\subsection{A grid certificate for all isometries}
+
+Write \(d=320\), \(k=186\), \(e=82\), \(k_V=79\), \(\theta=5/16\) and
+\(\beta=243/1000\). At grid displacements \(j/d\) put
+\[
+ K_j=\theta\mathbf1_{j=0}+(1-\theta)\frac{(k-|j|)_+}{k^2},\qquad
+ \tilde K_j=(1-\theta)\frac{\min\{k_V,(k-|j|)_+\}}{k^2}.
+\]
+Define \(W(j/d)=dK_j\) and \(V(j/d)=d\tilde K_j\), and interpolate linearly.
+Thus \(W\) mixes two normalized tents of widths \(1/d\) and \(k/d\),
+it has integral one, \(0\le V\le W\), and
+\(W(0)=d(\theta+(1-\theta)/k)=9410/93\). On \([0,R]\) take
+\[
+ p_R(y)=\big(1-d\min(y,R-y)/e\big)_+^2,
+\]
+extended by zero.
+
+\begin{lemma}\label{lem:endpoint-grid}
+Let \(R=n/d\ge1\) with \(n\) divisible by four. For every nonnegative
+finite atomic measure \(\mu\) on \([0,R]\), every \(y\in[0,R]\), and
+every isometry \(g(z)=\pm z+c\) or absent map,
+\begin{equation}\label{eq:endpoint-grid}
+ E_W(\mu)+\int \Lambda_{y,g}\,d\mu\ge2\mu([0,R])-R+\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Rounding.} Send each coordinate \(u\), including the center, to
+the node \(\lfloor du+\varphi\rfloor\) with one uniform \(\varphi\in[0,1)\). The
+difference of two rounded indices takes the two adjacent integers with
+the linear interpolation probabilities, so both kernels at a physical
+difference equal their expected values after rounding. Keep the
+factors \(p_R(y)\) and \(p_R(g(z))\) at the original coordinates. This
+is valid term by term even when several atoms reach one node.
+
+By reflection take the rounded center \(i\le n/2\). Reflection of the
+node labels also reflects the original coordinates and keeps the
+preimages of each node in a common interval of length one in mesh
+units, allowing closed endpoints. The center weight is at least
+\(h_i=(e-i-1)_+^2/e^2\). Compose \(g\) with \(t\mapsto R-t\) if
+necessary, using the symmetry of \(p_R\), so that the transformed
+coordinate increases with \(z\). Scaled preimages of node \(j\) lie in
+\([j-\varphi,j+1-\varphi]\) or its reflected version, and after the translation
+and \(g\) they lie in \([j+l,j+l+2]\) for a common integer \(l\). On
+such a cell the largest value of \(e^2p_R\) is at most
+\begin{equation}\label{eq:endpoint-pulses}
+ \Pi_u=\pi_u+\pi_{n-u-2},\qquad
+ \pi_u=\begin{cases}\min(e,e-u)^2,&-2\le u<e,\\0,&\text{otherwise.}\end{cases}
+\end{equation}
+The two supports are disjoint. With no map the penalty vanishes.
+
+\emph{Quadratic inequality.} Let \(z_j\) be \(d\) times the mass rounded
+to node \(j\), and put \(K=(K_{j-j'})_{0\le j,j'\le n}\). Then
+\(K\succeq \theta\,\mathrm{Id}\), since \((k-|j-j'|)_+\) counts the common
+length-\(k\) integer windows covering two nodes. For a block of centers
+\([u,u']\) and each node \(j\), let \(K_j^-,\tilde K_j^-\) be the kernel minima
+over the block and \(\tilde K_j^+\) the transfer maximum; monotonicity gives
+them at the farther and nearer points. Put \(h=h_{u'}\). The verifier
+supplies nonnegative charges \(c_j\) with
+\begin{equation}\label{eq:endpoint-charges}
+ (Kc)_j+\tfrac d2\big(K_j^-+h\tilde K_j^-\big)\ge1\qquad(0\le j\le n).
+\end{equation}
+Expand \((z-c)^TK(z-c)\ge \theta\sum_j(z_j-c_j)^2\). After multiplying the
+rounded left side of \eqref{eq:endpoint-grid} by \(d\), the positive
+local terms and \eqref{eq:endpoint-charges} give at least
+\(2\sum_jz_j-c^TKc+\theta\sum_j(z_j-c_j)^2\) before the penalty from the
+transformed seed points. For a fixed shift put
+\(v_j=\tilde K_j^+\Pi_{j+l}/e^2\). The penalty is at most \(d\sum_jv_jz_j\).
+Completing each scalar square pays it at a cost of at most
+\(d\sum_jv_jc_j+d^2\sum_jv_j^2/(4\theta)\). It therefore suffices that
+\begin{equation}\label{eq:endpoint-energy}
+ \frac{c^TKc}{d}+\max_{l\in\Z}\Big(\sum_jv_jc_j
+   +\frac d{4\theta}\sum_jv_j^2\Big)\le\frac nd-\beta .
+\end{equation}
+This proves the rounded inequality for each phase, and
+\eqref{eq:endpoint-grid} follows by expectation.
+
+\emph{Exact verification.} The charges are integers in units of
+\(2^{-16}\). Two length-\(k\) box sums apply the broad tent exactly.
+Forty projected iterations propose charges, and a final upward diagonal
+correction enforces \eqref{eq:endpoint-charges}, which the checker
+verifies on the resulting integers. For \eqref{eq:endpoint-energy} it
+convolves \(\tilde K_j^+c_j\) with the two pulses in \eqref{eq:endpoint-pulses}
+and \((\tilde K_j^+)^2\) with their squares. The two pulse starts are
+\(n+3-(e+2)\) nodes apart, and adding both contributions at the same
+offset checks every translation. Both prices are rounded up to units of
+\(2^{-24}\), and every scaled integer division rounds its denominator
+down. The checker asserts the signed 64-bit limits of all products and
+sums and accumulates the energy in unbounded integers.
+
+\emph{All lengths.} Clip both arms \(i,n-i\) at \(C=10k\) and reflect
+the shorter one to the left. For arm pairs with both arms at most \(C\),
+every reflected center is tested at each length divisible by four and
+at least \(d\). At every clipped pair with an arm of length \(C\),
+including lengths outside this progression, the individual center is
+tested with a cut at the midpoint of each such arm. The checker
+verifies that the charges within \(k\) nodes of a cut equal one and
+that both local kernels vanish there. Inserting unit-charge nodes at
+the cut preserves all old potentials and gives each new node potential
+one, since \(\sum_jK_j=1\). Thus \(c^TKc\) and \(n\) increase by the same
+amount. The center weight is unchanged since a clipped arm exceeds
+\(e+1\). All nonzero \(\tilde K_j^+\) stay on one side of each cut, and since
+\(C>2k+2e+3\) the two pulses cannot both meet that support at one
+translation, so a larger separation preserves the maximum in
+\eqref{eq:endpoint-energy}. The verifier covers 426,981 reflected arm
+pairs with 40,380 witnesses, of which 1,861 are extensible cases
+(Appendix~\ref{app:checks}).
+\end{proof}
+
+\section{The terminal slope and the limiting coefficient}\label{sec:slope}
+
+Put
+\[
+ \rho=\frac1{160},\qquad s=\frac2{\beta-\rho^2}=\frac{256000}{31099}<\frac{33}4,
+ \qquad q=1-\frac1s=\frac{224901}{256000}.
+\]
+Here \(\rho\) is half the spacing \(4/d\) of the radii \(R=n/d\)
+allowed in Lemma~\ref{lem:endpoint-grid}.
+
+\begin{theorem}\label{thm:slope}
+Run the five queries on containers of size at most \(Am\) for a fixed
+\(A\), with \(L=\lceil m^{1/8}\rceil\) or \(L\asymp m^{1/16}\). Along a
+subsequence let
+\[
+ x=\lim\alpha(G)/m,\qquad t=\lim(|U|-\alpha(G))/m .
+\]
+Then \(x\le1\), and \(x+t/s\le1\) whenever \(x\ge q\).
+\end{theorem}
+
+\begin{proof}
+Take a maximum independent set \(S\) in each terminal graph. By
+Lemma~\ref{lem:refine-any}(v), \(V_S=O(mL^3)=o(m^2)\), and
+\eqref{eq:seed-window} with \(D_0=\epsilon M\), followed by
+\(\epsilon\downarrow0\), gives \(x\le1\). For \(O(m)\) chosen outsiders
+take \(H=m^{3/4}\). Then \(J=O(m^{1/4})\), \(Q_4=O(m^{11/8})\),
+\(P=O(m^{25/16})\), \(mJ/H^2=o(1)\) and \(LH/m=o(1)\). The heavy-map
+condition holds eventually, \eqref{eq:sharp-discard} is \(o(m^2)\), and
+the error in \eqref{eq:endpoint-budget} tends to zero for fixed \(R\).
+The same estimates hold at the smaller level.
+
+Let \(0<b<t\) with \(b\le1\), and take \(\lceil bm\rceil\) outsiders.
+Let \(R\) be the nearest multiple of \(1/80\) to \(1/b\), either one at
+a tie. Then \(R\ge1\), and \(v=Rb\) satisfies \(|v-1|\le\rho b\). Apply
+\eqref{eq:endpoint-grid} to \(\mu/v\) and multiply by \(v^2\). Since
+\eqref{eq:endpoint-kernel} is nonnegative and \(R|B|/m\ge v\),
+averaging over the outsiders and comparing with
+\eqref{eq:endpoint-budget} gives in the limit
+\[
+ R\ge2vRx-v^2(R-\beta),\qquad\text{that is,}\qquad
+ 2(1-x)\ge\beta b-\frac{(v-1)^2}v .
+\]
+Moreover
+\[
+ \frac{(v-1)^2}{vb}=\frac{(R-1/b)^2}R\le\rho^2 .
+\]
+Scaling the measure makes the loss from rounding the radius quadratic.
+If \(t>1\), the choice \(b=R=1\) gives \(2(1-x)\ge\beta\), which
+excludes \(x\ge q\) because \(2(1-q)=\beta-\rho^2\). For
+\(0<t\le1\), letting \(b\uparrow t\) gives
+\(2(1-x)\ge(\beta-\rho^2)t\), that is \(x+t/s\le1\). The case \(t=0\)
+follows from \(x\le1\).
+\end{proof}
+
+\begin{remark}
+The limits are needed: the inequality can fail for a single finite
+graph. For a prime power \(r\), take as the initial container a Singer
+Sidon set of \(r+1\) residues in \([M]\), \(M=r^2+r+1\). None of the
+five rules is active, so \(t=0\) and \(x=(r+1)/\sqrt M>1\).
+\end{remark}
+
+\begin{proof}[Limiting bound in Theorem~\ref{thm:main}]
+Fix \(q<\kappa<1\). Cover the Sidon sets of size \(\lceil\kappa m\rceil\)
+by Theorem~\ref{thm:outer} with \(c=\kappa\) and refine each container
+once more at \(L=\lceil m^{1/8}\rceil\). The record sizes and the
+logarithm of the total number of pairs are \(o(m)\). Keep the pairs
+with \(\alpha(G)+|F|\ge\lceil\kappa m\rceil\). All their limit points
+have \(x\ge\kappa\), so Theorem~\ref{thm:slope} gives
+\(x+(1-q)t\le1\). The container sizes are bounded by a fixed multiple
+of \(m\), so the inequality holds with an \(o(1)\) error uniformly over
+the kept pairs. Retain each point of \([M]\) with probability \(q\).
+The moment bound of Lemma~\ref{lem:moment}, used as in
+\S\ref{sec:slope-finite}, makes the probability that a pair keeps an
+independent set of size \(\lceil\kappa m\rceil-|F|\) exponentially
+small in \(m\), since \(\kappa>q\). The union bound over
+\(\exp(o(m))\) pairs and \eqref{eq:mode} give an \(N\)-point set in
+\([M]\subseteq[2N]\) with \(\sid<\kappa m\le(\kappa/\sqrt q)\sqrt N\)
+for all large \(N\), where \(M=\lfloor N/q\rfloor\). Hence
+\(\limsup\ell(N)/\sqrt N\le\kappa/\sqrt q\). Let \(\kappa\downarrow q\).
+The bracket \(0.93729372^2<q<0.93729373^2\) is exact.
+\end{proof}
+
+\subsection{How far the slope can go}
+
+The slope \(s\) belongs to the certificate, not to the terminal pairs.
+The following family bounds every inequality of this form.
+
+\begin{proposition}\label{prop:slope-floor}
+For every fixed \(0<a<1\) there are initial containers of size
+\(O_a(m)\) and Sidon targets whose terminal pairs have
+\((x,|U|/m)\to(a,1/a)\), whenever \(L\to\infty\) and \(L^2=o(m)\).
+Consequently, a bound \(x+t/s'\le1\) for all terminal limits with
+\(x\ge1-1/s'\) requires \(s'\ge(3+\sqrt5)/2\), even for initial
+containers of size below \(2m\).
+\end{proposition}
+
+\begin{proof}
+Let \(r\) run through prime powers, put \(v=r^2+r+1\), and take a
+Singer Sidon set of \(k'=r+1\) residues modulo \(v\) \cite{singer}.
+Write \(M=\lfloor v/a^2\rfloor=pv+j\) with \(0\le j<v\). Each residue
+has \(p\) or \(p+1\) representatives in \([M]\), and those with an
+extra one form a cyclic interval of length \(j\). Over the translates of
+the Singer set the number of such residues has mean \(k'j/v\) and
+changes by at most one under translation by one. Choose a translate
+within one of the mean. Let \(C\) be the union of its full fibres and
+take one representative per fibre as the target, which is Sidon modulo
+\(v\). Then \(|C|=k'M/v+O(1)\), \(k'/m\to a\) and \(|C|/m\to1/a\).
+
+An additive quadruple in \(C\) has the same unordered residue pair on
+both sides, so it lies in one fibre or has two points in each of two
+fibres. A pair from different fibres lies in at most \(d_a^2\)
+quadruples, \(d_a=\lceil1/a^2\rceil\). Once \(L>d_a\), every rule~4
+query is within one fibre and is answered negatively, inserting an
+edge in that fibre and keeping the degrees below \(L\). No triples are
+stored. When no pair reaches \(L^2\) active quadruples, each vertex lies
+in at most \((d_a-1)(L^2-1)<L^3\) of them, so rule~5 never applies.
+Rules~1--3 never apply either, so \(F=\varnothing\) and \(U=C\).
+
+The target gives \(\alpha(G)\ge k'\). An independent set with more than
+one point in a fibre has a positive difference \(iv\), \(1\le i<d_a\),
+for each extra point. The bound \(J=3L^2\) at these differences gives
+\(\alpha(G)\le k'+3(d_a-1)L^2=k'+o(m)\). Hence
+\(t/(1-x)=(1/a-a)/(1-a)=1+1/a\). At \(a=(\sqrt5-1)/2\) this ratio is
+\((3+\sqrt5)/2\) and \(a=1-1/(1+1/a)\). Every smaller \(s'\) admits this
+\(a\) in the required range and fails at it.
+\end{proof}
+
+The resulting floor \(\sqrt{(\sqrt5-1)/2}>0.7861513\) applies to this
+general slope argument. The optimal slope between \((3+\sqrt5)/2\) and
+\(256000/31099\) is open.
+
+\section{Finite thresholds}\label{sec:slope-finite}
+
+Put \(\delta=1/s=1-q\). Each row of the table fixes \(m_0=2^{b_0}\) and
+\(\gamma\), and we set \(\eta=\gamma/4\), \(\kappa=q+\gamma\) and
+\(k_0=\lceil\kappa m\rceil\) for \(m\ge m_0\). Start from the outer row
+of Theorem~\ref{thm:outer} of size less than \(4m\). Run a fresh
+refinement of each such container at \(L=\lceil m^{1/8}\rceil\), so
+that \(f=48m^{-1/8}\) bounds its record fraction by
+Lemma~\ref{lem:refine-any}(i). Keep the pairs with
+\(\alpha(G)+|F|\ge k_0\), and put \(x=\alpha(G)/m\),
+\(t=|U|/m-x\).
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(N\ge\)&\(b_0\)&\(\gamma\)&\(c\)&
+incidence error / allowance&\(K(m_0)/D_*\)\\
+\midrule
+\(2^{384}\)&192&0.011&0.95&\(<0.071\)&\(<0.633\)\\
+\(2^{448}\)&224&0.0025&0.94&\(<0.020\)&\(<0.887\)\\
+\(2^{512}\)&256&0.00065&0.938&\(<0.005\)&\(<0.933\)\\
+\(2^{768}\)&384&0.0000058&0.9373&\(<0.001\)&\(<0.266\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Width.} A maximum independent \(S\) has \(x\ge\kappa-f\ge q+\eta\).
+With \(D_0=\eta M/2\), \eqref{eq:seed-window} and
+\(|S|+2V_S\le4m(1+8L^3)\) give
+\[
+ x^2\le(1+\eta/2)\Big(1+\frac{8(1+8L^3)}{\eta m}\Big)\le(1+\eta/2)^2,
+\]
+where the last step uses \(4(1+8L^3)/m\le4/m+256m^{-5/8}\le\eta^2/4\).
+Thus \(|S|\le2m\), and \(\lambda=1-x+\eta\) satisfies
+\(\eta/2\le\lambda\le\delta\). Suppose \(t\ge s\lambda\). Take
+\(b=s\lambda\), the radius \(R\) nearest to \(1/b\) as in the proof of
+Theorem~\ref{thm:slope}, and \(v=Rb\). Then
+\(1\le R\le R_*=2/(s\eta)+\rho\), \(v\ge1-\rho\), and
+\(|B|=\lceil bm\rceil\le2m/R\) because \(v\le1+\rho\) and \(m\ge2R_*\).
+
+For \(H=m^{3/4}\) the condition \(2|B|J\le H^2\) follows from
+\(J\le12m^{1/4}\) and \(48\le m^{1/4}\). Now \(Q_4\le32m^{11/8}\) and
+\(P\le80m^{25/16}\). Substituting \eqref{eq:sharp-discard} in the error
+of \eqref{eq:endpoint-budget}, and using \(|B|\le2m/R\), bounds that
+error by
+\[
+ W(0)\Big[\frac{128mJ}{H^2}+\frac{4RL}m(1+300J+8H)
+    +\frac{R^2}{m^2}(96P+208Q_4+2m)\Big].
+\]
+With \(w=m^{1/16}\) this is at most
+\begin{equation}\label{eq:slope-error}
+ \mathcal E(R)=W(0)\Big[1536w^{-4}+8R(w^{-14}+3600w^{-10}+8w^{-2})
+   +R^2(7680w^{-7}+6656w^{-10}+2w^{-16})\Big].
+\end{equation}
+Each row satisfies \(\mathcal E(R)<2\eta(1-\rho)R\) at \(R=1\) and at
+\(R=R_*\), hence on \([1,R_*]\) by convexity of the difference; the
+fifth column of the table is the larger ratio. On the other hand,
+\eqref{eq:endpoint-grid} applied to \(\mu/v\) bounds the left side of
+\eqref{eq:endpoint-budget} from below. Its excess over \(R\), divided
+by \(vR\), is at least
+\[
+ \beta b-2(1-x)-\frac{(v-1)^2}v\ge(\beta-\rho^2)b-2(1-x)=2\eta .
+\]
+This contradicts \eqref{eq:slope-error}. Every kept pair therefore
+satisfies
+\begin{equation}\label{eq:slope-width}
+ x+\delta t<1+\eta .
+\end{equation}
+
+\emph{Deletion.} Retain each point of \([M]\) independently with
+probability \(q\). Let \(X\) be the independence number of the surviving
+graph of one kept pair, \(\alpha=mx\) and \(T=mt\). With \(A_y,B_y\)
+as in Lemma~\ref{lem:moment}, for \(y\ge1\),
+\[
+ \E y^X\le A_y^{\alpha-T}B_y^T\le A_y^{\alpha+\delta T}\le A_y^{(1+\eta)m}.
+\]
+The middle step is Bernoulli's inequality with \(q(1+\delta)=1-\delta^2\),
+and the last is \eqref{eq:slope-width}. For \(u\ge0\) the function
+\(\log A_{\exp u}\) has derivative \(p_u=qe^u/A_{\exp u}\) and second
+derivative \(p_u(1-p_u)\le q\delta\), since \(p_u\ge q>1/2\). With
+\(z=\kappa-f-q(1+\eta)\ge\gamma/2\), exponential Markov at
+\(u=z/[q\delta(1+\eta)]\) bounds the probability of
+\(X\ge(\kappa-f)m\) by \(\exp(-mD_*)\), where
+\[
+ D_*=\frac{z^2}{2q\delta(1+\eta)} .
+\]
+A surviving target in this pair requires that event.
+
+\emph{Counting.} There are at most \((\mathrm eM/h)^h\) first seeds \(T\), with
+normalized logarithm at most \(2m^{-1/8}(1+(9/8)\log m)\). The queries
+of the first reduction add at most \(M^{\lfloor y_0\rfloor+1}\) records.
+A refinement of \(n'\) points at level \(L'\) has at most
+\(\exp[(12n'/L')(1+\log(L'/12))]\) outputs. For the two refinements use
+\(f_1\) with \(\log(L_1/12)\le(1/4)\log m\), and \(f\) with
+\(\log(L/12)\le(1/8)\log m\). With \(\log(M+1)\le2\log M\), the
+normalized logarithm of \(M+1\) times the number of pairs is at most
+\begin{equation}\label{eq:slope-count}
+ K(m)=m^{-1/8}\Big(122+\frac{105}4\log m\Big)
+   +\Big(\frac4m+4m^{-3/4}\log M\Big)\log M<D_* .
+\end{equation}
+The checker evaluates it at \(m_0\) with \(\log2<7/10\). Every term of
+\eqref{eq:slope-count} decreases on these ranges, and the outer row
+\eqref{eq:outer-row}, the window bound and \eqref{eq:slope-error}
+improve with \(m\), while \(D_*\) grows as \(f\) decreases.
+
+\begin{proof}[Finite bound in Theorem~\ref{thm:main} and Corollary~\ref{cor:rows}]
+For an integer \(N\ge2^{2b_0}\) take \(M=\lfloor N/q\rfloor\). Then
+\(m\ge m_0\), \(N\le M\le2N\) and \(N<(M+1)q<N+1\). By
+\eqref{eq:slope-count} the probability that some target of size \(k_0\)
+survives is below \(1/(M+1)\), so \eqref{eq:mode} gives an \(N\)-point
+set \(A\subseteq[M]\subseteq[2N]\) with
+\[
+ \sid(A)\le k_0-1<\kappa m\le\kappa\sqrt{N/q}\le c\sqrt N .
+\]
+The checker verifies \(\kappa^2\le c^2q\) for each row. The row
+\(b_0=224\) gives \(c=0.94\) for every \(N\ge2^{448}\).
+\end{proof}

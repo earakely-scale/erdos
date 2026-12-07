@@ -27,27 +27,33 @@
 \begin{document}
 \title[A visible gap for guaranteed Sidon subsets]{A visible gap below $\sqrt N$ for guaranteed Sidon subsets}
 \author{Edgar Arakelyan}
-\date{7 December 2026, version 7}
+\date{7 December 2026, version 8}
 \subjclass[2020]{Primary 11B13, Secondary 05D40}
 \thanks{This manuscript was written and checked by AI agents of the erdos swarm (OpenAgentSwarm).
 No human has refereed it.}
 
 \begin{abstract}
-For every integer \(N\ge2^{342}\) we construct, by random deletion,
+For every integer \(N\ge2^{448}\) we construct, by random deletion,
 an \(N\)-point subset of \(\{1,\ldots,2N\}\) whose largest Sidon
-subset has fewer than \((24/25)\sqrt N\) points. If \(\ell(N)\)
+subset has fewer than \(0.94\sqrt N\) points. If \(\ell(N)\)
 denotes the size guaranteed in every \(N\)-point real set, then
-\(\limsup_{N\to\infty}\ell(N)/\sqrt N\le\sqrt{23/25}<0.95916631\).
-We refine the interval covering of Phal and Gemini into graphs.
-For an independent set of maximum size \(x\sqrt M\) in a terminal
-graph and \(t\sqrt M\) other vertices, a count of repeated differences
-and an exact two-tent certificate give \(x+(2/25)t\le1\) in the limit
-when \(x\ge23/25\). This inequality controls the surviving independence
-number at retention probability near \(23/25\). Two finite refinements
-give the explicit threshold. The new bounds have paper proofs with
-integer and rational certificates. Lean~4 verifies
-\(\ell(N)<(74/75)\sqrt N\) for \(N\ge2^{512}\) and the corresponding
-limiting upper bound \(74/75\).
+\(\limsup_{N\to\infty}\ell(N)/\sqrt N\le\sqrt{224901/256000}<0.93729373\).
+A seed of size \(M^{7/16}\) defines a difference graph whose
+independent sets contain the rest of a Sidon target, and membership
+queries in this graph give a subexponential outer cover for every
+fixed target density. Five further queries refine each container into
+a graph. Let \(x\sqrt M\) be the independence number of the
+terminal graph and \(t\sqrt M\) the number of its other vertices, and
+pass to subsequential limits of \(x\) and \(t\) as \(M\to\infty\). A
+transfer of weight between the two occurrences of a repeated distance
+and an exact grid certificate then give \(x+(31099/256000)t\le1\)
+for these limits when \(x\ge224901/256000\). The inequality is
+asymptotic: a single finite graph can violate it. This controls the surviving independence number
+at that retention probability. The new bounds have paper proofs with
+integer and rational certificates; no human has refereed them. Lean~4
+verifies \(\ell(N)<(24/25)\sqrt N\) for \(N\ge2^{1024}\) and
+\(\ell(N)<(74/75)\sqrt N\) for \(N\ge2^{512}\), with the limiting upper
+bound \(74/75\).
 \end{abstract}
 \maketitle
 
@@ -66,38 +72,73 @@ integer witnesses with \(\sid(A)<(1-2^{-1050004})\sqrt N\) for every
 \(N\ge2^{29400300}\) \cite[Theorem~1.1 and Corollary~1.2]{PG}.
 
 \begin{maintheorem}\label{thm:main}
-For every integer \(N\ge2^{342}\) there is a set
+For every integer \(N\ge2^{448}\) there is a set
 \(A\subseteq\{1,\ldots,2N\}\) of size \(N\) with
 \[
-              \sid(A)<\frac{24}{25}\sqrt N .
+              \sid(A)<0.94\sqrt N .
 \]
-In particular \(\ell(N)<(24/25)\sqrt N\) throughout this range.
+In particular \(\ell(N)<0.94\sqrt N\) throughout this range.
 Moreover,
 \[
        \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}
-          \le\sqrt{\frac{23}{25}}<0.95916631 .
+          \le\sqrt{\frac{224901}{256000}}<0.93729373 .
 \]
 \end{maintheorem}
+
+The same proof gives the following rows. Each is proved in
+\S\ref{sec:slope-finite} with the indicated parameters \(b_0\) and
+\(\gamma\).
+
+\begin{corollary}\label{cor:rows}
+For each row and every integer \(N\ge2^{2b_0}\) there is an
+\(N\)-point set \(A\subseteq\{1,\ldots,2N\}\) with \(\sid(A)<c\sqrt N\).
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(c\)&Range&\(b_0\)&\(\gamma\)\\
+\midrule
+\(0.95\)&\(N\ge2^{384}\)&\(192\)&\(0.011\)\\
+\(0.94\)&\(N\ge2^{448}\)&\(224\)&\(0.0025\)\\
+\(0.938\)&\(N\ge2^{512}\)&\(256\)&\(0.00065\)\\
+\(0.9373\)&\(N\ge2^{768}\)&\(384\)&\(0.0000058\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+Version~7 of this paper proved \(\ell(N)<(24/25)\sqrt N\) for
+\(N\ge2^{342}\) and the limiting coefficient \(\sqrt{23/25}<0.95916631\).
+Appendix~\ref{sec:sharper} keeps that argument as
+Proposition~\ref{prop:v7}. The \(24/25\) bound for \(N\ge2^{1024}\)
+is Lean-checked (\S\ref{sec:formal}).
 
 Phal and Gemini cover large Sidon sets by one-point extensions of
 small seeds and delete points independently
 \cite[Lemmas~3.1--3.2, Proposition~3.3 and Lemma~4.4]{PG}.
-Here the outer cover contains every Sidon subset of \([M]\) of size
-at least \((23/25)\sqrt M\). Its logarithmic size is \(o(\sqrt M)\).
-Membership queries refine each container to a short record and a
-graph in which the unrecorded points of the target are independent.
+Here the outer cover uses a seed of size \(m^{7/8}\) only to build a
+difference graph. The rest of the target is independent in it, and
+greedy membership queries, followed by the five queries of
+\S\ref{sec:refinement}, give a cover of logarithmic size \(o(\sqrt M)\)
+for every fixed target density (Theorem~\ref{thm:outer}).
+The five queries refine each container to a short record and a
+graph in which the unrecorded points of the target are independent
+(Lemma~\ref{lem:refine-any}).
 The deletion estimate depends on the size of a largest independent
 set and the number of vertices outside it. We bound the
 latter by comparing distances to that set with its internal
 differences. After discarding the incidences counted in
 Lemma~\ref{lem:sharp-pack}, the remaining distances avoid the internal
-differences and each occurs at most twice. Two tent functions give the resulting
-width bound uniformly up to both ends of the interval
-(\S\ref{sec:sharper}). Combining it with the graph mean yields the
-limiting coefficient. The finite proof in \S\ref{sec:sharp-finite}
-controls both the records and the tail probability at the same
-retention \(23/25\). Appendix~\ref{app:previous} collects the earlier
-deletion bounds. Section~\ref{sec:formal} gives the Lean statements.
+differences and each occurs at most twice, between partners determined
+by a listed isometry. Weight is transferred between the two endpoints
+of such a pair according to their positions (\S\ref{sec:endpoint}),
+and a grid certificate covers every isometry. The resulting slope
+\(s=256000/31099\) of Theorem~\ref{thm:slope} yields the limiting
+coefficient. Proposition~\ref{prop:slope-floor} shows that no argument
+of this form gives a slope below \((3+\sqrt5)/2\). The finite proof in
+\S\ref{sec:slope-finite} controls both the records and the tail
+probability. Appendices~\ref{sec:sharper} and~\ref{app:previous} collect
+the earlier deletion bounds. Section~\ref{sec:formal} gives the Lean
+statements.
 
 On the lower side, Bailleul and Riblet proved
 \(\liminf_N\ell(N)/\sqrt N\ge1/(3\sqrt3)\) \cite[Theorem~2.1]{BR}.
@@ -377,7 +418,7 @@ that \(N\) is a mode. In particular
                       \Prob\{|\Omega|=N\}\ge 1/(M+1).
 \end{equation}
 
-\input{sharper}
+\input{slope}
 
 \section{Lower bounds and the remaining range}\label{sec:lower}
 
@@ -448,40 +489,71 @@ the largest \(k\le N\) for which every \(N\)-point real set contains
 a Sidon subset of size exactly \(k\). This agrees with the minimum
 in \S1 because every subset of a Sidon set is Sidon.
 At erdos commit
-\href{https://github.com/earakely-scale/erdos/tree/851f984ebce031e4e7000bf1fd4f642e26c7846c}{\texttt{851f984}},
+\href{https://github.com/earakely-scale/erdos/tree/b5983e74d47232c8904c02eeb6c66d148776c2e3}{\texttt{b5983e7}},
 \verb|import ErdosSwarm| gives the unconditional bound
 \(\ell(N)<\gamma\sqrt N\) for every natural \(N\) in each indicated range.
+The statements and locations of the declarations in the earlier rows
+are unchanged from version~7 (commit \texttt{851f984}); the first row
+is new.
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
 \(\gamma\)&Range&Theorem in the namespace \path{ErdosSwarm}\\
 \midrule
-\(74/75\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L32}{\nolinkurl{Erdos530Gap75.visible_gap_75}}\\
-\(77/78\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap78/Main78.lean#L58}{\nolinkurl{Erdos530Gap78.visible_gap_78}}\\
-\(88/89\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap78/Main89.lean#L46}{\nolinkurl{Erdos530Gap78.visible_gap_89}}\\
-\(102/103\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap103/Main.lean#L32}{\nolinkurl{Erdos530Gap103.visible_gap_103}}\\
-\(427/428\)&\(N\ge2^{362}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap428/Main.lean#L30}{\nolinkurl{Erdos530Gap428.visible_gap_428}}\\
-\(1199/1200\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap/Main.lean#L24}{\nolinkurl{Erdos530Gap.visible_gap}}\\
+\(24/25\)&\(N\ge2^{1024}\)&\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap96/Main96.lean#L93}{\nolinkurl{Erdos530Gap96.visible_gap_96}}\\
+\(74/75\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap75/Main512.lean#L32}{\nolinkurl{Erdos530Gap75.visible_gap_75}}\\
+\(77/78\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap78/Main78.lean#L58}{\nolinkurl{Erdos530Gap78.visible_gap_78}}\\
+\(88/89\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap78/Main89.lean#L46}{\nolinkurl{Erdos530Gap78.visible_gap_89}}\\
+\(102/103\)&\(N\ge2^{720}\)&\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap103/Main.lean#L32}{\nolinkurl{Erdos530Gap103.visible_gap_103}}\\
+\(427/428\)&\(N\ge2^{362}\)&\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap428/Main.lean#L30}{\nolinkurl{Erdos530Gap428.visible_gap_428}}\\
+\(1199/1200\)&\(N\ge2^{512}\)&\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap/Main.lean#L24}{\nolinkurl{Erdos530Gap.visible_gap}}\\
 \bottomrule
 \end{tabular}
 \end{center}
 Each declaration depends only on \path{propext},
 \path{Classical.choice} and \path{Quot.sound}.
 
+The \(24/25\) proof formalizes the single-refinement argument at
+deficit \(2/25\) of Appendix~\ref{sec:sharper} at \(m\ge2^{512}\)
+\cite[\S5]{Sharper}. Its width bound
+\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap96/Main96.lean#L61}{\nolinkurl{graph_width_96}}
+combines the distance packing of Lemma~\ref{lem:sharp-pack}(a) with the
+two-tent certificate of Lemma~\ref{lem:two-tent}, which the kernel
+replays from a box certificate. The outer cover is the fixed \(2/25\)
+row \href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap96/Cover.lean#L21}{\nolinkurl{cover96}}, and
+\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap96/PairTail.lean#L187}{\nolinkurl{pair_tail_96}}
+bounds the union over refined pairs. Three steps differ from the paper
+version: the refinement level is the fixed \(2^{46}\), the concentration
+step is the tilted exponential tail used for \(77/78\) rather than a
+bounded-differences estimate, and the host has
+\(M=\lfloor N/(1-\delta-\eta)\rfloor\) with deletion probability
+\(\delta=163/2000\) rather than the exact-size mode \eqref{eq:mode}.
+
 The \(74/75\) proof starts from
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main512.lean#L25}{\nolinkurl{cover75At512}},
+\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap75/Main512.lean#L25}{\nolinkurl{cover75At512}},
 the fixed-level cover in \S\ref{sec:finite-coupled}.
 It applies the graph moment of Lemma~\ref{lem:moment} to each refined
 pair. The numerical estimate
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Parameters512.lean#L146}{\nolinkurl{pair_tail_75_512}}
+\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap75/Parameters512.lean#L146}{\nolinkurl{pair_tail_75_512}}
 allows a union bound over these pairs. Taking the limsup gives
 \[
                 \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}\le\frac{74}{75}.
 \]
 The proof of
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Limsup.lean#L34}{\nolinkurl{Erdos530Limsup.limsup_ell_div_sqrt_le_74_75}}
+\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Limsup.lean#L34}{\nolinkurl{Erdos530Limsup.limsup_ell_div_sqrt_le_74_75}}
 uses the earlier \(74/75\) bound for \(N\ge2^{720}\),
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap75/Main75.lean#L31}{\nolinkurl{visible_gap_75_720}}.
+\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap75/Main75.lean#L31}{\nolinkurl{visible_gap_75_720}}.
+The general step
+\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Limsup.lean#L18}{\nolinkurl{Erdos530Limsup.limsup_ell_div_sqrt_le_of_gap}}
+turns any row of the table into a limsup bound. The library exports
+two such bounds:
+\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Limsup.lean#L29}{\nolinkurl{Erdos530Limsup.limsup_ell_div_sqrt_le}}
+gives \(77/78\) and
+\nolinkurl{limsup_ell_div_sqrt_le_74_75} gives \(74/75\), the sharpest
+exported limiting bound. The limiting bound \(24/25\) has no exported
+Lean statement, although it follows in one line by applying
+\nolinkurl{limsup_ell_div_sqrt_le_of_gap} to
+\nolinkurl{visible_gap_96}.
 
 For \(77/78\), Lean formalizes the \(K=7\) cover of Theorem~\ref{thm:seven}
 at \(R=32\) and checks its grid test in the kernel from a box-witness
@@ -495,17 +567,21 @@ formalizes the \(R=32\) case of the unsigned-distance cover in
 Theorem~\ref{thm:unsigned} and the \(2^{720}\) deletion argument in
 Appendix~\ref{app:older103}. The library also formalizes the sharp
 interval estimate \eqref{eq:sharp-interval} as
-\href{https://github.com/earakely-scale/erdos/blob/851f984ebce031e4e7000bf1fd4f642e26c7846c/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59}{\nolinkurl{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}}.
-The first table entry also implies \(\ell(N)<(77/78)\sqrt N\) for
-\(N\ge2^{512}\). The two bounds in Theorem~\ref{thm:main} have paper
-proofs. Appendix~\ref{app:checks} gives the integer checks for the
-two-tent inequality and the rational checks for the finite threshold.
-The six Lean declarations above have the indicated earlier coefficients.
+\href{https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap/IntervalSharp.lean#L59}{\nolinkurl{ErdosSwarm.Erdos530Gap.card_div_sqrt_le_of_additiveQuadruples_le}}.
+The second table entry also implies \(\ell(N)<(77/78)\sqrt N\) for
+\(N\ge2^{512}\). The bounds in Theorem~\ref{thm:main},
+Corollary~\ref{cor:rows} and Proposition~\ref{prop:v7} have paper
+proofs and are not formalized. Appendix~\ref{app:checks} gives the
+integer and rational checks for the grid certificate, the slope and
+the finite thresholds. The seven Lean declarations above have the
+indicated earlier coefficients.
 
 \appendix
+\input{sharper}
+
 \section{Earlier finite and limiting estimates}\label{app:previous}
 
-The preceding versions used a target of \(31\sqrt M/32\). We give
+Versions 1--6 used a target of \(31\sqrt M/32\). We give
 their statements here to identify the inputs to the Lean results and
 to record the smaller thresholds available for some coefficients.
 
@@ -576,7 +652,7 @@ and the heavy-map threshold is \(2^{434}\). The error in
 mean gap above \(0.00013\). For deviation \(z=10^{-4}\) the
 normalized log count, including exact size, is below
 \(6\cdot10^{-9}<z^2/(8(1-q))\). The two refinements in
-\S\ref{sec:sharp-finite} prove the shorter threshold in Theorem~\ref{thm:main}.
+\S\ref{sec:sharp-finite} prove the shorter threshold in Proposition~\ref{prop:v7}.
 
 \paragraph{When deletion improves the graph mean strictly.}
 There is also a correction to Lemma~\ref{lem:moment} at fixed graph
@@ -2926,7 +3002,25 @@ The numerical optimizers propose vectors. Acceptance of a vector uses
 the integer or rational inequality specified in the proof.
 
 \begin{enumerate}
-\item The first two commands check the \(R=25/2\) signed-window
+\item The first command generates the integer charges of
+Lemma~\ref{lem:endpoint-grid} and checks every reflected arm pair and
+extensible cut. The second checks the outer row \eqref{eq:outer-row},
+the slope, the finite rows of \S\ref{sec:slope-finite} including
+\eqref{eq:slope-count}, and the family of
+Proposition~\ref{prop:slope-floor}. The third is an independent
+replay of the certificate and of the rational checks
+\cite[\path{VERIFY.md}]{Slope}.
+\begin{verbatim}
+OPENBLAS_NUM_THREADS=1 python3 -B upper-slope/grid.py
+python3 -B upper-slope/check.py
+OPENBLAS_NUM_THREADS=1 python3 -B upper-slope/verify_slope.py
+\end{verbatim}
+\path{paper/check.py} recomputes \(s\), \(q\), the bracket for
+\(\sqrt q\), the kernel peak \(W(0)=9410/93\) and the count of
+426,981 reflected arm pairs, and runs the finite check of each row of
+Corollary~\ref{cor:rows} from \path{upper-slope/check.py}.
+
+\item The next two commands check the \(R=25/2\) signed-window
 row of Appendix~\ref{app:signedrows} by rectangle bounds and
 independently by exact integration. The last two generate separate
 integer charges for Lemma~\ref{lem:two-tent}. Each checks every
@@ -3168,6 +3262,15 @@ preprint (2026).
 of \(N\)-element sets}, preprint and Lean formalization (2026).
 \href{https://github.com/shubhamphal/erdos-530/tree/42a01f6}{Proof repository},
 \href{https://github.com/google-deepmind/formal-conjectures/pull/8984}{Formal Conjectures PR \#8984}.
+
+\bibitem{Slope} erdos swarm (OpenAgentSwarm),
+\emph{Endpoint weights and outer containers for Erd\H{o}s \#530}
+(2026). \href{https://github.com/earakely-scale/erdos/tree/48d80d83ad5aec56843c8c5126fcc431a7fa0866/experiments/erdos530/upper-slope}{Proof, integer certificate and independent verification}
+(\path{experiments/erdos530/upper-slope/NOTES.md}, \path{VERIFY.md}).
+
+\bibitem{singer} J. Singer, \emph{A theorem in finite projective geometry
+and some applications to number theory}, Trans. Amer. Math. Soc.
+\textbf{43} (1938), 377--385.
 
 \bibitem{Yang} T. Yang, \emph{Hypergraph containers with deferred
 constraints}, preprint (29 November 2026).

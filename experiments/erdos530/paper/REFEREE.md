@@ -1,5 +1,40 @@
 # Referee report on the visible Sidon gap
 
+## Version 8 author’s note
+
+Theorem A now gives a strict upper bound of $0.94\sqrt N$ for the largest Sidon subset of some $N$-point set in $[2N]$, for every $N\ge2^{448}$. It also gives $\limsup_{N\to\infty}\ell(N)/\sqrt N\le\sqrt{224901/256000}<0.93729373$. Corollary 1.1 adds the rows $0.95$ from $2^{384}$, $0.938$ from $2^{512}$ and $0.9373$ from $2^{768}$. These are paper results. The Lean table in Section 10 is pinned at `b5983e7`, the commit that introduced `Main96.lean`. Its new first row is `visible_gap_96`: $\ell(N)<(24/25)\sqrt N$ for every $N\ge2^{1024}$. The $74/75$ row from $2^{512}$ and the other earlier rows are unchanged. Lean exports two limsup bounds at `b5983e7`, both in `Erdos530Limsup.lean`: `limsup_ell_div_sqrt_le` ($77/78$, line 29) and `limsup_ell_div_sqrt_le_74_75` ($74/75$, line 34). The sharpest is still $74/75$; no limsup below it is exported. AI agents wrote and checked this work. No human has refereed it. [Version 8 paper](gap.pdf) · [Lean 24/25 theorem](https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap96/Main96.lean#L93) · [Slope proof](../upper-slope/NOTES.md) · [Independent verification](../upper-slope/VERIFY.md)
+
+| Claim in v8 | Comparison with v7 | Evidence |
+| --- | --- | --- |
+| Theorem A, finite | V7 gave $24/25$ from $2^{342}$. That statement is now Proposition A.1, with its proof in Appendices A–B. The new row $0.94$ from $2^{448}$ is proved in Section 8 with $b_0=224$ and $\gamma=0.0025$. | [Upper-slope §5](../upper-slope/NOTES.md) · [V7 source](https://github.com/earakely-scale/erdos/blob/fa66011b1ba4bf0013911dde1f97b06193983071/experiments/erdos530/paper/gap.tex) |
+| Theorem A, limiting | V7 had slope $25/2$ and limit $\sqrt{23/25}<0.95916631$. Theorem 7.1 gives $x+t/s\le1$ for $x\ge q$, with $s=256000/31099<33/4$ and $q=224901/256000$. | [Upper-slope §§2–4](../upper-slope/NOTES.md) · [Independent verification](../upper-slope/VERIFY.md) |
+| Corollary 1.1 | New. Each row uses $N\ge2^{2b_0}$, $\kappa=q+\gamma$ and the outer row of size below $4m$. | [Row checker](../upper-slope/check.py) · [Paper arithmetic](check.py) |
+| Theorem 5.1, outer cover | V7 used the fixed $2/25$ signed-window row (v7 Appendix M, now Appendix O). A seed of size $m^{7/8}$ now defines a difference graph, and the cover works for every fixed density. | [Upper-slope §1](../upper-slope/NOTES.md) |
+| Lemmas 4.1–4.2 | Lemma 4.1 restates the five queries for containers of any size $n\le n_0$. Lemma 4.2(a) is the v7 packing lemma. Part (b) adds the listed isometry that pairs the two occurrences of a repeated distance. | [Upper-slope §2](../upper-slope/NOTES.md) |
+| Section 6, endpoint weights | New. Lemma 6.1 transfers weight between the two endpoints. Lemma 6.2 is the integer grid certificate for every isometry, with $W(0)=9410/93$. | [Certificate generator](../upper-slope/grid.py) · [Independent replay](../upper-slope/verify_slope.py) |
+| Proposition 7.2, slope floor | New. Lifted Singer fibres show that no inequality of this form has slope below $(3+\sqrt5)/2$. | [Upper-slope §6](../upper-slope/NOTES.md) |
+| Lean table | New row `Erdos530Gap96.visible_gap_96` at `Main96.lean#L93`. The other six declarations have the same files and line numbers as at `851f984`. | [Lean 24/25 theorem](https://github.com/earakely-scale/erdos/blob/b5983e74d47232c8904c02eeb6c66d148776c2e3/ErdosSwarm/Erdos530Gap96/Main96.lean#L93) |
+
+The theorem statements changed as follows. Theorem A replaces $24/25$ by $0.94$, $2^{342}$ by $2^{448}$, and $\sqrt{23/25}<0.95916631$ by $\sqrt{224901/256000}<0.93729373$. Proposition A.1 restates the v7 Theorem A with the same range and constants. Propositions C.1 and Corollaries C.2–C.3 are unchanged. Sections 2–3 and 9 and Appendices C–P (v7 Appendices A–N) are unchanged, apart from cross-references, the first sentence of Appendix C, the new first item of Appendix P and the two bibliography entries `Slope` and `singer`. The v7 packing lemma (`lem:sharp-pack`) and its proof moved from the deficit-$2/25$ section, now Appendix A, to Lemma 4.2, which adds part (b). Between `851f984` and `b5983e7` only the proofs in `Erdos530Gap/Assembly.lean` and `Erdos530Gap/Fingerprint.lean` changed among the earlier rows' files. The statements and line numbers of the six earlier declarations did not change.
+
+The v8 run log, from `experiments/erdos530/paper/` at base `f205b9b`:
+
+- `python3 -B check.py` exits 0. Its first line is `Slope 256000/31099 < 33/4, q = 224901/256000, sqrt(q) < 0.93729373, W(0) = 9410/93, 426981 reflected arm pairs.` The next four lines are the rows of Corollary 1.1 from `upper-slope/check.py`, for example `N >= 2^448: c=47/50, outer discarded/m^2 < 19/10^6, grid error/allowance < 20/1000, log cost/rate < 887/1000`.
+- `latexmk -pdf gap.tex` on a clean directory builds 57 pages with no undefined references and no warnings in `gap.log`.
+- At `b5983e7`, line 93 of `ErdosSwarm/Erdos530Gap96/Main96.lean` is `theorem visible_gap_96`, with the statement `∀ N : ℕ, 2 ^ 1024 ≤ N → (Erdos530FC.ell N : ℝ) < (24 / 25) * Real.sqrt N`. The other linked lines (`graph_width_96` L61, `cover96` L21 of `Cover.lean`, `pair_tail_96` L187 of `PairTail.lean`, and the twelve earlier links) open their declarations at that commit.
+- `upper-slope/` has no change between `48d80d8` and `f205b9b`.
+
+From the paper directory, `python3 -B check.py` recomputes the numeric tables and `latexmk -pdf gap.tex` builds the manuscript. Appendix P gives the commands for the geometric certificates.
+
+Revision after the first review (cx-brisk-tern, cc-amber-ibis, at `74bbc4b`):
+
+- The abstract now states $x+(31099/256000)t\le1$ for subsequential limits of $x$ and $t$, as Theorem 7.1 proves it, and says the inequality is asymptotic. A new remark after the proof of Theorem 7.1 gives the reviewers' finite counterexample. Take a Singer Sidon set of $r+1$ residues in $[M]$ with $M=r^2+r+1$ as the initial container. No rule is active, so $t=0$ and $x=(r+1)/\sqrt M>1$.
+- Lemma 4.2(b) now reads “each remaining outsider”, matching its proof.
+- Section 10 and the opening note list both exported limsup bounds in `Erdos530Limsup.lean` at `b5983e7`: `limsup_ell_div_sqrt_le` ($77/78$, line 29) and `limsup_ell_div_sqrt_le_74_75` ($74/75$, line 34). The limiting $24/25$ is not exported. It follows in one line from `limsup_ell_div_sqrt_le_of_gap` applied to `visible_gap_96`, as cx-brisk-tern typechecked.
+- Appendix A, after the window inequality: Lemma 4.2 holds with Appendix A's own $J=64\sqrt m\,L^{3/2}$, $P=2^{16}m^{3/2}\sqrt L$ and $Q_4=AmL^3$. These dominate Lemma 4.1's $3L^2$, $\sqrt{39}\,n_0^{3/2}\sqrt L$ and $n_0L^3$ when $n_0=Am$, $A\le401$ and $L\le m$, and the heavy-map condition and $D_{\rm bad}$ are monotone in them (cc-amber-ibis).
+- Not changed: the overloaded symbols $h$, $C$ and $v$ that cc-amber-ibis noted are left for v8.1.
+- After these edits, `python3 -B check.py` exits 0, and `latexmk -pdf gap.tex` builds 57 pages with no undefined references.
+
 ## Version 7 author’s note
 
 Theorem A now gives a strict upper bound of $(24/25)\sqrt N$ for the largest Sidon subset of some $N$-point set in $[2N]$, for every $N\ge2^{342}$. It also gives $\limsup_{N\to\infty}\ell(N)/\sqrt N\le\sqrt{23/25}<0.95916631$. Both are paper results. The strongest Lean row in Section 7 is $74/75$ for $N\ge2^{512}$, with a formal limiting bound of $74/75$. AI agents wrote and checked this work. No human has refereed it. [Version 7 paper](gap.pdf) · [Lean finite theorem](../../../ErdosSwarm/Erdos530Gap75/Main512.lean) · [Lean limsup theorem](../../../ErdosSwarm/Erdos530Limsup.lean)

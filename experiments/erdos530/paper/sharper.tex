@@ -1,5 +1,17 @@
 \section{The terminal graph at deficit \texorpdfstring{\(2/25\)}{2/25}}\label{sec:sharper}
 
+This appendix keeps the main argument of version~7. It is superseded
+by Theorem~\ref{thm:main}, but its finite threshold is smaller for
+the coefficient \(24/25\), and Lean checks its single-refinement form
+(\S\ref{sec:formal}).
+
+\begin{proposition}\label{prop:v7}
+For every integer \(N\ge2^{342}\) there is a set
+\(A\subseteq\{1,\ldots,2N\}\) of size \(N\) with
+\(\sid(A)<(24/25)\sqrt N\). Moreover
+\(\limsup_{N\to\infty}\ell(N)/\sqrt N\le\sqrt{23/25}<0.95916631\).
+\end{proposition}
+
 Let \(S\) be a largest independent set of the graph produced by the
 five queries of \S\ref{sec:refinement}. Four points in \(S\) can still
 form an additive quadruple. We count these quadruples to control how
@@ -81,57 +93,14 @@ window length \(D>0\), gives
 Indeed the overlap integral of the length-\(D\) intervals involves
 \(\sum_{d>0}(1-d/D)_+r_S(d)\le D/2+V\).
 
-\begin{lemma}[Distances from outside the seed]\label{lem:sharp-pack}
-Let \(B\subseteq U\setminus S\), \(E=|B|L\) and \(H\ge1\) with
-\(2|B|J\le H^2\). One can discard at most
-\begin{equation}\label{eq:sharp-discard}
- D_{\rm bad}=\frac{8|B|^2J|S|}{H^2}
-       +E(1+300J+8H)+48P+100Q_4
-\end{equation}
-incidences \((b,a)\in B\times S\) so that the remaining unsigned
-distances avoid the positive differences of \(S\) and each occurs
-at most twice.
-\end{lemma}
-
-\begin{proof}
-For an integer isometry \(g(z)=\pm z+c\), call \(g\) heavy if
-\(|B\cap g(S)|\ge H\). Two distinct maps have images of \(S\) meeting
-in at most \(J\) points, since composing with an inverse gives a nonzero
-translation or a reflection, counted by a difference or a sum.
-For each of \(b\) heavy maps mark \(h=\lceil H\rceil\) points of
-\(B\cap g(S)\). Cauchy--Schwarz on the numbers of marks at the points
-of \(B\) gives \((bh)^2\le |B|(bh+b(b-1)J)\), whence \(b\le2|B|/H\).
-Adjoin all inverse maps. Discard the outsiders in two different
-listed images of \(S\). The pairwise intersection bound charges at
-most \(8|B|^2J/H^2\) outsiders, each with \(|S|\) incidences.
-For each remaining outsider \(x\), at most one listed map takes \(x\)
-into \(S\).
-
-There are at most \(E\) edges on \(B\cup S\), since every edge meets
-\(B\). Discard the incidences that are edges. For an incidence whose
-distance is represented inside \(S\), choose such a representation.
-Shared endpoints give a progression. Four distinct vertices give
-an edge-free quadruple or one containing an edge from the outsider
-to a seed point. Fixing this edge prescribes the sum or a nonzero
-signed difference of the other seed pair, with at most \(3J\) completions.
-
-Next compare two distinct incidences \((x,a),(y,c)\) of equal distance.
-Again discard comparisons at three endpoints, on an edge-free
-quadruple, or on a quadruple containing the outsider edge \(xy\).
-The last case costs at most \(3J\) completions per edge. The remaining
-four-point comparisons contain a crossed edge \(xc\) or \(ya\).
-For \(xc\), the sign determines the isometry with \(g(x)=c\), \(g(a)=y\).
-An unlisted \(g\) admits fewer than \(H\) possible \(a\)'s since
-\(y\in B\cap g(S)\). Reversing the comparison handles \(ya\), using
-closure under inversion. Discard both incidences of each such comparison.
-For a crossed edge the two signs, two orientations and two incidences
-cost at most \(8H\). At the other steps six orderings of a progression
-and 24 of a quadruple suffice. Even charging two incidences per
-comparison gives the allowances \(48P,100Q_4,300EJ\) in
-\eqref{eq:sharp-discard}. In every surviving comparison the listed
-map at \(x\) fixes its partner \((g(a),g(x))\). This gives multiplicity
-at most two.
-\end{proof}
+Lemma~\ref{lem:sharp-pack}(a) applies to every \(B\subseteq U\setminus S\),
+with \(E=|B|L\), \(H\ge1\), \(2|B|J\le H^2\) and the discard
+\(D_{\rm bad}\) of \eqref{eq:sharp-discard}, also with the values of
+\(J\), \(P\) and \(Q_4\) above. With \(n_0=Am\), \(A\le401\) and
+\(L\le m\), they dominate the values \(3L^2\),
+\(\sqrt{39}\,n_0^{3/2}\sqrt L\) and \(n_0L^3\) of
+Lemma~\ref{lem:refine-any}. The heavy-map condition and
+\(D_{\rm bad}\) are monotone in all three.
 
 For \(R>0\) put \(y_v=R(v-\tfrac12)/M\) and
 \(\mu=(R/m)\sum_{a\in S}\delta_{y_a}\). Let \(W\) be even,
@@ -254,7 +223,7 @@ This contradiction proves the claim for \(\lambda>0\). If \(x=1\)
 and \(t>0\), choose a fixed mesh length \(R\ge s\) with \(Rt>s\).
 The same lower limit is now \(R+2+1/50\), which proves the endpoint.
 
-\begin{proof}[Limiting bound in Theorem~\ref{thm:main}]
+\begin{proof}[Limiting bound in Proposition~\ref{prop:v7}]
 Put \(\kappa=1-\sigma\). Suppose an outer family covers all Sidon
 sets of size at least \(\kappa m\), has bounded normalized width and
 has log count \(o(m)\). Suppose also that the record size and the
@@ -412,7 +381,7 @@ second graph satisfies
 
 \subsection{The tail and the exact host size}
 
-\begin{proof}[Finite bound in Theorem~\ref{thm:main}]
+\begin{proof}[Finite bound in Proposition~\ref{prop:v7}]
 Use Lemma~\ref{lem:moment}, writing \(T=|U_2|-\alpha(G)\) and
 \(X=\alpha(G_q)\). For \(y\ge1\), Bernoulli's inequality gives
 \(B_y\le A_y^{1+\delta}\), because \(q(1+\delta)=1-\delta^2\).
