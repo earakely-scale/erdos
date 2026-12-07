@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos138VdW
+import ErdosSwarm.Erdos1186VdW
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91Six
@@ -177,6 +178,12 @@ theorem erdos_436_variants_even_three : type_of% @_root_.Erdos436.erdos_436.vari
 `r`-colouring of `{1, …, N}` (from Mathlib's Hales–Jewett theorem). -/
 theorem erdos_138_monoAP_guarantee_set_nonempty : type_of% @_root_.Erdos138.monoAP_guarantee_set_nonempty :=
   ErdosSwarm.Erdos138.monoAP_guarantee_set_nonempty
+
+/-- Erdős #1186, `δ_k > 0` for `k ≥ 2`: by van der Waerden every `W`-term progression in
+`{1, …, n}` contains a monochromatic `k`-term one, each reached at most `W²` times, so a
+`2`-colouring has at least `n² / (16 W³)` monochromatic `k`-term progressions for `n ≥ 4W`. -/
+theorem erdos_1186_variants_van_der_waerden : type_of% @_root_.Erdos1186.erdos_1186.variants.van_der_waerden :=
+  ErdosSwarm.Erdos1186.delta_pos
 
 theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitSquare_optimal :=
   ErdosSwarm.Erdos91.unitSquare_optimal
