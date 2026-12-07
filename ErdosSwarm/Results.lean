@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
+import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
@@ -384,6 +385,18 @@ theorem erdos_939_variants_infinite_of_six_le : type_of% @Erdos939.erdos_939.var
 /-- Powerful-sum witnesses cannot be finite at every exponent at least four. -/
 theorem erdos_939_variants_finite : type_of% @Erdos939.erdos_939.variants.finite :=
   fun h => ErdosSwarm.Erdos939.infinite_of_six_le 6 le_rfl (h 6 (by decide))
+
+/-- Infinitely many coprime triples of `3`-full numbers `a + b = c` (Nitaj 1995). -/
+theorem erdos_939_variants_triples : type_of% @_root_.Erdos939.erdos_939.variants.triples :=
+  ErdosSwarm.Erdos939.triples
+
+/-- Cambie's `r = 7` case: a witness exists, since there are infinitely many. -/
+theorem erdos_939_variants_seven : type_of% @_root_.Erdos939.erdos_939.variants.seven :=
+  (ErdosSwarm.Erdos939.infinite_of_six_le 7 (by norm_num)).nonempty
+
+/-- Cambie's `r = 8` case: a witness exists, since there are infinitely many. -/
+theorem erdos_939_variants_eight : type_of% @_root_.Erdos939.erdos_939.variants.eight :=
+  (ErdosSwarm.Erdos939.infinite_of_six_le 8 (by norm_num)).nonempty
 
 theorem erdos_588_variants_trivial_upper : type_of% @Erdos588.erdos_588.variants.trivial_upper := by
   intro k n hk
