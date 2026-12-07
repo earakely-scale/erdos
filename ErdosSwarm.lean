@@ -230,6 +230,7 @@ import ErdosSwarm.Erdos530Gap75.Main512
 import ErdosSwarm.Erdos530Gap96.PairTail
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Host
+import ErdosSwarm.Erdos530Gap96.InitialNumbers
 import ErdosSwarm.Erdos530Gap96.Refined
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize

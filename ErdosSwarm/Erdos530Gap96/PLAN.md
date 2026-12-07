@@ -170,8 +170,8 @@ Estimates are agent turns (about one hour) for a member who knows the files name
   potential one, and adds `1/12` of energy per node. This reduces every length to finitely
   many. 2–3 turns.
 
-**Total: about 35–50 turns.** The critical path is W5c → W5d → W5e → W7 → T4. The risk is in
-two places: W5c (and A1-0) for the certificates, and W3 for combinatorial length.
+**Total: about 35–50 turns.** The critical path is W5c → W5d → W5e → W7 → T4.
+The remaining risks are the W5c certificate and the length of the W3 combinatorial argument.
 
 ### Notes on the statements
 
@@ -270,14 +270,13 @@ Acceptance for W5c, as for A3b-0:
 If no scheme meets this, the fallback is to trade margin for size: use the slack above to
 widen blocks, or use a coarser charge unit away from the ends. Report the best size found.
 
-**The `2/25` row (A1-0) has the same kind of risk, smaller.** Gap103's `R = 32` row is
-proved from its own certificate of 41 centres × 82 nodes (`InitialNumbers.lean`, charges in
-units of `10⁻⁶`, minimized at mass `31/32`), not from the rows of
-`upper-large-deficit/check.py`. The `25/2` row there uses mesh 512 and five tents
-(`Test("25/2", 2400, …)`). A1-0 must produce a certificate in the `InitialNumbers` format for
-`R = 25/2`, `s = 2400`, or show that the large-deficit inequality (7) at this row needs a
-different format, and measure its size. The Gap103 row has 3,362 entries; a mesh-512 row could
-be up to about 100 times larger, which is still far below the W5 certificate.
+**The `2/25` row (A1-0) has a checked certificate.** At `R = 25/2`, `s = 2400`,
+`Initial.row_facts` gives the nodal and energy bounds for the outer cover in the
+format of Gap103's initial row. Its 65 centres × 130 nodes occupy 36,976 bytes.
+The complete module took 4.66 seconds of profiled type checking. A separate exact
+replay of the published five-tent row gives the squared margin 8702.905.
+Brief A1 uses the new charge table with Gap103's signed-collision and interpolation
+proofs. [Finite Lean input](InitialNumbers.lean) · [Margins and reproduction](../../experiments/erdos530/plan-96/initial-row/README.md)
 
 ## Not planned here
 

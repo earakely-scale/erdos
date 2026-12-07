@@ -29,3 +29,7 @@ Each `.log` beside a script is its output from 2026-12-06/07.
 * **`localize_probe.py`** takes three long cases. It resets every charge farther than `W`
   nodes from the ends and the centre to `1/12` during the iteration, and tests both
   inequalities of (10).
+
+The A1-0 outer-cover certificate at deficit `2/25` checks all 65 translated centres.
+The accompanying exact replay recovers the published five-tent squared margin of
+8702.905. [Certificate, proof and reproduction commands](initial-row/README.md)
