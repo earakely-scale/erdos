@@ -131,6 +131,7 @@ import ErdosSwarm.Erdos670Sidon
 import ErdosSwarm.Erdos252Tail
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
+import ErdosSwarm.Erdos252LowPair
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos252Prefix
 import ErdosSwarm.Erdos252LowTails
