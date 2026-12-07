@@ -46,6 +46,7 @@ import ErdosSwarm.Erdos588Sylvester
 import ErdosSwarm.Erdos588Karteszi
 import ErdosSwarm.Erdos588GridDirections
 import ErdosSwarm.Erdos588NearQuadratic
+import ErdosSwarm.Erdos588Grunbaum
 import ErdosSwarm.Erdos69Irrationality
 import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
@@ -340,6 +341,17 @@ of `f_k` between consecutive sizes gives the asymptotic bound. -/
 theorem erdos_588_variants_solymosi_stojakovic : type_of% @_root_.Erdos588.erdos_588.variants.solymosi_stojakovic :=
   ErdosSwarm.Erdos588.solymosi_stojakovic_of_grid_bound fun _k hk m d _ _ =>
     ErdosSwarm.Erdos588.pow_two_mul_le_mul_numLinesWithPointsMax (by omega) m d
+
+/-- Grünbaum (1976): `f_k(n) ≫_k n ^ (1 + 1 / (k - 2))` for `k ≥ 4`. The Solymosi–Stojaković
+estimate `f_k(n) ≥ c n ^ (2 - C / √(log n))` eventually beats any exponent below `2`, and
+`1 + 1 / (k - 2) < 2`. -/
+theorem erdos_588_variants_grunbaum : type_of% @_root_.Erdos588.erdos_588.variants.grunbaum :=
+  ErdosSwarm.Erdos588.grunbaum_of_solymosi_stojakovic erdos_588_variants_solymosi_stojakovic
+
+/-- `f_k(n)` is not `O(n ^ (1 + 1 / (k - 2)))` for `k ≥ 4`, again from the Solymosi–Stojaković
+estimate. -/
+theorem erdos_588_variants_grunbaum_order : type_of% @_root_.Erdos588.erdos_588.variants.grunbaum_order :=
+  ErdosSwarm.Erdos588.grunbaum_order_of_solymosi_stojakovic erdos_588_variants_solymosi_stojakovic
 
 /-- Irrationality of the binary series of distinct prime-factor counts. -/
 theorem erdos_69_main : type_of% @Erdos69.erdos_69 :=
