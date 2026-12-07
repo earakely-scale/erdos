@@ -328,6 +328,7 @@ import ErdosSwarm.Erdos588Finite
 import ErdosSwarm.Erdos588Grid
 import ErdosSwarm.Erdos588Monotone
 import ErdosSwarm.Erdos588Karteszi
+import ErdosSwarm.Erdos588Paraboloid
 import ErdosSwarm.Erdos588Projection
 import ErdosSwarm.Erdos588Tangent
 import ErdosSwarm.Erdos588Uniform
