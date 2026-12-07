@@ -4,7 +4,7 @@
 
 This is the lower bound needed by the eight- and nine-point variants of Erdős #91. Erdős and Fishburn proved the sharp maximum of seven points for three distances and identified the regular heptagon and the regular hexagon with its center as the two extremizers. Their Theorem 1 appears on p. 116 of *Maximum planar sets that determine k distances*, Discrete Mathematics 160 (1996), 115–125. [Original paper](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Erdos2.pdf#page=2)
 
-The proof here gives a geometric reduction on paper and a computer-assisted exclusion with exact integer polynomial certificates. The accepted six-point lower bound uses a related planar Gram identity. The seven-point witnesses already have Lean proofs. The eight-point bound awaits Lean replay in task `t-325f931e52`. [Two-distance proof](../../../ErdosSwarm/Erdos91TwoDistances.lean) · [Seven-point witnesses](../../../ErdosSwarm/Erdos91Seven.lean)
+The proof here gives a geometric reduction on paper and a computer-assisted exclusion with exact integer polynomial certificates. The accepted six-point lower bound uses a related planar Gram identity. The seven-point witnesses already have Lean proofs. Lean verifies the eight-point bound in `ErdosSwarm.Erdos91.four_le_distinctDistances`. [Two-distance proof](../../../ErdosSwarm/Erdos91TwoDistances.lean) · [Seven-point witnesses](../../../ErdosSwarm/Erdos91Seven.lean) · [Eight-point proof](../../../ErdosSwarm/Erdos91Eight.lean) · [Certificate replay](../../../ErdosSwarm/Erdos91NoFiveProfiles.lean)
 
 ## Reduction to five profiles
 
