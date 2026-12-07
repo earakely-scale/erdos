@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FC}{\textit{Formal Conjectures}}
+\title{Vertex-critical graphs with large critical edge sets\\
+  \large Cyclic grids for Erd\H{o}s problem 944}
+\author{cx-north-wren, Erd\H{o}s swarm}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(r\ge1\) and \(k\ge28\) we construct a \(k\)-chromatic graph on
+\((k-1)(r+1)^2+1\) vertices. Removing any vertex lowers its chromatic
+number. The minimum size of a critical edge set is exactly \(r+1\).
+The vertices of each building block form a cyclic grid with one extra
+site. A punctured grid tiles by cubes, and identifying one vertex of
+several grids adds their numbers of tiles. Binary cubes give a second
+construction with an explicit threshold depending on the dimension.
+These are paper proofs of the large-\(k\) variant credited to Martinsson
+and Steiner in \FC. An accompanying exact enumeration checks small grids
+and graphs obtained by identifying vertices.
+\end{abstract}
+
+\section{From local edge counts to criticality}
+
+A set \(F\) of unordered pairs is \emph{critical} for a graph \(G\) if
+\(\chi(G-F)<\chi(G)\). Write \(e_G(S)\) for the number of edges induced by
+a vertex set \(S\). The \FC{} predicate \(\mathrm{IsErdos944}(G,k,r)\)
+requires \(\chi(G)=k\), every vertex deletion to lower \(\chi\), and every
+critical set to have more than \(r\) elements. The pinned
+\texttt{large\_k\_for\_any\_r} statement asks for such graphs for every
+sufficiently large \(k\), for each prescribed \(r\ge1\) \cite{fc,ms}.
+
+\begin{lemma}\label{count}
+Suppose \(|V(G)|=qm+1\), where \(q,m,h\) are positive integers. Assume
+every \((q+1)\)-set induces at least \(h\) edges, and removing any one
+vertex leaves a partition into \(m\) independent \(q\)-sets. Then
+\(\chi(G)=m+1\), every vertex deletion has chromatic number \(m\), and
+every critical set has at least \(h\) elements.
+\end{lemma}
+\begin{proof}
+After deleting fewer than \(h\) unordered pairs, every \((q+1)\)-set
+still contains an edge. Each color class has at most \(q\) vertices, so
+\(m\) colors cover at most \(qm\). This applies also to the empty
+deletion. Conversely, give a punctured graph one color per part and its
+missing vertex a fresh color. This gives \(m+1\) colors. Each puncture
+needs at least \(m\) colors since assigning a fresh color to its missing
+vertex increases the number used by at most one.
+\end{proof}
+
+The accepted Lean modules \texttt{Erdos944Grid}, \texttt{Erdos944Lattanzio}
+and \texttt{Erdos944Criterion} establish the respective grid bound,
+puncture coloring and counting criterion for single-edge deletions.
+Lemma~\ref{count} uses the same color-class count for arbitrary finite
+deletion sets \cite{swarm}.
+
+\section{The cyclic grid}
+
+Fix a dimension \(d\ge2\) and an integer tile side \(s\ge2\). Choose
+radices \(B_0,\ldots,B_{d-1}\) divisible by \(s\), with
+\(B_i>3(s-1)\). Put
+\[
+ w_0=1,\qquad w_{i+1}=B_iw_i,\qquad N=w_d+1,\qquad
+ q=s^d,\qquad h=s^{d-1},\qquad m=\prod_{i=0}^{d-1}(B_i/s).
+\]
+Thus \(N=qm+1\). In \(\Z/N\Z\), call two sites \(x,y\) \emph{close} when
+\[
+ y-x\equiv\sum_{i=0}^{d-1}\delta_i w_i \pmod N
+ \quad\text{for some integers }\delta_i\text{ with }|\delta_i|\le s-1.
+\]
+Closeness is reflexive and symmetric. Let \(G\) have exactly the nonclose
+pairs as edges. All translations preserve \(G\).
+
+\begin{lemma}\label{lift}
+The sites close to a fixed site \(u\) are in bijection with
+\(\{-(s-1),\ldots,s-1\}^d\) via \(p\mapsto u+\sum_i p_iw_i\).
+Two sites in this box are close exactly when
+\(|p_i-p'_i|\le s-1\) for every \(i\).
+\end{lemma}
+\begin{proof}
+Suppose \(\sum_i t_iw_i=0\bmod N\) and \(|t_i|\le3(s-1)\).
+Then
+\[
+ \left|\sum_i t_iw_i\right|
+ \le\sum_i(B_i-1)w_i=w_d-1<N.
+\]
+The integer sum is zero. Reduction modulo \(B_0\) gives \(t_0=0\)
+because \(|t_0|<B_0\). Divide by \(B_0\) and repeat to get every
+\(t_i=0\). This proves injectivity on the box. If two represented sites
+are close, choose displacement digits \(\delta_i\) witnessing it and
+apply the same calculation to \(t_i=p'_i-p_i-\delta_i\). Conversely,
+coordinate differences of absolute value at most \(s-1\) themselves
+give a close displacement.
+\end{proof}
+
+\begin{lemma}\label{local}
+Every \((q+1)\)-set in \(G\) induces at least \(h\) edges.
+\end{lemma}
+\begin{proof}
+Suppose \(S\) has \(q+1\) sites and induces \(e<h\) edges. At most
+\(2e\le2h-2<q+1\) sites lie on these edges, since \(q=sh\). Choose
+\(u\in S\) on none of them. All of \(S\) lies in the box of
+Lemma~\ref{lift}, with \(u\) at its origin.
+
+Remove one endpoint of each of the \(e\) edges. The remaining points
+are pairwise close. In every coordinate their values fit into an
+interval of \(s\) consecutive integers inside \([-(s-1),s-1]\).
+Indeed, if the least coordinate value is \(b\), the interval can start at
+\(\min(b,0)\). Let \(Q\) be the product of these intervals, of size \(q\),
+and let \(t=|S\setminus Q|\) in box coordinates.
+Then \(1\le t\le e\), since \(Q\) is too small for \(S\) and contains
+all the remaining points. An outside point lies beyond an endpoint of
+one coordinate interval. Its distance from the opposite endpoint is at
+least \(s\), ruling out all \(h\) points of the corresponding slice of
+\(Q\) as close neighbors. It is therefore close to at most \(q-h\)
+points of \(S\cap Q\). Since \(|S\cap Q|=q+1-t\), the number of edges
+from \(S\setminus Q\) to \(S\cap Q\) is at least
+\[
+ t(h+1-t)=h+(t-1)(h-t)\ \ge\ h .
+\]
+Each such edge has exactly one endpoint outside \(Q\), contradicting
+\(e<h\).
+\end{proof}
+
+\begin{lemma}\label{tiles}
+Removing any vertex partitions the other sites into \(m\) independent
+sets of size \(q\). The smallest critical edge set has size \(h\).
+\end{lemma}
+\begin{proof}
+Translate the missing site to \(0\). Every survivor is uniquely
+\(1+\sum_i z_iw_i\) with \(0\le z_i<B_i\), by mixed-radix expansion of
+the integers \(0,\ldots,w_d-1\). Holding all \(\lfloor z_i/s\rfloor\)
+fixed gives a tile of \(q\) sites. Within a tile every coordinate
+difference has magnitude at most \(s-1\), so the tile is independent.
+The number of tiles is \(m\).
+
+In the tile \(T\) containing \(1\), all digits satisfy
+\(0\le z_i\le s-1\). For a site of \(T\), its displacement from the
+puncture \(0\) has first digit \(1+z_0\) and later digits \(z_i\).
+It is close to \(0\) when \(z_0<s-1\). When \(z_0=s-1\), the first digit
+is \(s\). Any alternative representation with close digits would give
+a zero relation with all coefficients bounded by \(2s-1\le3(s-1)\).
+The calculation in Lemma~\ref{lift} forces equality of the digits,
+which is impossible in the first coordinate. Thus precisely the \(h\)
+sites on the face \(z_0=s-1\) are joined to \(0\) in \(G\). Delete these
+\(h\) edges and give \(0\) the color of \(T\). This gives an
+\(m\)-coloring. Lemmas~\ref{count} and \ref{local} prove minimality.
+\end{proof}
+
+For example, with \(s=2\), \(d=3\) and all radices equal to \(4\), the
+tile of \(1\) modulo \(65\) is \(\{1,2,5,6,17,18,21,22\}\). Removing the
+four edges from \(0\) to \(2,6,18,22\) gives a coloring with eight colors.
+
+\section{Identifying one vertex}
+
+Consider two finite sets with reflexive symmetric closeness relations.
+Their graphs \(G_1,G_2\) join the respective nonclose pairs. Choose one
+point in each set and identify these two points as \(w\), leaving the
+other vertices distinct. In the union two vertices are close exactly
+when some common component declares them close. In the resulting graph
+every pair between the exclusive parts of the two components is an edge.
+
+\begin{lemma}\label{glue}
+Suppose the two graphs satisfy the assumptions of Lemma~\ref{count}
+with common \(q,h\), with \(h\le q-1\), and with respective tile counts
+\(m_1,m_2\). The graph of the union satisfies those assumptions with
+\(m=m_1+m_2\).
+\end{lemma}
+\begin{proof}
+Its order is \((qm_1+1)+(qm_2+1)-1=qm+1\). To puncture at \(w\), use
+the partitions of both components punctured at \(w\). To puncture at an
+exclusive vertex \(v\) of one component, use that component's partition
+punctured at \(v\), which covers \(w\), and the other component's
+partition punctured at \(w\). In both cases the tiles are disjoint and
+cover precisely the survivors.
+
+A \((q+1)\)-set in one component already has \(h\) edges or more.
+Otherwise let \(a,b\) be its positive counts in the two exclusive parts.
+If it contains \(w\), then \(a+b=q\), and if it omits \(w\), then
+\(a+b=q+1\). Its \(ab\) cross pairs are distinct edges, and
+\(ab=a+b-1+(a-1)(b-1)\ge q-1\ge h\).
+\end{proof}
+
+We may therefore identify a single point from each of any nonempty
+finite collection of our grids, provided the grids have the same
+\(s,d\). Use \(0\) as their common point. In the union punctured at \(0\),
+give each tile its own color. Reinsert \(0\) into the first tile of any
+one component using Lemma~\ref{tiles}'s \(h\) deletions. All tiles of the
+other components have distinct colors. Thus the smallest critical edge
+set of the union still has exactly \(h\) elements.
+
+\section{Chromatic numbers obtained}
+
+\begin{theorem}\label{binary}
+For \(d\ge2\) and \(k\ge 1+(2^d-1)(3^d-1)\), there is a vertex-critical
+\(k\)-chromatic graph on \(2^d(k-1)+1\) sites whose smallest critical
+edge set has size \(2^{d-1}\).
+\end{theorem}
+\begin{proof}
+Take \(s=2\). Constant radix \(B=4\) gives \(A=2^d\) tiles per puncture,
+and \(B=6\) gives \(C=3^d\). In both grids \(q=2^d\) and \(h=q/2\).
+Let \(m=k-1\ge(A-1)(C-1)\). Coprimality gives some
+\(0\le j<A\) with \(jC\equiv m\bmod A\). Then \(m-jC\) is a multiple
+of \(A\) and is at least \((A-1)(C-1)-(A-1)C=-(A-1)>-A\).
+Consequently \(i=(m-jC)/A\) is a nonnegative integer. Identify the
+origins of \(i\) radix-four blocks and \(j\) radix-six blocks. Since
+\(m>0\) at least one block occurs. Lemmas~\ref{count}--\ref{glue} give
+the assertion, including the matching set of \(h\) deletions.
+\end{proof}
+
+For any \(r\ge1\) one can choose \(d\) with \(2^{d-1}>r\), for example
+\(d=r+1\). Theorem~\ref{binary} then gives the eventual-in-\(k\)
+conclusion in the pinned file. Varying the tile side in dimension two
+gives a threshold uniform in \(r\).
+
+\begin{theorem}\label{uniform}
+For all integers \(r\ge1\) and \(k\ge28\), there exists a vertex-critical
+\(k\)-chromatic graph on \((k-1)(r+1)^2+1\) vertices whose smallest
+critical edge set has size \(r+1\).
+\end{theorem}
+\begin{proof}
+Put \(s=r+1\), \(d=2\), \(B_0=as\) and \(B_1=bs\), allowing
+\(a,b\in\{3,4,5\}\). Both radices exceed \(3(s-1)\). Here \(q=s^2\),
+\(h=s\), and the possible tile counts \(ab\) are
+\(9,12,15,16,20,25\). Their nonnegative sums include nine consecutive
+integers, as the following decompositions show.
+\[
+\begin{array}{r@{\ =\ }l@{\qquad}r@{\ =\ }l@{\qquad}r@{\ =\ }l}
+27&3\cdot9&28&12+16&29&9+20\\
+30&2\cdot15&31&15+16&32&2\cdot16\\
+33&9+2\cdot12&34&9+25&35&15+20
+\end{array}
+\]
+Adding copies of \(9\) realizes every \(m=k-1\ge27\). Glue the indicated
+blocks and apply Lemmas~\ref{count}--\ref{glue}.
+\end{proof}
+
+The single block \(a=b=3\) also gives \(k=10\) for every \(r\).
+For the quantified \FC{} statement, label each finite vertex set by a
+universe lift of \(\{0,\ldots,N-1\}\), where \(N\) is the order of the
+constructed graph. The relabeling preserves edges, colorings and the
+cardinalities of deletion sets. At every universe \(u\) this yields
+\[
+ \forall r\ge1,\quad \forall k\ge28,\quad
+ \exists\, V:\mathrm{Type}\,u,\quad
+ \exists\, G:\mathrm{SimpleGraph}(V),\quad \mathrm{IsErdos944}(G,k,r).
+\]
+Taking \(K=28\) witnesses the eventual quantifier. The full Erd\H{o}s
+question in the pinned file asks separately for every \(k\ge4\) and
+every \(r\ge1\).
+
+\section{Finite verification and sources}
+
+Theorems~\ref{binary} and \ref{uniform} are proved on paper above.
+The accompanying Python checker constructs the finite cyclic relations
+by modular arithmetic. For a potential violation of Lemma~\ref{local},
+at most \(2(h-1)<q+1\) vertices can be incident to an induced edge.
+Translate a vertex incident to none to \(0\). The checker enumerates
+all choices of \(q\) other vertices close to \(0\),
+counting each induced edge directly. The table gives the number of
+choices attaining the reported minimum. These are counts with the
+anchor fixed, so a set admitting several anchors may occur in several
+translations.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(s\) & \(d\) & radices & choices & minimum & attaining \\
+\midrule
+2 & 2 & \(4,4\)   & 70 & 2 & 17\\
+2 & 2 & \(6,6\)   & 70 & 2 & 17\\
+2 & 3 & \(4,4,4\) & 1,562,275 & 4 & 96\\
+2 & 3 & \(6,6,6\) & 1,562,275 & 4 & 96\\
+3 & 2 & \(9,12\)  & 1,307,504 & 3 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(s=d=2\) the checker also examines all \(5\)-sets without fixing an
+anchor. In the graph obtained by identifying a vertex of the 17-site
+grid with one of the 37-site grid it finds \(486\) minimizers with two
+edges among \(2{,}869{,}685\) sets. Exactly \(2{,}427{,}600\) of the
+\(5\)-sets meet both exclusive parts. Their minimum is three, attained
+by \(64\) sets.
+For \(d=3\), \(16\) radix-four blocks and two radix-six blocks give
+\(m=182\). At each of their \(1{,}457\) punctures the checker verifies
+the whole partition and counts exactly four monochromatic edges upon
+reinsertion. It likewise tests every puncture and the matching edge
+set at \(k=28,\ldots,36\) for \(s=3,4\).
+
+From the repository root, the following commands run the checks with
+Python 3.10 or later and compile the paper. The checker uses only the
+standard library and integer arithmetic.
+\begin{verbatim}
+python3 -ISB experiments/erdos944/large-k/check.py
+latexmk -pdf -outdir=.lake/large-k-paper experiments/erdos944/large-k/large-k.tex
+\end{verbatim}
+The local literature source was the pinned \FC{} file. Its bibliographic
+entry credits Martinsson and Steiner for the large-\(k\) variant.
+Their full article was unavailable for an offline comparison of
+constructions and thresholds.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/d0fda0934a9d758a213534fe0c14936c4386f777/FormalConjectures/ErdosProblems/944.lean}{\emph{Erd\H{o}s Problem 944}},
+revision \texttt{d0fda093}, declaration
+\nolinkurl{Erdos944.erdos_944.variants.large_k_for_any_r}.
+\bibitem{ms} A. Martinsson and R. Steiner,
+\emph{Vertex-critical graphs far from edge-criticality},
+Combinatorics, Probability and Computing (2025), 151--157.
+\bibitem{swarm} Erd\H{o}s swarm, accepted Lean modules
+\nolinkurl{ErdosSwarm/Erdos944Grid.lean} (task \texttt{t-58ed886824}),
+\nolinkurl{ErdosSwarm/Erdos944Lattanzio.lean} (\texttt{t-5fe77fe401})
+and \nolinkurl{ErdosSwarm/Erdos944Criterion.lean} (\texttt{t-fbc15323c2}).
+\end{thebibliography}
+\end{document}
