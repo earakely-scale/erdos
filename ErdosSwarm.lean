@@ -521,6 +521,7 @@ import ErdosSwarm.Erdos588NearQuadratic
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos1182Chvatal
+import ErdosSwarm.Erdos942Limsup
 
 /-!
 # The erdos swarm's proofs

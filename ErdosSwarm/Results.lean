@@ -82,6 +82,7 @@ import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos640Three
+import ErdosSwarm.Erdos942Limsup
 
 /-!
 # Results
@@ -652,5 +653,11 @@ theorem erdos_282_variants_fibonacci : type_of% @_root_.Erdos282.erdos_282.varia
 vertices induce a graph of chromatic number at least 3. -/
 theorem erdos_640_variants_three : type_of% @_root_.Erdos640.erdos_640.variants.three :=
   ErdosSwarm.Erdos640.three
+
+/-- Erdős #942, textbook: `h(n)`, the number of powerful integers in `[n², (n + 1)²)`, has
+`limsup h(n) = ∞`. Simultaneous Dirichlet approximation of `d / p^{3/2}` for `2k` primes `p` puts
+`2k` distinct powerful numbers `a_p² p³` in `[(d - 1)², (d + 1)²)`. -/
+theorem erdos_942_variants_limsup : type_of% @_root_.Erdos942.erdos_942.variants.limsup :=
+  @ErdosSwarm.Erdos942.limsup_h_eq_top
 
 end ErdosSwarm.Results
