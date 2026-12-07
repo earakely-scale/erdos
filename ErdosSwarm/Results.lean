@@ -43,6 +43,7 @@ import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos44Lower
+import ErdosSwarm.Erdos36Lower
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos627Conditional
 import ErdosSwarm.Erdos627Limit
@@ -314,6 +315,10 @@ theorem erdos_44_sidon_set_lower_bound : type_of% @_root_.Erdos44.sidon_set_lowe
 /-- The greedy bound: a Sidon set `A ⊆ {1, …, N}` with `N ≤ |A|³`. -/
 theorem erdos_44_greedy_sidon_construction : type_of% @_root_.Erdos44.greedy_sidon_construction :=
   ErdosSwarm.Erdos44.greedy_sidon_construction
+
+/-- Erdős #36 (Erdős 1955): `1/4 ≤ liminf M(N)/N` for the minimum overlap problem. -/
+theorem erdos_36_lower_erdos_1955 : type_of% @_root_.Erdos36.minimum_overlap.variants.lower.erdos_1955 :=
+  ErdosSwarm.Erdos36.erdos_1955
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
