@@ -12,6 +12,7 @@ import ErdosSwarm.Erdos91Hexagon
 import ErdosSwarm.Erdos91Seven
 import ErdosSwarm.Erdos91Plateau
 import ErdosSwarm.Erdos91Frequency
+import ErdosSwarm.Erdos91Density
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos859

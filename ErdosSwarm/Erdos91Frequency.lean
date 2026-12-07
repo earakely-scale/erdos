@@ -12,12 +12,12 @@ such size with a unique minimizer up to similarity. Non-similar minimizers occur
 infinitely many sizes, and at most `N / 3 + √(3N) + 3` sizes in `[97, N]` have a
 unique minimizer.
 
-On paper, the square-grid estimate `g n = O(n / √(log n))` combined with
-`card_uniqueMinimizer_le_minimalDistinctDistances` gives density zero for the sizes
-with a unique minimizer. Thus almost every size admits two non-similar minimizers.
-The grid estimate is due to P. Erdős, *On sets of distances of n points*, Amer. Math.
-Monthly 53 (1946), 248–250. The local Formal Conjectures notes on Problems 89 and 91
-give no reference for the density corollary itself.
+The module `Erdos91Density` combines the counting theorem below with the square
+grid and the density-zero sieve for sums of two squares. It proves that the sizes
+with a unique minimizer have natural density zero. The stronger square-grid
+estimate `g n = O(n / √(log n))` is due to P. Erdős, *On sets of distances of n
+points*, Amer. Math. Monthly 53 (1946), 248–250. The local Formal Conjectures
+notes on Problems 89 and 91 give no reference for the density corollary itself.
 -/
 
 namespace ErdosSwarm.Erdos91
