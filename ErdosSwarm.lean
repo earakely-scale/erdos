@@ -41,6 +41,7 @@ import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944K6
 import ErdosSwarm.Erdos1055
+import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos1052Unitary
 import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos667Endpoint

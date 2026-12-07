@@ -86,6 +86,7 @@ import ErdosSwarm.Erdos669BurrGrunbaumSloane
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
+import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos292Egyptian
 import ErdosSwarm.Erdos669KTwo
@@ -130,6 +131,12 @@ points, colour an `r`-set by the block of its largest point (one block of `kr - 
 `t - 1` blocks of `k - 1`); no colour class has `k` pairwise disjoint edges. -/
 theorem erdos_780_variants_sharp : type_of% @_root_.Erdos780.erdos_780.variants.sharp :=
   @ErdosSwarm.Erdos780.sharp
+
+/-- Erdős #787 (Choi): sets of integers give the same `g(n)` as sets of reals. A finite set of
+reals maps into `ℤ` injectively and additively on its own sums (a `ℚ`-linear functional, scaled
+by a common denominator), and good subsets pull back along such maps. -/
+theorem erdos_787_variants_integers : type_of% @_root_.Erdos787.erdos_787.variants.integers :=
+  ErdosSwarm.Erdos787.g_int_eq_g_real
 
 /-- `f(2) = 7` (Erdős #902): Erdős's tournament on `ℤ/7` has property `S_2`, and every tournament
 with property `S_n` on at least `n` vertices has at least `2^(n+1) - 1` vertices. -/
