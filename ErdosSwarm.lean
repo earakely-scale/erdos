@@ -105,6 +105,7 @@ import ErdosSwarm.Erdos5Normalization
 import ErdosSwarm.Erdos5Freq
 import ErdosSwarm.Erdos5Limit
 import ErdosSwarm.Erdos5DifferenceCover
+import ErdosSwarm.Erdos5UniformMeasure
 import ErdosSwarm.Erdos5Mean
 import ErdosSwarm.Erdos5Asym
 import ErdosSwarm.Erdos5Westzynthius
