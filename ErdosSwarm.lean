@@ -130,6 +130,7 @@ import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos252Prefix
 import ErdosSwarm.Erdos252Cubic
+import ErdosSwarm.Erdos252StirlingConstant
 import ErdosSwarm.Erdos30Lower
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos36Lower
