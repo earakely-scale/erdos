@@ -55,6 +55,7 @@ import ErdosSwarm.Erdos252Schinzel
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos494Kruyt
+import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos36Lower
 import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30ThreeEntry
@@ -575,6 +576,17 @@ just `{∑ A}`. With `C = {2, …, k − 1}`, the sets `C ∪ {1, −1}` and `C 
 the same sum. -/
 theorem erdos_494_variants_k_eq_card : type_of% @_root_.Erdos494.erdos_494.variants.k_eq_card :=
   ErdosSwarm.Erdos494.k_eq_card
+
+/-- Tao: for `k > 2` a `2k`-set `A ⊆ ℂ` is not determined by its multiset of `k`-sums. If
+`∑ A = 0`, then `s ↦ A \ s` pairs each `k`-sum of `A` with its negative, so `-A` has the same
+`k`-sums. `A = {1, …, 2k - 1} ∪ {-N}` with `N = 1 + ⋯ + (2k - 1)` contains `1` but not `-1`. -/
+theorem erdos_494_variants_card_eq_2k : type_of% @_root_.Erdos494.erdos_494.variants.card_eq_2k :=
+  ErdosSwarm.Erdos494.card_eq_2k
+
+/-- Steinerberger: the product version fails. With `ζ = e^{2πi/6}`, `{1, ζ, ζ², ζ⁴}` and
+`{1, ζ², ζ³, ζ⁴}` both have the products of three elements `{1, ζ, ζ³, ζ⁵}`. -/
+theorem erdos_494_variants_product : type_of% @_root_.Erdos494.erdos_494.variants.product :=
+  ErdosSwarm.Erdos494.product
 
 /-- Kárteszi (1963): `f_k(n) ≫_k n log n` for `k ≥ 4`. The grid `{0, …, k-1}^d` has `d k^(d-1)`
 coordinate lines with `k` points each; a faithful projection to the plane gives

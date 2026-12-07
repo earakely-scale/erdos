@@ -319,6 +319,7 @@ import ErdosSwarm.Erdos530Gap75.GridSpec
 import ErdosSwarm.Erdos530Gap75.GridWitness
 import ErdosSwarm.Erdos530Gap75.Assembly
 import ErdosSwarm.Erdos494Kruyt
+import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos530Gap75.Energy
 import ErdosSwarm.Erdos530Gap75.GridLower
 import ErdosSwarm.Erdos530Gap75.Main75
