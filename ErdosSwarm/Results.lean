@@ -26,6 +26,7 @@ import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
+import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
@@ -218,6 +219,11 @@ theorem erdos_670_variants_dim_one : type_of% @_root_.Erdos670.erdos_670.variant
 
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
+
+/-- Erdős #704, the trivial cube colouring: the unit distance graph on `ℝⁿ` is
+`(2 + √n)ⁿ`-colourable, so `χ(G_n)` is finite for every `n`. -/
+theorem erdos_704_variants_cube_colouring : type_of% @_root_.Erdos704.erdos_704.variants.cube_colouring :=
+  ErdosSwarm.Erdos704.cube_colouring
 
 theorem erdos_329_exists_sidon_pos_density : type_of% @_root_.Erdos329.exists_sidon_pos_density :=
   ErdosSwarm.Erdos329.exists_sidon_pos_density
