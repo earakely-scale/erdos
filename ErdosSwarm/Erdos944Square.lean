@@ -176,7 +176,7 @@ private theorem tilePoint_not_adj {s a b : ℕ} (v : SquareSite s a b) (c : Fin 
   push_cast
   ring
 
-private theorem square_colorable {s a b : ℕ} (hs : 0 < s) (ha : 0 < a) (v : SquareSite s a b) :
+theorem square_colorable {s a b : ℕ} (hs : 0 < s) (ha : 0 < a) (v : SquareSite s a b) :
     ((squareGraph s a b).induce {v}ᶜ).Colorable (a * b) := by
   classical
   choose c p hpos using fun x : ({v}ᶜ : Set (SquareSite s a b)) =>
