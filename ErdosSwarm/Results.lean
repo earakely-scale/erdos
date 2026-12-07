@@ -77,6 +77,7 @@ import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
+import ErdosSwarm.Erdos1182RamseyGe
 
 /-!
 # Results
@@ -607,5 +608,11 @@ points has exactly `n.choose 2` lines, each with exactly two points, and no `n`-
 lines through two or more of its points. -/
 theorem erdos_669_variants_k_two : type_of% @_root_.Erdos669.erdos_669.variants.k_two :=
   ErdosSwarm.Erdos669.KTwo.k_two
+
+/-- Erdős #1182, textbook (Chvátal–Harary): `2n - 1 ≤ R(K₃, G)` for every connected `G` on `n`
+vertices. The complete bipartite graph with two sides of size at most `n - 1` has no triangle,
+and its complement (two cliques) contains no connected graph on `n` vertices. -/
+theorem erdos_1182_variants_ramsey_ge : type_of% @_root_.Erdos1182.erdos_1182.variants.ramsey_ge :=
+  @ErdosSwarm.Erdos1182.ramsey_ge
 
 end ErdosSwarm.Results
