@@ -82,6 +82,7 @@ import ErdosSwarm.Erdos627RamseyGrowth
 import ErdosSwarm.Erdos627RamseyProduct
 import ErdosSwarm.Erdos627RamseyThreshold
 import ErdosSwarm.Erdos669PairBound
+import ErdosSwarm.Erdos669BurrGrunbaumSloane
 import ErdosSwarm.Erdos670Separated
 import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670
