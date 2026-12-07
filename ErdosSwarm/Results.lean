@@ -109,6 +109,7 @@ import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos436EvenThree
+import ErdosSwarm.Erdos367KLeTwo
 
 /-!
 # Results
@@ -863,5 +864,10 @@ side is not `2`-choosable, and a bipartite graph on at most five vertices is: co
 at most two vertices so that no list of the other class is used up. -/
 theorem erdos_629_variants_n_two : type_of% @_root_.Erdos629.erdos_629.variants.n_two :=
   ErdosSwarm.Erdos629.n_two_eq
+
+/-- Erdős #367, `variants.k_le_two` (van Doorn): for `k ≤ 2`, `∏_{n ≤ m < n+k} B₂(m) = O(n²)`,
+since `B₂(m) ∣ m` gives the bound `(n + 2)^2 ≤ 9 n²`. -/
+theorem erdos_367_variants_k_le_two : type_of% @_root_.Erdos367.erdos_367.variants.k_le_two :=
+  ErdosSwarm.Erdos367.k_le_two
 
 end ErdosSwarm.Results

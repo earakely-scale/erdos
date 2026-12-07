@@ -571,6 +571,7 @@ import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos436EvenThree
+import ErdosSwarm.Erdos367KLeTwo
 
 /-!
 # The erdos swarm's proofs
