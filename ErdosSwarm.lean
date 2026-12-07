@@ -531,6 +531,7 @@ import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos588NearQuadratic
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos295ExistsK
+import ErdosSwarm.Erdos292Egyptian
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos942Limsup

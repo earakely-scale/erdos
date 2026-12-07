@@ -83,6 +83,7 @@ import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos358
+import ErdosSwarm.Erdos292Egyptian
 import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
@@ -712,6 +713,20 @@ theorem erdos_282_variants_fibonacci : type_of% @_root_.Erdos282.erdos_282.varia
 `N ≤ n₁ < ⋯ < n_k`. Take `1/N' + ⋯ + 1/(K-1)` just below `1` and expand the rest greedily. -/
 theorem erdos_295_exists_k : type_of% @_root_.Erdos295.exists_k :=
   @ErdosSwarm.Erdos295.exists_k
+
+/-- Erdős #292, Straus: the set `A` of `n` that end an Egyptian-fraction representation
+`1 = ∑ 1/m_i` with `m_i ≤ n` is closed under multiplication (`(S \ {m}) ∪ m·T`). -/
+theorem erdos_292_variants_mul : type_of% @_root_.Erdos292.erdos_292.variants.mul :=
+  fun _ hm _ hn => ErdosSwarm.Erdos292.mul_mem hm hn
+
+/-- Erdős #292: no prime power `p^k` lies in `A` (the term `1/p^k` alone has `p`-adic valuation
+`-k`). -/
+theorem erdos_292_variants_prime_pow : type_of% @_root_.Erdos292.erdos_292.variants.prime_pow :=
+  fun _ hn => ErdosSwarm.Erdos292.not_isPrimePow hn
+
+/-- Erdős #292, van Doorn: if `1 < n ∈ A` then `2 n ∈ A` (`{2} ∪ 2·S`). -/
+theorem erdos_292_variants_two_mul : type_of% @_root_.Erdos292.erdos_292.variants.two_mul :=
+  fun _ hn h1 => ErdosSwarm.Erdos292.two_mul_mem hn h1
 
 /-- Erdős #640, `k = 3`: every finite graph of chromatic number at least 3 has an odd cycle whose
 vertices induce a graph of chromatic number at least 3. -/
