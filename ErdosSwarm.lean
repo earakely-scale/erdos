@@ -415,6 +415,7 @@ import ErdosSwarm.Erdos955PersistentMultiples
 import ErdosSwarm.Results
 import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
+import ErdosSwarm.Erdos91SimilarCount
 
 /-!
 # The erdos swarm's proofs
