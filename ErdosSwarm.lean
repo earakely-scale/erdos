@@ -343,6 +343,7 @@ import ErdosSwarm.Erdos69ScaleLimits
 import ErdosSwarm.Erdos69Scales
 import ErdosSwarm.Erdos69SurvivingTail
 import ErdosSwarm.Erdos69Truncation
+import ErdosSwarm.Erdos944Grid
 import ErdosSwarm.Erdos955
 import ErdosSwarm.Erdos955SemiprimeCollisions
 import ErdosSwarm.Erdos955SparseBlocks
