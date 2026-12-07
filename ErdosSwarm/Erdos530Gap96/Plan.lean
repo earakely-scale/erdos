@@ -12,6 +12,7 @@ import ErdosSwarm.Erdos530Gap96.LeafDegree
 import ErdosSwarm.Erdos530Gap96.Progressions
 import ErdosSwarm.Erdos530Gap96.Refined
 import ErdosSwarm.Erdos530Gap96.RepBounds
+import ErdosSwarm.Erdos530Gap96.TwoTent
 import ErdosSwarm.Erdos530Gap96.WidthError
 
 /-!
@@ -92,15 +93,7 @@ theorem distance_packing {M : ℕ} {U S B : Finset ℕ} {G : SimpleGraph ℕ} {H
 
 /- **W4** (`energy_inequality`) is proved in `Energy.lean`. -/
 
-/-- **W5.** Lemma 4, the two-tent bound (9), for uniform weights `w` on atoms in `[0, n/12]`.
-Proof: rounding to the mesh `1/12` (W5a), the charge inequality (10) (W5b, proved in
-`Charge.lean` as `charge_inequality_of_energy`) and its integer certificate with cut
-stretching (W5c–W5e). -/
-theorem two_tent (n : ℕ) (hn : 150 ≤ n) (S : Finset ℕ) (y : ℕ → ℝ) {w : ℝ} (hw : 0 ≤ w)
-    (hy : ∀ a ∈ S, y a ∈ Set.Icc (0 : ℝ) (n / 12)) {z : ℝ} (hz : z ∈ Set.Icc (0 : ℝ) (n / 12)) :
-    2 * (S.card * w) - n / 12 + 2 + 1 / 50 ≤
-      w ^ 2 * ∑ a ∈ S, ∑ b ∈ S, W96 (y a - y b) + 25 / 2 * w * ∑ a ∈ S, W96 (z - y a) := by
-  sorry
+/- **W5** (`two_tent`) is proved in `TwoTent.lean`. -/
 
 /- **W6** (`width_error_96`) is proved in `WidthError.lean`. -/
 

@@ -252,6 +252,7 @@ import ErdosSwarm.Erdos530Gap96.BoxSpec
 import ErdosSwarm.Erdos530Gap96.BoxCheck
 import ErdosSwarm.Erdos530Gap96.BoxSound
 import ErdosSwarm.Erdos530Gap96.BoxReplay
+import ErdosSwarm.Erdos530Gap96.TwoTent
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined
