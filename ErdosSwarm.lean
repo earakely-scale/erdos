@@ -173,6 +173,7 @@ import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos36Lower
 import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30Chebyshev
+import ErdosSwarm.Erdos311Chebyshev
 import ErdosSwarm.Erdos30FactorialWeights
 import ErdosSwarm.Erdos30PsiBounds
 import ErdosSwarm.Erdos30CyclicGap
