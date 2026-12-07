@@ -601,6 +601,7 @@ import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos1048Best
+import ErdosSwarm.Erdos441Divisors
 
 /-!
 # The erdos swarm's proofs

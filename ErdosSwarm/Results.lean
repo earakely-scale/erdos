@@ -121,6 +121,7 @@ import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
+import ErdosSwarm.Erdos441Divisors
 
 /-!
 # Results
@@ -955,5 +956,11 @@ theorem erdos_318_parts_i : type_of% @_root_.Erdos318.erdos_318.parts.i :=
 exactly `2`. -/
 theorem erdos_1048_diam_best : type_of% @_root_.Erdos1048.erdos_1048.variants.diam_ge_two_is_best :=
   ErdosSwarm.Erdos1048.diam_ge_two_is_best
+
+/-- Erdős #441: `g N` (the largest `A ⊆ {1, …, N}` with all pairwise lcms `≤ N`) is not always
+the size of Erdős' construction. At `N = 12` the six divisors of `12` beat the construction
+`{1, 2, 4}`. -/
+theorem erdos_441 : type_of% @_root_.Erdos441.erdos_441 :=
+  ErdosSwarm.Erdos441.erdos_441
 
 end ErdosSwarm.Results
