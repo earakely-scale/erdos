@@ -84,6 +84,7 @@ import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos30Lower
+import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos30Chebyshev
 import ErdosSwarm.Erdos30FactorialWeights
 import ErdosSwarm.Erdos30PsiBounds

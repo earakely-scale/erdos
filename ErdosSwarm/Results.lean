@@ -30,6 +30,7 @@ import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos30Turan
+import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos627Conditional
 import ErdosSwarm.Erdos627Limit
@@ -187,6 +188,14 @@ theorem erdos_329_variants_kruckeberg_1961 : type_of% @Erdos329.erdos_329.varian
 /-- Erdős–Turán (1941): every Sidon set has upper square-root density at most `1`. -/
 theorem erdos_329_variants_turan_1941 : type_of% @Erdos329.erdos_329.variants.turan_1941 :=
   fun _ hA => ErdosSwarm.Erdos329.sidonUpperDensity_le_one hA
+
+/-- Sidon sets of size at least `√N / 2` in `{1, …, N}` (from the #30 bound `N ≤ 2h(h + 1)`). -/
+theorem erdos_44_sidon_set_lower_bound : type_of% @Erdos44.sidon_set_lower_bound :=
+  ErdosSwarm.Erdos44.sidon_set_lower_bound
+
+/-- The greedy bound: a Sidon set `A ⊆ {1, …, N}` with `N ≤ |A|³`. -/
+theorem erdos_44_greedy_sidon_construction : type_of% @Erdos44.greedy_sidon_construction :=
+  ErdosSwarm.Erdos44.greedy_sidon_construction
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
