@@ -40,6 +40,7 @@ import ErdosSwarm.Erdos69Irrationality
 import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos707MianChowla
+import ErdosSwarm.Erdos707Hall
 import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
@@ -318,6 +319,22 @@ theorem erdos_707_variants_counterexample_mian_chowla : type_of% @Erdos707.erdos
   subst hA
   exact ⟨inferInstance, ErdosSwarm.Erdos707.MianChowla.isSidon_mian_chowla,
     fun B n hn hAB => ErdosSwarm.Erdos707.MianChowla.not_isPerfectDifferenceSet_of_subset B n hn hAB⟩
+
+/-- `{1, 2, 4, 8}` is a finite Sidon set contained in no perfect difference set modulo `p ^ 2 + p + 1`
+for a prime `p` (Baer polarity count). -/
+theorem erdos_707_variants_counterexample_prime : type_of% @Erdos707.erdos_707.variants.counterexample_prime := by
+  intro A hA
+  subst hA
+  exact ⟨inferInstance, ErdosSwarm.Erdos707.MianChowla.isSidon_one_two_four_eight,
+    fun B p hp hAB => ErdosSwarm.Erdos707.MianChowla.not_isPerfectDifferenceSet_of_prime B p hp hAB⟩
+
+/-- Hall's `{1, 3, 9, 10, 13}` is a finite Sidon set contained in no perfect difference set modulo a
+positive integer (Hall 1947). -/
+theorem erdos_707_variants_counterexample_hall : type_of% @Erdos707.erdos_707.variants.counterexample_hall := by
+  intro A hA
+  subst hA
+  exact ⟨inferInstance, ErdosSwarm.Erdos707.MianChowla.isSidon_hall,
+    fun B n hn hAB => ErdosSwarm.Erdos707.MianChowla.not_isPerfectDifferenceSet_of_hall_subset B n hn hAB⟩
 
 /-- The equilateral triangle is the unique optimal three-point configuration up to similarity. -/
 theorem erdos_91_variants_three : type_of% @Erdos91.erdos_91.variants.three :=
