@@ -145,6 +145,7 @@ import ErdosSwarm.Erdos252CoprimeCofactor
 import ErdosSwarm.Erdos252PredPrimeTuples
 import ErdosSwarm.Erdos252PrescribedFactor
 import ErdosSwarm.Erdos252PrescribedTail
+import ErdosSwarm.Erdos252OneFormDirichlet
 import ErdosSwarm.Erdos252Combination
 import ErdosSwarm.Erdos252RangeCombination
 import ErdosSwarm.Erdos30Lower
