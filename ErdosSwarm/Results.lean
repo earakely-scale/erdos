@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos770Odd
+import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
@@ -90,6 +91,17 @@ theorem erdos_770_Nat_Prime_h_eq_add_one : type_of% @Erdos770.Nat.Prime.h_eq_add
 /-- For odd `n`, the values of `h n` are unbounded (a prime `q ≡ -1 (mod 8 · m!)` and `n = q / 2`). -/
 theorem erdos_770_variants_odd_h_unbounded : type_of% @Erdos770.erdos_770.variants.odd_h_unbounded :=
   ErdosSwarm.Erdos770.odd_h_unbounded
+
+/-- `f(2) = 7` (Erdős #902): Erdős's tournament on `ℤ/7` has property `S_2`, and every tournament
+with property `S_n` on at least `n` vertices has at least `2^(n+1) - 1` vertices. -/
+theorem erdos_902_variants_f_two : type_of% @_root_.Erdos902.erdos_902.variants.f_two :=
+  ErdosSwarm.Erdos902.f_two
+
+/-- `2^(n+1) - 1 ≤ f(n)` (Erdős #902, Erdős 1963): the in-neighbourhoods of a tournament with
+property `S_{n+1}` have property `S_n`, and a counting version of Erdős's random tournament shows
+that some tournament has property `S_n` for every `n`. -/
+theorem erdos_902_variants_erdos_lower : type_of% @_root_.Erdos902.erdos_902.variants.erdos_lower :=
+  ErdosSwarm.Erdos902.erdos_lower
 
 theorem erdos_311_delta_ge_inv_lcm : type_of% @_root_.Erdos311.delta_ge_inv_lcm :=
   ErdosSwarm.Erdos311.delta_ge_inv_lcm
