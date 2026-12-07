@@ -1,11 +1,12 @@
 # Erdős #530 in Lean: the plan for 24/25 (`visible_gap_96`)
 
-**Status: a plan. Proved so far: T2, T3, T5 ([Host.lean](Host.lean)).** [Plan.lean](Plan.lean) states every
-new lemma with `sorry` and proves the target from them and from the accepted
-`Erdos530Gap78.indepTail_holds`. It is not imported from the library root.
-`lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports one `declaration uses 'sorry'`
-warning per lemma of the table below not yet proved (17 now), and none for `visible_gap_96`. So Lean already
-checks that **the lemmas imply the target**. What remains is to prove the lemmas.
+**The library root exports six proved plan lemmas.** B1, B2 and B4 are in [Refined.lean](Refined.lean).
+T2, T3 and T5 are in [Host.lean](Host.lean).
+
+The standalone plan derives `visible_gap_96` from these proofs, the 14 remaining lemmas
+and the accepted `Erdos530Gap78.indepTail_holds`. [Plan.lean](Plan.lean)
+Running `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports one
+`declaration uses 'sorry'` warning for each remaining lemma.
 
 ```lean
 theorem visible_gap_96 :
@@ -139,9 +140,9 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | A2 | `exists_fingerprint_96` | large-deficit §5 | — (A1 as hypothesis) | 1–2 |
 | A3 | `fingerprint_count_96` | large-deficit §5 | — | 1 |
 | A4 | `cover96` | large-deficit §5 | A1–A3 | 1 |
-| B1+B2 | `leaf96`, `leaf_count96` | note §2 ¶1, §5 ¶1 | — | 1 (starter) |
+| B1+B2 | `leaf96`, `leaf_count96` — **proved**, [Refined.lean](Refined.lean) | note §2 ¶1, §5 ¶1 | — | 1 (starter) |
 | B3 | `leaf_degree96` | note §2 ¶1 | — | 1 |
-| B4 | `indepNum_le_96` | note §5 (5) | — | < 1 (starter) |
+| B4 | `indepNum_le_96` — **proved**, [Refined.lean](Refined.lean) | note §5 (5) | — | < 1 (starter) |
 | W1 | `rep_bounds` ((3), (4)) | note §2 | — | 2 |
 | W2 | `prog_bound` (`P`) | note §2 | — | 1–2 |
 | W3 | `distance_packing` ((7)) | note §3, Lemma | W1 (`J`), W2 (`P`) as inputs | 4–6 |

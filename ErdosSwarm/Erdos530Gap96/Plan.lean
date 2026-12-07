@@ -1,6 +1,7 @@
 import ErdosSwarm.Erdos530Gap75.Main512
 import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Host
+import ErdosSwarm.Erdos530Gap96.Refined
 
 /-!
 # Proof plan for `ℓ(N) < (24/25)·√N` at `N ≥ 2^1024` (Erdős #530)
@@ -70,19 +71,7 @@ theorem cover96 : Cover96 := by
 
 /- ## Stage B: the refinement at the fixed level `2^46` -/
 
-/-- **B1.** The leaf of a Sidon set in a container of size at most `401m` records at most
-`f·m` vertices (`fixed_card_le_of_level`, `ρ = 18/2^46`; pattern of `Erdos530Gap78/Refined.lean`). -/
-theorem leaf96 {M : ℕ} {C I : Finset ℕ} (hn : (C.card : ℝ) ≤ width * Real.sqrt M)
-    (hI : I ⊆ C) (hsid : IsSidon (I : Set ℕ)) :
-    let L := (follow C level96 I).1.leaf
-    L ∈ leaves C level96 ∧ L.follows I ∧ L.fixed ∪ L.live ⊆ C ∧ Disjoint L.fixed L.live ∧
-      (L.fixed.card : ℝ) ≤ recFrac * Real.sqrt M := by
-  sorry
-
-/-- **B2.** The leaf count of one container (`leaf_count_of_level`, `ρ = 18/2^46`). -/
-theorem leaf_count96 {M : ℕ} {C : Finset ℕ} (hn : (C.card : ℝ) ≤ width * Real.sqrt M) :
-    ((leaves C level96).card : ℝ) ≤ Real.exp (refineRate * Real.sqrt M) := by
-  sorry
+/- **B1**, **B2** and **B4** are proved in `Refined.lean`. -/
 
 open scoped Classical in
 /-- **B3.** Terminal degrees are at most the level (`edge_degree_of_query_eq_none` on the state
@@ -90,17 +79,6 @@ of `follow_terminal_bounds`; the census `leaf_census` exports only the total). -
 theorem leaf_degree96 (C I : Finset ℕ) :
     let s := (follow C level96 I).1
     ∀ v ∈ s.live, (s.live.filter (s.leaf.graph.Adj v)).card ≤ level96 := by
-  sorry
-
-/-- **B4.** `α(G[U]) ≤ (1 + 52 m^(-1/8)) m` for a terminal graph; the copy of
-`Erdos530Gap78.indepNum_le_of_quads` for `|U| ≤ 401m` and the level `2^46`. -/
-theorem indepNum_le_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
-    (hm : (2 : ℝ) ^ 512 ≤ Real.sqrt M) (hU : U ⊆ host M)
-    (hn : (U.card : ℝ) ≤ width * Real.sqrt M)
-    (hquads : 4 * ((edgeFreeQuadruples G U).card : ℝ) ≤
-      width * Real.sqrt M * ((level96 : ℝ) ^ 3 + 8 * (level96 : ℝ) ^ 2)) :
-    ((G.induce (U : Set ℕ)).indepNum : ℝ) ≤
-      (1 + 52 * Real.sqrt M ^ (-(1 / 8 : ℝ))) * Real.sqrt M := by
   sorry
 
 /- ## Stage W: the terminal width `|U| − α < (25/2)λm` (§§2–4 at the finite parameters) -/
