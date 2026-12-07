@@ -67,6 +67,7 @@ import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos20LowerF
 import ErdosSwarm.Erdos20RankTwo
 import ErdosSwarm.Erdos20Product
+import ErdosSwarm.Erdos20FourPetal
 import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28Four
