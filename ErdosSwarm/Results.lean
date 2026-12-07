@@ -78,6 +78,7 @@ import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos1182RamseyGe
+import ErdosSwarm.Erdos1182Chvatal
 
 /-!
 # Results
@@ -614,5 +615,17 @@ vertices. The complete bipartite graph with two sides of size at most `n - 1` ha
 and its complement (two cliques) contains no connected graph on `n` vertices. -/
 theorem erdos_1182_variants_ramsey_ge : type_of% @_root_.Erdos1182.erdos_1182.variants.ramsey_ge :=
   @ErdosSwarm.Erdos1182.ramsey_ge
+
+/-- Erdős #1182, research solved (Chvátal 1977): every tree `T` on `n` vertices is `3`-good,
+`R(K₃, T) = 2n - 1`. A triangle-free colouring of `Fin (2n - 1)` either has a vertex whose
+`C`-neighbourhood is a clique of `Cᶜ` with `n` vertices, or `Cᶜ` has minimum degree `n - 1` and
+the tree embeds greedily. -/
+theorem erdos_1182_variants_chvatal : type_of% @_root_.Erdos1182.erdos_1182.variants.chvatal :=
+  @ErdosSwarm.Erdos1182.chvatal
+
+/-- Erdős #1182, research solved: `n - 1 ≤ F n` for `n ≥ 2`. A connected graph on `n` vertices
+with at most `n - 1` edges is a tree, hence `3`-good by Chvátal's theorem. -/
+theorem erdos_1182_variants_F_ge_pred : type_of% @_root_.Erdos1182.erdos_1182.variants.F_ge_pred :=
+  @ErdosSwarm.Erdos1182.F_ge_pred
 
 end ErdosSwarm.Results

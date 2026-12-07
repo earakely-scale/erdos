@@ -513,6 +513,7 @@ import ErdosSwarm.Erdos588GridBound
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos588NearQuadratic
 import ErdosSwarm.Erdos1182RamseyGe
+import ErdosSwarm.Erdos1182Chvatal
 
 /-!
 # The erdos swarm's proofs
