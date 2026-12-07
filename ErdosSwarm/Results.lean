@@ -61,6 +61,7 @@ import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
 import ErdosSwarm.Erdos20Rado
+import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
@@ -577,6 +578,11 @@ theorem erdos_261_variants_two_representations : type_of% @Erdos261.erdos_261.va
 /-- Erdős #828, textbook variant: `φ n ∣ n` iff `n ≤ 1` or `n = 2^a·3^b` with `a > 0`. -/
 theorem erdos_828_variants_phi_dvd_self_iff_pow2_pow3 : type_of% @Erdos828.erdos_828.variants.phi_dvd_self_iff_pow2_pow3 :=
   ErdosSwarm.Erdos828.phi_dvd_self_iff_pow2_pow3
+
+/-- Erdős #12, textbook example: the squares of primes `p ≡ 3 (mod 4)` form a good set (no
+`a ∣ b + c` with `a < b`, `a < c` at all, since `-1` is not a square mod `p`). -/
+theorem erdos_12_isGood_example : type_of% @_root_.Erdos12.isGood_example :=
+  ErdosSwarm.Erdos12.isGood_example
 
 /-- Erdős #358, textbook fact: for `A = id`, `f id n` (the number of ways to write `n` as a sum of
 consecutive positive integers) is the number of odd divisors of `n`. -/
