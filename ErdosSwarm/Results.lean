@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos311
+import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
@@ -673,6 +674,12 @@ theorem erdos_707_variants_counterexample_prime : type_of% @Erdos707.erdos_707.v
 congruences then `x k ≤ Σ_{n ≤ x} (x/n + 1) = x (H_x + 1)`. -/
 theorem erdos_1205_variants_upper_bound : type_of% @_root_.Erdos1205.erdos_1205.variants.upper_bound :=
   ErdosSwarm.Erdos1205.F_le_harmonic_add_one
+
+/-- Erdős #1203, the easy lower bound `F(n) ≥ 1 - o(1)` (in fact `F(n) ≥ 1 - ε` for every `n`):
+take `n + k = lcm(1, …, x)`, whose `π(x)` distinct primes and `log lcm(1, …, x) = ψ(x) ≤ π(x) log x`
+give a summand `≥ log ψ(x) / log x → 1` (Chebyshev); the supremum is finite since `ω(m)! ≤ m`. -/
+theorem erdos_1203_variants_lower_bound : type_of% @_root_.Erdos1203.erdos_1203.variants.lower_bound :=
+  ErdosSwarm.Erdos1203.lower_bound
 
 /-- Hall's `{1, 3, 9, 10, 13}` is a finite Sidon set contained in no perfect difference set modulo a
 positive integer (Hall 1947). -/
