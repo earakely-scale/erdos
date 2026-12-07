@@ -348,6 +348,7 @@ import ErdosSwarm.Erdos69SurvivingTail
 import ErdosSwarm.Erdos69Truncation
 import ErdosSwarm.Erdos944Grid
 import ErdosSwarm.Erdos944Lattanzio
+import ErdosSwarm.Erdos944Cube
 import ErdosSwarm.Erdos944Odd
 import ErdosSwarm.Erdos944KGeFive
 import ErdosSwarm.Erdos955
