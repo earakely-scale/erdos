@@ -38,6 +38,7 @@ import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329Spacing
 import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
+import ErdosSwarm.Erdos329Turan
 import ErdosSwarm.Erdos5Telescope
 import ErdosSwarm.Statements.Erdos112
 import ErdosSwarm.Erdos252

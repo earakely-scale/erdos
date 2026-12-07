@@ -24,6 +24,7 @@ import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
+import ErdosSwarm.Erdos329Turan
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
@@ -175,6 +176,10 @@ theorem erdos_329_variants_kruckeberg_1961 : type_of% @Erdos329.erdos_329.varian
   obtain ⟨B, hBA, hdensity⟩ := ErdosSwarm.Erdos329.exists_subset_sidonUpperDensity_eq hA
     (by positivity) hlower
   exact ⟨B, Set.IsSidon.subset hA hBA, hdensity⟩
+
+/-- Erdős–Turán (1941): every Sidon set has upper square-root density at most `1`. -/
+theorem erdos_329_variants_turan_1941 : type_of% @Erdos329.erdos_329.variants.turan_1941 :=
+  fun _ hA => ErdosSwarm.Erdos329.sidonUpperDensity_le_one hA
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
