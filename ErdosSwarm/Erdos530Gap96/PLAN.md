@@ -8,10 +8,11 @@ W2 is in [Progressions.lean](Progressions.lean). W4 is in [Energy.lean](Energy.l
 The brief W5b (the charge inequality, a step of W5 with
 no lemma of its own in `Plan.lean`) is in [Charge.lean](Charge.lean).
 
-The standalone plan derives `visible_gap_96` from these proofs
-and the accepted `Erdos530Gap78.indepTail_holds`. [Plan.lean](Plan.lean)
-Every plan lemma is now proved (W3 last, in [Discard.lean](Discard.lean)), so running
-`lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports no `sorry`.
+Every plan lemma is proved (W3 last, in [Discard.lean](Discard.lean)). The library root
+imports [Main96.lean](Main96.lean), which exports `graph_width_96` (W7),
+`large_sidon_probability_96` (T4, with the plan's statement; `large_sidon_probability_96_holds`
+supplies A4, T1 and the accepted `Erdos530Gap78.indepTail_holds`) and the target
+`visible_gap_96`, with no `sorry` in their dependency cone. [Plan.lean](Plan.lean) is now a pointer to it.
 
 ```lean
 theorem visible_gap_96 :
@@ -154,10 +155,10 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | W4 | `energy_inequality` ((8)) — **proved**, [Energy.lean](Energy.lean) | note §3, last ¶ | — | 2 |
 | W5 | `two_tent` (Lemma 4, (9)) — **proved**, [TwoTent.lean](TwoTent.lean) | note §4 | W5a–W5e | see below |
 | W6 | `width_error_96` ((12) and the packing side conditions) — **proved**, [WidthError.lean](WidthError.lean) | note §5 | — | 1–2 |
-| W7 | `graph_width_96` — **proved from W3 and W5**, [Width.lean](Width.lean) (`graph_width_96_of_parts`, W3 and W5 as the hypotheses `DistancePacking96`, `TwoTent96`) | note §4 corollary, §5 | W1–W6, B4 | 2–3 |
+| W7 | `graph_width_96` — **proved**, [Main96.lean](Main96.lean), from [Width.lean](Width.lean) (`graph_width_96_of_parts`, W3 and W5 as the hypotheses `DistancePacking96`, `TwoTent96`) | note §4 corollary, §5 | W1–W6, B4 | 2–3 |
 | T1 | `pair_tail_96` — **proved**, [PairTail.lean](PairTail.lean) (`tail96_check.py`) | note §5, `tilt_probe.py` | — | 1–2 |
 | T2, T3, T5 | `host96_bounds`, `short_probability_96`, `visible_gap_96_of_large` — **proved**, [Host.lean](Host.lean) | note §5 | — | 1 (starter) |
-| T4 | `large_sidon_probability_96` — **proved from W7**, [Large.lean](Large.lean) (`large_sidon_probability_96_of_width`, W7 as the hypothesis `GraphWidth96`) | note §5 | statement only | 2–3 |
+| T4 | `large_sidon_probability_96` — **proved**, [Main96.lean](Main96.lean), from [Large.lean](Large.lean) (`large_sidon_probability_96_of_width`, W7 as the hypothesis `GraphWidth96`) | note §5 | statement only | 2–3 |
 
 **W5 is split into five briefs:**
 

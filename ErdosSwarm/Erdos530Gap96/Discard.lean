@@ -15,11 +15,11 @@ positive differences and ordered sums have multiplicity at most `J`.
 
 Given an inverse-closed list `Λ` of integer isometries such that every unlisted isometry sends
 fewer than `H` points of `B` into `S`, and a set `Z` of outsiders off which every point of `B`
-is sent into `S` by at most one listed isometry, all but
+is sent into `S` by at most one listed isometry, at most
 
   `|Z||S| + |B|L(1 + 4J + 4H) + 16 Q₄ + 3 · progCount U`
 
-incidences of `B × S` can be discarded so that the surviving unsigned distances avoid the
+incidences of `B × S` need to be discarded so that the surviving unsigned distances avoid the
 positive differences of `S` and each occurs at most twice (`discard96`).
 
 The proof reuses the classes and the case analysis of the Sidon case,

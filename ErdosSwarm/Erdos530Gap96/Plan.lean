@@ -1,130 +1,16 @@
-import ErdosSwarm.Erdos530Gap75.Main512
-import ErdosSwarm.Erdos530Gap96.Charge
-import ErdosSwarm.Erdos530Gap96.Cover
-import ErdosSwarm.Erdos530Gap96.Width
-import ErdosSwarm.Erdos530Gap96.PairTail
-import ErdosSwarm.Erdos530Gap96.Data
-import ErdosSwarm.Erdos530Gap96.Discard
-import ErdosSwarm.Erdos530Gap96.Energy
-import ErdosSwarm.Erdos530Gap96.Fingerprint
-import ErdosSwarm.Erdos530Gap96.Host
-import ErdosSwarm.Erdos530Gap96.Large
-import ErdosSwarm.Erdos530Gap96.InitialRow
-import ErdosSwarm.Erdos530Gap96.LeafDegree
-import ErdosSwarm.Erdos530Gap96.Progressions
-import ErdosSwarm.Erdos530Gap96.Refined
-import ErdosSwarm.Erdos530Gap96.RepBounds
-import ErdosSwarm.Erdos530Gap96.TwoTent
-import ErdosSwarm.Erdos530Gap96.WidthError
+import ErdosSwarm.Erdos530Gap96.Main96
 
 /-!
-# Proof plan for `ℓ(N) < (24/25)·√N` at `N ≥ 2^1024` (Erdős #530)
+# Former proof plan for the 24/25 upper bound in Erdős #530
 
-The paper proof is `experiments/erdos530/upper-deletion-sharper/NOTES.md`, Theorem 1 and
-§§2–5 ("Finite calculation for 24/25"). Its outer cover is the fixed `2/25` row of
-`experiments/erdos530/upper-large-deficit/NOTES.md` (§§4–5, `R = 25/2`, `s = 2400`).
-`PLAN.md` gives each lemma's source, dependencies, estimate and brief.
+Every lemma of the plan is proved. The library root imports `Main96.lean`, which exports
+`graph_width_96` (W7), `large_sidon_probability_96` (T4) and
+`visible_gap_96 : ∀ N, 2 ^ 1024 ≤ N → ℓ(N) < (24/25)·√N`; it also lists the changes from
+the paper's finite calculation. `PLAN.md` maps each brief to its module. Importing this file
+exposes those theorems under their plan names; `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean`
+gives no warning.
 
-This file is **not** imported from the library root. Every lemma of the plan is now proved
-in an imported module, so `lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports no
-`sorry`: the target `visible_gap_96` follows from those lemmas and from the accepted
-`Erdos530Gap78.indepTail_holds`.
-
-Changes from the paper's finite calculation (§5), each discussed in `PLAN.md`:
-
-* the refinement uses the **fixed** level `2^46` (the paper's `⌊2^46 y^(1/16)⌋` at `y = 1`).
-  Every error term of (12) still decreases in `m`, and the accepted level-generic lemmas
-  `leaf_count_of_level` and `fixed_card_le_of_level` give the count and the record bound;
-* the record bound is `18·401/2^46 · m` (`fixed_card_le_of_level` with `ρ = 18/2^46`) instead
-  of `32·401/2^46 · m`;
-* the upper bound on `α` is the accepted `(1 + 52 m^(-1/8)) m` of
-  `card_le_of_few_additiveQuadruples` instead of `(1 + 10⁻⁶) m`;
-* the concentration step is the accepted tilted tail `IndepTail` (tilt `101/100`), not the
-  bounded-differences bound of the paper, and the deletion probability is
-  `δ = 163/2000 < 1 − (23/24)²` with the Hoeffding host `M = ⌊N/(1 − δ − η)⌋` of the earlier
-  assemblies (not the paper's exact-size binomial mode).
+`Main96.lean` keeps the plan's statement of T4 (with the hypotheses `Cover96`, `IndepTail`
+and `PairTail96`) and adds `large_sidon_probability_96_holds`, which supplies them
+(`cover96`, `Erdos530Gap78.indepTail_holds`, `pair_tail_96`) and has only `2^512 ≤ √M`.
 -/
-
-namespace ErdosSwarm.Erdos530Gap96
-
-open Finset MeasureTheory ErdosSwarm.Erdos530Gap ErdosSwarm.Erdos530Gap.Refinement
-open ErdosSwarm.Erdos530Gap103 (leaves adjacentPairs edgeFreeQuadruples)
-open ErdosSwarm.Erdos530Gap78 (IndepTail indepTail_holds)
-
-noncomputable section
-
-set_option exponentiation.threshold 1024
-
-/- ## Stage A: the outer cover (`upper-large-deficit/NOTES.md` §§4–5, row `R = 25/2`) -/
-
-/- **A1** (`exceptional_card_96`) is proved in `InitialRow.lean`. -/
-
-/- **A2** and **A3** are proved in `Fingerprint.lean`. -/
-
-/- **A4** (`cover96`) is proved in `Cover.lean`. -/
-
-/- ## Stage B: the refinement at the fixed level `2^46` -/
-
-/- **B1**, **B2** and **B4** are proved in `Refined.lean`. -/
-
-/- **B3** (`leaf_degree96`) is proved in `LeafDegree.lean`. -/
-
-/- ## Stage W: the terminal width `|U| − α < (25/2)λm` (§§2–4 at the finite parameters) -/
-
-/- **W1** (`rep_bounds`) is proved in `RepBounds.lean`. -/
-
-/- **W2** (`prog_bound`) is proved in `Progressions.lean`. -/
-
-/- **W3** (`distance_packing`) is proved in `Discard.lean`, from W1, W2, W3a
-(`HeavyPacking.lean`) and the common-hit bound (`CommonHits.lean`). -/
-
-/- **W4** (`energy_inequality`) is proved in `Energy.lean`. -/
-
-/- **W5** (`two_tent`) is proved in `TwoTent.lean`. -/
-
-/- **W6** (`width_error_96`) is proved in `WidthError.lean`. -/
-
-open scoped Classical in
-/-- **W7.** The terminal width (the corollary of §4 at the finite parameters of §5): from
-W1–W6 with `S` a maximum independent set, `R = ⌈12/λ⌉/12` and `|B| = ⌈(25/2)m/R⌉`. Proved
-in `Width.lean` as `graph_width_96_of_parts`, with W3 and W5 as the hypotheses
-`DistancePacking96` and `TwoTent96`; here they are `distance_packing` and `two_tent`. -/
-theorem graph_width_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
-    (hm : (2 : ℝ) ^ 512 ≤ Real.sqrt M) (hU : U ⊆ host M)
-    (hn : (U.card : ℝ) ≤ width * Real.sqrt M)
-    (hdeg : ∀ v ∈ U, (U.filter (G.Adj v)).card ≤ level96)
-    (hquads : 4 * ((edgeFreeQuadruples G U).card : ℝ) ≤
-      width * Real.sqrt M * ((level96 : ℝ) ^ 3 + 8 * (level96 : ℝ) ^ 2))
-    {lam : ℝ} (hlam0 : 1 / 1000 ≤ lam) (hlam1 : lam ≤ sigma)
-    (hα : (1 - lam - recFrac) * Real.sqrt M ≤ (G.induce (U : Set ℕ)).indepNum) :
-    (U.card : ℝ) < (G.induce (U : Set ℕ)).indepNum + 25 / 2 * lam * Real.sqrt M :=
-  graph_width_96_of_parts distance_packing two_tent hm hU hn hdeg hquads hlam0 hlam1 hα
-
-/- ## Stage T: the tail and the assembly -/
-
-/- **T1** (`pair_tail_96`) is proved in `PairTail.lean`. -/
-
-/- **T2** (`host96_bounds`) and **T3** (`short_probability_96`) are proved in `Host.lean`. -/
-
-/-- **T4.** The large event: the union over `cover96` and its leaves (B1–B4, W7), with the
-leaves of `α(G[U]) < seedSize − f·m` contributing nothing (an induced subgraph has no larger
-independence number), and the rest bounded by `IndepTail` and `PairTail96`. Proved in
-`Large.lean` as `large_sidon_probability_96_of_width`, with W7 as the hypothesis
-`GraphWidth96`; here W7 is `graph_width_96`. -/
-theorem large_sidon_probability_96 (hcover : Cover96) (htail : IndepTail)
-    (hpair : PairTail96) {M : ℕ} (hm : (2 : ℝ) ^ 512 ≤ Real.sqrt M) :
-    (deletionLaw (host M) delta).real
-      {ω | containsSidon (host M \ deleted (host M) ω) (seedSize M sigma)} < 1 / 4 :=
-  large_sidon_probability_96_of_width graph_width_96 hcover htail hpair hm
-
-/- **T5** (`visible_gap_96_of_large`) is proved in `Host.lean`. -/
-
-/-- **Target.** For every `N ≥ 2^1024`, `ℓ(N) < (24/25)·√N`. -/
-theorem visible_gap_96 :
-    ∀ N : ℕ, 2 ^ 1024 ≤ N → (Erdos530FC.ell N : ℝ) < (24 / 25) * Real.sqrt N := fun N hN =>
-  visible_gap_96_of_large N hN
-    (large_sidon_probability_96 cover96 indepTail_holds pair_tail_96 (host96_bounds N hN).2.2.1)
-
-end
-
-end ErdosSwarm.Erdos530Gap96
