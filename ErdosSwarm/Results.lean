@@ -32,6 +32,7 @@ import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos918EqAleph0
+import ErdosSwarm.Erdos999Easy
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
@@ -408,6 +409,12 @@ theorem erdos_918_variants_eq_aleph_0_all_subgraphs_parts_i : type_of% @_root_.E
 vertices. -/
 theorem erdos_918_variants_eq_aleph_0_all_subgraphs_parts_ii : type_of% @_root_.Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii :=
   ErdosSwarm.Erdos918.eq_aleph_0_all_subgraphs_parts_ii
+
+/-- Erdős #999, textbook (the easy direction of Duffin–Schaeffer): if almost every real is
+approximable by reduced fractions `p/q` within `f(q)/q`, then `∑ φ(q) f(q)/q` diverges
+(first Borel–Cantelli lemma on `[1, 2]`). -/
+theorem erdos_999_variants_easy_direction : type_of% @_root_.Erdos999.erdos_999.variants.easy_direction :=
+  @ErdosSwarm.Erdos999.easy_direction
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
