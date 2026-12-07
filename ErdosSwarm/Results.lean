@@ -100,6 +100,7 @@ import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
+import ErdosSwarm.Erdos629NTwo
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos10Grechuk
@@ -835,5 +836,11 @@ theorem erdos_340_variants_third : type_of% @_root_.Erdos340.erdos_340.variants.
 elements (same count as #340). -/
 theorem erdos_156_variants_greedy_lower_bound : type_of% @_root_.Erdos156.erdos_156.variants.greedy_lower_bound :=
   ErdosSwarm.Erdos340.erdos_156_greedy_lower_bound
+
+/-- Erdős #629, `n(2) = 6` (Erdős–Rubin–Taylor): `K₃,₃` with lists `{1,2}, {1,3}, {2,3}` on each
+side is not `2`-choosable, and a bipartite graph on at most five vertices is: colour its class of
+at most two vertices so that no list of the other class is used up. -/
+theorem erdos_629_variants_n_two : type_of% @_root_.Erdos629.erdos_629.variants.n_two :=
+  ErdosSwarm.Erdos629.n_two_eq
 
 end ErdosSwarm.Results
