@@ -8,6 +8,7 @@ import ErdosSwarm.Erdos530Gap96.Fingerprint
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.InitialRow
 import ErdosSwarm.Erdos530Gap96.Refined
+import ErdosSwarm.Erdos530Gap96.RepBounds
 import ErdosSwarm.Erdos530Gap96.WidthError
 
 /-!
@@ -70,17 +71,7 @@ theorem leaf_degree96 (C I : Finset ℕ) :
 
 /- ## Stage W: the terminal width `|U| − α < (25/2)λm` (§§2–4 at the finite parameters) -/
 
-/-- **W1.** (3) and (4): the representation bounds of an independent set of a terminal graph. -/
-theorem rep_bounds {M : ℕ} {U S : Finset ℕ} {G : SimpleGraph ℕ}
-    (hm : (2 : ℝ) ^ 512 ≤ Real.sqrt M) (hU : U ⊆ host M)
-    (hn : (U.card : ℝ) ≤ width * Real.sqrt M) (hS : S ⊆ U) (hind : G.IsIndepSet (S : Set ℕ))
-    (hquads : 4 * ((edgeFreeQuadruples G U).card : ℝ) ≤
-      width * Real.sqrt M * ((level96 : ℝ) ^ 3 + 8 * (level96 : ℝ) ^ 2)) :
-    (∑ d ∈ (range (M + 1)).filter (0 < ·), ((diffCount S d).choose 2 : ℝ)) ≤
-        repBound (Real.sqrt M) ∧
-      (∀ d, 0 < d → (diffCount S d : ℝ) ≤ multBound (Real.sqrt M)) ∧
-      ∀ j, (sumCount S j : ℝ) ≤ multBound (Real.sqrt M) := by
-  sorry
+/- **W1** (`rep_bounds`) is proved in `RepBounds.lean`. -/
 
 open scoped Classical in
 /-- **W2.** The progression bound `P` on all of `U` (§2, energy identity and Cauchy–Schwarz). -/

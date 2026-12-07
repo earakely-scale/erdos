@@ -147,7 +147,7 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | B1+B2 | `leaf96`, `leaf_count96` — **proved**, [Refined.lean](Refined.lean) | note §2 ¶1, §5 ¶1 | — | 1 (starter) |
 | B3 | `leaf_degree96` | note §2 ¶1 | — | 1 |
 | B4 | `indepNum_le_96` — **proved**, [Refined.lean](Refined.lean) | note §5 (5) | — | < 1 (starter) |
-| W1 | `rep_bounds` ((3), (4)) | note §2 | — | 2 |
+| W1 | `rep_bounds` ((3), (4)) — **proved**, [RepBounds.lean](RepBounds.lean) | note §2 | — | 2 |
 | W2 | `prog_bound` (`P`) | note §2 | — | 1–2 |
 | W3 | `distance_packing` ((7)) | note §3, Lemma | W1 (`J`), W2 (`P`) as inputs | 4–6 |
 | W4 | `energy_inequality` ((8)) — **proved**, [Energy.lean](Energy.lean) | note §3, last ¶ | — | 2 |

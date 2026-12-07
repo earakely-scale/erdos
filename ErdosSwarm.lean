@@ -238,6 +238,7 @@ import ErdosSwarm.Erdos530Gap96.InitialNumbers
 import ErdosSwarm.Erdos530Gap96.InitialRow
 import ErdosSwarm.Erdos530Gap96.Cover
 import ErdosSwarm.Erdos530Gap96.Refined
+import ErdosSwarm.Erdos530Gap96.RepBounds
 import ErdosSwarm.Erdos530Gap96.WidthError
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
