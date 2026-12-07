@@ -116,6 +116,7 @@ import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
+import ErdosSwarm.Erdos1048Best
 
 /-!
 # Results
@@ -915,5 +916,11 @@ theorem erdos_318_single_even : type_of% @_root_.Erdos318.erdos_318.variants.con
 positive even element, so by `contain_single_even` they fail `P₁`. -/
 theorem erdos_318_parts_i : type_of% @_root_.Erdos318.erdos_318.parts.i :=
   ErdosSwarm.Erdos318.parts_i
+
+/-- Erdős #1048, `variants.diam_ge_two_is_best` (Erdős–Herzog–Piranian): for `f = z^n` with
+`n ≥ 1`, `{z : |f(z)| ≤ 1}` is the closed unit disk, so the component through `0` has diameter
+exactly `2`. -/
+theorem erdos_1048_diam_best : type_of% @_root_.Erdos1048.erdos_1048.variants.diam_ge_two_is_best :=
+  ErdosSwarm.Erdos1048.diam_ge_two_is_best
 
 end ErdosSwarm.Results

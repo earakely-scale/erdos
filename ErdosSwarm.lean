@@ -586,6 +586,7 @@ import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos270Linear
+import ErdosSwarm.Erdos1048Best
 
 /-!
 # The erdos swarm's proofs
