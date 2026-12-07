@@ -152,7 +152,7 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | W3 | `distance_packing` ((7)) | note §3, Lemma | W1 (`J`), W2 (`P`) as inputs | 4–6 |
 | W4 | `energy_inequality` ((8)) — **proved**, [Energy.lean](Energy.lean) | note §3, last ¶ | — | 2 |
 | W5 | `two_tent` (Lemma 4, (9)) | note §4 | W5a–W5e | see below |
-| W6 | `width_error_96` ((12) and the side condition) | note §5 | — | 1–2 |
+| W6 | `width_error_96` ((12) and the packing side conditions) — **proved**, [WidthError.lean](WidthError.lean) | note §5 | — | 1–2 |
 | W7 | `graph_width_96` | note §4 corollary, §5 | W1–W6, B4 | 2–3 |
 | T1 | `pair_tail_96` — **proved**, [PairTail.lean](PairTail.lean) (`tail96_check.py`) | note §5, `tilt_probe.py` | — | 1–2 |
 | T2, T3, T5 | `host96_bounds`, `short_probability_96`, `visible_gap_96_of_large` — **proved**, [Host.lean](Host.lean) | note §5 | — | 1 (starter) |

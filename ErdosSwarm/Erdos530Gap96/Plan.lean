@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos530Gap96.Fingerprint
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.InitialRow
 import ErdosSwarm.Erdos530Gap96.Refined
+import ErdosSwarm.Erdos530Gap96.WidthError
 
 /-!
 # Proof plan for `ℓ(N) < (24/25)·√N` at `N ≥ 2^1024` (Erdős #530)
@@ -124,14 +125,7 @@ theorem two_tent (n : ℕ) (hn : 150 ≤ n) (S : Finset ℕ) (y : ℕ → ℝ) {
       w ^ 2 * ∑ a ∈ S, ∑ b ∈ S, W96 (y a - y b) + 25 / 2 * w * ∑ a ∈ S, W96 (z - y a) := by
   sorry
 
-/-- **W6.** The finite error (12) and the packing side condition at `25/2 ≤ R ≤ 1000`. -/
-theorem width_error_96 {m R : ℝ} (hm : (2 : ℝ) ^ 512 ≤ m) (hR0 : 25 / 2 ≤ R) (hR1 : R ≤ 1000) :
-    W96 0 * (3136 * m * multBound m / packScale m ^ 2 +
-        14 * R * level96 / m * (1 + 300 * multBound m + 8 * packScale m) +
-        R ^ 2 / m ^ 2 * (48 * progBound m + 100 * quadBound m + 2 * repBound m + width * m)) <
-      4 / 10000 ∧
-    2 * (14 * m) * multBound m ≤ packScale m ^ 2 ∧ 1 ≤ packScale m := by
-  sorry
+/- **W6** (`width_error_96`) is proved in `WidthError.lean`. -/
 
 open scoped Classical in
 /-- **W7.** The terminal width (the corollary of §4 at the finite parameters of §5): from
