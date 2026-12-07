@@ -90,6 +90,7 @@ import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos1182RamseyGe
+import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos942Limsup
@@ -749,6 +750,16 @@ theorem erdos_292_variants_two_mul : type_of% @_root_.Erdos292.erdos_292.variant
 vertices induce a graph of chromatic number at least 3. -/
 theorem erdos_640_variants_three : type_of% @_root_.Erdos640.erdos_640.variants.three :=
   ErdosSwarm.Erdos640.three
+
+/-- Erdős #674: `x^x y^y = z^z` has a solution with `x, y, z > 1`, e.g. Ko's
+`(2^12 3^6, 2^8 3^8, 2^11 3^7)` (the exponents of `2` and of `3` balance). -/
+theorem erdos_674 : type_of% @_root_.Erdos674.erdos_674 :=
+  ErdosSwarm.Erdos674.solutionSet_nonempty
+
+/-- Erdős #674, `variants.infinite`: Ko's family `2^(A+2n) a^(2a)`, `2^A a^(2a+2)`,
+`2^(A+n+1) a^(2a+1)` (`a = 2^n - 1`, `A = 2^(n+1)(2^n - n - 1)`, `n ≥ 2`) is unbounded. -/
+theorem erdos_674_variants_infinite : type_of% @_root_.Erdos674.erdos_674.variants.infinite :=
+  ErdosSwarm.Erdos674.solutionSet_infinite
 
 /-- Erdős #942, textbook: `h(n)`, the number of powerful integers in `[n², (n + 1)²)`, has
 `limsup h(n) = ∞`. Simultaneous Dirichlet approximation of `d / p^{3/2}` for `2k` primes `p` puts
