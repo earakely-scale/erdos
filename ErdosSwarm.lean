@@ -277,6 +277,7 @@ import ErdosSwarm.Erdos530Gap78.GridLower
 import ErdosSwarm.Erdos530Gap78.Main89
 import ErdosSwarm.Erdos530Gap78.Main78
 import ErdosSwarm.Erdos530Limsup
+import ErdosSwarm.Erdos556C4
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Acnodal
 import ErdosSwarm.Erdos588Count
