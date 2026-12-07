@@ -111,6 +111,7 @@ import ErdosSwarm.Erdos5Asym
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos5GapDensity
 import ErdosSwarm.Erdos5NinePoint
+import ErdosSwarm.Erdos5IntervalWindow
 import ErdosSwarm.Erdos627
 import ErdosSwarm.Erdos627Binomial
 import ErdosSwarm.Erdos627Conditional
