@@ -1,0 +1,6 @@
+254,581 reflected center/length cases in 23,035 blocks
+721 extensible cases, grid margin at least 1/50
+seconds 18.2
+{'blocks': 23035, 'entries': 17023621, 'nonunit': 16779158, 'nonunit_far': 6188126, 'maxc': 147785, 'bits': 178454460}
+approx MB as decimal source: 119.2
+exit 0

@@ -1,0 +1,17 @@
+254,581 reflected center/length cases in 23,035 blocks
+721 extensible cases, grid margin at least 1/50
+seconds 19.2
+{'blocks': 23035, 'entries': 17023621, 'nonunit': 16779158, 'nonunit_far': 6188126, 'maxc': 147785, 'bits': 178454460}
+blocks 23035 min energy slack 0.004928538440104985
+lengths [150,200): blocks 440, min slack 0.00493 at n'=178 centres 0..5, median 1.3083
+lengths [200,300): blocks 1192, min slack 0.00747 at n'=200 centres 0..5, median 1.3063
+lengths [300,400): blocks 1608, min slack 0.00712 at n'=399 centres 0..5, median 1.3438
+lengths [400,600): blocks 4464, min slack 0.00623 at n'=596 centres 0..5, median 1.3455
+lengths [600,900): blocks 8465, min slack 0.00573 at n'=719 centres 0..5, median 1.3447
+lengths [900,1200): blocks 5315, min slack 1.34257 at n'=1198 centres 575..586, median 1.3436
+lengths [1200,1441): blocks 1551, min slack 1.34180 at n'=1412 centres 693..704, median 1.3425
+left arm [0,50): blocks 3595, min slack 0.00493 at n'=178 centres 0..5
+left arm [50,150): blocks 5068, min slack 1.23221 at n'=166 centres 72..83
+left arm [150,300): blocks 6336, min slack 1.34083 at n'=886 centres 167..178
+left arm [300,721): blocks 8036, min slack 1.34180 at n'=1412 centres 693..704
+exit 0
