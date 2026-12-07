@@ -93,6 +93,7 @@ import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos942Limsup
+import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos340Third
 
 /-!
@@ -686,6 +687,15 @@ theorem erdos_12_isGood_example : type_of% @_root_.Erdos12.isGood_example :=
 consecutive positive integers) is the number of odd divisors of `n`. -/
 theorem erdos_358_f_id : type_of% @_root_.Erdos358.f_id :=
   ErdosSwarm.Erdos358.f_id_eq_card_odd_divisors
+
+/-- Erdős #459: for `u ≥ 2`, the least `v > u` whose prime factors all divide `u` satisfies
+`u + 2 ≤ f u ≤ u²` (`u²` qualifies, `u + 1` is coprime to `u`). -/
+theorem erdos_459 : type_of% @_root_.Erdos459.erdos_459 :=
+  @ErdosSwarm.Erdos459.bounds
+
+/-- Erdős #459, `upper_tight`: `f p = p²` for a prime `p` (the powers of `p` above `p`). -/
+theorem erdos_459_variants_upper_tight : type_of% @_root_.Erdos459.erdos_459.variants.upper_tight :=
+  @ErdosSwarm.Erdos459.f_prime
 
 /-- `f₂(n) = F₂(n) = n.choose 2` (Erdős #669, `k = 2`): an `n`-point set with no three collinear
 points has exactly `n.choose 2` lines, each with exactly two points, and no `n`-point set has more
