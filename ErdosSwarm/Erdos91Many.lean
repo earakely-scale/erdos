@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos91Density
+import ErdosSwarm.Erdos91Similar
 import ErdosSwarm.Erdos91SimilarCount
 
 /-!
@@ -73,14 +74,7 @@ theorem hasDensity_one_plateau (k : ℕ) :
 
 private def similaritySetoid : Setoid (Finset ℝ²) where
   r := DilationEquivSimilar
-  iseqv := {
-    refl := fun A => ⟨DilationEquiv.refl _, Set.image_id _⟩
-    symm := by
-      rintro A B ⟨f, hf⟩
-      exact ⟨f.symm, hf ▸ f.toEquiv.symm_image_image _⟩
-    trans := by
-      rintro A B C ⟨f, hf⟩ ⟨g, hg⟩
-      exact ⟨f.trans g, by rw [← hg, ← hf, Set.image_image]; rfl⟩ }
+  iseqv := dilationEquivSimilar_equivalence
 
 /-- When `k = d + 3`, the binomial number of subsets eventually dominates the
 product of the quadratic class-size bound and the requested number of classes. -/
