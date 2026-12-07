@@ -45,6 +45,7 @@ import ErdosSwarm.Erdos91Five
 import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos944
+import ErdosSwarm.Erdos944KGeFive
 
 /-!
 # Results
@@ -314,5 +315,13 @@ critical but no edge is critical. The witness is the circulant `C₁₇(1, 3, 4,
 of Erdős #944, not the open problem. -/
 theorem erdos_944_variants_dirac_conjecture_k_eq_5 : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_eq_5 :=
   ErdosSwarm.Erdos944.dirac_conjecture_k_eq_5
+
+/-- Dirac's conjecture for every `k ≥ 5` (Jensen 2002): a `k`-chromatic graph in which every vertex
+is critical but no edge is critical. Proved by a different construction from Jensen's: Lattanzio's
+grid complement for composite `k - 1`, the circulant `C₂₁(1, 3, 4, 5, 6)` for `k = 6`, and the
+complement of `C_{4m+1}(±{1, 3, 5, 7, 8, 9, 11})` for prime `m = k - 1 ≥ 7`. A solved variant of
+Erdős #944, not the open problem. -/
+theorem erdos_944_variants_dirac_conjecture_k_ge_five : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_ge_five :=
+  @ErdosSwarm.Erdos944.dirac_conjecture_k_ge_five
 
 end ErdosSwarm.Results
