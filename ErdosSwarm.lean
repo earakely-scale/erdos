@@ -455,6 +455,7 @@ import ErdosSwarm.Erdos944Uniform
 import ErdosSwarm.Erdos944SmallK
 import ErdosSwarm.Erdos944Count
 import ErdosSwarm.Erdos944Degree
+import ErdosSwarm.Erdos944Separated
 
 /-!
 # The erdos swarm's proofs
