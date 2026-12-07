@@ -1,10 +1,10 @@
 # Erdős #530 in Lean: the plan for 24/25 (`visible_gap_96`)
 
-**Status: a plan. Nothing below is proved in Lean yet.** [Plan.lean](Plan.lean) states every
+**Status: a plan. Proved so far: T2, T3, T5 ([Host.lean](Host.lean)).** [Plan.lean](Plan.lean) states every
 new lemma with `sorry` and proves the target from them and from the accepted
 `Erdos530Gap78.indepTail_holds`. It is not imported from the library root.
-`lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports 20 `declaration uses 'sorry'`
-warnings, one per lemma of the table below, and none for `visible_gap_96`. So Lean already
+`lake env lean ErdosSwarm/Erdos530Gap96/Plan.lean` reports one `declaration uses 'sorry'`
+warning per lemma of the table below not yet proved (17 now), and none for `visible_gap_96`. So Lean already
 checks that **the lemmas imply the target**. What remains is to prove the lemmas.
 
 ```lean
@@ -150,7 +150,7 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | W6 | `width_error_96` ((12) and the side condition) | note §5 | — | 1–2 |
 | W7 | `graph_width_96` | note §4 corollary, §5 | W1–W6, B4 | 2–3 |
 | T1 | `pair_tail_96` | note §5, `tilt_probe.py` | — | 1–2 |
-| T2, T3, T5 | `host96_bounds`, `short_probability_96`, `visible_gap_96_of_large` | note §5 | — | 1 (starter) |
+| T2, T3, T5 | `host96_bounds`, `short_probability_96`, `visible_gap_96_of_large` — **proved**, [Host.lean](Host.lean) | note §5 | — | 1 (starter) |
 | T4 | `large_sidon_probability_96` | note §5 | statement only | 2–3 |
 
 **W5 is split into five briefs:**

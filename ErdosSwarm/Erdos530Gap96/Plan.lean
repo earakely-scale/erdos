@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap75.Main512
 import ErdosSwarm.Erdos530Gap96.Data
+import ErdosSwarm.Erdos530Gap96.Host
 
 /-!
 # Proof plan for `ℓ(N) < (24/25)·√N` at `N ≥ 2^1024` (Erdős #530)
@@ -197,19 +198,7 @@ theorem graph_width_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
 theorem pair_tail_96 : PairTail96 := by
   sorry
 
-/-- **T2.** The host bounds; a copy of `Erdos530Gap75.host75_bounds`. -/
-theorem host96_bounds (N : ℕ) (hN : 2 ^ 1024 ≤ N) :
-    let M := host96 N
-    N ≤ M ∧ M ≤ 2 * N ∧ (2 : ℝ) ^ 512 ≤ Real.sqrt M ∧
-      (1 - sigma) * Real.sqrt M < (24 / 25 : ℝ) * Real.sqrt N ∧
-      (delta : ℝ) * M + (eta / 2) * N ≤ (M : ℝ) - N := by
-  sorry
-
-/-- **T3.** The short event; a copy of `Erdos530Gap75.short_probability_75`. -/
-theorem short_probability_96 (N : ℕ) (hN : 2 ^ 1024 ≤ N) :
-    let M := host96 N
-    (deletionLaw (host M) delta).real {ω | (host M \ deleted (host M) ω).card < N} < 1 / 4 := by
-  sorry
+/- **T2** (`host96_bounds`) and **T3** (`short_probability_96`) are proved in `Host.lean`. -/
 
 /-- **T4.** The large event: the union over `cover96` and its leaves (B1–B4, W7), with the
 leaves of `α(G[U]) < seedSize − f·m` contributing nothing (an induced subgraph has no larger
@@ -221,13 +210,7 @@ theorem large_sidon_probability_96 (hcover : Cover96) (htail : IndepTail)
       {ω | containsSidon (host M \ deleted (host M) ω) (seedSize M sigma)} < 1 / 4 := by
   sorry
 
-/-- **T5.** Step 7: a copy of `Erdos530Gap75.visible_gap_75_of_large` with T2, T3. -/
-theorem visible_gap_96_of_large (N : ℕ) (hN : 2 ^ 1024 ≤ N)
-    (hlarge : (deletionLaw (host (host96 N)) delta).real
-      {ω | containsSidon (host (host96 N) \ deleted (host (host96 N)) ω)
-        (seedSize (host96 N) sigma)} < 1 / 4) :
-    (Erdos530FC.ell N : ℝ) < (24 / 25) * Real.sqrt N := by
-  sorry
+/- **T5** (`visible_gap_96_of_large`) is proved in `Host.lean`. -/
 
 /-- **Target.** For every `N ≥ 2^1024`, `ℓ(N) < (24/25)·√N`. -/
 theorem visible_gap_96 :
