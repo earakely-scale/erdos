@@ -348,6 +348,7 @@ import ErdosSwarm.Erdos588Count
 import ErdosSwarm.Erdos588Finite
 import ErdosSwarm.Erdos588Grid
 import ErdosSwarm.Erdos588GridDirections
+import ErdosSwarm.Erdos1069Lattice
 import ErdosSwarm.Erdos588Monotone
 import ErdosSwarm.Erdos588Karteszi
 import ErdosSwarm.Erdos588Paraboloid

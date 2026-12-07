@@ -52,6 +52,7 @@ import ErdosSwarm.Erdos588Karteszi
 import ErdosSwarm.Erdos588GridDirections
 import ErdosSwarm.Erdos588NearQuadratic
 import ErdosSwarm.Erdos588Grunbaum
+import ErdosSwarm.Erdos1069Lattice
 import ErdosSwarm.Erdos69Irrationality
 import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
@@ -417,6 +418,11 @@ estimate `f_k(n) ≥ c n ^ (2 - C / √(log n))` eventually beats any exponent b
 `1 + 1 / (k - 2) < 2`. -/
 theorem erdos_588_variants_grunbaum : type_of% @_root_.Erdos588.erdos_588.variants.grunbaum :=
   ErdosSwarm.Erdos588.grunbaum_of_solymosi_stojakovic erdos_588_variants_solymosi_stojakovic
+
+/-- Erdős #1069, textbook example: the `m × m` lattice is a set of `m²` points with at least `2m`
+lines containing `m` of them (its rows and columns). -/
+theorem erdos_1069_variants_lattice : type_of% @_root_.Erdos1069.erdos_1069.variants.lattice :=
+  ErdosSwarm.Erdos1069.lattice
 
 /-- `f_k(n)` is not `O(n ^ (1 + 1 / (k - 2)))` for `k ≥ 4`, again from the Solymosi–Stojaković
 estimate. -/
