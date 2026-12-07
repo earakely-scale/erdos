@@ -53,6 +53,7 @@ import ErdosSwarm.Erdos252PrimeTuples
 import ErdosSwarm.Erdos252Schinzel
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos44Lower
+import ErdosSwarm.Erdos494Kruyt
 import ErdosSwarm.Erdos36Lower
 import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30ThreeEntry
@@ -552,6 +553,12 @@ theorem erdos_588_variants_sylvester : type_of% @Erdos588.erdos_588.variants.syl
 finite bound `n² - 3n ≤ 6 f₃(n)`. -/
 theorem erdos_588_variants_three_lower : type_of% @Erdos588.erdos_588.variants.three_lower :=
   ErdosSwarm.Erdos588.three_lower_eventually
+
+/-- Kruyt: for `k > 2` a `k`-set `A ⊆ ℂ` is not determined by its multiset of `k`-sums, which is
+just `{∑ A}`. With `C = {2, …, k − 1}`, the sets `C ∪ {1, −1}` and `C ∪ {i, −i}` differ but have
+the same sum. -/
+theorem erdos_494_variants_k_eq_card : type_of% @_root_.Erdos494.erdos_494.variants.k_eq_card :=
+  ErdosSwarm.Erdos494.k_eq_card
 
 /-- Kárteszi (1963): `f_k(n) ≫_k n log n` for `k ≥ 4`. The grid `{0, …, k-1}^d` has `d k^(d-1)`
 coordinate lines with `k` points each; a faithful projection to the plane gives
