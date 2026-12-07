@@ -160,10 +160,11 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 
 **W5 is split into five briefs:**
 
-* **W5a: rounding.** For every shift `v`, round the coordinates to the node `⌊12y + v⌋`.
-  The expectation over `v` of the grid functional equals the continuous one, because all
-  knots of `W` lie on the mesh `1/12`. Uniform in `v`, so the strict margin survives. 1–2
-  turns.
+* **W5a (rounding) is proved.** For a common uniform shift `v ∈ [0,1)`, `integral_gridW_floor`
+  identifies the mean rounded weight of each pair with its two-tent weight. Atoms at either
+  endpoint round to nodes in `[0,n]`. The theorem `two_tent_of_grid` derives (9) from the
+  inequality on every grid centre. The theorem `two_tent_of_charges` takes (10) as its
+  hypothesis, in the form that W5e will supply. [Rounding.lean](Rounding.lean)
 * **W5b: the charge inequality** — **proved**, [Charge.lean](Charge.lean). `G` is positive
   semidefinite (box structure: the broad tent counts windows of length 72; the narrow tent is
   diagonal). Expanding `(v′ − c)ᵀG(v′ − c) ≥ 0` gives (9) from (10). In Lean:
