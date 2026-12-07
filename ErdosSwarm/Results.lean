@@ -104,6 +104,7 @@ import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos1182RamseyGe
+import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos640Three
@@ -907,6 +908,11 @@ theorem erdos_340_variants_third : type_of% @_root_.Erdos340.erdos_340.variants.
 elements (same count as #340). -/
 theorem erdos_156_variants_greedy_lower_bound : type_of% @_root_.Erdos156.erdos_156.variants.greedy_lower_bound :=
   ErdosSwarm.Erdos340.erdos_156_greedy_lower_bound
+
+/-- Erdős #650 (ii): `f(m) ≤ √m` fails, since `f(2) = 2`. For `A = {p, q}` with `p < q ≤ N`,
+every interval `(x, x + 2N)` holds a multiple of `q` and two multiples of `p`, and `f(m) ≤ m`. -/
+theorem erdos_650_parts_ii : type_of% @_root_.Erdos650.erdos_650.parts.ii :=
+  ErdosSwarm.Erdos650.parts_ii
 
 /-- Erdős #629, `n(2) = 6` (Erdős–Rubin–Taylor): `K₃,₃` with lists `{1,2}, {1,3}, {2,3}` on each
 side is not `2`-choosable, and a bipartite graph on at most five vertices is: colour its class of
