@@ -44,6 +44,7 @@ import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
 import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos556Odd
+import ErdosSwarm.Erdos944
 
 /-!
 # Results
@@ -307,5 +308,11 @@ theorem erdos_20_variants_erdos_rado_bound : type_of% @Erdos20.erdos_20.variants
 solved variant of Erdős #556. -/
 theorem erdos_556_variants_odd_lower_bound : type_of% @Erdos556.erdos_556.variants.odd_lower_bound :=
   ErdosSwarm.Erdos556.odd_lower_bound
+
+/-- Dirac's conjecture for `k = 5` (Brown 1992): a 5-chromatic graph in which every vertex is
+critical but no edge is critical. The witness is the circulant `C₁₇(1, 3, 4, 5)`; a solved variant
+of Erdős #944, not the open problem. -/
+theorem erdos_944_variants_dirac_conjecture_k_eq_5 : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_eq_5 :=
+  ErdosSwarm.Erdos944.dirac_conjecture_k_eq_5
 
 end ErdosSwarm.Results

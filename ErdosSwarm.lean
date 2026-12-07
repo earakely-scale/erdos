@@ -28,6 +28,7 @@ import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos840
 import ErdosSwarm.Erdos944Basic
 import ErdosSwarm.Erdos945
+import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos329
