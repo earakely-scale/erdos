@@ -237,6 +237,12 @@ inductive Step
 /-- Polynomial number `i` when `vals` lists the `n` polynomials so far, latest first. -/
 def get (vals : List Poly) (n i : ℕ) : Poly := vals.getD (n - 1 - i) []
 
+/-- An index at or beyond `n` selects the newest polynomial, or `[]` for an empty history. -/
+theorem get_eq_headD_of_le (vals : List Poly) {n i : ℕ} (hi : n ≤ i) :
+    get vals n i = vals.headD [] := by
+  rw [get, Nat.sub_eq_zero_of_le ((Nat.sub_le n 1).trans hi)]
+  cases vals <;> rfl
+
 /-- Replay a trace with allowed factors `fs`. -/
 def run (fs : List Poly) : List Step → ℕ → List Poly → Option (ℕ × List Poly)
   | [], n, vals => some (n, vals)

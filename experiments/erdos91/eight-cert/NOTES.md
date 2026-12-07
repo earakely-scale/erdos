@@ -20,8 +20,11 @@ soundness theorems conclude `¬ Equations x y s T` for the shared equations of
   their values with `vertex x y s q` and `edge x y s q q'` of the shared module, for
   `s = lab x y base`.
 * The allowed factors are `x, x − 1, y, y − 1, x − y`, plus `x − 4` when the base is x, in the order
-  of NOTES §"Checking the arithmetic". An out-of-range factor index defaults to the constant 1, and
-  an out-of-range polynomial index defaults to 0. Both are harmless.
+  of NOTES §"Checking the arithmetic". An out-of-range factor index defaults to the constant 1.
+  For a polynomial index `i ≥ n`, natural subtraction gives `n - 1 - i = 0`, so `get` returns the
+  newest polynomial in a nonempty history and `[]` in an empty history (`get_eq_headD_of_le`).
+  Under `AllZero x y vals`, every stored polynomial vanishes at `(x, y)`, and `eval_get` proves
+  that the lookup evaluates to zero for every index.
 * `not_equations_one_of_checkRef`: suppose `checkRef 0 r = true`, `x ≠ 0, 1`, `y ≠ 0, 1` and
   `x ≠ y`. Then every `T : Finset (Fin 27)` containing the profiles of r has `¬ Equations x y 1 T`.
   `not_equations_x_of_checkRef` is the same for `checkRef 1` and `s = x`, with also `x ≠ 4`.
