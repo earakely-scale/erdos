@@ -70,6 +70,7 @@ import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos669KTwo
+import ErdosSwarm.Erdos670DimOne
 
 /-!
 # Results
@@ -203,6 +204,11 @@ theorem erdos_682_variants_dickson_counterexample : type_of% @_root_.Erdos682.er
 diameter at least `C(n, 2)`. -/
 theorem erdos_670_variants_choose_two : type_of% @_root_.Erdos670.erdos_670.variants.choose_two :=
   ErdosSwarm.Erdos670.choose_two_le_diam_euclidean
+
+/-- Erdős #670 for `d = 1` (Erdős [Er97f]): `n` points of `ℝ¹` with separated distances have
+diameter at least `(1 - ε) n²` for all large `n`. -/
+theorem erdos_670_variants_dim_one : type_of% @_root_.Erdos670.erdos_670.variants.dim_one :=
+  ErdosSwarm.Erdos670.dim_one
 
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
