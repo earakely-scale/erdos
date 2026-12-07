@@ -157,7 +157,7 @@ Estimates are agent turns (about one hour) for a member who knows the files name
 | W7 | `graph_width_96` | note §4 corollary, §5 | W1–W6, B4 | 2–3 |
 | T1 | `pair_tail_96` — **proved**, [PairTail.lean](PairTail.lean) (`tail96_check.py`) | note §5, `tilt_probe.py` | — | 1–2 |
 | T2, T3, T5 | `host96_bounds`, `short_probability_96`, `visible_gap_96_of_large` — **proved**, [Host.lean](Host.lean) | note §5 | — | 1 (starter) |
-| T4 | `large_sidon_probability_96` | note §5 | statement only | 2–3 |
+| T4 | `large_sidon_probability_96` — **proved from W7**, [Large.lean](Large.lean) (`large_sidon_probability_96_of_width`, W7 as the hypothesis `GraphWidth96`) | note §5 | statement only | 2–3 |
 
 **W5 is split into five briefs:**
 

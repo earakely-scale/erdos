@@ -6,6 +6,7 @@ import ErdosSwarm.Erdos530Gap96.Data
 import ErdosSwarm.Erdos530Gap96.Energy
 import ErdosSwarm.Erdos530Gap96.Fingerprint
 import ErdosSwarm.Erdos530Gap96.Host
+import ErdosSwarm.Erdos530Gap96.Large
 import ErdosSwarm.Erdos530Gap96.InitialRow
 import ErdosSwarm.Erdos530Gap96.LeafDegree
 import ErdosSwarm.Erdos530Gap96.Progressions
@@ -125,13 +126,14 @@ theorem graph_width_96 {M : ℕ} {U : Finset ℕ} {G : SimpleGraph ℕ}
 
 /-- **T4.** The large event: the union over `cover96` and its leaves (B1–B4, W7), with the
 leaves of `α(G[U]) < seedSize − f·m` contributing nothing (an induced subgraph has no larger
-independence number), and the rest bounded by `IndepTail` and `PairTail96`. The model is
-`Erdos530Gap75.large_sidon_probability_of_cover`. -/
+independence number), and the rest bounded by `IndepTail` and `PairTail96`. Proved in
+`Large.lean` as `large_sidon_probability_96_of_width`, with W7 as the hypothesis
+`GraphWidth96`; here W7 is `graph_width_96`. -/
 theorem large_sidon_probability_96 (hcover : Cover96) (htail : IndepTail)
     (hpair : PairTail96) {M : ℕ} (hm : (2 : ℝ) ^ 512 ≤ Real.sqrt M) :
     (deletionLaw (host M) delta).real
-      {ω | containsSidon (host M \ deleted (host M) ω) (seedSize M sigma)} < 1 / 4 := by
-  sorry
+      {ω | containsSidon (host M \ deleted (host M) ω) (seedSize M sigma)} < 1 / 4 :=
+  large_sidon_probability_96_of_width graph_width_96 hcover htail hpair hm
 
 /- **T5** (`visible_gap_96_of_large`) is proved in `Host.lean`. -/
 

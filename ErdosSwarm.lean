@@ -238,6 +238,7 @@ import ErdosSwarm.Erdos530Gap96.Progressions
 import ErdosSwarm.Erdos530Gap96.Fingerprint
 import ErdosSwarm.Erdos530Gap96.Host
 import ErdosSwarm.Erdos530Gap96.InitialNumbers
+import ErdosSwarm.Erdos530Gap96.Large
 import ErdosSwarm.Erdos530Gap96.InitialRow
 import ErdosSwarm.Erdos530Gap96.LeafDegree
 import ErdosSwarm.Erdos530Gap96.Cover
