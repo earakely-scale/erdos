@@ -41,6 +41,7 @@ import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
 import ErdosSwarm.Erdos20Rado
+import ErdosSwarm.Erdos556Odd
 
 /-!
 # Results
@@ -285,5 +286,10 @@ theorem erdos_91_variants_five : type_of% @Erdos91.erdos_91.variants.five :=
 /-- The Erdős–Rado sunflower bound `f n k ≤ (k - 1) ^ n * n! + 1`, a solved variant of Erdős #20. -/
 theorem erdos_20_variants_erdos_rado_bound : type_of% @Erdos20.erdos_20.variants.erdos_rado_bound :=
   ErdosSwarm.Erdos20.f_le_pow_mul_factorial_add_one
+
+/-- The odd-cycle lower bound `4n - 3 ≤ R(Cₙ; 3)` for odd `n ≥ 3` (four-block construction), a
+solved variant of Erdős #556. -/
+theorem erdos_556_variants_odd_lower_bound : type_of% @Erdos556.erdos_556.variants.odd_lower_bound :=
+  ErdosSwarm.Erdos556.odd_lower_bound
 
 end ErdosSwarm.Results
