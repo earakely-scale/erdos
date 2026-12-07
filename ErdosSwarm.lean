@@ -134,6 +134,7 @@ import ErdosSwarm.Erdos252Cubic
 import ErdosSwarm.Erdos252SchinzelTuples
 import ErdosSwarm.Erdos252StirlingConstant
 import ErdosSwarm.Erdos252StirlingPrefix
+import ErdosSwarm.Erdos252PrimeTuples
 import ErdosSwarm.Erdos30Lower
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos36Lower

@@ -45,6 +45,7 @@ import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
+import ErdosSwarm.Erdos252PrimeTuples
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos36Lower
@@ -358,6 +359,12 @@ theorem erdos_252_variants_k_eq_one : type_of% @Erdos252.erdos_252.variants.k_eq
 
 theorem erdos_252_variants_k_eq_two : type_of% @Erdos252.erdos_252.variants.k_eq_two :=
   ErdosSwarm.Erdos252.k_eq_two
+
+/-- Erdős #252 under the prime `k`-tuples hypothesis, for every `k ≥ 4`: along multiples `n`
+of `(k!)^k` with every `n/j + 1` prime, the finite prefix stays near an integer plus the
+nonintegral Stirling constant `C(k)`. -/
+theorem erdos_252_variants_prime_tuples : type_of% @_root_.Erdos252.erdos_252.variants.prime_tuples :=
+  ErdosSwarm.Erdos252.prime_tuples
 
 theorem erdos_30_erdos_turan : type_of% @Erdos30.erdos_30.variants.erdos_turan := by
   refine ⟨2, ?_⟩
