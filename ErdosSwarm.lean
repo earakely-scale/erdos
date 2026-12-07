@@ -444,6 +444,7 @@ import ErdosSwarm.Erdos944Strip2
 import ErdosSwarm.Erdos944Square22
 import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos1205Upper
+import ErdosSwarm.Erdos1205Eventually
 import ErdosSwarm.Erdos944Cube
 import ErdosSwarm.Erdos944Odd
 import ErdosSwarm.Erdos944KGeFive
