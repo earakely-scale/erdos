@@ -43,6 +43,8 @@ import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Cubic
 import ErdosSwarm.Erdos588Sylvester
 import ErdosSwarm.Erdos588Karteszi
+import ErdosSwarm.Erdos588GridDirections
+import ErdosSwarm.Erdos588NearQuadratic
 import ErdosSwarm.Erdos69Irrationality
 import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
@@ -324,6 +326,14 @@ coordinate lines with `k` points each; a faithful projection to the plane gives
 `d k^(d-1) ≤ f_k(k^d)`, and monotonicity of `f_k` fills in the other `n`. -/
 theorem erdos_588_variants_karteszi : type_of% @_root_.Erdos588.erdos_588.variants.karteszi :=
   ErdosSwarm.Erdos588.karteszi_lower_bound
+
+/-- Solymosi–Stojaković (2013): for `k ≥ 4`, `f_k(n) ≥ c n^(2 - C/√(log n))` for large `n`.
+Equal-radius directions in the grid `{0, …, m-1}^d`, lifted to layered paraboloids and projected
+to the plane, give `m^(2d) ≤ (1 + d (m-1)^2) f_k(k (k m)^d)`; taking `m = 2^d` and monotonicity
+of `f_k` between consecutive sizes gives the asymptotic bound. -/
+theorem erdos_588_variants_solymosi_stojakovic : type_of% @_root_.Erdos588.erdos_588.variants.solymosi_stojakovic :=
+  ErdosSwarm.Erdos588.solymosi_stojakovic_of_grid_bound fun _k hk m d _ _ =>
+    ErdosSwarm.Erdos588.pow_two_mul_le_mul_numLinesWithPointsMax (by omega) m d
 
 /-- Irrationality of the binary series of distinct prime-factor counts. -/
 theorem erdos_69_main : type_of% @Erdos69.erdos_69 :=
