@@ -25,7 +25,8 @@ noncomputable def fourfoldSquareMass (A : Set ℕ) (X : ℕ) : ℕ :=
 theorem fourfoldSquareMass_mono (A : Set ℕ) : Monotone (fourfoldSquareMass A) :=
   fun _ _ h => sum_le_sum_of_subset (filter_subset_filter _ (range_mono h))
 
-private theorem twice_choose_two_add (k : ℕ) : 2 * k.choose 2 + k = k ^ 2 := by
+/-- The ordered pairs split into two orientations of each distinct pair and the diagonal. -/
+theorem twice_choose_two_add (k : ℕ) : 2 * k.choose 2 + k = k ^ 2 := by
   induction k with
   | zero => decide
   | succ k ih =>
