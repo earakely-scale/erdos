@@ -95,7 +95,8 @@ theorem sumRep_eq_zero_iff_not_mem_add (A : Set ℕ) (s : ℕ) :
   · rintro ⟨a, ha, b, hb, rfl⟩
     exact ⟨(a, b), mem_filter.mpr ⟨mem_antidiagonal.mpr rfl, ha, hb⟩⟩
 
-private theorem sum_excess_comparison (A : Set ℕ) (X base slope oddLoss : ℕ) (f : ℕ → ℕ)
+/-- Sum a scalar comparison with separate losses for missing and odd-count targets. -/
+theorem sum_excess_comparison (A : Set ℕ) (X base slope oddLoss : ℕ) (f : ℕ → ℕ)
     (h : ∀ r, base + slope * (r * (r - 2)) ≤
       f r + (if r = 0 then base else 0) + (if Odd r then oddLoss else 0)) :
     base * X + slope * representationExcessMass A X ≤

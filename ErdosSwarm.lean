@@ -117,6 +117,7 @@ import ErdosSwarm.Erdos21Lower
 import ErdosSwarm.Erdos21FFive
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28Collisions
+import ErdosSwarm.Erdos28CubicFirst
 import ErdosSwarm.Erdos28DigitalBasis
 import ErdosSwarm.Erdos28DigitalMomentGrowth
 import ErdosSwarm.Erdos28DigitalMoments
