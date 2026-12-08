@@ -58,6 +58,7 @@ import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos494Kruyt
 import ErdosSwarm.Erdos494Tao
+import ErdosSwarm.Erdos494SelfridgeStraus
 import ErdosSwarm.Erdos36Lower
 import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30ThreeEntry
@@ -618,6 +619,12 @@ theorem erdos_494_variants_card_eq_2k : type_of% @_root_.Erdos494.erdos_494.vari
 `{1, ζ², ζ³, ζ⁴}` both have the products of three elements `{1, ζ, ζ³, ζ⁵}`. -/
 theorem erdos_494_variants_product : type_of% @_root_.Erdos494.erdos_494.variants.product :=
   ErdosSwarm.Erdos494.product
+
+/-- Selfridge–Straus: for `k = 2`, if `|A| = |B| = n` is not a power of two and `A, B ⊆ ℂ` have the
+same multiset of pair sums, then `A = B`. The pair sums fix every power sum `∑ a ^ t`, because
+the coefficient of the new term is `2n - 2 ^ t ≠ 0`, and equal power sums force equal sets. -/
+theorem erdos_494_variants_k_eq_2_card_not_pow_two : type_of% @_root_.Erdos494.erdos_494.variants.k_eq_2_card_not_pow_two :=
+  ErdosSwarm.Erdos494.k_eq_2_card_not_pow_two
 
 /-- Kárteszi (1963): `f_k(n) ≫_k n log n` for `k ≥ 4`. The grid `{0, …, k-1}^d` has `d k^(d-1)`
 coordinate lines with `k` points each; a faithful projection to the plane gives
