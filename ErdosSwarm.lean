@@ -127,6 +127,7 @@ import ErdosSwarm.Erdos28ExcessMeshLimit
 import ErdosSwarm.Erdos28FamilyFourfoldDensity
 import ErdosSwarm.Erdos28FamilyFourfoldMass
 import ErdosSwarm.Erdos28FirstMean
+import ErdosSwarm.Erdos28FirstMeanGap
 import ErdosSwarm.Erdos28FirstMeanPrefixes
 import ErdosSwarm.Erdos28FirstMeanTwoBlock
 import ErdosSwarm.Erdos28Four
