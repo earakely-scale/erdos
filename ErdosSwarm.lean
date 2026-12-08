@@ -649,6 +649,7 @@ import ErdosSwarm.Erdos418Reduction
 import ErdosSwarm.Erdos418Noncototient
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos882Sandor
+import ErdosSwarm.Erdos882LowerBound
 import ErdosSwarm.Erdos588Transfer
 import ErdosSwarm.Erdos588GridBound
 import ErdosSwarm.Erdos358

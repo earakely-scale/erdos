@@ -108,6 +108,7 @@ import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos882Sandor
+import ErdosSwarm.Erdos882LowerBound
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos292Egyptian
@@ -214,6 +215,14 @@ theorem erdos_889_variants_v0_gt_1 : type_of% @_root_.Erdos889.erdos_889.variant
 `t ≥ 2`, so `t = 1` and the index sets agree. -/
 theorem erdos_882_variants_sandor : type_of% @_root_.Erdos882.erdos_882.variants.sandor :=
   @ErdosSwarm.Erdos882.sandor
+
+/-- Erdős #882, `lower_bound`: the ELRSS set `{2^m - 2^i : i < m}` is a subset-sum antichain. -/
+theorem erdos_882_variants_lower_bound : type_of% @_root_.Erdos882.erdos_882.variants.lower_bound :=
+  @ErdosSwarm.Erdos882.lower_bound
+
+/-- Erdős #882, `lower_bound_explicit`: `log₂ n - 1 < maxAntichainCard n` for `n ≥ 1`. -/
+theorem erdos_882_variants_lower_bound_explicit : type_of% @_root_.Erdos882.erdos_882.variants.lower_bound_explicit :=
+  @ErdosSwarm.Erdos882.lower_bound_explicit
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper
