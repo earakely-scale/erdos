@@ -179,6 +179,39 @@ private theorem sum_increments_le {q : ℕ} {f g w : ℕ → ℝ} (hzero : f 0 =
   exact (le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr (hfg q le_rfl)) (hw₀ q))).trans
     (aux q le_rfl)
 
+/-- The staircase area obtained from increasing endpoint counts. -/
+noncomputable def prefixMeshSum (q : ℕ) (f : ℕ → ℝ) : ℝ :=
+  ∑ j ∈ range q, (f (j + 1) - f j) * f (q - j)
+
+/-- Increasing the endpoint counts increases the staircase area. The second
+factor decreases with the block index, so partial summation handles the first. -/
+theorem prefixMeshSum_mono {q : ℕ} {f g : ℕ → ℝ} (hf : Monotone f) (hg : Monotone g)
+    (hz : f 0 = g 0) (hg₀ : 0 ≤ g 0) (hfg : ∀ j ≤ q, f j ≤ g j) :
+    prefixMeshSum q f ≤ prefixMeshSum q g := by
+  classical
+  calc
+    _ ≤ ∑ j ∈ range q, (f (j + 1) - f j) * g (q - j) :=
+      sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hfg _ (Nat.sub_le _ _))
+        (sub_nonneg.mpr (hf (Nat.le_succ j)))
+    _ ≤ _ := sum_increments_le hz hfg (fun _ _ h => hg (Nat.sub_le_sub_left h q))
+      (fun j => hg₀.trans (hg (Nat.zero_le (q - j))))
+
+/-- Any increasing upper envelope for the prefix counts on a mesh bounds
+the total number of ordered representations below its last endpoint. -/
+theorem sum_sumRep_le_prefixMeshSum (A : Set ℕ) (q m : ℕ) {g : ℕ → ℝ}
+    (hg : Monotone g) (hg₀ : g 0 = 0)
+    (hcap : ∀ j ≤ q, (prefixCount A (j * m) : ℝ) ≤ g j) :
+    ((∑ n ∈ range (q * m), sumRep A n : ℕ) : ℝ) ≤ prefixMeshSum q g := by
+  let f := fun j : ℕ => (prefixCount A (j * m) : ℝ)
+  have hf : Monotone f := fun _ _ h =>
+    Nat.cast_le.mpr (prefixCount_mono A (Nat.mul_le_mul_right m h))
+  have hblocks (j : ℕ) := prefixCount_mono A (Nat.mul_le_mul_right m (Nat.le_succ j))
+  calc
+    _ ≤ prefixMeshSum q f := by
+      simpa only [prefixMeshSum, f, Nat.cast_sum, Nat.cast_mul, Nat.cast_sub (hblocks _)] using
+        (Nat.cast_le (α := ℝ)).mpr (sum_sumRep_le_mesh A q m)
+    _ ≤ _ := prefixMeshSum_mono hf hg (by simp [f, hg₀]) hg₀.ge hcap
+
 private theorem prefix_le_on_mesh {A : Set ℕ} {q m : ℕ} {c : ℝ}
     (hcap : ∀ j : ℕ, 1 ≤ j → j ≤ q →
       (prefixCount A (j * m) : ℝ) ≤ c * Real.sqrt (j * m : ℕ)) {j : ℕ} (hj : j ≤ q) :
@@ -193,31 +226,13 @@ theorem sum_sumRep_le_meshCoeff_of_prefix_le (A : Set ℕ) (q m : ℕ) {c : ℝ}
     (hcap : ∀ j : ℕ, 1 ≤ j → j ≤ q →
       (prefixCount A (j * m) : ℝ) ≤ c * Real.sqrt (j * m : ℕ)) :
     ((∑ n ∈ range (q * m), sumRep A n : ℕ) : ℝ) ≤ c ^ 2 * m * meshCoeff q := by
-  let f := fun j : ℕ => (prefixCount A (j * m) : ℝ)
   let g := fun j : ℕ => c * Real.sqrt j * Real.sqrt m
-  have hf : Monotone f := by
-    intro i j hij
-    dsimp only [f]
-    exact_mod_cast prefixCount_mono A (Nat.mul_le_mul_right m hij)
   have hg : Monotone g := by
     intro i j hij
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by exact_mod_cast hij)) hc) (Real.sqrt_nonneg _)
-  have hblocks (j : ℕ) := prefixCount_mono A (Nat.mul_le_mul_right m (Nat.le_succ j))
-  have hfg (j : ℕ) (hj : j ≤ q) : f j ≤ g j := prefix_le_on_mesh hcap hj
-  have hfinite : ((∑ n ∈ range (q * m), sumRep A n : ℕ) : ℝ) ≤
-      ∑ j ∈ range q, (f (j + 1) - f j) * f (q - j) := by
-    have h := (Nat.cast_le (α := ℝ)).mpr (sum_sumRep_le_mesh A q m)
-    simpa only [f, Nat.cast_sum, Nat.cast_mul, Nat.cast_sub (hblocks _)] using h
-  have hsum : (∑ j ∈ range q, (f (j + 1) - f j) * f (q - j)) ≤
-      ∑ j ∈ range q, (g (j + 1) - g j) * g (q - j) := by
-    calc
-      _ ≤ ∑ j ∈ range q, (f (j + 1) - f j) * g (q - j) :=
-        sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hfg _ (Nat.sub_le _ _))
-          (sub_nonneg.mpr (hf (Nat.le_succ j)))
-      _ ≤ _ := sum_increments_le (f := f) (g := g) (w := fun j => g (q - j)) (by simp [f, g]) hfg
-        (fun _ _ h => hg (Nat.sub_le_sub_left h q))
-        (fun _ => mul_nonneg (mul_nonneg hc (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
+  have hsum := sum_sumRep_le_prefixMeshSum A q m hg (by simp [g])
+    (fun j hj => prefix_le_on_mesh hcap (j := j) hj)
   have heval : (∑ j ∈ range q, (g (j + 1) - g j) * g (q - j)) =
       c ^ 2 * (m : ℝ) * meshCoeff q := by
     unfold meshCoeff
@@ -228,7 +243,7 @@ theorem sum_sumRep_le_meshCoeff_of_prefix_le (A : Set ℕ) (q m : ℕ) {c : ℝ}
     rw [Nat.cast_add_one]
     conv_rhs => rw [← Real.sq_sqrt (Nat.cast_nonneg m)]
     ring
-  exact hfinite.trans (hsum.trans_eq heval)
+  exact hsum.trans_eq heval
 
 /-- At a given block width, if the mesh deficit exceeds the diagonal and exception
 terms, at least one of its positive endpoints exceeds the square-root envelope. -/
