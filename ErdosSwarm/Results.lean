@@ -53,6 +53,9 @@ import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos329Turan
+import FormalConjectures.ErdosProblems.«1191»
+import FormalConjectures.ErdosProblems.«158»
+import ErdosSwarm.Erdos39LogLiminf
 import ErdosSwarm.Erdos1084Line
 import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos349Binary
@@ -451,6 +454,18 @@ theorem erdos_329_variants_kruckeberg_1961 : type_of% @Erdos329.erdos_329.varian
 /-- Erdős–Turán (1941): every Sidon set has upper square-root density at most `1`. -/
 theorem erdos_329_variants_turan_1941 : type_of% @Erdos329.erdos_329.variants.turan_1941 :=
   fun _ hA => ErdosSwarm.Erdos329.sidonUpperDensity_le_one hA
+
+/-- Erdős's logarithmic liminf bound for an infinite Sidon set, with uniform constant eight. -/
+theorem erdos_1191_variants_liminf_le : type_of% @_root_.Erdos1191.erdos_1191.variants.liminf_le :=
+  fun {A} _ hA => ⟨8, by norm_num, ErdosSwarm.Erdos39.liminf_log_Icc_le_eight A hA⟩
+
+/-- The logarithmically normalized Sidon count below `N` has finite extended-real liminf. -/
+theorem erdos_158_variants_isSidon' : type_of% @_root_.Erdos158.erdos_158.variants.isSidon' :=
+  fun {A} _ hA => (ErdosSwarm.Erdos39.liminf_log_Iio_le_eight A hA).trans_lt ENNReal.ofReal_lt_top
+
+/-- The Sidon count below `N`, normalized by `√N`, has real liminf zero. -/
+theorem erdos_158_variants_isSidon : type_of% @_root_.Erdos158.erdos_158.variants.isSidon :=
+  fun {A} _ hA => ErdosSwarm.Erdos39.liminf_Iio_eq_zero A hA
 
 theorem erdos_349_exists_finsetSum_two_pow : type_of% @Erdos349.exists_finsetSum_two_pow :=
   ErdosSwarm.Erdos349.exists_sum_two_pow
