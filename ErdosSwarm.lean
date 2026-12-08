@@ -57,6 +57,7 @@ import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos704Cube
+import ErdosSwarm.Erdos767Czipszer
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
 import ErdosSwarm.Erdos1008Forest

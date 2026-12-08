@@ -45,6 +45,7 @@ import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos704Cube
+import ErdosSwarm.Erdos767Czipszer
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
 import ErdosSwarm.Erdos1008Forest
@@ -628,6 +629,12 @@ theorem erdos_1008_variants_lower_bound : type_of% @_root_.Erdos1008.erdos_1008.
   refine ⟨1, zero_lt_one, fun V _ G => ?_⟩
   simpa only [one_mul, ← Real.sqrt_eq_rpow] using
     ErdosSwarm.Erdos1008.exists_free_cycleGraph_four_sqrt_le G
+
+/-- Erdős #767, Czipszer: `g k n ≤ (k + 1) n`. Take a longest path inside a vertex set `s` from
+`u`. If `u` had `k + 2` neighbours in `s`, closing the path at the farthest one would give a cycle
+with `k` chords at `u`, so some vertex of `s` has at most `k + 1` neighbours in `s`. -/
+theorem erdos_767_variants_czipszer : type_of% @_root_.Erdos767.erdos_767.variants.czipszer :=
+  ErdosSwarm.Erdos767.czipszer
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
