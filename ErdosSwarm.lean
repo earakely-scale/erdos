@@ -497,6 +497,7 @@ import ErdosSwarm.Erdos944Square22
 import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos1205Upper
 import ErdosSwarm.Erdos1205Eventually
+import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1119Cover
 import ErdosSwarm.Erdos944Cube

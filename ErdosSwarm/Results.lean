@@ -113,6 +113,7 @@ import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos650Selfridge
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
+import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
@@ -1056,5 +1057,11 @@ theorem erdos_1136_variants_mueller : type_of% @_root_.Erdos1136.erdos_1136.vari
 so a set avoiding powers of two has lower density at most `1/2`. -/
 theorem erdos_1136_upper : type_of% @_root_.Erdos1136.erdos_1136.variants.upper_bound :=
   @ErdosSwarm.Erdos1136.upper_bound
+
+/-- Erdős #1148, `variants.weaker`: every `n` is `x² + y² - z²` with `x², y², z² ≤ n + 2√n`. With
+`a = ⌊√n⌋` and `n = a² + r`, take `(a, 0, 0)`, `(a, t+1, t)` for `r = 2t+1`, or
+`(a+1, a-t, a-t+1)` for `r = 2t > 0`. -/
+theorem erdos_1148_variants_weaker : type_of% @_root_.Erdos1148.erdos_1148.variants.weaker :=
+  ErdosSwarm.Erdos1148.weaker
 
 end ErdosSwarm.Results
