@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap96.Main96
 import ErdosSwarm.Erdos530Gap94.Census
+import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.Probability
 
@@ -135,17 +136,9 @@ theorem transfer_budget : TransferBudget := by sorry
 /-- G1. The finite replay and its coverage, including off-stride stretching bases. -/
 theorem base_rows : BaseRows := by sorry
 
-/-- G2. Decode one integer witness. Shifts outside the tested range cost zero. -/
-theorem row_of_integer {n i D : ℕ} {c : Nodes n → ℕ} (_hn : 320 ≤ n) (_hD : 0 < D)
-    (_hr : IntegerRow n i D c) : RowOK n i (fun j => (c j : ℝ) / D) := by sorry
-
 /-- G3. Insert unit charges at the cuts. Track the common shift price as the
 endpoint pulses move apart. -/
 theorem stretch_rows (_hb : BaseRows) (_hd : type_of% @row_of_integer) : AllRows := by sorry
-
-/-- G4. Use the Gram matrix of length-186 windows, with diagonal 5/16,
-and complete the scalar square at each node. -/
-theorem rounded_lower (_hr : AllRows) : RoundedLower := by sorry
 
 def ContinuousLower : Prop :=
   ∀ n : ℕ, 320 ≤ n → 4 ∣ n → let R := (n : ℝ) / 320
