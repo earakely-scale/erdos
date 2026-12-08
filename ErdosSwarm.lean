@@ -132,6 +132,7 @@ import ErdosSwarm.Erdos5PrimeNormalizedLaw
 import ErdosSwarm.Erdos5NinePoint
 import ErdosSwarm.Erdos5IntervalWindow
 import ErdosSwarm.Erdos5AtomlessLimit
+import ErdosSwarm.Erdos5LimitPointBelowOne
 import ErdosSwarm.Erdos5SieveRicci
 import ErdosSwarm.Erdos5LocalRoots
 import ErdosSwarm.Erdos5WeightedSquare
