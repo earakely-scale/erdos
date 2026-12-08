@@ -7,16 +7,16 @@ import Mathlib.Tactic.LinearCombination
 
 On the residues modulo `4*m+1`, declare the closed neighborhood of zero to be
 `0, ±1, ±3, ±5, ±7, ±8, ±9, ±11`. The graph joins pairs outside those
-neighborhoods. When `m` is odd and at least seven, deleting a vertex leaves
-an `m`-coloring by four-point tiles. Deleting one edge leaves every independent
-set of size at most four.
+neighborhoods. For every `m ≥ 7`, deleting one edge leaves every independent
+set of size at most four. When `m` is odd, deleting a vertex leaves an
+`m`-coloring by four-point tiles.
 
 A five-point set with at most one graph edge has three points close to every
 point of the set. Fix one of these as the origin. When `4*m+1 > 33`, a
 relation between three displacements of absolute value at most eleven lifts
 to integer equality. The fifteen integer offsets then give at most four
 points in the common closed neighborhood of the three centers. For `m = 7`
-the same finite count takes place modulo 29.
+and `m = 8` the count takes place modulo 29 and 33, respectively.
 
 After puncturing the cycle at zero, pair the sites `8*j` for consecutive
 indices `(1,2), (3,4), …, (4*m-1,4*m)`. These dominoes start at `8+16*t`.
@@ -76,41 +76,43 @@ instance (m : ℕ) : DecidableRel (graph m).Adj :=
 
 /- Common neighborhoods of triangles. -/
 
-private def allowed (wrap : Bool) (d : ℤ) : Prop :=
-  if wrap then d % 29 ∈ signedSteps.image (· % 29) else d ∈ signedSteps
+/-- At the two small moduli the offsets can wrap. Reduction modulo zero
+retains the integer offset in the remaining cases. -/
+private def offsetModulus (m : ℕ) : ℕ := if m ≤ 8 then 4 * m + 1 else 0
 
-private instance (wrap : Bool) (d : ℤ) : Decidable (allowed wrap d) := by
+private def allowed (n : ℕ) (d : ℤ) : Prop :=
+  d % (n : ℤ) ∈ signedSteps.image (· % (n : ℤ))
+
+private instance (n : ℕ) (d : ℤ) : Decidable (allowed n d) := by
   unfold allowed
-  split <;> infer_instance
+  infer_instance
 
-private theorem common_steps : ∀ wrap : Bool, ∀ i ∈ signedSteps, ∀ j ∈ signedSteps,
-    i ≠ 0 → j ≠ 0 → i ≠ j → allowed wrap (j - i) →
-    (signedSteps.filter fun t => allowed wrap (t - i) ∧ allowed wrap (t - j)).card ≤ 4 := by
+private theorem common_steps : ∀ n ∈ ({0, 29, 33} : Finset ℕ),
+    ∀ i ∈ signedSteps, ∀ j ∈ signedSteps, i ≠ 0 → j ≠ 0 → i ≠ j → allowed n (j - i) →
+    (signedSteps.filter fun t => allowed n (t - i) ∧ allowed n (t - j)).card ≤ 4 := by
   decide +kernel
 
-private theorem allowed_of_near {m : ℕ} (hm : m = 7 ∨ 9 ≤ m) (u : Site m)
+private theorem allowed_of_near {m : ℕ} (u : Site m)
     {i j : ℤ} (hi : i ∈ signedSteps) (hj : j ∈ signedSteps)
     (h : Near (u + (i : Site m)) (u + (j : Site m))) :
-    allowed (decide (m = 7)) (j - i) := by
+    allowed (offsetModulus m) (j - i) := by
   obtain ⟨d, hd, he⟩ := near_iff.mp h
   have heq : ((j - i : ℤ) : Site m) = (d : Site m) := by
     push_cast
     linear_combination he
-  rcases hm with rfl | hm
-  · change (j - i) % 29 ∈ signedSteps.image (· % 29)
-    exact Finset.mem_image.mpr ⟨d, hd, ((ZMod.intCast_eq_intCast_iff' _ _ 29).mp heq).symm⟩
-  · have hne : m ≠ 7 := by omega
-    simp only [hne, decide_false, allowed, Bool.false_eq_true, if_false]
-    have hb : ∀ a ∈ signedSteps, -11 ≤ a ∧ a ≤ 11 := by decide
+  by_cases hsmall : m ≤ 8
+  · simp only [offsetModulus, hsmall, if_true, allowed]
+    exact Finset.mem_image.mpr ⟨d, hd, ((ZMod.intCast_eq_intCast_iff' _ _ _).mp heq).symm⟩
+  · have hb : ∀ a ∈ signedSteps, -11 ≤ a ∧ a ≤ 11 := by decide
     have hi' := hb _ hi
     have hj' := hb _ hj
     have hd' := hb _ hd
     have hzero := Int.eq_zero_of_abs_lt_dvd
       ((ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp heq)
       (show |d - (j - i)| < ((4 * m + 1 : ℕ) : ℤ) by rw [abs_lt]; push_cast; omega)
-    rwa [show j - i = d by omega]
+    simpa [offsetModulus, hsmall, allowed, show j - i = d by omega] using hd
 
-private theorem common_near {m : ℕ} (hm : m = 7 ∨ 9 ≤ m) {S : Finset (Site m)}
+private theorem common_near {m : ℕ} (hm : 7 ≤ m) {S : Finset (Site m)}
     {u v w : Site m} (hv : v ∈ S) (hw : w ∈ S)
     (huv : u ≠ v) (huw : u ≠ w) (hvw : v ≠ w)
     (huS : ∀ z ∈ S, Near u z) (hvS : ∀ z ∈ S, Near v z)
@@ -122,23 +124,26 @@ private theorem common_near {m : ℕ} (hm : m = 7 ∨ 9 ≤ m) {S : Finset (Site
   have hi0 : i ≠ 0 := by rintro rfl; exact huv (by simpa using hei.symm)
   have hj0 : j ≠ 0 := by rintro rfl; exact huw (by simpa using hej.symm)
   have hij : i ≠ j := by rintro rfl; exact hvw (hei.trans hej.symm)
-  have had := allowed_of_near hm u hi hj (hei ▸ hej ▸ hvS w hw)
-  let C := signedSteps.filter fun t => allowed (decide (m = 7)) (t - i) ∧
-    allowed (decide (m = 7)) (t - j)
+  have had := allowed_of_near u hi hj (hei ▸ hej ▸ hvS w hw)
+  let C := signedSteps.filter fun t => allowed (offsetModulus m) (t - i) ∧
+    allowed (offsetModulus m) (t - j)
   have hsub : S ⊆ C.image (fun t : ℤ => u + (t : Site m)) := by
     intro z hz
     obtain ⟨t, ht, hez⟩ := near_iff.mp (huS z hz)
     have hez' : z = u + (t : Site m) := by linear_combination hez
     exact Finset.mem_image.mpr ⟨t, Finset.mem_filter.mpr ⟨ht,
-      allowed_of_near hm u hi ht (hei ▸ hez' ▸ hvS z hz),
-      allowed_of_near hm u hj ht (hej ▸ hez' ▸ hwS z hz)⟩, hez'.symm⟩
+      allowed_of_near u hi ht (hei ▸ hez' ▸ hvS z hz),
+      allowed_of_near u hj ht (hej ▸ hez' ▸ hwS z hz)⟩, hez'.symm⟩
+  have hmod : offsetModulus m ∈ ({0, 29, 33} : Finset ℕ) := by
+    simp only [offsetModulus, Finset.mem_insert, Finset.mem_singleton]
+    split <;> omega
   exact ((Finset.card_le_card hsub).trans Finset.card_image_le).trans
-    (common_steps _ i hi j hj hi0 hj0 hij had)
+    (common_steps _ hmod i hi j hj hi0 hj0 hij had)
 
 /-- Of five vertices independent after a single edge deletion, at least
 three avoid both endpoints and are close to the whole set. The equivalence
 allows any labeling of the cycle. -/
-private theorem indep_bound {m : ℕ} (hm : m = 7 ∨ 9 ≤ m) {V : Type*} (f : V ≃ Site m)
+private theorem indep_bound {m : ℕ} (hm : 7 ≤ m) {V : Type*} (f : V ≃ Site m)
     (e : Sym2 V) (S : Finset V) (hS : (((graph m).comap f).deleteEdges {e}).IsIndepSet S) :
     S.card ≤ 4 := by
   classical
@@ -173,7 +178,7 @@ private theorem indep_bound {m : ℕ} (hm : m = 7 ∨ 9 ≤ m) {V : Type*} (f : 
 theorem card_le_four_of_indep_deleteEdge {m : ℕ} (hm : m = 7 ∨ 9 ≤ m)
     (e : Sym2 (Site m)) (S : Finset (Site m))
     (hS : ((graph m).deleteEdges {e}).IsIndepSet S) :
-    S.card ≤ 4 := indep_bound hm (Equiv.refl _) e S hS
+    S.card ≤ 4 := indep_bound (by omega) (Equiv.refl _) e S hS
 
 /- The tiling of the punctured cycle. -/
 
@@ -289,9 +294,8 @@ theorem puncture_colorable {m : ℕ} (ho : Odd m) (v : Site m) :
 private theorem isErdos944_comap {m : ℕ} (hm : 7 ≤ m) (ho : Odd m)
     {V : Type*} [Fintype V] (f : V ≃ Site m) :
     ((graph m).comap f).IsErdos944 (m + 1) 1 := by
-  have hcases : m = 7 ∨ 9 ≤ m := by have := Nat.odd_iff.mp ho; omega
   refine isErdos944_one_of_indep _ 4 m ((Fintype.card_congr f).trans (ZMod.card _))
-    (indep_bound hcases f) ?_
+    (indep_bound hm f) ?_
   intro v
   apply (puncture_colorable ho (f v)).of_hom
   exact { toFun := fun x => ⟨f x.val, f.injective.ne x.property⟩
@@ -309,3 +313,41 @@ theorem exists_isErdos944 {m : ℕ} (hm : 7 ≤ m) (ho : Odd m) :
   ⟨ULift.{u} (Site m), (graph m).comap Equiv.ulift, isErdos944_comap hm ho Equiv.ulift⟩
 
 end ErdosSwarm.Erdos944.Odd
+
+namespace ErdosSwarm.Erdos944
+
+/-- The sites of the circulant with `4*m+1` vertices. -/
+abbrev OddSite (m : ℕ) := Odd.Site m
+
+/-- Closeness includes zero and the signed steps `1, 3, 5, 7, 8, 9, 11`. -/
+abbrev OddNear (m : ℕ) (u v : OddSite m) := Odd.Near u v
+
+/-- Two sites of the circulant are adjacent when they are outside each other's closed neighborhood. -/
+abbrev oddGraph (m : ℕ) := Odd.graph m
+
+/-- Deleting any one unordered pair leaves every independent set of size at most four. -/
+theorem odd_card_le_four_of_indep_deleteEdge {m : ℕ} (hm : 7 ≤ m)
+    (e : Sym2 (OddSite m)) (S : Finset (OddSite m))
+    (hS : ((oddGraph m).deleteEdges {e}).IsIndepSet (S : Set (OddSite m))) :
+    S.card ≤ 4 :=
+  Odd.indep_bound hm (Equiv.refl _) e S hS
+
+/-- Every independent set of the original circulant has at most four vertices. -/
+theorem odd_card_le_four_of_indep {m : ℕ} (hm : 7 ≤ m) (S : Finset (OddSite m))
+    (hS : (oddGraph m).IsIndepSet (S : Set (OddSite m))) : S.card ≤ 4 := by
+  apply odd_card_le_four_of_indep_deleteEdge hm s(0, 0) S
+  intro u hu v hv huv hadj
+  exact hS hu hv huv (SimpleGraph.deleteEdges_adj.mp hadj).1
+
+/-- The independence number stays at most four after one edge deletion. -/
+theorem odd_indepNum_deleteEdge_le_four {m : ℕ} (hm : 7 ≤ m) (e : Sym2 (OddSite m)) :
+    ((oddGraph m).deleteEdges {e}).indepNum ≤ 4 := by
+  obtain ⟨S, hind, hcard⟩ := ((oddGraph m).deleteEdges {e}).exists_isNIndepSet_indepNum
+  exact hcard ▸ odd_card_le_four_of_indep_deleteEdge hm e S hind
+
+/-- The independence number of the circulant is at most four. -/
+theorem indepNum_oddGraph_le_four {m : ℕ} (hm : 7 ≤ m) : (oddGraph m).indepNum ≤ 4 := by
+  obtain ⟨S, hind, hcard⟩ := (oddGraph m).exists_isNIndepSet_indepNum
+  exact hcard ▸ odd_card_le_four_of_indep hm S hind
+
+end ErdosSwarm.Erdos944
