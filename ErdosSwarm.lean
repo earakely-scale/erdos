@@ -157,6 +157,7 @@ import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252LowPair
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos252Prefix
+import ErdosSwarm.Erdos232Third
 import ErdosSwarm.Erdos252LowTails
 import ErdosSwarm.Erdos252Cubic
 import ErdosSwarm.Erdos252SchinzelTuples
