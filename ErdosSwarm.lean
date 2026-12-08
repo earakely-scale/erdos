@@ -122,6 +122,7 @@ import ErdosSwarm.Erdos28DigitalMomentGrowth
 import ErdosSwarm.Erdos28DigitalMoments
 import ErdosSwarm.Erdos28DigitalRays
 import ErdosSwarm.Erdos28FirstMean
+import ErdosSwarm.Erdos28FirstMeanPrefixes
 import ErdosSwarm.Erdos28Four
 import ErdosSwarm.Erdos28FourfoldDensity
 import ErdosSwarm.Erdos28FourfoldMass

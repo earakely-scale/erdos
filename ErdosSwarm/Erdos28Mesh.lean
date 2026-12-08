@@ -97,12 +97,12 @@ private theorem ordered_pair_cover (A : Set ℕ) (hA : (A + A)ᶜ.Finite) (L : �
     2 * L ≤ (∑ n ∈ range L, sumRep A n) + prefixCount A L + 2 * (A + A)ᶜ.ncard :=
   (Nat.le_add_right ..).trans (ordered_pair_cover_with_excess A hA L)
 
-/-- The block containing the first summand bounds the admissible second summands.
-The last two terms account for diagonal representations and exceptional sums. -/
-theorem finite_mesh_bound (A : Set ℕ) (hA : (A + A)ᶜ.Finite) (q m : ℕ) :
-    2 * (q * m) ≤
-      (∑ j ∈ range q, (prefixCount A ((j + 1) * m) - prefixCount A (j * m)) *
-        prefixCount A ((q - j) * m)) + prefixCount A (q * m) + 2 * (A + A)ᶜ.ncard := by
+/-- If the first summand is in block `j`, the second is below `(q - j) * m`.
+The resulting staircase bounds the number of ordered pairs with sum below `q * m`. -/
+theorem sum_sumRep_le_mesh (A : Set ℕ) (q m : ℕ) :
+    (∑ n ∈ range (q * m), sumRep A n) ≤
+      ∑ j ∈ range q, (prefixCount A ((j + 1) * m) - prefixCount A (j * m)) *
+        prefixCount A ((q - j) * m) := by
   obtain rfl | hm := Nat.eq_zero_or_pos m
   · simp
   let L := q * m
@@ -138,17 +138,21 @@ theorem finite_mesh_bound (A : Set ℕ) (hA : (A + A)ᶜ.Finite) (q m : ℕ) :
     · exact mem_prefixFinset.mpr ⟨haA, hhi⟩
     · exact fun h => hlo.not_gt (mem_prefixFinset.mp h).2
     · exact mem_prefixFinset.mpr ⟨(mem_prefixFinset.mp hb).1, by omega⟩
-  have hcount : (∑ n ∈ range L, sumRep A n) ≤
-      ∑ j ∈ range q, (prefixCount A ((j + 1) * m) - prefixCount A (j * m)) *
-        prefixCount A ((q - j) * m) := by
-    rw [sum_congr rfl hfiber, sum_card_fiberwise_eq_card_filter]
-    refine (card_le_card hcover).trans (card_biUnion_le.trans ?_)
-    apply sum_le_sum
-    intro j _
-    have hsub := prefixFinset_mono A (Nat.mul_le_mul_right m (Nat.le_succ j))
-    simp [rect, block, card_sdiff_of_subset hsub]
-  exact (ordered_pair_cover A hA L).trans
-    (Nat.add_le_add_right (Nat.add_le_add_right hcount _) _)
+  rw [sum_congr rfl hfiber, sum_card_fiberwise_eq_card_filter]
+  refine (card_le_card hcover).trans (card_biUnion_le.trans ?_)
+  apply sum_le_sum
+  intro j _
+  have hsub := prefixFinset_mono A (Nat.mul_le_mul_right m (Nat.le_succ j))
+  simp [rect, block, card_sdiff_of_subset hsub]
+
+/-- The block containing the first summand bounds the admissible second summands.
+The last two terms account for diagonal representations and exceptional sums. -/
+theorem finite_mesh_bound (A : Set ℕ) (hA : (A + A)ᶜ.Finite) (q m : ℕ) :
+    2 * (q * m) ≤
+      (∑ j ∈ range q, (prefixCount A ((j + 1) * m) - prefixCount A (j * m)) *
+        prefixCount A ((q - j) * m)) + prefixCount A (q * m) + 2 * (A + A)ᶜ.ncard :=
+  (ordered_pair_cover A hA (q * m)).trans
+    (Nat.add_le_add_right (Nat.add_le_add_right (sum_sumRep_le_mesh A q m) _) _)
 
 /-- The unnormalized upper sum for the quarter-circle area, using the subdivision
 points `√(j/q)`. Dividing by `q` normalizes both axes to the unit interval. -/
@@ -175,12 +179,20 @@ private theorem sum_increments_le {q : ℕ} {f g w : ℕ → ℝ} (hzero : f 0 =
   exact (le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr (hfg q le_rfl)) (hw₀ q))).trans
     (aux q le_rfl)
 
-/-- Evaluate the staircase estimate under a square-root envelope at the block endpoints. -/
-private theorem mesh_bound_of_prefix_le (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
-    (q m : ℕ) {c : ℝ} (hc : 0 ≤ c)
-    (hcap : ∀ j ≤ q, (prefixCount A (j * m) : ℝ) ≤ c * Real.sqrt j * Real.sqrt m) :
-    (2 * (q : ℝ) - c ^ 2 * meshCoeff q) * m ≤
-      c * Real.sqrt q * Real.sqrt m + 2 * ((A + A)ᶜ.ncard : ℝ) := by
+private theorem prefix_le_on_mesh {A : Set ℕ} {q m : ℕ} {c : ℝ}
+    (hcap : ∀ j : ℕ, 1 ≤ j → j ≤ q →
+      (prefixCount A (j * m) : ℝ) ≤ c * Real.sqrt (j * m : ℕ)) {j : ℕ} (hj : j ≤ q) :
+    (prefixCount A (j * m) : ℝ) ≤ c * Real.sqrt j * Real.sqrt m := by
+  rcases Nat.eq_zero_or_pos j with rfl | hjpos
+  · simp
+  · simpa only [Nat.cast_mul, Real.sqrt_mul (Nat.cast_nonneg j), mul_assoc] using hcap j hjpos hj
+
+/-- A square-root envelope at the positive endpoints bounds the total ordered
+representation count through the mesh coefficient. -/
+theorem sum_sumRep_le_meshCoeff_of_prefix_le (A : Set ℕ) (q m : ℕ) {c : ℝ} (hc : 0 ≤ c)
+    (hcap : ∀ j : ℕ, 1 ≤ j → j ≤ q →
+      (prefixCount A (j * m) : ℝ) ≤ c * Real.sqrt (j * m : ℕ)) :
+    ((∑ n ∈ range (q * m), sumRep A n : ℕ) : ℝ) ≤ c ^ 2 * m * meshCoeff q := by
   let f := fun j : ℕ => (prefixCount A (j * m) : ℝ)
   let g := fun j : ℕ => c * Real.sqrt j * Real.sqrt m
   have hf : Monotone f := by
@@ -192,20 +204,18 @@ private theorem mesh_bound_of_prefix_le (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by exact_mod_cast hij)) hc) (Real.sqrt_nonneg _)
   have hblocks (j : ℕ) := prefixCount_mono A (Nat.mul_le_mul_right m (Nat.le_succ j))
-  have hfinite :
-      2 * ((q : ℝ) * m) ≤
-        (∑ j ∈ range q, (f (j + 1) - f j) * f (q - j)) + f q +
-          2 * ((A + A)ᶜ.ncard : ℝ) := by
-    have h := (Nat.cast_le (α := ℝ)).mpr (finite_mesh_bound A hA q m)
-    simpa only [f, Nat.cast_sum, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
-      Nat.cast_sub (hblocks _)] using h
+  have hfg (j : ℕ) (hj : j ≤ q) : f j ≤ g j := prefix_le_on_mesh hcap hj
+  have hfinite : ((∑ n ∈ range (q * m), sumRep A n : ℕ) : ℝ) ≤
+      ∑ j ∈ range q, (f (j + 1) - f j) * f (q - j) := by
+    have h := (Nat.cast_le (α := ℝ)).mpr (sum_sumRep_le_mesh A q m)
+    simpa only [f, Nat.cast_sum, Nat.cast_mul, Nat.cast_sub (hblocks _)] using h
   have hsum : (∑ j ∈ range q, (f (j + 1) - f j) * f (q - j)) ≤
       ∑ j ∈ range q, (g (j + 1) - g j) * g (q - j) := by
     calc
       _ ≤ ∑ j ∈ range q, (f (j + 1) - f j) * g (q - j) :=
-        sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hcap _ (Nat.sub_le _ _))
+        sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hfg _ (Nat.sub_le _ _))
           (sub_nonneg.mpr (hf (Nat.le_succ j)))
-      _ ≤ _ := sum_increments_le (f := f) (g := g) (w := fun j => g (q - j)) (by simp [f, g]) hcap
+      _ ≤ _ := sum_increments_le (f := f) (g := g) (w := fun j => g (q - j)) (by simp [f, g]) hfg
         (fun _ _ h => hg (Nat.sub_le_sub_left h q))
         (fun _ => mul_nonneg (mul_nonneg hc (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
   have heval : (∑ j ∈ range q, (g (j + 1) - g j) * g (q - j)) =
@@ -218,8 +228,7 @@ private theorem mesh_bound_of_prefix_le (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
     rw [Nat.cast_add_one]
     conv_rhs => rw [← Real.sq_sqrt (Nat.cast_nonneg m)]
     ring
-  rw [heval] at hsum
-  linarith [hcap q le_rfl]
+  exact hfinite.trans (hsum.trans_eq heval)
 
 /-- At a given block width, if the mesh deficit exceeds the diagonal and exception
 terms, at least one of its positive endpoints exceeds the square-root envelope. -/
@@ -228,14 +237,12 @@ theorem exists_prefixCount_gt_of_mesh_margin (A : Set ℕ) (hA : (A + A)ᶜ.Fini
     (hmargin : c * Real.sqrt q * Real.sqrt m + 2 * ((A + A)ᶜ.ncard : ℝ) <
       (2 * (q : ℝ) - c ^ 2 * meshCoeff q) * m) :
     ∃ j : ℕ, 1 ≤ j ∧ j ≤ q ∧ c * Real.sqrt (j * m : ℕ) < (prefixCount A (j * m) : ℝ) := by
-  by_contra h
-  apply hmargin.not_ge
-  apply mesh_bound_of_prefix_le A hA q m hc
-  intro j hj
-  rcases Nat.eq_zero_or_pos j with rfl | hjpos
-  · simp
-  · simpa only [Nat.cast_mul, Real.sqrt_mul (Nat.cast_nonneg j), mul_assoc] using
-      (le_of_not_gt fun hgt => h ⟨j, hjpos, hj, hgt⟩)
+  by_contra! hcap
+  have hcover : 2 * ((q : ℝ) * m) ≤ ((∑ n ∈ range (q * m), sumRep A n : ℕ) : ℝ) +
+      (prefixCount A (q * m) : ℝ) + 2 * ((A + A)ᶜ.ncard : ℝ) := by
+    exact_mod_cast ordered_pair_cover A hA (q * m)
+  linarith only [hcover, sum_sumRep_le_meshCoeff_of_prefix_le A q m hc hcap,
+    prefix_le_on_mesh hcap le_rfl, hmargin]
 
 /-- A fixed mesh with positive deficit has a dense endpoint at every sufficiently
 large block width. -/
@@ -265,17 +272,25 @@ theorem eventually_exists_prefixCount_gt_of_mesh (A : Set ℕ) (hA : (A + A)ᶜ.
       mul_lt_mul_of_pos_right ((div_lt_iff₀ hδ).mp hm) hpos
     _ = δ * m := by rw [mul_comm (Real.sqrt _) δ, mul_assoc, Real.mul_self_sqrt (Nat.cast_nonneg _)]
 
+/-- A positive endpoint at every sufficiently large block width gives arbitrarily
+large prefixes above the same envelope. -/
+theorem frequently_prefixCount_gt_of_eventually_endpoints {A : Set ℕ} {q : ℕ} {c : ℝ}
+    (h : ∀ᶠ m : ℕ in atTop, ∃ j : ℕ, 1 ≤ j ∧ j ≤ q ∧
+      c * Real.sqrt (j * m : ℕ) < (prefixCount A (j * m) : ℝ)) :
+    ∃ᶠ n : ℕ in atTop, c * Real.sqrt n < (prefixCount A n : ℝ) := by
+  rw [frequently_atTop]
+  intro B
+  obtain ⟨m, hm, j, hj, _, hcount⟩ := ((eventually_ge_atTop B).and h).exists
+  exact ⟨j * m, hm.trans (Nat.le_mul_of_pos_left _ hj), hcount⟩
+
 /-- If the finite-mesh coefficient rules out the envelope `c √n`, arbitrarily
 large prefixes of every cofinite additive basis exceed that envelope. -/
 theorem frequently_prefixCount_gt_of_mesh (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
     {q : ℕ} (hq : 0 < q) {c : ℝ} (hc : 0 ≤ c)
     (hmesh : c ^ 2 * meshCoeff q < 2 * (q : ℝ)) :
-    ∃ᶠ n : ℕ in atTop, c * Real.sqrt n < (prefixCount A n : ℝ) := by
-  rw [frequently_atTop]
-  intro B
-  obtain ⟨m, hm, j, hj, _, hcount⟩ := ((eventually_ge_atTop B).and
-    (eventually_exists_prefixCount_gt_of_mesh A hA hq hc hmesh)).exists
-  exact ⟨j * m, hm.trans (Nat.le_mul_of_pos_left _ hj), hcount⟩
+    ∃ᶠ n : ℕ in atTop, c * Real.sqrt n < (prefixCount A n : ℝ) :=
+  frequently_prefixCount_gt_of_eventually_endpoints
+    (eventually_exists_prefixCount_gt_of_mesh A hA hq hc hmesh)
 
 /-- The four-block upper sum before normalization. -/
 theorem meshCoeff_four : meshCoeff 4 = 2 + 2 * Real.sqrt 6 - 2 * Real.sqrt 3 := by

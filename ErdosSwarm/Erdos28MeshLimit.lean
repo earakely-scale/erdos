@@ -197,21 +197,21 @@ theorem tendsto_meshCoeff_div : Tendsto (fun q : ℕ => meshCoeff q / q) atTop (
   · filter_upwards [eventually_gt_atTop 0] with q hq
     exact meshCoeff_div_le hq
 
+/-- Any strict upper bound for `c² π/4` also bounds the normalized coefficient
+of some positive finite mesh. -/
+theorem exists_meshCoeff_lt_mul {c b : ℝ} (hlt : c ^ 2 * (π / 4) < b) :
+    ∃ q : ℕ, 0 < q ∧ c ^ 2 * meshCoeff q < b * (q : ℝ) := by
+  have hlim : Tendsto (fun q : ℕ => c ^ 2 * (meshCoeff q / q)) atTop (𝓝 (c ^ 2 * (π / 4))) :=
+    tendsto_meshCoeff_div.const_mul _
+  obtain ⟨q, hq, h⟩ := ((eventually_gt_atTop 0).and (hlim.eventually_lt_const hlt)).exists
+  exact ⟨q, hq, (div_lt_iff₀ (Nat.cast_pos.mpr hq)).mp (by simpa only [mul_div_assoc] using h)⟩
+
 /-- If `c² < 8/π`, some finite mesh satisfies the hypothesis of
 `frequently_prefixCount_gt_of_mesh`. -/
 theorem exists_meshCoeff_lt {c : ℝ} (hc : c ^ 2 < 8 / π) :
     ∃ q : ℕ, 0 < q ∧ c ^ 2 * meshCoeff q < 2 * (q : ℝ) := by
-  have hlim : Tendsto (fun q : ℕ => c ^ 2 * (meshCoeff q / q)) atTop (𝓝 (c ^ 2 * (π / 4))) :=
-    tendsto_meshCoeff_div.const_mul _
-  have hlt : c ^ 2 * (π / 4) < 2 := by
-    have := (lt_div_iff₀ Real.pi_pos).mp hc
-    linarith
-  obtain ⟨q, hq⟩ := ((hlim.eventually (gt_mem_nhds hlt)).and (eventually_gt_atTop 0)).exists
-  refine ⟨q, hq.2, ?_⟩
-  have hqr : (0 : ℝ) < q := by exact_mod_cast hq.2
-  have h := hq.1
-  rw [← mul_div_assoc, div_lt_iff₀ hqr] at h
-  linarith
+  apply exists_meshCoeff_lt_mul
+  linarith only [(lt_div_iff₀ Real.pi_pos).mp hc]
 
 /-- Every cofinite additive basis exceeds `c √n` infinitely often whenever
 `0 ≤ c` and `c² < 8/π`. -/
