@@ -1,0 +1,18 @@
+open ErdosSwarm.Erdos530Gap78 (forceN)
+
+def compareValues (sh : Shapes) (p : Profiles) (n lo hi steps cut1 cut2 : Nat)
+    (wantCharges wantPotentials wantEnergy wantScores : Nat) : Bool :=
+  forceN (low (n+1)) fun mask => forceN (ones (n+1)) fun one =>
+  forceN ((lo+hi)/2) fun mid => forceN (farLocal sh lo hi mid mask) fun localTerm =>
+  forceN (initial p n mid mask one) fun start =>
+  forceN (refine sh.kernel mask one localTerm start steps) fun proposal =>
+  forceN (repair sh mask one localTerm proposal cut1 cut2) fun c =>
+  forceN (potential sh.kernel mask c) fun pot =>
+  forceN (nearShape sh.transferShape 79 lo hi mask) fun near =>
+  let linear := 11 * products one near c (2^19-1) 7
+  let square := 121 * nearShape sh.transferSq (79^2) lo hi mask
+  let env := sh.pulse + place sh.pulseRev (n-81)
+  let envSq := sh.pulseSq + place sh.pulseRevSq (n-81)
+  (c == wantCharges) && (pot == wantPotentials) &&
+    ((products one c pot (2^39-1) 19) % (radix-1) == wantEnergy) &&
+    (pDen*linear*env + (256*unit)*square*envSq == wantScores)
