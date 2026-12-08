@@ -161,6 +161,7 @@ import ErdosSwarm.Erdos252Prefix
 import ErdosSwarm.Erdos232Third
 import ErdosSwarm.Erdos252LowTails
 import ErdosSwarm.Erdos252Cubic
+import ErdosSwarm.Erdos232Spindle
 import ErdosSwarm.Erdos252SchinzelTuples
 import ErdosSwarm.Erdos252StirlingConstant
 import ErdosSwarm.Erdos252Schinzel
