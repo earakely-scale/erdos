@@ -123,6 +123,7 @@ import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos441Divisors
 import ErdosSwarm.Erdos1119
+import ErdosSwarm.Erdos1136
 
 /-!
 # Results
@@ -969,5 +970,24 @@ taking at most `m` values at each point has at most `m` members. A subfamily of 
 fewer than `𝔠` pairs, each agreeing on a countable set, so some point separates all of them. -/
 theorem erdos_1119_variants_easy_case : type_of% @_root_.Erdos1119.erdos_1119.variants.easy_case :=
   ErdosSwarm.Erdos1119.easy_case
+
+/-- Erdős #1136 (Müller): the set of `n = 2^i (4q+3)` avoids sums equal to powers of two and has
+density `1/2`, so lower density `> 1/3`. -/
+theorem erdos_1136_main : type_of% @_root_.Erdos1136.erdos_1136 :=
+  ErdosSwarm.Erdos1136.erdos_1136
+
+/-- Erdős #1136, `variants.multiples_of_three`: `3 ∤ 2^k`, and the multiples of `3` have
+density `1/3`. -/
+theorem erdos_1136_three : type_of% @_root_.Erdos1136.erdos_1136.variants.multiples_of_three :=
+  ErdosSwarm.Erdos1136.multiples_of_three
+
+/-- Erdős #1136, `variants.mueller`: Müller's set avoids powers of two and has density `1/2`. -/
+theorem erdos_1136_variants_mueller : type_of% @_root_.Erdos1136.erdos_1136.variants.mueller :=
+  ErdosSwarm.Erdos1136.mueller
+
+/-- Erdős #1136, `variants.upper_bound` (Müller): `n ↦ 2^k - n` gives `#(A ∩ [0, 2^k)) ≤ 2^(k-1)`,
+so a set avoiding powers of two has lower density at most `1/2`. -/
+theorem erdos_1136_upper : type_of% @_root_.Erdos1136.erdos_1136.variants.upper_bound :=
+  @ErdosSwarm.Erdos1136.upper_bound
 
 end ErdosSwarm.Results
