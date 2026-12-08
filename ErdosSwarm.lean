@@ -167,6 +167,7 @@ import ErdosSwarm.Erdos5GoodPrefixProfile
 import ErdosSwarm.Erdos5FrequentSmallGap
 import ErdosSwarm.Erdos5SelbergWeights
 import ErdosSwarm.Erdos5SmallGapLowerDensity
+import ErdosSwarm.Erdos5SmallGapWindows
 import ErdosSwarm.Erdos627
 import ErdosSwarm.Erdos627Binomial
 import ErdosSwarm.Erdos627Conditional
