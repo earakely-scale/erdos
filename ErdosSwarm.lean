@@ -577,6 +577,7 @@ import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1119Cover
 import ErdosSwarm.Erdos944Cube
 import ErdosSwarm.Erdos944Odd
+import ErdosSwarm.Erdos944OddTiling
 import ErdosSwarm.Erdos944KGeFive
 import ErdosSwarm.Erdos955
 import ErdosSwarm.Erdos955SemiprimeCollisions
