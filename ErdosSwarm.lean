@@ -154,6 +154,7 @@ import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos5GapDensity
 import ErdosSwarm.Erdos5DensityWindows
 import ErdosSwarm.Erdos5PrimePairSelberg
+import ErdosSwarm.Erdos5SpacingPairs
 import ErdosSwarm.Erdos5SieveBoundUnconditional
 import ErdosSwarm.Erdos5SmallGapMass
 import ErdosSwarm.Erdos5NormalizationMean
