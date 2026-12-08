@@ -118,6 +118,7 @@ import ErdosSwarm.Erdos5GapDensity
 import ErdosSwarm.Erdos5GapDistribution
 import ErdosSwarm.Erdos5WeakDensity
 import ErdosSwarm.Erdos5GapLawEquivalence
+import ErdosSwarm.Erdos5PrimeNormalizedLaw
 import ErdosSwarm.Erdos5NinePoint
 import ErdosSwarm.Erdos5IntervalWindow
 import ErdosSwarm.Erdos5AtomlessLimit
