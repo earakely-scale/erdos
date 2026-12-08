@@ -93,44 +93,51 @@ theorem radixCantor_add_self : radixCantor + radixCantor = baseFourDigitsLT 3 :=
         dsimp [d]
         omega
 
-/-- A prefix of length `4^k` consists of all `k`-digit strings, padded with
-leading zeros. Each of the `k` positions has `b` choices. -/
-theorem prefixCount_baseFourDigitsLT (b k : ℕ) (hb : 0 < b) (hb4 : b ≤ 4) :
-    prefixCount (baseFourDigitsLT b) (4 ^ k) = b ^ k := by
+/-- Each allowed low digit can be appended independently to every number
+below the original cutoff. Appending `k` digits multiplies the count by `b^k`. -/
+theorem prefixCount_baseFourDigitsLT_mul_pow_four (b q k : ℕ) (hb : 0 < b) (hb4 : b ≤ 4) :
+    prefixCount (baseFourDigitsLT b) (q * 4 ^ k) = b ^ k * prefixCount (baseFourDigitsLT b) q := by
   classical
-  let block (i : ℕ) := (range (4 ^ i)).filter (· ∈ baseFourDigitsLT b)
-  have hmem {n i : ℕ} : n ∈ block i ↔ n < 4 ^ i ∧ n ∈ baseFourDigitsLT b := by
+  let block (N : ℕ) := (range N).filter (· ∈ baseFourDigitsLT b)
+  have hmem {n N : ℕ} : n ∈ block N ↔ n < N ∧ n ∈ baseFourDigitsLT b := by
     simp [block]
-  have hcard : prefixCount (baseFourDigitsLT b) (4 ^ k) = (block k).card := by
+  have hcard (N : ℕ) : prefixCount (baseFourDigitsLT b) N = (block N).card := by
     rw [prefixCount, ← Set.ncard_coe_finset]
     congr 1
     ext n
     simp [block, and_comm]
-  rw [hcard]
-  clear hcard
+  simp only [hcard]
   induction k with
-  | zero => simp [block, filter_singleton, zero_mem_digits]
+  | zero => simp
   | succ k ih =>
+    have hcut : q * 4 ^ (k + 1) = (q * 4 ^ k) * 4 := by rw [pow_succ, Nat.mul_assoc]
     calc
-      (block (k + 1)).card = (block k ×ˢ range b).card := by
+      (block (q * 4 ^ (k + 1))).card = (block (q * 4 ^ k) ×ˢ range b).card := by
         refine card_bij' (fun n _ => (n / 4, n % 4)) (fun p _ => 4 * p.1 + p.2) ?_ ?_ ?_ ?_
         · intro n hn
           obtain ⟨hlt, hd⟩ := hmem.mp hn
-          rw [pow_succ] at hlt
+          rw [hcut] at hlt
           obtain ⟨hd, hq⟩ := (mem_baseFourDigitsLT_iff_mod_div hb).mp hd
-          exact mem_product.mpr ⟨hmem.mpr ⟨show n / 4 < 4 ^ k by omega, hq⟩, mem_range.mpr hd⟩
-        · rintro ⟨q, d⟩ hp
-          obtain ⟨hq, hd⟩ := mem_product.mp hp
-          obtain ⟨hlt : q < 4 ^ k, hq⟩ := hmem.mp hq
+          exact mem_product.mpr ⟨hmem.mpr ⟨show n / 4 < q * 4 ^ k by omega, hq⟩, mem_range.mpr hd⟩
+        · rintro ⟨a, d⟩ hp
+          obtain ⟨ha, hd⟩ := mem_product.mp hp
+          obtain ⟨hlt : a < q * 4 ^ k, ha⟩ := hmem.mp ha
           have hd : d < b := mem_range.mp hd
-          exact hmem.mpr ⟨show 4 * q + d < 4 ^ (k + 1) by rw [pow_succ]; omega,
-            (four_mul_add_mem_baseFourDigitsLT hb (by omega)).mpr ⟨hd, hq⟩⟩
+          exact hmem.mpr ⟨show 4 * a + d < q * 4 ^ (k + 1) by rw [hcut]; omega,
+            (four_mul_add_mem_baseFourDigitsLT hb (by omega)).mpr ⟨hd, ha⟩⟩
         · intro n _
           exact Nat.div_add_mod n 4
-        · rintro ⟨q, d⟩ hp
+        · rintro ⟨a, d⟩ hp
           have hd : d < b := mem_range.mp (mem_product.mp hp).2
           apply Prod.ext <;> dsimp <;> omega
-      _ = b ^ (k + 1) := by rw [card_product, card_range, ih, pow_succ]
+      _ = b ^ (k + 1) * (block q).card := by rw [card_product, card_range, ih, pow_succ]; ring
+
+/-- A prefix of length `4^k` consists of all `k`-digit strings, padded with
+leading zeros. Each of the `k` positions has `b` choices. -/
+theorem prefixCount_baseFourDigitsLT (b k : ℕ) (hb : 0 < b) (hb4 : b ≤ 4) :
+    prefixCount (baseFourDigitsLT b) (4 ^ k) = b ^ k := by
+  simpa [prefixCount, zero_mem_digits] using
+    prefixCount_baseFourDigitsLT_mul_pow_four b 1 k hb hb4
 
 /-- Exact number of base-four binary digit strings below `4^k`. -/
 theorem prefixCount_radixCantor_pow_four (k : ℕ) : prefixCount radixCantor (4 ^ k) = 2 ^ k :=

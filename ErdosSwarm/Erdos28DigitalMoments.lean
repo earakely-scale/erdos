@@ -90,7 +90,9 @@ private theorem sum_indicator_prefix (S : Set ℕ) (N : ℕ) :
   ext n
   simp [and_comm]
 
-private theorem sum_rep_identity (N : ℕ) (hN : 0 < N) :
+/-- The two unmixed prefix totals and the two mixed orientations count every pair,
+with a correction for the common summand zero. -/
+theorem sum_sumRep_digitalBasis_add_shared_zero (N : ℕ) (hN : 0 < N) :
     (∑ n ∈ range N, sumRep digitalBasis n) + 2 * (prefixCount C N + prefixCount D N) =
       (∑ n ∈ range N, sumRep C n) + (∑ n ∈ range N, sumRep D n) + 2 * N + 1 := by
   have h := sum_congr (s₁ := range N) rfl (fun n _ => rep_count_identity n)
@@ -147,7 +149,8 @@ private theorem sumRep_double_odd (n : ℕ) : sumRep D (2 * n + 1) = 0 := by
   have hsum : 2 * x + 2 * y = 2 * n + 1 := mem_antidiagonal.mp hab
   omega
 
-private theorem sum_rep_double_prefix (N : ℕ) :
+/-- Only even sums contribute to the doubled Cantor prefix, one for each original sum. -/
+theorem sum_sumRep_double_radixCantor_two_mul (N : ℕ) :
     (∑ n ∈ range (2 * N), sumRep D n) = ∑ n ∈ range N, sumRep C n := by
   induction N with
   | zero => simp
@@ -161,9 +164,9 @@ theorem sum_sumRep_digitalBasis_pow_four_succ (k : ℕ) :
   have hc : (∑ n ∈ range (4 ^ (k + 1)), sumRep C n) = 4 ^ (k + 1) := by
     simpa only [pow_one] using sum_pow_sumRep_radixCantor_pow_four 1 (k + 1) (by decide)
   have hd : (∑ n ∈ range (4 ^ (k + 1)), sumRep D n) = 3 * 4 ^ k := by
-    rw [show 4 ^ (k + 1) = 2 * (2 * 4 ^ k) by ring, sum_rep_double_prefix,
+    rw [show 4 ^ (k + 1) = 2 * (2 * 4 ^ k) by ring, sum_sumRep_double_radixCantor_two_mul,
       sum_sumRep_radixCantor_two_mul_pow_four]
-  have h := sum_rep_identity (4 ^ (k + 1)) (by positivity)
+  have h := sum_sumRep_digitalBasis_add_shared_zero (4 ^ (k + 1)) (by positivity)
   rw [hc, hd, prefixCount_radixCantor_pow_four, prefix_doubled_cantor] at h
   omega
 
