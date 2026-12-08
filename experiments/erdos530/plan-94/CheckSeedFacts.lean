@@ -25,6 +25,18 @@ example {M : ℕ} {T U : Finset ℕ} (hT : T ⊆ host M) (hs : IsSidon (T : Set 
       2 * M * ((T.card : ℝ) * U.card + (adjacentPairs (seedGraph T) U).card) :=
   seed_facts.collisions hT hs hU
 
+example {M : ℕ} {T U : Finset ℕ} (hM : 0 < M) (hu : U.Nonempty)
+    (hT : T ⊆ host M) (hs : IsSidon (T : Set ℕ)) (hU : U ⊆ host M \ T)
+    (hcut : 4 * (M : ℝ) ≤ (T.card : ℝ) * U.card) :
+    (T.card : ℝ) ^ 2 * U.card / (4 * M) ≤ (adjacentPairs (seedGraph T) U).card / (U.card : ℝ) :=
+  seed_average_degree_lower (by exact_mod_cast hM) (by exact_mod_cast hu.card_pos) hcut
+    (seed_facts.collisions hT hs hU)
+
+-- At the cutoff both sides of the degree estimate equal 6.
+example : (6 : ℝ) ^ 2 * 16 / (4 * 24) ≤ 96 / 16 :=
+  seed_average_degree_lower (M := 24) (h := 6) (u := 16) (a := 96)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
 private abbrev seed : Finset ℕ := {1, 3}
 private abbrev vertices : Finset ℕ := {4, 6}
 
@@ -42,3 +54,4 @@ example : (adjacentPairs (seedGraph seed) vertices).card = 2 := by
 #print axioms scale_facts
 #print axioms addEnergy_eq_card_add_adjacentPairs
 #print axioms seed_facts
+#print axioms seed_average_degree_lower
