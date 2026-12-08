@@ -141,6 +141,7 @@ import ErdosSwarm.Erdos28MixedFourfoldMass
 import ErdosSwarm.Erdos28MomentComparison
 import ErdosSwarm.Erdos28MultiscaleMass
 import ErdosSwarm.Erdos28OneThirdExcess
+import ErdosSwarm.Erdos28ParityFourfoldDensity
 import ErdosSwarm.Erdos28PositiveSumsetDensity
 import ErdosSwarm.Erdos28Radix
 import ErdosSwarm.Erdos28RadixMoments
