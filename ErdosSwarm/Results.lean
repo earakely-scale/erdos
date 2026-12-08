@@ -87,6 +87,7 @@ import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
 import ErdosSwarm.Erdos20Rado
+import ErdosSwarm.Erdos21Lower
 import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556Odd
@@ -760,6 +761,11 @@ theorem erdos_20_variants_erdos_rado_bound : type_of% @Erdos20.erdos_20.variants
 /-- The reciprocal-sum bound in Erdős #542 is attained by `{2, 3, 5}`. -/
 theorem erdos_542_variants_sharp : type_of% @_root_.Erdos542.erdos_542.variants.sharp :=
   ErdosSwarm.Erdos542.sharp
+
+/-- The Erdős–Lovász lower bound `(8/3) n - 3 ≤ f n` for the minimal size of an Erdős–Lovász
+family (greedy covering with a double-counted maximum degree), a solved variant of Erdős #21. -/
+theorem erdos_21_variants_lower : type_of% @_root_.Erdos21.erdos_21.variants.lower :=
+  ErdosSwarm.Erdos21.Lower.lower
 
 /-- The odd-cycle lower bound `4n - 3 ≤ R(Cₙ; 3)` for odd `n ≥ 3` (four-block construction), a
 solved variant of Erdős #556. -/
