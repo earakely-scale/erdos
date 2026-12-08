@@ -122,6 +122,7 @@ import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos441Divisors
+import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
 
@@ -964,6 +965,12 @@ the size of Erdős' construction. At `N = 12` the six divisors of `12` beat the 
 `{1, 2, 4}`. -/
 theorem erdos_441 : type_of% @_root_.Erdos441.erdos_441 :=
   ErdosSwarm.Erdos441.erdos_441
+
+/-- Erdős #1119, `variants.erdos_wetzel` (Erdős–Wetzel): if `ℵ₁ < 𝔠`, a family of entire
+functions taking countably many values at each point is countable. This is the case `m = ℵ₀` of
+`card_le_of_succ_lt` (`succ m < 𝔠` ⇒ `#F ≤ m`, no `ℵ₀ < m` needed). -/
+theorem erdos_1119_variants_erdos_wetzel : type_of% @_root_.Erdos1119.erdos_1119.variants.erdos_wetzel :=
+  ErdosSwarm.Erdos1119.erdos_wetzel
 
 /-- Erdős #1119, `variants.easy_case`: if `ℵ₀ < m` and `m⁺ < 𝔠`, a family of entire functions
 taking at most `m` values at each point has at most `m` members. A subfamily of size `m⁺` has

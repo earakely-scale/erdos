@@ -590,6 +590,7 @@ import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos1119
+import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos629NTwo
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos942Small
