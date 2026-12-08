@@ -123,6 +123,7 @@ import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos453Pomerance
 import ErdosSwarm.Erdos629NTwo
+import ErdosSwarm.Erdos629PropertyB
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos934Kneser
@@ -1009,6 +1010,12 @@ side is not `2`-choosable, and a bipartite graph on at most five vertices is: co
 at most two vertices so that no list of the other class is used up. -/
 theorem erdos_629_variants_n_two : type_of% @_root_.Erdos629.erdos_629.variants.n_two :=
   ErdosSwarm.Erdos629.n_two_eq
+
+/-- Erdős #629, `variants.property_b` (Erdős–Rubin–Taylor): for `k ≥ 2`,
+`m(k) ≤ n(k) ≤ 2 m(k)`, where `m(k)` is the least number of edges of a `k`-uniform hypergraph
+with chromatic number `3`. -/
+theorem erdos_629_variants_property_b : type_of% @_root_.Erdos629.erdos_629.variants.property_b :=
+  ErdosSwarm.Erdos629.erdos_629_property_b
 
 /-- Erdős #367, `variants.k_le_two` (van Doorn): for `k ≤ 2`, `∏_{n ≤ m < n+k} B₂(m) = O(n²)`,
 since `B₂(m) ∣ m` gives the bound `(n + 2)^2 ≤ 9 n²`. -/
