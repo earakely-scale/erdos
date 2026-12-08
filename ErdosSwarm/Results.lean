@@ -35,6 +35,7 @@ import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos1008Folkman
+import ErdosSwarm.Erdos1008Main
 import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
@@ -1000,6 +1001,13 @@ hypothesis to Folkman's `K_{n,n²}` with `n > (2/c)⁴`; its `C₄`-free subgrap
 `2n²` edges, below `c·(n³)^{3/4}`. -/
 theorem erdos_1008_variants_three_quarters : type_of% @_root_.Erdos1008.erdos_1008.variants.three_quarters :=
   ErdosSwarm.Erdos1008.three_quarters
+
+/-- Erdős #1008 (Conlon–Fox–Sudakov), with `c = 1/8`: deletion averaged over `k`-edge subsets.
+A graph with `m` edges has at most `(2m)²` labelled four-cycles, so some `k`-subset of its edges
+contains at most `4k⁴/m²` of them; deleting one edge of each leaves at least `k/2` edges once
+`8k³ ≤ m²`. -/
+theorem erdos_1008 : type_of% @_root_.Erdos1008.erdos_1008 :=
+  ErdosSwarm.Erdos1008.Main.erdos_1008
 
 /-- Erdős #282, Fibonacci's observation: for `x ∈ (0, 1)` the greedy unit-fraction algorithm with
 all denominators available terminates (the numerator of the remainder strictly decreases). -/
