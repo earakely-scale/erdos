@@ -10,6 +10,10 @@ Let `P(n)` count the members of `A` below `n`, and let `E(X)` sum
 The count at the left endpoint is exactly zero. The staircase on these
 endpoints gives an upper bound on the representation mean below `qm`.
 
+More generally, the collision bound at integer multiplicity `k ≥ 1` gives
+the squared envelope `(k+1)j/q + c/k`. Each endpoint may use its own
+multiplicity. Taking `k = 1` throughout gives the shifted square-root mesh.
+
 For a cofinite basis this mean, with the diagonal and finite-exception
 corrections, is at least two. Twenty blocks then give `E(X)/X ≥ 3/10`
 at every sufficiently large cutoff.
@@ -43,6 +47,22 @@ theorem excessMeshProfile_mono (q : ℕ) (c : ℝ) : Monotone (excessMeshProfile
     exact excessMeshProfile_nonneg q c j
   · simp only [excessMeshProfile, if_neg hi.ne', if_neg (hi.trans_le hij).ne']
     gcongr
+
+/-- A nondecreasing envelope whose positive ordinates may use different
+integer multiplicities in the prefix collision bound. -/
+structure IsMultiplicityMeshProfile (q : ℕ) (c : ℝ) (f : ℕ → ℝ) : Prop where
+  monotone : Monotone f
+  zero : f 0 = 0
+  endpoint (j : ℕ) (hj : 1 ≤ j) (hjq : j ≤ q) :
+    ∃ k : ℕ, 0 < k ∧ ((k : ℝ) + 1) * j / q + c / k ≤ (f j) ^ 2
+
+/-- The shifted square-root mesh uses multiplicity one at every endpoint. -/
+theorem isMultiplicityMeshProfile_excessMeshProfile (q : ℕ) {c : ℝ} (hc : 0 ≤ c) :
+    IsMultiplicityMeshProfile q c (excessMeshProfile q c) := by
+  refine ⟨excessMeshProfile_mono q c, excessMeshProfile_zero q c, fun j hj _ => ?_⟩
+  refine ⟨1, by decide, ?_⟩
+  rw [excessMeshProfile, if_neg (by omega : j ≠ 0), Real.sq_sqrt (by positivity)]
+  norm_num
 
 /-- At zero shift the staircase is twice the normalized quarter-circle mesh. -/
 theorem excessMeshCoeff_zero_shift (q : ℕ) : excessMeshCoeff q 0 = 2 / q * meshCoeff q := by
@@ -99,10 +119,10 @@ private theorem meshSum_raised {q : ℕ} (hq : 0 < q) (f : ℕ → ℝ) (hf₀ :
   ring
 
 private theorem prefix_le_raised_of_excess (A : Set ℕ) {q X : ℕ} (hq : 0 < q)
-    {c : ℝ} (hc : 0 ≤ c) (hsmall : (representationExcessMass A X : ℝ) ≤ c * X)
-    (j : ℕ) (hj : j ≤ q) :
+    {c : ℝ} (hc : 0 ≤ c) {f : ℕ → ℝ} (hf : IsMultiplicityMeshProfile q c f)
+    (hsmall : (representationExcessMass A X : ℝ) ≤ c * X) (j : ℕ) (hj : j ≤ q) :
     let m := X / (2 * q)
-    (prefixCount A (j * m) : ℝ) ≤ raisedProfile (excessMeshProfile q c)
+    (prefixCount A (j * m) : ℝ) ≤ raisedProfile f
       (Real.sqrt (q * m : ℕ)) (1 + Real.sqrt (1 + c * q)) j := by
   dsimp only
   let m := X / (2 * q)
@@ -111,6 +131,9 @@ private theorem prefix_le_raised_of_excess (A : Set ℕ) {q X : ℕ} (hq : 0 < q
   rcases Nat.eq_zero_or_pos j with rfl | hjpos
   · simp [raisedProfile]
   rw [raisedProfile, if_neg hjpos.ne']
+  obtain ⟨k, hk, hbound⟩ := hf.endpoint j hjpos hj
+  have hkpos : 0 < (k : ℝ) := Nat.cast_pos.mpr hk
+  have hkone : 1 ≤ (k : ℝ) := by exact_mod_cast hk
   have hdiv : 2 * q * m ≤ X := Nat.mul_div_le X (2 * q)
   have hcut : 2 * (j * m) ≤ X := by
     calc
@@ -123,36 +146,44 @@ private theorem prefix_le_raised_of_excess (A : Set ℕ) {q X : ℕ} (hq : 0 < q
       dsimp only [N, m]
       nlinarith only [hx])
   let p : ℝ := prefixCount A (j * m)
-  have henergy : 2 * p ^ 2 ≤ 4 * ((j * m : ℕ) : ℝ) + 3 * p + representationExcessMass A X := by
-    have h := two_mul_prefixCount_sq_le_representationExcessMass A (j * m)
-    have hmono := representationExcessMass_mono A hcut
+  have henergy : 2 * (k : ℝ) * p ^ 2 ≤ 2 * k * (k + 1 : ℝ) * (j * m : ℕ) +
+      (2 * k + 1 : ℝ) * p + representationExcessMass A X := by
     dsimp only [p]
-    exact_mod_cast (show 2 * prefixCount A (j * m) ^ 2 ≤
-      4 * (j * m) + 3 * prefixCount A (j * m) + representationExcessMass A X by omega)
-  let u := Real.sqrt N * excessMeshProfile q c j
+    exact_mod_cast (mul_prefixCount_sq_le_representationExcessMass A (j * m) k).trans
+      (Nat.add_le_add (Nat.add_le_add_right
+        (Nat.mul_le_mul_left _ (Nat.sub_le (j * m) 1)) _) (representationExcessMass_mono A hcut))
+  let u := Real.sqrt N * f j
   let v := Real.sqrt (1 + c * q)
-  have hu : 0 ≤ u := mul_nonneg (Real.sqrt_nonneg _) (excessMeshProfile_nonneg _ _ _)
+  have hu : 0 ≤ u := mul_nonneg (Real.sqrt_nonneg _) (hf.zero.ge.trans (hf.monotone (Nat.zero_le j)))
   have hv : 0 ≤ v := Real.sqrt_nonneg _
-  have hu₂ : u ^ 2 = 2 * ((j * m : ℕ) : ℝ) + c * N := by
-    dsimp only [u, excessMeshProfile]
-    rw [if_neg hjpos.ne', mul_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
-    dsimp only [N]
-    push_cast
-    field_simp [Nat.cast_ne_zero.mpr hq.ne']
+  have hu₂ : ((k : ℝ) + 1) * (j * m : ℕ) + c * N / k ≤ u ^ 2 := by
+    dsimp only [u]
+    rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg N)]
+    calc
+      _ = (N : ℝ) * (((k : ℝ) + 1) * j / q + c / k) := by
+        dsimp only [N]
+        push_cast
+        field_simp [Nat.cast_ne_zero.mpr hq.ne', hkpos.ne']
+      _ ≤ _ := mul_le_mul_of_nonneg_left hbound (Nat.cast_nonneg N)
   have hv₂ : v ^ 2 = 1 + c * q := Real.sq_sqrt (by positivity)
+  have hp : 0 ≤ p := Nat.cast_nonneg _
+  have hdivided : p ^ 2 - ((k : ℝ) + 1) * (j * m : ℕ) - 2 * p ≤ (c * N + c * q) / k := by
+    apply (le_div_iff₀ hkpos).mpr
+    nlinarith only [henergy, hsmall, mul_le_mul_of_nonneg_left hround hc,
+      mul_nonneg (show 0 ≤ 2 * (k : ℝ) - 1 by linarith only [hkone]) hp]
+  rw [add_div] at hdivided
   change p ≤ u + (1 + v)
   by_contra! hlarge
   have hsquare := mul_self_lt_mul_self (add_nonneg hu hv) (show u + v < p - 1 by linarith)
-  have hp : 0 ≤ p := Nat.cast_nonneg _
-  nlinarith only [henergy, hsmall, mul_le_mul_of_nonneg_left hround hc, hu₂, hv₂, hsquare,
-    mul_nonneg hu hv, hp]
+  nlinarith only [hdivided, hu₂, hv₂, hsquare, div_le_self (by positivity : 0 ≤ c * q) hkone,
+    mul_nonneg hu hv]
 
 private theorem eventually_le_excess_of_mesh_lower (A : Set ℕ) {q : ℕ} (hq : 0 < q)
-    {b c : ℝ} (hc : 0 ≤ c) (hcoeff : excessMeshCoeff q c < b) (K : ℝ)
+    {b c : ℝ} (hc : 0 ≤ c) {f : ℕ → ℝ} (hf : IsMultiplicityMeshProfile q c f)
+    (hcoeff : prefixMeshSum q f < b) (K : ℝ)
     (hlower : ∀ᶠ n : ℕ in atTop, b * n ≤ ((∑ s ∈ range n, sumRep A s : ℕ) : ℝ) +
       prefixCount A n + K) :
     ∀ᶠ X : ℕ in atTop, c ≤ (representationExcessMass A X : ℝ) / X := by
-  let f := excessMeshProfile q c
   let D := 1 + Real.sqrt (1 + c * q)
   let B := (2 * D + 1) * f q
   have hlim : Tendsto (fun n : ℕ => 1 / Real.sqrt n) atTop (𝓝 0) :=
@@ -172,22 +203,46 @@ private theorem eventually_le_excess_of_mesh_lower (A : Set ℕ) {q : ℕ} (hq :
   let s := Real.sqrt N
   have hs : 0 ≤ s := Real.sqrt_nonneg _
   have hD : 0 ≤ D := by dsimp [D]; positivity
-  have hz : f 0 = 0 := excessMeshProfile_zero q c
   have hcap (j : ℕ) (hj : j ≤ q) : (prefixCount A (j * m) : ℝ) ≤ raisedProfile f s D j :=
-    prefix_le_raised_of_excess A hq hc ((div_lt_iff₀ (Nat.cast_pos.mpr hX)).mp hsmall).le j hj
-  have hupper := sum_sumRep_le_prefixMeshSum A q m (raised_mono (excessMeshProfile_mono q c) hz hs hD)
+    prefix_le_raised_of_excess A hq hc hf ((div_lt_iff₀ (Nat.cast_pos.mpr hX)).mp hsmall).le j hj
+  have hupper := sum_sumRep_le_prefixMeshSum A q m (raised_mono hf.monotone hf.zero hs hD)
     (by simp [raisedProfile]) hcap
-  rw [meshSum_raised hq f hz, show s ^ 2 = N by exact Real.sq_sqrt (Nat.cast_nonneg N)] at hupper
+  rw [meshSum_raised hq f hf.zero, show s ^ 2 = N by exact Real.sq_sqrt (Nat.cast_nonneg N)] at hupper
   have hp := hcap q le_rfl
   rw [raisedProfile, if_neg hq.ne'] at hp
-  change (B * s + (D ^ 2 + D + K)) / (N : ℝ) < b - excessMeshCoeff q c at herror
+  change (B * s + (D ^ 2 + D + K)) / (N : ℝ) < b - prefixMeshSum q f at herror
   have herror' := (div_lt_iff₀ (Nat.cast_pos.mpr hNpos)).mp herror
   change ((∑ i ∈ range N, sumRep A i : ℕ) : ℝ) ≤
-    (N : ℝ) * excessMeshCoeff q c + 2 * s * D * f q + D ^ 2 at hupper
+    (N : ℝ) * prefixMeshSum q f + 2 * s * D * f q + D ^ 2 at hupper
   change (prefixCount A N : ℝ) ≤ s * f q + D at hp
   change b * (N : ℝ) ≤ ((∑ i ∈ range N, sumRep A i : ℕ) : ℝ) + prefixCount A N + K at hlow
   dsimp only [B] at herror'
   linarith only [hlow, hupper, hp, herror']
+
+/-- A lower first mean above the staircase area forces an eventual excess
+bound when each endpoint uses any admissible positive multiplicity. -/
+theorem eventually_le_excessMass_div_of_multiplicity_mesh_mean (A : Set ℕ) {q : ℕ} (hq : 0 < q)
+    {b c : ℝ} (hc : 0 ≤ c) {f : ℕ → ℝ} (hf : IsMultiplicityMeshProfile q c f)
+    (hcoeff : prefixMeshSum q f < b)
+    (hmean : ∀ d : ℝ, d < b → ∀ᶠ n : ℕ in atTop,
+      d ≤ ((∑ s ∈ range n, sumRep A s : ℕ) : ℝ) / n) :
+    ∀ᶠ X : ℕ in atTop, c ≤ (representationExcessMass A X : ℝ) / X := by
+  obtain ⟨d, hkd, hdb⟩ := exists_between hcoeff
+  apply eventually_le_excess_of_mesh_lower A hq hc hf hkd 0
+  filter_upwards [hmean d hdb, eventually_gt_atTop 0] with n hn hnpos
+  linarith only [(le_div_iff₀ (Nat.cast_pos.mpr hnpos)).mp hn, Nat.cast_nonneg (α := ℝ) (prefixCount A n)]
+
+/-- For a cofinite basis a staircase of area below two gives an eventual
+excess bound with independent choices of multiplicity at the endpoints. -/
+theorem eventually_le_excessMass_div_of_multiplicity_mesh (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
+    {q : ℕ} (hq : 0 < q) {c : ℝ} (hc : 0 ≤ c) {f : ℕ → ℝ}
+    (hf : IsMultiplicityMeshProfile q c f) (hcoeff : prefixMeshSum q f < 2) :
+    ∀ᶠ X : ℕ in atTop, c ≤ (representationExcessMass A X : ℝ) / X := by
+  apply eventually_le_excess_of_mesh_lower A hq hc hf hcoeff (2 * ((A + A)ᶜ.ncard : ℝ))
+  refine Eventually.of_forall fun n => ?_
+  have h := ordered_pair_cover_with_excess A hA n
+  exact_mod_cast (show 2 * n ≤ (∑ s ∈ range n, sumRep A s) +
+    prefixCount A n + 2 * (A + A)ᶜ.ncard by omega)
 
 /-- A lower first mean above the shifted staircase coefficient forces a lower
 bound on the weighted excess at every sufficiently large cutoff. -/
@@ -195,22 +250,17 @@ theorem eventually_le_excessMass_div_of_mesh_mean (A : Set ℕ) {q : ℕ} (hq : 
     {b c : ℝ} (hc : 0 ≤ c) (hcoeff : excessMeshCoeff q c < b)
     (hmean : ∀ d : ℝ, d < b → ∀ᶠ n : ℕ in atTop,
       d ≤ ((∑ s ∈ range n, sumRep A s : ℕ) : ℝ) / n) :
-    ∀ᶠ X : ℕ in atTop, c ≤ (representationExcessMass A X : ℝ) / X := by
-  obtain ⟨d, hkd, hdb⟩ := exists_between hcoeff
-  apply eventually_le_excess_of_mesh_lower A hq hc hkd 0
-  filter_upwards [hmean d hdb, eventually_gt_atTop 0] with n hn hnpos
-  linarith only [(le_div_iff₀ (Nat.cast_pos.mpr hnpos)).mp hn, Nat.cast_nonneg (α := ℝ) (prefixCount A n)]
+    ∀ᶠ X : ℕ in atTop, c ≤ (representationExcessMass A X : ℝ) / X :=
+  eventually_le_excessMass_div_of_multiplicity_mesh_mean A hq hc
+    (isMultiplicityMeshProfile_excessMeshProfile q hc) hcoeff hmean
 
 /-- A cofinite additive basis satisfies the excess bound for every shifted
 staircase of area strictly below two. -/
 theorem eventually_le_excessMass_div_of_mesh (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
     {q : ℕ} (hq : 0 < q) {c : ℝ} (hc : 0 ≤ c) (hcoeff : excessMeshCoeff q c < 2) :
-    ∀ᶠ X : ℕ in atTop, c ≤ (representationExcessMass A X : ℝ) / X := by
-  apply eventually_le_excess_of_mesh_lower A hq hc hcoeff (2 * ((A + A)ᶜ.ncard : ℝ))
-  refine Eventually.of_forall fun n => ?_
-  have h := ordered_pair_cover_with_excess A hA n
-  exact_mod_cast (show 2 * n ≤ (∑ s ∈ range n, sumRep A s) +
-    prefixCount A n + 2 * (A + A)ᶜ.ncard by omega)
+    ∀ᶠ X : ℕ in atTop, c ≤ (representationExcessMass A X : ℝ) / X :=
+  eventually_le_excessMass_div_of_multiplicity_mesh A hA hq hc
+    (isMultiplicityMeshProfile_excessMeshProfile q hc) hcoeff
 
 /-- The integer ceiling of a thousand times the shifted twenty-block envelope. -/
 private def upperNumerator (j : ℕ) : ℕ :=
