@@ -137,6 +137,7 @@ import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos1033ThreeHalves
+import ErdosSwarm.Erdos1033Butterfly
 import ErdosSwarm.Erdos441Divisors
 import ErdosSwarm.Erdos441Bounds
 import FormalConjectures.ErdosProblems.«16»
@@ -1072,6 +1073,12 @@ theorem erdos_1048_diam_best : type_of% @_root_.Erdos1048.erdos_1048.variants.di
 on the `14`-side has `133 > 23²/4` edges, and every triangle has degree sum `34 < 3·23/2`. -/
 theorem erdos_1033_variants_three_halves : type_of% @_root_.Erdos1033.erdos_1033.variants.three_halves :=
   ErdosSwarm.Erdos1033.three_halves
+
+/-- Erdős #1033 (Bollobás–Erdős): `h(n) ≥ (2(√3 - 1) - o(1)) n` fails. A weighted 13-type
+blow-up of the butterfly has `1989 m` vertices, `3956216 m² / 4 > (1989 m)² / 4` edges, and every
+triangle has degree sum at most `2912 m < (2(√3 - 1) - 10⁻⁵) · 1989 m`. -/
+theorem erdos_1033 : type_of% @_root_.Erdos1033.erdos_1033 :=
+  ErdosSwarm.Erdos1033.Butterfly.erdos_1033
 
 /-- Erdős #441: `g N` (the largest `A ⊆ {1, …, N}` with all pairwise lcms `≤ N`) is not always
 the size of Erdős' construction. At `N = 12` the six divisors of `12` beat the construction
