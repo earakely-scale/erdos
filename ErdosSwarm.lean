@@ -132,6 +132,7 @@ import ErdosSwarm.Erdos5SieveRicci
 import ErdosSwarm.Erdos5LocalRoots
 import ErdosSwarm.Erdos5SelbergDenominator
 import ErdosSwarm.Erdos5SieveSmallGap
+import ErdosSwarm.Erdos5SelbergWeights
 import ErdosSwarm.Erdos627
 import ErdosSwarm.Erdos627Binomial
 import ErdosSwarm.Erdos627Conditional
