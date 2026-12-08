@@ -59,6 +59,7 @@ import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
+import ErdosSwarm.Erdos1008Forest
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329Spacing
 import ErdosSwarm.Erdos329PrimeBlocks

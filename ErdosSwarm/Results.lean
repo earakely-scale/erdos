@@ -46,6 +46,7 @@ import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
+import ErdosSwarm.Erdos1008Forest
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos329Thinning
@@ -620,6 +621,12 @@ approximable by reduced fractions `p/q` within `f(q)/q`, then `∑ φ(q) f(q)/q`
 (first Borel–Cantelli lemma on `[1, 2]`). -/
 theorem erdos_999_variants_easy_direction : type_of% @_root_.Erdos999.erdos_999.variants.easy_direction :=
   @ErdosSwarm.Erdos999.easy_direction
+
+/-- Erdős #1008. A spanning forest witnesses the square-root bound with constant one. -/
+theorem erdos_1008_variants_lower_bound : type_of% @_root_.Erdos1008.erdos_1008.variants.lower_bound := by
+  refine ⟨1, zero_lt_one, fun V _ G => ?_⟩
+  simpa only [one_mul, ← Real.sqrt_eq_rpow] using
+    ErdosSwarm.Erdos1008.exists_free_cycleGraph_four_sqrt_le G
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
