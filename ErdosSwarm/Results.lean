@@ -122,6 +122,7 @@ import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos441Divisors
+import ErdosSwarm.Erdos441Bounds
 import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
@@ -965,6 +966,16 @@ the size of Erdős' construction. At `N = 12` the six divisors of `12` beat the 
 `{1, 2, 4}`. -/
 theorem erdos_441 : type_of% @_root_.Erdos441.erdos_441 :=
   ErdosSwarm.Erdos441.erdos_441
+
+/-- Erdős #441, `variants.lower_bound` (Erdős): `√(9N/8) - 3 ≤ g N`, from the construction
+`[1, t] ∪ 2·[1, t]` with `t = ⌊√⌊N/2⌋⌋`. -/
+theorem erdos_441_lower_bound : type_of% @_root_.Erdos441.erdos_441.variants.lower_bound :=
+  ErdosSwarm.Erdos441.lower_bound
+
+/-- Erdős #441, `variants.erdos_upper_bound` (Erdős): `g N ≤ √(4N) + 1`, since `a ↦ N / a` is
+injective on an admissible set. -/
+theorem erdos_441_upper_bound : type_of% @_root_.Erdos441.erdos_441.variants.erdos_upper_bound :=
+  ErdosSwarm.Erdos441.erdos_upper_bound
 
 /-- Erdős #1119, `variants.erdos_wetzel` (Erdős–Wetzel): if `ℵ₁ < 𝔠`, a family of entire
 functions taking countably many values at each point is countable. This is the case `m = ℵ₀` of
