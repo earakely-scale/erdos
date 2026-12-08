@@ -24,7 +24,8 @@ def radixCantor : Set ℕ := baseFourDigitsLT 2
 private theorem zero_mem_digits (b : ℕ) : 0 ∈ baseFourDigitsLT b := by
   simp [baseFourDigitsLT]
 
-private theorem mem_digits_step {b n : ℕ} (hb : 0 < b) :
+/-- Membership can be tested on the least significant digit and the quotient by four. -/
+theorem mem_baseFourDigitsLT_iff_mod_div {b n : ℕ} (hb : 0 < b) :
     n ∈ baseFourDigitsLT b ↔ n % 4 < b ∧ n / 4 ∈ baseFourDigitsLT b := by
   by_cases hn : n = 0
   · simp [hn, zero_mem_digits, hb]
@@ -32,9 +33,10 @@ private theorem mem_digits_step {b n : ℕ} (hb : 0 < b) :
     rw [Nat.digits_eq_cons_digits_div (by decide) hn]
     simp [baseFourDigitsLT]
 
-private theorem mem_digits_append {b x d : ℕ} (hb : 0 < b) (hd : d < 4) :
+/-- Appending a base-four digit preserves the digit bound exactly when both parts satisfy it. -/
+theorem four_mul_add_mem_baseFourDigitsLT {b x d : ℕ} (hb : 0 < b) (hd : d < 4) :
     4 * x + d ∈ baseFourDigitsLT b ↔ d < b ∧ x ∈ baseFourDigitsLT b := by
-  rw [mem_digits_step hb, show (4 * x + d) % 4 = d by omega,
+  rw [mem_baseFourDigitsLT_iff_mod_div hb, show (4 * x + d) % 4 = d by omega,
     show (4 * x + d) / 4 = x by omega]
 
 /-- The low and high bits of each base-four digit determine the two summands. -/
@@ -50,14 +52,14 @@ theorem existsUnique_radixCantor_mixed (n : ℕ) :
     · obtain ⟨⟨x, y⟩, ⟨hx, hy, hxy⟩, hu⟩ := ih (n / 4) (Nat.div_lt_self hn (by decide))
       dsimp at hxy
       refine ⟨(4 * x + n % 2, 4 * y + n % 4 / 2), ⟨?_, ?_, ?_⟩, ?_⟩
-      · exact (mem_digits_append (by decide) (by omega)).mpr ⟨by omega, hx⟩
-      · exact (mem_digits_append (by decide) (by omega)).mpr ⟨by omega, hy⟩
+      · exact (four_mul_add_mem_baseFourDigitsLT (by decide) (by omega)).mpr ⟨by omega, hx⟩
+      · exact (four_mul_add_mem_baseFourDigitsLT (by decide) (by omega)).mpr ⟨by omega, hy⟩
       · dsimp
         omega
       · rintro ⟨a, b⟩ ⟨ha, hb, hab⟩
         dsimp at hab
-        obtain ⟨ha₀, ha'⟩ := (mem_digits_step (b := 2) (by decide)).mp ha
-        obtain ⟨hb₀, hb'⟩ := (mem_digits_step (b := 2) (by decide)).mp hb
+        obtain ⟨ha₀, ha'⟩ := (mem_baseFourDigitsLT_iff_mod_div (b := 2) (by decide)).mp ha
+        obtain ⟨hb₀, hb'⟩ := (mem_baseFourDigitsLT_iff_mod_div (b := 2) (by decide)).mp hb
         have heq := hu (a / 4, b / 4) ⟨ha', hb', by dsimp; omega⟩
         obtain ⟨hax, hby⟩ := Prod.mk.inj heq
         apply Prod.ext <;> dsimp <;> omega
@@ -74,20 +76,20 @@ theorem radixCantor_add_self : radixCantor + radixCantor = baseFourDigitsLT 3 :=
       constructor
       · rintro ⟨a, ha, b, hb, hab⟩
         change a + b = n at hab
-        obtain ⟨ha₀, ha'⟩ := (mem_digits_step (b := 2) (by decide)).mp ha
-        obtain ⟨hb₀, hb'⟩ := (mem_digits_step (b := 2) (by decide)).mp hb
+        obtain ⟨ha₀, ha'⟩ := (mem_baseFourDigitsLT_iff_mod_div (b := 2) (by decide)).mp ha
+        obtain ⟨hb₀, hb'⟩ := (mem_baseFourDigitsLT_iff_mod_div (b := 2) (by decide)).mp hb
         have hsum : a / 4 + b / 4 = n / 4 := by omega
-        exact (mem_digits_step (by decide)).mpr ⟨by omega,
+        exact (mem_baseFourDigitsLT_iff_mod_div (by decide)).mpr ⟨by omega,
           high.mp ⟨_, ha', _, hb', hsum⟩⟩
       · intro h
-        obtain ⟨hd, hq⟩ := (mem_digits_step (by decide)).mp h
+        obtain ⟨hd, hq⟩ := (mem_baseFourDigitsLT_iff_mod_div (by decide)).mp h
         obtain ⟨a, ha, b, hb, hab⟩ := high.mpr hq
         change a + b = n / 4 at hab
         let d := n % 4 / 2
         have hd₁ : d < 2 := by dsimp [d]; omega
         have hd₂ : n % 4 - d < 2 := by dsimp [d]; omega
-        refine ⟨4 * a + d, (mem_digits_append (by decide) (by omega)).mpr ⟨hd₁, ha⟩,
-          4 * b + (n % 4 - d), (mem_digits_append (by decide) (by omega)).mpr ⟨hd₂, hb⟩, ?_⟩
+        refine ⟨4 * a + d, (four_mul_add_mem_baseFourDigitsLT (by decide) (by omega)).mpr ⟨hd₁, ha⟩,
+          4 * b + (n % 4 - d), (four_mul_add_mem_baseFourDigitsLT (by decide) (by omega)).mpr ⟨hd₂, hb⟩, ?_⟩
         dsimp [d]
         omega
 
@@ -115,14 +117,14 @@ theorem prefixCount_baseFourDigitsLT (b k : ℕ) (hb : 0 < b) (hb4 : b ≤ 4) :
         · intro n hn
           obtain ⟨hlt, hd⟩ := hmem.mp hn
           rw [pow_succ] at hlt
-          obtain ⟨hd, hq⟩ := (mem_digits_step hb).mp hd
+          obtain ⟨hd, hq⟩ := (mem_baseFourDigitsLT_iff_mod_div hb).mp hd
           exact mem_product.mpr ⟨hmem.mpr ⟨show n / 4 < 4 ^ k by omega, hq⟩, mem_range.mpr hd⟩
         · rintro ⟨q, d⟩ hp
           obtain ⟨hq, hd⟩ := mem_product.mp hp
           obtain ⟨hlt : q < 4 ^ k, hq⟩ := hmem.mp hq
           have hd : d < b := mem_range.mp hd
           exact hmem.mpr ⟨show 4 * q + d < 4 ^ (k + 1) by rw [pow_succ]; omega,
-            (mem_digits_append hb (by omega)).mpr ⟨hd, hq⟩⟩
+            (four_mul_add_mem_baseFourDigitsLT hb (by omega)).mpr ⟨hd, hq⟩⟩
         · intro n _
           exact Nat.div_add_mod n 4
         · rintro ⟨q, d⟩ hp
