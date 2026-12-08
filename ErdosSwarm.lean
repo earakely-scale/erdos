@@ -155,6 +155,7 @@ import ErdosSwarm.Erdos28SquareTail
 import ErdosSwarm.Erdos28SuperquadraticCost
 import ErdosSwarm.Erdos28Tail
 import ErdosSwarm.Erdos28TwoBlockExcess
+import ErdosSwarm.Erdos28WeakSidonDeletion
 import ErdosSwarm.Erdos28WeakTail
 import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Lower
