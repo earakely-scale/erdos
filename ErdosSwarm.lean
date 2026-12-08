@@ -685,6 +685,7 @@ import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos473Small
 import ErdosSwarm.Erdos453Pomerance
 import ErdosSwarm.Erdos340Third
+import ErdosSwarm.Erdos39GreedySequence
 import ErdosSwarm.Erdos712Limit
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos934Kneser
