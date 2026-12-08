@@ -105,6 +105,7 @@ import ErdosSwarm.Erdos28Tail
 import ErdosSwarm.Erdos28WeakTail
 import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Lower
+import ErdosSwarm.Erdos5SelbergCutoff
 import ErdosSwarm.Erdos5PrimePairWeight
 import ErdosSwarm.Erdos5PrimePairSieve
 import ErdosSwarm.Erdos5Normalization
