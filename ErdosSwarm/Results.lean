@@ -111,6 +111,7 @@ import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
+import ErdosSwarm.Erdos453Pomerance
 import ErdosSwarm.Erdos629NTwo
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos934HOne
@@ -837,6 +838,11 @@ theorem erdos_459 : type_of% @_root_.Erdos459.erdos_459 :=
 /-- Erdős #459, `upper_tight`: `f p = p²` for a prime `p` (the powers of `p` above `p`). -/
 theorem erdos_459_variants_upper_tight : type_of% @_root_.Erdos459.erdos_459.variants.upper_tight :=
   @ErdosSwarm.Erdos459.f_prime
+
+/-- Erdős #453 (Pomerance): infinitely many `n` have `p_{n+i} p_{n-i} ≤ p_n²` for all `i < n`,
+so the answer is no. Supporting lines of the points `(k, log p_k)`. -/
+theorem erdos_453 : type_of% @_root_.Erdos453.erdos_453 :=
+  ErdosSwarm.Erdos453.not_eventuallyHasPrimeWitness
 
 /-- Erdős #10, Grechuk's example: `1117175146` is not a prime plus at most three powers of `2`
 (every `1117175146 − s` has a divisor from a fixed list of 38 primes; checked by the kernel). -/
