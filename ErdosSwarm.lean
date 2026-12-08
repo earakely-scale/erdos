@@ -118,6 +118,7 @@ import ErdosSwarm.Erdos21FFive
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28AbelLimits
 import ErdosSwarm.Erdos28AbelPrefix
+import ErdosSwarm.Erdos28AbelResidues
 import ErdosSwarm.Erdos28Collisions
 import ErdosSwarm.Erdos28CubicFirst
 import ErdosSwarm.Erdos28DigitalBasis
