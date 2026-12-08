@@ -130,6 +130,7 @@ import ErdosSwarm.Erdos5NonemptyWindowGapMoment
 import ErdosSwarm.Erdos5LogWindowMean
 import ErdosSwarm.Erdos5SinglePrimeWindows
 import ErdosSwarm.Erdos5WindowGapCount
+import ErdosSwarm.Erdos5WindowSpanMoment
 import ErdosSwarm.Erdos5Normalization
 import ErdosSwarm.Erdos5Freq
 import ErdosSwarm.Erdos5Limit
