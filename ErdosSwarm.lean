@@ -115,6 +115,7 @@ import ErdosSwarm.Erdos21KFiveCovers
 import ErdosSwarm.Erdos21Lower
 import ErdosSwarm.Erdos21FFive
 import ErdosSwarm.Erdos28
+import ErdosSwarm.Erdos28Collisions
 import ErdosSwarm.Erdos28Four
 import ErdosSwarm.Erdos28Mesh
 import ErdosSwarm.Erdos28MeshLimit
