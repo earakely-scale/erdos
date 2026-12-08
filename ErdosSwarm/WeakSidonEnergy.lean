@@ -48,6 +48,19 @@ private theorem isWeakSidon_image_cast {A : Finset ℕ} (hA : IsWeakSidon (A : S
     (by exact_mod_cast hsum)
   omega
 
+/-- A positive difference has at most two starting points in a weak Sidon set of naturals. -/
+theorem IsWeakSidon.card_filter_add_mem_le_two {S : Finset ℕ} (hS : IsWeakSidon (S : Set ℕ))
+    {d : ℕ} (hd : 0 < d) : (S.filter fun a => a + d ∈ S).card ≤ 2 := by
+  let Z := S.image (Nat.cast : ℕ → ℤ)
+  have hZ : IsWeakSidon (Z : Set ℤ) := isWeakSidon_image_cast hS
+  refine le_trans ?_ (hZ.card_filter_sub_mem_le_two (d := -(d : ℤ)) (by omega))
+  apply card_le_card_of_injOn (Nat.cast : ℕ → ℤ)
+  · intro a ha
+    obtain ⟨haS, had⟩ := mem_filter.mp ha
+    exact mem_filter.mpr ⟨mem_image_of_mem _ haS, by
+      simpa [Z] using mem_image_of_mem (Nat.cast : ℕ → ℤ) had⟩
+  · exact Nat.cast_injective.injOn
+
 /-- The repeated positive differences of `S`. -/
 private def repPos (S : Finset ℤ) : Finset ℤ :=
   ((S ×ˢ S).image fun p => p.1 - p.2).filter fun d =>
