@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos530Gap96.Main96
+import ErdosSwarm.Erdos530Gap94.Census
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.Probability
 
@@ -57,8 +58,6 @@ theorem scaled_records {u : ℝ} (hu : 12 ≤ u) (C I : Finset ℕ)
     Erdos530Gap103.leaf_count_of_level C hl hr hr1 h18⟩
 
 theorem local_reps : LocalReps := by sorry
-
-theorem terminal_census : Census := by sorry
 
 def loss (B S : Finset ℕ) (L : ℕ) (J H P Q : ℝ) : ℝ :=
   8 * (B.card : ℝ) ^ 2 * J * S.card / H ^ 2 +
