@@ -139,6 +139,7 @@ import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos1033ThreeHalves
 import ErdosSwarm.Erdos1033Butterfly
+import ErdosSwarm.Erdos1033ErdosLaskar
 import ErdosSwarm.Erdos441Divisors
 import ErdosSwarm.Erdos441Bounds
 import FormalConjectures.ErdosProblems.«16»
@@ -1085,6 +1086,12 @@ blow-up of the butterfly has `1989 m` vertices, `3956216 m² / 4 > (1989 m)² / 
 triangle has degree sum at most `2912 m < (2(√3 - 1) - 10⁻⁵) · 1989 m`. -/
 theorem erdos_1033 : type_of% @_root_.Erdos1033.erdos_1033 :=
   ErdosSwarm.Erdos1033.Butterfly.erdos_1033
+
+/-- Erdős #1033, `variants.erdos_laskar` (Erdős–Laskar): every `n ≥ 1989 · 10⁵` has a graph with
+more than `n²/4` edges whose triangles have degree sum at most `2(√3 - 1) n` (`C = 0`): the
+butterfly blow-up on `1989 m` vertices plus `r < 1989` isolated vertices. -/
+theorem erdos_1033_variants_erdos_laskar : type_of% @_root_.Erdos1033.erdos_1033.variants.erdos_laskar :=
+  ErdosSwarm.Erdos1033.Laskar.erdos_laskar
 
 /-- Erdős #441: `g N` (the largest `A ⊆ {1, …, N}` with all pairwise lcms `≤ N`) is not always
 the size of Erdős' construction. At `N = 12` the six divisors of `12` beat the construction

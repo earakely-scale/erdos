@@ -680,6 +680,7 @@ import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos1033ThreeHalves
 import ErdosSwarm.Erdos1033Butterfly
+import ErdosSwarm.Erdos1033ErdosLaskar
 import ErdosSwarm.Erdos441Divisors
 import ErdosSwarm.Erdos441Bounds
 import ErdosSwarm.Erdos1136
