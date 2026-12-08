@@ -627,6 +627,7 @@ import ErdosSwarm.Erdos629NTwo
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos942Small
 import ErdosSwarm.Erdos459Smooth
+import ErdosSwarm.Erdos473Small
 import ErdosSwarm.Erdos453Pomerance
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos712Limit
