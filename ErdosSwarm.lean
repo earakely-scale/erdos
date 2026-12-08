@@ -497,6 +497,7 @@ import ErdosSwarm.Erdos530Gap96.TwoTent
 import ErdosSwarm.Erdos530Gap96.Main96
 import ErdosSwarm.Erdos530Gap94.Data
 import ErdosSwarm.Erdos530Gap94.SeedFacts
+import ErdosSwarm.Erdos530Gap94.Probability
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined

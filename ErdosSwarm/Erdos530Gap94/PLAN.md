@@ -4,7 +4,7 @@ For every \(N\ge 2^{448}\), the paper constructs an \(N\)-point subset of \([2N]
 
 `Erdos530FC.ell N` is the largest \(k\le N\) for which every \(N\)-element real finset contains a Sidon subset of size \(k\). The pinned FC package has no problem-530 module. The repository carries the verbatim definitions from Formal Conjectures PR #8984, also used by Gap96. The final line of `visible_gap_94` applies the existing `ell_lt_of_host` to a natural-number host, using its established transport to real finsets. [Definition](../Erdos530Real.lean) · [Host transport](../Erdos530Gap/Assembly.lean)
 
-The standalone plan has 19 open lemma declarations. The root exports the scale identities and the seed difference graph bound. The plan proves the partner maps, both logarithmic margins and the exact-host reduction, and assembles the stated bound from the remaining obligations. [Scale identities and shared definitions](Data.lean) · [Seed graph proof](SeedFacts.lean) · [Root-import checks](../../experiments/erdos530/plan-94/CheckSeedFacts.lean) · [Declarations and assembly](Plan.lean)
+The standalone plan has 17 open lemma declarations. The root exports the scale identities, the seed difference graph bound, the leaf tail at tilt 56/55 and the lower bound for the probability of exactly \(N\) survivors. The plan also proves the partner maps, the count margin and the exact-host reduction, and assembles the stated bound from the remaining obligations. [Scale identities and shared definitions](Data.lean) · [Seed graph proof](SeedFacts.lean) · [Root-import checks](../../experiments/erdos530/plan-94/CheckSeedFacts.lean) · [Deletion probabilities](Probability.lean) · [Probability checks](../../experiments/erdos530/plan-94/CheckProbability.lean) · [Declarations and assembly](Plan.lean)
 
 ## Accepted Lean inputs
 
@@ -113,9 +113,9 @@ For G4, \(K=(5/16)I+(11/(16\cdot186^2))B^TB\), where \(B\) takes length-186 wind
 | W6. `width_of_bounds` gives \(\alpha+\delta(\lvert U\rvert -\alpha)<(1+\eta)m\) for every retained final leaf. | F3, W1–5, nearest-radius identity (10). | 1–2 |
 | T1. `count_rate` bounds the two log counts plus \(\log(M+1)\) strictly below \(d_0m\). | Proved from `scale_facts`, the log bound and the rational comparison below. | proved |
 | T2. `tilt_rate` gives \(d_0\le(\kappa-f)\log y-(1+\eta)\log(1+q(y-1))\). | Proved using `scale_facts` and Gap78's `log_cubic_bounds`. | proved |
-| T3. `leaf_tail` bounds the probability of \((\kappa-f)m\) surviving independent vertices by \(\exp(-d_0m)\) on a width-bounded leaf. | T2 and the accepted `indepTail_holds`. | 1 |
+| T3. `leaf_tail` bounds the probability of \((\kappa-f)m\) surviving independent vertices by \(\exp(-d_0m)\) on a width-bounded leaf. | T2 and the accepted `indepTail_holds`. | [proved](Probability.lean) |
 | T4. `large_event` gives probability \(<1/(M+1)\) for any surviving Sidon target. | C2, F1, W6, T1, T3 and the finite union bound. | 1–2 |
-| H1. `exact_size_mass` gives probability \(\ge1/(M+1)\) of exactly \(N\) survivors for \(M=\lfloor N/q\rfloor\). | Binomial mode, independent of W1–T4. Sum `prob_retained_eq` over subsets of each size. | 1–2 |
+| H1. `exact_size_mass` gives probability \(\ge1/(M+1)\) of exactly \(N\) survivors for \(M=\lfloor N/q\rfloor\). | Sum `prob_retained_eq` over subsets of each size and compare consecutive binomial masses. | [proved](Probability.lean) |
 | H2–3. `host_bounds` gives \(\sqrt M\ge2^{224}, M\le2N,\ \kappa\sqrt M\le(47/50)\sqrt N\). `host_of_events` extracts the exact host. | Floor inequalities, \(\kappa^2<(47/50)^2q\), H1 and the strict bound in T4. The two reductions are proved. | proved |
 | Main. `visible_gap_94` applies `ell_lt_of_host` to that host. | The composition is written and type-checked. Export it after discharging the open lemmas. | ½ after inputs |
 
@@ -133,11 +133,11 @@ For T1, bound \(\log(M+1)\le2\log M\). Dividing the sum of the costs by \(m\) gi
   \frac{122+(105/4)\log m}{w^2}
     +\left(\frac4m+\frac{4\log M}{w^{12}}\right)\log M .
 \]
-For \(z=w/2^{14}\ge1\), \(\log m=224\log2+16\log z\le(224\cdot7/10)z\), since \(\log z\le z-1\). Each resulting term is bounded by its value at \(z=1\). The exact comparison is in `finite_row.py`. For T3 put \(A=1+q(y-1)\) and \(B=1+(1-\delta^2)(y-1)\). Bernoulli's inequality gives \(B\le A^{1+\delta}\). With \(T=|U|-\alpha\ge0\), the accepted moment factor is \(A^\alpha(B/A)^T\le A^{\alpha+\delta T}\), also when \(2\alpha<|U|\). For T4, discard leaves with \(\alpha<(\kappa-f)m\) using monotonicity under restriction. Multiply the per-leaf probability by \(\exp(\mathrm{outerCost}+\mathrm{finalCost})\). T1 provides the strict comparison. [Graph tail](../Erdos530Gap78/IndepTail.lean) · [Gap96 union argument](../Erdos530Gap96/Large.lean)
+For \(z=w/2^{14}\ge1\), \(\log m=224\log2+16\log z\le(224\cdot7/10)z\), since \(\log z\le z-1\). Each resulting term is bounded by its value at \(z=1\). The exact comparison is in `finite_row.py`. For T3 put \(A=1+q(y-1)\) and \(B=1+(1-\delta^2)(y-1)\). The bounds \(\log(B/A)\le B/A-1=\delta(1-1/A)\le\delta\log A\) give \(B\le A^{1+\delta}\). With \(T=|U|-\alpha\ge0\), the accepted moment factor is \(A^\alpha(B/A)^T\le A^{\alpha+\delta T}\), also when \(2\alpha<|U|\). For T4, discard leaves with \(\alpha<(\kappa-f)m\) using monotonicity under restriction. Multiply the per-leaf probability by \(\exp(\mathrm{outerCost}+\mathrm{finalCost})\). T1 provides the strict comparison. [Graph tail](../Erdos530Gap78/IndepTail.lean) · [Gap96 union argument](../Erdos530Gap96/Large.lean)
 
 For H1 the floor gives \(N<(M+1)q\le N+q<N+1\). Adjacent binomial probabilities increase up to \(N\) and decrease afterwards, so that term is at least the average \(1/(M+1)\), including \(N=0\). H3 uses the strict probability inequality to find exactly \(N\) survivors omitting the target. The ceiling in `seedSize` makes the resulting Sidon-size inequality strict. [Exact-size proof](../../experiments/erdos530/upper-slope/NOTES.md) · [Accepted survivor and host transport](../Erdos530Gap/Assembly.lean)
 
-With S1 proved, the independent starting briefs are S2, F2, F3, E1, G1a, G2, the single-row insertion identity in G3, G4 under `AllRows`, T3 using the proved T2, and H1. The certificate branch runs G1a–c → G3 → G4 → G5 → W3. The cover branch runs S1–3 and F3/P1 → C1 → C2. They join at W6/T4. The root theorem, the Results statement catalogue and its axiom audit use the accepted imports while these briefs are in progress.
+With S1 proved, the independent starting briefs are S2, F2, F3, E1, G1a, G2, the single-row insertion identity in G3, and G4 under `AllRows`. The certificate branch runs G1a–c → G3 → G4 → G5 → W3. The cover branch runs S1–3 and F3/P1 → C1 → C2. They join at W6/T4. The root theorem, the Results statement catalogue and its axiom audit use the accepted imports while these briefs are in progress.
 
 ## Reproduction and sources
 

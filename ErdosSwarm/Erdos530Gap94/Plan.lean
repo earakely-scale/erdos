@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap96.Main96
 import ErdosSwarm.Erdos530Gap94.SeedFacts
+import ErdosSwarm.Erdos530Gap94.Probability
 
 /-!
 # Finite 47/50 row for Erdős #530
@@ -7,7 +8,7 @@ import ErdosSwarm.Erdos530Gap94.SeedFacts
 Interfaces for the proof in `experiments/erdos530/upper-slope/NOTES.md`.
 `PLAN.md` gives the proof outlines, dependencies, and finite grid measurements.
 The remaining proof obligations are assembled in the last theorem below.
-The shared definitions and the seed difference graph bound are in the library root.
+The shared definitions, seed difference graph bound and deletion probability lemmas are in the library root.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -302,30 +303,7 @@ theorem count_rate {M : ℕ} (hm : LargeHost M) :
     _ < (rate * t ^ 16) * z ^ 16 := mul_lt_mul_of_pos_right hbig (pow_pos hz₀ _)
     _ = rate * m M := by rw [← hw16, hw, mul_pow]; ring
 
-open private log_cubic_bounds from ErdosSwarm.Erdos530Gap78.Parameters in
-/-- T2. A single rational tilt works throughout the finite row. -/
-theorem tilt_rate {M : ℕ} (hm : LargeHost M) :
-    rate ≤ (kappa - recFrac M) * Real.log tilt - (1 + eta) * Real.log (1 + q * (tilt - 1)) := by
-  have hf : recFrac M ≤ 48 / (2 : ℝ) ^ 28 := by
-    have hw := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2 ^ 14) (scale_facts hm).1 2
-    rw [← pow_mul] at hw
-    exact div_le_div_of_nonneg_left (by norm_num) (by positivity) hw
-  have ht : 18018421 / 10 ^ 9 ≤ Real.log tilt :=
-    le_trans (by norm_num [tilt]) (log_cubic_bounds (z := tilt) (by norm_num [tilt])
-      (by norm_num [tilt])).1
-  have hA : Real.log (1 + q * (tilt - 1)) ≤ 15846938 / 10 ^ 9 :=
-    (log_cubic_bounds (z := 1 + q * (tilt - 1)) (by norm_num [q, delta, tilt])
-      (by norm_num [q, delta, tilt])).2.trans (by norm_num [q, delta, tilt])
-  have hk := sub_le_sub_left hf kappa
-  have hpos : 0 ≤ kappa - 48 / (2 : ℝ) ^ 28 := by norm_num [kappa, q, delta]
-  calc rate ≤ (kappa - 48 / (2 : ℝ) ^ 28) * (18018421 / 10 ^ 9) -
-          (1 + eta) * (15846938 / 10 ^ 9) := by norm_num [rate, kappa, q, delta, eta]
-       _ ≤ _ := sub_le_sub (mul_le_mul hk ht (by norm_num) (hpos.trans hk))
-         (mul_le_mul_of_nonneg_left hA (by norm_num [eta]))
-
-/-- T3. Apply the accepted exponential graph tail with y = 56/55. -/
-theorem leaf_tail (_h : Erdos530Gap78.IndepTail) (_ht : type_of% @tilt_rate) :
-    LeafTail := by sorry
+-- T2 and T3 are proved in Probability.lean.
 
 /-- T4. Union bound over the outer cover and the final leaves. An unretained
 leaf cannot contribute an independent set of the required size. -/
@@ -334,12 +312,7 @@ theorem large_event (_ho : OuterCover) (_hw : FiniteWidth) (_ht : LeafTail)
     (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
       1 / ((M : ℝ) + 1) := by sorry
 
-/-- H1. A mode of Bin(M,q) has mass at least 1/(M+1). With the chosen floor,
-N < (M+1)q < N+1. -/
-theorem exact_size_mass (N : ℕ) :
-    let M := host94 N
-    1 / ((M : ℝ) + 1) ≤ (deletionLaw (host M) delta).real {ω | (survivors M ω).card = N} := by
-  sorry
+-- H1 is proved in Probability.lean.
 
 /-- H2. Floor and coefficient inequalities for the exact-size host. -/
 theorem host_bounds (N : ℕ) (hN : 2 ^ 448 ≤ N) :
