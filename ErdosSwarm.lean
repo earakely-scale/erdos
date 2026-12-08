@@ -124,6 +124,7 @@ import ErdosSwarm.Erdos5UniformMeasure
 import ErdosSwarm.Erdos5InitialInterval
 import ErdosSwarm.Erdos5Mean
 import ErdosSwarm.Erdos5ChebyshevOscillation
+import ErdosSwarm.Erdos5ChebyshevWindows
 import ErdosSwarm.Erdos5EmpiricalLaw
 import ErdosSwarm.Erdos5WeakLimitSupport
 import ErdosSwarm.Erdos5Asym
