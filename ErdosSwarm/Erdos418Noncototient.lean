@@ -18,7 +18,7 @@ accepted #418 lemmas:
 `sub_totient_ne_two_pow_mul` runs the argument for any odd prime `P` with `P + 1` not a power of
 two. If `n - φ n = 2 ^ (k + 1) * P`, then `n` is even and `n ≠ 2 ^ a`, so `n = 2 ^ a * t` with
 `t > 1` odd. If `4 ∣ φ t`, the odd part of `2 * t - φ t` is `(2 * t - φ t) / 2`, which forces
-`2 * t - φ t = 2 * P`. Otherwise `t = q ^ b`, and the odd part `q ^ (b - 1)` of
+`2 * t - φ t = 2 * P`. Otherwise `t = q ^ b`, and the odd divisor `q ^ (b - 1)` of
 `q ^ (b - 1) * (q + 1)` divides `P`. For `b = 1`, `q = P * 2 ^ j - 1` with `j ≥ 1`. For `b ≥ 2`,
 `q = P` and `b = 2`, so `P + 1` would be a power of two.
 

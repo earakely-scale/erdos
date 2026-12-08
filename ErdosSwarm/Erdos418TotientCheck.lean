@@ -164,8 +164,6 @@ theorem totient_prod_of_pairwise : ∀ L : List ℕ, (∀ q ∈ L, q.Prime) → 
     rw [Nat.totient_mul hcop, Nat.totient_prime ha,
       totient_prod_of_pairwise L (fun q hq => hp q (List.mem_cons_of_mem _ hq)) hs.of_cons]
 
-theorem prime_509203 : Nat.Prime 509203 := by norm_num
-
 theorem le_of_two_mul_sub_totient_eq {t : ℕ} (he : 2 * t - t.totient = 2 * 509203) :
     t ≤ 2 * 509203 := by
   have := Nat.totient_le t
@@ -188,7 +186,7 @@ theorem squarefree_of_two_mul_sub_totient_eq {t : ℕ} (ht : Odd t)
     exact (Nat.not_even_iff_odd.2 ht) (even_iff_two_dvd.2 hqt)
   have hP : q ∣ 509203 :=
     Nat.Coprime.dvd_of_dvd_mul_left ((Nat.coprime_primes hq Nat.prime_two).2 hq2) h2P
-  have hq509 : q = 509203 := (Nat.prime_dvd_prime_iff_eq hq prime_509203).1 hP
+  have hq509 : q = 509203 := (Nat.prime_dvd_prime_iff_eq hq (by norm_num)).1 hP
   have ht0 : t ≠ 0 := by
     rintro rfl
     simp at he
