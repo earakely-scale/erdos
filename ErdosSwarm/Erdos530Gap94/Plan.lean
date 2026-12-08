@@ -1,6 +1,7 @@
 import ErdosSwarm.Erdos530Gap96.Main96
 import ErdosSwarm.Erdos530Gap94.Census
 import ErdosSwarm.Erdos530Gap94.GridRows
+import ErdosSwarm.Erdos530Gap94.LocalReps
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.Probability
 import ErdosSwarm.Erdos530Gap94.Transfer
@@ -12,7 +13,7 @@ Interfaces for the proof in `experiments/erdos530/upper-slope/NOTES.md`.
 `PLAN.md` gives the proof outlines, dependencies, and finite grid measurements.
 The remaining proof obligations are assembled in the last theorem below.
 The library root exports the shared definitions, seed difference graph bound,
-terminal census, endpoint transfer and deletion probability lemmas.
+terminal census, local representation bounds, endpoint transfer and deletion probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -59,8 +60,6 @@ theorem scaled_records {u : ℝ} (hu : 12 ≤ u) (C I : Finset ℕ)
          _ ≤ _ := mul_le_mul_of_nonneg_left hceil hr.le
   exact ⟨Erdos530Gap103.fixed_card_le_of_level hl h18 hI hs,
     Erdos530Gap103.leaf_count_of_level C hl hr hr1 h18⟩
-
-theorem local_reps : LocalReps := by sorry
 
 def loss (B S : Finset ℕ) (L : ℕ) (J H P Q : ℝ) : ℝ :=
   8 * (B.card : ℝ) ^ 2 * J * S.card / H ^ 2 +
