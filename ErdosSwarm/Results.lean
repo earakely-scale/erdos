@@ -34,6 +34,7 @@ import ErdosSwarm.Erdos1052Unitary
 import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos1088
+import ErdosSwarm.Erdos1008Folkman
 import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
@@ -979,6 +980,19 @@ theorem erdos_1182_variants_chvatal : type_of% @_root_.Erdos1182.erdos_1182.vari
 with at most `n - 1` edges is a tree, hence `3`-good by Chvátal's theorem. -/
 theorem erdos_1182_variants_F_ge_pred : type_of% @_root_.Erdos1182.erdos_1182.variants.F_ge_pred :=
   @ErdosSwarm.Erdos1182.F_ge_pred
+
+/-- Erdős #1008, Folkman: `K_{n,n²}` has `n³` edges, and every subgraph with more than
+`n² + C(n,2)` edges contains a `C₄`. In a `C₄`-free subgraph the 2-subsets of the left
+neighbourhoods `N(b)` are pairwise disjoint, so `∑_b C(|N(b)|, 2) ≤ C(n, 2)`, and
+`d ≤ 1 + C(d, 2)` bounds the edge count `∑_b |N(b)|`. -/
+theorem erdos_1008_variants_folkman : type_of% @_root_.Erdos1008.erdos_1008.variants.folkman :=
+  @ErdosSwarm.Erdos1008.folkman
+
+/-- Erdős #1008, `three_quarters` (Bollobás–Erdős with exponent `3/4` is false): apply the
+hypothesis to Folkman's `K_{n,n²}` with `n > (2/c)⁴`; its `C₄`-free subgraphs have at most
+`2n²` edges, below `c·(n³)^{3/4}`. -/
+theorem erdos_1008_variants_three_quarters : type_of% @_root_.Erdos1008.erdos_1008.variants.three_quarters :=
+  ErdosSwarm.Erdos1008.three_quarters
 
 /-- Erdős #282, Fibonacci's observation: for `x ∈ (0, 1)` the greedy unit-fraction algorithm with
 all denominators available terminates (the numerator of the remainder strictly decreases). -/
