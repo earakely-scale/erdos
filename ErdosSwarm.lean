@@ -140,6 +140,7 @@ import ErdosSwarm.Erdos28RepresentationExcess
 import ErdosSwarm.Erdos28SidonPrefixes
 import ErdosSwarm.Erdos28SidonSumsetDensity
 import ErdosSwarm.Erdos28Tail
+import ErdosSwarm.Erdos28TwoBlockExcess
 import ErdosSwarm.Erdos28WeakTail
 import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Lower
