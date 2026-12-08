@@ -122,6 +122,7 @@ import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos441Divisors
+import ErdosSwarm.Erdos1119
 
 /-!
 # Results
@@ -962,5 +963,11 @@ the size of Erdős' construction. At `N = 12` the six divisors of `12` beat the 
 `{1, 2, 4}`. -/
 theorem erdos_441 : type_of% @_root_.Erdos441.erdos_441 :=
   ErdosSwarm.Erdos441.erdos_441
+
+/-- Erdős #1119, `variants.easy_case`: if `ℵ₀ < m` and `m⁺ < 𝔠`, a family of entire functions
+taking at most `m` values at each point has at most `m` members. A subfamily of size `m⁺` has
+fewer than `𝔠` pairs, each agreeing on a countable set, so some point separates all of them. -/
+theorem erdos_1119_variants_easy_case : type_of% @_root_.Erdos1119.erdos_1119.variants.easy_case :=
+  ErdosSwarm.Erdos1119.easy_case
 
 end ErdosSwarm.Results
