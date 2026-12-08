@@ -39,6 +39,7 @@ import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
+import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos918EqAleph0
@@ -378,6 +379,19 @@ theorem erdos_670_variants_dim_one : type_of% @_root_.Erdos670.erdos_670.variant
 
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
+
+/-- Erdős #1063 (Erdős–Selfridge): for `n ≥ 2k ≥ 4` some `n - i` (`i < k`) does not divide
+`n.choose k`. -/
+theorem erdos_1063_variants_exists_exception : type_of% @_root_.Erdos1063.erdos_1063.variants.exists_exception :=
+  @ErdosSwarm.Erdos1063.exists_exception
+
+/-- Erdős #1063, Monier's bound `n_k ≤ k!` for `k ≥ 3`. -/
+theorem erdos_1063_variants_monier_upper_bound : type_of% @_root_.Erdos1063.erdos_1063.variants.monier_upper_bound :=
+  @ErdosSwarm.Erdos1063.monier_upper_bound
+
+/-- Erdős #1063, Cambie's bound `n_k ≤ k · lcm(1, …, k - 1)` for `k ≥ 3`. -/
+theorem erdos_1063_variants_cambie_upper_bound : type_of% @_root_.Erdos1063.erdos_1063.variants.cambie_upper_bound :=
+  @ErdosSwarm.Erdos1063.cambie_upper_bound
 
 /-- Erdős #508, Isbell's bound: the plane is 7-colourable, `χ(ℝ²) ≤ 7` (explicit brick colouring
 with squares of side `7/10`, row `j` shifted by `2.45·j` squares, colour = column mod 7). -/
