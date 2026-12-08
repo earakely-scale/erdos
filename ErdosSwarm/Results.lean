@@ -136,6 +136,7 @@ import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
+import ErdosSwarm.Erdos1033ThreeHalves
 import ErdosSwarm.Erdos441Divisors
 import ErdosSwarm.Erdos441Bounds
 import FormalConjectures.ErdosProblems.«16»
@@ -1066,6 +1067,11 @@ theorem erdos_318_parts_i : type_of% @_root_.Erdos318.erdos_318.parts.i :=
 exactly `2`. -/
 theorem erdos_1048_diam_best : type_of% @_root_.Erdos1048.erdos_1048.variants.diam_ge_two_is_best :=
   ErdosSwarm.Erdos1048.diam_ge_two_is_best
+
+/-- Erdős #1033, `variants.three_halves`: `h(n) ≥ 3n/2` fails. `K_{14,9}` plus a perfect matching
+on the `14`-side has `133 > 23²/4` edges, and every triangle has degree sum `34 < 3·23/2`. -/
+theorem erdos_1033_variants_three_halves : type_of% @_root_.Erdos1033.erdos_1033.variants.three_halves :=
+  ErdosSwarm.Erdos1033.three_halves
 
 /-- Erdős #441: `g N` (the largest `A ⊆ {1, …, N}` with all pairwise lcms `≤ N`) is not always
 the size of Erdős' construction. At `N = 12` the six divisors of `12` beat the construction

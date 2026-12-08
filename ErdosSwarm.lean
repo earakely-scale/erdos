@@ -672,6 +672,7 @@ import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos1048Best
+import ErdosSwarm.Erdos1033ThreeHalves
 import ErdosSwarm.Erdos441Divisors
 import ErdosSwarm.Erdos441Bounds
 import ErdosSwarm.Erdos1136
