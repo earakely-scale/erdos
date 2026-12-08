@@ -160,11 +160,11 @@ theorem sum_sq_four_adic_counts_le_differenceStarts (S : Finset ℕ) (L m : ℕ)
   apply (sum_sq_four_adic_prefixes_le (fun i => (b i : ℝ)) m).trans
   exact mul_le_mul_of_nonneg_left (by exact_mod_cast energy) (by norm_num)
 
-/-- A bound in terms of the total number of short-difference starts.
-Only positive gaps below the block length contribute. -/
-theorem exists_sparse_pow_four_prefix_of_difference_sum (S : Finset ℕ) (m : ℕ) :
-    ∃ j ≤ m, (m + 1) * (S ∩ Icc 1 (4 ^ (m + j))).card ^ 2 ≤
-      4 * (4 ^ m + 3 * ∑ d ∈ Ico 1 (4 ^ m), (differenceStarts S d).card) * 4 ^ j := by
+/-- The normalized squared counts over all four-adic prefixes are controlled by
+the starts of short differences. The interval starts at one and includes its right endpoint. -/
+theorem sum_sq_pow_four_prefixes_le_difference_sum (S : Finset ℕ) (m : ℕ) :
+    ∑ j ∈ range (m + 1), ((S ∩ Icc 1 (4 ^ (m + j))).card : ℝ) ^ 2 / (4 : ℝ) ^ j ≤
+      4 * ((4 ^ m + 3 * ∑ d ∈ Ico 1 (4 ^ m), (differenceStarts S d).card : ℕ) : ℝ) := by
   let L := 4 ^ m
   let b i := (S ∩ Ioc (i * L) ((i + 1) * L)).card
   let D := ∑ d ∈ Ico 1 L, (differenceStarts S d).card
@@ -184,24 +184,38 @@ theorem exists_sparse_pow_four_prefix_of_difference_sum (S : Finset ℕ) (m : �
     _ ≤ _ := by omega
   have henergyR : ∑ i ∈ range L, (b i : ℝ) ^ 2 ≤ ((L + 3 * D : ℕ) : ℝ) := by
     exact_mod_cast henergy
-  let T j := (∑ i ∈ range (4 ^ j), (b i : ℝ)) ^ 2 / (4 : ℝ) ^ j
-  have hsum : ∑ j ∈ range (m + 1), T j ≤ 4 * ((L + 3 * D : ℕ) : ℝ) :=
-    (sum_sq_four_adic_prefixes_le (fun i => (b i : ℝ)) m).trans
-      (mul_le_mul_of_nonneg_left henergyR (by norm_num))
+  have counts (j : ℕ) :
+      ((S ∩ Icc 1 (4 ^ (m + j))).card : ℝ) = ∑ i ∈ range (4 ^ j), (b i : ℝ) := by
+    have h : ∑ i ∈ range (4 ^ j), b i = (S ∩ Icc 1 (4 ^ (m + j))).card := by
+      rw [sum_card_blocks S L, pow_add, Nat.mul_comm (4 ^ j)]
+    exact_mod_cast h.symm
+  simp_rw [counts]
+  exact (sum_sq_four_adic_prefixes_le (fun i => (b i : ℝ)) m).trans
+    (mul_le_mul_of_nonneg_left henergyR (by norm_num))
+
+/-- A minimum of the normalized squares attains at most their average
+on the nonempty range of scales from zero to `m`. -/
+theorem exists_pow_four_scale_of_sum_sq_le (p : ℕ → ℕ) {m B : ℕ}
+    (h : ∑ j ∈ range (m + 1), (p j : ℝ) ^ 2 / (4 : ℝ) ^ j ≤ B) :
+    ∃ j ≤ m, (m + 1) * (p j) ^ 2 ≤ B * 4 ^ j := by
+  let T j := (p j : ℝ) ^ 2 / (4 : ℝ) ^ j
   obtain ⟨j, hj, hmin⟩ :=
     exists_min_image (range (m + 1)) T ⟨0, mem_range.mpr (Nat.zero_lt_succ m)⟩
-  have hjbound : ((m : ℝ) + 1) * T j ≤ 4 * ((L + 3 * D : ℕ) : ℝ) := calc
+  have hjbound : ((m : ℝ) + 1) * T j ≤ B := calc
     _ = ∑ _i ∈ range (m + 1), T j := by simp
     _ ≤ ∑ i ∈ range (m + 1), T i := sum_le_sum hmin
-    _ ≤ _ := hsum
-  have hprefix : ∑ i ∈ range (4 ^ j), b i = (S ∩ Icc 1 (4 ^ (m + j))).card := by
-    dsimp only [b]
-    rw [sum_card_blocks, pow_add, Nat.mul_comm (4 ^ j)]
-  have hprefixR : ∑ i ∈ range (4 ^ j), (b i : ℝ) =
-      ((S ∩ Icc 1 (4 ^ (m + j))).card : ℝ) := by exact_mod_cast hprefix
+    _ ≤ _ := h
   dsimp only [T] at hjbound
-  rw [hprefixR, ← mul_div_assoc, div_le_iff₀ (by positivity)] at hjbound
+  rw [← mul_div_assoc, div_le_iff₀ (by positivity)] at hjbound
   exact ⟨j, Nat.le_of_lt_succ (mem_range.mp hj), by exact_mod_cast hjbound⟩
+
+/-- A bound in terms of the total number of short-difference starts.
+Only positive gaps below the block length contribute. -/
+theorem exists_sparse_pow_four_prefix_of_difference_sum (S : Finset ℕ) (m : ℕ) :
+    ∃ j ≤ m, (m + 1) * (S ∩ Icc 1 (4 ^ (m + j))).card ^ 2 ≤
+      4 * (4 ^ m + 3 * ∑ d ∈ Ico 1 (4 ^ m), (differenceStarts S d).card) * 4 ^ j := by
+  apply exists_pow_four_scale_of_sum_sq_le (fun j => (S ∩ Icc 1 (4 ^ (m + j))).card)
+  simpa only [Nat.cast_mul, Nat.cast_ofNat] using sum_sq_pow_four_prefixes_le_difference_sum S m
 
 /-- If each positive difference below 4^m has at most g starts in S, one of
 the prefixes of lengths 4^m through 4^(2m) has squared count at most
