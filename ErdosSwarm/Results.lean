@@ -107,6 +107,7 @@ import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos889Selfridge
+import ErdosSwarm.Erdos882Sandor
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos292Egyptian
@@ -206,6 +207,13 @@ odd prime factor, and since `2 ^ m + 1 = 3 ^ c` forces `m ∈ {1, 3}`, only the 
 remain. -/
 theorem erdos_889_variants_v0_gt_1 : type_of% @_root_.Erdos889.erdos_889.variants.v0_gt_1 :=
   @ErdosSwarm.Erdos889.v0_gt_1
+
+/-- Erdős #882, `sandor`: `{2^i + m·2^m : i < m}` is a subset-sum antichain for `m ≥ 1`. If
+`s₂ = t·s₁`, comparing quotients and remainders mod `m·2^m` gives `|T₂| = t|T₁|` and
+`r₂ = t·r₁` for the binary parts; the binary digit sum is submultiplicative and below `t` for
+`t ≥ 2`, so `t = 1` and the index sets agree. -/
+theorem erdos_882_variants_sandor : type_of% @_root_.Erdos882.erdos_882.variants.sandor :=
+  @ErdosSwarm.Erdos882.sandor
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper
