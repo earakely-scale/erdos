@@ -138,39 +138,53 @@ theorem four_le_limsup_sumRep_of_pos_lowerDensity (A : Set ℕ) (hA : 0 < (A + A
   exact (frequently_four_le_sumRep_of_pos_lowerDensity A hA).mono fun _ hn => by
     exact_mod_cast hn
 
+/-- In the two parity classes of `A`, every represented sum is even, and each
+ordered representation also counts toward the representation function of `A`. -/
+theorem exists_parity_classes_sumRep (A : Set ℕ) :
+    ∃ C : Fin 2 → Set ℕ, (⋃ i, C i) = A ∧ (∀ i n, sumRep (C i) n ≤ sumRep A n) ∧
+      ∀ i n, 0 < sumRep (C i) n → Even n := by
+  classical
+  let C (i : Fin 2) := {a ∈ A | a % 2 = i.val}
+  refine ⟨C, Set.Subset.antisymm (Set.iUnion_subset fun _ _ ha => ha.1) ?_, ?_, ?_⟩
+  · intro a ha
+    exact Set.mem_iUnion.mpr ⟨⟨a % 2, Nat.mod_lt _ (by decide)⟩, ha, rfl⟩
+  · intro i n
+    rw [sumRep_def, sumRep_def]
+    apply card_le_card
+    intro p hp
+    simp only [mem_filter] at hp ⊢
+    obtain ⟨hp, ha, hb⟩ := hp
+    exact ⟨hp, ha.1, hb.1⟩
+  · intro i n hn
+    rw [sumRep_def] at hn
+    obtain ⟨⟨a, b⟩, hab⟩ := card_pos.mp hn
+    simp only [mem_filter, HasAntidiagonal.mem_antidiagonal, C, Set.mem_ofPred_eq] at hab
+    obtain ⟨hsum, ⟨_, ha⟩, _, hb⟩ := hab
+    exact Nat.even_iff.mpr (by omega)
+
 /-- Partitioning the summands by parity forces four ordered representations at
 arbitrarily large even targets. -/
 theorem frequently_even_four_le_sumRep_of_pos_lowerDensity (A : Set ℕ)
     (hA : 0 < (A + A).lowerDensity) : ∃ᶠ n : ℕ in atTop, Even n ∧ 4 ≤ sumRep A n := by
-  classical
-  let C (i : Fin 2) := {a ∈ A | a % 2 = i.val}
-  have hUnion : (⋃ i, C i) = A := by
-    apply Set.Subset.antisymm (Set.iUnion_subset fun _ _ ha => ha.1)
-    intro a ha
-    exact Set.mem_iUnion.mpr ⟨⟨a % 2, Nat.mod_lt _ (by decide)⟩, ha, rfl⟩
+  obtain ⟨C, hUnion, hmono, heven⟩ := exists_parity_classes_sumRep A
   obtain ⟨i, hi⟩ := exists_frequently_four_le_sumRep_of_pos_lowerDensity_iUnion C
     (by rwa [hUnion])
-  refine hi.mono fun n hn => ?_
-  rw [sumRep_def] at hn ⊢
-  obtain ⟨⟨a, b⟩, hab⟩ := card_pos.mp (Nat.lt_of_lt_of_le (by decide : 0 < 4) hn)
-  simp only [mem_filter, HasAntidiagonal.mem_antidiagonal, C, Set.mem_ofPred_eq] at hab
-  obtain ⟨hsum, ⟨_, ha⟩, _, hb⟩ := hab
-  refine ⟨Nat.even_iff.mpr (by omega), hn.trans (card_le_card ?_)⟩
-  intro p hp
-  simp only [mem_filter] at hp ⊢
-  obtain ⟨hp, ha, hb⟩ := hp
-  exact ⟨hp, ha.1, hb.1⟩
+  exact hi.mono fun n hn => ⟨heven i n (by omega), hn.trans (hmono i n)⟩
+
+/-- A cofinite subset of the naturals has lower density one. -/
+theorem lowerDensity_eq_one_of_finite_compl {S : Set ℕ} (h : Sᶜ.Finite) : S.lowerDensity = 1 := by
+  have hden : S.HasDensity 1 := by
+    apply Erdos955.hasDensity_of_agree_off (B := Set.univ)
+      Set.HasDensity.univ (Nat.hasDensity_zero_of_finite h)
+    intro n hn
+    simpa using hn
+  exact hden.liminf_eq
 
 /-- Every asymptotic basis of order two has arbitrarily large even targets
 with at least four ordered representations. -/
 theorem frequently_even_four_le_sumRep_of_cofinite (A : Set ℕ) (h : (A + A)ᶜ.Finite) :
     ∃ᶠ n : ℕ in atTop, Even n ∧ 4 ≤ sumRep A n := by
-  have hden : (A + A).HasDensity 1 := by
-    apply Erdos955.hasDensity_of_agree_off (B := Set.univ)
-      Set.HasDensity.univ (Nat.hasDensity_zero_of_finite h)
-    intro n hn
-    simpa using hn
-  have hlower : (A + A).lowerDensity = 1 := hden.liminf_eq
-  exact frequently_even_four_le_sumRep_of_pos_lowerDensity A (by rw [hlower]; norm_num)
+  exact frequently_even_four_le_sumRep_of_pos_lowerDensity A
+    (by rw [lowerDensity_eq_one_of_finite_compl h]; exact zero_lt_one)
 
 end ErdosSwarm.Erdos28
