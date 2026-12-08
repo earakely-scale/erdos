@@ -96,6 +96,7 @@ import ErdosSwarm.Erdos507Lower
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
+import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos292Egyptian
@@ -173,6 +174,13 @@ theorem erdos_902_variants_erdos_lower : type_of% @_root_.Erdos902.erdos_902.var
 
 theorem erdos_311_delta_ge_inv_lcm : type_of% @_root_.Erdos311.delta_ge_inv_lcm :=
   ErdosSwarm.Erdos311.delta_ge_inv_lcm
+
+/-- Erdős #889, `v0_gt_1` (Erdős–Selfridge): `v₀(n) > 1` for every `n ∉ {0, 1, 2, 3, 4, 7, 8, 16}`.
+Some `k ≤ 2` already works. Otherwise `n` and `n + 1` are prime powers and `n + 2` has at most one
+odd prime factor, and since `2 ^ m + 1 = 3 ^ c` forces `m ∈ {1, 3}`, only the eight exceptions
+remain. -/
+theorem erdos_889_variants_v0_gt_1 : type_of% @_root_.Erdos889.erdos_889.variants.v0_gt_1 :=
+  @ErdosSwarm.Erdos889.v0_gt_1
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper
