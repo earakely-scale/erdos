@@ -124,6 +124,7 @@ import ErdosSwarm.Erdos5TwoPrimeStarts
 import ErdosSwarm.Erdos5PairWindowDensity
 import ErdosSwarm.Erdos5PrimePairSieve
 import ErdosSwarm.Erdos5WindowMoments
+import ErdosSwarm.Erdos5LogWindowMean
 import ErdosSwarm.Erdos5Normalization
 import ErdosSwarm.Erdos5Freq
 import ErdosSwarm.Erdos5Limit
