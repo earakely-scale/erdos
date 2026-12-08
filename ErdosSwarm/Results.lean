@@ -41,6 +41,7 @@ import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
+import ErdosSwarm.Erdos1066Pollack
 import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
@@ -408,6 +409,10 @@ theorem erdos_670_variants_dim_one : type_of% @_root_.Erdos670.erdos_670.variant
 
 theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.variants.moser_spindle :=
   ErdosSwarm.Erdos1070.moser_spindle
+
+/-- Pollack's bound for separated planar configurations in Erdős #1066. -/
+theorem erdos_1066_variants_pollack : type_of% @_root_.Erdos1066.erdos_1066.variants.pollack :=
+  ErdosSwarm.Erdos1066.pollack
 
 /-- Erdős #1063 (Erdős–Selfridge): for `n ≥ 2k ≥ 4` some `n - i` (`i < k`) does not divide
 `n.choose k`. -/
