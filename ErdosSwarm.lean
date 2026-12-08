@@ -120,6 +120,7 @@ import ErdosSwarm.Erdos5WeakLimitSupport
 import ErdosSwarm.Erdos5Asym
 import ErdosSwarm.Erdos5Westzynthius
 import ErdosSwarm.Erdos5GapDensity
+import ErdosSwarm.Erdos5PrimePairSelberg
 import ErdosSwarm.Erdos5NormalizationMean
 import ErdosSwarm.Erdos5GapDistribution
 import ErdosSwarm.Erdos5WeakDensity
