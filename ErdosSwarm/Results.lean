@@ -56,6 +56,7 @@ import ErdosSwarm.Erdos252PrimeTuples
 import ErdosSwarm.Erdos252Schinzel
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos44Lower
+import ErdosSwarm.Erdos494PowTwo
 import ErdosSwarm.Erdos494Kruyt
 import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos494SelfridgeStraus
@@ -602,6 +603,12 @@ theorem erdos_588_variants_sylvester : type_of% @Erdos588.erdos_588.variants.syl
 finite bound `n² - 3n ≤ 6 f₃(n)`. -/
 theorem erdos_588_variants_three_lower : type_of% @Erdos588.erdos_588.variants.three_lower :=
   ErdosSwarm.Erdos588.three_lower_eventually
+
+/-- Selfridge–Straus: for `k = 2` and `|A| = 2^l`, pair sums do not determine `A`. The Thue–Morse
+pair `a_{l+1} = a_l ∪ (b_l + 2^{l+1})`, `b_{l+1} = b_l ∪ (a_l + 2^{l+1})`, from `a₀ = {0}`,
+`b₀ = {1}`, gives two different `2^l`-sets with the same multiset of pair sums. -/
+theorem erdos_494_variants_k_eq_2_card_pow_two : type_of% @_root_.Erdos494.erdos_494.variants.k_eq_2_card_pow_two :=
+  ErdosSwarm.Erdos494.PowTwo.k_eq_2_card_pow_two
 
 /-- Kruyt: for `k > 2` a `k`-set `A ⊆ ℂ` is not determined by its multiset of `k`-sums, which is
 just `{∑ A}`. With `C = {2, …, k − 1}`, the sets `C ∪ {1, −1}` and `C ∪ {i, −i}` differ but have
