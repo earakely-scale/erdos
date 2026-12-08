@@ -620,6 +620,7 @@ import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos292Egyptian
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos650Two
+import ErdosSwarm.Erdos650Selfridge
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos1119

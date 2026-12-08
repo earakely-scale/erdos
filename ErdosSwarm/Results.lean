@@ -110,6 +110,7 @@ import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos650Two
+import ErdosSwarm.Erdos650Selfridge
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos640Three
@@ -960,6 +961,12 @@ theorem erdos_156_variants_greedy_lower_bound : type_of% @_root_.Erdos156.erdos_
 every interval `(x, x + 2N)` holds a multiple of `q` and two multiples of `p`, and `f(m) ≤ m`. -/
 theorem erdos_650_parts_ii : type_of% @_root_.Erdos650.erdos_650.parts.ii :=
   ErdosSwarm.Erdos650.parts_ii
+
+/-- Erdős #650, Erdős–Selfridge: `f(m²) ≤ 2m`. The moduli `Q (D + m j + i) - 1` (`Q = (m²)!`) are
+pairwise coprime; by Chinese remaindering all their multiples in one interval `(x, x + 2N)` lie in
+a set of `2m` integers. -/
+theorem erdos_650_variants_erdos_selfridge : type_of% @_root_.Erdos650.erdos_650.variants.erdos_selfridge :=
+  ErdosSwarm.Erdos650.Selfridge.f_sq_le
 
 /-- Erdős #629, `n(2) = 6` (Erdős–Rubin–Taylor): `K₃,₃` with lists `{1,2}, {1,3}, {2,3}` on each
 side is not `2`-choosable, and a bipartite graph on at most five vertices is: colour its class of
