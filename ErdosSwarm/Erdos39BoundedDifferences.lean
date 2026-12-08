@@ -125,6 +125,41 @@ private lemma sum_sq_four_adic_prefixes_le (b : ℕ → ℝ) (m : ℕ) :
   rw [sum_range_succ]
   linarith
 
+/-- The squared counts in strict prefixes of lengths `L, 4L, …, 4^m L`, weighted
+by the reciprocal number of blocks, are controlled by all gaps shorter than `L`. -/
+theorem sum_sq_four_adic_counts_le_differenceStarts (S : Finset ℕ) (L m : ℕ) :
+    ∑ j ∈ range (m + 1), ((S ∩ range (4 ^ j * L)).card : ℝ) ^ 2 / (4 : ℝ) ^ j ≤
+      4 * ((S.card + 2 * ∑ d ∈ Ico 1 L, (differenceStarts S d).card : ℕ) : ℝ) := by
+  -- Translating by one takes [0,n) to [1,n] and preserves every difference.
+  let T := S.image Nat.succ
+  have shiftedCount (n : ℕ) : (T ∩ Icc 1 n).card = (S ∩ range n).card := by
+    have h : T ∩ Icc 1 n = (S ∩ range n).image Nat.succ := by
+      ext x
+      cases x <;> simp [T, mem_image]
+    rw [h, card_image_of_injective _ Nat.succ_injective]
+  have gap (d : ℕ) : (differenceStarts T d).card = (differenceStarts S d).card := by
+    have h : differenceStarts T d = (differenceStarts S d).image Nat.succ := by
+      ext x
+      cases x <;> simp [T, differenceStarts, mem_image, Nat.succ_add]
+    rw [h, card_image_of_injective _ Nat.succ_injective]
+  let b i := (T ∩ Ioc (i * L) ((i + 1) * L)).card
+  have counts (j : ℕ) :
+      ((S ∩ range (4 ^ j * L)).card : ℝ) = ∑ i ∈ range (4 ^ j), (b i : ℝ) := by
+    rw [← shiftedCount, ← sum_card_blocks T L]
+    push_cast
+    rfl
+  have blocks := sum_sq_block_counts_le_differenceStarts T L (4 ^ m)
+  simp_rw [gap] at blocks
+  have total : (T ∩ Icc 1 (4 ^ m * L)).card ≤ S.card := by
+    rw [shiftedCount]
+    exact card_le_card inter_subset_left
+  have energy : ∑ i ∈ range (4 ^ m), b i ^ 2 ≤
+      S.card + 2 * ∑ d ∈ Ico 1 L, (differenceStarts S d).card :=
+    blocks.trans (Nat.add_le_add_right total _)
+  simp_rw [counts]
+  apply (sum_sq_four_adic_prefixes_le (fun i => (b i : ℝ)) m).trans
+  exact mul_le_mul_of_nonneg_left (by exact_mod_cast energy) (by norm_num)
+
 /-- A bound in terms of the total number of short-difference starts.
 Only positive gaps below the block length contribute. -/
 theorem exists_sparse_pow_four_prefix_of_difference_sum (S : Finset ℕ) (m : ℕ) :

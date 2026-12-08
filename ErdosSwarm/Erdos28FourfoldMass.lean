@@ -14,6 +14,7 @@ least four representations. At smaller sums a collision must use a diagonal
 namespace ErdosSwarm.Erdos28
 
 open AdditiveCombinatorics Finset
+open Erdos530Gap (differenceStarts)
 open scoped Classical
 
 /-- Sum of squared ordered representation counts over the fourfold sums strictly below `X`. -/
@@ -54,6 +55,30 @@ private theorem collision_weight_le {u r : ℕ} (hu : 2 * u ≤ r) :
   · have hlt : u < 2 := by omega
     simp [Nat.choose_eq_zero_of_lt hlt, show u - 1 = 0 by omega]
 
+/-- Repeated positive differences in a finite subset of a prefix charge either
+a midpoint in that subset or an ordered representation count of at least four. -/
+theorem four_mul_sum_choose_differenceStarts_le (A : Set ℕ) {S : Finset ℕ} {N : ℕ}
+    (hS : S ⊆ range N) (hA : (S : Set ℕ) ⊆ A) :
+    4 * (∑ d ∈ Ico 1 N, (differenceStarts S d).card.choose 2) ≤
+      4 * S.card + fourfoldSquareMass A (2 * N) := by
+  have hu (s : ℕ) : 2 * strictSumCount S s ≤ sumRep A s := by
+    calc
+      _ ≤ sumRep (S : Set ℕ) s := by
+        rw [sumRep_eq_twice_strictSumCount]
+        exact Nat.le_add_right _ _
+      _ ≤ sumRep A s := by
+        rw [sumRep_def, sumRep_def]
+        apply card_le_card
+        intro p hp
+        simp only [mem_filter] at hp ⊢
+        exact ⟨hp.1, hA hp.2.1, hA hp.2.2⟩
+  have weights := sum_le_sum (s := range (2 * N)) fun s _ => collision_weight_le (hu s)
+  simp only [sum_add_distrib, ← mul_sum, ← sum_filter] at weights
+  have diagonals := diagonal_sum_le hS (strictSumCount S)
+  rw [sum_choose_two_differenceStarts_eq hS]
+  unfold fourfoldSquareMass
+  omega
+
 /-- A prefix of size `m` has at most `N - 1` possible positive differences.
 The excess pairs force squared representation mass above the fourfold threshold. -/
 theorem two_mul_prefixCount_sq_le_fourfold_square_mass (A : Set ℕ) (N : ℕ) :
@@ -66,24 +91,11 @@ theorem two_mul_prefixCount_sq_le_fourfold_square_mass (A : Set ℕ) (N : ℕ) :
     congr 1
     ext a
     simp [S, and_comm]
-  have hu (s : ℕ) : 2 * strictSumCount S s ≤ sumRep A s := by
-    calc
-      _ ≤ sumRep (S : Set ℕ) s := by
-        rw [sumRep_eq_twice_strictSumCount]
-        exact Nat.le_add_right _ _
-      _ ≤ sumRep A s := by
-        rw [sumRep_def, sumRep_def]
-        apply card_le_card
-        intro p hp
-        simp only [mem_filter] at hp ⊢
-        exact ⟨hp.1, (mem_filter.mp hp.2.1).2, (mem_filter.mp hp.2.2).2⟩
-  have weights := sum_le_sum (s := range (2 * N)) fun s _ => collision_weight_le (hu s)
-  simp only [sum_add_distrib, ← mul_sum, ← sum_filter] at weights
-  have diagonals := diagonal_sum_le hS (strictSumCount S)
+  have hmass := four_mul_sum_choose_differenceStarts_le A hS (fun _ ha => (mem_filter.mp ha).2)
+  rw [sum_choose_two_differenceStarts_eq hS] at hmass
   have collisions := choose_card_le_sum_collisions hS
   have pairs := twice_choose_two_add S.card
   rw [← hcard]
-  unfold fourfoldSquareMass
   omega
 
 /-- A prefix at the three-halves square-root threshold forces a linear
