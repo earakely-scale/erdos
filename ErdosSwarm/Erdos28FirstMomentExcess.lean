@@ -22,8 +22,9 @@ open scoped Classical Pointwise
 local notation "M(" A "," X ")" => (∑ s ∈ range X, sumRep A s : ℕ)
 local notation "E(" A "," X ")" => (∑ s ∈ range X, (sumRep A s - 2) : ℕ)
 
--- Even after dropping zero, the prefix through b² needs at least b elements.
-private theorem le_positive_prefix_at_square (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
+/-- The positive prefix through `b²` contains at least `b` elements when `b ≥ 4`
+and at most `b` sums are missing. -/
+theorem le_positive_prefix_at_square (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
     {b : ℕ} (hb : 4 ≤ b) (hholes : (A + A)ᶜ.ncard ≤ b) :
     b ≤ ((Icc 1 (b ^ 2)).filter (· ∈ A)).card := by
   let T := (Icc 1 (b ^ 2)).filter (· ∈ A)
