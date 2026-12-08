@@ -128,6 +128,7 @@ import ErdosSwarm.Erdos5PrimePairSieve
 import ErdosSwarm.Erdos5WindowMoments
 import ErdosSwarm.Erdos5NonemptyWindowGapMoment
 import ErdosSwarm.Erdos5LogWindowMean
+import ErdosSwarm.Erdos5SinglePrimeWindows
 import ErdosSwarm.Erdos5WindowGapCount
 import ErdosSwarm.Erdos5Normalization
 import ErdosSwarm.Erdos5Freq
