@@ -100,6 +100,7 @@ import ErdosSwarm.Erdos21Choose
 import ErdosSwarm.Erdos21Small
 import ErdosSwarm.Erdos21FThree
 import ErdosSwarm.Erdos21FFour
+import ErdosSwarm.Erdos21FFourLower
 import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos21CardLower
 import ErdosSwarm.Erdos21KFiveCovers
