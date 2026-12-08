@@ -136,6 +136,7 @@ import ErdosSwarm.Erdos28LocalMesh
 import ErdosSwarm.Erdos28Mesh
 import ErdosSwarm.Erdos28MeshLimit
 import ErdosSwarm.Erdos28MultiscaleMass
+import ErdosSwarm.Erdos28OneThirdExcess
 import ErdosSwarm.Erdos28PositiveSumsetDensity
 import ErdosSwarm.Erdos28Radix
 import ErdosSwarm.Erdos28RadixMoments
