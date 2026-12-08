@@ -133,6 +133,8 @@ import ErdosSwarm.Erdos5SinglePrimeWindows
 import ErdosSwarm.Erdos5WindowGapCount
 import ErdosSwarm.Erdos5CappedWindows
 import ErdosSwarm.Erdos5WindowSpanMoment
+import ErdosSwarm.Erdos5MinTestWeakLaw
+import ErdosSwarm.Erdos5KSpanWeakLaw
 import ErdosSwarm.Erdos5Normalization
 import ErdosSwarm.Erdos5Freq
 import ErdosSwarm.Erdos5Limit
