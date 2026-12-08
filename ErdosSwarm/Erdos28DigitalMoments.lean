@@ -67,7 +67,7 @@ private theorem coeff_mixed (n : ℕ) :
 
 /-- Square the generating-series identity and take the coefficient of degree `n`.
 The terms on the left correct the contributions from the shared zero. -/
-private theorem rep_count_identity (n : ℕ) :
+theorem rep_count_identity (n : ℕ) :
     sumRep digitalBasis n + 2 * ((if n ∈ C then 1 else 0) + (if n ∈ D then 1 else 0)) =
       sumRep C n + sumRep D n + 2 + (if n = 0 then 1 else 0) := by
   have h : repSeries digitalBasis * repSeries digitalBasis +
@@ -149,14 +149,20 @@ private theorem sumRep_double_odd (n : ℕ) : sumRep D (2 * n + 1) = 0 := by
   have hsum : 2 * x + 2 * y = 2 * n + 1 := mem_antidiagonal.mp hab
   omega
 
-/-- Only even sums contribute to the doubled Cantor prefix, one for each original sum. -/
-theorem sum_sumRep_double_radixCantor_two_mul (N : ℕ) :
-    (∑ n ∈ range (2 * N), sumRep D n) = ∑ n ∈ range N, sumRep C n := by
+/-- In a doubled prefix the even coefficients recover the original counts.
+The odd coefficients vanish and contribute zero to every positive moment. -/
+theorem sum_pow_sumRep_double_radixCantor (p N : ℕ) (hp : 0 < p) :
+    (∑ n ∈ range (2 * N), sumRep D n ^ p) = ∑ n ∈ range N, sumRep C n ^ p := by
   induction N with
   | zero => simp
   | succ N ih =>
     rw [Nat.mul_succ, sum_range_succ, sum_range_succ, sumRep_double_even, sumRep_double_odd, ih,
-      sum_range_succ, add_zero]
+      sum_range_succ, zero_pow hp.ne', add_zero]
+
+/-- Only even sums contribute to the doubled Cantor prefix, one for each original sum. -/
+theorem sum_sumRep_double_radixCantor_two_mul (N : ℕ) :
+    (∑ n ∈ range (2 * N), sumRep D n) = ∑ n ∈ range N, sumRep C n := by
+  simpa only [pow_one] using sum_pow_sumRep_double_radixCantor 1 N (by decide)
 
 /-- Exact total of the ordered representation counts below a positive power of four. -/
 theorem sum_sumRep_digitalBasis_pow_four_succ (k : ℕ) :
@@ -193,16 +199,20 @@ theorem tendsto_mean_sumRep_digitalBasis_pow_four :
       ring
     _ = _ := by congr 1; linarith
 
-/-- The Cantor summands alone contribute `6^k` to the sum of squared representation counts. -/
-theorem six_pow_le_sum_sumRep_digitalBasis_sq (k : ℕ) :
-    6 ^ k ≤ ∑ n ∈ range (4 ^ k), sumRep digitalBasis n ^ 2 := by
+/-- The Cantor summands alone give a lower bound at every positive order. -/
+theorem pow_le_sum_pow_sumRep_digitalBasis_pow_four (p k : ℕ) (hp : 0 < p) :
+    (2 + 2 ^ p) ^ k ≤ ∑ n ∈ range (4 ^ k), sumRep digitalBasis n ^ p := by
   calc
-    _ = ∑ n ∈ range (4 ^ k), sumRep C n ^ 2 :=
-      (sum_pow_sumRep_radixCantor_pow_four 2 k (by decide)).symm
+    _ = ∑ n ∈ range (4 ^ k), sumRep C n ^ p := (sum_pow_sumRep_radixCantor_pow_four p k hp).symm
     _ ≤ _ := by
-      refine sum_le_sum fun n _ => Nat.pow_le_pow_left ?_ 2
+      refine sum_le_sum fun n _ => Nat.pow_le_pow_left ?_ p
       simp only [sumRep_def]
       exact card_le_card (monotone_filter_right _ fun p _ hp => ⟨Or.inl hp.1, Or.inl hp.2⟩)
+
+/-- The Cantor summands alone contribute `6^k` to the sum of squared representation counts. -/
+theorem six_pow_le_sum_sumRep_digitalBasis_sq (k : ℕ) :
+    6 ^ k ≤ ∑ n ∈ range (4 ^ k), sumRep digitalBasis n ^ 2 :=
+  pow_le_sum_pow_sumRep_digitalBasis_pow_four 2 k (by decide)
 
 /-- The mean square grows at least as fast as `(3/2)^k` on four-adic prefixes. -/
 theorem tendsto_mean_sq_sumRep_digitalBasis_pow_four :
