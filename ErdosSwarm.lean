@@ -151,6 +151,7 @@ import ErdosSwarm.Erdos28RadixMoments
 import ErdosSwarm.Erdos28RepresentationExcess
 import ErdosSwarm.Erdos28SidonPrefixes
 import ErdosSwarm.Erdos28SidonSumsetDensity
+import ErdosSwarm.Erdos28SuperquadraticCost
 import ErdosSwarm.Erdos28Tail
 import ErdosSwarm.Erdos28TwoBlockExcess
 import ErdosSwarm.Erdos28WeakTail
