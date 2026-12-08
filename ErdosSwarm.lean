@@ -281,6 +281,7 @@ import ErdosSwarm.WeakSidon
 import ErdosSwarm.WeakSidonEnergy
 import ErdosSwarm.WeakSidonTuran
 import ErdosSwarm.Erdos39
+import ErdosSwarm.Erdos39BoundedDifferences
 import ErdosSwarm.Erdos39GreedyTriples
 import ErdosSwarm.Erdos39SparsePrefix
 import ErdosSwarm.Erdos39LogLiminf
