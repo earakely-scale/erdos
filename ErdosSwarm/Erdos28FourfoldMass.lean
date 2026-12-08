@@ -99,23 +99,29 @@ theorem two_mul_prefixCount_sq_le_fourfold_square_mass (A : Set ℕ) (N : ℕ) :
   rw [← hcard]
   omega
 
+/-- A collision bound for a prefix of size `m ≥ (3/2)√N` forces a linear
+contribution from its weight `w`, up to a square-root error. -/
+theorem half_sub_sqrt_le_of_prefix_sq_bound {N m w : ℕ} (hN : 1 ≤ N)
+    (hdense : (3 / 2 : ℝ) * Real.sqrt N ≤ (m : ℝ))
+    (hbound : 2 * m ^ 2 ≤ 4 * (N - 1) + 6 * m + w) :
+    (N : ℝ) / 2 - 9 * Real.sqrt N ≤ (w : ℝ) := by
+  have hweak : 2 * m ^ 2 ≤ 4 * N + 6 * m + w := by
+    apply hbound.trans
+    gcongr
+    exact Nat.sub_le _ _
+  have hreal : (2 : ℝ) * (m : ℝ) ^ 2 ≤ 4 * N + 6 * (m : ℝ) + (w : ℝ) := by
+    exact_mod_cast hweak
+  have hsqrt : 1 ≤ Real.sqrt (N : ℝ) := by
+    simpa using Real.sqrt_le_sqrt (show (1 : ℝ) ≤ N by exact_mod_cast hN)
+  have hprod := mul_nonneg (sub_nonneg.mpr hdense)
+    (show 0 ≤ (m : ℝ) + (3 / 2) * Real.sqrt N - 3 by linarith)
+  nlinarith only [hreal, hprod, Real.sq_sqrt (Nat.cast_nonneg N)]
+
 /-- A prefix at the three-halves square-root threshold forces a linear
 contribution to the squared counts, with an explicit square-root error. -/
 theorem half_sub_sqrt_le_fourfold_square_mass (A : Set ℕ) (N : ℕ) (hN : 1 ≤ N)
     (hdense : (3 / 2 : ℝ) * Real.sqrt N ≤ (prefixCount A N : ℝ)) :
-    (N : ℝ) / 2 - 9 * Real.sqrt N ≤ (fourfoldSquareMass A (2 * N) : ℝ) := by
-  have hbound : 2 * (prefixCount A N) ^ 2 ≤
-      4 * N + 6 * prefixCount A N + fourfoldSquareMass A (2 * N) := by
-    apply (two_mul_prefixCount_sq_le_fourfold_square_mass A N).trans
-    gcongr
-    exact Nat.sub_le _ _
-  have hreal : (2 : ℝ) * (prefixCount A N : ℝ) ^ 2 ≤
-      4 * N + 6 * (prefixCount A N : ℝ) + (fourfoldSquareMass A (2 * N) : ℝ) := by
-    exact_mod_cast hbound
-  have hsqrt : 1 ≤ Real.sqrt (N : ℝ) := by
-    simpa using Real.sqrt_le_sqrt (show (1 : ℝ) ≤ N by exact_mod_cast hN)
-  have hprod := mul_nonneg (sub_nonneg.mpr hdense)
-    (show 0 ≤ (prefixCount A N : ℝ) + (3 / 2) * Real.sqrt N - 3 by linarith)
-  nlinarith only [hreal, hprod, Real.sq_sqrt (Nat.cast_nonneg N)]
+    (N : ℝ) / 2 - 9 * Real.sqrt N ≤ (fourfoldSquareMass A (2 * N) : ℝ) :=
+  half_sub_sqrt_le_of_prefix_sq_bound hN hdense (two_mul_prefixCount_sq_le_fourfold_square_mass A N)
 
 end ErdosSwarm.Erdos28

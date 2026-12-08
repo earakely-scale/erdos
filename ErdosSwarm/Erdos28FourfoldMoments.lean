@@ -20,11 +20,13 @@ namespace ErdosSwarm.Erdos28
 open AdditiveCombinatorics Filter Finset
 open scoped Pointwise Topology
 
-/-- A square-root error suffices for the fourfold square mass at every
-sufficiently large cutoff of a cofinite basis. -/
-theorem eventually_le_fourfoldSquareMass (A : Set ℕ) (hA : (A + A)ᶜ.Finite) :
-    ∀ᶠ X : ℕ in atTop, (X : ℝ) ≤
-      12 * (fourfoldSquareMass A X : ℝ) + 108 * Real.sqrt X + 5 := by
+/-- One of the three mesh endpoints forces mass below `X` for any monotone
+weight satisfying the finite prefix collision bound. -/
+theorem eventually_cutoff_le_of_prefix_sq_bound (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
+    {mass : ℕ → ℕ} (hmono : Monotone mass)
+    (hbound : ∀ N, 2 * (prefixCount A N) ^ 2 ≤
+      4 * (N - 1) + 6 * prefixCount A N + mass (2 * N)) :
+    ∀ᶠ X : ℕ in atTop, (X : ℝ) ≤ 12 * (mass X : ℝ) + 108 * Real.sqrt X + 5 := by
   have hdiv := Nat.tendsto_div_const_atTop (by decide : 6 ≠ 0)
   filter_upwards [hdiv.eventually (eventually_exists_three_halves_prefixCount A hA),
     hdiv.eventually (eventually_ge_atTop 1)] with X hj hpos
@@ -33,30 +35,44 @@ theorem eventually_le_fourfoldSquareMass (A : Set ℕ) (hA : (A + A)ᶜ.Finite) 
   have hlo : X / 6 ≤ N := Nat.le_mul_of_pos_left _ hj₁
   have hhi : N ≤ 3 * (X / 6) := Nat.mul_le_mul_right _ hj₃
   have hcut : 2 * N ≤ X := by omega
-  have hmass := half_sub_sqrt_le_fourfold_square_mass A N (hpos.trans hlo) hdense.le
-  have hmono : (fourfoldSquareMass A (2 * N) : ℝ) ≤ fourfoldSquareMass A X := by
-    exact_mod_cast fourfoldSquareMass_mono A hcut
+  have hmass := half_sub_sqrt_le_of_prefix_sq_bound (hpos.trans hlo) hdense.le (hbound N)
+  have htransfer : (mass (2 * N) : ℝ) ≤ mass X := by exact_mod_cast hmono hcut
   have hsqrt : Real.sqrt N ≤ Real.sqrt X := Real.sqrt_le_sqrt
     (Nat.cast_le.mpr (show N ≤ X by omega))
   have hround : (X : ℝ) ≤ 6 * (N : ℝ) + 5 := by
     exact_mod_cast (show X ≤ 6 * N + 5 by omega)
-  linarith only [hmass, hmono, hsqrt, hround]
+  linarith only [hmass, htransfer, hsqrt, hround]
 
-/-- Every constant below `1/12` eventually bounds the normalized fourfold
-square mass from below. -/
-theorem eventually_le_fourfoldSquareMass_div (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
+/-- After division by the cutoff, the square-root and rounding errors vanish. -/
+theorem eventually_le_mass_div_of_cutoff_bound {mass : ℕ → ℕ}
+    (hbound : ∀ᶠ X : ℕ in atTop, (X : ℝ) ≤ 12 * (mass X : ℝ) + 108 * Real.sqrt X + 5)
     {c : ℝ} (hc : c < 1 / 12) :
-    ∀ᶠ X : ℕ in atTop, c ≤ (fourfoldSquareMass A X : ℝ) / X := by
+    ∀ᶠ X : ℕ in atTop, c ≤ (mass X : ℝ) / X := by
   have hsqrt : Tendsto (fun X : ℕ => 1 / Real.sqrt X) atTop (𝓝 0) :=
     (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop).const_div_atTop 1
   have herr : Tendsto (fun X : ℕ => (108 * Real.sqrt X + 5) / X) atTop (𝓝 0) := by
     simpa only [add_div, mul_div_assoc, Real.sqrt_div_self', mul_zero, zero_add] using
       (hsqrt.const_mul 108).add (tendsto_const_div_atTop_nhds_zero_nat 5)
-  filter_upwards [eventually_le_fourfoldSquareMass A hA, eventually_gt_atTop 0,
+  filter_upwards [hbound, eventually_gt_atTop 0,
     herr.eventually_lt_const (show 0 < 1 - 12 * c by linarith)] with X hmass hX herrX
   have hpos : 0 < (X : ℝ) := Nat.cast_pos.mpr hX
   apply (le_div_iff₀ hpos).mpr
   linarith only [hmass, (div_lt_iff₀ hpos).mp herrX]
+
+/-- A square-root error suffices for the fourfold square mass at every
+sufficiently large cutoff of a cofinite basis. -/
+theorem eventually_le_fourfoldSquareMass (A : Set ℕ) (hA : (A + A)ᶜ.Finite) :
+    ∀ᶠ X : ℕ in atTop, (X : ℝ) ≤
+      12 * (fourfoldSquareMass A X : ℝ) + 108 * Real.sqrt X + 5 :=
+  eventually_cutoff_le_of_prefix_sq_bound A hA (fourfoldSquareMass_mono A)
+    (two_mul_prefixCount_sq_le_fourfold_square_mass A)
+
+/-- Every constant below `1/12` eventually bounds the normalized fourfold
+square mass from below. -/
+theorem eventually_le_fourfoldSquareMass_div (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
+    {c : ℝ} (hc : c < 1 / 12) :
+    ∀ᶠ X : ℕ in atTop, c ≤ (fourfoldSquareMass A X : ℝ) / X :=
+  eventually_le_mass_div_of_cutoff_bound (eventually_le_fourfoldSquareMass A hA) hc
 
 /-- Under the positive representation cap `M`, fourfold sums have lower
 natural density at least `1/(12 M²)`. -/

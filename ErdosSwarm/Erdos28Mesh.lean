@@ -48,10 +48,11 @@ private theorem prefixCount_mono (A : Set ℕ) : Monotone (prefixCount A) := by
   intro m n h
   simpa using card_le_card (prefixFinset_mono A h)
 
-/-- Below `L`, every represented sum contributes at least two ordered pairs,
-apart from sums `2a` with `a ∈ A`. -/
-private theorem ordered_pair_cover (A : Set ℕ) (hA : (A + A)ᶜ.Finite) (L : ℕ) :
-    2 * L ≤ (∑ n ∈ range L, sumRep A n) + prefixCount A L + 2 * (A + A)ᶜ.ncard := by
+/-- Summing the counts above two retains their full excess. The deficit at a
+singleton representation costs one diagonal, and each missing sum costs two. -/
+theorem ordered_pair_cover_with_excess (A : Set ℕ) (hA : (A + A)ᶜ.Finite) (L : ℕ) :
+    2 * L + (∑ n ∈ range L, (sumRep A n - 2)) ≤
+      (∑ n ∈ range L, sumRep A n) + prefixCount A L + 2 * (A + A)ᶜ.ncard := by
   let diagonal := fun n : ℕ => Even n ∧ n / 2 ∈ A
   have hd : ((range L).filter diagonal).card ≤ prefixCount A L := by
     rw [← card_prefixFinset]
@@ -67,7 +68,7 @@ private theorem ordered_pair_cover (A : Set ℕ) (hA : (A + A)ᶜ.Finite) (L : �
   have he : ((range L).filter fun n => n ∉ A + A).card ≤ (A + A)ᶜ.ncard := by
     rw [Set.ncard_eq_toFinset_card _ hA]
     exact card_le_card fun n hn => hA.mem_toFinset.mpr (mem_filter.mp hn).2
-  have hpoint (n : ℕ) : 2 ≤ sumRep A n + (if diagonal n then 1 else 0) +
+  have hpoint (n : ℕ) : 2 + (sumRep A n - 2) ≤ sumRep A n + (if diagonal n then 1 else 0) +
       (if n ∉ A + A then 2 else 0) := by
     by_cases hn : n ∈ A + A
     · have hpos : 0 < sumRep A n := by
@@ -79,16 +80,22 @@ private theorem ordered_pair_cover (A : Set ℕ) (hA : (A + A)ᶜ.Finite) (L : �
         rw [hone, if_pos hdiag, if_neg (not_not_intro hn)]
       · simp only [hn, not_true_eq_false, if_false, add_zero]
         omega
-    · simp [hn]
+    · simp only [hn, not_false_eq_true, if_true]
+      omega
   have hsum := sum_le_sum (s := range L) fun n _ => hpoint n
   simp only [sum_add_distrib, sum_const, card_range, smul_eq_mul] at hsum
   rw [sum_boole (R := ℕ) diagonal (range L)] at hsum
   simp only [Nat.cast_id, ← sum_filter, sum_const, smul_eq_mul] at hsum
   calc
-    2 * L = L * 2 := Nat.mul_comm _ _
+    2 * L + (∑ n ∈ range L, (sumRep A n - 2)) =
+        L * 2 + (∑ n ∈ range L, (sumRep A n - 2)) := by rw [Nat.mul_comm 2 L]
     _ ≤ (∑ n ∈ range L, sumRep A n) + ((range L).filter diagonal).card +
         ((range L).filter fun n => n ∉ A + A).card * 2 := hsum
     _ ≤ _ := Nat.add_le_add (Nat.add_le_add_left hd _) (by omega)
+
+private theorem ordered_pair_cover (A : Set ℕ) (hA : (A + A)ᶜ.Finite) (L : ℕ) :
+    2 * L ≤ (∑ n ∈ range L, sumRep A n) + prefixCount A L + 2 * (A + A)ᶜ.ncard :=
+  (Nat.le_add_right ..).trans (ordered_pair_cover_with_excess A hA L)
 
 /-- The block containing the first summand bounds the admissible second summands.
 The last two terms account for diagonal representations and exceptional sums. -/
