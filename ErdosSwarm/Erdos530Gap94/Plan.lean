@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos530Gap94.Census
 import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.Probability
+import ErdosSwarm.Erdos530Gap94.Transfer
 
 /-!
 # Finite 47/50 row for Erdős #530
@@ -10,7 +11,8 @@ import ErdosSwarm.Erdos530Gap94.Probability
 Interfaces for the proof in `experiments/erdos530/upper-slope/NOTES.md`.
 `PLAN.md` gives the proof outlines, dependencies, and finite grid measurements.
 The remaining proof obligations are assembled in the last theorem below.
-The shared definitions, seed difference graph bound and deletion probability lemmas are in the library root.
+The library root exports the shared definitions, seed difference graph bound,
+terminal census, endpoint transfer and deletion probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -126,10 +128,6 @@ def OuterCover : Prop :=
 theorem outer_cover_of_parts
     (_hfirst : ∀ {M : ℕ}, LargeHost M → Cover M (outerSize M) (6 * w M ^ 18) (firstCost M))
     (_hsize : OuterLeafSize) : OuterCover := by sorry
-
-/- ## Endpoint weights at the two outsiders sharing a distance -/
-
-theorem transfer_budget : TransferBudget := by sorry
 
 /- ## The integer grid, extending the two arms, and common-phase rounding -/
 
