@@ -137,6 +137,7 @@ import ErdosSwarm.Erdos28HighRepLowerDensity
 import ErdosSwarm.Erdos28LocalMesh
 import ErdosSwarm.Erdos28Mesh
 import ErdosSwarm.Erdos28MeshLimit
+import ErdosSwarm.Erdos28MixedFourfoldMass
 import ErdosSwarm.Erdos28MultiscaleMass
 import ErdosSwarm.Erdos28OneThirdExcess
 import ErdosSwarm.Erdos28PositiveSumsetDensity

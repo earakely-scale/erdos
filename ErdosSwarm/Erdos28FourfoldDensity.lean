@@ -19,55 +19,66 @@ namespace ErdosSwarm.Erdos28
 open AdditiveCombinatorics Filter Finset
 open scoped Pointwise
 
-/-- A strict lower bound for the lower density of a set contributes at least
-`d * L` at each of the four-adic scales once the initial cutoff is large enough. -/
-theorem eventually_le_sum_four_adic_prefixCount (B : Set ℕ) {d : ℝ}
-    (hd : d < B.lowerDensity) (m : ℕ) :
-    ∀ᶠ L : ℕ in atTop, ((m : ℝ) + 1) * d * L ≤
-      ∑ j ∈ range (m + 1), (prefixCount B (4 ^ j * L) : ℝ) / 4 ^ j := by
+/-- Each mixed sum below the cutoff has a witness in the product of the two prefixes. -/
+theorem prefixCount_add_le_mul (A B : Set ℕ) (N : ℕ) :
+    prefixCount (A + B) N ≤ prefixCount A N * prefixCount B N := by
+  let S := (A ∩ Set.Iio N) ×ˢ (B ∩ Set.Iio N)
+  have hfin (C : Set ℕ) : (C ∩ Set.Iio N).Finite := (Set.finite_Iio N).subset Set.inter_subset_right
+  have hS : S.Finite := (hfin A).prod (hfin B)
+  have hcover : (A + B) ∩ Set.Iio N ⊆ (fun p : ℕ × ℕ => p.1 + p.2) '' S := by
+    rintro _ ⟨⟨a, ha, b, hb, rfl⟩, h⟩
+    exact ⟨(a, b), ⟨⟨ha, (Nat.le_add_right a b).trans_lt h⟩,
+      ⟨hb, (Nat.le_add_left b a).trans_lt h⟩⟩, rfl⟩
+  unfold prefixCount
+  rw [← Set.ncard_prod]
+  exact (Set.ncard_le_ncard hcover (hS.image _)).trans (Set.ncard_image_le hS)
+
+/-- A strict lower bound on lower density bounds every sufficiently long prefix. -/
+theorem eventually_mul_le_prefixCount_of_lt_lowerDensity (B : Set ℕ) {d : ℝ}
+    (hd : d < B.lowerDensity) :
+    ∀ᶠ N : ℕ in atTop, d * N ≤ (prefixCount B N : ℝ) := by
   have hden := eventually_lt_of_lt_liminf (u := B.partialDensity Set.univ) hd
     (isBoundedUnder_of ⟨0, fun _ => by positivity⟩)
-  obtain ⟨N, hN⟩ := eventually_atTop.mp hden
-  filter_upwards [eventually_ge_atTop N, eventually_gt_atTop 0] with L hL hpos
+  filter_upwards [hden, eventually_gt_atTop 0] with N hdN hN
+  have hratio : d < (prefixCount B N : ℝ) / N := by
+    simpa [Set.partialDensity, prefixCount] using hdN
+  exact ((lt_div_iff₀ (Nat.cast_pos.mpr hN)).mp hratio).le
+
+private theorem eventually_le_four_adic_sum {f : ℕ → ℝ} {d : ℝ}
+    (h : ∀ᶠ N : ℕ in atTop, d * N ≤ f N) (m : ℕ) :
+    ∀ᶠ L : ℕ in atTop, ((m : ℝ) + 1) * d * L ≤
+      ∑ j ∈ range (m + 1), f (4 ^ j * L) / 4 ^ j := by
+  obtain ⟨N, hN⟩ := eventually_atTop.mp h
+  filter_upwards [eventually_ge_atTop N] with L hL
   calc
     _ = ∑ _j ∈ range (m + 1), d * L := by simp [mul_assoc]
     _ ≤ _ := by
       apply sum_le_sum
       intro j _
-      let n := 4 ^ j * L
-      have hLn : L ≤ n := Nat.le_mul_of_pos_left _ (pow_pos (by decide) _)
-      have hn : (0 : ℝ) < n := Nat.cast_pos.mpr (hpos.trans_le hLn)
-      have hratio : d < (prefixCount B n : ℝ) / n := by
-        simpa [Set.partialDensity, prefixCount] using hN n (hL.trans hLn)
+      have hLn : L ≤ 4 ^ j * L := Nat.le_mul_of_pos_left _ (pow_pos (by decide) _)
       apply (le_div_iff₀ (by positivity)).mpr
-      simpa [n, mul_assoc, mul_comm, mul_left_comm] using ((lt_div_iff₀ hn).mp hratio).le
+      simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, mul_assoc, mul_comm,
+        mul_left_comm] using hN _ (hL.trans hLn)
 
-private theorem eventually_le_four_adic_prefix_sum (A : Set ℕ) {d : ℝ}
-    (hd : d < (A + A).lowerDensity) (m : ℕ) :
+/-- A strict lower bound for the lower density of a set contributes at least
+`d * L` at each of the four-adic scales once the initial cutoff is large enough. -/
+theorem eventually_le_sum_four_adic_prefixCount (B : Set ℕ) {d : ℝ}
+    (hd : d < B.lowerDensity) (m : ℕ) :
     ∀ᶠ L : ℕ in atTop, ((m : ℝ) + 1) * d * L ≤
-      ∑ j ∈ range (m + 1), (prefixCount A (4 ^ j * L) : ℝ) ^ 2 / 4 ^ j := by
-  apply (eventually_le_sum_four_adic_prefixCount (A + A) hd m).mono
-  intro L hL
-  apply hL.trans (sum_le_sum fun j _ => div_le_div_of_nonneg_right ?_ (by positivity))
-  let n := 4 ^ j * L
-  have hpairs : (prefixCount (A + A) n : ℝ) ≤ ((prefixCount A n + 1).choose 2 : ℝ) := by
-    exact_mod_cast prefixCount_add_self_le_choose A n
-  rw [Nat.cast_choose_two, Nat.cast_add_one, add_sub_cancel_right] at hpairs
-  have hself : (prefixCount A n : ℝ) ≤ (prefixCount A n : ℝ) ^ 2 := by
-    exact_mod_cast Nat.le_self_pow two_ne_zero (prefixCount A n)
-  change (prefixCount (A + A) n : ℝ) ≤ (prefixCount A n : ℝ) ^ 2
-  linarith only [hpairs, hself]
+      ∑ j ∈ range (m + 1), (prefixCount B (4 ^ j * L) : ℝ) / 4 ^ j :=
+  eventually_le_four_adic_sum (eventually_mul_le_prefixCount_of_lt_lowerDensity B hd) m
 
 /-- At the cutoffs `2·4^m·L`, low square mass would force the last prefix
 count to grow both linearly and at most as the square root of `L`. -/
 private theorem eventually_grid_le_fourfoldSquareMass (A : Set ℕ) {d : ℝ}
-    (hd : d < (A + A).lowerDensity) (m : ℕ) (hm : 10 < ((m : ℝ) + 1) * d) :
+    (hd : ∀ᶠ N : ℕ in atTop, d * N ≤ (prefixCount A N : ℝ) ^ 2)
+    (m : ℕ) (hm : 10 < ((m : ℝ) + 1) * d) :
     ∀ᶠ L : ℕ in atTop, L ≤ fourfoldSquareMass A (2 * (4 ^ m * L)) := by
   let ε := ((m : ℝ) + 1) * d - 10
   let C := 4 * (4 : ℝ) ^ m + 10
   have hε : 0 < ε := sub_pos.mpr hm
   obtain ⟨B, hB⟩ := exists_nat_gt (144 * C / ε ^ 2)
-  filter_upwards [eventually_le_four_adic_prefix_sum A hd m, eventually_ge_atTop B,
+  filter_upwards [eventually_le_four_adic_sum hd m, eventually_ge_atTop B,
     eventually_ge_atTop 1] with L hdense hLB hL
   by_contra! hsmall
   let N := 4 ^ m * L
@@ -96,10 +107,11 @@ private theorem eventually_grid_le_fourfoldSquareMass (A : Set ℕ) {d : ℝ}
   nlinarith only [pow_le_pow_left₀ (mul_nonneg hε.le hLpos.le) hlinear 2, hquad,
     mul_lt_mul_of_pos_right hlarge hLpos]
 
-/-- At every sufficiently large cutoff the fourfold square mass is at least
-`X/(4·4^m)` if the sumset has lower density above `d` and `(m+1)d > 10`. -/
-theorem eventually_le_fourfoldSquareMass_of_lt_lowerDensity (A : Set ℕ) {d : ℝ}
-    (hd : d < (A + A).lowerDensity) (m : ℕ) (hm : 10 < ((m : ℝ) + 1) * d) :
+/-- A linear lower bound for the squared prefix counts forces at least
+`X/(4·4^m)` fourfold square mass once `(m+1)d > 10`. -/
+theorem eventually_le_fourfoldSquareMass_of_prefixCount_sq (A : Set ℕ) {d : ℝ}
+    (hd : ∀ᶠ N : ℕ in atTop, d * N ≤ (prefixCount A N : ℝ) ^ 2)
+    (m : ℕ) (hm : 10 < ((m : ℝ) + 1) * d) :
     ∀ᶠ X : ℕ in atTop, (X : ℝ) / (4 * 4 ^ m) ≤ (fourfoldSquareMass A X : ℝ) := by
   let D := 2 * 4 ^ m
   have hD : 0 < D := by dsimp [D]; positivity
@@ -115,6 +127,17 @@ theorem eventually_le_fourfoldSquareMass_of_lt_lowerDensity (A : Set ℕ) {d : �
   apply (div_le_iff₀' (by positivity)).mpr
   exact_mod_cast hround.trans
     (Nat.mul_le_mul_left _ (hmass.trans (fourfoldSquareMass_mono A hcut)))
+
+/-- At every sufficiently large cutoff the fourfold square mass is at least
+`X/(4·4^m)` if the sumset has lower density above `d` and `(m+1)d > 10`. -/
+theorem eventually_le_fourfoldSquareMass_of_lt_lowerDensity (A : Set ℕ) {d : ℝ}
+    (hd : d < (A + A).lowerDensity) (m : ℕ) (hm : 10 < ((m : ℝ) + 1) * d) :
+    ∀ᶠ X : ℕ in atTop, (X : ℝ) / (4 * 4 ^ m) ≤ (fourfoldSquareMass A X : ℝ) := by
+  apply eventually_le_fourfoldSquareMass_of_prefixCount_sq A _ m hm
+  filter_upwards [eventually_mul_le_prefixCount_of_lt_lowerDensity (A + A) hd] with n h
+  apply h.trans
+  rw [sq]
+  exact_mod_cast prefixCount_add_le_mul A A n
 
 /-- With representation counts bounded by `M`, fourfold sums occupy at least
 `1/(4·4^m·M²)` of the naturals in lower density. -/
