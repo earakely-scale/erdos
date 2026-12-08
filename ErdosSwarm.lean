@@ -99,6 +99,7 @@ import ErdosSwarm.Erdos20LinkRecurrence
 import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28Four
+import ErdosSwarm.Erdos28Mesh
 import ErdosSwarm.Erdos28Tail
 import ErdosSwarm.Erdos28WeakTail
 import ErdosSwarm.Erdos5
