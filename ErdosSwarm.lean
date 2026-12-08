@@ -37,6 +37,7 @@ import ErdosSwarm.Erdos91Density
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos859
+import ErdosSwarm.Erdos692CambieThree
 import ErdosSwarm.Erdos840
 import ErdosSwarm.Erdos944Basic
 import ErdosSwarm.Erdos944EdgeConnectivity
