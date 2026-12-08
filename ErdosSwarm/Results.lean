@@ -65,6 +65,7 @@ import ErdosSwarm.Erdos627Limit
 import ErdosSwarm.Erdos627Lower
 import ErdosSwarm.Erdos627Parameters
 import ErdosSwarm.Erdos5Westzynthius
+import ErdosSwarm.Erdos5PrimePairSelberg
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Cubic
 import ErdosSwarm.Erdos588Sylvester
@@ -542,6 +543,10 @@ theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius :=
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
     ErdosSwarm.Erdos5.frequently_large_normalizedGap
   exact ⟨n, hn, Filter.tendsto_atTop_mono hgap tendsto_natCast_atTop_atTop⟩
+
+/-- Erdős–Ricci: the limit points of normalized prime gaps have positive Lebesgue measure. -/
+theorem erdos_5_variants_erdos_ricci : type_of% @Erdos5.erdos_5.variants.erdos_ricci :=
+  ErdosSwarm.Erdos5.erdos_ricci_unconditional
 
 /-- For every exponent at least six there are infinitely many powerful-sum witnesses. -/
 theorem erdos_939_variants_infinite_of_six_le : type_of% @Erdos939.erdos_939.variants.infinite_of_six_le :=
