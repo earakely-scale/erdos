@@ -12,6 +12,19 @@ example {A : Set ℕ} (hA : IsSidon A) :
   ⟨sidonUpperDensity_sq_div_four_le_upperDensity_add_self hA,
     upperDensity_add_self_le_sidonUpperDensity_sq_div_two hA⟩
 
+example {A : Set ℕ} (hA : IsSidon A) (d : ℝ) :
+    (A + A).HasDensity d ↔ d = 0 ∧ sidonUpperDensity A = 0 :=
+  hasDensity_add_self_iff_of_isSidon hA d
+
+example {A : Set ℕ} (hA : IsSidon A) :
+    (A + A).HasDensity 0 ↔ sidonUpperDensity A = 0 := by
+  simpa using hasDensity_add_self_iff_of_isSidon hA 0
+
+example {A : Set ℕ} (hA : IsSidon A) (hD : 0 < sidonUpperDensity A) :
+    ∀ d : ℝ, ¬ (A + A).HasDensity d := by
+  intro d hd
+  exact hD.ne' ((hasDensity_add_self_iff_of_isSidon hA d).mp hd).2
+
 example {S : Finset ℕ} (hS : IsSidon (S : Set ℕ)) :
     ∃ A : Set ℕ, (S : Set ℕ) ⊆ A ∧ A.Infinite ∧ IsSidon A ∧
       1 / 8 ≤ (A + A).upperDensity ∧ (A + A).lowerDensity = 0 ∧ ∀ n, sumRep A n ≤ 2 :=
@@ -37,4 +50,5 @@ example : ∃ A : Set ℕ, 0 ∈ A ∧ 3 ∈ A ∧ A.Infinite ∧ IsSidon A ∧
 
 #print axioms sidonUpperDensity_sq_div_four_le_upperDensity_add_self
 #print axioms upperDensity_add_self_le_sidonUpperDensity_sq_div_two
+#print axioms hasDensity_add_self_iff_of_isSidon
 #print axioms exists_infinite_sidon_superset_one_eighth_le_sumset_upperDensity

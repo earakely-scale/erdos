@@ -8,7 +8,8 @@ import ErdosSwarm.Erdos329PrimeBlocks
 For a Sidon set with upper square-root density `D`, counting the unordered
 pairs of summands below `N` bounds the upper natural density of its sumset
 between `D²/4` and `D²/2`. The two constants come from the cutoffs `2*N`
-and `N`. Applying the lower bound to the Krückeberg prime-block extension
+and `N`. The sumset has a natural density exactly when `D = 0`, in which
+case that density is zero. Applying the lower bound to the Krückeberg prime-block extension
 gives an infinite extension of every finite Sidon seed whose sumset has upper
 density at least `1/8` and lower density zero.
 -/
@@ -112,6 +113,26 @@ theorem upperDensity_add_self_le_sidonUpperDensity_sq_div_two {A : Set ℕ} (hA 
       exact div_le_div_of_nonneg_right
         (by exact_mod_cast prefixCount_add_self_le_choose A (u (v k))) (Nat.cast_nonneg _)
     _ ≤ _ := by gcongr
+
+/-- A Sidon sumset has natural density exactly when the summands have upper
+square-root density zero. Its natural density is then zero. -/
+theorem hasDensity_add_self_iff_of_isSidon {A : Set ℕ} (hA : IsSidon A) (d : ℝ) :
+    (A + A).HasDensity d ↔ d = 0 ∧ sidonUpperDensity A = 0 := by
+  constructor
+  · intro hd
+    have hcap := (isSidon_iff_sumRep_le_two A).mp hA
+    have hlower := lowerDensity_add_self_eq_zero_of_eventually_sumRep_le_three A
+      (.of_forall fun n => (hcap n).trans (by decide))
+    have hd₀ : d = 0 := hd.liminf_eq.symm.trans hlower
+    have hupper : (A + A).upperDensity = 0 := hd.limsup_eq.trans hd₀
+    refine ⟨hd₀, (sq_nonpos_iff _).mp ?_⟩
+    linarith only [hupper, sidonUpperDensity_sq_div_four_le_upperDensity_add_self hA]
+  · rintro ⟨rfl, hD⟩
+    have hupper : (A + A).upperDensity ≤ 0 := by
+      simpa [hD] using upperDensity_add_self_le_sidonUpperDensity_sq_div_two hA
+    exact tendsto_of_le_liminf_of_limsup_le ((A + A).lowerDensity_nonneg _) hupper
+      (isBoundedUnder_of ⟨1, (A + A).partialDensity_le_one Set.univ⟩)
+      (isBoundedUnder_of ⟨0, fun _ => by positivity⟩)
 
 /-- Every finite Sidon seed extends to an infinite Sidon set whose sumset has
 upper density at least one eighth and lower density zero. Every integer has at
