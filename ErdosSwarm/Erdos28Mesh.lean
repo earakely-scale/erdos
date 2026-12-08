@@ -9,7 +9,8 @@ Write `F(n) = |A ∩ [0,n)|`. The initial-segment bound in `ErdosSwarm.Erdos28`
 counts all unordered pairs in a prefix. Subdividing the prefix of length `q * m`
 into `q` blocks uses the extra constraint on the second summand once the block
 of the first is known. Partial summation then turns bounds on the prefix counts
-at the block endpoints into a bound for the number of representable sums.
+at the block endpoints into a bound for the number of representable sums. A strict
+mesh margin forces one of those endpoints above the given square-root envelope.
 -/
 
 open AdditiveCombinatorics Filter Finset
@@ -149,26 +150,28 @@ noncomputable def meshCoeff (q : ℕ) : ℝ :=
 
 /-- Partial summation compares the increments of two prefix counts when the
 weights decrease. The boundary term records the unused prefix allowance. -/
-private theorem sum_increments_le {f g w : ℕ → ℝ} (hzero : f 0 = g 0)
-    (hfg : ∀ j, f j ≤ g j) (hw : Antitone w) (hw₀ : ∀ j, 0 ≤ w j) (q : ℕ) :
+private theorem sum_increments_le {q : ℕ} {f g w : ℕ → ℝ} (hzero : f 0 = g 0)
+    (hfg : ∀ j ≤ q, f j ≤ g j) (hw : Antitone w) (hw₀ : ∀ j, 0 ≤ w j) :
     (∑ j ∈ range q, (f (j + 1) - f j) * w j) ≤
       ∑ j ∈ range q, (g (j + 1) - g j) * w j := by
-  have aux (n : ℕ) :
+  have aux (n : ℕ) (hn : n ≤ q) :
       (∑ j ∈ range n, (f (j + 1) - f j) * w j) + (g n - f n) * w n ≤
         ∑ j ∈ range n, (g (j + 1) - g j) * w j := by
     induction n with
     | zero => simp [hzero]
     | succ n ih =>
+      have hprev := ih ((Nat.le_succ n).trans hn)
       rw [sum_range_succ, sum_range_succ]
       have hstep := mul_le_mul_of_nonneg_left (hw (Nat.le_succ n))
-        (sub_nonneg.mpr (hfg (n + 1)))
-      linarith
-  exact (le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr (hfg q)) (hw₀ q))).trans (aux q)
+        (sub_nonneg.mpr (hfg (n + 1) hn))
+      linarith only [hprev, hstep]
+  exact (le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr (hfg q le_rfl)) (hw₀ q))).trans
+    (aux q le_rfl)
 
 /-- Evaluate the staircase estimate under a square-root envelope at the block endpoints. -/
 private theorem mesh_bound_of_prefix_le (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
     (q m : ℕ) {c : ℝ} (hc : 0 ≤ c)
-    (hcap : ∀ j : ℕ, (prefixCount A (j * m) : ℝ) ≤ c * Real.sqrt j * Real.sqrt m) :
+    (hcap : ∀ j ≤ q, (prefixCount A (j * m) : ℝ) ≤ c * Real.sqrt j * Real.sqrt m) :
     (2 * (q : ℝ) - c ^ 2 * meshCoeff q) * m ≤
       c * Real.sqrt q * Real.sqrt m + 2 * ((A + A)ᶜ.ncard : ℝ) := by
   let f := fun j : ℕ => (prefixCount A (j * m) : ℝ)
@@ -193,10 +196,11 @@ private theorem mesh_bound_of_prefix_le (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
       ∑ j ∈ range q, (g (j + 1) - g j) * g (q - j) := by
     calc
       _ ≤ ∑ j ∈ range q, (f (j + 1) - f j) * g (q - j) :=
-        sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hcap _) (sub_nonneg.mpr (hf (Nat.le_succ j)))
+        sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hcap _ (Nat.sub_le _ _))
+          (sub_nonneg.mpr (hf (Nat.le_succ j)))
       _ ≤ _ := sum_increments_le (f := f) (g := g) (w := fun j => g (q - j)) (by simp [f, g]) hcap
         (fun _ _ h => hg (Nat.sub_le_sub_left h q))
-        (fun _ => mul_nonneg (mul_nonneg hc (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)) q
+        (fun _ => mul_nonneg (mul_nonneg hc (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
   have heval : (∑ j ∈ range q, (g (j + 1) - g j) * g (q - j)) =
       c ^ 2 * (m : ℝ) * meshCoeff q := by
     unfold meshCoeff
@@ -208,7 +212,51 @@ private theorem mesh_bound_of_prefix_le (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
     conv_rhs => rw [← Real.sq_sqrt (Nat.cast_nonneg m)]
     ring
   rw [heval] at hsum
-  linarith [hcap q]
+  linarith [hcap q le_rfl]
+
+/-- At a given block width, if the mesh deficit exceeds the diagonal and exception
+terms, at least one of its positive endpoints exceeds the square-root envelope. -/
+theorem exists_prefixCount_gt_of_mesh_margin (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
+    {q m : ℕ} {c : ℝ} (hc : 0 ≤ c)
+    (hmargin : c * Real.sqrt q * Real.sqrt m + 2 * ((A + A)ᶜ.ncard : ℝ) <
+      (2 * (q : ℝ) - c ^ 2 * meshCoeff q) * m) :
+    ∃ j : ℕ, 1 ≤ j ∧ j ≤ q ∧ c * Real.sqrt (j * m : ℕ) < (prefixCount A (j * m) : ℝ) := by
+  by_contra h
+  apply hmargin.not_ge
+  apply mesh_bound_of_prefix_le A hA q m hc
+  intro j hj
+  rcases Nat.eq_zero_or_pos j with rfl | hjpos
+  · simp
+  · simpa only [Nat.cast_mul, Real.sqrt_mul (Nat.cast_nonneg j), mul_assoc] using
+      (le_of_not_gt fun hgt => h ⟨j, hjpos, hj, hgt⟩)
+
+/-- A fixed mesh with positive deficit has a dense endpoint at every sufficiently
+large block width. -/
+theorem eventually_exists_prefixCount_gt_of_mesh (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
+    {q : ℕ} (hq : 0 < q) {c : ℝ} (hc : 0 ≤ c)
+    (hmesh : c ^ 2 * meshCoeff q < 2 * (q : ℝ)) :
+    ∀ᶠ m : ℕ in atTop, ∃ j : ℕ, 1 ≤ j ∧ j ≤ q ∧
+      c * Real.sqrt (j * m : ℕ) < (prefixCount A (j * m) : ℝ) := by
+  let δ := 2 * (q : ℝ) - c ^ 2 * meshCoeff q
+  let exceptionTerm : ℝ := 2 * ((A + A)ᶜ.ncard : ℝ)
+  have hδ : 0 < δ := sub_pos.mpr hmesh
+  have he : 0 ≤ exceptionTerm := by
+    dsimp [exceptionTerm]
+    positivity
+  have hsqrt : Tendsto (fun m : ℕ => Real.sqrt (m : ℝ)) atTop atTop :=
+    Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards [hsqrt.eventually_gt_atTop ((c * Real.sqrt q + exceptionTerm) / δ),
+    eventually_ge_atTop q] with m hm hqm
+  apply exists_prefixCount_gt_of_mesh_margin A hA hc
+  have h₁ : 1 ≤ Real.sqrt (m : ℝ) := Real.one_le_sqrt.mpr (by exact_mod_cast hq.trans_le hqm)
+  have hpos : 0 < Real.sqrt (m : ℝ) := zero_lt_one.trans_le h₁
+  calc
+    c * Real.sqrt q * Real.sqrt m + exceptionTerm ≤
+        (c * Real.sqrt q + exceptionTerm) * Real.sqrt m := by
+      nlinarith only [mul_nonneg he (sub_nonneg.mpr h₁)]
+    _ < (Real.sqrt m * δ) * Real.sqrt m :=
+      mul_lt_mul_of_pos_right ((div_lt_iff₀ hδ).mp hm) hpos
+    _ = δ * m := by rw [mul_comm (Real.sqrt _) δ, mul_assoc, Real.mul_self_sqrt (Nat.cast_nonneg _)]
 
 /-- If the finite-mesh coefficient rules out the envelope `c √n`, arbitrarily
 large prefixes of every cofinite additive basis exceed that envelope. -/
@@ -216,34 +264,11 @@ theorem frequently_prefixCount_gt_of_mesh (A : Set ℕ) (hA : (A + A)ᶜ.Finite)
     {q : ℕ} (hq : 0 < q) {c : ℝ} (hc : 0 ≤ c)
     (hmesh : c ^ 2 * meshCoeff q < 2 * (q : ℝ)) :
     ∃ᶠ n : ℕ in atTop, c * Real.sqrt n < (prefixCount A n : ℝ) := by
-  by_contra h
-  rw [Filter.not_frequently] at h
-  obtain ⟨M, hM⟩ := eventually_atTop.mp h
-  let δ := 2 * (q : ℝ) - c ^ 2 * meshCoeff q
-  let e : ℝ := (A + A)ᶜ.ncard
-  have hδ : 0 < δ := sub_pos.mpr hmesh
-  obtain ⟨t, ht⟩ := exists_nat_gt (max (max (M : ℝ) q) ((c * Real.sqrt q + 2 * e) / δ))
-  have hM_t : (M : ℝ) < t := ((le_max_left _ _).trans (le_max_left _ _)).trans_lt ht
-  have hqt : (q : ℝ) ≤ t := ((le_max_right _ _).trans (le_max_left _ _)).trans ht.le
-  have h₁ : (1 : ℝ) ≤ t := le_trans (by exact_mod_cast (show 1 ≤ q from hq)) hqt
-  have htpos : (0 : ℝ) < t := zero_lt_one.trans_le h₁
-  have hMt : M ≤ t ^ 2 := by
-    have hnat : M < t := by exact_mod_cast hM_t
-    nlinarith
-  have hcap (j : ℕ) : (prefixCount A (j * t ^ 2) : ℝ) ≤ c * Real.sqrt j * Real.sqrt (t ^ 2 : ℕ) := by
-    rcases j with _ | j
-    · simp
-    · have hj : M ≤ (j + 1) * t ^ 2 := by
-        exact hMt.trans (Nat.le_mul_of_pos_left _ (Nat.succ_pos j))
-      simpa only [Nat.cast_mul, Real.sqrt_mul (Nat.cast_nonneg _), mul_assoc] using
-        le_of_not_gt (hM _ hj)
-  have hbound := mesh_bound_of_prefix_le A hA q (t ^ 2) hc hcap
-  change δ * (↑(t ^ 2 : ℕ) : ℝ) ≤ c * Real.sqrt q * Real.sqrt (t ^ 2 : ℕ) + 2 * e at hbound
-  rw [Nat.cast_pow, Real.sqrt_sq htpos.le] at hbound
-  have hlarge := (div_lt_iff₀ hδ).mp ((le_max_right _ _).trans_lt ht)
-  have he : 0 ≤ e := Nat.cast_nonneg _
-  nlinarith only [hbound, mul_lt_mul_of_pos_right hlarge htpos,
-    mul_nonneg he (sub_nonneg.mpr h₁)]
+  rw [frequently_atTop]
+  intro B
+  obtain ⟨m, hm, j, hj, _, hcount⟩ := ((eventually_ge_atTop B).and
+    (eventually_exists_prefixCount_gt_of_mesh A hA hq hc hmesh)).exists
+  exact ⟨j * m, hm.trans (Nat.le_mul_of_pos_left _ hj), hcount⟩
 
 /-- The four-block upper sum before normalization. -/
 theorem meshCoeff_four : meshCoeff 4 = 2 + 2 * Real.sqrt 6 - 2 * Real.sqrt 3 := by
