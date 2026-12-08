@@ -131,6 +131,7 @@ import ErdosSwarm.Erdos28FirstMeanGap
 import ErdosSwarm.Erdos28FirstMeanPrefixes
 import ErdosSwarm.Erdos28FirstMeanTwoBlock
 import ErdosSwarm.Erdos28FirstMomentDeficit
+import ErdosSwarm.Erdos28FirstMomentExcess
 import ErdosSwarm.Erdos28Four
 import ErdosSwarm.Erdos28FourfoldDensity
 import ErdosSwarm.Erdos28FourfoldMass
