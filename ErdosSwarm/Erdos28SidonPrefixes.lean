@@ -31,6 +31,15 @@ theorem card_add_self_eq_choose_of_isSidon {S : Finset ℕ} (hS : IsSidon (S : S
   obtain ⟨hc, hd⟩ := mk_mem_sym2_iff.mp hcd
   exact Sym2.eq_iff.mpr (hS a ha c hc b hb d hd heq)
 
+/-- A finite set is Sidon exactly when its sumset has one element per unordered pair. -/
+theorem isSidon_iff_card_add_self_eq_choose (S : Finset ℕ) :
+    IsSidon (S : Set ℕ) ↔ (S + S).card = (S.card + 1).choose 2 := by
+  refine ⟨card_add_self_eq_choose_of_isSidon, ?_⟩
+  intro hcard a ha c hc b hb d hd hsum
+  rw [← image_unorderedSum, ← card_sym2] at hcard
+  exact Sym2.eq_iff.mp ((card_image_iff.mp hcard)
+    (mk_mem_sym2_iff.mpr ⟨ha, hb⟩) (mk_mem_sym2_iff.mpr ⟨hc, hd⟩) hsum)
+
 /-- Every sum below `N` comes from an unordered pair in the same prefix. -/
 theorem prefixCount_add_self_le_choose (A : Set ℕ) (N : ℕ) :
     prefixCount (A + A) N ≤ (prefixCount A N + 1).choose 2 := by
