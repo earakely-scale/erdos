@@ -120,6 +120,7 @@ import ErdosSwarm.Erdos5WeakDensity
 import ErdosSwarm.Erdos5GapLawEquivalence
 import ErdosSwarm.Erdos5NinePoint
 import ErdosSwarm.Erdos5IntervalWindow
+import ErdosSwarm.Erdos5AtomlessLimit
 import ErdosSwarm.Erdos627
 import ErdosSwarm.Erdos627Binomial
 import ErdosSwarm.Erdos627Conditional
