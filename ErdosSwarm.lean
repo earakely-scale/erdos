@@ -123,6 +123,7 @@ import ErdosSwarm.Erdos5PrimePairWeight
 import ErdosSwarm.Erdos5PrimeFreeStarts
 import ErdosSwarm.Erdos5TwoPrimeStarts
 import ErdosSwarm.Erdos5PairWindowDensity
+import ErdosSwarm.Erdos5ManyPrimeWindows
 import ErdosSwarm.Erdos5PrimePairSieve
 import ErdosSwarm.Erdos5WindowMoments
 import ErdosSwarm.Erdos5NonemptyWindowGapMoment
