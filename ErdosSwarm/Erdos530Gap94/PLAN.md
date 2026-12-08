@@ -4,7 +4,7 @@ For every \(N\ge 2^{448}\), the paper constructs an \(N\)-point subset of \([2N]
 
 `Erdos530FC.ell N` is the largest \(k\le N\) for which every \(N\)-element real finset contains a Sidon subset of size \(k\). The pinned FC package has no problem-530 module. The repository carries the verbatim definitions from Formal Conjectures PR #8984, also used by Gap96. The final line of `visible_gap_94` applies the existing `ell_lt_of_host` to a natural-number host, using its established transport to real finsets. [Definition](../Erdos530Real.lean) · [Host transport](../Erdos530Gap/Assembly.lean)
 
-The standalone file has 20 open lemma declarations. Nine supporting theorems have complete Lean proofs, including the partner maps, both logarithmic margins and the exact-host reduction. The tenth proof assembles the stated bound from the open lemmas. [Declarations and assembly](Plan.lean)
+The standalone plan has 19 open lemma declarations. The root exports the scale identities and the seed difference graph bound. The plan proves the partner maps, both logarithmic margins and the exact-host reduction, and assembles the stated bound from the remaining obligations. [Scale identities and shared definitions](Data.lean) · [Seed graph proof](SeedFacts.lean) · [Root-import checks](../../experiments/erdos530/plan-94/CheckSeedFacts.lean) · [Declarations and assembly](Plan.lean)
 
 ## Accepted Lean inputs
 
@@ -58,12 +58,12 @@ The remaining 152,230 interior pairs passed the original integer inequalities in
 
 ## Cover and terminal graph briefs
 
-Estimates below are one-hour member turns. Each Lean brief has its full statement in `Plan.lean`. For a completed brief, an isolated fixture can restate its signature, print its axioms and exercise the indicated endpoint cases. The pure interfaces can move to `Data.lean` as the first proofs land. The assembly imports proved modules as their placeholders are removed.
+Estimates below are one-hour member turns. The open briefs have their statements in `Plan.lean`. Shared parameters and predicates for the first briefs live in `Data.lean`. For a completed brief, an isolated fixture can restate its signature, print its axioms and exercise the indicated endpoint cases.
 
 | Brief and statement | Source and dependencies | Estimate |
 |---|---|---:|
-| D0. Move the row constants and the predicates needed by the first active briefs into a shared module. `scale_facts` gives \(w^{16}=m,\ 2^{14}\le w\). | Plan definitions. `scale_facts` is proved. | ½ |
-| S1. `seed_facts` gives independence of \(I\setminus T\) and \((hu)^2\le2M(hu+2e(U))\), where \(h=\lvert T\rvert\) and \(u=\lvert U\rvert\). | Upper-slope §1, first reduction. Use `diffCount` and `adjacentPairs`, which already counts both orientations. | 1–2 |
+| D0. Move the row constants and the predicates needed by the first active briefs into a shared module. `scale_facts` gives \(w^{16}=m,\ 2^{14}\le w\). | [Shared definitions and scale identities](Data.lean) | proved |
+| S1. `seed_facts` gives independence of \(I\setminus T\) and \((hu)^2\le2M(hu+2e(U))\), where \(h=\lvert T\rvert\) and \(u=\lvert U\rvert\). | Upper-slope §1, first reduction. Each ordered adjacent pair contributes exactly one off-diagonal collision. [Lean proof](SeedFacts.lean) | proved |
 | S2. `graph_records` gives one decoder per \(h=\lceil w^{14}\rceil\) seed, a positive-answer set of size at most \(1+4w^4\log M\), and a remainder of size \(\le4M/h\). | S1. Split into deterministic replay and the shrink/count calculation. | 1–2 each |
 | S3. `first_cover` gives cap \(6w^{18}\) and log count `firstCost M` for all Sidon targets of size \(\ge\lceil4m/5\rceil\). | S1–S2 and upper-slope §§1,5. Use the binomial cost for the fixed-cardinality seed. | 1–2 |
 | F1. `scaled_records` bounds both \(\lvert F\rvert\) and the count of leaves for either level. | Proved from `fixed_card_le_of_level` and `leaf_count_of_level`. | proved |
@@ -137,7 +137,7 @@ For \(z=w/2^{14}\ge1\), \(\log m=224\log2+16\log z\le(224\cdot7/10)z\), since \(
 
 For H1 the floor gives \(N<(M+1)q\le N+q<N+1\). Adjacent binomial probabilities increase up to \(N\) and decrease afterwards, so that term is at least the average \(1/(M+1)\), including \(N=0\). H3 uses the strict probability inequality to find exactly \(N\) survivors omitting the target. The ceiling in `seedSize` makes the resulting Sidon-size inequality strict. [Exact-size proof](../../experiments/erdos530/upper-slope/NOTES.md) · [Accepted survivor and host transport](../Erdos530Gap/Assembly.lean)
 
-Independent starting briefs are S1, F2, F3, E1, G1a, G2, the single-row insertion identity in G3, G4 under `AllRows`, T3 using the proved T2, and H1. The certificate branch runs G1a–c → G3 → G4 → G5 → W3. The cover branch runs S1–3 and F3/P1 → C1 → C2. They join at W6/T4. The root theorem, the Results statement catalogue and its axiom audit use the accepted imports while these briefs are in progress.
+With S1 proved, the independent starting briefs are S2, F2, F3, E1, G1a, G2, the single-row insertion identity in G3, G4 under `AllRows`, T3 using the proved T2, and H1. The certificate branch runs G1a–c → G3 → G4 → G5 → W3. The cover branch runs S1–3 and F3/P1 → C1 → C2. They join at W6/T4. The root theorem, the Results statement catalogue and its axiom audit use the accepted imports while these briefs are in progress.
 
 ## Reproduction and sources
 
