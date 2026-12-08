@@ -150,6 +150,7 @@ import ErdosSwarm.Erdos5SieveSmallGap
 import ErdosSwarm.Erdos5TruncatedMoment
 import ErdosSwarm.Erdos5SplitMoment
 import ErdosSwarm.Erdos5SharpSmallGapMass
+import ErdosSwarm.Erdos5GapMassProfile
 import ErdosSwarm.Erdos5FrequentSmallGap
 import ErdosSwarm.Erdos5SelbergWeights
 import ErdosSwarm.Erdos627
