@@ -125,6 +125,7 @@ import ErdosSwarm.Erdos28Mesh
 import ErdosSwarm.Erdos28MeshLimit
 import ErdosSwarm.Erdos28PositiveSumsetDensity
 import ErdosSwarm.Erdos28SidonPrefixes
+import ErdosSwarm.Erdos28SidonSumsetDensity
 import ErdosSwarm.Erdos28Tail
 import ErdosSwarm.Erdos28WeakTail
 import ErdosSwarm.Erdos5
