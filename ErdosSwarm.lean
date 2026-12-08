@@ -130,6 +130,7 @@ import ErdosSwarm.Erdos5IntervalWindow
 import ErdosSwarm.Erdos5AtomlessLimit
 import ErdosSwarm.Erdos5SieveRicci
 import ErdosSwarm.Erdos5LocalRoots
+import ErdosSwarm.Erdos5WeightedSquare
 import ErdosSwarm.Erdos5SelbergDenominator
 import ErdosSwarm.Erdos5SieveSmallGap
 import ErdosSwarm.Erdos5SelbergWeights
