@@ -22,6 +22,7 @@ import ErdosSwarm.Erdos955AliquotTwoSquares
 import ErdosSwarm.Erdos955DivisorWindowBound
 import ErdosSwarm.Erdos955Untouchable
 import FormalConjectures.ErdosProblems.«418»
+import ErdosSwarm.Erdos418Noncototient
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos945
@@ -272,6 +273,14 @@ theorem erdos_955_variants_troupe_sum_of_two_squares : type_of% @Erdos955.erdos_
 theorem erdos_418_variants_sigma : type_of% @Erdos418.erdos_418.variants.sigma :=
   lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1 / 48)
     ErdosSwarm.Erdos955.one_div_48_le_lowerDensity_untouchable
+
+/-- Browkin–Schinzel: every `2 ^ (k + 1) * 509203` is a noncototient. -/
+theorem erdos_418_variants_soln : type_of% @Erdos418.erdos_418.variants.soln :=
+  ErdosSwarm.Erdos418.variants_soln
+
+/-- Erdős–Sierpiński: there are infinitely many noncototients (Browkin–Schinzel's family). -/
+theorem erdos_418 : type_of% @Erdos418.erdos_418 :=
+  ErdosSwarm.Erdos418.infinite_noncototient
 
 /-- The untouchables witness positive lower density with empty aliquot preimage. -/
 theorem erdos_955_variants_empty_preimage : type_of% @Erdos955.erdos_955.variants.empty_preimage :=
