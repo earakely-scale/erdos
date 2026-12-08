@@ -142,6 +142,7 @@ import ErdosSwarm.Erdos28FourfoldMass
 import ErdosSwarm.Erdos28FourfoldMoments
 import ErdosSwarm.Erdos28HighRepDensity
 import ErdosSwarm.Erdos28HighRepLowerDensity
+import ErdosSwarm.Erdos28LaplaceIntervals
 import ErdosSwarm.Erdos28LocalMesh
 import ErdosSwarm.Erdos28LocalizedPeaks
 import ErdosSwarm.Erdos28LowFirstMoment
