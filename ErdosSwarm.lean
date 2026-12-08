@@ -119,6 +119,7 @@ import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28Collisions
 import ErdosSwarm.Erdos28DigitalBasis
 import ErdosSwarm.Erdos28Four
+import ErdosSwarm.Erdos28FourfoldMass
 import ErdosSwarm.Erdos28HighRepDensity
 import ErdosSwarm.Erdos28HighRepLowerDensity
 import ErdosSwarm.Erdos28LocalMesh
