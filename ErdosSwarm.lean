@@ -124,6 +124,7 @@ import ErdosSwarm.Erdos5GapDensity
 import ErdosSwarm.Erdos5PrimePairSelberg
 import ErdosSwarm.Erdos5NormalizationMean
 import ErdosSwarm.Erdos5GapDistribution
+import ErdosSwarm.Erdos5PrefixMeanFrequency
 import ErdosSwarm.Erdos5WeakDensity
 import ErdosSwarm.Erdos5GapLawEquivalence
 import ErdosSwarm.Erdos5PrimeNormalizedLaw
