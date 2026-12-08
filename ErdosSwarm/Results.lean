@@ -133,6 +133,8 @@ import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos441Divisors
 import ErdosSwarm.Erdos441Bounds
+import FormalConjectures.ErdosProblems.«16»
+import ErdosSwarm.Erdos16Covering
 import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
@@ -183,6 +185,11 @@ theorem erdos_902_variants_erdos_lower : type_of% @_root_.Erdos902.erdos_902.var
 
 theorem erdos_311_delta_ge_inv_lcm : type_of% @_root_.Erdos311.delta_ge_inv_lcm :=
   ErdosSwarm.Erdos311.delta_ge_inv_lcm
+
+/-- Erdős #16 (Erdős 1950): the odd numbers not of the form `2 ^ k + p` contain the progression
+`7629217 + 11184810 m`, by a covering with the primes 3, 5, 7, 13, 17 and 241. -/
+theorem erdos_16_variant_erdos : type_of% @_root_.Erdos16.erdos_16.variant.erdos :=
+  ErdosSwarm.Erdos16.exists_progression_subset
 
 /-- Erdős #889, `v0_gt_1` (Erdős–Selfridge): `v₀(n) > 1` for every `n ∉ {0, 1, 2, 3, 4, 7, 8, 16}`.
 Some `k ≤ 2` already works. Otherwise `n` and `n + 1` are prime powers and `n + 2` has at most one

@@ -5,6 +5,7 @@ import ErdosSwarm.Erdos780Inside
 import ErdosSwarm.Erdos780Meeting
 import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos12Squares
+import ErdosSwarm.Erdos16Covering
 import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos311Basic
