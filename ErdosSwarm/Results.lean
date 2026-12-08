@@ -40,6 +40,7 @@ import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos1063
+import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos918EqAleph0
@@ -394,6 +395,11 @@ theorem erdos_1063_variants_monier_upper_bound : type_of% @_root_.Erdos1063.erdo
 /-- Erdős #1063, Cambie's bound `n_k ≤ k · lcm(1, …, k - 1)` for `k ≥ 3`. -/
 theorem erdos_1063_variants_cambie_upper_bound : type_of% @_root_.Erdos1063.erdos_1063.variants.cambie_upper_bound :=
   @ErdosSwarm.Erdos1063.cambie_upper_bound
+
+/-- Erdős #1100 (Erdős–Hall): for every `k` some squarefree `n` with `ω(n) = k` has
+`τ⊥(n) = k`, e.g. `n = p₁ ⋯ p_k` with each `pᵢ` above the product of the smaller ones. -/
+theorem erdos_1100_variants_eq_omega : type_of% @_root_.Erdos1100.erdos_1100.variants.eq_omega :=
+  ErdosSwarm.Erdos1100.eq_omega
 
 /-- Erdős #508, Isbell's bound: the plane is 7-colourable, `χ(ℝ²) ≤ 7` (explicit brick colouring
 with squares of side `7/10`, row `j` shifted by `2.45·j` squares, colour = column mod 7). -/
