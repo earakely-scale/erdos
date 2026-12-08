@@ -19,11 +19,13 @@ namespace ErdosSwarm.Erdos28
 open AdditiveCombinatorics Filter Finset
 open scoped Pointwise
 
-private theorem eventually_le_four_adic_prefix_sum (A : Set ℕ) {d : ℝ}
-    (hd : d < (A + A).lowerDensity) (m : ℕ) :
+/-- A strict lower bound for the lower density of a set contributes at least
+`d * L` at each of the four-adic scales once the initial cutoff is large enough. -/
+theorem eventually_le_sum_four_adic_prefixCount (B : Set ℕ) {d : ℝ}
+    (hd : d < B.lowerDensity) (m : ℕ) :
     ∀ᶠ L : ℕ in atTop, ((m : ℝ) + 1) * d * L ≤
-      ∑ j ∈ range (m + 1), (prefixCount A (4 ^ j * L) : ℝ) ^ 2 / 4 ^ j := by
-  have hden := eventually_lt_of_lt_liminf (u := (A + A).partialDensity Set.univ) hd
+      ∑ j ∈ range (m + 1), (prefixCount B (4 ^ j * L) : ℝ) / 4 ^ j := by
+  have hden := eventually_lt_of_lt_liminf (u := B.partialDensity Set.univ) hd
     (isBoundedUnder_of ⟨0, fun _ => by positivity⟩)
   obtain ⟨N, hN⟩ := eventually_atTop.mp hden
   filter_upwards [eventually_ge_atTop N, eventually_gt_atTop 0] with L hL hpos
@@ -35,17 +37,26 @@ private theorem eventually_le_four_adic_prefix_sum (A : Set ℕ) {d : ℝ}
       let n := 4 ^ j * L
       have hLn : L ≤ n := Nat.le_mul_of_pos_left _ (pow_pos (by decide) _)
       have hn : (0 : ℝ) < n := Nat.cast_pos.mpr (hpos.trans_le hLn)
-      have hratio : d < (prefixCount (A + A) n : ℝ) / n := by
+      have hratio : d < (prefixCount B n : ℝ) / n := by
         simpa [Set.partialDensity, prefixCount] using hN n (hL.trans hLn)
-      have hpairs : (prefixCount (A + A) n : ℝ) ≤ ((prefixCount A n + 1).choose 2 : ℝ) := by
-        exact_mod_cast prefixCount_add_self_le_choose A n
-      rw [Nat.cast_choose_two, Nat.cast_add_one, add_sub_cancel_right] at hpairs
-      have hself : (prefixCount A n : ℝ) ≤ (prefixCount A n : ℝ) ^ 2 := by
-        exact_mod_cast Nat.le_self_pow two_ne_zero (prefixCount A n)
-      have hsquare : d * n ≤ (prefixCount A n : ℝ) ^ 2 := by
-        nlinarith only [(lt_div_iff₀ hn).mp hratio, hpairs, hself]
       apply (le_div_iff₀ (by positivity)).mpr
-      simpa [n, mul_assoc, mul_comm, mul_left_comm] using hsquare
+      simpa [n, mul_assoc, mul_comm, mul_left_comm] using ((lt_div_iff₀ hn).mp hratio).le
+
+private theorem eventually_le_four_adic_prefix_sum (A : Set ℕ) {d : ℝ}
+    (hd : d < (A + A).lowerDensity) (m : ℕ) :
+    ∀ᶠ L : ℕ in atTop, ((m : ℝ) + 1) * d * L ≤
+      ∑ j ∈ range (m + 1), (prefixCount A (4 ^ j * L) : ℝ) ^ 2 / 4 ^ j := by
+  apply (eventually_le_sum_four_adic_prefixCount (A + A) hd m).mono
+  intro L hL
+  apply hL.trans (sum_le_sum fun j _ => div_le_div_of_nonneg_right ?_ (by positivity))
+  let n := 4 ^ j * L
+  have hpairs : (prefixCount (A + A) n : ℝ) ≤ ((prefixCount A n + 1).choose 2 : ℝ) := by
+    exact_mod_cast prefixCount_add_self_le_choose A n
+  rw [Nat.cast_choose_two, Nat.cast_add_one, add_sub_cancel_right] at hpairs
+  have hself : (prefixCount A n : ℝ) ≤ (prefixCount A n : ℝ) ^ 2 := by
+    exact_mod_cast Nat.le_self_pow two_ne_zero (prefixCount A n)
+  change (prefixCount (A + A) n : ℝ) ≤ (prefixCount A n : ℝ) ^ 2
+  linarith only [hpairs, hself]
 
 /-- At the cutoffs `2·4^m·L`, low square mass would force the last prefix
 count to grow both linearly and at most as the square root of `L`. -/
