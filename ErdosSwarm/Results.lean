@@ -149,6 +149,7 @@ import ErdosSwarm.Erdos16Covering
 import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
+import ErdosSwarm.Erdos150Seymour
 
 /-!
 # Results
@@ -1162,5 +1163,15 @@ theorem erdos_1136_upper : type_of% @_root_.Erdos1136.erdos_1136.variants.upper_
 `(a+1, a-t, a-t+1)` for `r = 2t > 0`. -/
 theorem erdos_1148_variants_weaker : type_of% @_root_.Erdos1148.erdos_1148.variants.weaker :=
   ErdosSwarm.Erdos1148.weaker
+
+/-- Erdős #150, `variants.seymour`: `3^m ≤ c(3m+2)`. Deleting one internal vertex from each of
+`m` internally disjoint `s`–`t` paths of length 4 gives `3^m` distinct minimal cuts. -/
+theorem erdos_150_variants_seymour : type_of% @_root_.Erdos150.erdos_150.variants.seymour :=
+  ErdosSwarm.Erdos150.seymour
+
+/-- Erdős #150, `variants.erdos_nesetril`: `c(3m+2) = 3^m` fails at `m = 1`, since the 5-cycle has
+5 minimal cuts (its non-adjacent pairs). -/
+theorem erdos_150_variants_erdos_nesetril : type_of% @_root_.Erdos150.erdos_150.variants.erdos_nesetril :=
+  ErdosSwarm.Erdos150.erdos_nesetril
 
 end ErdosSwarm.Results
