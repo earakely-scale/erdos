@@ -121,6 +121,7 @@ import ErdosSwarm.Erdos28DigitalBasis
 import ErdosSwarm.Erdos28DigitalMoments
 import ErdosSwarm.Erdos28Four
 import ErdosSwarm.Erdos28FourfoldMass
+import ErdosSwarm.Erdos28FourfoldMoments
 import ErdosSwarm.Erdos28HighRepDensity
 import ErdosSwarm.Erdos28HighRepLowerDensity
 import ErdosSwarm.Erdos28LocalMesh
