@@ -125,6 +125,7 @@ import ErdosSwarm.Erdos453Pomerance
 import ErdosSwarm.Erdos629NTwo
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos934HOne
+import ErdosSwarm.Erdos934Kneser
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos318Univ
@@ -207,6 +208,16 @@ theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants
 disjoint edges is a star or lies in a triangle; the star `K_{1,d}` shows `d` edges do not suffice. -/
 theorem erdos_934_variants_h_one : type_of% @_root_.Erdos934.erdos_934.variants.h_one :=
   ErdosSwarm.Erdos934.erdos_934_variants_h_one
+
+/-- Erdős #934, `kmp_h_three_four` (Kumar–Mohar–Pragada): `h₃(4) ≥ 71`. The odd graph `KG(7,3)` is
+`4`-regular with `70` edges and any two of its edges are at distance less than `3`. -/
+theorem erdos_934_variants_kmp_h_three_four : type_of% @_root_.Erdos934.erdos_934.variants.kmp_h_three_four :=
+  ErdosSwarm.Erdos934.kmp_h_three_four
+
+/-- Erdős #934, `ccjk_conjecture_false`: `h₃(4) ≥ 71 > 54 = 4³ − 4² + 4 + 2`, so the bound
+`h₃(d) ≤ d³ − d² + d + 2` conjectured by Cambie et al. fails at `d = 4`. -/
+theorem erdos_934_variants_ccjk_conjecture_false : type_of% @_root_.Erdos934.erdos_934.variants.ccjk_conjecture_false :=
+  ErdosSwarm.Erdos934.ccjk_conjecture_false
 
 /-- Erdős #436, `Λ(2, 2) = 9` (Lehmer–Lehmer): `r 2 2 p ≤ 9` for primes `p ≥ 11` (via `1, 2`,
 `4, 5` or `9, 10`), with equality for the infinitely many primes `p ≡ 43 (mod 840)`. -/

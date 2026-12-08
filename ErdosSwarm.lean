@@ -659,6 +659,7 @@ import ErdosSwarm.Erdos453Pomerance
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos712Limit
 import ErdosSwarm.Erdos934HOne
+import ErdosSwarm.Erdos934Kneser
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos318SingleEven
