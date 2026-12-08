@@ -88,6 +88,7 @@ import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
 import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos12Squares
+import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
@@ -755,6 +756,10 @@ theorem erdos_91_variants_five : type_of% @Erdos91.erdos_91.variants.five :=
 /-- The Erdős–Rado sunflower bound `f n k ≤ (k - 1) ^ n * n! + 1`, a solved variant of Erdős #20. -/
 theorem erdos_20_variants_erdos_rado_bound : type_of% @Erdos20.erdos_20.variants.erdos_rado_bound :=
   ErdosSwarm.Erdos20.f_le_pow_mul_factorial_add_one
+
+/-- The reciprocal-sum bound in Erdős #542 is attained by `{2, 3, 5}`. -/
+theorem erdos_542_variants_sharp : type_of% @_root_.Erdos542.erdos_542.variants.sharp :=
+  ErdosSwarm.Erdos542.sharp
 
 /-- The odd-cycle lower bound `4n - 3 ≤ R(Cₙ; 3)` for odd `n ≥ 3` (four-block construction), a
 solved variant of Erdős #556. -/
