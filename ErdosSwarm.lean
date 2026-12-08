@@ -138,6 +138,7 @@ import ErdosSwarm.Erdos5LocalRoots
 import ErdosSwarm.Erdos5WeightedSquare
 import ErdosSwarm.Erdos5SelbergDenominator
 import ErdosSwarm.Erdos5SieveSmallGap
+import ErdosSwarm.Erdos5TruncatedMoment
 import ErdosSwarm.Erdos5FrequentSmallGap
 import ErdosSwarm.Erdos5SelbergWeights
 import ErdosSwarm.Erdos627
