@@ -108,7 +108,7 @@ For G4, \(K=(5/16)I+(11/(16\cdot186^2))B^TB\), where \(B\) takes length-186 wind
 |---|---|---:|
 | W1. `alpha_upper` gives \(\alpha\le(1+\eta/2)m\) for each final leaf. | F3, `card_le_of_few_additiveQuadruples`, `exists_indep_card_eq`. [Lean proof](AlphaUpper.lean) · [Root-import checks](../../experiments/erdos530/plan-94/CheckAlphaUpper.lean) | proved |
 | W2. `packed_upper` gives a map family with total score \(\le R+E(w,R)\) at \(\lvert S\rvert \le2m,\ \lvert B\rvert \le2m/R,\ 1\le R\le R_*\). | F2–3, P1, E1, upper-slope §5 (11). | 1–2 |
-| W3. `scaled_lower` bounds the same total below by \(2vR\lvert S\rvert/m-v^2(R-\beta)\), \(v=Rb,\ \lvert B\rvert \ge bm\). | G5 and nonnegativity of the score. | 1–2 |
+| W3. `scaled_lower` bounds the same total below by \(2vR\lvert S\rvert/m-v^2(R-\beta)\), \(v=Rb,\ \lvert B\rvert \ge bm\). | G5 at each outsider with atom mass \(R/(mv)\), averaged using \(R\lvert B\rvert/m\ge v\) and `score_nonneg`. [Lean proof](ScaledLower.lean) · [Root-import checks](../../experiments/erdos530/plan-94/CheckScaledLower.lean) | proved |
 | W4–5. `nearest_radius` chooses \(4\mid n,\ n\ge320,\ \lvert n/320-1/b\rvert \le\rho\). `error_row` proves \(E(w,R)<2\eta(1-\rho)R\). | Proved by rounding \(80/b\) and by a uniform rational upper bound on \(E/R\), respectively. | proved |
 | W6. `width_of_bounds` gives \(\alpha+\delta(\lvert U\rvert -\alpha)<(1+\eta)m\) for every retained final leaf. | F3, W1–5, nearest-radius identity (10). | 1–2 |
 | T1. `count_rate` bounds the two log counts plus \(\log(M+1)\) strictly below \(d_0m\). | Proved from `scale_facts`, the log bound and the rational comparison below. | proved |

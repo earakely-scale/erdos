@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos530Gap94.Census
 import ErdosSwarm.Erdos530Gap94.AlphaUpper
 import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.LocalReps
+import ErdosSwarm.Erdos530Gap94.ScaledLower
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.Probability
 import ErdosSwarm.Erdos530Gap94.Transfer
@@ -139,14 +140,6 @@ theorem base_rows : BaseRows := by sorry
 endpoint pulses move apart. -/
 theorem stretch_rows (_hb : BaseRows) (_hd : type_of% @row_of_integer) : AllRows := by sorry
 
-def ContinuousLower : Prop :=
-  ∀ n : ℕ, 320 ≤ n → 4 ∣ n → let R := (n : ℝ) / 320
-    ∀ y ∈ Set.Icc (0 : ℝ) R, ∀ (neg : Bool) (t : ℝ) (S : Finset ℕ) (z mass : ℕ → ℝ),
-    (∀ j ∈ S, z j ∈ Set.Icc 0 R) → (∀ j ∈ S, 0 ≤ mass j) →
-    2 * (∑ j ∈ S, mass j) - R + beta ≤
-      (∑ j ∈ S, ∑ k ∈ S, mass j * mass k * W (z j - z k)) +
-        ∑ j ∈ S, mass j * score R y (z j) (isoR neg t (z j))
-
 /-- G5. Simultaneously round the center and all atoms. Keep their endpoint
 weights at their physical positions while interpolating both kernels. -/
 theorem continuous_lower (_hg : RoundedLower) : ContinuousLower := by sorry
@@ -163,16 +156,6 @@ def PackedUpper : Prop :=
 /-- W2. Substitute the final census and H = w¹² into (1) and (5). -/
 theorem packed_upper (_hc : Census) (_hr : LocalReps) (_hp : MappedPacking)
     (_hb : TransferBudget) : PackedUpper := by sorry
-
-def ScaledLower : Prop :=
-  ∀ {M n : ℕ}, 0 < M → 320 ≤ n → 4 ∣ n → ∀ {b : ℝ}, 0 < b →
-    ∀ {S B : Finset ℕ}, S ⊆ host M → B ⊆ host M → b * m M ≤ B.card →
-    ∀ g : ℕ → Bool × ℤ, let R := (n : ℝ) / 320
-      let v := R * b
-      2 * v * (R / m M) * S.card - v ^ 2 * (R - beta) ≤ totalScore M R S B g
-
-/-- W3. Apply (6) with atom mass R/(mv), once at each outsider. -/
-theorem scaled_lower (_h : ContinuousLower) : ScaledLower := by sorry
 
 /-- W4. The closest multiple of 1/80 to 1/b, including b = 1 and ties. -/
 theorem nearest_radius {b : ℝ} (hb : 0 < b) (hb1 : b ≤ 1) :

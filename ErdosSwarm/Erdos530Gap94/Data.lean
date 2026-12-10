@@ -188,12 +188,27 @@ def RoundedLower : Prop :=
       320 * ∑ j, z j * (kg (Nat.dist j.val i) +
         centerWeight i * bg (Nat.dist j.val i) - shiftWeight i j l)
 
+def ContinuousLower : Prop :=
+  ∀ n : ℕ, 320 ≤ n → 4 ∣ n → let R := (n : ℝ) / 320
+    ∀ y ∈ Set.Icc (0 : ℝ) R, ∀ (neg : Bool) (t : ℝ) (S : Finset ℕ) (z mass : ℕ → ℝ),
+    (∀ j ∈ S, z j ∈ Set.Icc 0 R) → (∀ j ∈ S, 0 ≤ mass j) →
+    2 * (∑ j ∈ S, mass j) - R + beta ≤
+      (∑ j ∈ S, ∑ k ∈ S, mass j * mass k * W (z j - z k)) +
+        ∑ j ∈ S, mass j * score R y (z j) (Erdos530Gap103.isoR neg t (z j))
+
 /- ## Finite width and deletion -/
 
 def maxRadius : ℝ := 2 * (delta : ℝ) / eta + rho
 def incidenceError (w R : ℝ) : ℝ :=
   W 0 * (1536 / w ^ 4 + 8 * R * (1 / w ^ 14 + 3600 / w ^ 10 + 8 / w ^ 2) +
     R ^ 2 * (7680 / w ^ 7 + 6656 / w ^ 10 + 2 / w ^ 16))
+
+def ScaledLower : Prop :=
+  ∀ {M n : ℕ}, 0 < M → 320 ≤ n → 4 ∣ n → ∀ {b : ℝ}, 0 < b →
+    ∀ {S B : Finset ℕ}, S ⊆ host M → B ⊆ host M → b * m M ≤ B.card →
+    ∀ g : ℕ → Bool × ℤ, let R := (n : ℝ) / 320
+      let v := R * b
+      2 * v * (R / m M) * S.card - v ^ 2 * (R - beta) ≤ totalScore M R S B g
 
 def LeafTail : Prop :=
   ∀ {M : ℕ}, LargeHost M → ∀ {U : Finset ℕ}, U ⊆ host M → ∀ G : SimpleGraph ℕ,
