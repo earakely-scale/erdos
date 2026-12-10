@@ -139,6 +139,7 @@ import ErdosSwarm.Erdos28Collisions
 import ErdosSwarm.Erdos28CubicFirst
 import ErdosSwarm.Erdos28DigitBases
 import ErdosSwarm.Erdos28DigitCarries
+import ErdosSwarm.Erdos28DigitDensity
 import ErdosSwarm.Erdos28DigitPrefixTotals
 import ErdosSwarm.Erdos28DigitProducts
 import ErdosSwarm.Erdos28DigitWindows
