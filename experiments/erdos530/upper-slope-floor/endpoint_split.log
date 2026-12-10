@@ -1,0 +1,4 @@
+witness: beta <= 0.271871018421, slope >= 7.3565274424 for n >= 288
+side conditions of check_global_count (x = 43/50 row, Q row, DELTA row) hold at s = 7.3565, xi = 1/1024
+counting test at s = 7.3565, xi = 1/1024: margin 0.0008866599 at b = 4/5, 0.1324633980 at b = 1, concave in between; with xi = 1/128 at b = 4/5: -0.012845
+beta = 2721/10000, R_min = 5/4: slope = 2880000/391819 ~ 7.350333; counting margins 0.00039554 (b = 4/5), 0.131753 (b = 1)
