@@ -140,6 +140,7 @@ import ErdosSwarm.Erdos28DigitalRays
 import ErdosSwarm.Erdos28DisjointCollisions
 import ErdosSwarm.Erdos28ExcessMesh
 import ErdosSwarm.Erdos28ExcessMeshLimit
+import ErdosSwarm.Erdos28ExplicitDigitWindows
 import ErdosSwarm.Erdos28FamilyFourfoldDensity
 import ErdosSwarm.Erdos28FamilyFourfoldMass
 import ErdosSwarm.Erdos28FiniteObstruction
