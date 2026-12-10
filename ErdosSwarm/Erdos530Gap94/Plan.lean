@@ -5,6 +5,7 @@ import ErdosSwarm.Erdos530Gap94.AlphaUpper
 import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.StretchRows
 import ErdosSwarm.Erdos530Gap94.GridSound
+import ErdosSwarm.Erdos530Gap94.GridBase
 import ErdosSwarm.Erdos530Gap94.LargeEvent
 import ErdosSwarm.Erdos530Gap94.LocalReps
 import ErdosSwarm.Erdos530Gap94.OuterCover
@@ -29,7 +30,7 @@ seed graph records, first cover, terminal census, terminal independence bound,
 local representation bounds, first-level leaf size, outer cover assembly, large-event
 union bound, endpoint transfer, continuous lower bound, scaled lower bound, partner maps,
 packed score upper bound, row stretching, finite width, soundness of the packed grid
-checker and deletion probability lemmas.
+checker, the finite grid replay (`base_rows`) and deletion probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -69,8 +70,7 @@ theorem scaled_records {u : ℝ} (hu : 12 ≤ u) (C I : Finset ℕ)
 
 /- ## The integer grid, extending the two arms, and common-phase rounding -/
 
-/-- G1. The finite replay and its coverage, including off-stride stretching bases. -/
-theorem base_rows : BaseRows := by sorry
+-- G1 `base_rows` (the finite replay and its coverage) is in GridBase.lean.
 
 -- G3 `stretch_rows` is in StretchRows.lean.
 

@@ -503,6 +503,7 @@ import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.StretchRows
 import ErdosSwarm.Erdos530Gap94.UnitWindowInt
 import ErdosSwarm.Erdos530Gap94.GridSound
+import ErdosSwarm.Erdos530Gap94.GridBase
 import ErdosSwarm.Erdos530Gap94.RadiusLoss
 import ErdosSwarm.Erdos530Gap94.PackedUpper
 import ErdosSwarm.Erdos530Gap94.ScaledLower
