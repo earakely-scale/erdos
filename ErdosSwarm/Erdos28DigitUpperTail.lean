@@ -76,32 +76,30 @@ theorem ncard_rpow_le_sumRep_digitFamily_shell_of_noCarry {q : ℕ} {D : Finset 
     (E.card : ℝ) ≤ M ^ (k + 1) / U := (le_div_iff₀ hU).mpr hweighted
     _ = _ := by rw [Real.rpow_neg hqR.le, mul_pow, inv_pow, pow_succ, div_eq_mul_inv]; ring
 
-/-- Geometric bounds on successive radix shells give density zero whenever the
-growth factor is strictly below the radix. -/
-private theorem hasDensity_zero_of_radix_shell_bound {S : Set ℕ} {q : ℕ} (hq : 1 < q)
-    {M B : ℝ} (hM : 0 ≤ M) (hB : 0 ≤ B) (hBq : B < q)
-    (hshell : ∀ k : ℕ, ((S ∩ Set.Ico (q ^ k) (q ^ (k + 1))).ncard : ℝ) ≤ M * B ^ k) :
-    S.HasDensity 0 := by
-  have hqR : (1 : ℝ) < q := by exact_mod_cast hq
-  let b := max (((q : ℝ) + 1) / 2) B
-  have hb : 1 < b := lt_of_lt_of_le (by linarith : 1 < ((q : ℝ) + 1) / 2) (le_max_left ..)
-  have hbq : b < q := max_lt (by linarith) hBq
+/-- Geometric bounds on successive exceptional shells give relative density zero
+when the reference prefixes grow at a strictly larger rate. -/
+theorem hasDensity_zero_of_relative_radix_shell_bound {S T : Set ℕ} {q : ℕ} (hq : 1 < q)
+    {m M B : ℝ} (hm : 1 < m) (hM : 0 ≤ M) (hB : 0 ≤ B) (hBm : B < m)
+    (hT : ∀ k : ℕ, m ^ k ≤ ((T ∩ Set.Iio (q ^ k)).ncard : ℝ))
+    (hshell : ∀ k : ℕ, (((S ∩ T) ∩ Set.Ico (q ^ k) (q ^ (k + 1))).ncard : ℝ) ≤ M * B ^ k) :
+    S.HasDensity 0 T := by
+  let b := max ((m + 1) / 2) B
+  have hb : 1 < b := lt_of_lt_of_le (by linarith : 1 < (m + 1) / 2) (le_max_left ..)
+  have hbm : b < m := max_lt (by linarith) hBm
   let C := max 1 (M / (b - 1))
   have hC : 1 ≤ C := le_max_left ..
   have hMC : M ≤ C * (b - 1) := (div_le_iff₀ (sub_pos.mpr hb)).mp (le_max_right ..)
-  refine hasDensity_zero_of_radix_bound hq (C := C) (ρ := b / q) (by linarith) (by positivity)
-    ((div_lt_one (by positivity)).mpr hbq) fun k => ?_
-  have hcancel : (q : ℝ) * (b / q) = b := by field_simp
-  rw [hcancel]
+  refine hasDensity_zero_of_relative_radix_bound hq (C := C) (by linarith) (by linarith : 0 ≤ b)
+    hbm hT fun k => ?_
   induction k with
   | zero =>
-    have hbase : (S ∩ Set.Iio 1).ncard ≤ 1 := by
-      simpa only [Nat.ncard_Iio] using Set.ncard_inter_le_ncard_right S (Set.Iio 1)
-    simpa using (le_trans (by exact_mod_cast hbase : ((S ∩ Set.Iio 1).ncard : ℝ) ≤ 1) hC)
+    have hbase : ((S ∩ T) ∩ Set.Iio 1).ncard ≤ 1 := by
+      simpa only [Nat.ncard_Iio] using Set.ncard_inter_le_ncard_right (S ∩ T) (Set.Iio 1)
+    simpa using (le_trans (by exact_mod_cast hbase : (((S ∩ T) ∩ Set.Iio 1).ncard : ℝ) ≤ 1) hC)
   | succ k ih =>
-    let L := S ∩ Set.Iio (q ^ k)
-    let H := S ∩ Set.Ico (q ^ k) (q ^ (k + 1))
-    have hsub : S ∩ Set.Iio (q ^ (k + 1)) ⊆ L ∪ H := by
+    let L := (S ∩ T) ∩ Set.Iio (q ^ k)
+    let H := (S ∩ T) ∩ Set.Ico (q ^ k) (q ^ (k + 1))
+    have hsub : (S ∩ T) ∩ Set.Iio (q ^ (k + 1)) ⊆ L ∪ H := by
       rintro n ⟨hn, hlt⟩
       by_cases h : n < q ^ k
       · exact Or.inl ⟨hn, h⟩
@@ -109,7 +107,7 @@ private theorem hasDensity_zero_of_radix_shell_bound {S : Set ℕ} {q : ℕ} (hq
     have hL : L.Finite := (Set.finite_Iio _).subset Set.inter_subset_right
     have hH : H.Finite := (Set.finite_Ico ..).subset Set.inter_subset_right
     calc
-      ((S ∩ Set.Iio (q ^ (k + 1))).ncard : ℝ) ≤ (L.ncard : ℝ) + H.ncard := by
+      (((S ∩ T) ∩ Set.Iio (q ^ (k + 1))).ncard : ℝ) ≤ (L.ncard : ℝ) + H.ncard := by
         exact_mod_cast (Set.ncard_le_ncard hsub (hL.union hH)).trans (Set.ncard_union_le L H)
       _ ≤ C * b ^ k + M * B ^ k := add_le_add ih (hshell k)
       _ ≤ C * b ^ k + (C * (b - 1)) * b ^ k :=
@@ -136,13 +134,13 @@ theorem hasDensity_zero_rpow_le_sumRep_digitFamily_of_noCarry {q : ℕ} {D : Fin
     have := mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hn.le (Nat.cast_nonneg q))
       (Real.log_nonneg (by exact_mod_cast hq.le : (1 : ℝ) ≤ q))
     exact (not_lt_of_ge this) (hlog.trans_lt hgap)
-  have hinv : -α * q * Real.log q < ∑ r ∈ range q, Real.log (d r)⁻¹ := by
-    simpa only [Real.log_inv, sum_neg_distrib, neg_mul, neg_lt_neg_iff] using hgap
-  obtain ⟨s, hs, hlt⟩ := exists_digit_tilt_lt (by omega : 0 < q)
-    (d := fun r => (d r)⁻¹) (fun r hr => inv_pos.mpr (lt_of_lt_of_le zero_lt_one (hd r hr))) hinv
-  simp only [mul_neg, ← Real.rpow_neg_eq_inv_rpow, neg_neg] at hlt
-  exact hasDensity_zero_of_radix_shell_bound hq (Finset.sum_nonneg fun _ _ =>
-    Real.rpow_nonneg (Nat.cast_nonneg _) _) (by positivity) hlt
-    (ncard_rpow_le_sumRep_digitFamily_shell_of_noCarry hq hD h0 hnc hα hs)
+  obtain ⟨s, hs, hlt⟩ := exists_finset_digit_upper_tilt_lt (T := range q) (d := d) (by omega : 0 < q)
+    (fun r hr => zero_lt_one.trans_le (hd r (mem_range.mp hr))) (by simpa only [card_range] using hgap)
+  rw [card_range] at hlt
+  apply hasDensity_zero_of_relative_radix_shell_bound hq (m := q) (by exact_mod_cast hq)
+    (Finset.sum_nonneg fun _ _ => Real.rpow_nonneg (Nat.cast_nonneg _) _) (by positivity) hlt
+    (fun k => by simp)
+  simpa only [Set.inter_univ] using
+    ncard_rpow_le_sumRep_digitFamily_shell_of_noCarry hq hD h0 hnc hα hs
 
 end ErdosSwarm.Erdos28Windows

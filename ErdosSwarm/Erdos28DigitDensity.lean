@@ -192,33 +192,44 @@ theorem ncard_sumRep_digitFamily_le_le {q : ℕ} {D : Finset ℕ} (hq : 1 < q) (
     omega
   exact_mod_cast (Set.ncard_le_ncard hsub (finite_toSet _)).trans (Set.ncard_coe_finset _).le
 
-/-- A geometric bound at the radix powers gives density zero at every cutoff. -/
-theorem hasDensity_zero_of_radix_bound {S : Set ℕ} {q : ℕ} (hq : 1 < q) {C ρ : ℝ}
-    (hC : 0 ≤ C) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
-    (hS : ∀ k : ℕ, ((S ∩ Set.Iio (q ^ k)).ncard : ℝ) ≤ C * ((q : ℝ) * ρ) ^ k) :
-    S.HasDensity 0 := by
+/-- If the exceptional count grows more slowly than the reference count at radix
+powers, its relative density tends to zero at all natural cutoffs. -/
+theorem hasDensity_zero_of_relative_radix_bound {S T : Set ℕ} {q : ℕ} (hq : 1 < q)
+    {C B m : ℝ} (hC : 0 ≤ C) (hB : 0 ≤ B) (hBm : B < m)
+    (hT : ∀ k : ℕ, m ^ k ≤ ((T ∩ Set.Iio (q ^ k)).ncard : ℝ))
+    (hS : ∀ k : ℕ, (((S ∩ T) ∩ Set.Iio (q ^ k)).ncard : ℝ) ≤ C * B ^ k) :
+    S.HasDensity 0 T := by
+  have hm := hB.trans_lt hBm
   have hlog : Tendsto (Nat.log q) atTop atTop :=
     tendsto_atTop_atTop.mpr fun k => ⟨q ^ k, fun _ h => Nat.le_log_of_pow_le hq h⟩
-  have hgeom := (tendsto_pow_atTop_nhds_zero_of_lt_one hρ0 hρ1).comp hlog
-  have hlim : Tendsto (fun N : ℕ => C * q * ρ * ρ ^ Nat.log q N) atTop (𝓝 0) := by
-    simpa using hgeom.const_mul (C * q * ρ)
+  have hgeom := (tendsto_pow_atTop_nhds_zero_of_lt_one (div_nonneg hB hm.le)
+    ((div_lt_one hm).mpr hBm)).comp hlog
+  have hlim : Tendsto (fun N : ℕ => (C * B) * (B / m) ^ Nat.log q N) atTop (𝓝 0) := by
+    simpa using hgeom.const_mul (C * B)
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
     (.of_forall fun _ => by positivity)
   filter_upwards [eventually_gt_atTop 0] with N hN
   set k := Nat.log q N
   have hlo : q ^ k ≤ N := Nat.pow_log_le_self q hN.ne'
   have hhi : N < q ^ (k + 1) := Nat.lt_pow_succ_log_self hq N
-  have hsub : (S ∩ Set.Iio N).ncard ≤ (S ∩ Set.Iio (q ^ (k + 1))).ncard :=
-    Set.ncard_le_ncard (Set.inter_subset_inter_right S (Set.Iio_subset_Iio hhi.le))
-  have hcount : ((S ∩ Set.Iio N).ncard : ℝ) ≤ C * ((q : ℝ) * ρ) ^ (k + 1) :=
+  have hsub := Set.ncard_le_ncard (Set.inter_subset_inter_right (S ∩ T) (Set.Iio_subset_Iio hhi.le))
+  have hcount : (((S ∩ T) ∩ Set.Iio N).ncard : ℝ) ≤ C * B ^ (k + 1) :=
     le_trans (by exact_mod_cast hsub) (hS _)
-  simp only [Set.partialDensity, Set.inter_univ, Set.univ_inter, Nat.ncard_Iio]
-  have hqk : (0 : ℝ) < (q : ℝ) ^ k := by positivity
-  calc ((S ∩ Set.Iio N).ncard : ℝ) / N ≤ C * ((q : ℝ) * ρ) ^ (k + 1) / (q : ℝ) ^ k :=
-        div_le_div₀ (by positivity) hcount hqk (by exact_mod_cast hlo)
-    _ = C * q * ρ * ρ ^ k := by
-        rw [mul_pow, pow_succ, pow_succ]
-        field_simp
+  have hden : m ^ k ≤ ((T ∩ Set.Iio N).ncard : ℝ) := (hT k).trans (by
+    exact_mod_cast Set.ncard_le_ncard (Set.inter_subset_inter_right T (Set.Iio_subset_Iio hlo)))
+  calc S.partialDensity T N ≤ C * B ^ (k + 1) / m ^ k :=
+        div_le_div₀ (by positivity) hcount (pow_pos hm _) hden
+    _ = (C * B) * (B / m) ^ k := by rw [div_pow, pow_succ]; ring
+
+/-- A geometric bound at the radix powers gives density zero at every cutoff. -/
+theorem hasDensity_zero_of_radix_bound {S : Set ℕ} {q : ℕ} (hq : 1 < q) {C ρ : ℝ}
+    (hC : 0 ≤ C) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
+    (hS : ∀ k : ℕ, ((S ∩ Set.Iio (q ^ k)).ncard : ℝ) ≤ C * ((q : ℝ) * ρ) ^ k) :
+    S.HasDensity 0 := by
+  have hqR : (0 : ℝ) < q := by exact_mod_cast (by omega : 0 < q)
+  apply hasDensity_zero_of_relative_radix_bound hq (m := q) hC (mul_nonneg hqR.le hρ0)
+    (by simpa using mul_lt_mul_of_pos_left hρ1 hqR) (fun k => by simp)
+  simpa using hS
 
 private theorem hasDensity_one_of_compl_hasDensity_zero {S : Set ℕ} (h : Sᶜ.HasDensity 0) :
     S.HasDensity 1 := by
