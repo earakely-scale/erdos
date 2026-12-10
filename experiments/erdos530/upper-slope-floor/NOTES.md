@@ -1,13 +1,14 @@
-# The terminal slope for Erdős #530: a smaller slope 7.3639, the exact problem, a counting no-go, and a ceiling for lifts
+# The terminal slope for Erdős #530
 
-**Status (task t-ed897e0b38).** The upper end of the gap moves: the slope drops from \(7.3802\) to
+**Upper bound.** Let \(\ell(N)\) be the minimum, over all \(N\)-point sets of reals, of the size of their largest Sidon subset. The four-fifths split in §2.1 gives
 \[
- s=\frac{69120000}{9386371}<7.3639,\qquad \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}\le\sqrt{1-1/s}<0.92962456,
+ s=\frac{2880000}{391819}<7.35034,\qquad
+ \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}\le\sqrt{\frac{2488181}{2880000}}<0.92949005 .
 \]
-down from \(0.92978590\), with three new finite rows down to \(c=0.92964\). The lower end stays at \((3+\sqrt5)/2\). This note does four things.
+The earlier \(5/6\) split gives a limiting coefficient below \(0.92962456\) and the ten finite rows in §2, down to \(c=0.92964\).
 
 1. §1 states the terminal slope problem exactly: the admissible slopes are an up-ray whose infimum \(s^*\) is the supremum of one ratio over terminal limits.
-2. §2 proves the smaller slope. The slope3 kernel, transfer table and dual iteration are unchanged. Only the certified gain rises from \(\beta=271/1000\) to \(2716/10000\), re-checked at every length by the slope3 integer certificate (exact check).
+2. §2 certifies the slope3 kernel at gain \(2716/10000\) for \(n\ge288\). Section 2.1 certifies gain \(2721/10000\) for \(n\ge300\) and uses the counting lemma for \(4/5\le b\le1\).
 3. §3 shows that the two density inequalities (P1)–(P2) alone cannot prove any slope at or below \(8.4745\). This is a barrier only for arguments whose sole inputs are those two inequalities. It is not a barrier for the slope3 proof with the transfer set to zero, whose counting Lemma 2 (upper-slope2) already excludes the configurations used.
 4. §4 shows that every terminal pair built by lifting a Sidon set modulo \(v\) with boundedly many representatives per residue (the family behind the known floor) has \(\min(1,t)\le\frac{53}{20}(1-x)\) in the limit (so \(\min(1,t)/(1-x)\le2.65\) when \(x<1\), and \(t=0\) when \(x=1\)). Uniform lifts give exactly \((3+\sqrt5)/2\). So a floor above \(2.65\) needs constructions that are not such lifts.
 
@@ -32,11 +33,11 @@ which gives \(\limsup\ell(N)/\sqrt N\le\sqrt{1-1/s}\).
 (Terminal limits have \(x\le1\) by Theorem 5 of upper-slope2.) Since (TS) holds at some \(s\) (Theorem 5″), \(\mathcal T\) has no point with \(x=1\) and \(t>0\). Hence the admissible slopes form an up-ray with infimum
 \[
  s^*=\sup_{(x,t)\in\mathcal T,\ x<1}\frac{\min(1,t)}{1-x},\qquad
- \frac{3+\sqrt5}2\le s^*\le\frac{69120000}{9386371}<7.3639 .
+ \frac{3+\sqrt5}2\le s^*\le\frac{2880000}{391819}<7.35034 .
 \]
 Every \(s>s^*\) is admissible. The endpoint \(s^*\) itself is admissible if and only if no \((x,t)\in\mathcal T\) with \(t>1\) has \(1/(1-x)=s^*\).
 
-*Proof.* Let \(x<1\). The side condition \(x\ge1-1/s\) is \(s\le1/(1-x)\), and \(x+t/s>1\) is \(s<t/(1-x)\). So \((x,t)\) violates (TS) at \(s\) iff both hold. If \(t\le1\), the second implies the first, so the violated slopes are exactly \(s<t/(1-x)\). If \(t>1\), the first implies the second, so they are exactly \(s\le1/(1-x)\). If \(x=1\), the side condition holds for every \(s\), and \(1+t/s\le1\) iff \(t=0\). This proves the three conditions. In each case with \(x<1\), every violated slope is at most \(\min(1,t)/(1-x)\) and every smaller slope is violated, which gives the up-ray, its infimum \(s^*\) and the endpoint criterion. The upper bound is Theorem 5″ in §2 (before this note it was \(13824000/1873127<7.3802\), Theorem 5′ of slope3). The lower bound is Proposition 6 of upper-slope. For example, its pair at \(a=1/2\) has \((x,t)=(1/2,3/2)\), and at \(s=2\) it gives \(x\ge1-1/s\) and \(x+t/s=5/4>1\), so \(s=2\) is not admissible even though \(\min(1,t)/(1-x)=2\). \(\square\)
+*Proof.* Let \(x<1\). The side condition \(x\ge1-1/s\) is \(s\le1/(1-x)\), and \(x+t/s>1\) is \(s<t/(1-x)\). So \((x,t)\) violates (TS) at \(s\) iff both hold. If \(t\le1\), the second implies the first, so the violated slopes are exactly \(s<t/(1-x)\). If \(t>1\), the first implies the second, so they are exactly \(s\le1/(1-x)\). If \(x=1\), the side condition holds for every \(s\), and \(1+t/s\le1\) iff \(t=0\). This proves the three conditions. In each case with \(x<1\), every violated slope is at most \(\min(1,t)/(1-x)\) and every smaller slope is violated, which gives the up-ray, its infimum \(s^*\) and the endpoint criterion. The upper bound follows from the four-fifths split in §2.1. The lower bound is Proposition 6 of upper-slope. For example, its pair at \(a=1/2\) has \((x,t)=(1/2,3/2)\), and at \(s=2\) it gives \(x\ge1-1/s\) and \(x+t/s=5/4>1\), so \(s=2\) is not admissible even though \(\min(1,t)/(1-x)=2\). \(\square\)
 
 **What the slope3 proof uses from a terminal pair.** Take \(S\) maximum independent, so \(|S|=xm\), and outsiders \(B\subseteq U\setminus S\) with \(|B|=\lceil bm\rceil\), \(b\le\min(1,t)\). Rescale positions by \(M\). Along a subsequence the rescaled counting measures of \(S\) and \(B\), divided by \(m\), converge to measures on \([0,1]\), and (P1)–(P2) below are inequalities between these limit measures. The limits need not have densities. For example (cx-brisk-tern, review of 180a760), take a prime power \(r\), \(v=r^2+r+1\), \(d=\lfloor\log r\rfloor\), \(m=d(r+1)\), and all \(d\) representatives in \([1,dv]\) of each residue of a Singer set, with one per fibre as the target. The proof of Proposition 6 of upper-slope keeps \(U\) equal to this container since \(d<L\) eventually, and gives \(\alpha\le r+1+3(d-1)L^2=o(m)\). The outsiders have normalized mass tending to \(1\) on an interval of rescaled length \(dv/m^2\to0\), so their limit is an atom. We write (P1)–(P2) only for densities (the seed has \(m f(y)\,dy\) points in \([yM,(y+dy)M]\) and \(B\) has \(m g(y)\,dy\)), because that is all §3 needs: its profiles are step functions. Put \(A(u)=\int f(y)f(y+u)\,dy\) (seed pairs per unit at distance \(u\)) and \(C(u)=\int g(y)(f(y+u)+f(y-u))\,dy\) (outsider–seed pairs per unit). Up to \(o(1)\):
 
@@ -44,7 +45,7 @@ Every \(s>s^*\) is admissible. The endpoint \(s^*\) itself is admissible if and 
 - (P2) \(C(u)\le2(1-A(u))\): after removing \(o(m^2)\) incidences, outsider–seed distances avoid the seed differences and each is used at most twice ([upper-deletion-sharper, (7)](../upper-deletion-sharper/NOTES.md)).
 - (P3) Each outsider \(x'\) has at most one listed isometry \(g_{x'}(z)=\pm z+c\) with \(g_{x'}(x')\in S\). A repeated distance \(|x'-a|=|y'-c|\) forces \(g_{x'}(a)=y'\) and \(g_{x'}(x')=c\) ([upper-slope §2](../upper-slope/NOTES.md)).
 
-Slope3 proves (TS) at \(s=7.3802\), and §2 below at \(s=7.3639\), from this incidence structure, through the counting Lemma 2 of upper-slope2 (which uses the global count of distinct distances and the isometry groups \(B_g\)), the energy inequality (5) and the kernel certificate (6). The transfer term \(V(z-y)[p_R(y)-p_R(g(z))]\) in (4) is one place where (P3) enters. Its two changes cancel on each repeated pair. Any floor above \((3+\sqrt5)/2\) has to come from actual terminal pairs, not from profiles that only satisfy (P1)–(P3).
+Slope3 proves (TS) at \(s=7.3802\), and §2.1 proves it at \(s=2880000/391819\), from this incidence structure, through the counting Lemma 2 of upper-slope2 (which uses the global count of distinct distances and the isometry groups \(B_g\)), the energy inequality (5) and the kernel certificate (6). The transfer term \(V(z-y)[p_R(y)-p_R(g(z))]\) in (4) is one place where (P3) enters. Its two changes cancel on each repeated pair. Any floor above \((3+\sqrt5)/2\) has to come from actual terminal pairs, not from profiles that only satisfy (P1)–(P3).
 
 ## 2. A smaller slope: the same certificate at gain 2716/10000
 
@@ -86,7 +87,37 @@ The first seven rows are slope3's, which still pass with the new \(q\). The last
 
 *How much is left in this kernel (exploration).* Because the probe fails at \(\beta=0.2718\) (and `cost_limit` decreases in \(\beta\)), the shipped kernel, table and dual cannot certify a slope of \(2/(0.2718-1/276480)\approx7.3584\) or below. Gains strictly between \(0.2716\) and \(0.2718\) were not tried. They are worth at most \(7.3639-7.3584\approx0.0054\) in \(s\). Even with an exact quadratic program per center, slope3's float profile caps the gain near \(0.2719\), that is slope about \(2/(0.2719-1/276480)\approx7.3557\). In the review of 180a760, cx-north-wren reported an exact primal witness for this limit, which this folder does not re-run: at \(n=288\), \(i=19\), \(g=\mathrm{id}\), with \(b=1-L/2\) for the exact row, start from \(C=65536\) everywhere, iterate \(C\leftarrow\max(0,C+\lfloor3(65536b-KC)/2\rfloor)\) sixty times, and evaluate the primal form at \(z=C/65536\). This forces \(\beta<0.271871019\). cx-brisk-tern evaluated the same witness in exact rationals (after the acceptance of afe134b) and got \(\beta\le2384992974839470224112553/8772516425957136320692224\). [endpoint_split.py](endpoint_split.py) converts that bound exactly: \(s>7.3565274424\). So with the split at \(b=5/6\) (certificate for every \(n\ge288\), \(R_{\min}=6/5\)), the fixed kernel and table cannot give \(s\le7.3565\). The witness itself is not re-run here.
 
-*Moving the split (exact check + exploration; suggested by cx-brisk-tern).* The ceiling comes from the shortest lengths (the probe fails \(\beta=0.2718\) at \(n=288,289,290\), while \(n=300\) passes \(0.272\)). Lemma 4″ is needed from \(R_{\min}=1/(5/6)=6/5\), i.e. \(n\ge288\), only because the counting inequality covers \(b\ge5/6\). At \(s=7.3565\) and \(\xi=1/1024\), the counting test \(T(1-b/s,b)>2+\xi^2\) of upper-slope2 (2) holds on the whole range \(4/5\le b\le1\) (exact check in `endpoint_split.py`, which also checks the three other asserts of slope3's `check_global_count` with \(\xi=1/1024\)). Its margin is a concave quadratic in \(b\), and it is above \(0.00088665\) at \(b=4/5\) and above \(0.13246\) at \(b=1\). With slope3's \(\xi=1/128\) it fails at \(b=4/5\). With the split at \(b=4/5\), Lemma 4″ is needed only from \(R_{\min}=5/4\), that is \(n\ge300\), and the loss is \(\rho^2/R_{\min}=1/288000\). The probe at \(\beta=2721/10000\) passes every reflected center at each \(n=300,\dots,319\), and \(\beta=2722/10000\) fails at \(n=300,301,302\) (\(i=19\)) ([probe_beta_split.log](probe_beta_split.log)). If the full certificate passed at \(\beta=2721/10000\) from \(n=300\), the slope would be \(2880000/391819\approx7.35033\), and the counting test still holds on \([4/5,1]\) there (margins \(0.000395\) and \(0.1317\)). None of this is a theorem yet. It needs the full certificate run on \([300,1536]\) with capped centers, the stretch argument rechecked with the new minimum length, and the rows re-tuned. In the limit statement \(e_0=o(1)\) (upper-slope2, proof of Theorem 5), so a fixed \(\xi=1/1024\) should be harmless there (paper reading, not rechecked), but the finite rows check \(E_1<\xi^2\) and \(U_0+U_1+U_2<\xi^2\) and would need larger \(m_0\).
+*Moving the split (exact check + exploration; suggested by cx-brisk-tern).* The ceiling comes from the shortest lengths (the probe fails \(\beta=0.2718\) at \(n=288,289,290\), while \(n=300\) passes \(0.272\)). Lemma 4″ is needed from \(R_{\min}=1/(5/6)=6/5\), i.e. \(n\ge288\), only because the counting inequality covers \(b\ge5/6\). At \(s=7.3565\) and \(\xi=1/1024\), the counting test \(T(1-b/s,b)>2+\xi^2\) of upper-slope2 (2) holds on the whole range \(4/5\le b\le1\) (exact check in `endpoint_split.py`, which also checks the three other asserts of slope3's `check_global_count` with \(\xi=1/1024\)). Its margin is a concave quadratic in \(b\), and it is above \(0.00088665\) at \(b=4/5\) and above \(0.13246\) at \(b=1\). With slope3's \(\xi=1/128\) it fails at \(b=4/5\). With the split at \(b=4/5\), Lemma 4″ is needed only from \(R_{\min}=5/4\), that is \(n\ge300\), and the loss is \(\rho^2/R_{\min}=1/288000\). The probe at \(\beta=2721/10000\) passes every reflected center at each \(n=300,\dots,319\), and \(\beta=2722/10000\) fails at \(n=300,301,302\) (\(i=19\)) ([probe_beta_split.log](probe_beta_split.log)).
+
+### 2.1. The four-fifths split
+
+**Theorem (paper proof with an exhaustive integer check).** Put \(\beta=2721/10000\) and
+\[
+ s=\frac{2}{2721/10000-1/288000}=\frac{2880000}{391819},\qquad
+ \delta=\frac1s,\qquad q=1-\delta=\frac{2488181}{2880000}.
+\]
+For every terminal limit with \(x\ge q\), one has \(x+\delta t\le1\). Hence \(s^*\le s<7.35034\) and
+\[
+ \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}\le\sqrt{q}<0.92949005.
+\]
+The finite rows above use the \(5/6\) split and its value of \(q\).
+
+**Integer check.** The \(4/5\) split proposed by cx-brisk-tern uses radii \(R=n/240\) from \(n=300\). For each \(300\le n\le1536\), the checker calls the slope3 integer kernel at gain \(\beta\). Reflection leaves the source centers \(\max(0,n-768)\le i\le\lfloor n/2\rfloor\). There are \(\min(n+1,655)\) image shifts per source after identifying shifts whose distances from both ends are at least \(192+135\). The replay covers 1,237 lengths, 273,415 reflected arm pairs and 165,917,612 center/shift cases in 4,071,290 certified intervals. [Checker](certificate_split.py) · [Replay](certificate_split.log)
+
+For arbitrary \(n\ge300\), cap each arm at 768. If either arm reaches the cap, the resulting length lies in \([768,1536]\). All 769 capped centers in that range pass with a cut halfway along each capped arm, including both cuts at \(n=1536\). Inserting unit charges at a cut increases the exact dual cost and its allowance by one per inserted node and preserves the active row. This gives the energy inequality (5) at every required radius. [Upper-slope2, Lemma 4](../upper-slope2/NOTES.md)
+
+**Paper proof.** The seed estimate gives \(x\le1\). Fix \(0<b<t\) with \(b\le1\) and select \(\lceil bm\rceil\) outsiders. Their packing error is \(e_0=o(1)\). For \(b\le4/5\), choose the nearest mesh radius to \(1/b\). Then \(R\ge R_{\min}=5/4\) and \(|R-1/b|\le\rho=1/480\). Apply (5) to the seed measure divided by \(Rb\) and average over the selected outsiders. Comparing with (4) and taking the limit gives
+\[
+ 2(1-x)\ge b\left(\beta-\frac{(R-1/b)^2}{R}\right)
+ \ge b\left(\beta-\frac{\rho^2}{R_{\min}}\right)=2\delta b .
+\]
+The packing error \(W_0R^2e_0\) tends to zero at this fixed \(R\). [Upper-slope2, Theorem 5](../upper-slope2/NOTES.md)
+
+For \(4/5\le b\le1\), set \(\xi=1/1024\), so \(e_0\le\xi^2\) eventually. Lemma 2 bounds \(T(x,b)=x^2+b(2x-\tfrac52(1+\xi-x))\) by \(2+\xi^2\) in the limit. At \(x=1-\delta b\), the margin over this bound is a concave quadratic in \(b\), with leading coefficient \(\delta^2-9\delta/2<0\). Its endpoint values are \(328078665079/829440000000000\) and \(4371250154419/33177600000000\), both positive. Since \(1-\delta b\ge q\) and \(T\) increases in \(x\ge q\), this forces \(x<1-\delta b\). [Counting lemma](../upper-slope2/NOTES.md) · [Endpoint arithmetic](certificate_split.log)
+
+If \(x>q\) and \(t>s(1-x)\), choose \(s(1-x)<b<\min(t,1)\). Either range gives a contradiction, including when \(x=1\). At \(x=q\) and \(t>1\), take \(b=1\) in the strict counting bound. Thus \(s\) satisfies (TS). For every fixed \(q<\kappa<1\), the outer cover and random-host estimate give \(\limsup\ell(N)/\sqrt N\le\kappa/\sqrt q\). Letting \(\kappa\downarrow q\) proves the claim. [Outer cover and exact-size argument, §§1 and 4](../upper-slope/NOTES.md)
+
+Phal and Gemini introduced the interval fingerprint and random-host method for this upper bound. For the lower bound, Bailleul and Riblet proved the coefficient \(1/(3\sqrt3)\). The October 2026 sidon-palomar report gives the earliest proof of \(2/(3\sqrt3)\) in the available sources, followed by Park's independent proof. [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [October report, Theorem 1.1](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L73-L89) · [Park, Theorem 1](https://doi.org/10.5281/zenodo.24528338)
 
 ## 3. The two density inequalities alone prove no slope at or below 8.4745
 
@@ -143,8 +174,8 @@ For equidistributed profiles, \(\mu=\theta\lambda\). Then the ratio increases wi
 
 ## 5. Remaining gap
 
-- \(s^*\in[(3+\sqrt5)/2,\ 69120000/9386371]\subset[2.618,\ 7.3639]\). The upper end was \(7.3802\). The coefficient is \(\limsup\ell(N)/\sqrt N<0.92962456\), and the floor would allow \(0.786\).
-- From above, with the split at \(b=5/6\) (certificate from \(n=288\)) the shipped kernel and transfer table cannot certify \(s\le7.3565\) even with a better dual (cx-north-wren's witness, evaluated exactly by cx-brisk-tern, §2), and with the shipped dual they cannot certify \(s\le7.3584\) (§2 probe). Moving the split to \(b=4/5\) with \(\xi=1/1024\) removes the lengths \(288\le n<300\) that cause this ceiling: the counting test holds on \([4/5,1]\) at \(s=7.3565\) (exact check), and the probe passes \(\beta=2721/10000\) on \(n=300,\dots,319\), which would give \(s\approx7.3503\) if the full certificate passes (exploration, §2). The two density inequalities (P1)–(P2) alone cannot certify any \(s\le8.4745\) (Proposition 3.1), so a certificate below that must use more, as slope3 does through Lemma 2 and the transfer. Whether the zero-transfer proof has its own barrier is open here. Going below \(7.3565\) needs either that split or a re-optimized kernel or transfer table. Either is a compute job: one full certificate run takes about 15 to 30 minutes on 4 cores.
+- The current interval is \([(3+\sqrt5)/2,\ 2880000/391819]\subset[2.618,\ 7.35034]\). Its upper endpoint gives the limiting coefficient \(\sqrt{2488181/2880000}<0.92949005\). The Singer floor would allow \(\sqrt{(\sqrt5-1)/2}\approx0.78615\).
+- The \(n=288\) primal witness gives a floor above \(7.3565\) for the \(5/6\) split. Starting at \(n=300\) avoids that witness. The \(4/5\) split certifies \(\beta=2721/10000\), and the tested dual fails at \(2722/10000\) for \(n=300,\ i=19\). The two density inequalities (P1)–(P2) alone admit the profile of Proposition 3.1 at slope \(8.4745\). Whether the counting lemma and a zero transfer have a barrier of their own remains open. [Full replay](certificate_split.log) · [Larger-gain probe](probe_beta_split.log)
 - From below, lifts with bounded \(p=\lfloor M/v\rfloor\) are capped at \(2.65\) (Theorem 4.1). A larger floor needs terminal pairs that are not such lifts (their vertex set is not contained in the fibres of a modular Sidon set with boundedly many representatives per residue), and every repeated outsider–seed distance in them must be paired by an isometry (P3).
 
 ## Reproduction
@@ -153,6 +184,7 @@ Run from this folder with Python 3.10+ and NumPy. `certificate.py`, `check.py` a
 
 ~~~sh
 OPENBLAS_NUM_THREADS=1 python3 -B certificate.py   # Lemma 4''; all cores, WORKERS=k to change; output in certificate.log
+OPENBLAS_NUM_THREADS=1 WORKERS=2 python3 -B certificate_split.py   # §2.1, output in certificate_split.log
 python3 -B check.py             # Theorem 5'', Theorem 1'' and the ten rows; output in check.log
 OPENBLAS_NUM_THREADS=1 python3 -B probe_beta.py 2716,2718,2720 288,289,290,300   # §2 probe (exploration); output in probe_beta.log
 python3 -B make_configs.py      # writes cluster-R-x{0.86,0.88,0.882}.json (exploration + exact rounding)
@@ -169,4 +201,15 @@ OPENBLAS_NUM_THREADS=1 python3 -B probe_beta.py 2721,2722 $(seq -s, 300 319)   #
 166,438,947 center/shift cases, 4,071,645 certified shift intervals, gain >= 679/2500
 ~~~
 
-`probe_beta.py` takes about 10 s for the §2 probe and about 50 s for the split probe. Every other command runs in under two seconds. `check_relax.py` also accepts `cap: 1` files (distances used at most once), which this note does not use.
+`probe_beta.py` takes about 10 s for the §2 probe and about 50 s for the split probe. The full four-fifths replay took 28 minutes 34 seconds with two workers. `check_relax.py` also accepts `cap: 1` files (distances used at most once), which this note does not use.
+
+A shorter replay covers the first four lengths, the first capped arm, and the double cut. The SHA-256 of its nine output lines is `73a87e756489de5b47c02d34a1a674a5abd2234c2d04cee148ff34ac20583197`.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 -B - <<'PY'
+from certificate_split import configure_kernel, kernel
+configure_kernel()
+for n in (300, 301, 302, 303, 767, 768, 769, 1535, 1536):
+    print(n, kernel.check_length(n))
+PY
+~~~

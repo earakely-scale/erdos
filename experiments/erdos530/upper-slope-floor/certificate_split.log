@@ -1,0 +1,16 @@
+counting margins at b=4/5 and b=1: 328078665079/829440000000000, 4371250154419/33177600000000
+rounding loss 1/288000, slope 2880000/391819, q=2488181/2880000
+verified lengths 300..399
+verified lengths 300..499
+verified lengths 300..599
+verified lengths 300..699
+verified lengths 300..799
+verified lengths 300..899
+verified lengths 300..999
+verified lengths 300..1099
+verified lengths 300..1199
+verified lengths 300..1299
+verified lengths 300..1399
+verified lengths 300..1499
+1,237 lengths, 273,415 reflected arm pairs, 769 extensible centers
+165,917,612 center/shift cases, 4,071,290 certified shift intervals, gain >= 2721/10000
