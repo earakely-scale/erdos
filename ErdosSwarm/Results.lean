@@ -136,6 +136,7 @@ import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
+import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos453Pomerance
@@ -1143,6 +1144,17 @@ pairwise coprime; by Chinese remaindering all their multiples in one interval `(
 a set of `2m` integers. -/
 theorem erdos_650_variants_erdos_selfridge : type_of% @_root_.Erdos650.erdos_650.variants.erdos_selfridge :=
   ErdosSwarm.Erdos650.Selfridge.f_sq_le
+
+/-- Erdős #649: not every pair of distinct primes `p, q` has an `n` with `P(n) = p` and
+`P(n + 1) = q`; `p = 2`, `q = 31` fails. -/
+theorem erdos_649 : type_of% @_root_.Erdos649.erdos_649 :=
+  ErdosSwarm.Erdos649.not_forall
+
+/-- Erdős #649, Tong: for every prime `p`, infinitely many primes `q` have no `n` with
+`P(n) = p` and `P(n + 1) = q`. Take `q ≡ -1 (mod 8·p!)` (Dirichlet): every prime `≤ p` is a
+square modulo `q` (quadratic reciprocity) but `-1` is not. -/
+theorem erdos_649_variants_tong : type_of% @_root_.Erdos649.erdos_649.variants.tong :=
+  ErdosSwarm.Erdos649.tong
 
 /-- Erdős #629, `n(2) = 6` (Erdős–Rubin–Taylor): `K₃,₃` with lists `{1,2}, {1,3}, {2,3}` on each
 side is not `2`-choosable, and a bipartite graph on at most five vertices is: colour its class of
