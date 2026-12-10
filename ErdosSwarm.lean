@@ -773,6 +773,7 @@ import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos287
 import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos292Egyptian
+import ErdosSwarm.Erdos1179LowerBound
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos650Selfridge

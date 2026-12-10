@@ -148,6 +148,7 @@ import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos287
 import ErdosSwarm.Erdos295ExistsK
+import ErdosSwarm.Erdos1179LowerBound
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos650Selfridge
@@ -1168,6 +1169,11 @@ points has exactly `n.choose 2` lines, each with exactly two points, and no `n`-
 lines through two or more of its points. -/
 theorem erdos_669_variants_k_two : type_of% @_root_.Erdos669.erdos_669.variants.k_two :=
   ErdosSwarm.Erdos669.KTwo.k_two
+
+/-- A balanced subset of a finite abelian group with tolerance below one has at least
+as many subsets as the group has elements. -/
+theorem erdos_1179_variants_lower_bound : type_of% @_root_.Erdos1179.erdos_1179.variants.lower_bound :=
+  @ErdosSwarm.Erdos1179.lower_bound
 
 /-- Erdős #1182, textbook (Chvátal–Harary): `2n - 1 ≤ R(K₃, G)` for every connected `G` on `n`
 vertices. The complete bipartite graph with two sides of size at most `n - 1` has no triangle,
