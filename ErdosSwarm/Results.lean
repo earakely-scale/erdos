@@ -56,6 +56,7 @@ import ErdosSwarm.Erdos1066Pollack
 import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
+import ErdosSwarm.Erdos508Four
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos767Czipszer
 import ErdosSwarm.Erdos767Posa
@@ -521,6 +522,11 @@ theorem erdos_1100_variants_eq_omega : type_of% @_root_.Erdos1100.erdos_1100.var
 with squares of side `7/10`, row `j` shifted by `2.45·j` squares, colour = column mod 7). -/
 theorem erdos_508_hadwiger_nelson_at_most_seven : type_of% @_root_.Erdos508.HadwigerNelsonAtMostSeven :=
   ErdosSwarm.Erdos508.hadwigerNelson_le_seven
+
+/-- Erdős #508, the Moser spindle: `4 ≤ χ(ℝ²)`. Seven points with eleven unit-distance pairs admit
+no proper 3-colouring (checked over all `3^7` maps). -/
+theorem erdos_508_hadwiger_nelson_at_least_4 : type_of% @_root_.Erdos508.HadwigerNelsonAtLeast4 :=
+  ErdosSwarm.Erdos508.hadwigerNelson_ge_four
 
 /-- Erdős #704, the trivial cube colouring: the unit distance graph on `ℝⁿ` is
 `(2 + √n)ⁿ`-colourable, so `χ(G_n)` is finite for every `n`. -/
