@@ -851,6 +851,7 @@ import ErdosSwarm.Erdos934Kneser
 import ErdosSwarm.Erdos934EdgeGrowth
 import ErdosSwarm.Erdos934SmallDegree
 import ErdosSwarm.Erdos934Monotone
+import ErdosSwarm.Erdos934CompleteBipartite
 import ErdosSwarm.Erdos934HThreeThree
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos318Univ
