@@ -832,6 +832,7 @@ import ErdosSwarm.Erdos712Limit
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos934Kneser
 import ErdosSwarm.Erdos934EdgeGrowth
+import ErdosSwarm.Erdos934SmallDegree
 import ErdosSwarm.Erdos934HThreeThree
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos318Univ
