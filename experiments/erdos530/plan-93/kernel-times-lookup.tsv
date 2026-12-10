@@ -1,0 +1,6 @@
+file	generator	thrms	type_checking	wall_and_peak_RSS	note
+literal_rows	sample.py	158	8.9s	39.90 s 2554908 KB	cost+check, rows precomputed in Python
+lean_rows	sample_lookup.py TABLE_CHECKS=0 ROW_EQ=0	159	8.99s	56.93 s 2585432 KB	cost+check on assemble(...), plus krow_ok
+tables_only	TABLE_CHECKS=40 ROW_EQ=1, cost/check/row theorems removed	41	6.27s	59.66 s 2555324 KB	krow_ok + 40 table-row checks
+tables_rows	TABLE_CHECKS=40 ROW_EQ=1, cost/check theorems removed	120	7.62s	53.32 s 2595240 KB	+79 row_eq vs Python oracle row
+all	TABLE_CHECKS=40 ROW_EQ=1	278	14.8s	66.52 s 2836224 KB	tables + row_eq + cost + check, all rc=0

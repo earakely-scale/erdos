@@ -1,0 +1,5 @@
+sample	n	center	cuts	records	theorems	type_checking_s	ms_per_evaluation	wall_s	peak_RSS_KiB
+A	288	0	-	3	6	0.0888	14.8	3.79	1894684
+D	768	0	384	47	94	1.53	16.3	9.04	2225100
+B	1000	500	-	14	28	0.683	24.4	5.01	2165884
+C	1536	768	1152,384	14	28	0.835	29.8	5.13	2298960
