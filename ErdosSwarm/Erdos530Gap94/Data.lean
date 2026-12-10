@@ -210,6 +210,13 @@ def ScaledLower : Prop :=
       let v := R * b
       2 * v * (R / m M) * S.card - v ^ 2 * (R - beta) ≤ totalScore M R S B g
 
+def PackedUpper : Prop :=
+  ∀ {M : ℕ}, LargeHost M → ∀ {C : Finset ℕ}, C ⊆ host M → (C.card : ℝ) ≤ 4 * m M →
+    ∀ P ∈ leaves C (lastLevel M), ∀ S ⊆ P.live, P.graph.IsIndepSet (S : Set ℕ) →
+    (S.card : ℝ) ≤ 2 * m M → ∀ B ⊆ P.live \ S, ∀ R ∈ Set.Icc 1 maxRadius,
+    (B.card : ℝ) ≤ 2 * m M / R →
+      ∃ g : ℕ → Bool × ℤ, totalScore M R S B g ≤ R + incidenceError (w M) R
+
 def LeafTail : Prop :=
   ∀ {M : ℕ}, LargeHost M → ∀ {U : Finset ℕ}, U ⊆ host M → ∀ G : SimpleGraph ℕ,
     let a : ℝ := (G.induce (U : Set ℕ)).indepNum

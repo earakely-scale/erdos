@@ -9,6 +9,7 @@ import ErdosSwarm.Erdos530Gap94.ScaledLower
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.Probability
 import ErdosSwarm.Erdos530Gap94.Transfer
+import ErdosSwarm.Erdos530Gap94.Width
 
 /-!
 # Finite 47/50 row for Erdős #530
@@ -18,8 +19,8 @@ Interfaces for the proof in `experiments/erdos530/upper-slope/NOTES.md`.
 The remaining proof obligations are assembled in the last theorem below.
 The library root exports the shared definitions, seed difference graph bound,
 terminal census, terminal independence bound, local representation bounds,
-outer cover assembly, large-event union bound, scaled lower bound, endpoint transfer and deletion
-probability lemmas.
+outer cover assembly, large-event union bound, endpoint transfer, scaled lower bound,
+finite width and deletion probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -137,63 +138,11 @@ theorem continuous_lower (_hg : RoundedLower) : ContinuousLower := by sorry
 
 /- ## Finite width and deletion -/
 
-def PackedUpper : Prop :=
-  ∀ {M : ℕ}, LargeHost M → ∀ {C : Finset ℕ}, C ⊆ host M → (C.card : ℝ) ≤ 4 * m M →
-    ∀ P ∈ leaves C (lastLevel M), ∀ S ⊆ P.live, P.graph.IsIndepSet (S : Set ℕ) →
-    (S.card : ℝ) ≤ 2 * m M → ∀ B ⊆ P.live \ S, ∀ R ∈ Set.Icc 1 maxRadius,
-    (B.card : ℝ) ≤ 2 * m M / R →
-      ∃ g : ℕ → Bool × ℤ, totalScore M R S B g ≤ R + incidenceError (w M) R
-
 /-- W2. Substitute the final census and H = w¹² into (1) and (5). -/
 theorem packed_upper (_hc : Census) (_hr : LocalReps) (_hp : MappedPacking)
     (_hb : TransferBudget) : PackedUpper := by sorry
 
-/-- W4. The closest multiple of 1/80 to 1/b, including b = 1 and ties. -/
-theorem nearest_radius {b : ℝ} (hb : 0 < b) (hb1 : b ≤ 1) :
-    ∃ n : ℕ, 320 ≤ n ∧ 4 ∣ n ∧ |(n : ℝ) / 320 - 1 / b| ≤ rho := by
-  let k := ⌊80 / b + 1 / 2⌋₊
-  have hu : (80 : ℝ) ≤ 80 / b := (le_div_iff₀ hb).mpr (by linarith)
-  have hlo : (k : ℝ) ≤ 80 / b + 1 / 2 := Nat.floor_le (by positivity)
-  have hhi : 80 / b + 1 / 2 < (k : ℝ) + 1 := Nat.lt_floor_add_one _
-  have hk : 80 ≤ k := Nat.le_floor (by push_cast; linarith)
-  refine ⟨4 * k, by omega, dvd_mul_right _ _, ?_⟩
-  rw [abs_le]
-  push_cast
-  unfold rho
-  rw [show 80 / b = 80 * (1 / b) by ring] at hlo hhi
-  constructor <;> linarith only [hlo, hhi]
-
-/-- W5. Equation (11) has enough slack at both endpoints of this radius interval. -/
-theorem error_row {M : ℕ} (hm : LargeHost M) {R : ℝ} (hR : R ∈ Set.Icc 1 maxRadius) :
-    incidenceError (w M) R < 2 * eta * (1 - rho) * R := by
-  let t : ℝ := 2 ^ 14
-  have ht : 0 < t := by norm_num [t]
-  have hw : t ≤ w M := (scale_facts hm).1
-  have hR₀ : 0 < R := lt_of_lt_of_le zero_lt_one hR.1
-  have peak : W 0 = 9410 / 93 := by norm_num [W, tent]
-  let A := 1536 / t ^ 4
-  let B := 8 * (1 / t ^ 14 + 3600 / t ^ 10 + 8 / t ^ 2)
-  let C := 7680 / t ^ 7 + 6656 / t ^ 10 + 2 / t ^ 16
-  have hABC : (9410 / 93 : ℝ) * (A + B + maxRadius * C) < 2 * eta * (1 - rho) := by
-    norm_num [A, B, C, t, maxRadius, delta, eta, rho]
-  have hA : A ≤ R * A := le_mul_of_one_le_left (by dsimp [A]; positivity) hR.1
-  have hC : R * C ≤ maxRadius * C := mul_le_mul_of_nonneg_right hR.2 (by dsimp [C]; positivity)
-  calc incidenceError (w M) R ≤ incidenceError t R := by
-         unfold incidenceError
-         rw [peak]
-         gcongr
-       _ = (9410 / 93) * (A + R * B + R * (R * C)) := by
-         dsimp [incidenceError, A, B, C]; rw [peak]; ring
-       _ ≤ (9410 / 93) * (R * A + R * B + R * (maxRadius * C)) :=
-         mul_le_mul_of_nonneg_left
-           (add_le_add (add_le_add hA le_rfl) (mul_le_mul_of_nonneg_left hC hR₀.le)) (by norm_num)
-       _ = (9410 / 93) * (A + B + maxRadius * C) * R := by ring
-       _ < _ := mul_lt_mul_of_pos_right hABC hR₀
-
-/-- W6. If the width fails, select ceil(bm) outsiders for
-b = (1 - α/m + η)/δ. The two bounds on the same weighted score contradict W5. -/
-theorem width_of_bounds (_hc : Census) (_ha : AlphaUpper) (_hu : PackedUpper)
-    (_hl : ScaledLower) (_he : type_of% @error_row) : FiniteWidth := by sorry
+-- W4–W6 (`nearest_radius`, `error_row`, `width_of_bounds`) are proved in Width.lean.
 
 -- T1 (`count_rate`) is proved in LargeEvent.lean.
 

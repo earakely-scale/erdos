@@ -498,6 +498,7 @@ import ErdosSwarm.Erdos530Gap96.Main96
 import ErdosSwarm.Erdos530Gap94.Data
 import ErdosSwarm.Erdos530Gap94.Census
 import ErdosSwarm.Erdos530Gap94.AlphaUpper
+import ErdosSwarm.Erdos530Gap94.Width
 import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.RadiusLoss
 import ErdosSwarm.Erdos530Gap94.ScaledLower
