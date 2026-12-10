@@ -37,4 +37,26 @@ theorem lower_bound : type_of% @_root_.Erdos1179.erdos_1179.variants.lower_bound
     exact ⟨S, hSA, hsum⟩
   simpa using Finset.card_le_card_of_surjOn _ hsurj
 
+/-- A random `k`-subset is never balanced when `2 ^ k < |G|`: every balanced `k`-subset `A`
+would satisfy `|G| ≤ 2 ^ |A| = 2 ^ k` by `lower_bound`, so the numerator of
+`successProbability` counts the empty set. -/
+theorem successProbability_eq_zero {ε : ℝ} (hε₀ : 0 < ε) (hε : ε < 1) {k : ℕ}
+    (hk : 2 ^ k < Fintype.card G) : successProbability G ε k = 0 := by
+  classical
+  unfold successProbability
+  rw [Finset.card_eq_zero.mpr, Nat.cast_zero, zero_div]
+  rw [Finset.filter_eq_empty_iff]
+  intro A hA hbal
+  have hcard : A.card = k := (Finset.mem_powersetCard.mp hA).2
+  have hle := lower_bound ε hε₀ hε A hbal
+  rw [hcard] at hle
+  omega
+
+/-- If a random `k`-subset is balanced with positive probability, then `|G| ≤ 2 ^ k`. -/
+theorem card_le_of_successProbability_pos {ε : ℝ} (hε₀ : 0 < ε) (hε : ε < 1) {k : ℕ}
+    (hpos : 0 < successProbability G ε k) : Fintype.card G ≤ 2 ^ k := by
+  by_contra h
+  rw [successProbability_eq_zero hε₀ hε (Nat.lt_of_not_le h)] at hpos
+  exact lt_irrefl 0 hpos
+
 end ErdosSwarm.Erdos1179
