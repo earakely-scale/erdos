@@ -42,6 +42,7 @@ import ErdosSwarm.Erdos1008Main
 import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1026Weighted
+import ErdosSwarm.Erdos1022
 import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos1113Sierpinski
 import ErdosSwarm.Erdos682Dickson
@@ -414,6 +415,16 @@ theorem erdos_1026 : type_of% @_root_.Erdos1026.erdos_1026 :=
 /-- Erdős #1026, Hanani's lower bound `c ≥ 1/√2`, a special case of `c = 1` being admissible. -/
 theorem erdos_1026_variants_lower_bound : type_of% @_root_.Erdos1026.erdos_1026.variants.lower_bound :=
   ErdosSwarm.Erdos1026Weighted.lower_bound
+
+/-- Erdős #1022: `c_t < 2` for every `t`. A 2-degenerate family with edges of size `≥ t + 1`
+(base `Fin (2t+1)`, a gadget of `t + 1` new vertices for each `(t+1)`-subset `T`, edges
+`T ∪ {g}` and the gadget) has no property B and `< 2·|X|` edges inside every nonempty `X`. -/
+theorem erdos_1022_variants_lt_two : type_of% @_root_.Erdos1022.erdos_1022.variants.lt_two :=
+  ErdosSwarm.Erdos1022.lt_two
+
+/-- Erdős #1022 (answer: no): no `c_t → ∞` works, since `c_t < 2` for every `t`. -/
+theorem erdos_1022 : type_of% @_root_.Erdos1022.erdos_1022 :=
+  ErdosSwarm.Erdos1022.erdos_1022
 
 /-- Erdős #1114, textbook (Rolle): if `f` has degree `N + 1` and vanishes at `a + d j` for
 `0 ≤ j ≤ N` (`d > 0`), then `f'` has exactly one zero in each `(a + d k, a + d (k + 1))` and no
