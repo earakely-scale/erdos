@@ -829,6 +829,7 @@ import ErdosSwarm.Erdos39GreedySequence
 import ErdosSwarm.Erdos712Limit
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos934Kneser
+import ErdosSwarm.Erdos934EdgeGrowth
 import ErdosSwarm.Erdos10Grechuk
 import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos318SingleEven
