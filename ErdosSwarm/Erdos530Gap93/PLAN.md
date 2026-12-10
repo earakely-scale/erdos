@@ -65,6 +65,8 @@ Together these give about 390,000 records at about 11 ms, **≈ 1.2 kernel-hours
 
 **slope3 is not worth carrying for 0.93.** Its \(b=166\) row is identical: same \(L_1, L, \eta, \gamma\). Its certificate runs every length (`STRIDE = 1`): 4,035,699 intervals and 166,438,947 cases, 7.8 times slope2. It only improves rows below 0.93.
 
+The G1a′ four-center sample now implements reductions 1–3 together. Lean replays 90 greedy intervals covering 2,254 edge shifts and checks every integer cost against a scalar oracle. The original bisection uses 123 intervals for these centers. On the matched 79-record workload, the combined decoder reduced mean kernel type-checking time by 19%. [Decoder, checked records and timings](../../experiments/erdos530/plan-93/COMBINED.md)
+
 ## Reused accepted Lean
 
 Reused verbatim from outside Gap94:
