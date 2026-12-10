@@ -54,6 +54,7 @@ import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos1066Pollack
 import ErdosSwarm.Erdos1074EHS
+import ErdosSwarm.Erdos821Pillai
 import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
@@ -517,6 +518,10 @@ theorem erdos_1074_variants_EHSNumbers_infinite : type_of% @_root_.Erdos1074.erd
 /-- Erdős #1074 (Erdős–Hardy–Subbarao): there are infinitely many Pillai primes. -/
 theorem erdos_1074_variants_PillaiPrimes_infinite : type_of% @_root_.Erdos1074.erdos_1074.variants.PillaiPrimes_infinite :=
   ErdosSwarm.Erdos1074.pillaiPrimes_infinite
+
+/-- Erdős #821 (Pillai): `limsup g(n) = ∞`, where `g n` counts the `m` with `φ m = n`. -/
+theorem erdos_821_variants_pillai : type_of% @_root_.Erdos821.erdos_821.variants.pillai :=
+  ErdosSwarm.Erdos821.pillai
 
 /-- Erdős #1063 (Erdős–Selfridge): for `n ≥ 2k ≥ 4` some `n - i` (`i < k`) does not divide
 `n.choose k`. -/

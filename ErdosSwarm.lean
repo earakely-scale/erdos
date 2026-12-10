@@ -814,6 +814,7 @@ import ErdosSwarm.Erdos944Separated
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos828
+import ErdosSwarm.Erdos821Pillai
 import ErdosSwarm.Erdos418Reduction
 import ErdosSwarm.Erdos418Noncototient
 import ErdosSwarm.Erdos413
