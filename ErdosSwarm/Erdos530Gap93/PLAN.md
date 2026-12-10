@@ -102,7 +102,7 @@ Every Gap94 module, and what carries over:
 
 ## Numerical rows already checked
 
-The plan's numerical statements are C0 `first_error`, G2′ `group_exclusion` and W0′ `width_row`. Each was evaluated in exact rationals and 60-digit decimals. All hold. C0 and G2′ are proved in the root-imported `Rows.lean`, against the definitions in the root-imported `RowParameters.lean` and `Data.lean`; their fixture is `experiments/erdos530/plan-93/CheckRows.lean`.
+The plan's numerical statements are C0 `first_error`, G2′ `group_exclusion` and W0′ `width_row`. Each was evaluated in exact rationals and 60-digit decimals. All hold. C0 and G2′ are proved in the root-imported `Rows.lean`, against the definitions in the root-imported `RowParameters.lean` and `Data.lean`; their fixture is `experiments/erdos530/plan-93/CheckRows.lean`. T2 `tilt_rate` (with T3 `leaf_tail` and H1 `exact_size_mass`) is proved in the root-imported `Probability.lean`. Its exponent \(5.6730\times10^{-8}\) exceeds the rate \(5.55\times10^{-8}\) by \(1.23\times10^{-9}\), and Gap78's cubic log enclosures lose under \(10^{-12}\). The fixture is `experiments/erdos530/plan-93/CheckProbability.lean`.
 
 | Row | Value | Bound |
 |---|---:|---:|
@@ -134,9 +134,10 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | G4′–G5′ | `continuous_lower` | G3′ statement | 3 |
 | W0′ | `width_row` | — | proved |
 | W | `width_of_bounds` (Lemma 7) | R1–R2, P4, G2, G2′, E1′, G4′–G5′, W0′ | 2 |
-| T1–T2 | `count_rate`, `tilt_rate` | — | 2 |
-| T3 | `leaf_tail` | T2 | 1 |
+| T1 | `count_rate` | — | 1 |
+| T2 | `tilt_rate` | — | proved |
+| T3 | `leaf_tail` | T2 | proved |
 | T4 | `large_event`. It takes `FinalRules` explicitly: counting the retained leaves uses final path containment, record bounds and replay. | C2, R1–R2, W, T3, T1 | 2 |
-| H1 | `exact_size_mass` | — | 1 |
+| H1 | `exact_size_mass` | — | proved |
 
-The total is about 42 turns. The briefs with no inputs can start at once: K1, P4, G2, E1′, G1a′, T1–T2 and H1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.
+The total is about 42 turns. The briefs with no inputs can start at once: K1, P4, G2, E1′, G1a′ and T1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.
