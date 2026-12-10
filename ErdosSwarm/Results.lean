@@ -162,6 +162,7 @@ import ErdosSwarm.Erdos1193SumRep
 import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos649
+import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos453Pomerance
@@ -1331,6 +1332,11 @@ theorem erdos_649 : type_of% @_root_.Erdos649.erdos_649 :=
 square modulo `q` (quadratic reciprocity) but `-1` is not. -/
 theorem erdos_649_variants_tong : type_of% @_root_.Erdos649.erdos_649.variants.tong :=
   ErdosSwarm.Erdos649.tong
+
+/-- Erdős #652, `variants.first` (trivial case `R(x₁) = 1`): the origin and `n - 1` distinct points
+of the unit circle form `n` points, one of which determines a single distance to the others. -/
+theorem erdos_652_variants_first : type_of% @_root_.Erdos652.erdos_652.variants.first :=
+  ErdosSwarm.Erdos652.first
 
 /-- Erdős #629, `n(2) = 6` (Erdős–Rubin–Taylor): `K₃,₃` with lists `{1,2}, {1,3}, {2,3}` on each
 side is not `2`-choosable, and a bipartite graph on at most five vertices is: colour its class of

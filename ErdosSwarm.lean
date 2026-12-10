@@ -73,6 +73,7 @@ import ErdosSwarm.Erdos1084Line
 import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos649
+import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos350
