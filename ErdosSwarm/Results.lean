@@ -23,6 +23,7 @@ import ErdosSwarm.Erdos955DivisorWindowBound
 import ErdosSwarm.Erdos955Untouchable
 import FormalConjectures.ErdosProblems.«418»
 import ErdosSwarm.Erdos418Noncototient
+import ErdosSwarm.Erdos413
 import ErdosSwarm.Erdos859
 import FormalConjectures.ErdosProblems.«692»
 import ErdosSwarm.Erdos692CambieThree
@@ -346,6 +347,12 @@ theorem erdos_418_variants_soln : type_of% @Erdos418.erdos_418.variants.soln :=
 /-- Erdős–Sierpiński: there are infinitely many noncototients (Browkin–Schinzel's family). -/
 theorem erdos_418 : type_of% @Erdos418.erdos_418 :=
   ErdosSwarm.Erdos418.infinite_noncototient
+
+/-- Erdős #413, `variants.bigOmega_largest_barrier_lt_100k` (Selfridge): `99840` is the largest
+`Ω`-barrier below `10 ^ 5`. `Ω m ≤ 16` below `2 ^ 17` leaves fifteen `m` to check, and 47 witnesses
+`m` with `m < n < m + Ω m` rule out every `n` in `(99840, 10 ^ 5)`. -/
+theorem erdos_413_variants_bigOmega_largest_barrier_lt_100k : type_of% @_root_.Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k :=
+  ErdosSwarm.Erdos413.bigOmega_largest_barrier_lt_100k
 
 /-- The untouchables witness positive lower density with empty aliquot preimage. -/
 theorem erdos_955_variants_empty_preimage : type_of% @Erdos955.erdos_955.variants.empty_preimage :=
