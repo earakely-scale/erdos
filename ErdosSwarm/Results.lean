@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
+import ErdosSwarm.Erdos645
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos1186VdW
 import ErdosSwarm.Erdos91
@@ -1124,6 +1125,12 @@ theorem erdos_674 : type_of% @_root_.Erdos674.erdos_674 :=
 `2^(A+n+1) a^(2a+1)` (`a = 2^n - 1`, `A = 2^(n+1)(2^n - n - 1)`, `n ≥ 2`) is unbounded. -/
 theorem erdos_674_variants_infinite : type_of% @_root_.Erdos674.erdos_674.variants.infinite :=
   ErdosSwarm.Erdos674.solutionSet_infinite
+
+/-- Erdős #645 (Brown–Landman): every 2-colouring of `ℕ` has a monochromatic `x, x + d, x + 2d`
+with `0 < x < d`. Finite check: 35 such progressions on 22 points of `{1, …, 46}` admit no
+good 2-colouring (split on five colours, `simp_all` propagates the rest). -/
+theorem erdos_645 : type_of% @_root_.Erdos645.erdos_645 :=
+  ErdosSwarm.Erdos645.exists_mono
 
 /-- Erdős #942, textbook: `h(n)`, the number of powerful integers in `[n², (n + 1)²)`, has
 `limsup h(n) = ∞`. Simultaneous Dirichlet approximation of `d / p^{3/2}` for `2k` primes `p` puts
