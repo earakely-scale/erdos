@@ -878,6 +878,7 @@ import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
 import ErdosSwarm.Erdos934HTwoEven
+import ErdosSwarm.Erdos934HTwoOdd
 import ErdosSwarm.Erdos934DegreeTwo
 import ErdosSwarm.Erdos934OddCycle
 import ErdosSwarm.Erdos934HTwoFive
