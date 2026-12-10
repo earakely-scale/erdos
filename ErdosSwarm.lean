@@ -54,6 +54,7 @@ import ErdosSwarm.Erdos667Ramsey
 import ErdosSwarm.Erdos667RamseyThreshold
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos1066Pollack
+import ErdosSwarm.Erdos1074EHS
 import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven

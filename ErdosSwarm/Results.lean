@@ -53,6 +53,7 @@ import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos1066Pollack
+import ErdosSwarm.Erdos1074EHS
 import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
@@ -507,6 +508,15 @@ theorem erdos_1070_variants_moser_spindle : type_of% @Erdos1070.erdos_1070.varia
 /-- Pollack's bound for separated planar configurations in Erdős #1066. -/
 theorem erdos_1066_variants_pollack : type_of% @_root_.Erdos1066.erdos_1066.variants.pollack :=
   ErdosSwarm.Erdos1066.pollack
+
+/-- Erdős #1074 (Erdős–Hardy–Subbarao): infinitely many `m ≥ 1` have a prime `p ∣ m! + 1` with
+`p ≢ 1 (mod m)`. Wilson's theorem with `k` odd, `2k + 1` composite and `p ∣ k! + 1`. -/
+theorem erdos_1074_variants_EHSNumbers_infinite : type_of% @_root_.Erdos1074.erdos_1074.variants.EHSNumbers_infinite :=
+  ErdosSwarm.Erdos1074.ehsNumbers_infinite
+
+/-- Erdős #1074 (Erdős–Hardy–Subbarao): there are infinitely many Pillai primes. -/
+theorem erdos_1074_variants_PillaiPrimes_infinite : type_of% @_root_.Erdos1074.erdos_1074.variants.PillaiPrimes_infinite :=
+  ErdosSwarm.Erdos1074.pillaiPrimes_infinite
 
 /-- Erdős #1063 (Erdős–Selfridge): for `n ≥ 2k ≥ 4` some `n - i` (`i < k`) does not divide
 `n.choose k`. -/
