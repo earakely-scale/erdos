@@ -51,6 +51,7 @@ import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos767Czipszer
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
+import ErdosSwarm.Erdos982
 import ErdosSwarm.Erdos1008Forest
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
@@ -662,6 +663,12 @@ approximable by reduced fractions `p/q` within `f(q)/q`, then `∑ φ(q) f(q)/q`
 (first Borel–Cantelli lemma on `[1, 2]`). -/
 theorem erdos_999_variants_easy_direction : type_of% @_root_.Erdos999.erdos_999.variants.easy_direction :=
   @ErdosSwarm.Erdos999.easy_direction
+
+/-- Erdős #982, concyclic case: distinct points on a common circle each have at least `⌊n/2⌋`
+distinct distances to the other points (two circles with distinct centres meet in at most two
+points). -/
+theorem erdos_982_variants_concyclic : type_of% @_root_.Erdos982.erdos_982.variants.concyclic :=
+  @ErdosSwarm.Erdos982.concyclic
 
 /-- Erdős #1008. A spanning forest witnesses the square-root bound with constant one. -/
 theorem erdos_1008_variants_lower_bound : type_of% @_root_.Erdos1008.erdos_1008.variants.lower_bound := by
