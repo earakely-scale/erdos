@@ -43,6 +43,7 @@ import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1022
+import ErdosSwarm.Erdos1022Lovasz
 import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos1113Sierpinski
 import ErdosSwarm.Erdos682Dickson
@@ -434,6 +435,12 @@ theorem erdos_1022_variants_lt_two : type_of% @_root_.Erdos1022.erdos_1022.varia
 /-- Erdős #1022 (answer: no): no `c_t → ∞` works, since `c_t < 2` for every `t`. -/
 theorem erdos_1022 : type_of% @_root_.Erdos1022.erdos_1022 :=
   ErdosSwarm.Erdos1022.erdos_1022
+
+/-- Erdős #1022, Lovász: `c_2 = 1`. The triangle rules out every `c > 1`. For `c = 1`, members of
+size `≥ 3` shrink one element at a time (a tight-set exchange) down to a forest, which is
+2-coloured leaf by leaf. -/
+theorem erdos_1022_variants_lovasz : type_of% @_root_.Erdos1022.erdos_1022.variants.lovasz :=
+  ErdosSwarm.Erdos1022Lovasz.lovasz
 
 /-- Erdős #1114, textbook (Rolle): if `f` has degree `N + 1` and vanishes at `a + d j` for
 `0 ≤ j ≤ N` (`d > 0`), then `f'` has exactly one zero in each `(a + d k, a + d (k + 1))` and no
