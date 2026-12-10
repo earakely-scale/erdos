@@ -197,6 +197,7 @@ import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
 import ErdosSwarm.Erdos120Finite
+import ErdosSwarm.Erdos400Upper
 
 /-!
 # Results
@@ -1530,5 +1531,9 @@ theorem erdos_961_variants_well_defined : type_of% @_root_.Erdos961.erdos_961.va
 /-- Erdős #683, Sylvester–Schur: the largest prime factor of `C(n,k)` exceeds `k` for `0 < k ≤ n/2`. -/
 theorem erdos_683_variant_sylvester_schur : type_of% @_root_.Erdos683.erdos_683.variant.sylvester_schur :=
   ErdosSwarm.Erdos961.erdos_683_variant
+
+/-- Erdős #400, `variants.upper_bound`: `g_k(n) ≪ log n`, from `g_k(n) ≤ k (⌊log₂ n⌋ + 1)`. -/
+theorem erdos_400_variants_upper_bound : type_of% @_root_.Erdos400.erdos_400.variants.upper_bound :=
+  ErdosSwarm.Erdos400.upper_bound
 
 end ErdosSwarm.Results
