@@ -37,6 +37,7 @@ import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos1008Folkman
 import ErdosSwarm.Erdos1008Main
 import ErdosSwarm.Erdos1026Upper
+import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
@@ -1253,5 +1254,10 @@ at most one prime factor above `√n`; the primes `≤ √n` and `s+1` large pri
 multiples in `A` (`s = π(√n)`) cover more than `2s+1` elements of `A`. -/
 theorem erdos_983_variants_upper_bound : type_of% @_root_.Erdos983.erdos_983.variants.upper_bound :=
   ErdosSwarm.Erdos983.upper_bound
+
+/-- Erdős #1010, Rademacher's theorem: a graph on `n` vertices with `⌊n²/4⌋ + 1` edges has at
+least `⌊n/2⌋` triangles. -/
+theorem erdos_1010_variants_rademacher : type_of% @_root_.Erdos1010.erdos_1010.variants.rademacher :=
+  ErdosSwarm.Erdos1010.rademacher_fin
 
 end ErdosSwarm.Results
