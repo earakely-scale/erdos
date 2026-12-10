@@ -99,6 +99,7 @@ import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos707MianChowla
 import ErdosSwarm.Erdos707Hall
+import ErdosSwarm.Erdos392
 import ErdosSwarm.Erdos712Limit
 import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
@@ -698,6 +699,12 @@ edges would be a triangle plus a vertex joined to two of its corners, a 4-cycle 
 deleting a vertex with at most two neighbours inducts. `K_{2, n-2}` attains the bound. -/
 theorem erdos_767_variants_posa : type_of% @_root_.Erdos767.erdos_767.variants.posa :=
   ErdosSwarm.Erdos767.posa
+
+/-- Erdős #392, `variants.implication` (Cambie): the `a_t ≤ n` asymptotic implies the `a_t ≤ n ^ 2`
+one. Pairing neighbouring factors gives `2 A(n) ≤ A_low(n) + 1`, and `n! ≤ n ^ (2 A(n))` with
+`n ^ n / n! ≤ e ^ n` gives `A(n) ≥ n / 2 − n / (2 log n)`. -/
+theorem erdos_392_variants_implication : type_of% @_root_.Erdos392.erdos_392.variants.implication :=
+  ErdosSwarm.Erdos392.implication
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
