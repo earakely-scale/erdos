@@ -140,6 +140,7 @@ import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos650Selfridge
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
+import ErdosSwarm.Erdos1190LtOne
 import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos649
@@ -1088,6 +1089,13 @@ theorem erdos_1182_variants_chvatal : type_of% @_root_.Erdos1182.erdos_1182.vari
 with at most `n - 1` edges is a tree, hence `3`-good by Chvátal's theorem. -/
 theorem erdos_1182_variants_F_ge_pred : type_of% @_root_.Erdos1182.erdos_1182.variants.F_ge_pred :=
   @ErdosSwarm.Erdos1182.F_ge_pred
+
+/-- Erdős #1190, research solved (Mirsky–Newman): pairwise disjoint residue classes `a n (mod n)`
+with distinct moduli `n > m ≥ 1` have `∑ 1 / n < 1`. They meet `[0, L)`, `L = ∏ n`, in disjoint
+sets of sizes `L / n`, so `∑ 1 / n ≤ 1`; equality means they cover `[0, L)`, and summing `ζ ^ k`
+for a primitive `(max S)`-th root of unity `ζ` gives `0 = ζ ^ b * (L / max S)`. -/
+theorem erdos_1190_variants_lt_one : type_of% @_root_.Erdos1190.erdos_1190.variants.lt_one :=
+  @ErdosSwarm.Erdos1190.erdos_1190_lt_one
 
 /-- Erdős #1008, Folkman: `K_{n,n²}` has `n³` edges, and every subgraph with more than
 `n² + C(n,2)` edges contains a `C₄`. In a `C₄`-free subgraph the 2-subsets of the left

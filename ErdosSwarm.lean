@@ -761,6 +761,7 @@ import ErdosSwarm.Erdos650Selfridge
 import ErdosSwarm.Erdos645
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
+import ErdosSwarm.Erdos1190LtOne
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos629NTwo
