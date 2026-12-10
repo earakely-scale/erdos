@@ -8,7 +8,7 @@ uses the cover and refinements of `experiments/erdos530/upper-slope-threshold/NO
 `PLAN.md` gives the briefs, the reused Gap94 lemmas and the certificate measurement.
 The definitions are in the root-imported `RowParameters.lean` and `Data.lean`; proved briefs
 are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C0, G2′;
-`Rules.lean`: R0; `Probability.lean`: T2, T3, H1; `OuterCover.lean`: C2).
+`Rules.lean`: R0; `Probability.lean`: T1, T2, T3, H1; `OuterCover.lean`: C2).
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
 -/
@@ -122,12 +122,8 @@ theorem width_of_bounds (_hr : FinalRules) (_hp : IncidencePacking) (_hg : Group
     (_hx : type_of% @group_exclusion) (_ht : TransferBudget) (_hc : ContinuousLower)
     (_hw : type_of% @width_row) : FiniteWidth := by sorry
 
-/-- T1. Both record counts, the cover and the factor `M+1` stay below the rate. -/
-theorem count_rate {M : ℕ} (_hm : LargeHost M) :
-    sampleCost M + firstFrac * m M * (1 + Real.log (firstLevel / 18)) + finalCost M +
-      Real.log ((M : ℝ) + 1) < rate * m M := by sorry
-
--- T2 `tilt_rate` and T3 `leaf_tail` are proved in `Erdos530Gap93/Probability.lean`.
+-- T1 `count_rate`, T2 `tilt_rate` and T3 `leaf_tail` are proved in
+-- `Erdos530Gap93/Probability.lean`.
 
 /-- T4. Union bound over the outer cover and the final leaves. Counting the retained
 final leaves uses the final path containment, record bounds and replay of `FinalRules`. -/
