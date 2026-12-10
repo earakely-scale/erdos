@@ -599,6 +599,7 @@ import ErdosSwarm.Erdos588Sylvester
 import ErdosSwarm.Erdos588Grunbaum
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos554LowerBound
+import ErdosSwarm.Erdos554CycleFive
 import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos69
 import ErdosSwarm.Erdos707MianChowla

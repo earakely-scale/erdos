@@ -121,6 +121,7 @@ import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos554LowerBound
+import ErdosSwarm.Erdos554CycleFive
 import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944KGeFive
@@ -1015,6 +1016,10 @@ Erdős–Graham: blocks of `2n` vertices, colour by the level at which block ind
 solved variant of Erdős #554. -/
 theorem erdos_554_variants_lower_bound : type_of% @_root_.Erdos554.erdos_554.variants.lower_bound :=
   ErdosSwarm.Erdos554.lower_bound
+
+/-- The one-colour Ramsey number of the five-cycle is five. -/
+theorem erdos_554_multicolourGraphRamsey_one_cycleGraph_five : type_of% @_root_.Erdos554.multicolourGraphRamsey_one_cycleGraph_five :=
+  ErdosSwarm.Erdos554CycleFive.multicolourGraphRamsey_one_cycleGraph_five
 
 /-- Kitamura's 48-vertex graph witnesses the four-chromatic case of Dirac's conjecture. -/
 theorem erdos_944_variants_dirac_conjecture_k_eq_four : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_eq_four :=
