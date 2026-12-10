@@ -147,6 +147,7 @@ import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos650Selfridge
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
+import ErdosSwarm.Erdos1187PrimeStep
 import ErdosSwarm.Erdos1190LtOne
 import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
@@ -1139,6 +1140,11 @@ theorem erdos_1182_variants_chvatal : type_of% @_root_.Erdos1182.erdos_1182.vari
 with at most `n - 1` edges is a tree, hence `3`-good by Chvátal's theorem. -/
 theorem erdos_1182_variants_F_ge_pred : type_of% @_root_.Erdos1182.erdos_1182.variants.F_ge_pred :=
   @ErdosSwarm.Erdos1182.F_ge_pred
+
+/-- Colouring the integers modulo four rules out monochromatic three-term progressions
+with prime step. -/
+theorem erdos_1187_parts_ii : type_of% @_root_.Erdos1187.erdos_1187.parts.ii :=
+  ErdosSwarm.Erdos1187.parts_ii
 
 /-- Erdős #1190, research solved (Mirsky–Newman): pairwise disjoint residue classes `a n (mod n)`
 with distinct moduli `n > m ≥ 1` have `∑ 1 / n < 1`. They meet `[0, L)`, `L = ∏ n`, in disjoint
