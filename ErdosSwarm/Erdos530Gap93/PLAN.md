@@ -137,7 +137,7 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | T1 | `count_rate` | — | proved |
 | T2 | `tilt_rate` | — | proved |
 | T3 | `leaf_tail` | T2 | proved |
-| T4 | `large_event`. It takes `FinalRules` explicitly: counting the retained leaves uses final path containment, record bounds and replay. | C2, R1–R2, W, T3, T1 | 2 |
+| T4 | [`large_event`](LargeEvent.lean) counts the leaves whose records and independence numbers reach the target. The record bounds at \(0\) and \(17/20\) give the exponent `finalCost M`. | C2, R1–R2, W, T3, T1 | proved |
 | H1 | `exact_size_mass` | — | proved |
 
 The total is about 42 turns. The briefs with no inputs can start at once: K1, P4, G2, E1′, G1a′ and T1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.

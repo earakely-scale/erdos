@@ -13,6 +13,7 @@ are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
 G3′ `stretch_rows` is proved in the root-imported `StretchRows.lean`.
+T4 `large_event` is proved in the root-imported `LargeEvent.lean`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap93
@@ -121,12 +122,7 @@ theorem width_of_bounds (_hr : FinalRules) (_hp : IncidencePacking) (_hg : Group
 -- T1 `count_rate`, T2 `tilt_rate` and T3 `leaf_tail` are proved in
 -- `Erdos530Gap93/Probability.lean`.
 
-/-- T4. Union bound over the outer cover and the final leaves. Counting the retained
-final leaves uses the final path containment, record bounds and replay of `FinalRules`. -/
-theorem large_event (_ho : OuterCover) (_hr : FinalRules) (_hw : FiniteWidth) (_ht : LeafTail)
-    (_hc : type_of% @count_rate) {M : ℕ} (_hm : LargeHost M) :
-    (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
-      1 / ((M : ℝ) + 1) := by sorry
+-- T4 `large_event` is proved in `Erdos530Gap93/LargeEvent.lean`.
 
 -- H1 `exact_size_mass` is proved in `Erdos530Gap93/Probability.lean`.
 
