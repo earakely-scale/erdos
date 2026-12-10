@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos311
+import ErdosSwarm.Erdos350
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
@@ -536,6 +537,18 @@ theorem erdos_349_alpha_gt_two_not_isGoodPair : type_of% @_root_.Erdos349.alpha_
 /-- Erdős #349: for integers `t, α ≥ 1`, `(t, α)` is good exactly when it is `(1, 2)`. -/
 theorem erdos_349_integer_isGoodPair_iff : type_of% @_root_.Erdos349.integer_isGoodPair_iff :=
   ErdosSwarm.Erdos349.integer_isGoodPair_iff
+
+/-- Erdős #350 (Ryavec): if all subsets of a finite `A ⊆ ℕ` have distinct sums, then
+`∑ n ∈ A, 1 / n < 2`. Abel summation against `∑_{a ≤ k-th} a ≥ 2 ^ k - 1`, as an induction on the
+maximum; it gives `∑ 1 / a ≤ 2 - 2 / 2 ^ #A`. -/
+theorem erdos_350 : type_of% @_root_.Erdos350.erdos_350 :=
+  ErdosSwarm.Erdos350.erdos_350
+
+/-- Erdős #350, Hanson–Steele–Stenger: under the same hypothesis, `∑ n ∈ A, (1 / n) ^ s <
+1 / (1 - 2 ^ (-s))` for every `s > 0`. The same induction with the tangent lines of `(1 / x) ^ s`
+(Bernoulli) compares `A` with `{1, 2, …, 2 ^ (#A - 1)}`. -/
+theorem erdos_350_variants_strengthening : type_of% @_root_.Erdos350.erdos_350.variants.strengthening :=
+  ErdosSwarm.Erdos350.erdos_350_strengthening
 
 /-- Sidon sets of size at least `√N / 2` in `{1, …, N}` (from the #30 bound `N ≤ 2h(h + 1)`). -/
 theorem erdos_44_sidon_set_lower_bound : type_of% @_root_.Erdos44.sidon_set_lower_bound :=

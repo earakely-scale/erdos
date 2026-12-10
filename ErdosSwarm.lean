@@ -75,6 +75,7 @@ import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
+import ErdosSwarm.Erdos350
 import ErdosSwarm.Erdos5Telescope
 import ErdosSwarm.Statements.Erdos112
 import ErdosSwarm.Erdos252
