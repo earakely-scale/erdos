@@ -156,6 +156,7 @@ import ErdosSwarm.Erdos1033Butterfly
 import ErdosSwarm.Erdos1033ErdosLaskar
 import ErdosSwarm.Erdos441Divisors
 import ErdosSwarm.Erdos441Bounds
+import ErdosSwarm.Erdos443
 import FormalConjectures.ErdosProblems.«16»
 import ErdosSwarm.Erdos16Covering
 import ErdosSwarm.Erdos1119Wetzel
@@ -1215,6 +1216,12 @@ theorem erdos_441_lower_bound : type_of% @_root_.Erdos441.erdos_441.variants.low
 injective on an admissible set. -/
 theorem erdos_441_upper_bound : type_of% @_root_.Erdos441.erdos_441.variants.erdos_upper_bound :=
   ErdosSwarm.Erdos441.erdos_upper_bound
+
+/-- Erdős #443, `parts.i`: `#(A n ∩ A m)` is unbounded. If `(2a + 1)(2b + 1) = 2q + 1` with
+`a ≤ b`, then `4ab(a + 1)(b + 1)` lies in `A (2q) ∩ A (2q + 2)`. With `2q + 1 = 3 ^ (2s + 1)` and
+`2a + 1 = 3 ^ j` for `1 ≤ j ≤ s` this gives `s` distinct common values. -/
+theorem erdos_443_parts_i : type_of% @_root_.Erdos443.erdos_443.parts.i :=
+  ErdosSwarm.Erdos443.parts_i
 
 /-- Erdős #1119, `variants.erdos_wetzel` (Erdős–Wetzel): if `ℵ₁ < 𝔠`, a family of entire
 functions taking countably many values at each point is countable. This is the case `m = ℵ₀` of
