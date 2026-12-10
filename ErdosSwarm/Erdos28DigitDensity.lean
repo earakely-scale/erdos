@@ -119,7 +119,8 @@ theorem onesCount_add_mul {q : ℕ} (hq : 1 < q) {r : ℕ} (hr : r < q) (t : ℕ
     · subst h1; simp
     · simp [List.count_cons_of_ne h1, h1]
 
-private theorem sum_range_mul_radix {β : Type*} [AddCommMonoid β] (f : ℕ → β) (q M : ℕ) :
+/-- Sum a radix interval by the upper digits and the final residue. -/
+theorem sum_range_mul_radix {β : Type*} [AddCommMonoid β] (f : ℕ → β) (q M : ℕ) :
     ∑ n ∈ range (M * q), f n = ∑ t ∈ range M, ∑ r ∈ range q, f (r + q * t) := by
   induction M with
   | zero => simp
