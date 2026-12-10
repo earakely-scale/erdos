@@ -120,6 +120,7 @@ import ErdosSwarm.Erdos21Lower
 import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556Odd
+import ErdosSwarm.Erdos554LowerBound
 import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944KGeFive
@@ -1008,6 +1009,12 @@ theorem erdos_21_variants_lower : type_of% @_root_.Erdos21.erdos_21.variants.low
 solved variant of Erdős #556. -/
 theorem erdos_556_variants_odd_lower_bound : type_of% @Erdos556.erdos_556.variants.odd_lower_bound :=
   ErdosSwarm.Erdos556.odd_lower_bound
+
+/-- The odd-cycle lower bound `n·2ᵏ + 1 ≤ R_k(C_{2n+1})` for `n, k ≥ 1` (Bondy–Erdős,
+Erdős–Graham: blocks of `2n` vertices, colour by the level at which block indices merge), a
+solved variant of Erdős #554. -/
+theorem erdos_554_variants_lower_bound : type_of% @_root_.Erdos554.erdos_554.variants.lower_bound :=
+  ErdosSwarm.Erdos554.lower_bound
 
 /-- Kitamura's 48-vertex graph witnesses the four-chromatic case of Dirac's conjecture. -/
 theorem erdos_944_variants_dirac_conjecture_k_eq_four : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_eq_four :=
