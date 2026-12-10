@@ -23,19 +23,6 @@ noncomputable section
 
 /- ## Row constants (slope2 §6, row b = 166) -/
 
-def delta : unitInterval := ⟨29243 / 216000, by constructor <;> norm_num⟩
-def q : ℝ := 1 - (delta : ℝ)
-def eta : ℝ := 298 / 10 ^ 7
-def gamma : ℝ := 141 / 10 ^ 6
-def kappa : ℝ := q + gamma
-def beta : ℝ := 271 / 1000
-def rho : ℝ := 1 / 60
-def xi : ℝ := 1 / 128
-def capC : ℝ := 33 / 32
-def capA : ℝ := 19 / 10
-def firstLevel : ℕ := 27 * 2 ^ 43
-def lastLevel : ℕ := 9 * 2 ^ 26
-
 abbrev m (M : ℕ) : ℝ := Real.sqrt M
 def LargeHost (M : ℕ) : Prop := (2 : ℝ) ^ 166 ≤ m M
 /-- The deletion target `⌈κ m⌉`. -/
@@ -97,14 +84,6 @@ def leavesT (C : Finset ℕ) (th : Thresholds) : Finset Leaf :=
 /-- R0. The generalized run agrees with the accepted one on the ordinary thresholds. -/
 theorem followT_ordinary (C I : Finset ℕ) (l : ℕ) :
     followT C (Thresholds.ordinary l) I = follow C l I := by sorry
-
-/-- Final record fraction `f_l` of threshold Lemma 5 (4), evaluated at `l = 17/20`. -/
-def finalFrac : ℝ :=
-  let l : ℝ := 17 / 20
-  let d := capA - l
-  let e := 3 * d + l / 2
-  let z := 24 * d + 8 * l / 3 + (2 + 2 / (lastLevel : ℝ)) * e
-  (d + e / 8 + z / 1024) / lastLevel
 
 /-- First-refinement record fraction `f₁ = 18·193/L₁`, that is `193 ρ` with `ρ = 18/L₁`, the
 smallest density allowed by Gap103's `fixed_card_le_of_level` and `leaf_count_of_level`
@@ -204,20 +183,6 @@ theorem group_exclusion :
       ∀ b ∈ Set.Icc (5 / 6 : ℝ) 1, 2 + xi ^ 2 < groupT (1 - (delta : ℝ) * b) b := by sorry
 
 /- ## Kernel, transfer table and paired rounding (slope2 §2) -/
-
-/-- The five broad tents `(k, w)` of the kernel. -/
-def tents : List (ℕ × ℕ) := [(42, 54), (108, 99), (132, 89), (156, 332), (192, 163)]
-
-/-- Broad part of `K_r`: `∑ w (k - |r|)₊ / (1024 k²)`. -/
-def broad (r : ℕ) : ℝ := (tents.map fun kw => (kw.2 * (kw.1 - r) : ℕ) / (1024 * (kw.1 : ℝ) ^ 2)).sum
-
-/-- The integer-displacement kernel `K_r = (287/1024)·[r = 0] + broad r`. -/
-def K (r : ℕ) : ℝ := (if r = 0 then 287 / 1024 else 0) + broad r
-
-/-- `W(r/240) = 240 K_r`, interpolated linearly. -/
-def W (z : ℝ) : ℝ :=
-  let r := |240 * z|
-  240 * ((1 - Int.fract r) * K ⌊r⌋₊ + Int.fract r * K (⌊r⌋₊ + 1))
 
 /-- The radius and depth knots and the integer amounts of the transfer table. -/
 def radKnots : List ℕ := [0, 42, 78, 108, 132, 156, 192]
@@ -460,24 +425,7 @@ def FiniteWidth : Prop :=
       target M ≤ P.fixed.card + a →
         a + (delta : ℝ) * ((P.live.card : ℝ) - a) < (1 + eta) * m M
 
-/-- The error terms (7) at `m₀ = 2^166` and the certified radius range. -/
-def capJ : ℝ := 32 * (lastLevel : ℝ) ^ 2 + 8 * lastLevel
-def errU0 : ℝ := (1024 * capC ^ 2 * capJ / (6 * lastLevel) + 24 * capC * (lastLevel : ℝ) ^ 2) /
-  Real.sqrt (2 ^ 166)
-def errU1 : ℝ := 2 * capC * lastLevel * (1 + 300 * capJ) / 2 ^ 166
-def errU2 : ℝ := 96 * 17 * Real.sqrt (lastLevel / 2 ^ 166) +
-  (208 * 1024 * capA * (lastLevel : ℝ) ^ 3 + capC) / 2 ^ 166
-def maxRadius : ℝ := 2 * (delta : ℝ) / eta + rho
-
-/-- W0′. The numerical row of Lemma 7: `ω ≤ η²/4`, `U₀+U₁+U₂ < ξ²`, the grid inequality
-with `R_min = 6/5`, `κ - f ≥ q + η`, and the side conditions `128 R_* ≤ m₀`,
-`1024 L² ≤ A m₀`, `1 + ρ + ξ < C`. -/
-theorem width_row :
-    capA * (1 + 8 * 1024 * (lastLevel : ℝ) ^ 3) / 2 ^ 166 ≤ eta ^ 2 / 4 ∧
-    errU0 + errU1 + errU2 < xi ^ 2 ∧
-    W 0 * (errU0 / Real.sqrt (6 / 5) + errU1 + errU2 * maxRadius) < 2 * (1 - rho) * eta ∧
-    q + eta ≤ kappa - finalFrac ∧ 128 * maxRadius ≤ 2 ^ 166 ∧
-    1024 * (lastLevel : ℝ) ^ 2 ≤ capA * 2 ^ 166 ∧ 1 + rho + xi < capC := by sorry
+-- The W0′ numerical inequalities are proved in `Erdos530Gap93/WidthRow.lean`.
 
 /-- W. Lemma 7 from the window inequality, the final rules, the incidence packing with
 `K₀ = 16`, `H = 6L√(m/R)`, the exclusion (2) at `R = 1`, and for `b'' < 5/6` the budget (4)

@@ -1,6 +1,6 @@
 # Erdős #530 at \(93/100\) from \(2^{332}\) — plan
 
-**Status (t-7055d9ed1f):** `Plan.lean` compiles through `import ErdosSwarm` and derives `visible_gap_93` from 20 open (`sorry`'d) declarations. Each lemma takes its inputs as hypotheses. H2 `host_bounds`, H3 `host_of_events` and the G1c′ coverage step `base_rows_of_edges` (with `localRow_interior`) are already proved there. The library root does not import `Plan.lean`. Check it with `lake env lean ErdosSwarm/Erdos530Gap93/Plan.lean`; it prints only `declaration uses 'sorry'` warnings.
+**Status (t-7055d9ed1f):** `Plan.lean` compiles through `import ErdosSwarm`. The original assembly of `visible_gap_93` had 20 open declarations. The briefs table records progress. Each lemma takes its inputs as hypotheses. H2 `host_bounds`, H3 `host_of_events` and the G1c′ coverage step `base_rows_of_edges` (with `localRow_interior`) are already proved there. The library root does not import `Plan.lean`. Check it with `lake env lean ErdosSwarm/Erdos530Gap93/Plan.lean`; it prints only `declaration uses 'sorry'` warnings.
 
 Target: `visible_gap_93 : ∀ N : ℕ, 2 ^ 332 ≤ N → (Erdos530FC.ell N : ℝ) < (93 / 100) * Real.sqrt N`. The proof is slope2's row \(b=166\): \(\delta=29243/216000\), \(q=186757/216000\), \(\eta=0.0000298\), \(\gamma=0.000141\), \(L_1=27\cdot2^{43}\), \(L=9\cdot2^{26}\), \(\beta=271/1000\), \(\rho=1/60\). It was checked independently in t-047f869d99. [slope2 §§1–6](../../experiments/erdos530/upper-slope2/NOTES.md) · [Independent check](../../experiments/erdos530/upper-slope2/VERIFY.md) · [Threshold cover and refinements](../../experiments/erdos530/upper-slope-threshold/NOTES.md)
 
@@ -100,7 +100,7 @@ Every Gap94 module, and what carries over:
 
 ## Numerical rows already checked
 
-`Plan.lean`'s numerical statements are C0 `first_error`, G2′ `group_exclusion` and W0′ `width_row`. Each was evaluated in exact rationals and 60-digit decimals. All hold.
+The plan's numerical statements are C0 `first_error`, G2′ `group_exclusion` and W0′ `width_row`. Each was evaluated in exact rationals and 60-digit decimals. All hold.
 
 | Row | Value | Bound |
 |---|---:|---:|
@@ -108,7 +108,9 @@ Every Gap94 module, and what carries over:
 | \(U_0+U_1+U_2\) | \(9.34\times10^{-7}\) | \(\xi^2\) |
 | \(W_0(U_0/\sqrt{6/5}+U_1+U_2R_*)\), \(W_0=68.638\) | \(5.8493\times10^{-5}\) | \(2(1-\rho)\eta=5.8607\times10^{-5}\) (ratio 0.998) |
 
-The grid row is the tight one, so W0′ should be the first brief to land. `payNum` in `Plan.lean` equals `certificate.py`'s `PAY` on all \(193\times136\) entries. Reproduce with `python3 experiments/erdos530/plan-93/pay_check.py > PayCheck.lean` and `lake env lean PayCheck.lean`, which prints `[]`.
+Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.lean](WidthRow.lean)
+
+`payNum` in `Plan.lean` equals `certificate.py`'s `PAY` on all \(193\times136\) entries. Reproduce with `python3 experiments/erdos530/plan-93/pay_check.py > PayCheck.lean` and `lake env lean PayCheck.lean`, which prints `[]`.
 
 ## Briefs (estimates in one-hour turns)
 
@@ -128,11 +130,11 @@ The grid row is the tight one, so W0′ should be the first brief to land. `payN
 | G1c′ | `edge_rows` by 5–6 replay shards. These cover the shifts `certificate.py` checks, `s ≤ 327` or `s > n − 327`. `base_rows_of_edges` (proved) extends them to all `s`: `K` and `pay` vanish from radius 192 and the depth is clipped at 135. | G1b′ | 3 |
 | G3′ | `stretch_rows` | G1c′ statement | 2 |
 | G4′–G5′ | `continuous_lower` | G3′ statement | 3 |
-| W0′ | `width_row` | — | 1 |
+| W0′ | `width_row` | — | proved |
 | W | `width_of_bounds` (Lemma 7) | R1–R2, P4, G2, G2′, E1′, G4′–G5′, W0′ | 2 |
 | T1–T2 | `count_rate`, `tilt_rate` | — | 2 |
 | T3 | `leaf_tail` | T2 | 1 |
 | T4 | `large_event`. It takes `FinalRules` explicitly: counting the retained leaves uses final path containment, record bounds and replay. | C2, R1–R2, W, T3, T1 | 2 |
 | H1 | `exact_size_mass` | — | 1 |
 
-The total is about 42 turns. The briefs with no inputs can start at once: K1, R0, P4, G2, G2′/C0, E1′, G1a′, W0′, T1–T2 and H1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.
+The total is about 42 turns. The briefs with no inputs can start at once: K1, R0, P4, G2, G2′/C0, E1′, G1a′, T1–T2 and H1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.
