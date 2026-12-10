@@ -70,7 +70,7 @@ Together these give about 390,000 records at about 11 ms, **≈ 1.2 kernel-hours
 Reused verbatim from outside Gap94:
 
 * `Erdos530Gap/Assembly`: `trim_survivors` (H3) and `ell_lt_of_host` (Main).
-* `Erdos530Gap/Queries`: `State`, `Query`, `advance`, `chooseQuery`, `active`, `steps` and `follow`. `queryT`/`runT` reuse the first six. `follow` is the `Thresholds.ordinary` case (R0).
+* `Erdos530Gap/Queries`: `State`, `Query`, `advance`, `chooseQuery`, `active`, `steps` and `follow`. `queryT`/`runT` reuse the first six. `follow` is the `Thresholds.ordinary` case (R0). The generalized rules are in the root-imported `Erdos530Gap93/Data.lean`; R0 is proved in the root-imported `Erdos530Gap93/Rules.lean`.
 * `Erdos530Gap103`: `leaves`, `edgeFreeQuadruples`, `iso`, `isoR`, `fixed_card_le_of_level` and `leaf_count_of_level`. The last two give the first refinement at \(L_1\) (C1, C2) with density \(\rho=18/L_1\), the smallest their hypothesis \(18\le\rho L_1\) allows.
 * `Erdos530Gap96`: `diffCount`, `sumCount`, `progCount`, `packed_heavy_list_of_common_hits` and `Discard96.discard_core` (P4). Both need generalizing in P4. `packed_heavy_list_of_common_hits` assumes \(2nJ\le H^2\), but at \(K=16\) P4 only supplies \(16nJ/15\le H^2\). `Discard96.discard_core` assumes a unique listed map at every outsider and gives a \(4nLH\) light-map term. The incidence-level choice of map and the \(2nLH\) bound need the argument of threshold Lemma 4 (cx-north-wren, note 27225).
 * `Erdos530Gap78`: `IndepTail` and `indepTail_holds` (T3), `log_cubic_bounds` (T2) and `forceN` (G1a′).
@@ -117,7 +117,7 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | Brief | Statement in `Plan.lean` | Inputs | Estimate |
 |---|---|---|---:|
 | K1 | `sample_cover` (slope2 Lemma 6) | — | 3 |
-| R0 | `followT_ordinary` | — | 1 |
+| R0 | `followT_ordinary`, in `Rules.lean` (t-e44bba0cc3) | — | proved |
 | R1–R2 | `final_rules : FinalRules` (threshold Lemma 5). Generalizes Gap94's `terminal_matching_card_le`, which assumes termination under the ordinary thresholds, to termination under the final thresholds \((L,2L,8L^2,16L^2,1024L^3)\). | R0 | 4 |
 | P4 | `incidence_packing` (threshold Lemma 4). Two generalizations of Gap96: `packed_heavy_list_of_common_hits` assumes \(2nJ\le H^2\), and at \(K=16\) P4 only supplies \(16nJ/15\le H^2\). `Discard96.discard_core` assumes a unique listed map at every outsider and gives a \(4nLH\) light-map term. The incidence-level choice of map and the \(2nLH\) bound follow threshold Lemma 4. | — | 3 |
 | G2 | `group_window` (slope2 Lemma 2). Its groups are `group S B g t`: outsiders with `g u = t` and `iso t u ∈ S`. Outsiders without a map are left out, as in slope2 §1. | — | 2 |
@@ -137,4 +137,4 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | T4 | `large_event`. It takes `FinalRules` explicitly: counting the retained leaves uses final path containment, record bounds and replay. | C2, R1–R2, W, T3, T1 | 2 |
 | H1 | `exact_size_mass` | — | 1 |
 
-The total is about 42 turns. The briefs with no inputs can start at once: K1, R0, P4, G2, E1′, G1a′, T1–T2 and H1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.
+The total is about 42 turns. The briefs with no inputs can start at once: K1, P4, G2, E1′, G1a′, T1–T2 and H1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.
