@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos530Gap94.ContinuousLower
 import ErdosSwarm.Erdos530Gap94.AlphaUpper
 import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.StretchRows
+import ErdosSwarm.Erdos530Gap94.GridSound
 import ErdosSwarm.Erdos530Gap94.LargeEvent
 import ErdosSwarm.Erdos530Gap94.LocalReps
 import ErdosSwarm.Erdos530Gap94.OuterCover
@@ -27,7 +28,8 @@ The library root exports the shared definitions, seed difference graph bound,
 seed graph records, first cover, terminal census, terminal independence bound,
 local representation bounds, first-level leaf size, outer cover assembly, large-event
 union bound, endpoint transfer, continuous lower bound, scaled lower bound, partner maps,
-packed score upper bound, row stretching, finite width and deletion probability lemmas.
+packed score upper bound, row stretching, finite width, soundness of the packed grid
+checker and deletion probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
