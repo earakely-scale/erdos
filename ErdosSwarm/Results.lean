@@ -121,6 +121,7 @@ import ErdosSwarm.Erdos707Hall
 import ErdosSwarm.Erdos384Strict
 import ErdosSwarm.Erdos392
 import ErdosSwarm.Erdos712Limit
+import ErdosSwarm.Erdos712Turan
 import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
@@ -1046,6 +1047,16 @@ theorem erdos_707_variants_counterexample_hall : type_of% @Erdos707.erdos_707.va
 limit in `[0, 1]`. Deleting a vertex and averaging shows the ratio is antitone from `n = r` on. -/
 theorem erdos_712_variants_limit_exists : type_of% @_root_.Erdos712.erdos_712.variants.limit_exists :=
   @ErdosSwarm.Erdos712.limit_exists
+
+/-- Erdős #712, graph case (Turán): `ex_2(n, K_k) / C(n, 2) → 1 - 1/(k - 1)` for `2 ≤ k`. The
+`2`-sets of an admissible family are the edges of a `K_k`-free simple graph, so Turán's theorem gives
+`ex_2(n, K_k) = #E(T(n, k - 1))`, and the closed form of the Turán graph's edge count squeezes the ratio. -/
+theorem erdos_712_variants_graph_case : type_of% @_root_.Erdos712.erdos_712.variants.graph_case :=
+  @ErdosSwarm.Erdos712.graph_case
+
+/-- Erdős #712, graph case with denominator `n²`: `ex_2(n, K_k) / n² → (1 - 1/(k - 1)) / 2`. -/
+theorem erdos_712_variants_graph_case_div_sq : type_of% @_root_.Erdos712.erdos_712.variants.graph_case_div_sq :=
+  @ErdosSwarm.Erdos712.graph_case_div_sq
 
 /-- The equilateral triangle is the unique optimal three-point configuration up to similarity. -/
 theorem erdos_91_variants_three : type_of% @Erdos91.erdos_91.variants.three :=
