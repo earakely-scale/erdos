@@ -37,6 +37,7 @@ import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos1008Folkman
 import ErdosSwarm.Erdos1008Main
 import ErdosSwarm.Erdos1026Upper
+import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
@@ -376,6 +377,22 @@ in `[1, 1 + η)`, every monotone subsequence has at most `k` terms, so its sum i
 `k (1 + η)`, while the whole sequence sums to at least `k²`. -/
 theorem erdos_1026_variants_upper_bound : type_of% @_root_.Erdos1026.erdos_1026.variants.upper_bound :=
   ErdosSwarm.Erdos1026.one_mem_upperBounds
+
+/-- Erdős #1026, weighted Erdős–Szekeres (Tidor–Wang–Yang): `k²` distinct positive reals with sum
+`1` have a monotonic subsequence with sum at least `1/k`. With `aᵢ`, `bᵢ` the best increasing and
+decreasing sums ending at `i`, the squares `(aᵢ - xᵢ, aᵢ] × (bᵢ - xᵢ, bᵢ]` are disjoint in
+`(0, M]²`, so `∑ xᵢ² ≤ M²`; Cauchy–Schwarz finishes. -/
+theorem erdos_1026_variants_weighted_erdos_szekeres : type_of% @_root_.Erdos1026.erdos_1026.variants.weighted_erdos_szekeres :=
+  ErdosSwarm.Erdos1026Weighted.weighted_erdos_szekeres
+
+/-- Erdős #1026: the best constant is `c = 1`. Every `c ≤ 1` is admissible by the same square
+packing and Cauchy–Schwarz, `∑ xᵢ / √n ≤ M`, and Cambie's construction gives `c ≤ 1`. -/
+theorem erdos_1026 : type_of% @_root_.Erdos1026.erdos_1026 :=
+  ErdosSwarm.Erdos1026Weighted.erdos_1026
+
+/-- Erdős #1026, Hanani's lower bound `c ≥ 1/√2`, a special case of `c = 1` being admissible. -/
+theorem erdos_1026_variants_lower_bound : type_of% @_root_.Erdos1026.erdos_1026.variants.lower_bound :=
+  ErdosSwarm.Erdos1026Weighted.lower_bound
 
 /-- Erdős #1114, textbook (Rolle): if `f` has degree `N + 1` and vanishes at `a + d j` for
 `0 ≤ j ≤ N` (`d > 0`), then `f'` has exactly one zero in each `(a + d k, a + d (k + 1))` and no
