@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos530Gap94.Census
 import ErdosSwarm.Erdos530Gap94.AlphaUpper
 import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.LocalReps
+import ErdosSwarm.Erdos530Gap94.OuterCover
 import ErdosSwarm.Erdos530Gap94.ScaledLower
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.Probability
@@ -16,7 +17,8 @@ Interfaces for the proof in `experiments/erdos530/upper-slope/NOTES.md`.
 The remaining proof obligations are assembled in the last theorem below.
 The library root exports the shared definitions, seed difference graph bound,
 terminal census, terminal independence bound, local representation bounds,
-endpoint transfer and deletion probability lemmas.
+outer cover assembly, scaled lower bound, endpoint transfer and deletion
+probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -113,23 +115,11 @@ theorem mapped_packing : MappedPacking := by
   have hQ : (0 : ℝ) ≤ (edgeFreeQuadruples G U).card := Nat.cast_nonneg _
   linarith only [hz, hbad, hprod, hP, hQ]
 
-def OuterLeafSize : Prop :=
-  ∀ {M : ℕ}, LargeHost M → ∀ {C I : Finset ℕ}, C ⊆ host M → (C.card : ℝ) ≤ 6 * w M ^ 18 →
-    I ⊆ C → IsSidon (I : Set ℕ) → outerSize M ≤ I.card →
-    let P := (follow C (firstLevel M) I).1.leaf
-    ((P.fixed ∪ P.live).card : ℝ) < 4 * m M
+-- `OuterLeafSize`, `OuterCover` and C2 `outer_cover_of_parts` are in OuterCover.lean.
 
 /-- C1. First refinement of a seed container. Only targets of size at least
 `outerSize M` need a narrow output. -/
 theorem outer_leaf_size (_hc : Census) (_hp : MappedPacking) : OuterLeafSize := by sorry
-
-def OuterCover : Prop :=
-  ∀ {M : ℕ}, LargeHost M → Cover M (outerSize M) (4 * m M) (outerCost M)
-
-/-- C2. Take the union of the narrow leaf outputs over the first containers. -/
-theorem outer_cover_of_parts
-    (_hfirst : ∀ {M : ℕ}, LargeHost M → Cover M (outerSize M) (6 * w M ^ 18) (firstCost M))
-    (_hsize : OuterLeafSize) : OuterCover := by sorry
 
 /- ## The integer grid, extending the two arms, and common-phase rounding -/
 
