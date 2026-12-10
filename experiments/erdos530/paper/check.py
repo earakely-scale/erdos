@@ -268,6 +268,31 @@ def check_coupled_host(threshold, peak, coefficient, allocation, width_bound, ra
         print(f"{coefficient} from 2^512: log count < 1.4012e-9, {left} < corner rate < {right}.")
 
 
+def check_paired_slope(experiments):
+    """Use the independent finite checks for Theorem A and its six rows."""
+    source = run_path(str(experiments / "upper-slope2" / "verify_slope2.py"))
+    q = source["q"]
+    assert q == Fraction(186757, 216000) < Fraction("0.92985") ** 2
+    assert all(source["global_checks"]().values())
+    expected_rows = [(214, "0.94"), (232, "0.935"), (272, "0.931"),
+                     (332, "0.93"), (364, "0.9299"), (452, "0.92985")]
+    assert [(2 * row[0], row[-1]) for row in source["ROWS"]] == expected_rows
+    for row in source["ROWS"]:
+        checks, bounds = source["check_row"](*row)
+        assert all(checks.values()), [name for name, holds in checks.items() if not holds]
+        if row[0] == 166:
+            assert bounds["werr_ratio"] < Fraction("0.999")
+            assert bounds["count_ratio"] < Fraction("0.964")
+    print(f"Theorem A: q = {q}, sqrt(q) < 0.92985; all six finite rows pass.")
+
+    # The finer grid changes only the half-spacing used in the slope calculation.
+    delta = (source["beta"] - Fraction(1, 480) ** 2 / source["R_min"]) / 2
+    fine_q = 1 - delta
+    assert fine_q == Fraction(11950873, 13824000) < Fraction("0.92978590") ** 2
+    assert fine_q < q and 0 < 1 / delta - 2 / source["beta"] < Fraction(1, 10000)
+    print(f"Finer grid: q = {fine_q}, sqrt(q) < 0.92978590 (authors' certificate).")
+
+
 def check_slope(experiments):
     """Recompute the v8 constants: slope, limit, kernel, case count and the four finite rows."""
     mesh, span, edge, clip, cap, stride = 320, 186, 82, 79, 1860, 4
@@ -321,6 +346,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run the arithmetic checks with assertions enabled.")
     experiments = Path(__file__).resolve().parents[1]
+    check_paired_slope(experiments)
     check_slope(experiments)
     check_two_tents()
     check_sharper_thresholds(run_path(str(experiments / "upper-sharper-threshold" / "check.py")))

@@ -12,9 +12,8 @@ The queries of Lemma~\ref{lem:graphs} at level \(L\) end with a record
 that \(I\subseteq F\cup U\) and \(I\cap U\) is independent in \(G\).
 Moreover:
 \begin{enumerate}
-\item[(i)] \(|F|\le12n/L\), and \(F\) determines \((F,G)\). For
-\(L\ge12\) at most
-\(\exp[(12n/L)(1+\log(L/12))]\) pairs arise from \(C\).
+\item[(i)] \(|F|\le12n/L\), and \(F\) determines \((F,G)\). When \(L\ge12\),
+the number of pairs arising from \(C\) is at most \(\exp[(12n/L)(1+\log(L/12))]\).
 \item[(ii)] The maximum degree of \(G\) is less than \(L\). At most
 \(Q_4=n_0L^3\) additive quadruples in \(U\) contain no edge of \(G\).
 \item[(iii)] In an independent \(S\subseteq U\), each ordered sum and each
@@ -270,7 +269,9 @@ target. In contrast, containers \(C_1(T)\) of one-point extensions of
 an even seed have an obstruction already after one step
 \cite[\S6]{LD}; the two reductions above use graph constraints instead.
 
-\section{Endpoint weights at a repeated distance}\label{sec:endpoint}
+\input{slope2}
+
+\section{The endpoint weights used for the Lean bound}\label{sec:endpoint}
 
 Lemma~\ref{lem:sharp-pack}(b) gives more than a multiplicity bound.
 Two remaining incidences at one distance exchange their outside
@@ -429,7 +430,7 @@ pairs with 40,380 witnesses, of which 1,861 are extensible cases
 (Appendix~\ref{app:checks}).
 \end{proof}
 
-\section{The terminal slope and the limiting coefficient}\label{sec:slope}
+\section{The earlier terminal slope}\label{sec:slope}
 
 Put
 \[
@@ -437,7 +438,15 @@ Put
  \qquad q=1-\frac1s=\frac{224901}{256000}.
 \]
 Here \(\rho\) is half the spacing \(4/d\) of the radii \(R=n/d\)
-allowed in Lemma~\ref{lem:endpoint-grid}.
+allowed in Lemma~\ref{lem:endpoint-grid}. We use these parameters
+through the end of \S\ref{sec:slope-finite}.
+
+\begin{proposition}\label{prop:slope-eight}
+One has \(\limsup_{N\to\infty}\ell(N)/\sqrt N\le\sqrt q<0.93729373\).
+For every row of the table in
+\S\ref{sec:slope-finite} and all \(N\ge2^{2b_0}\), some \(N\)-point
+\(A\subseteq[2N]\) satisfies \(\sid(A)<c\sqrt N\).
+\end{proposition}
 
 \begin{theorem}\label{thm:slope}
 Run the five queries on containers of size at most \(Am\) for a fixed
@@ -490,7 +499,7 @@ Sidon set of \(r+1\) residues in \([M]\), \(M=r^2+r+1\). None of the
 five rules is active, so \(t=0\) and \(x=(r+1)/\sqrt M>1\).
 \end{remark}
 
-\begin{proof}[Limiting bound in Theorem~\ref{thm:main}]
+\begin{proof}[Limiting bound in Proposition~\ref{prop:slope-eight}]
 Fix \(q<\kappa<1\). Cover the Sidon sets of size \(\lceil\kappa m\rceil\)
 by Theorem~\ref{thm:outer} with \(c=\kappa\) and refine each container
 once more at \(L=\lceil m^{1/8}\rceil\). The record sizes and the
@@ -556,11 +565,10 @@ for each extra point. The bound \(J=3L^2\) at these differences gives
 \(a\) in the required range and fails at it.
 \end{proof}
 
-The resulting floor \(\sqrt{(\sqrt5-1)/2}>0.7861513\) applies to this
-general slope argument. The optimal slope between \((3+\sqrt5)/2\) and
-\(256000/31099\) is open.
+Section~\ref{sec:finer-radii} compares this obstruction with the two
+slopes obtained from paired rounding.
 
-\section{Finite thresholds}\label{sec:slope-finite}
+\section{Finite thresholds at the earlier slope}\label{sec:slope-finite}
 
 Put \(\delta=1/s=1-q\). Each row of the table fixes \(m_0=2^{b_0}\) and
 \(\gamma\), and we set \(\eta=\gamma/4\), \(\kappa=q+\gamma\) and
@@ -665,7 +673,7 @@ The checker evaluates it at \(m_0\) with \(\log2<7/10\). Every term of
 \eqref{eq:outer-row}, the window bound and \eqref{eq:slope-error}
 improve with \(m\), while \(D_*\) grows as \(f\) decreases.
 
-\begin{proof}[Finite bound in Theorem~\ref{thm:main} and Corollary~\ref{cor:rows}]
+\begin{proof}[Finite bounds in Proposition~\ref{prop:slope-eight}]
 For an integer \(N\ge2^{2b_0}\) take \(M=\lfloor N/q\rfloor\). Then
 \(m\ge m_0\), \(N\le M\le2N\) and \(N<(M+1)q<N+1\). By
 \eqref{eq:slope-count} the probability that some target of size \(k_0\)

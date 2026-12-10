@@ -1,0 +1,207 @@
+\section{Paired distances and the bound at 0.93}\label{sec:paired-slope}
+
+Set
+\[
+ \delta=\frac{29243}{216000},\qquad q=1-\delta=\frac{186757}{216000},
+ \qquad s=1/\delta .
+\]
+For a terminal graph \(G\) on \(U\), let \(S\) be a maximum independent
+set. Write \(x_M=|S|/m\) and \(t_M=(|U|-|S|)/m\). Two estimates control
+the distances from a set \(B\subseteq U\setminus S\) to \(S\).
+
+\paragraph{Outsiders with the same isometry.}
+Apply Lemma~\ref{lem:sharp-pack} to \(B\times S\). Let \(D\) bound the
+number of discarded incidences and let \(V\) count repetitions beyond
+the first among the positive differences of \(S\). Write \(b'=|B|/m\)
+and \(e_0=(|S|+2V+2D)/M\). For each assigned isometry \(g\), the
+outsiders \(B_g\) assigned to it have a copy \(g(B_g)\subseteq S\).
+Put \(h=\max_g|B_g|/m\), taking zero if there are no such maps. Then
+for every \(\theta>0\),
+\begin{equation}\label{eq:paired-group}
+ \begin{split}
+ x_M+(\sqrt2-1)h &\le \sqrt{(1+\theta)(1+e_0/\theta)},\\
+ x_M^2+b'(2x_M-h)&\le 2+e_0 .
+ \end{split}
+\end{equation}
+For the first inequality give \(B_g\) and \(g(B_g)\) weight
+\(1/\sqrt2\) at each point, and the rest of \(S\) weight one. Each
+internal pair of \(B_g\) and its copy spend a total weight of one.
+A doubled surviving cross-distance within \(B_g\times S\) also has
+two products of \(1/2\), by the partner assertion of the packing lemma.
+The weighted window estimate at length \(\theta M\) gives the first
+bound. For the second, each partnered incidence at \(u\in B_g\) has a
+partner in \(B_{g^{-1}}\), and that partner determines the seed point.
+At most \(|B|hm\) incidences can have partners. Counting distinct
+cross-distances together with seed differences gives the bound
+\cite[Lemma~2]{SlopeTwo}.
+
+Take \(\xi=1/128\). For \(e_0\le\xi^2\), the first bound at
+\(\theta=\xi\) gives \(h\le(5/2)(1+\xi-x_M)\). Substituting this
+in the second bound excludes \(x_M\ge1-\delta b,\ b'\ge b\) for
+\(5/6\le b\le1\). Indeed the required strict inequality is
+\[
+ (1-\delta b)^2+
+ b\big[2(1-\delta b)-(5/2)(\xi+\delta b)\big]>2+\xi^2 .
+\]
+The left side is concave in \(b\) and exceeds the right side at both
+endpoints. The coefficient of \(b'\) in the substituted bound is
+positive for \(x_M\ge1-\delta b\). The endpoint comparisons have
+strict margins, so the same exclusion holds for subsequential limits
+when \(e_0=o(1)\) \cite[(2)]{SlopeTwo}.
+
+\paragraph{A grid bound for smaller groups of outsiders.}
+For \(0<b\le5/6\), choose \(R\) nearest to \(1/b\) among multiples
+of \(1/30\). Then \(R\ge R_{\min}=6/5\) and
+\(|R-1/b|\le\rho=1/60\). In coordinates \(y_a=R(a-1/2)/M\), write
+\(\mu=(R/m)\sum_{a\in S}\delta_{y_a}\).
+The kernel \(W\) is the linear interpolation of the grid weights
+in \cite[\S2]{SlopeTwo}, with mesh \(1/240\) and integral one.
+For an incidence at \(y\) with seed point \(z\) and assigned isometry
+\(g(z)=\epsilon z+a\), round the source with phase \(v\) uniform on
+\([0,1)\) and the image with phase \(\{\epsilon v-240a\}\).
+These phases induce an integer isometry on the rounded points.
+At the paired incidence the inverse map exchanges the two phases.
+The endpoint transfers therefore cancel, and the two weights together
+average to \(2W(z-y)\).
+
+Write \(L_u\) for the nonnegative, phase-averaged weight at outsider
+\(u\), and \(E_W(\nu)=\iint W(z-z')\,d\nu(z)\,d\nu(z')\).
+Counting the available distances, with the diagonal and discarded
+incidences charged at the peak \(W(0)\), gives
+\[
+ E_W(\mu)+\frac Rm\sum_{u\in B}\int L_u\,d\mu
+ \le R+W(0)R^2e_0 .
+\]
+The grid certificate gives, for every allowed outsider and every
+nonnegative finite atomic measure \(\nu\) on \([0,R]\),
+\[
+ E_W(\nu)+\int L_u\,d\nu \ge 2\nu([0,R])-R+\beta,
+ \qquad \beta=271/1000 .
+\]
+These are Lemmas~3 and~4 of \cite{SlopeTwo}. The integer tests cover
+21,287,095 center and shift cases. On a clipped arm, inserting nodes
+of unit charge at its cut increases the exact cost by one per node,
+extending the certificate to every allowed length. An independent
+implementation rebuilt the transfer table and certified the cases in
+516,057 blocks using its own trial charges \cite{SlopeTwoCheck}.
+
+\begin{proof}[Limiting bound in Theorem~\ref{thm:main}]
+Apply the five queries at \(L=\lceil m^{1/8}\rceil\) to containers of
+size \(O(m)\). Along any convergent subsequence let \(x=\lim x_M\)
+and \(t=\lim t_M\). The seed window bound gives \(x\le1\), and
+\(e_0=o(1)\) for \(|B|=O(m)\) by the packing estimates of
+Lemma~\ref{lem:sharp-pack} at \(H=m^{3/4}\).
+For fixed \(0<b<t\) with \(b\le5/6\), take \(\lceil bm\rceil\)
+outsiders and put \(v=Rb\). Use the grid lower bound on \(\mu/v\),
+multiply by \(v^2\), and average over those outsiders. Since
+\(R|B|/m\ge v\), comparison with the upper bound gives in the limit
+\[
+ 2(1-x)\ge\beta b-(v-1)^2/v,\qquad
+ \frac{(v-1)^2}{vb}=\frac{(R-1/b)^2}{R}\le\frac{\rho^2}{R_{\min}} .
+\]
+Thus \(1-x\ge\delta b\), since
+\(2\delta=\beta-\rho^2/R_{\min}\). For \(5/6\le b<t,\ b\le1\),
+\eqref{eq:paired-group} gives \(x<1-\delta b\). In particular \(b=1\)
+excludes \(t>1\) if \(x\ge q\). Letting \(b\) tend up to \(t\) when
+\(0<t\le1\) gives \(x+\delta t\le1\) on \(x\ge q\). For \(t=0\) this
+follows from \(x\le1\) \cite[Theorem~5]{SlopeTwo}.
+
+Fix \(q<\kappa<1\). Theorem~\ref{thm:outer} followed by the five
+queries covers targets of size \(\lceil\kappa m\rceil\) with
+\(\exp(o(m))\) pairs and records of size \(o(m)\). Keep pairs that
+can reach the target. For these \(x\ge\kappa\) at every limit point,
+so compactness gives \(x_M+\delta t_M\le1+o(1)\) uniformly.
+In Lemma~\ref{lem:moment}, \(B_y\le A_y^{1+\delta}\) by Bernoulli's
+inequality. Consequently \(\E y^{\alpha(G_q)}\le
+A_y^{m(x_M+\delta t_M)}\). Since
+\(\log A_{\exp u}=qu+O(u^2)\) near zero, Markov's inequality at a
+small fixed \(u>0\) bounds the survival probability per pair by
+\(\exp(-\Omega_\kappa(m))\). This beats both the pair count and the
+factor \(M+1\) in \eqref{eq:mode}. Taking \(M=\lfloor N/q\rfloor\)
+gives the limiting coefficient \(\kappa/\sqrt q\). Letting
+\(\kappa\downarrow q\) gives \(\sqrt q<0.92984716<0.92985\).
+\end{proof}
+
+\begin{corollary}\label{cor:rows}
+For each row below, every integer \(N\ge\lceil q2^{2b_0}\rceil\)
+admits an \(N\)-point set \(A\subseteq[2N]\) with \(\sid(A)<c\sqrt N\).
+Here \(q=186757/216000\), \(m_0=2^{b_0}\) and \(\kappa=q+\gamma\).
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(2b_0\)&\(c\)&first level \(L_1\)&final level \(L\)&\(\eta\)&\(\gamma\)\\
+\midrule
+214&0.94&\(17\cdot2^{24}\)&\(2^{17}\)&0.00107&0.0094\\
+232&0.935&\(17\cdot2^{27}\)&\(31\cdot2^{14}\)&0.00071&0.0047\\
+272&0.931&\(27\cdot2^{33}\)&\(17\cdot2^{19}\)&0.000213&0.001065\\
+332&0.93&\(27\cdot2^{43}\)&\(9\cdot2^{26}\)&0.0000298&0.000141\\
+364&0.9299&\(17\cdot2^{49}\)&\(11\cdot2^{29}\)&0.0000112&0.000049\\
+452&0.92985&\(27\cdot2^{63}\)&\(5\cdot2^{39}\)&0.000000575&0.0000026\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{proof}[Finite bound in Theorem~\ref{thm:main} and Corollary~\ref{cor:rows}]
+Let \(M=\lfloor N/q\rfloor\), so \(m=\sqrt M\ge m_0\).
+A sample of the target gives an initial cover by sets of size at most
+\(193m\) \cite[Lemma~6]{SlopeTwo}. After the first refinement at
+\(L_1\), \eqref{eq:paired-group} excludes \(m\) or more outsiders to
+the unrecorded part of the target. The union of the record and the
+remaining vertices, of size at most \(19m/10\), forms the input to
+the final refinement at level \(L\). Let \(f\) bound the final record
+size divided by \(m\). For the pairs that can reach the target,
+the finite form of the two distance estimates gives
+\(x_M+\delta t_M<1+\eta\) \cite[Lemma~7]{SlopeTwo}.
+
+Put \(z=\kappa-f-q(1+\eta)>0\). The moment bound now gives a survival
+probability of at most \(\exp(-mD_*)\) per pair, where
+\(D_*=z^2/(2q\delta(1+\eta))\). In fact the second derivative of
+\(\log A_{\exp u}\) is at most \(q\delta\) for \(u\ge0\), and a
+surviving target needs \(\alpha(G_q)\ge(\kappa-f)m\).
+The rational checks in \cite[\S6]{SlopeTwo} bound the logarithm of
+the pair count times \(M+1\) strictly below \(mD_*\), and verify
+\(\kappa^2\le c^2q\) throughout each row. In the \(0.93\) row the
+width error uses less than \(0.999\) of its allowance and the count
+less than \(0.964\) of the log-probability budget. Both comparisons
+were independently recomputed \cite{SlopeTwoCheck}.
+
+The union probability is therefore below \(1/(M+1)\). By
+\eqref{eq:mode} there is an \(N\)-point host \(A\subseteq[M]\subseteq[2N]\)
+in which \(\sid(A)\le\lceil\kappa m\rceil-1<\kappa m\le c\sqrt N\).
+Taking \(2b_0=332\) and using \(q<1\) gives the stated range of
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\subsection{Finer radii and the limits of the slope estimate}\label{sec:finer-radii}
+The same kernel and transfer table can be tested at every integer
+length \(n\ge288\), with \(R=n/240\). The half-spacing then drops to
+\(1/480\). The authors' exact certificate covers 166,438,947 center
+and shift cases \cite[\S1]{SlopeThree}. With this grid,
+\[
+ \delta'=\tfrac12\big(271/1000-1/276480\big)
+       =\frac{1873127}{13824000},\qquad
+ q'=1-\delta'=\frac{11950873}{13824000}.
+\]
+The paper proof and its checker give a limiting coefficient at most
+\(\sqrt{q'}<0.92978590<0.92979\), \(0.94\) from
+\(\lceil q'2^{214}\rceil\), and \(0.9298\) from \(\lceil q'2^{408}\rceil\)
+\cite[Theorems~1 and~\(5'\)]{SlopeThree}. The project accepted the
+finer-grid proof with the authors' checker. Independent verification
+of this refinement is pending. Corollary~\ref{cor:rows} already gives
+the dyadic \(0.94\) cutoff \(2^{214}\) with its independently checked
+retention \(q\).
+
+At the certified gain \(\beta=271/1000\), even a continuous choice of
+radius gives at best \(s=2/\beta=2000/271\). The achieved slope
+\(1/\delta'=13824000/1873127\) is within \(10^{-4}\) of this value.
+A floating-point optimization suggests that the gain for this kernel
+and transfer table is near \(0.272\), corresponding to \(s\) near
+\(7.35\) \cite[\S4]{SlopeThree}. For the general terminal-graph
+inequality \(x+t/s\le1\) on \(x\ge1-1/s\), the lifted Singer sets
+of Proposition~\ref{prop:slope-floor} require \(s\ge(3+\sqrt5)/2\).
+At that slope the deletion formula gives
+\(\sqrt{1-1/s}=\sqrt{(\sqrt5-1)/2}\simeq0.786\).
+Thus the best slope for this method lies between \((3+\sqrt5)/2\)
+and \(13824000/1873127\). Upper coefficients of \(0.90\), \(0.85\)
+or \(0.80\) would all be compatible with the Singer obstruction.
