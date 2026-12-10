@@ -11,6 +11,7 @@ are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C
 `Rules.lean`: R0; `Probability.lean`: T1, T2, T3, H1; `OuterCover.lean`: C2).
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
+G3′ `stretch_rows` is proved in the root-imported `StretchRows.lean`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap93
@@ -99,9 +100,7 @@ theorem base_rows_of_edges (h : EdgeRows) : BaseRows := by
 
 theorem base_rows : BaseRows := base_rows_of_edges edge_rows
 
-/-- G3′. Stretch both capped arms: inserted unit charges add exactly 1 to the cost, and
-image centers deeper than `192 + 135` share the interior representative. -/
-theorem stretch_rows (_hb : BaseRows) : AllRows := by sorry
+-- G3′ `stretch_rows` is proved in `Erdos530Gap93/StretchRows.lean`.
 
 /-- G4′–G5′. Expand `(z-c)ᵀT(z-c) ≥ 0` (the broad tents count common windows), minimize
 the scalar squares, and average the source phase with the image phase `v'`. -/

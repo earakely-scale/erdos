@@ -130,7 +130,7 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | G1a′ | packed decoder with combined kernel, greedy intervals; Python twin. Local rows from the 791 shared table rows by `sample_lookup.py`'s clipped `segMask`/`assemble` (measured above) | — | 2 |
 | G1b′ | soundness to the integer form of (6) | G1a′ | 3 |
 | G1c′ | `edge_rows` by 5–6 replay shards. These cover the shifts `certificate.py` checks, `s ≤ 327` or `s > n − 327`. `base_rows_of_edges` (proved) extends them to all `s`: `K` and `pay` vanish from radius 192 and the depth is clipped at 135. | G1b′ | 3 |
-| G3′ | `stretch_rows` | G1c′ statement | 2 |
+| G3′ | `stretch_rows`, in `StretchRows.lean` | G1c′ statement | proved |
 | G4′–G5′ | `continuous_lower` | G3′ statement | 3 |
 | W0′ | `width_row` | — | proved |
 | W | `width_of_bounds` (Lemma 7) | R1–R2, P4, G2, G2′, E1′, G4′–G5′, W0′ | 2 |
