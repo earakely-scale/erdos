@@ -639,6 +639,7 @@ import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1194Greedy
 import ErdosSwarm.Erdos1119Cover
+import ErdosSwarm.Erdos1194Cubic
 import ErdosSwarm.Erdos944Cube
 import ErdosSwarm.Erdos944Odd
 import ErdosSwarm.Erdos944OddTiling

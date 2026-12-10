@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos350
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1194Greedy
 import ErdosSwarm.Erdos929
+import ErdosSwarm.Erdos1194Cubic
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos645
@@ -966,6 +967,13 @@ step keeps the set Sidon and makes `d` a difference, so every nonzero integer is
 exactly one ordered pair. -/
 theorem erdos_1194_variants_exists_perfect_difference_set : type_of% @_root_.Erdos1194.erdos_1194.variants.exists_perfect_difference_set :=
   ErdosSwarm.Erdos1194.exists_perfect_difference_set
+
+/-- Erdős #1194, the greedy construction achieves `a_n ≪ n³` (Lev 2004): whenever `d` is not yet a
+difference, add `z` and `z + d` with `z ≥ 1` the least number outside the at most `2m³ + 3m² + 3m`
+values that could break the Sidon property (`m = |A|`). After step `n` the set has at most `2n`
+elements, all at most `40 n³`, and represents `n`; by Sidon `a_n` is that representation. -/
+theorem erdos_1194_variants_greedy_upper_bound : type_of% @_root_.Erdos1194.erdos_1194.variants.greedy_upper_bound :=
+  ErdosSwarm.Erdos1194.greedy_upper_bound
 
 /-- Hall's `{1, 3, 9, 10, 13}` is a finite Sidon set contained in no perfect difference set modulo a
 positive integer (Hall 1947). -/
