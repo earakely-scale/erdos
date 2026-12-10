@@ -106,6 +106,7 @@ import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos707MianChowla
 import ErdosSwarm.Erdos707Hall
+import ErdosSwarm.Erdos384Strict
 import ErdosSwarm.Erdos392
 import ErdosSwarm.Erdos712Limit
 import FormalConjectures.ErdosProblems.«707»
@@ -745,6 +746,10 @@ edges would be a triangle plus a vertex joined to two of its corners, a 4-cycle 
 deleting a vertex with at most two neighbours inducts. `K_{2, n-2}` attains the bound. -/
 theorem erdos_767_variants_posa : type_of% @_root_.Erdos767.erdos_767.variants.posa :=
   ErdosSwarm.Erdos767.posa
+
+/-- Erdős #384, strict variant. At `n = 4` every prime satisfies `4 ≤ 2 * p`. -/
+theorem erdos_384_variants_strict : type_of% @_root_.Erdos384.erdos_384.variants.strict :=
+  ErdosSwarm.Erdos384.strict
 
 /-- Erdős #392, `variants.implication` (Cambie): the `a_t ≤ n` asymptotic implies the `a_t ≤ n ^ 2`
 one. Pairing neighbouring factors gives `2 A(n) ≤ A_low(n) + 1`, and `n! ≤ n ^ (2 A(n))` with

@@ -772,6 +772,7 @@ import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos629NTwo
 import ErdosSwarm.Erdos629PropertyB
+import ErdosSwarm.Erdos384Strict
 import ErdosSwarm.Erdos392
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos942Small
