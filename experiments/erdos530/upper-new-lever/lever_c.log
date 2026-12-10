@@ -1,0 +1,72 @@
+Part 1: exact enumeration, phi = per-outsider charge / (q*delta); Lemma 2 needs phi <= 1
+  q = 1-1/s = 0.863952
+    K2 (matching edge)                       alpha= 1 n= 2  phi=1.000000  E alpha=0.981491 <= lemma 0.981491: True
+    K3 (fibre clique p=3)                    alpha= 1 n= 3  phi=0.568024  E alpha=0.997482 <= lemma 1.099030: True
+    K4 (fibre clique p=4)                    alpha= 1 n= 4  phi=0.384852  E alpha=0.999657 <= lemma 1.216569: True
+    star, outsider with 2 private seeds      alpha= 2 n= 3  phi=0.136048  E alpha=1.743894 <= lemma 1.845443: True
+    star, outsider with 3 private seeds      alpha= 3 n= 4  phi=0.018509  E alpha=2.594031 <= lemma 2.709394: True
+    alternating cycle C4                     alpha= 2 n= 4  phi=0.882461  E alpha=1.935351 <= lemma 1.962982: True
+    alternating cycle C6                     alpha= 3 n= 6  phi=0.794728  E alpha=2.872090 <= lemma 2.944473: True
+    alternating cycle C8                     alpha= 4 n= 8  phi=0.729243  E alpha=3.798665 <= lemma 3.925963: True
+    alternating cycle C10                    alpha= 5 n=10  phi=0.680365  E alpha=4.719606 <= lemma 4.907454: True
+    alternating cycle C12                    alpha= 6 n=12  phi=0.643881  E alpha=5.637798 <= lemma 5.888945: True
+    alternating cycle C14                    alpha= 7 n=14  phi=0.616649  E alpha=6.555025 <= lemma 6.870436: True
+    alternating path P3                      alpha= 2 n= 3  phi=0.136048  E alpha=1.743894 <= lemma 1.845443: True
+    alternating path P5                      alpha= 3 n= 5  phi=0.186822  E alpha=2.635773 <= lemma 2.826933: True
+    alternating path P7                      alpha= 4 n= 7  phi=0.229013  E alpha=3.536561 <= lemma 3.808424: True
+    alternating path P9                      alpha= 5 n= 9  phi=0.264252  E alpha=4.443998 <= lemma 4.789915: True
+    alternating path P11                     alpha= 6 n=11  phi=0.293841  E alpha=5.356399 <= lemma 5.771406: True
+    alternating path P13                     alpha= 7 n=13  phi=0.318820  E alpha=6.272505 <= lemma 6.752897: True
+  q = 81/100 (c=0.9) = 0.810000
+    K2 (matching edge)                       alpha= 1 n= 2  phi=1.000000  E alpha=0.963900 <= lemma 0.963900: True
+    K3 (fibre clique p=3)                    alpha= 1 n= 3  phi=0.595000  E alpha=0.993141 <= lemma 1.117800: True
+    K4 (fibre clique p=4)                    alpha= 1 n= 4  phi=0.408700  E alpha=0.998697 <= lemma 1.271700: True
+    star, outsider with 2 private seeds      alpha= 2 n= 3  phi=0.190000  E alpha=1.649241 <= lemma 1.773900: True
+    star, outsider with 3 private seeds      alpha= 3 n= 4  phi=0.036100  E alpha=2.435556 <= lemma 2.583900: True
+    alternating cycle C4                     alpha= 2 n= 4  phi=0.846100  E alpha=1.880430 <= lemma 1.927800: True
+    alternating cycle C6                     alpha= 3 n= 6  phi=0.745126  E alpha=2.774025 <= lemma 2.891700: True
+    alternating cycle C8                     alpha= 4 n= 8  phi=0.678877  E alpha=3.657917 <= lemma 3.855600: True
+    alternating cycle C10                    alpha= 5 n=10  phi=0.635411  E alpha=4.538949 <= lemma 4.819500: True
+    alternating cycle C12                    alpha= 6 n=12  phi=0.606893  E alpha=5.420405 <= lemma 5.783400: True
+    alternating cycle C14                    alpha= 7 n=14  phi=0.588183  E alpha=6.303649 <= lemma 6.747300: True
+    alternating path P3                      alpha= 2 n= 3  phi=0.190000  E alpha=1.649241 <= lemma 1.773900: True
+    alternating path P5                      alpha= 3 n= 5  phi=0.252329  E alpha=2.507667 <= lemma 2.737800: True
+    alternating path P7                      alpha= 4 n= 7  phi=0.300369  E alpha=3.378680 <= lemma 3.701700: True
+    alternating path P9                      alpha= 5 n= 9  phi=0.337804  E alpha=4.257952 <= lemma 4.665600: True
+    alternating path P11                     alpha= 6 n=11  phi=0.367307  E alpha=5.142642 <= lemma 5.629500: True
+    alternating path P13                     alpha= 7 n=13  phi=0.390825  E alpha=6.030888 <= lemma 6.593400: True
+  closed forms: K2 -> 1, K_p -> (delta-delta^p)/((p-1) q delta), private star -> delta^(deg-1): True
+
+Part 2: long alternating paths (each outsider has two seed neighbours, seeds shared)
+  q = 1-1/s: limit 1/(1+q) = 0.536495
+    k=   1  phi=0.136048  k*(phi - 1/(1+q))=-0.400446
+    k=   3  phi=0.229013  k*(phi - 1/(1+q))=-0.922446
+    k=  10  phi=0.387058  k*(phi - 1/(1+q))=-1.494362
+    k=  30  phi=0.483865  k*(phi - 1/(1+q))=-1.578881
+    k= 100  phi=0.520703  k*(phi - 1/(1+q))=-1.579125
+    k= 300  phi=0.531231  k*(phi - 1/(1+q))=-1.579125
+    per-site run density closed form q/2 + q*delta/(2(1+q)) vs partial sum: tail < 1e-12: True
+  q = 81/100 (c=0.9): limit 1/(1+q) = 0.552486
+    k=   1  phi=0.190000  k*(phi - 1/(1+q))=-0.362486
+    k=   3  phi=0.300369  k*(phi - 1/(1+q))=-0.756352
+    k=  10  phi=0.448640  k*(phi - 1/(1+q))=-1.038466
+    k=  30  phi=0.517351  k*(phi - 1/(1+q))=-1.054042
+    k= 100  phi=0.541946  k*(phi - 1/(1+q))=-1.054045
+    k= 300  phi=0.548973  k*(phi - 1/(1+q))=-1.054045
+    per-site run density closed form q/2 + q*delta/(2(1+q)) vs partial sum: tail < 1e-12: True
+
+Part 3: what a weighted deletion lemma must deliver at the current slope s
+  With charge q*delta*phi per outsider on the line region x + t/s <= 1 (corner (1,0) included),
+  retention q = c^2 works iff delta*phi <= 1/s, i.e. phi <= phi_max = 1/(s(1-c^2)).
+  theta = largest matched fraction (phi=1) when the other outsiders have charge phi_0.
+      c  phi_max th(priv2) th(cycle)    th(K3)
+   0.92   0.8857     0.865     0.751     0.730
+   0.91   0.7914     0.748     0.540     0.496
+   0.90   0.7160     0.649     0.365     0.299
+   0.88   0.6031     0.487     0.090      none
+   0.85   0.4903     0.294      none      none
+  all outsiders in long alternating paths/cycles: q = (s-1)/(s+1) = 0.760489, c = 0.872060
+  all outsiders in fibre triangles K3 (float bisection): c = 0.881724
+  all outsiders with two private seeds (float bisection): c = 0.794451
+
+ALL EXACT CHECKS PASS

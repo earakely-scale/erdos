@@ -1,0 +1,26 @@
+Part 1 (exact), conclusion of upper-slope-floor 2.1: s = 2880000/391819 (7.350333)
+  x0 = 1 - t0/s = 0.891161; T(842/1000, 1) - 2 - xi^2 = -0.004478 < 0
+  1/s = 0.136048 < delta_3 = 0.179394 < delta* = 0.295349  (2 t0 (1 - 1/s) = 1.3823 > 1)
+  => inf c^2 = 1 - 1/s = 0.86395174, c = 0.92949004
+Part 1 (exact), dual ceiling of the shipped kernel at n = 300 (probe: 2722/10000 fails): s = 10000/1361 (7.347539)
+  x0 = 1 - t0/s = 0.891120; T(842/1000, 1) - 2 - xi^2 = -0.004478 < 0
+  1/s = 0.136100 < delta_3 = 0.179345 < delta* = 0.295367  (2 t0 (1 - 1/s) = 1.3822 > 1)
+  => inf c^2 = 1 - 1/s = 0.86390000, c = 0.92946221
+Part 2 (exploration): the program on hypothetical regions
+  proven region: c = 0.929501 at delta = 0.1361 (sqrt(1-1/s) = 0.929490)
+  slope 7.350 on [0,0.3], slope 6.0 on [0.3,1] (cap x <= 0.8425 for t >= 1): c = 0.921831 at delta 0.1646 (a line of slope 6.0 gives 0.912871)
+  slope 7.350 on [0,0.3], slope 5.0 on [0.3,1] (cap x <= 0.8192 for t >= 1): c = 0.913085 at delta 0.1951 (a line of slope 5.0 gives 0.894427)
+  slope 7.350 on [0,0.3], slope 4.0 on [0.3,1] (cap x <= 0.7842 for t >= 1): c = 0.899168 at delta 0.2394 (a line of slope 4.0 gives 0.866025)
+  slope 7.350 on [0,0.3], slope 3.0 on [0.3,1] (cap x <= 0.7259 for t >= 1): c = 0.873950 at delta 0.3102 (a line of slope 3.0 gives 0.816497)
+  slope 7.350 on [0,0.45], slope 6.0 on [0.45,1] (cap x <= 0.8427 for t >= 1): c = 0.925458 at delta 0.1667 (a line of slope 6.0 gives 0.912871)
+  slope 7.350 on [0,0.45], slope 5.0 on [0.45,1] (cap x <= 0.8288 for t >= 1): c = 0.921636 at delta 0.1913 (a line of slope 5.0 gives 0.894427)
+  slope 7.350 on [0,0.45], slope 4.0 on [0.45,1] (cap x <= 0.8013 for t >= 1): c = 0.914236 at delta 0.2318 (a line of slope 4.0 gives 0.866025)
+  slope 7.350 on [0,0.45], slope 3.0 on [0.45,1] (cap x <= 0.7554 for t >= 1): c = 0.899722 at delta 0.2950 (a line of slope 3.0 gives 0.816497)
+  slope 7.350 on [0,0.579], slope 6.0 on [0.579,1] (cap x <= 0.8427 for t >= 1): c = 0.929056 at delta 0.1666 (a line of slope 6.0 gives 0.912871)
+  slope 7.350 on [0,0.579], slope 5.0 on [0.579,1] (cap x <= 0.8370 for t >= 1): c = 0.928270 at delta 0.1869 (a line of slope 5.0 gives 0.894427)
+  slope 7.350 on [0,0.579], slope 4.0 on [0.579,1] (cap x <= 0.8160 for t >= 1): c = 0.925837 at delta 0.2232 (a line of slope 4.0 gives 0.866025)
+  slope 7.350 on [0,0.579], slope 3.0 on [0.579,1] (cap x <= 0.7809 for t >= 1): c = 0.919456 at delta 0.2786 (a line of slope 3.0 gives 0.816497)
+  slope 7.350 on [0,0.7], slope 6.0 on [0.7,1] (cap x <= 0.8427 for t >= 1): c = 0.929496 at delta 0.1361 (a line of slope 6.0 gives 0.912871)
+  slope 7.350 on [0,0.7], slope 5.0 on [0.7,1] (cap x <= 0.8427 for t >= 1): c = 0.929496 at delta 0.1361 (a line of slope 5.0 gives 0.894427)
+  slope 7.350 on [0,0.7], slope 4.0 on [0.7,1] (cap x <= 0.8298 for t >= 1): c = 0.929496 at delta 0.1361 (a line of slope 4.0 gives 0.866025)
+  slope 7.350 on [0,0.7], slope 3.0 on [0.7,1] (cap x <= 0.8048 for t >= 1): c = 0.929496 at delta 0.1361 (a line of slope 3.0 gives 0.816497)

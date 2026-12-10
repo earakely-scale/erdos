@@ -1,0 +1,29 @@
+proven cap for t >= 1: x <= 0.842724; floor sqrt(cap) = 0.918000
+c from the program, proven cap 0.8427 for t >= 1: phi = 1 for t < t1, phi0 for t >= t1
+  structure                        t1=0.0    t1=0.3    t1=0.45   t1=0.579 
+  phi0 = 1 (Lemma 2)               0.92950   0.92950   0.92950   0.92950  
+  phi0 = 0.75                      0.91801   0.92191   0.92497   0.92871  
+  fibre triangles (1+delta)/2      0.91801   0.92191   0.92497   0.92871  
+  long shared paths 1/(1+q)        0.91801   0.92191   0.92497   0.92871  
+  phi0 = 0.5                       0.91801   0.92191   0.92497   0.92871  
+c from the program, hypothetical cap 0.82 for t >= 1: phi = 1 for t < t1, phi0 for t >= t1
+  structure                        t1=0.0    t1=0.3    t1=0.45   t1=0.579 
+  phi0 = 1 (Lemma 2)               0.92950   0.92950   0.92950   0.92950  
+  phi0 = 0.75                      0.90554   0.91337   0.91938   0.92638  
+  fibre triangles (1+delta)/2      0.90554   0.91337   0.91938   0.92638  
+  long shared paths 1/(1+q)        0.90554   0.91337   0.91938   0.92638  
+  phi0 = 0.5                       0.90554   0.91337   0.91938   0.92638  
+c from the program, hypothetical cap 0.81 for t >= 1: phi = 1 for t < t1, phi0 for t >= t1
+  structure                        t1=0.0    t1=0.3    t1=0.45   t1=0.579 
+  phi0 = 1 (Lemma 2)               0.92950   0.92950   0.92950   0.92950  
+  phi0 = 0.75                      0.90447   0.90951   0.91667   0.92493  
+  fibre triangles (1+delta)/2      0.90000   0.90951   0.91667   0.92493  
+  long shared paths 1/(1+q)        0.90000   0.90951   0.91667   0.92493  
+  phi0 = 0.5                       0.90000   0.90951   0.91667   0.92493  
+c from the program, hypothetical cap 0.8 for t >= 1: phi = 1 for t < t1, phi0 for t >= t1
+  structure                        t1=0.0    t1=0.3    t1=0.45   t1=0.579 
+  phi0 = 1 (Lemma 2)               0.92950   0.92950   0.92950   0.92950  
+  phi0 = 0.75                      0.90380   0.90556   0.91385   0.92324  
+  fibre triangles (1+delta)/2      0.89443   0.90556   0.91385   0.92324  
+  long shared paths 1/(1+q)        0.89443   0.90556   0.91385   0.92324  
+  phi0 = 0.5                       0.89443   0.90556   0.91385   0.92324  
