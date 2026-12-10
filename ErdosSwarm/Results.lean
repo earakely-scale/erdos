@@ -57,6 +57,7 @@ import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos508Four
+import ErdosSwarm.Erdos232Hexagonal
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos767Czipszer
 import ErdosSwarm.Erdos767Posa
@@ -529,6 +530,11 @@ theorem erdos_508_hadwiger_nelson_at_most_seven : type_of% @_root_.Erdos508.Hadw
 no proper 3-colouring (checked over all `3^7` maps). -/
 theorem erdos_508_hadwiger_nelson_at_least_4 : type_of% @_root_.Erdos508.HadwigerNelsonAtLeast4 :=
   ErdosSwarm.Erdos508.hadwigerNelson_ge_four
+
+/-- Erdős #232, the hexagonal lower bound `π / (8√3) ≤ m₁`: open discs of radius `1 / 2` about a
+hexagonal lattice with minimal distance `2` avoid unit distances and have density `π / (8√3)`. -/
+theorem erdos_232_variants_hexagonal_lower_bound : type_of% @_root_.Erdos232.erdos_232.variants.hexagonal_lower_bound :=
+  ErdosSwarm.Erdos232.Hexagonal.hexagonal_lower_bound
 
 /-- Erdős #704, the trivial cube colouring: the unit distance graph on `ℝⁿ` is
 `(2 + √n)ⁿ`-colourable, so `χ(G_n)` is finite for every `n`. -/
