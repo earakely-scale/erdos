@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos530Gap94.Census
 import ErdosSwarm.Erdos530Gap94.ContinuousLower
 import ErdosSwarm.Erdos530Gap94.AlphaUpper
 import ErdosSwarm.Erdos530Gap94.GridRows
+import ErdosSwarm.Erdos530Gap94.StretchRows
 import ErdosSwarm.Erdos530Gap94.LargeEvent
 import ErdosSwarm.Erdos530Gap94.LocalReps
 import ErdosSwarm.Erdos530Gap94.OuterCover
@@ -26,7 +27,7 @@ The library root exports the shared definitions, seed difference graph bound,
 seed graph records, first cover, terminal census, terminal independence bound,
 local representation bounds, first-level leaf size, outer cover assembly, large-event
 union bound, endpoint transfer, continuous lower bound, scaled lower bound, partner maps,
-packed score upper bound, finite width and deletion probability lemmas.
+packed score upper bound, row stretching, finite width and deletion probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -69,9 +70,7 @@ theorem scaled_records {u : ℝ} (hu : 12 ≤ u) (C I : Finset ℕ)
 /-- G1. The finite replay and its coverage, including off-stride stretching bases. -/
 theorem base_rows : BaseRows := by sorry
 
-/-- G3. Insert unit charges at the cuts. Track the common shift price as the
-endpoint pulses move apart. -/
-theorem stretch_rows (_hb : BaseRows) (_hd : type_of% @row_of_integer) : AllRows := by sorry
+-- G3 `stretch_rows` is in StretchRows.lean.
 
 -- G5 `continuous_lower` is in ContinuousLower.lean.
 
