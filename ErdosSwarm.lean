@@ -879,6 +879,7 @@ import ErdosSwarm.Erdos983
 import ErdosSwarm.Erdos934HTwoEven
 import ErdosSwarm.Erdos934DegreeTwo
 import ErdosSwarm.Erdos934OddCycle
+import ErdosSwarm.Erdos934HTwoFive
 import ErdosSwarm.Erdos120Finite
 
 /-!
