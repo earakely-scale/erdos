@@ -163,6 +163,7 @@ import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
+import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
 
 /-!
@@ -1269,6 +1270,16 @@ theorem erdos_150_variants_seymour : type_of% @_root_.Erdos150.erdos_150.variant
 5 minimal cuts (its non-adjacent pairs). -/
 theorem erdos_150_variants_erdos_nesetril : type_of% @_root_.Erdos150.erdos_150.variants.erdos_nesetril :=
   ErdosSwarm.Erdos150.erdos_nesetril
+
+/-- Erdős #151, `variants.cliqueFree_three`: for triangle-free `G` on `n` vertices,
+`τ(G) ≤ n - H(n)`. The complement of an independent set with `H(n)` vertices meets every edge. -/
+theorem erdos_151_variants_cliqueFree_three : type_of% @_root_.Erdos151.erdos_151.variants.cliqueFree_three :=
+  ErdosSwarm.Erdos151.cliqueFree_three
+
+/-- Erdős #151, `variants.sqrt_bound`: `τ(G) ≤ n - ⌊√n⌋`. Avoid a maximum independent set if it
+has `⌊√n⌋` vertices, and otherwise the neighbourhood of a vertex of degree at least `⌊√n⌋`. -/
+theorem erdos_151_variants_sqrt_bound : type_of% @_root_.Erdos151.erdos_151.variants.sqrt_bound :=
+  ErdosSwarm.Erdos151.sqrt_bound
 
 /-- Erdős #983, `variants.upper_bound` (Erdős–Straus): `f(π(n)+1, n) ≤ 2π(√n)+1`. Every `a ≤ n` has
 at most one prime factor above `√n`; the primes `≤ √n` and `s+1` large primes with the most

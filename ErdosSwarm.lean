@@ -784,6 +784,7 @@ import ErdosSwarm.Erdos441Bounds
 import ErdosSwarm.Erdos443
 import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
+import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
 
 /-!
