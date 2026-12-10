@@ -71,6 +71,7 @@ import ErdosSwarm.Erdos1084Line
 import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
+import ErdosSwarm.Erdos231
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
@@ -597,6 +598,10 @@ theorem erdos_507_variants_upper_trivial : type_of% @_root_.Erdos507.erdos_507.v
 `n < p ≤ 2n` prime, span only triangles of area at least `1/(8p²) ≥ 1/(32n²)`. -/
 theorem erdos_507_variants_lower_erdos : type_of% @_root_.Erdos507.erdos_507.variants.lower_erdos :=
   ErdosSwarm.Erdos507.lower_erdos
+
+/-- The binary word `010` has length `2^2 - 1` and contains no abelian square. -/
+theorem erdos_231 : type_of% @_root_.Erdos231.erdos_231 :=
+  ErdosSwarm.Erdos231.not_forall_containsAbelianSquare
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
