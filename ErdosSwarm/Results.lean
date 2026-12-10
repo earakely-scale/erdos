@@ -5,6 +5,7 @@ import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos350
 import ErdosSwarm.Erdos1203Lower
+import ErdosSwarm.Erdos1194Greedy
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
@@ -955,6 +956,13 @@ take `n + k = lcm(1, …, x)`, whose `π(x)` distinct primes and `log lcm(1, …
 give a summand `≥ log ψ(x) / log x → 1` (Chebyshev); the supremum is finite since `ω(m)! ≤ m`. -/
 theorem erdos_1203_variants_lower_bound : type_of% @_root_.Erdos1203.erdos_1203.variants.lower_bound :=
   ErdosSwarm.Erdos1203.lower_bound
+
+/-- Erdős #1194, a perfect difference set of positive integers exists (greedy construction, Lev
+2004): whenever `d` is not yet a difference, add `z` and `z + d` with `z = 2 max A + d + 1`. Each
+step keeps the set Sidon and makes `d` a difference, so every nonzero integer is a difference of
+exactly one ordered pair. -/
+theorem erdos_1194_variants_exists_perfect_difference_set : type_of% @_root_.Erdos1194.erdos_1194.variants.exists_perfect_difference_set :=
+  ErdosSwarm.Erdos1194.exists_perfect_difference_set
 
 /-- Hall's `{1, 3, 9, 10, 13}` is a finite Sidon set contained in no perfect difference set modulo a
 positive integer (Hall 1947). -/
