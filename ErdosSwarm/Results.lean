@@ -148,6 +148,7 @@ import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos287
+import ErdosSwarm.Erdos291Gcd
 import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos1179LowerBound
 import ErdosSwarm.Erdos1182RamseyGe
@@ -1247,6 +1248,11 @@ theorem erdos_282_variants_fibonacci : type_of% @_root_.Erdos282.erdos_282.varia
 unique term of largest 2-adic valuation makes the sum's 2-adic valuation negative. -/
 theorem erdos_287_variants_gap_at_least_two : type_of% @_root_.Erdos287.erdos_287.variants.gap_at_least_two :=
   ErdosSwarm.Erdos287.gap_at_least_two
+
+/-- At every index `n = 2 * 3^m` with `m ≥ 1`, three divides both `a n` and `L n`.
+These indices witness Erdős #291(ii). -/
+theorem erdos_291_parts_ii : type_of% @_root_.Erdos291.erdos_291.parts.ii :=
+  ErdosSwarm.Erdos291.parts_ii
 
 /-- Erdős #295, textbook helper `exists_k`: for every `N`, `1` is a sum `1/n₁ + ⋯ + 1/n_k` with
 `N ≤ n₁ < ⋯ < n_k`. Take `1/N' + ⋯ + 1/(K-1)` just below `1` and expand the rest greedily. -/
