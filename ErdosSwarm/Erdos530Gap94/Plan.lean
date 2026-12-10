@@ -6,6 +6,7 @@ import ErdosSwarm.Erdos530Gap94.LargeEvent
 import ErdosSwarm.Erdos530Gap94.LocalReps
 import ErdosSwarm.Erdos530Gap94.OuterCover
 import ErdosSwarm.Erdos530Gap94.OuterLeafSize
+import ErdosSwarm.Erdos530Gap94.PackedUpper
 import ErdosSwarm.Erdos530Gap94.ScaledLower
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.GraphRecords
@@ -23,8 +24,8 @@ The remaining proof obligations are assembled in the last theorem below.
 The library root exports the shared definitions, seed difference graph bound,
 seed graph records, first cover, terminal census, terminal independence bound,
 local representation bounds, first-level leaf size, outer cover assembly, large-event
-union bound, endpoint transfer, scaled lower bound, finite width and deletion probability
-lemmas.
+union bound, endpoint transfer, scaled lower bound, partner maps, packed score upper
+bound, finite width and deletion probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -57,45 +58,7 @@ theorem scaled_records {u : ℝ} (hu : 12 ≤ u) (C I : Finset ℕ)
   exact ⟨Erdos530Gap103.fixed_card_le_of_level hl h18 hI hs,
     Erdos530Gap103.leaf_count_of_level C hl hr hr1 h18⟩
 
--- `loss` and `MappedPacking` are in Data.lean.
-
-/-- P1. Use the public partner-returning core before the Gap96 wrapper
-projects its conclusion to a bound of two incidences per distance. -/
-theorem mapped_packing : MappedPacking := by
-  intro U S B G L J H hSU hind hBU hrep hdeg hH hsep
-  obtain ⟨Λ, Z, hZB, hZ, _, hinv, hlight, huniq⟩ :=
-    Erdos530Gap96.packed_heavy_list_of_common_hits
-      (fun _ _ h => Erdos530Gap96.card_hits_inter_le hrep.1 hrep.2 h) hH hsep
-  have hsmall : B \ Z ⊆ B := sdiff_subset
-  have hit := fun g => Erdos530Gap103.hits_mono (S := S) hsmall g
-  obtain ⟨A, g, hA, hbad, havoid, hpartner⟩ := Erdos530Gap96.Discard96.discard_core
-    hSU hind (hsmall.trans hBU) hrep.1 hrep.2 hdeg hinv
-    (fun g hg => (Nat.cast_le.mpr (card_le_card (hit g))).trans_lt (hlight g hg))
-    (fun x hx g hg k hk hxg hxk => huniq x hx g hg k hk (hit g hxg) (hit k hxk))
-  have hAB : A ⊆ B ×ˢ S := hA.trans (product_subset_product_left hsmall)
-  refine ⟨A, g, ⟨hAB, havoid, hpartner⟩, ?_⟩
-  have hcard : ((B ×ˢ S) \ A).card = Z.card * S.card + ((((B \ Z) ×ˢ S) \ A).card) := by
-    have h₁ := card_sdiff_add_card_eq_card hAB
-    have h₂ := card_sdiff_add_card_eq_card hA
-    have h₃ := congrArg (· * S.card) (card_sdiff_add_card_eq_card hZB)
-    simp only [card_product, Nat.add_mul] at h₁ h₂ h₃
-    omega
-  have hJ : 0 ≤ J := (Nat.cast_nonneg _).trans (hrep.1 1 one_pos)
-  have hL : 0 ≤ (L : ℝ) := Nat.cast_nonneg _
-  have hprod : ((B \ Z).card : ℝ) * L * (1 + 4 * J + 4 * H) ≤
-      B.card * (L : ℝ) * (1 + 300 * J + 8 * H) := by
-    apply mul_le_mul
-    · exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le_card hsmall)) hL
-    · linarith
-    · linarith
-    · positivity
-  rw [hcard, Nat.cast_add, Nat.cast_mul]
-  unfold loss
-  have hz := mul_le_mul_of_nonneg_right hZ (Nat.cast_nonneg S.card)
-  rw [div_mul_eq_mul_div] at hz
-  have hP : (0 : ℝ) ≤ progCount U := Nat.cast_nonneg _
-  have hQ : (0 : ℝ) ≤ (edgeFreeQuadruples G U).card := Nat.cast_nonneg _
-  linarith only [hz, hbad, hprod, hP, hQ]
+-- `loss` and `MappedPacking` are in Data.lean; P1 `mapped_packing` is in PackedUpper.lean.
 
 -- `OuterLeafSize`, `OuterCover` and C2 `outer_cover_of_parts` are in OuterCover.lean.
 -- C1 `outer_leaf_size` is in OuterLeafSize.lean.
@@ -115,9 +78,7 @@ theorem continuous_lower (_hg : RoundedLower) : ContinuousLower := by sorry
 
 /- ## Finite width and deletion -/
 
-/-- W2. Substitute the final census and H = w¹² into (1) and (5). -/
-theorem packed_upper (_hc : Census) (_hr : LocalReps) (_hp : MappedPacking)
-    (_hb : TransferBudget) : PackedUpper := by sorry
+-- `PackedUpper` is in Data.lean; W2 `packed_upper` is proved in PackedUpper.lean.
 
 -- W4–W6 (`nearest_radius`, `error_row`, `width_of_bounds`) are proved in Width.lean.
 
