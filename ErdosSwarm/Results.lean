@@ -59,6 +59,7 @@ import ErdosSwarm.Erdos982
 import ErdosSwarm.Erdos1008Forest
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
+import ErdosSwarm.Erdos470Abundancy
 import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos329Turan
 import FormalConjectures.ErdosProblems.«1191»
@@ -1281,6 +1282,12 @@ taking at most `m` values at each point has at most `m` members. A subfamily of 
 fewer than `𝔠` pairs, each agreeing on a countable set, so some point separates all of them. -/
 theorem erdos_1119_variants_easy_case : type_of% @_root_.Erdos1119.erdos_1119.variants.easy_case :=
   ErdosSwarm.Erdos1119.easy_case
+
+/-- Erdős #470: if no weird number is odd, every weird number has abundancy index `< 4`. Write
+`n = 2^k m` with `m` odd: `m` abundant would make `m`, hence `n`, pseudoperfect, so
+`σ(n) = σ(2^k) σ(m) < 2^(k+1) · 2m = 4n`. -/
+theorem erdos_470_variants_abundancy_index : type_of% @_root_.Erdos470.erdos_470.variants.abundancy_index :=
+  ErdosSwarm.Erdos470.abundancy_index
 
 /-- Erdős #1136 (Müller): the set of `n = 2^i (4q+3)` avoids sums equal to powers of two and has
 density `1/2`, so lower density `> 1/3`. -/
