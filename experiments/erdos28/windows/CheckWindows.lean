@@ -18,6 +18,15 @@ example (H B N : ℕ) (h : N < H) : search H B N = true := (search_iff H B N).mp
 -- `H = N`: cap `0` is infeasible on a nonempty window, and the search agrees.
 example : search 3 0 3 = false := by decide +kernel
 
+-- At cap one the general criterion agrees with the search on every window.
+example (H N : ℕ) : search H 1 N = true ↔ N < H ∨ (N = H ∧ Even H) :=
+  (search_iff H 1 N).trans (feasible_one_iff H N)
+
+example : search 4 1 3 = true := by decide +kernel
+example : search 4 1 4 = true := by decide +kernel
+example : search 3 1 3 = false := by decide +kernel
+example : search 4 1 5 = false := by decide +kernel
+
 -- Ordered counts: the zero summand counts as `0 + 3` and `3 + 0`; a diagonal pair counts once.
 example : sumRep (({0, 3} : Finset ℕ) : Set ℕ) 3 = 2 := by rw [← cnt_eq_sumRep]; decide
 example : sumRep (({2} : Finset ℕ) : Set ℕ) 4 = 1 := by rw [← cnt_eq_sumRep]; decide
@@ -69,6 +78,12 @@ info: 'ErdosSwarm.Erdos28Windows.search_iff' depends on axioms: [propext, Classi
 -/
 #guard_msgs in
 #print axioms search_iff
+
+/--
+info: 'ErdosSwarm.Erdos28Windows.feasible_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms feasible_one_iff
 
 /--
 info: 'ErdosSwarm.Erdos28Windows.feasible_zero_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

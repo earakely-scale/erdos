@@ -1,5 +1,4 @@
-import FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
-import Mathlib.Order.Interval.Finset.Nat
+import ErdosSwarm.Erdos28
 
 /-!
 # Finite representation windows for Erdős Problem 28
@@ -13,6 +12,7 @@ time. Once `k` has been decided, the count at `k` is final, because both summand
 at most `k`. A branch is dropped as soon as that count leaves the window. `search_iff` proves the
 search correct for all `H`, `B` and `N`. The kernel then certifies the first infeasible `N` for
 caps `2`, `3`, `4` from `H = 0`, and for cap `3` from `H = 2`: these are `6`, `13`, `56` and `15`.
+At cap `1`, the feasible windows are exactly the empty windows and the single even targets.
 -/
 
 namespace ErdosSwarm.Erdos28Windows
@@ -165,6 +165,29 @@ theorem search_iff (H B N : ℕ) : search H B N = true ↔ Feasible H B N := by
 /-- Every window that starts above its end is feasible, witnessed by the empty set. -/
 theorem feasible_of_lt {H N : ℕ} (h : N < H) (B : ℕ) : Feasible H B N :=
   ⟨∅, empty_subset _, fun n hH hN ↦ by omega⟩
+
+/-- A nonempty window with exactly one ordered representation at each target consists of
+a single even target. -/
+theorem feasible_one_iff (H N : ℕ) : Feasible H 1 N ↔ N < H ∨ (N = H ∧ Even H) := by
+  constructor
+  · rintro ⟨S, _, hS⟩
+    have even_target (n : ℕ) (hH : H ≤ n) (hN : n ≤ N) : Even n := by
+      obtain ⟨hlo, hhi⟩ := hS n hH hN
+      refine ((Erdos28.sumRep_odd_iff (S : Set ℕ) n).mp ?_).1
+      rw [le_antisymm hhi hlo]
+      exact odd_one
+    rcases lt_trichotomy N H with h | rfl | h
+    · exact Or.inl h
+    · exact Or.inr ⟨rfl, even_target _ le_rfl le_rfl⟩
+    · have hnext := even_target (H + 1) (Nat.le_succ H) h
+      exact (Nat.even_add_one.mp hnext (even_target H le_rfl h.le)).elim
+  · rintro (h | ⟨rfl, k, rfl⟩)
+    · exact feasible_of_lt h 1
+    · refine ⟨{k}, singleton_subset_iff.mpr (mem_range.mpr (by omega)), ?_⟩
+      intro n hlo hhi
+      obtain rfl := le_antisymm hhi hlo
+      rw [← cnt_eq_sumRep]
+      simp [cnt, filter_singleton]
 
 /-- Feasibility is inherited by shorter windows. -/
 theorem Feasible.mono {H B N : ℕ} (h : Feasible H B (N + 1)) : Feasible H B N := by
