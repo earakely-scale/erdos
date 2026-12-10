@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap96.Main96
 import ErdosSwarm.Erdos530Gap94.Census
+import ErdosSwarm.Erdos530Gap94.ContinuousLower
 import ErdosSwarm.Erdos530Gap94.AlphaUpper
 import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.LargeEvent
@@ -24,8 +25,8 @@ The remaining proof obligations are assembled in the last theorem below.
 The library root exports the shared definitions, seed difference graph bound,
 seed graph records, first cover, terminal census, terminal independence bound,
 local representation bounds, first-level leaf size, outer cover assembly, large-event
-union bound, endpoint transfer, scaled lower bound, partner maps, packed score upper
-bound, finite width and deletion probability lemmas.
+union bound, endpoint transfer, continuous lower bound, scaled lower bound, partner maps,
+packed score upper bound, finite width and deletion probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -72,9 +73,7 @@ theorem base_rows : BaseRows := by sorry
 endpoint pulses move apart. -/
 theorem stretch_rows (_hb : BaseRows) (_hd : type_of% @row_of_integer) : AllRows := by sorry
 
-/-- G5. Simultaneously round the center and all atoms. Keep their endpoint
-weights at their physical positions while interpolating both kernels. -/
-theorem continuous_lower (_hg : RoundedLower) : ContinuousLower := by sorry
+-- G5 `continuous_lower` is in ContinuousLower.lean.
 
 /- ## Finite width and deletion -/
 
