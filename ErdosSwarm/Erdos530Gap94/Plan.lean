@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos530Gap96.Main96
 import ErdosSwarm.Erdos530Gap94.Census
+import ErdosSwarm.Erdos530Gap94.AlphaUpper
 import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.LocalReps
 import ErdosSwarm.Erdos530Gap94.SeedFacts
@@ -13,7 +14,8 @@ Interfaces for the proof in `experiments/erdos530/upper-slope/NOTES.md`.
 `PLAN.md` gives the proof outlines, dependencies, and finite grid measurements.
 The remaining proof obligations are assembled in the last theorem below.
 The library root exports the shared definitions, seed difference graph bound,
-terminal census, local representation bounds, endpoint transfer and deletion probability lemmas.
+terminal census, terminal independence bound, local representation bounds,
+endpoint transfer and deletion probability lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -150,15 +152,6 @@ weights at their physical positions while interpolating both kernels. -/
 theorem continuous_lower (_hg : RoundedLower) : ContinuousLower := by sorry
 
 /- ## Finite width and deletion -/
-
-def alpha (P : Leaf) : ℕ := (P.graph.induce (P.live : Set ℕ)).indepNum
-
-def AlphaUpper : Prop :=
-  ∀ {M : ℕ}, LargeHost M → ∀ {C : Finset ℕ}, C ⊆ host M → (C.card : ℝ) ≤ 4 * m M →
-    ∀ P ∈ leaves C (lastLevel M), (alpha P : ℝ) ≤ (1 + eta / 2) * m M
-
-/-- W1. Apply the accepted interval bound to a maximum independent set. -/
-theorem alpha_upper (_hc : Census) : AlphaUpper := by sorry
 
 def PackedUpper : Prop :=
   ∀ {M : ℕ}, LargeHost M → ∀ {C : Finset ℕ}, C ⊆ host M → (C.card : ℝ) ≤ 4 * m M →
