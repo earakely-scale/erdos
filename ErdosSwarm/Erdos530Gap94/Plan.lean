@@ -8,6 +8,7 @@ import ErdosSwarm.Erdos530Gap94.OuterCover
 import ErdosSwarm.Erdos530Gap94.ScaledLower
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.GraphRecords
+import ErdosSwarm.Erdos530Gap94.FirstCover
 import ErdosSwarm.Erdos530Gap94.Probability
 import ErdosSwarm.Erdos530Gap94.Transfer
 import ErdosSwarm.Erdos530Gap94.Width
@@ -19,8 +20,8 @@ Interfaces for the proof in `experiments/erdos530/upper-slope/NOTES.md`.
 `PLAN.md` gives the proof outlines, dependencies, and finite grid measurements.
 The remaining proof obligations are assembled in the last theorem below.
 The library root exports the shared definitions, seed difference graph bound,
-seed graph records, terminal census, terminal independence bound, local
-representation bounds, outer cover assembly, large-event union bound, endpoint
+seed graph records, first cover, terminal census, terminal independence bound,
+local representation bounds, outer cover assembly, large-event union bound, endpoint
 transfer, scaled lower bound, finite width and deletion probability lemmas.
 -/
 
@@ -33,10 +34,6 @@ open ErdosSwarm.Erdos530Gap96 (progCount tent)
 open scoped Classical
 
 noncomputable section
-
-/-- S3. Count size-h seeds and positive-answer sets, then take their decoded unions. -/
-theorem first_cover (_hs : SeedFacts) (_hr : GraphRecords) {M : ℕ} (_hm : LargeHost M) :
-    Cover M (outerSize M) (6 * w M ^ 18) (firstCost M) := by sorry
 
 /- ## Five-rule leaves and packing with the partner map retained -/
 
