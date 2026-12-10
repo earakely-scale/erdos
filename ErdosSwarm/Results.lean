@@ -89,6 +89,7 @@ import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos494PowTwo
 import ErdosSwarm.Erdos494Kruyt
+import ErdosSwarm.Erdos503LowerBound
 import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos494SelfridgeStraus
 import ErdosSwarm.Erdos494PrimeDivisor
@@ -540,6 +541,11 @@ theorem erdos_232_variants_hexagonal_lower_bound : type_of% @_root_.Erdos232.erd
 `(2 + √n)ⁿ`-colourable, so `χ(G_n)` is finite for every `n`. -/
 theorem erdos_704_variants_cube_colouring : type_of% @_root_.Erdos704.erdos_704.variants.cube_colouring :=
   ErdosSwarm.Erdos704.cube_colouring
+
+/-- Erdős #503, Alweiss's lower bound: the `C(n + 1, 2)` pairwise sums of the vertices of a
+regular simplex in `ℝⁿ` form an isosceles set. -/
+theorem erdos_503_variants_lower_bound : type_of% @_root_.Erdos503.erdos_503.variants.lower_bound :=
+  ErdosSwarm.Erdos503.lower_bound
 
 theorem erdos_329_exists_sidon_pos_density : type_of% @_root_.Erdos329.exists_sidon_pos_density :=
   ErdosSwarm.Erdos329.exists_sidon_pos_density
