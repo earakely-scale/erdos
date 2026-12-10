@@ -100,7 +100,7 @@ Every Gap94 module, and what carries over:
 
 ## Numerical rows already checked
 
-The plan's numerical statements are C0 `first_error`, G2′ `group_exclusion` and W0′ `width_row`. Each was evaluated in exact rationals and 60-digit decimals. All hold.
+The plan's numerical statements are C0 `first_error`, G2′ `group_exclusion` and W0′ `width_row`. Each was evaluated in exact rationals and 60-digit decimals. All hold. C0 and G2′ are proved in the root-imported `Rows.lean`, against the definitions in the root-imported `RowParameters.lean` and `Data.lean`; their fixture is `experiments/erdos530/plan-93/CheckRows.lean`.
 
 | Row | Value | Bound |
 |---|---:|---:|
@@ -121,7 +121,7 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | R1–R2 | `final_rules : FinalRules` (threshold Lemma 5). Generalizes Gap94's `terminal_matching_card_le`, which assumes termination under the ordinary thresholds, to termination under the final thresholds \((L,2L,8L^2,16L^2,1024L^3)\). | R0 | 4 |
 | P4 | `incidence_packing` (threshold Lemma 4). Two generalizations of Gap96: `packed_heavy_list_of_common_hits` assumes \(2nJ\le H^2\), and at \(K=16\) P4 only supplies \(16nJ/15\le H^2\). `Discard96.discard_core` assumes a unique listed map at every outsider and gives a \(4nLH\) light-map term. The incidence-level choice of map and the \(2nLH\) bound follow threshold Lemma 4. | — | 3 |
 | G2 | `group_window` (slope2 Lemma 2). Its groups are `group S B g t`: outsiders with `g u = t` and `iso t u ∈ S`. Outsiders without a map are left out, as in slope2 §1. | — | 2 |
-| G2′, C0 | `group_exclusion`, `first_error` | — | 1 |
+| G2′, C0 | `group_exclusion`, `first_error` | — | proved |
 | C1 | `first_leaf_size`. Gap103's record lemmas are applied at density \(\rho=18/L_1\) (their hypothesis \(18\le\rho L_1\)), so \(f_1=18\cdot193/L_1\). | P4, G2, G2′, C0 | 2 |
 | C2 | `outer_cover_of_parts` | K1, C1 | 1 |
 | E1′ | `transfer_budget` (Lemma 3, paired phases). Stated only at the grid radii \(R=n/240\), \(288\le n\), \(8\mid n\), as `ContinuousLower` is. Off the grid it is false: \(M=4,\ R=1/480\) gives 121.47 against \(2W=103.64\) (note 27059). \(\lfloor240R\rfloor\ge288\) is not enough either: \(M=2311,\ R=2311/1920\) gives cross weight 1933.04 against \(M/R=1920\), because a host point rounds to node 289 (note 27073). W only uses certified radii. | — | 3 |
@@ -137,4 +137,4 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | T4 | `large_event`. It takes `FinalRules` explicitly: counting the retained leaves uses final path containment, record bounds and replay. | C2, R1–R2, W, T3, T1 | 2 |
 | H1 | `exact_size_mass` | — | 1 |
 
-The total is about 42 turns. The briefs with no inputs can start at once: K1, R0, P4, G2, G2′/C0, E1′, G1a′, T1–T2 and H1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.
+The total is about 42 turns. The briefs with no inputs can start at once: K1, R0, P4, G2, E1′, G1a′, T1–T2 and H1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.

@@ -567,6 +567,8 @@ import ErdosSwarm.Erdos530Gap94.ContinuousLower
 import ErdosSwarm.Erdos530Gap94.FirstCover
 import ErdosSwarm.Erdos530Gap94.UnitWindow
 import ErdosSwarm.Erdos530Gap94.Main94
+import ErdosSwarm.Erdos530Gap93.Data
+import ErdosSwarm.Erdos530Gap93.Rows
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined
