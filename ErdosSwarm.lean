@@ -167,6 +167,7 @@ import ErdosSwarm.Erdos28PowerMoments
 import ErdosSwarm.Erdos28Radix
 import ErdosSwarm.Erdos28RadixMoments
 import ErdosSwarm.Erdos28RepresentationExcess
+import ErdosSwarm.Erdos28ResidueIntervals
 import ErdosSwarm.Erdos28SidonPrefixes
 import ErdosSwarm.Erdos28SidonSumsetDensity
 import ErdosSwarm.Erdos28SquareTail
