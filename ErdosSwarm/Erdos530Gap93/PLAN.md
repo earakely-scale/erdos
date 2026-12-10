@@ -125,7 +125,7 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | G2 | `group_window` (slope2 Lemma 2). Its groups are `group S B g t`: outsiders with `g u = t` and `iso t u ∈ S`. Outsiders without a map are left out, as in slope2 §1. | — | 2 |
 | G2′, C0 | `group_exclusion`, `first_error` | — | proved |
 | C1 | `first_leaf_size`. Gap103's record lemmas are applied at density \(\rho=18/L_1\) (their hypothesis \(18\le\rho L_1\)), so \(f_1=18\cdot193/L_1\). | P4, G2, G2′, C0 | 2 |
-| C2 | `outer_cover_of_parts` | K1, C1 | 1 |
+| C2 | `outer_cover_of_parts`, in `OuterCover.lean` | K1, C1 | proved |
 | E1′ | `transfer_budget` (Lemma 3, paired phases). Stated only at the grid radii \(R=n/240\), \(288\le n\), \(8\mid n\), as `ContinuousLower` is. Off the grid it is false: \(M=4,\ R=1/480\) gives 121.47 against \(2W=103.64\) (note 27059). \(\lfloor240R\rfloor\ge288\) is not enough either: \(M=2311,\ R=2311/1920\) gives cross weight 1933.04 against \(M/R=1920\), because a host point rounds to node 289 (note 27073). W only uses certified radii. | — | 3 |
 | G1a′ | packed decoder with combined kernel, greedy intervals; Python twin. Local rows from the 791 shared table rows by `sample_lookup.py`'s clipped `segMask`/`assemble` (measured above) | — | 2 |
 | G1b′ | soundness to the integer form of (6) | G1a′ | 3 |

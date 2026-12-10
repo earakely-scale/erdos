@@ -8,7 +8,7 @@ uses the cover and refinements of `experiments/erdos530/upper-slope-threshold/NO
 `PLAN.md` gives the briefs, the reused Gap94 lemmas and the certificate measurement.
 The definitions are in the root-imported `RowParameters.lean` and `Data.lean`; proved briefs
 are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C0, G2′;
-`Rules.lean`: R0; `Probability.lean`: T2, T3, H1).
+`Rules.lean`: R0; `Probability.lean`: T2, T3, H1; `OuterCover.lean`: C2).
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
 -/
@@ -113,10 +113,7 @@ first exclusion of (2) for `⌈m⌉` outsiders. -/
 theorem first_leaf_size (_hp : IncidencePacking) (_hg : GroupWindow)
     (_hx : type_of% @group_exclusion) (_he : type_of% @first_error) : FirstLeafSize := by sorry
 
-/-- C2. Union of the narrow first-refinement outputs over the sample containers; the
-leaf count is Gap103's `leaf_count_of_level`. -/
-theorem outer_cover_of_parts (_hs : type_of% @sample_cover) (_hf : FirstLeafSize) :
-    OuterCover := by sorry
+-- C2 `outer_cover_of_parts` is proved in `Erdos530Gap93/OuterCover.lean`.
 
 /-- W. Lemma 7 from the window inequality, the final rules, the incidence packing with
 `K₀ = 16`, `H = 6L√(m/R)`, the exclusion (2) at `R = 1`, and for `b'' < 5/6` the budget (4)
