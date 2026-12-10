@@ -93,7 +93,7 @@ theorem ncard_sumRep_digitFamily_le_rpow_of_digit_counts {q : ℕ} {D : Finset �
 
 /-- A strict gap between the requested exponent and the mean digit logarithm
 makes the finite counting bound smaller than `q^k` by a geometric factor. -/
-private theorem exists_digit_tilt_lt {q : ℕ} {α : ℝ} {d : ℕ → ℝ} (hq : 0 < q)
+theorem exists_digit_tilt_lt {q : ℕ} {α : ℝ} {d : ℕ → ℝ} (hq : 0 < q)
     (hd : ∀ r < q, 0 < d r)
     (hgap : α * q * Real.log q < ∑ r ∈ range q, Real.log (d r)) :
     ∃ s : ℝ, 0 < s ∧ (q : ℝ) ^ (s * α) * ∑ r ∈ range q, d r ^ (-s) < q := by

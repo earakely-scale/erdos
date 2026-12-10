@@ -147,6 +147,7 @@ import ErdosSwarm.Erdos28DigitDensity
 import ErdosSwarm.Erdos28DigitNoCarry
 import ErdosSwarm.Erdos28DigitPolynomialGrowth
 import ErdosSwarm.Erdos28DigitLogMean
+import ErdosSwarm.Erdos28DigitUpperTail
 import ErdosSwarm.Erdos28DigitPrefixTotals
 import ErdosSwarm.Erdos28DigitProducts
 import ErdosSwarm.Erdos28DigitSmallCounts
