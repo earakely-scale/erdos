@@ -143,6 +143,7 @@ import ErdosSwarm.Erdos28DigitCarries
 import ErdosSwarm.Erdos28DigitDensity
 import ErdosSwarm.Erdos28DigitPrefixTotals
 import ErdosSwarm.Erdos28DigitProducts
+import ErdosSwarm.Erdos28DigitSmallCounts
 import ErdosSwarm.Erdos28DigitWindows
 import ErdosSwarm.Erdos28DigitalBasis
 import ErdosSwarm.Erdos28DigitalMomentGrowth
