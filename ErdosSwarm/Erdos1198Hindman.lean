@@ -14,12 +14,15 @@ to the FS-set of the positive stream `n ↦ n + 1`, covered by the two sets
 `b i` is positive and every finite sum of distinct terms of `b` has the same colour.
 
 Mathlib's `b` need not be increasing, so `a` is built from consecutive blocks of `b`: block `j`
-is `Finset.Ico (start j) (start (j + 1))`, its length is one more than the previous block sum,
-and `a j` is its sum. Each `b i ≥ 1`, so `a j ≥ (length of block j) > a (j - 1)`. A sum of `a`
+is `Finset.Ico (start j) (start (j + 1))`, its length is one more than the previous block sum
+(taken to be `0` before block `0`), and `a j` is its sum. So block `0` has length `1` and block
+`j + 1` has length `a j + 1`. Each `b i ≥ 1`, so `a 0 ≥ 1` and, for every `j`,
+`a (j + 1) ≥ (length of block j + 1) = a j + 1`. A sum of `a`
 over a nonempty `T` is the sum of `b` over the disjoint union of the blocks in `T`, a nonempty
 set of indices, so `Hindman.FS.finsetSum` puts it in the FS-set of `b`.
 
-Status: Lean-checked, unconditional; a solved variant, not the open `erdos_1198`.
+Status: Lean-checked, unconditional; a solved variant. The main `erdos_1198` is research solved
+in Formal Conjectures (answer no, by Smith's 1995 counterexample) and is not proved here.
 -/
 
 namespace ErdosSwarm.Erdos1198
