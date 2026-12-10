@@ -2,6 +2,7 @@ import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos902Lower
+import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos350
 import ErdosSwarm.Erdos1203Lower
@@ -960,6 +961,14 @@ take `n + k = lcm(1, …, x)`, whose `π(x)` distinct primes and `log lcm(1, …
 give a summand `≥ log ψ(x) / log x → 1` (Chebyshev); the supremum is finite since `ω(m)! ≤ m`. -/
 theorem erdos_1203_variants_lower_bound : type_of% @_root_.Erdos1203.erdos_1203.variants.lower_bound :=
   ErdosSwarm.Erdos1203.lower_bound
+
+/-- Erdős #1194, `limsup a_n / n = ∞` for every perfect difference set ([Er80, p. 100]). If
+`a_n < K n` for all `n ≥ N`, then above some bound every pair `b < a` of `A` has `a < K (a - b)`, so
+each block `A ∩ (y, 2y]` has at most `K` elements. Then the differences in `(y, 2y]` give
+`y ≤ (K + 1) K · |A ∩ [1, 2Ky]|`, while the Sidon property gives
+`|A ∩ [1, X]|² ≤ |A ∩ [1, X]| + 2X + 1`, which is impossible for large `y`. -/
+theorem erdos_1194_variants_limsup_eq_top : type_of% @_root_.Erdos1194.erdos_1194.variants.limsup_eq_top :=
+  ErdosSwarm.Erdos1194.limsup_eq_top
 
 /-- Erdős #1194, a perfect difference set of positive integers exists (greedy construction, Lev
 2004): whenever `d` is not yet a difference, add `z` and `z + d` with `z = 2 max A + d + 1`. Each
