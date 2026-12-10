@@ -133,6 +133,7 @@ import ErdosSwarm.Erdos292Egyptian
 import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
+import ErdosSwarm.Erdos287
 import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos650Two
@@ -1112,6 +1113,12 @@ theorem erdos_1008 : type_of% @_root_.Erdos1008.erdos_1008 :=
 all denominators available terminates (the numerator of the remainder strictly decreases). -/
 theorem erdos_282_variants_fibonacci : type_of% @_root_.Erdos282.erdos_282.variants.fibonacci :=
   @ErdosSwarm.Erdos282.fibonacci
+
+/-- Erdős #287, gap `≥ 2` (Erdős 1932): if `1 < n₁ < ⋯ < n_k` (`k ≥ 2`) and `∑ 1/nᵢ = 1`, some gap
+`n_{i+1} - nᵢ` is at least `2`; `1` is not a sum of reciprocals of consecutive integers, since the
+unique term of largest 2-adic valuation makes the sum's 2-adic valuation negative. -/
+theorem erdos_287_variants_gap_at_least_two : type_of% @_root_.Erdos287.erdos_287.variants.gap_at_least_two :=
+  ErdosSwarm.Erdos287.gap_at_least_two
 
 /-- Erdős #295, textbook helper `exists_k`: for every `N`, `1` is a sum `1/n₁ + ⋯ + 1/n_k` with
 `N ≤ n₁ < ⋯ < n_k`. Take `1/N' + ⋯ + 1/(K-1)` just below `1` and expand the rest greedily. -/
