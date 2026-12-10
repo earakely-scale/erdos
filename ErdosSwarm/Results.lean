@@ -69,6 +69,7 @@ import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos470Abundancy
 import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos329Turan
+import ErdosSwarm.Erdos338Bateman
 import FormalConjectures.ErdosProblems.«1191»
 import FormalConjectures.ErdosProblems.«158»
 import ErdosSwarm.Erdos39LogLiminf
@@ -550,6 +551,11 @@ theorem erdos_329_variants_kruckeberg_1961 : type_of% @Erdos329.erdos_329.varian
 /-- Erdős–Turán (1941): every Sidon set has upper square-root density at most `1`. -/
 theorem erdos_329_variants_turan_1941 : type_of% @Erdos329.erdos_329.variants.turan_1941 :=
   fun _ hA => ErdosSwarm.Erdos329.sidonUpperDensity_le_one hA
+
+/-- Bateman: for `h ≥ 3`, `{1} ∪ {x > 0 : h ∣ x}` has basis order `h` and no restricted order
+(`h * (N + 1) + 2` is never a sum of distinct elements, which are `0` or `1` mod `h`). -/
+theorem erdos_338_variants_bateman : type_of% @Erdos338.erdos_338.variants.bateman :=
+  ErdosSwarm.Erdos338.bateman
 
 /-- Erdős's logarithmic liminf bound for an infinite Sidon set, with uniform constant eight. -/
 theorem erdos_1191_variants_liminf_le : type_of% @_root_.Erdos1191.erdos_1191.variants.liminf_le :=
