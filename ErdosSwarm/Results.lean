@@ -124,6 +124,7 @@ import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos554LowerBound
 import ErdosSwarm.Erdos554CycleFive
+import ErdosSwarm.Erdos1198Hindman
 import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944KGeFive
@@ -1037,6 +1038,12 @@ theorem erdos_554_variants_lower_bound : type_of% @_root_.Erdos554.erdos_554.var
 /-- The one-colour Ramsey number of the five-cycle is five. -/
 theorem erdos_554_multicolourGraphRamsey_one_cycleGraph_five : type_of% @_root_.Erdos554.multicolourGraphRamsey_one_cycleGraph_five :=
   ErdosSwarm.Erdos554CycleFive.multicolourGraphRamsey_one_cycleGraph_five
+
+/-- Hindman's theorem for `2`-colourings of `ℕ`, with a strictly increasing positive sequence all of
+whose finite sums of distinct terms have one colour (Hindman 1974; Mathlib's ultrafilter proof, with
+the terms grouped into consecutive blocks of growing sum), a solved variant of Erdős #1198. -/
+theorem erdos_1198_variants_hindman : type_of% @_root_.Erdos1198.erdos_1198.variants.hindman :=
+  ErdosSwarm.Erdos1198.hindman
 
 /-- Kitamura's 48-vertex graph witnesses the four-chromatic case of Dirac's conjecture. -/
 theorem erdos_944_variants_dirac_conjecture_k_eq_four : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_eq_four :=
