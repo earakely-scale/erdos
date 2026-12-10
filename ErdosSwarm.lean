@@ -341,6 +341,7 @@ import ErdosSwarm.Erdos39
 import ErdosSwarm.Erdos39BoundedDifferences
 import ErdosSwarm.Erdos39Compactness
 import ErdosSwarm.Erdos39FamilyPrefixes
+import ErdosSwarm.Erdos39FinitePrefix
 import ErdosSwarm.Erdos39GreedyTriples
 import ErdosSwarm.Erdos39SparsePrefix
 import ErdosSwarm.Erdos39LogLiminf
