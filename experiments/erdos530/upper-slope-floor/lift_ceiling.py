@@ -2,12 +2,13 @@
 """Exact branch-and-bound for the ceiling of lifted terminal pairs (NOTES.md, Section 4).
 
 For a lift with p = floor(M/v) bounded, theta = (M - p v)/v, lambda = |Sigma|/sqrt(v) and
-mu = |Sigma cap J|/sqrt(v), the limit pair obeys (Lemma 4.2)
+mu = |Sigma cap J|/sqrt(v), the limit pair obeys (Lemma 4.2; u <= 1 when p = 0)
     x <= X = lambda/r,   u <= (p lambda + mu)/r, so u - X <= T = ((p-1) lambda + mu)/r,
-    r = sqrt(p + theta), 0 <= lambda <= 1,
-    mu <= min(lambda, theta lambda + sqrt((1-lambda^2) theta (1-theta))),
-and by monotonicity in x and u (Lemma 4.3)
-    min(1,t)/(1-x) <= max(1, min(1, T)/(1 - X)).
+    r = sqrt(p + theta) >= 1 for p >= 1, 0 <= lambda <= 1,
+    mu <= min(lambda, theta lambda + sqrt((1-lambda^2) theta (1-theta))).
+By Lemma 4.3, for x < 1: if u <= 1 then min(1,t)/(1-x) <= 1; if u > 1 then p >= 1,
+X < 1 and, by monotonicity in x and u,
+    min(1,t)/(1-x) <= min(1, T)/(1 - X).
 This script proves  min(1,T)/(1-X) <= BOUND  for every p >= 1 and all (theta, lambda) in
 [0,1]^2, with Python Fractions and outward-rounded square roots:
   * p >= 3: X <= 1/sqrt(3), so the ratio is at most 1/(1 - 1/sqrt 3) < BOUND.
