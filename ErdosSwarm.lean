@@ -574,6 +574,7 @@ import ErdosSwarm.Erdos530Gap94.LargeEvent
 import ErdosSwarm.Erdos530Gap94.Probability
 import ErdosSwarm.Erdos530Gap93.Probability
 import ErdosSwarm.Erdos530Gap93.OuterCover
+import ErdosSwarm.Erdos530Gap93.FirstLeafSize
 import ErdosSwarm.Erdos530Gap94.Transfer
 import ErdosSwarm.Erdos530Gap94.ContinuousLower
 import ErdosSwarm.Erdos530Gap94.FirstCover

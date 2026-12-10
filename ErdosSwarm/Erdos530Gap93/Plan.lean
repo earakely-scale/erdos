@@ -8,7 +8,8 @@ uses the cover and refinements of `experiments/erdos530/upper-slope-threshold/NO
 `PLAN.md` gives the briefs, the reused Gap94 lemmas and the certificate measurement.
 The definitions are in the root-imported `RowParameters.lean` and `Data.lean`; proved briefs
 are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C0, G2′;
-`Rules.lean`: R0; `Probability.lean`: T1, T2, T3, H1; `OuterCover.lean`: C2).
+`Rules.lean`: R0; `Probability.lean`: T1, T2, T3, H1; `FirstLeafSize.lean`: C1;
+`OuterCover.lean`: C2).
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
 G3′ `stretch_rows` is proved in the root-imported `StretchRows.lean`.
@@ -106,11 +107,7 @@ theorem base_rows : BaseRows := base_rows_of_edges edge_rows
 the scalar squares, and average the source phase with the image phase `v'`. -/
 theorem continuous_lower (_hr : AllRows) : ContinuousLower := by sorry
 
-/-- C1. Ordinary rules at `L₁` (Gap103 record `18·193/L₁`, `Q₄ ≤ 2mL₁³`,
-`P₃ ≤ 18 m^{3/2} √L₁`, seed `J = 2`, `V = 0`), packing with `K₀ = 2`, `H = 3√m`, then the
-first exclusion of (2) for `⌈m⌉` outsiders. -/
-theorem first_leaf_size (_hp : IncidencePacking) (_hg : GroupWindow)
-    (_hx : type_of% @group_exclusion) (_he : type_of% @first_error) : FirstLeafSize := by sorry
+-- C1 `first_leaf_size` is proved in `Erdos530Gap93/FirstLeafSize.lean`.
 
 -- C2 `outer_cover_of_parts` is proved in `Erdos530Gap93/OuterCover.lean`.
 
