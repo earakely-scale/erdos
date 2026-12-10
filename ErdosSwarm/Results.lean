@@ -150,6 +150,7 @@ import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos1187PrimeStep
 import ErdosSwarm.Erdos1190LtOne
+import ErdosSwarm.Erdos1193SumRep
 import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos649
@@ -1161,6 +1162,10 @@ sets of sizes `L / n`, so `∑ 1 / n ≤ 1`; equality means they cover `[0, L)`,
 for a primitive `(max S)`-th root of unity `ζ` gives `0 = ζ ^ b * (L / max S)`. -/
 theorem erdos_1190_variants_lt_one : type_of% @_root_.Erdos1190.erdos_1190.variants.lt_one :=
   @ErdosSwarm.Erdos1190.erdos_1190_lt_one
+
+/-- There are exactly `n + 1` ordered pairs of natural numbers whose sum is `n`. -/
+theorem erdos_1193_variants_sumRep_univ : type_of% @_root_.Erdos1193.erdos_1193.variants.sumRep_univ :=
+  ErdosSwarm.Erdos1193.sumRep_univ
 
 /-- Erdős #1008, Folkman: `K_{n,n²}` has `n³` edges, and every subgraph with more than
 `n² + C(n,2)` edges contains a `C₄`. In a `C₄`-free subgraph the 2-subsets of the left
