@@ -131,6 +131,7 @@ import ErdosSwarm.Erdos28DigitalBasis
 import ErdosSwarm.Erdos28DigitalMomentGrowth
 import ErdosSwarm.Erdos28DigitalMoments
 import ErdosSwarm.Erdos28DigitalRays
+import ErdosSwarm.Erdos28DisjointCollisions
 import ErdosSwarm.Erdos28ExcessMesh
 import ErdosSwarm.Erdos28ExcessMeshLimit
 import ErdosSwarm.Erdos28FamilyFourfoldDensity
