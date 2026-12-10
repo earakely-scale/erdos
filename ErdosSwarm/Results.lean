@@ -49,6 +49,7 @@ import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos767Czipszer
+import ErdosSwarm.Erdos767Posa
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
 import ErdosSwarm.Erdos982
@@ -681,6 +682,12 @@ theorem erdos_1008_variants_lower_bound : type_of% @_root_.Erdos1008.erdos_1008.
 with `k` chords at `u`, so some vertex of `s` has at most `k + 1` neighbours in `s`. -/
 theorem erdos_767_variants_czipszer : type_of% @_root_.Erdos767.erdos_767.variants.czipszer :=
   ErdosSwarm.Erdos767.czipszer
+
+/-- Erdős #767, Pósa: `g 1 n = 2 n - 4` for `n ≥ 4`. Four vertices span at most four edges (five
+edges would be a triangle plus a vertex joined to two of its corners, a 4-cycle with a chord), and
+deleting a vertex with at most two neighbours inducts. `K_{2, n-2}` attains the bound. -/
+theorem erdos_767_variants_posa : type_of% @_root_.Erdos767.erdos_767.variants.posa :=
+  ErdosSwarm.Erdos767.posa
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
