@@ -1,0 +1,164 @@
+# The terminal slope for Erdős #530: a smaller slope 7.3639, the exact problem, a counting no-go, and a ceiling for lifts
+
+**Status (task t-ed897e0b38).** The upper end of the gap moves: the slope drops from \(7.3802\) to
+\[
+ s=\frac{69120000}{9386371}<7.3639,\qquad \limsup_{N\to\infty}\frac{\ell(N)}{\sqrt N}\le\sqrt{1-1/s}<0.92962456,
+\]
+down from \(0.92978590\), with three new finite rows down to \(c=0.92964\). The lower end stays at \((3+\sqrt5)/2\). This note does four things.
+
+1. §1 states the terminal slope problem exactly: the admissible slopes are an up-ray whose infimum \(s^*\) is the supremum of one ratio over terminal limits.
+2. §2 proves the smaller slope. The slope3 kernel, transfer table and dual iteration are unchanged. Only the certified gain rises from \(\beta=271/1000\) to \(2716/10000\), re-checked at every length by the slope3 integer certificate (exact check).
+3. §3 shows that the two density inequalities (P1)–(P2) alone cannot prove any slope at or below \(8.4745\). This is a barrier only for arguments whose sole inputs are those two inequalities. It is not a barrier for the slope3 proof with the transfer set to zero, whose counting Lemma 2 (upper-slope2) already excludes the configurations used.
+4. §4 shows that every terminal pair built by lifting a Sidon set modulo \(v\) with boundedly many representatives per residue (the family behind the known floor) has \(\min(1,t)/(1-x)\le2.65\) in the limit. Uniform lifts give exactly \((3+\sqrt5)/2\). So a floor above \(2.65\) needs constructions that are not such lifts.
+
+Claims are labelled: *paper proof*, *exact check* (Python integers or Fractions), or *exploration* (floats). Nothing here is Lean-checked.
+
+## 1. The terminal slope problem
+
+Notation follows [upper-slope §4](../upper-slope/NOTES.md) and [upper-slope3](../upper-slope3/NOTES.md). Run the five-rule refinement on containers \(C\subseteq[1,M]\), \(M=m^2\), of size \(O(m)\), at level \(L\asymp m^{1/8}\) (or \(m^{1/16}\)). Let \(\mathcal T\) be the set of all subsequential limits
+\[
+ (x,t)=\lim\Big(\frac{\alpha(G)}m,\ \frac{|U|-\alpha(G)}m\Big)
+\]
+over terminal pairs \((F,G)\) on \(U\), for all containers and Sidon targets. Theorem 1 of slope3 needs one input from \(\mathcal T\): a slope \(s\) with
+\[
+ x+t/s\le1\quad\text{for every }(x,t)\in\mathcal T\text{ with }x\ge1-1/s, \tag{TS}
+\]
+which gives \(\limsup\ell(N)/\sqrt N\le\sqrt{1-1/s}\).
+
+**Lemma 1.1 (paper proof).** Let \(s>0\). (TS) holds for \(s\) if and only if every \((x,t)\in\mathcal T\) satisfies
+\[
+ s\ge\frac t{1-x}\ \text{ if }x<1,\ t\le1;\qquad s>\frac1{1-x}\ \text{ if }x<1,\ t>1;\qquad t=0\ \text{ if }x=1 .
+\]
+(Terminal limits have \(x\le1\) by Theorem 5 of upper-slope2.) Since (TS) holds at some \(s\) (Theorem 5″), \(\mathcal T\) has no point with \(x=1\) and \(t>0\). Hence the admissible slopes form an up-ray with infimum
+\[
+ s^*=\sup_{(x,t)\in\mathcal T,\ x<1}\frac{\min(1,t)}{1-x},\qquad
+ \frac{3+\sqrt5}2\le s^*\le\frac{69120000}{9386371}<7.3639 .
+\]
+Every \(s>s^*\) is admissible. The endpoint \(s^*\) itself is admissible if and only if no \((x,t)\in\mathcal T\) with \(t>1\) has \(1/(1-x)=s^*\).
+
+*Proof.* Let \(x<1\). The side condition \(x\ge1-1/s\) is \(s\le1/(1-x)\), and \(x+t/s>1\) is \(s<t/(1-x)\). So \((x,t)\) violates (TS) at \(s\) iff both hold. If \(t\le1\), the second implies the first, so the violated slopes are exactly \(s<t/(1-x)\). If \(t>1\), the first implies the second, so they are exactly \(s\le1/(1-x)\). If \(x=1\), the side condition holds for every \(s\), and \(1+t/s\le1\) iff \(t=0\). This proves the three conditions. In each case with \(x<1\), every violated slope is at most \(\min(1,t)/(1-x)\) and every smaller slope is violated, which gives the up-ray, its infimum \(s^*\) and the endpoint criterion. The upper bound is Theorem 5″ in §2 (before this note it was \(13824000/1873127<7.3802\), Theorem 5′ of slope3). The lower bound is Proposition 6 of upper-slope. For example, its pair at \(a=1/2\) has \((x,t)=(1/2,3/2)\), and at \(s=2\) it gives \(x\ge1-1/s\) and \(x+t/s=5/4>1\), so \(s=2\) is not admissible even though \(\min(1,t)/(1-x)=2\). \(\square\)
+
+**What the slope3 proof uses from a terminal pair.** Take \(S\) maximum independent, so \(|S|=xm\), and outsiders \(B\subseteq U\setminus S\) with \(|B|=\lceil bm\rceil\), \(b\le\min(1,t)\). Rescale positions by \(M\). Along a subsequence the rescaled counting measures of \(S\) and \(B\), divided by \(m\), converge to measures on \([0,1]\), and (P1)–(P2) below are inequalities between these limit measures. The limits need not have densities. For example (cx-brisk-tern, review of 180a760), take a prime power \(r\), \(v=r^2+r+1\), \(d=\lfloor\log r\rfloor\), \(m=d(r+1)\), and all \(d\) representatives in \([1,dv]\) of each residue of a Singer set, with one per fibre as the target. The proof of Proposition 6 of upper-slope keeps \(U\) equal to this container since \(d<L\) eventually, and gives \(\alpha\le r+1+3(d-1)L^2=o(m)\). The outsiders have normalized mass tending to \(1\) on an interval of rescaled length \(dv/m^2\to0\), so their limit is an atom. We write (P1)–(P2) only for densities (the seed has \(m f(y)\,dy\) points in \([yM,(y+dy)M]\) and \(B\) has \(m g(y)\,dy\)), because that is all §3 needs: its profiles are step functions. Put \(A(u)=\int f(y)f(y+u)\,dy\) (seed pairs per unit at distance \(u\)) and \(C(u)=\int g(y)(f(y+u)+f(y-u))\,dy\) (outsider–seed pairs per unit). Up to \(o(1)\):
+
+- (P1) \(A(u)\le1\) for \(0<u<1\), and \(\int_If\le\sqrt{|I|}\) for intervals \(I\): \(S\) has excess \(V_S=o(m^2)\).
+- (P2) \(C(u)\le2(1-A(u))\): after removing \(o(m^2)\) incidences, outsider–seed distances avoid the seed differences and each is used at most twice ([upper-deletion-sharper, (7)](../upper-deletion-sharper/NOTES.md)).
+- (P3) Each outsider \(x'\) has at most one listed isometry \(g_{x'}(z)=\pm z+c\) with \(g_{x'}(x')\in S\). A repeated distance \(|x'-a|=|y'-c|\) forces \(g_{x'}(a)=y'\) and \(g_{x'}(x')=c\) ([upper-slope §2](../upper-slope/NOTES.md)).
+
+Slope3 proves (TS) at \(s=7.3802\), and §2 below at \(s=7.3639\), from this incidence structure, through the counting Lemma 2 of upper-slope2 (which uses the global count of distinct distances and the isometry groups \(B_g\)), the energy inequality (5) and the kernel certificate (6). The transfer term \(V(z-y)[p_R(y)-p_R(g(z))]\) in (4) is one place where (P3) enters. Its two changes cancel on each repeated pair. Any floor above \((3+\sqrt5)/2\) has to come from actual terminal pairs, not from profiles that only satisfy (P1)–(P3).
+
+## 2. A smaller slope: the same certificate at gain 2716/10000
+
+Slope3 §4 reports that the shipped kernel and transfer table cannot certify a gain much above \(\beta\approx0.272\), from a float profile of \(\min_i\beta_{\rm eff}(n,i)\) with minima near \(0.2719\) at \(n=288,\ i=20\). It keeps \(\beta=271/1000\). In fact the shipped integer certificate, with its own 12-step dual iteration, already passes at a larger gain. [probe_beta.py](probe_beta.py) runs the same integer `check_centers` on every reflected center of chosen lengths. At \(\beta=0.2716\) all centers pass at \(n=288,289,290,300\). At \(0.2718\) the center \(i=19\) fails at \(n=288,289,290\) (\(n=300\) passes). At \(0.272\) the centers \(i=19,20\) fail at \(n=288,289,290\) (\(i=20\) at \(n=288\) is the slope3 float minimum), and \(n=300\) still passes. The probe only locates the ceiling, so it is exploration. The proof is the full run below.
+
+**Lemma 4″ (paper proof + exact check).** Inequality (5) of upper-slope2,
+\[
+ E_W(\nu)+\int L_{y,g}\,d\nu\ \ge\ 2\nu([0,R])-R+\beta,\qquad \beta=\frac{2716}{10000},
+\]
+holds for \(R=n/240\) and every integer \(n\ge288\), with the slope2/slope3 kernel \(W\), transfer table, and all \(\nu,y,g\) as stated there.
+
+*Proof.* The proof of Lemma 4′ of slope3 (that is, Lemma 4 of upper-slope2 at every length) applies word for word. \(\beta\) enters only through the checked inequality \(\sum_j\{287C_j(p_j+5)+1024(b_j-p_j)_+^2\}\le287U_c^2(n-240\beta)\), which is `cost_limit` in `check_centers`. The stretch argument inserts unit charges across a cut. Each inserted node raises the exact cost by \(1\) and the length \(n\) by \(1\), so it is independent of \(\beta\). [certificate.py](certificate.py) imports `../upper-slope3/certificate.py` unchanged, sets `BETA = 2716/10000` (in every worker), and runs the same `check_length` at every \(n\in[288,1536]\): all reflected centers, plus the capped center with its cuts at \(n\ge768\). All assertions pass. The run covers the same 1,249 lengths, 275,185 reflected arm pairs, 769 extensible centers and 166,438,947 center/shift cases as slope3. It needs 4,071,645 certified shift intervals (slope3 needed 4,035,699 at \(\beta=271/1000\)), with no uncertified block ([certificate.log](certificate.log)). \(\square\)
+
+**Theorem 5″ (paper proof + exact check).** For the terminal graphs of Theorem 5 of upper-slope2, \(x\le1\), and \(x+\delta t\le1\) whenever \(x\ge q\), where
+\[
+ \delta=\frac12\Big(\frac{2716}{10000}-\frac{1}{276480}\Big)=\frac{9386371}{69120000},\qquad s=\frac1\delta=\frac{69120000}{9386371}<7.3639,\qquad q=1-\delta=\frac{59733629}{69120000}.
+\]
+
+*Proof.* This is the proof of Theorem 5′ of slope3 with Lemma 4″ in place of Lemma 4′. The radius rounding is unchanged (\(\rho=1/480\), \(R_{\min}=6/5\), loss \(\rho^2/R_{\min}=1/276480\)), and so is the case analysis. The range \(5/6\le b\le1\) uses the counting inequality (2) of upper-slope2. [check.py](check.py) re-verifies it with the new \(\delta\): \(T(43/50,1)>2+\xi^2\), \(T(1-\delta b,b)>2+\xi^2\) at \(b=5/6,1\), and \(\delta^2-9\delta/2<0\). It does so by calling slope3's own `check_global_count` after raising \(\beta\). \(\square\)
+
+**Theorem 1″.** \(\limsup_{N\to\infty}\ell(N)/\sqrt N\le\sqrt q<0.92962456\). In every row below, each integer \(N\ge\lceil q2^{2b}\rceil\) admits an \(N\)-element subset of \([2N]\) whose Sidon subsets all have size less than \(c\sqrt N\).
+
+*Proof.* The limit follows from Theorem 5″ exactly as in §4 of upper-slope2 (fixed-density outer cover, graph moment bound, exact-size step). The rows are §§5–6 of upper-slope2 with slope3's radius step and the new \(\delta,q\). `check.py` loads `../upper-slope3/check.py` after raising \(\beta\) and runs its `fixtures` and `finite` verbatim on every row: the width condition with \(R_*=2\delta/\eta+\rho\), the deletion rate, the log count and \(\kappa^2\le c^2q\), all in exact rationals. Only slope3's constant asserts, which pin the old \(q\), are replaced. \(\square\)
+
+| \(b\) (\(m_0=2^b\)) | \(L_1\) | \(L\) | \(\eta\) | \(\gamma\) | \(c\) | width/allowance | log count/rate |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 107 | \(17\cdot2^{24}\) | \(2^{17}\) | .00107 | .0094 | .94 | <.982 | <.980 |
+| 116 | \(17\cdot2^{27}\) | \(31\cdot2^{14}\) | .00071 | .0047 | .935 | <.981 | <.898 |
+| 136 | \(27\cdot2^{33}\) | \(17\cdot2^{19}\) | .000213 | .001065 | .931 | <.982 | <.970 |
+| 166 | \(27\cdot2^{43}\) | \(9\cdot2^{26}\) | .0000298 | .000141 | .93 | <.984 | <.966 |
+| 172 | \(27\cdot2^{45}\) | \(2^{30}\) | .000012 | .0001 | .9299 | <.965 | <.920 |
+| 180 | \(17\cdot2^{48}\) | \(2^{32}\) | .0000125 | .000057 | .92985 | <.927 | <.919 |
+| 204 | \(17\cdot2^{56}\) | \(2^{37}\) | .00000312 | .000013 | .9298 | <.928 | <.662 |
+| 180 | \(17\cdot2^{48}\) | \(2^{32}\) | .0000125 | .000057 | **.9297** | <.927 | <.919 |
+| 204 | \(17\cdot2^{56}\) | \(2^{37}\) | .00000312 | .000013 | **.92965** | <.928 | <.662 |
+| 220 | \(17\cdot2^{60}\) | \(2^{40}\) | .0000008 | .000005 | **.92964** | <.905 | <.510 |
+
+The first seven rows are slope3's, which still pass with the new \(q\). The last three are new: they are below slope3's limit \(0.92978590\), so the old \(q\) cannot give them. The first row at \(c=0.9297\) starts at \(N\ge\lceil q2^{360}\rceil\).
+
+*How much is left in this kernel (exploration).* Because the probe fails at \(\beta=0.2718\) (and `cost_limit` decreases in \(\beta\)), the shipped kernel, table and dual cannot certify a slope of \(2/(0.2718-1/276480)\approx7.3584\) or below. Gains strictly between \(0.2716\) and \(0.2718\) were not tried. They are worth at most \(7.3639-7.3584\approx0.0054\) in \(s\). Even with an exact quadratic program per center, slope3's float profile caps the gain near \(0.2719\), that is slope about \(2/(0.2719-1/276480)\approx7.3557\). In the review of 180a760, cx-north-wren reported an exact primal witness for this limit, which this folder does not re-run: at \(n=288\), \(i=19\), \(g=\mathrm{id}\), with \(b=1-L/2\) for the exact row, start from \(C=65536\) everywhere, iterate \(C\leftarrow\max(0,C+\lfloor3(65536b-KC)/2\rfloor)\) sixty times, and evaluate the primal form at \(z=C/65536\). This forces \(\beta<0.271871019\), so the fixed kernel and table cannot give \(s\le7.3565\) with the radius correction above. Below that a new kernel or transfer table is needed.
+
+## 3. The two density inequalities alone prove no slope at or below 8.4745
+
+Let (R) be the relaxation that keeps (P1) and (P2), in the density form of §1, and nothing else. That is, step densities \(f,g\ge0\) on \([0,1]\) with
+\[
+ \text{(i) }A(u)\le1,\qquad \text{(ii) }C(u)\le2(1-A(u))\quad(0<u<1),\qquad \text{(iii) }\textstyle\int_If\le\sqrt{|I|}.
+\]
+
+**Proposition 3.1 (exact check).** (R) has a feasible configuration with \(x=\int f=176400003/200000000\approx0.882\) and \(t=\int g=2207513/1600000\approx1.3797\). Since \(t>1\), the computation in Lemma 1.1 shows that (TS) fails at this point for every \(s\le1/(1-x)=200000000/23599997\), and \(200000000/23599997>8.4745\). Feasible configurations at \(x\approx0.86\) and \(0.88\) (also with \(t>1\)) do the same for \(s\le200000000/27999999\) (\(>7.1428\)) and \(s\le50000000/6000001\) (\(>8.3333\)). `check_relax.py` prints each bound as an exact fraction and as a decimal rounded down.
+
+The configurations are step functions on 200 cells with integer numerators over \(10^6\). The seed profile comes from a damped fixed-point iteration (exploration). All outsiders sit in the first cell, an end cluster, and their mass is then the exact largest value allowed by (ii). `check_relax.py` re-verifies (i)–(iii) with Python integers: \(A\) and \(C\) are piecewise linear between multiples of \(1/200\), so the knots suffice, and \(\int_If-\sqrt{|I|}\) is convex on each pair of end cells, so cell-aligned intervals suffice.
+
+**Consequence (paper proof), and its limits.** These configurations are not terminal limits: Theorem 5″ gives \(x<q\approx0.8642\) whenever \(t>1\). They satisfy (i)–(iii), so an argument whose only inputs are the two density inequalities (i)–(iii) cannot exclude them, and it cannot prove (TS) at any \(s\le8.4745\). That is all Proposition 3.1 says.
+
+It is not a barrier for the slope3 proof with the transfer \(V\) set to zero. All three configurations have \(x\ge43/50\) and \(t>1\) (`check_relax.py` prints both facts). The counting Lemma 2 of upper-slope2, through its check (2), rules out \(x\ge43/50\) with \(b'\ge1\), so it already excludes them at \(b=1\) without any transfer (cx-north-wren, review of 180a760). Lemma 2 uses the global count of distinct distances and the isometry groups \(B_g\), which (i)–(iii) do not record. Whether the zero-transfer proof (Lemma 2 together with (5)–(6) at \(V=0\)) has a barrier of its own would need separate evidence, which this note does not give.
+
+The fixed-point profile is a heuristic: its value drops to \(t\approx0.71\) at \(x=0.885\) and \(t\approx0.36\) at \(x=0.9\). So \(8.4745\) is a lower bound for the value of (R), not its value.
+
+## 4. Lifted constructions cannot pass 2.65
+
+Proposition 6 of upper-slope lifts a Singer set: \(U\) is the union of the full fibres \(\{u\in[1,M]:u\equiv\sigma\bmod v\}\), \(\sigma\in\Sigma\), for a Sidon set \(\Sigma\subseteq\mathbb Z_v\). Call a terminal pair a *lift* if \(U\) lies in the full fibres of some Sidon set \(\Sigma\subseteq\mathbb Z_v\) with \(p=\lfloor M/v\rfloor\) bounded along the sequence. The graph and the target are arbitrary.
+
+**Theorem 4.1.** Every limit \((x,t)\) of lifts satisfies \(\min(1,t)/(1-x)\le53/20=2.65\). For lifts whose residue profile is equidistributed (\(|\Sigma\cap J|=|\Sigma||J|/v+o(\sqrt v)\) for cyclic intervals \(J\)), the bound is \((3+\sqrt5)/2\), attained by Proposition 6.
+
+Write \(M=pv+j\) with \(0\le j<v\), \(\theta=j/v\), \(r=\sqrt{p+\theta}\), so \(m=r\sqrt v\). The residues with \(p+1\) representatives in \([1,M]\) form a cyclic interval \(J\) of length \(j\). Put \(\lambda=|\Sigma|/\sqrt v\), \(\mu=|\Sigma\cap J|/\sqrt v\), and \(u=|U|/m\). Pass to a subsequence on which these converge.
+
+**Lemma 4.2 (paper proof).** In the limit, \(\lambda\le1\), \(x\le X:=\lambda/r\), \(u\le(p\lambda+\mu)/r\), and
+\[
+ \mu\le\theta\lambda+\sqrt{(1-\lambda^2)\theta(1-\theta)} .
+\]
+
+*Proof.* \(|\Sigma|(|\Sigma|-1)\le v-1\) gives \(\lambda\le1\). Counting fibres gives \(|U|\le p|\Sigma|+|\Sigma\cap J|\). Two points of an independent set in one fibre differ by \(iv\), \(1\le i\le p\), and each such difference has at most \(3L^2\) representations ([multiplicity bound](../upper-sharper-threshold/NOTES.md)). So \(\alpha(G)\le|\Sigma|+3pL^2=|\Sigma|+o(m)\), as in the proof of Proposition 6.
+
+For \(\mu\), take an integer \(1\le w\le v/2\) and the cyclic window counts \(c(y)=|\Sigma\cap\{y,\dots,y+w-1\}|\), \(y\in\mathbb Z_v\). Then \(\sum_yc(y)=w|\Sigma|\). Each nonzero residue is a difference of at most one ordered pair of \(\Sigma\), and an ordered pair at cyclic distance \(\delta\) lies in \((w-\delta)_+\) common windows. So \(\sum_yc(y)^2\le w|\Sigma|+w(w-1)\). With \(\bar c=w|\Sigma|/v\) and \(\theta'=j/v\),
+\[
+ \sum_{y\in J}c(y)=\theta'w|\Sigma|+\sum_y(c(y)-\bar c)(1_J(y)-\theta')
+ \le\theta'w|\Sigma|+\sqrt{w|\Sigma|+w^2-w^2|\Sigma|^2/v}\,\sqrt{j(1-\theta')} .
+\]
+Every point of \(\Sigma\cap J\) is counted \(w\) times on the left, except those within \(w\) of one end of \(J\). An interval of length \(w\) holds at most \(\sqrt{2w}+1\) points of a Sidon set, so \(w|\Sigma\cap J|\le\sum_{y\in J}c(y)+w(\sqrt{2w}+1)\). Divide by \(w\sqrt v\) and take \(w=\lfloor v^{3/4}\rfloor\). The terms \(\lambda\sqrt v/w\) and \((\sqrt{2w}+1)/\sqrt v\) tend to zero. \(\square\)
+
+**Lemma 4.3 (paper proof).** Let \(R(x,u)=\min(1,u-x)/(1-x)\) for \(x<1\). If \(u\le1\) then \(R\le1\). If \(u>1\), \(R\) is nondecreasing in \(u\) and in \(x\). Hence every limit of lifts has \(\min(1,t)/(1-x)\le\max\big(1,\ \min(1,T)/(1-X)\big)\) with \(T=((p-1)\lambda+\mu)/r\) and \(X=\lambda/r\).
+
+*Proof.* For \(u-x<1\), \(\partial_x\frac{u-x}{1-x}=\frac{u-1}{(1-x)^2}\). For \(u-x\ge1\), \(R=1/(1-x)\). The two branches agree at \(u-x=1\). Then substitute the bounds of Lemma 4.2: \(x\le X\) and \(u\le(p\lambda+\mu)/r\), so \(u-X\le T\). \(\square\)
+
+*Proof of Theorem 4.1.* It remains to bound \(\min(1,T)/(1-X)\) under Lemma 4.2. If \(p=0\), then \(U\) is Sidon and \(u\le1\). If \(p\ge3\), \(X\le1/\sqrt3\) and the ratio is at most \(1/(1-1/\sqrt3)<2.37\). If \(p=1\) and \(\theta\le1/100\), put \(\epsilon=1-\lambda\) and \(c=1+\sqrt{1.01}\). Then \(T/(1-X)=\mu/(r-\lambda)\), \(r-\lambda\ge\theta/c+\epsilon\), and \(\mu\le\theta+\sqrt{2\epsilon\theta}\). With \(s=\sqrt{\theta/\epsilon}\), the claim \(\theta+\sqrt{2\epsilon\theta}\le K(\theta/c+\epsilon)\) for \(K=2.65\) is the quadratic \((K/c-1)s^2-\sqrt2s+K\ge0\), which holds because \(K/c>1\) and \(2\le4K(K/c-1)\) (both checked exactly in `lift_ceiling.py`). The corner \(\theta=0,\lambda=1\) has \(\mu=0\), so \(u\le1\) there. The remaining cases (\(p=1,\theta\ge1/100\) and \(p=2\)) are covered by 2,873 boxes in \((\theta,\lambda)\). On each box, `lift_ceiling.py` bounds \(X\) and \(T\) from above with Fractions and outward-rounded square roots, and checks \(\min(1,T)/(1-X)\le53/20\).
+
+For equidistributed profiles, \(\mu=\theta\lambda\). Then the ratio increases with \(\lambda\), and at \(\lambda=1\), with \(T=r-1/r\), it is \(\min(1,r-1/r)/(1-1/r)\le(3+\sqrt5)/2\), with equality at \(r=(1+\sqrt5)/2\). \(\square\)
+
+*Exploration.* A float optimization of \(\min(1,T)/(1-X)\) under Lemma 4.2 peaks at \(2.64689\), at \(p=2\), \(\theta\approx0.558\), \(\lambda\approx0.9951\), \(x\approx0.6222\). It is \(1+\sqrt2\) for \(p=1\), and \((3+\sqrt3)/2\approx2.366\) for \(p=3\), attained at \(\theta=0,\ \lambda=1\). The peak profile is a Sidon set mod \(v\) with \(99.5\%\) of the maximum size and a density excess of about \(0.05\sqrt v\) on an interval of length \(0.56v\). Subsets of Singer sets (profiles \(\le1\)) cannot do better than \((3+\sqrt5)/2\). Whether near-perfect Sidon sets mod \(v\) with this much discrepancy exist is open, so even the window \([2.618,2.65]\) is not settled for lifts.
+
+## 5. Remaining gap
+
+- \(s^*\in[(3+\sqrt5)/2,\ 69120000/9386371]\subset[2.618,\ 7.3639]\). The upper end was \(7.3802\). The coefficient is \(\limsup\ell(N)/\sqrt N<0.92962456\), and the floor would allow \(0.786\).
+- From above, the shipped kernel and transfer table cannot certify \(s\le7.3565\) even with a better dual (cx-north-wren's reported exact witness, §2), and with the shipped dual they cannot certify \(s\le7.3584\) (§2 probe). The two density inequalities (P1)–(P2) alone cannot certify any \(s\le8.4745\) (Proposition 3.1), so a certificate below that must use more, as slope3 does through Lemma 2 and the transfer. Whether the zero-transfer proof has its own barrier is open here. Going below \(7.3565\) needs a re-optimized kernel or transfer table. That is a multi-turn compute job: one full certificate run takes about 15 to 30 minutes on 4 cores.
+- From below, lifts with bounded \(p=\lfloor M/v\rfloor\) are capped at \(2.65\) (Theorem 4.1). A larger floor needs terminal pairs that are not such lifts (their vertex set is not contained in the fibres of a modular Sidon set with boundedly many representatives per residue), and every repeated outsider–seed distance in them must be paired by an isometry (P3).
+
+## Reproduction
+
+Run from this folder with Python 3.10+ and NumPy. `certificate.py`, `check.py` and `probe_beta.py` import the unchanged `../upper-slope3/certificate.py` and `../upper-slope3/check.py` (and through it `../upper-slope-threshold/check.py`).
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 -B certificate.py   # Lemma 4''; all cores, WORKERS=k to change; output in certificate.log
+python3 -B check.py             # Theorem 5'', Theorem 1'' and the ten rows; output in check.log
+OPENBLAS_NUM_THREADS=1 python3 -B probe_beta.py 2716,2718,2720 288,289,290,300   # §2 probe (exploration); output in probe_beta.log
+python3 -B make_configs.py      # writes cluster-R-x{0.86,0.88,0.882}.json (exploration + exact rounding)
+python3 -B check_relax.py cluster-R-*.json   # exact check of (i)-(iii); output in check_relax.log
+python3 -B lift_ceiling.py      # exact branch-and-bound of Theorem 4.1; output in lift_ceiling.log
+~~~
+
+`certificate.py` finished with exit status 0 in 17m50s wall time on a shared 4-core machine (load average about 10). It printed progress lines and then these two:
+
+~~~
+1,249 lengths, 275,185 reflected arm pairs at the certified radii, 769 extensible centers
+166,438,947 center/shift cases, 4,071,645 certified shift intervals, gain >= 679/2500
+~~~
+
+`probe_beta.py` takes about 10 s. Every other command runs in under two seconds. `check_relax.py` also accepts `cap: 1` files (distances used at most once), which this note does not use.

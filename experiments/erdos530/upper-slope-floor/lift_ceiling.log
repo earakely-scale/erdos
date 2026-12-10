@@ -1,0 +1,3 @@
+p=1: theta in [1/100,1] covered by 1336 boxes, largest box bound 2.64962 <= 53/20
+p=2: theta in [0,1] covered by 1537 boxes, largest box bound 2.65000 <= 53/20
+lift ceiling: every lifted terminal pair refutes no slope above 53/20 (2873 boxes)

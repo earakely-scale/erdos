@@ -1,0 +1,12 @@
+beta=679/2500 n=288: failing centers none
+beta=679/2500 n=289: failing centers none
+beta=679/2500 n=290: failing centers none
+beta=679/2500 n=300: failing centers none
+beta=1359/5000 n=288: failing centers [19]
+beta=1359/5000 n=289: failing centers [19]
+beta=1359/5000 n=290: failing centers [19]
+beta=1359/5000 n=300: failing centers none
+beta=34/125 n=288: failing centers [19, 20]
+beta=34/125 n=289: failing centers [19, 20]
+beta=34/125 n=290: failing centers [19, 20]
+beta=34/125 n=300: failing centers none

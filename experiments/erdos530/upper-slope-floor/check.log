@@ -1,0 +1,11 @@
+N >= ceil(q 2^214), c=47/50, width/allowance < 982/1000, log count/rate < 980/1000
+N >= ceil(q 2^232), c=187/200, width/allowance < 981/1000, log count/rate < 898/1000
+N >= ceil(q 2^272), c=931/1000, width/allowance < 982/1000, log count/rate < 970/1000
+N >= ceil(q 2^332), c=93/100, width/allowance < 984/1000, log count/rate < 966/1000
+N >= ceil(q 2^344), c=9299/10000, width/allowance < 965/1000, log count/rate < 920/1000
+N >= ceil(q 2^360), c=18597/20000, width/allowance < 927/1000, log count/rate < 919/1000
+N >= ceil(q 2^408), c=4649/5000, width/allowance < 928/1000, log count/rate < 662/1000
+N >= ceil(q 2^360), c=9297/10000, width/allowance < 927/1000, log count/rate < 919/1000
+N >= ceil(q 2^408), c=18593/20000, width/allowance < 928/1000, log count/rate < 662/1000
+N >= ceil(q 2^440), c=23241/25000, width/allowance < 905/1000, log count/rate < 510/1000
+delta = 9386371/69120000, slope 1/delta = 69120000/9386371 < 7.3639, sqrt(q) < 0.92962456

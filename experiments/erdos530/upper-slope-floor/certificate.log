@@ -1,0 +1,16 @@
+  100 lengths done, 22s
+  200 lengths done, 89s
+  300 lengths done, 209s
+  400 lengths done, 310s
+  500 lengths done, 426s
+  600 lengths done, 593s
+  700 lengths done, 709s
+  800 lengths done, 815s
+  900 lengths done, 910s
+  1000 lengths done, 982s
+  1100 lengths done, 1031s
+  1200 lengths done, 1060s
+1,249 lengths, 275,185 reflected arm pairs at the certified radii, 769 extensible centers
+166,438,947 center/shift cases, 4,071,645 certified shift intervals, gain >= 679/2500
+exit 0
+Thu Dec 10 12:38:32 UTC 2026
