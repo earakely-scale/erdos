@@ -106,6 +106,17 @@ def Matched (S B : Finset ℕ) (A : Finset (ℕ × ℕ)) (g : ℕ → Bool × �
     ∀ p ∈ A, ∀ r ∈ A, p ≠ r → ((p.1 : ℤ) - p.2).natAbs = ((r.1 : ℤ) - r.2).natAbs →
       (r.1 : ℤ) = iso (g p.1) p.2 ∧ (r.2 : ℤ) = iso (g p.1) p.1
 
+def loss (B S : Finset ℕ) (L : ℕ) (J H P Q : ℝ) : ℝ :=
+  8 * (B.card : ℝ) ^ 2 * J * S.card / H ^ 2 +
+    B.card * (L : ℝ) * (1 + 300 * J + 8 * H) + 48 * P + 100 * Q
+
+def MappedPacking : Prop :=
+  ∀ {U S B : Finset ℕ} {G : SimpleGraph ℕ} {L : ℕ} {J H : ℝ},
+    S ⊆ U → G.IsIndepSet (S : Set ℕ) → B ⊆ U \ S → RepBound S J →
+    (∀ v ∈ U, (U.filter (G.Adj v)).card ≤ L) → 1 ≤ H → 2 * (B.card : ℝ) * J ≤ H ^ 2 →
+    ∃ (A : Finset (ℕ × ℕ)) (g : ℕ → Bool × ℤ), Matched S B A g ∧
+      (((B ×ˢ S) \ A).card : ℝ) ≤ loss B S L J H (progCount U) (edgeFreeQuadruples G U).card
+
 /- ## Endpoint weights at the two outsiders sharing a distance -/
 
 def W (z : ℝ) : ℝ := (5 / 16) * tent (1 / 320) z + (11 / 16) * tent (186 / 320) z

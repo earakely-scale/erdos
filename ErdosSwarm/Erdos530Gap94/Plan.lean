@@ -5,6 +5,7 @@ import ErdosSwarm.Erdos530Gap94.GridRows
 import ErdosSwarm.Erdos530Gap94.LargeEvent
 import ErdosSwarm.Erdos530Gap94.LocalReps
 import ErdosSwarm.Erdos530Gap94.OuterCover
+import ErdosSwarm.Erdos530Gap94.OuterLeafSize
 import ErdosSwarm.Erdos530Gap94.ScaledLower
 import ErdosSwarm.Erdos530Gap94.SeedFacts
 import ErdosSwarm.Erdos530Gap94.GraphRecords
@@ -21,8 +22,9 @@ Interfaces for the proof in `experiments/erdos530/upper-slope/NOTES.md`.
 The remaining proof obligations are assembled in the last theorem below.
 The library root exports the shared definitions, seed difference graph bound,
 seed graph records, first cover, terminal census, terminal independence bound,
-local representation bounds, outer cover assembly, large-event union bound, endpoint
-transfer, scaled lower bound, finite width and deletion probability lemmas.
+local representation bounds, first-level leaf size, outer cover assembly, large-event
+union bound, endpoint transfer, scaled lower bound, finite width and deletion probability
+lemmas.
 -/
 
 namespace ErdosSwarm.Erdos530Gap94
@@ -55,16 +57,7 @@ theorem scaled_records {u : ℝ} (hu : 12 ≤ u) (C I : Finset ℕ)
   exact ⟨Erdos530Gap103.fixed_card_le_of_level hl h18 hI hs,
     Erdos530Gap103.leaf_count_of_level C hl hr hr1 h18⟩
 
-def loss (B S : Finset ℕ) (L : ℕ) (J H P Q : ℝ) : ℝ :=
-  8 * (B.card : ℝ) ^ 2 * J * S.card / H ^ 2 +
-    B.card * (L : ℝ) * (1 + 300 * J + 8 * H) + 48 * P + 100 * Q
-
-def MappedPacking : Prop :=
-  ∀ {U S B : Finset ℕ} {G : SimpleGraph ℕ} {L : ℕ} {J H : ℝ},
-    S ⊆ U → G.IsIndepSet (S : Set ℕ) → B ⊆ U \ S → RepBound S J →
-    (∀ v ∈ U, (U.filter (G.Adj v)).card ≤ L) → 1 ≤ H → 2 * (B.card : ℝ) * J ≤ H ^ 2 →
-    ∃ (A : Finset (ℕ × ℕ)) (g : ℕ → Bool × ℤ), Matched S B A g ∧
-      (((B ×ˢ S) \ A).card : ℝ) ≤ loss B S L J H (progCount U) (edgeFreeQuadruples G U).card
+-- `loss` and `MappedPacking` are in Data.lean.
 
 /-- P1. Use the public partner-returning core before the Gap96 wrapper
 projects its conclusion to a bound of two incidences per distance. -/
@@ -105,10 +98,7 @@ theorem mapped_packing : MappedPacking := by
   linarith only [hz, hbad, hprod, hP, hQ]
 
 -- `OuterLeafSize`, `OuterCover` and C2 `outer_cover_of_parts` are in OuterCover.lean.
-
-/-- C1. First refinement of a seed container. Only targets of size at least
-`outerSize M` need a narrow output. -/
-theorem outer_leaf_size (_hc : Census) (_hp : MappedPacking) : OuterLeafSize := by sorry
+-- C1 `outer_leaf_size` is in OuterLeafSize.lean.
 
 /- ## The integer grid, extending the two arms, and common-phase rounding -/
 
