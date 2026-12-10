@@ -120,7 +120,7 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 |---|---|---|---:|
 | K1 | `sample_cover` (slope2 Lemma 6) | — | 3 |
 | R0 | `followT_ordinary`, in `Rules.lean` (t-e44bba0cc3) | — | proved |
-| R1–R2 | `final_rules : FinalRules` (threshold Lemma 5). Generalizes Gap94's `terminal_matching_card_le`, which assumes termination under the ordinary thresholds, to termination under the final thresholds \((L,2L,8L^2,16L^2,1024L^3)\). | R0 | 4 |
+| R1–R2 | `final_rules : FinalRules` (threshold Lemma 5). Generalizes Gap94's `terminal_matching_card_le`, which assumes termination under the ordinary thresholds, to termination under the final thresholds \((L,2L,8L^2,16L^2,1024L^3)\). The `replay` field is proved for every threshold tuple as `final_replay` in `Replay.lean` (R1 replay, t-d2525eca06). | R0 | 4 |
 | P4 | `incidence_packing` (threshold Lemma 4). Two generalizations of Gap96: `packed_heavy_list_of_common_hits` assumes \(2nJ\le H^2\), and at \(K=16\) P4 only supplies \(16nJ/15\le H^2\). `Discard96.discard_core` assumes a unique listed map at every outsider and gives a \(4nLH\) light-map term. The incidence-level choice of map and the \(2nLH\) bound follow threshold Lemma 4. | — | 3 |
 | G2 | `group_window` (slope2 Lemma 2). Its groups are `group S B g t`: outsiders with `g u = t` and `iso t u ∈ S`. Outsiders without a map are left out, as in slope2 §1. | — | 2 |
 | G2′, C0 | `group_exclusion`, `first_error` | — | proved |

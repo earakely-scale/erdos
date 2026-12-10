@@ -590,6 +590,7 @@ import ErdosSwarm.Erdos530Gap93.Rows
 import ErdosSwarm.Erdos530Gap93.ScalarRow
 import ErdosSwarm.Erdos530Gap93.FinalCost
 import ErdosSwarm.Erdos530Gap93.Rules
+import ErdosSwarm.Erdos530Gap93.Replay
 import ErdosSwarm.Erdos530Gap93.CombinedDecoder
 import ErdosSwarm.Erdos530Gap93.ChargeCuts
 import ErdosSwarm.Erdos530Gap93.TentReciprocal
