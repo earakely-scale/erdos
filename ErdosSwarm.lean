@@ -777,6 +777,7 @@ import ErdosSwarm.Erdos441Divisors
 import ErdosSwarm.Erdos441Bounds
 import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
+import ErdosSwarm.Erdos983
 
 /-!
 # The erdos swarm's proofs

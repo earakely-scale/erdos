@@ -158,6 +158,7 @@ import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
+import ErdosSwarm.Erdos983
 
 /-!
 # Results
@@ -1229,5 +1230,11 @@ theorem erdos_150_variants_seymour : type_of% @_root_.Erdos150.erdos_150.variant
 5 minimal cuts (its non-adjacent pairs). -/
 theorem erdos_150_variants_erdos_nesetril : type_of% @_root_.Erdos150.erdos_150.variants.erdos_nesetril :=
   ErdosSwarm.Erdos150.erdos_nesetril
+
+/-- Erdős #983, `variants.upper_bound` (Erdős–Straus): `f(π(n)+1, n) ≤ 2π(√n)+1`. Every `a ≤ n` has
+at most one prime factor above `√n`; the primes `≤ √n` and `s+1` large primes with the most
+multiples in `A` (`s = π(√n)`) cover more than `2s+1` elements of `A`. -/
+theorem erdos_983_variants_upper_bound : type_of% @_root_.Erdos983.erdos_983.variants.upper_bound :=
+  ErdosSwarm.Erdos983.upper_bound
 
 end ErdosSwarm.Results
