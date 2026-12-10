@@ -805,6 +805,7 @@ import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
+import ErdosSwarm.Erdos120Finite
 
 /-!
 # The erdos swarm's proofs

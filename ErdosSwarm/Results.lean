@@ -182,6 +182,7 @@ import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
+import ErdosSwarm.Erdos120Finite
 
 /-!
 # Results
@@ -1422,5 +1423,11 @@ theorem erdos_983_variants_upper_bound : type_of% @_root_.Erdos983.erdos_983.var
 least `⌊n/2⌋` triangles. -/
 theorem erdos_1010_variants_rademacher : type_of% @_root_.Erdos1010.erdos_1010.variants.rademacher :=
   ErdosSwarm.Erdos1010.rademacher_fin
+
+/-- Erdős #120, `variants.finite_set` (Steinhaus): for finite `A ⊆ ℝ`, every measurable set of
+positive measure contains an affine copy `a • A + b` with `a ≠ 0`, so no `E` witnesses
+`Erdos120For A`. -/
+theorem erdos_120_variants_finite_set : type_of% @_root_.Erdos120.erdos_120.variants.finite_set :=
+  @ErdosSwarm.Erdos120Finite.erdos_120_finite_set
 
 end ErdosSwarm.Results
