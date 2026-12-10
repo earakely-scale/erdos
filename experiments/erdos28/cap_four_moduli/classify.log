@@ -1,0 +1,203 @@
+== 1. explicit witnesses (brute force is_good) ==
+q= 1 D=[0] |D|=1 max_cyclic=1 good=True
+q= 2 D=[0, 1] |D|=2 max_cyclic=2 good=True
+q= 3 D=[0, 1, 2] |D|=3 max_cyclic=3 good=True
+q= 4 D=[0, 1, 2, 3] |D|=4 max_cyclic=4 good=True
+q= 5 D=[0, 1, 2, 3] |D|=4 max_cyclic=4 good=True
+q= 6 D=[0, 1, 2, 3] |D|=4 max_cyclic=4 good=True
+q= 7 D=[0, 1, 2, 3] |D|=4 max_cyclic=4 good=True
+q= 8 D=[0, 1, 2, 3, 5] |D|=5 max_cyclic=4 good=True
+q= 9 D=[0, 1, 2, 3, 5] |D|=5 max_cyclic=4 good=True
+q=10 D=[0, 1, 2, 3, 6] |D|=5 max_cyclic=4 good=True
+q=11 D=[0, 1, 2, 4, 5, 7] |D|=6 max_cyclic=4 good=True
+q=12 D=[0, 1, 2, 3, 5, 8] |D|=6 max_cyclic=4 good=True
+q=13 D=[0, 1, 2, 4, 5, 7] |D|=6 max_cyclic=4 good=True
+q=14 D=[0, 1, 2, 4, 6, 9] |D|=6 max_cyclic=4 good=True
+q=15 D=[0, 1, 2, 5, 6, 8] |D|=6 max_cyclic=4 good=True
+q=19 D=[0, 1, 3, 4, 8, 10, 14] |D|=7 max_cyclic=4 good=True
+
+== 2. complete DFS for q = 1..56 (no cutoff) ==
+q= 1 good_sets=    1 nodes=        2 sizes=[1]
+      [0]
+q= 2 good_sets=    1 nodes=        3 sizes=[2]
+      [0, 1]
+q= 3 good_sets=    2 nodes=        5 sizes=[2, 3]
+      [0, 1, 2]
+      [0, 1]
+q= 4 good_sets=    3 nodes=        8 sizes=[3, 4]
+      [0, 1, 2, 3]
+      [0, 1, 2]
+      [0, 1, 3]
+q= 5 good_sets=    5 nodes=       13 sizes=[3, 4]
+      [0, 1, 2, 3]
+      [0, 1, 2, 4]
+      [0, 1, 2]
+      [0, 1, 3, 4]
+      [0, 1, 3]
+q= 6 good_sets=    5 nodes=       18 sizes=[4]
+      [0, 1, 2, 3]
+      [0, 1, 2, 4]
+      [0, 1, 2, 5]
+      [0, 1, 3, 4]
+      [0, 1, 3, 5]
+q= 7 good_sets=    5 nodes=       23 sizes=[4]
+      [0, 1, 2, 3]
+      [0, 1, 2, 4]
+      [0, 1, 2, 5]
+      [0, 1, 3, 4]
+      [0, 1, 3, 5]
+q= 8 good_sets=   10 nodes=       41 sizes=[4, 5]
+      [0, 1, 2, 3, 5]
+      [0, 1, 2, 3, 6]
+      [0, 1, 2, 4, 5]
+      [0, 1, 2, 4, 7]
+      [0, 1, 2, 5, 6]
+      [0, 1, 2, 5, 7]
+      [0, 1, 2, 5]
+      [0, 1, 3, 4, 5]
+      [0, 1, 3, 4, 7]
+      [0, 1, 3, 4]
+q= 9 good_sets=   10 nodes=       51 sizes=[4, 5]
+      [0, 1, 2, 3, 5]
+      [0, 1, 2, 3, 7]
+      [0, 1, 2, 4, 5]
+      [0, 1, 2, 4, 6]
+      [0, 1, 2, 5, 7]
+      [0, 1, 3, 4, 5]
+      [0, 1, 3, 4, 6]
+      [0, 1, 3, 4, 7]
+      [0, 1, 3, 4, 8]
+      [0, 1, 3, 4]
+q=10 good_sets=    9 nodes=       67 sizes=[5]
+      [0, 1, 2, 3, 6]
+      [0, 1, 2, 3, 7]
+      [0, 1, 2, 4, 5]
+      [0, 1, 2, 4, 7]
+      [0, 1, 2, 5, 8]
+      [0, 1, 3, 4, 5]
+      [0, 1, 3, 4, 6]
+      [0, 1, 3, 4, 8]
+      [0, 1, 3, 4, 9]
+q=11 good_sets=    8 nodes=       79 sizes=[5, 6]
+      [0, 1, 2, 4, 5, 7]
+      [0, 1, 2, 4, 5]
+      [0, 1, 2, 5, 7]
+      [0, 1, 3, 4, 5, 9]
+      [0, 1, 3, 4, 5]
+      [0, 1, 3, 4, 6, 10]
+      [0, 1, 3, 4, 6]
+      [0, 1, 3, 4, 9]
+q=12 good_sets=    5 nodes=      109 sizes=[6]
+      [0, 1, 2, 3, 5, 8]
+      [0, 1, 2, 3, 7, 10]
+      [0, 1, 2, 4, 5, 7]
+      [0, 1, 3, 4, 5, 10]
+      [0, 1, 3, 4, 6, 11]
+q=13 good_sets=    8 nodes=      126 sizes=[6]
+      [0, 1, 2, 4, 5, 7]
+      [0, 1, 2, 5, 6, 8]
+      [0, 1, 2, 5, 7, 11]
+      [0, 1, 3, 4, 5, 11]
+      [0, 1, 3, 4, 6, 8]
+      [0, 1, 3, 4, 7, 9]
+      [0, 1, 3, 4, 8, 10]
+      [0, 1, 3, 4, 9, 11]
+q=14 good_sets=    3 nodes=      157 sizes=[6]
+      [0, 1, 2, 4, 6, 9]
+      [0, 1, 2, 5, 6, 8]
+      [0, 1, 3, 4, 6, 10]
+q=15 good_sets=    5 nodes=      181 sizes=[6]
+      [0, 1, 2, 5, 6, 8]
+      [0, 1, 3, 4, 6, 10]
+      [0, 1, 3, 4, 7, 9]
+      [0, 1, 3, 4, 8, 10]
+      [0, 1, 3, 4, 9, 11]
+q=16 good_sets=    0 nodes=      208
+q=17 good_sets=    0 nodes=      228
+q=18 good_sets=    0 nodes=      313
+q=19 good_sets=    1 nodes=      344 sizes=[7]
+      [0, 1, 3, 4, 8, 10, 14]
+q=20 good_sets=    0 nodes=      449
+q=21 good_sets=    0 nodes=      464
+q=22 good_sets=    0 nodes=      530
+q=23 good_sets=    0 nodes=      573
+q=24 good_sets=    0 nodes=      642
+q=25 good_sets=    0 nodes=      695
+q=26 good_sets=    0 nodes=      771
+q=27 good_sets=    0 nodes=      814
+q=28 good_sets=    0 nodes=      926
+q=29 good_sets=    0 nodes=      958
+q=30 good_sets=    0 nodes=     1035
+q=31 good_sets=    0 nodes=     1023
+q=32 good_sets=    0 nodes=     1128
+q=33 good_sets=    0 nodes=     1157
+q=34 good_sets=    0 nodes=     1253
+q=35 good_sets=    0 nodes=     1306
+q=36 good_sets=    0 nodes=     1392
+q=37 good_sets=    0 nodes=     1358
+q=38 good_sets=    0 nodes=     1449
+q=39 good_sets=    0 nodes=     1460
+q=40 good_sets=    0 nodes=     1507
+q=41 good_sets=    0 nodes=     1511
+q=42 good_sets=    0 nodes=     1534
+q=43 good_sets=    0 nodes=     1603
+q=44 good_sets=    0 nodes=     1608
+q=45 good_sets=    0 nodes=     1609
+q=46 good_sets=    0 nodes=     1671
+q=47 good_sets=    0 nodes=     1680
+q=48 good_sets=    0 nodes=     1698
+q=49 good_sets=    0 nodes=     1686
+q=50 good_sets=    0 nodes=     1730
+q=51 good_sets=    0 nodes=     1734
+q=52 good_sets=    0 nodes=     1731
+q=53 good_sets=    0 nodes=     1733
+q=54 good_sets=    0 nodes=     1746
+q=55 good_sets=    0 nodes=     1746
+q=56 good_sets=    0 nodes=     1755
+
+== 2b. redundant: the same DFS for q = 57..64 ==
+(already excluded on paper + Lean, see NOTE.md; a consistency check only)
+q=57 good_sets=    0 nodes=     1751
+q=58 good_sets=    0 nodes=     1746
+q=59 good_sets=    0 nodes=     1751
+q=60 good_sets=    0 nodes=     1760
+q=61 good_sets=    0 nodes=     1760
+q=62 good_sets=    0 nodes=     1760
+q=63 good_sets=    0 nodes=     1760
+q=64 good_sets=    0 nodes=     1760
+
+== 3. exhaustive masks for q = 1..20 ==
+q= 1 masks=      2 good=    1 search=    1 agree=True
+q= 2 masks=      4 good=    1 search=    1 agree=True
+q= 3 masks=      8 good=    2 search=    2 agree=True
+q= 4 masks=     16 good=    3 search=    3 agree=True
+q= 5 masks=     32 good=    5 search=    5 agree=True
+q= 6 masks=     64 good=    5 search=    5 agree=True
+q= 7 masks=    128 good=    5 search=    5 agree=True
+q= 8 masks=    256 good=   10 search=   10 agree=True
+q= 9 masks=    512 good=   10 search=   10 agree=True
+q=10 masks=   1024 good=    9 search=    9 agree=True
+q=11 masks=   2048 good=    8 search=    8 agree=True
+q=12 masks=   4096 good=    5 search=    5 agree=True
+q=13 masks=   8192 good=    8 search=    8 agree=True
+q=14 masks=  16384 good=    3 search=    3 agree=True
+q=15 masks=  32768 good=    5 search=    5 agree=True
+q=16 masks=  65536 good=    0 search=    0 agree=True
+q=17 masks= 131072 good=    0 search=    0 agree=True
+q=18 masks= 262144 good=    0 search=    0 agree=True
+q=19 masks= 524288 good=    1 search=    1 agree=True
+q=20 masks=1048576 good=    0 search=    0 agree=True
+
+== 4. cross-check of the Lean cap-four obstruction (computed) ==
+cap 2: first N with Feasible 0 2 N false = 6 (Lean docstring: 6), nodes=7
+cap 3: first N with Feasible 0 3 N false = 13 (Lean docstring: 13), nodes=27
+cap 4: first N with Feasible 0 4 N false = 56 (Lean docstring: 56), nodes=4116
+Lean witness55 [0, 1, 2, 4, 5, 7, 11, 16, 19, 24, 32, 40, 45, 53] gives Feasible 0 4 55: True
+every witness D for q gives Feasible 0 4 (q-1): True
+
+good moduli in 1..56: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19]
+predicted (1..15 and 19): [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19]
+largest good modulus in 1..56: 19
+q >= 57: excluded by not_feasible_zero_four_fiftysix (see NOTE.md)
+
+OK: the good moduli are exactly 1..15 and 19
