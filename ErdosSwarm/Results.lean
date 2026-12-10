@@ -68,6 +68,7 @@ import ErdosSwarm.Erdos1008Forest
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
 import ErdosSwarm.Erdos470Abundancy
+import ErdosSwarm.Erdos479Bang
 import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos329Turan
 import ErdosSwarm.Erdos338Bateman
@@ -1491,6 +1492,12 @@ theorem erdos_1119_variants_easy_case : type_of% @_root_.Erdos1119.erdos_1119.va
 `σ(n) = σ(2^k) σ(m) < 2^(k+1) · 2m = 4n`. -/
 theorem erdos_470_variants_abundancy_index : type_of% @_root_.Erdos470.erdos_470.variants.abundancy_index :=
   ErdosSwarm.Erdos470.abundancy_index
+
+/-- Erdős #479, `variants.neg_two_pow`: for every `i ≥ 1`, `2^n ≡ -2^i (mod n)` for infinitely
+many `n`. From `n ∣ 2^n + 2^i` with `n = K + i ≥ 2^i`, a prime `p` with `orderOf 2 = 2K`
+(Bang's theorem) gives `n p ∣ 2^{np} + 2^i` with `p > n`. -/
+theorem erdos_479_variants_neg_two_pow : type_of% @_root_.Erdos479.erdos_479.variants.neg_two_pow :=
+  ErdosSwarm.Erdos479.neg_two_pow
 
 /-- Erdős #1136 (Müller): the set of `n = 2^i (4q+3)` avoids sums equal to powers of two and has
 density `1/2`, so lower density `> 1/3`. -/
