@@ -829,6 +829,7 @@ import ErdosSwarm.Erdos453Pomerance
 import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos39GreedySequence
 import ErdosSwarm.Erdos712Limit
+import ErdosSwarm.Erdos712CyclicTriples
 import ErdosSwarm.Erdos712Turan
 import ErdosSwarm.Erdos712Tetrahedron
 import ErdosSwarm.Erdos934HOne
