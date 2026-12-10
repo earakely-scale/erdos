@@ -2,6 +2,7 @@ import ErdosSwarm.Erdos530Gap96.Main96
 import ErdosSwarm.Erdos530Gap94.Census
 import ErdosSwarm.Erdos530Gap94.AlphaUpper
 import ErdosSwarm.Erdos530Gap94.GridRows
+import ErdosSwarm.Erdos530Gap94.LargeEvent
 import ErdosSwarm.Erdos530Gap94.LocalReps
 import ErdosSwarm.Erdos530Gap94.OuterCover
 import ErdosSwarm.Erdos530Gap94.ScaledLower
@@ -17,7 +18,7 @@ Interfaces for the proof in `experiments/erdos530/upper-slope/NOTES.md`.
 The remaining proof obligations are assembled in the last theorem below.
 The library root exports the shared definitions, seed difference graph bound,
 terminal census, terminal independence bound, local representation bounds,
-outer cover assembly, scaled lower bound, endpoint transfer and deletion
+outer cover assembly, large-event union bound, scaled lower bound, endpoint transfer and deletion
 probability lemmas.
 -/
 
@@ -189,83 +190,16 @@ theorem error_row {M : ℕ} (hm : LargeHost M) {R : ℝ} (hR : R ∈ Set.Icc 1 m
        _ = (9410 / 93) * (A + B + maxRadius * C) * R := by ring
        _ < _ := mul_lt_mul_of_pos_right hABC hR₀
 
-def FiniteWidth : Prop :=
-  ∀ {M : ℕ}, LargeHost M → ∀ {C : Finset ℕ}, C ⊆ host M → (C.card : ℝ) ≤ 4 * m M →
-    ∀ P ∈ leaves C (lastLevel M), (kappa - recFrac M) * m M ≤ alpha P →
-      (alpha P : ℝ) + (delta : ℝ) * ((P.live.card : ℝ) - alpha P) < (1 + eta) * m M
-
 /-- W6. If the width fails, select ceil(bm) outsiders for
 b = (1 - α/m + η)/δ. The two bounds on the same weighted score contradict W5. -/
 theorem width_of_bounds (_hc : Census) (_ha : AlphaUpper) (_hu : PackedUpper)
     (_hl : ScaledLower) (_he : type_of% @error_row) : FiniteWidth := by sorry
 
-/-- T1. The entropy budget includes the price of conditioning on exactly N survivors. -/
-theorem count_rate {M : ℕ} (hm : LargeHost M) :
-    outerCost M + finalCost M + Real.log ((M : ℝ) + 1) < rate * m M := by
-  let t : ℝ := 2 ^ 14
-  let z := w M / t
-  let K : ℝ := 224 * (7 / 10)
-  obtain ⟨htw, hw16⟩ := scale_facts hm
-  have ht : 0 < t := by norm_num [t]
-  have hz : 1 ≤ z := (one_le_div ht).mpr htw
-  have hz₀ : 0 < z := zero_lt_one.trans_le hz
-  have hw : w M = t * z := by dsimp [z]; field_simp
-  have hlog₂ : Real.log 2 ≤ 7 / 10 := Real.log_two_lt_d9.le.trans (by norm_num)
-  have hlog : Real.log (m M) ≤ K * z := by
-    rw [← hw16, Real.log_pow, hw, Real.log_mul ht.ne' hz₀.ne', show t = (2 : ℝ) ^ 14 from rfl,
-      Real.log_pow]
-    dsimp [K]
-    linarith only [hlog₂, Real.log_le_sub_one_of_pos hz₀, hz]
-  have hlogM : Real.log M ≤ 2 * K * z := by
-    rw [m, Real.log_sqrt (Nat.cast_nonneg M)] at hlog
-    calc Real.log M = 2 * (Real.log M / 2) := by ring
-         _ ≤ 2 * (K * z) := mul_le_mul_of_nonneg_left hlog (by norm_num)
-         _ = _ := by ring
-  have hM : (2 : ℝ) ≤ M := by
-    have hm' : (2 : ℝ) ≤ m M := (by norm_num : (2 : ℝ) ≤ 2 ^ 224).trans hm
-    have hs := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) hm' 2
-    rw [Real.sq_sqrt (Nat.cast_nonneg M)] at hs
-    linarith
-  have hmode : Real.log ((M : ℝ) + 1) ≤ 2 * Real.log M := by
-    have hh : (M : ℝ) + 1 ≤ (M : ℝ) ^ 2 := by nlinarith only [hM, sq_nonneg ((M : ℝ) - 2)]
-    simpa only [Real.log_pow, Nat.cast_ofNat] using Real.log_le_log (by positivity) hh
-  have hmodeCount : outerCost M + finalCost M + Real.log ((M : ℝ) + 1) ≤
-      w M ^ 14 * (122 + 105 / 4 * Real.log (m M)) +
-        (4 + 4 * w M ^ 4 * Real.log M) * Real.log M := by
-    refine (add_le_add (le_refl (outerCost M + finalCost M)) hmode).trans_eq ?_
-    unfold outerCost firstCost finalCost recFrac
-    rw [← hw16]
-    have hw₀ : w M ≠ 0 := (ht.trans_le htw).ne'
-    field_simp
-    ring
-  have hK : 0 ≤ K := by norm_num [K]
-  have ht₀ : 0 ≤ t := ht.le
-  have hbig :
-      122 * t ^ 14 + (105 / 4 * K * t ^ 14) + 8 * K + 16 * t ^ 4 * K ^ 2 < rate * t ^ 16 := by
-    norm_num [t, K, rate]
-  calc
-    _ ≤ _ := hmodeCount
-    _ ≤ (t * z) ^ 14 * (122 + 105 / 4 * (K * z)) +
-        (4 + 4 * (t * z) ^ 4 * (2 * K * z)) * (2 * K * z) := by
-        rw [hw]
-        gcongr
-    _ = 122 * t ^ 14 * z ^ 14 + (105 / 4 * K * t ^ 14) * z ^ 15 +
-          (8 * K) * z ^ 1 + (16 * t ^ 4 * K ^ 2) * z ^ 6 := by ring
-    _ ≤ 122 * t ^ 14 * z ^ 16 + (105 / 4 * K * t ^ 14) * z ^ 16 +
-          (8 * K) * z ^ 16 + (16 * t ^ 4 * K ^ 2) * z ^ 16 := by
-        gcongr <;> norm_num
-    _ = (122 * t ^ 14 + (105 / 4 * K * t ^ 14) + 8 * K + 16 * t ^ 4 * K ^ 2) * z ^ 16 := by ring
-    _ < (rate * t ^ 16) * z ^ 16 := mul_lt_mul_of_pos_right hbig (pow_pos hz₀ _)
-    _ = rate * m M := by rw [← hw16, hw, mul_pow]; ring
+-- T1 (`count_rate`) is proved in LargeEvent.lean.
 
 -- T2 and T3 are proved in Probability.lean.
 
-/-- T4. Union bound over the outer cover and the final leaves. An unretained
-leaf cannot contribute an independent set of the required size. -/
-theorem large_event (_ho : OuterCover) (_hw : FiniteWidth) (_ht : LeafTail)
-    (_hc : type_of% @count_rate) {M : ℕ} (_hm : LargeHost M) :
-    (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
-      1 / ((M : ℝ) + 1) := by sorry
+-- T4 (`large_event`) is proved in LargeEvent.lean.
 
 -- H1 is proved in Probability.lean.
 
