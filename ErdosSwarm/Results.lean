@@ -43,6 +43,7 @@ import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1114Rolle
+import ErdosSwarm.Erdos1113Sierpinski
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
@@ -419,6 +420,11 @@ theorem erdos_1026_variants_lower_bound : type_of% @_root_.Erdos1026.erdos_1026.
 other zeros. -/
 theorem erdos_1114_variants_rolle : type_of% @_root_.Erdos1114.erdos_1114.variants.rolle :=
   @ErdosSwarm.Erdos1114.rolle
+
+/-- Erdős #1113 (Sierpiński 1960): there are infinitely many Sierpiński numbers. Every
+`78557 + 2·3·5·7·13·19·37·73·j` is one, by Selfridge's covering set `{3, 5, 7, 13, 19, 37, 73}`. -/
+theorem erdos_1113_variants_infinitely_many_sierpinski : type_of% @_root_.Erdos1113.erdos_1113.variants.infinitely_many_sierpinski :=
+  @ErdosSwarm.Erdos1113.infinitely_many_sierpinski
 
 /-- Erdős #667: the growth exponent `c(p, q)` is monotone in `q` on `[1, C(p-1, 2) + 1]` (raising
 `q` strengthens local density, so `H(n; p, q)` can only grow). -/

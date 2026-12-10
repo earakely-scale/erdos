@@ -91,6 +91,7 @@ import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1114Rolle
+import ErdosSwarm.Erdos1113Sierpinski
 import ErdosSwarm.Erdos1119Agree
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos20
