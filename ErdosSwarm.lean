@@ -145,6 +145,7 @@ import ErdosSwarm.Erdos28DigitBasisCriterion
 import ErdosSwarm.Erdos28DigitBinomialCounts
 import ErdosSwarm.Erdos28DigitBlockLogMean
 import ErdosSwarm.Erdos28DigitCarries
+import ErdosSwarm.Erdos28DigitCarryMoments
 import ErdosSwarm.Erdos28DigitDensity
 import ErdosSwarm.Erdos28DigitNoCarry
 import ErdosSwarm.Erdos28DigitPolynomialGrowth
