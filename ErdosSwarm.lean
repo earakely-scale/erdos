@@ -131,6 +131,7 @@ import ErdosSwarm.Erdos28AbelPrefix
 import ErdosSwarm.Erdos28AbelResidues
 import ErdosSwarm.Erdos28Collisions
 import ErdosSwarm.Erdos28CubicFirst
+import ErdosSwarm.Erdos28DigitWindows
 import ErdosSwarm.Erdos28DigitalBasis
 import ErdosSwarm.Erdos28DigitalMomentGrowth
 import ErdosSwarm.Erdos28DigitalMoments
