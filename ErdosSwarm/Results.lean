@@ -72,6 +72,7 @@ import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos231
+import ErdosSwarm.Erdos198
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
 import ErdosSwarm.Erdos252K2
@@ -609,6 +610,15 @@ theorem erdos_507_variants_lower_erdos : type_of% @_root_.Erdos507.erdos_507.var
 /-- The binary word `010` has length `2^2 - 1` and contains no abelian square. -/
 theorem erdos_231 : type_of% @_root_.Erdos231.erdos_231 :=
   ErdosSwarm.Erdos231.not_forall_containsAbelianSquare
+
+/-- Erdős #198: the Sidon set `{n ! + n | n}` meets every infinite arithmetic progression, so not
+every Sidon set misses one. -/
+theorem erdos_198 : type_of% @_root_.Erdos198.erdos_198 :=
+  ErdosSwarm.Erdos198.erdos_198
+
+/-- Erdős #198, `concrete`: `{n ! + n | n}` is Sidon and meets every infinite progression. -/
+theorem erdos_198_variants_concrete : type_of% @_root_.Erdos198.erdos_198.variants.concrete :=
+  ErdosSwarm.Erdos198.erdos_198_variants_concrete
 
 theorem erdos_252_variants_k_eq_zero : type_of% @Erdos252.erdos_252.variants.k_eq_zero :=
   ErdosSwarm.Erdos252.k_eq_zero
