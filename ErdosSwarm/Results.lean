@@ -97,6 +97,7 @@ import ErdosSwarm.Erdos499OneLe
 import ErdosSwarm.Erdos36Lower
 import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30ThreeEntry
+import ErdosSwarm.Erdos917Dirac
 import ErdosSwarm.Erdos627Conditional
 import ErdosSwarm.Erdos627Limit
 import ErdosSwarm.Erdos627Lower
@@ -541,6 +542,11 @@ theorem erdos_232_variants_hexagonal_lower_bound : type_of% @_root_.Erdos232.erd
 `(2 + √n)ⁿ`-colourable, so `χ(G_n)` is finite for every `n`. -/
 theorem erdos_704_variants_cube_colouring : type_of% @_root_.Erdos704.erdos_704.variants.cube_colouring :=
   ErdosSwarm.Erdos704.cube_colouring
+
+/-- Erdős #917, Dirac's bound `f₆(4n + 2) ≥ 4n² + 8n + 3`: two copies of `C_{2n+1}` joined by
+all edges between them form a `6`-critical graph. -/
+theorem erdos_917_variants_dirac : type_of% @_root_.Erdos917.erdos_917.variants.dirac :=
+  ErdosSwarm.Erdos917Dirac.f_six_ge
 
 /-- Erdős #503, Alweiss's lower bound: the `C(n + 1, 2)` pairwise sums of the vertices of a
 regular simplex in `ℝⁿ` form an isosceles set. -/
