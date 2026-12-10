@@ -579,6 +579,7 @@ import ErdosSwarm.Erdos530Gap93.Rules
 import ErdosSwarm.Erdos530Gap93.CombinedDecoder
 import ErdosSwarm.Erdos530Gap93.ChargeCuts
 import ErdosSwarm.Erdos530Gap93.TentReciprocal
+import ErdosSwarm.Erdos530Gap93.FinalWindows
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined
