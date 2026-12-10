@@ -163,6 +163,7 @@ import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
+import ErdosSwarm.Erdos961SylvesterSchur
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos453Pomerance
@@ -1504,5 +1505,18 @@ positive measure contains an affine copy `a • A + b` with `a ≠ 0`, so no `E`
 `Erdos120For A`. -/
 theorem erdos_120_variants_finite_set : type_of% @_root_.Erdos120.erdos_120.variants.finite_set :=
   @ErdosSwarm.Erdos120Finite.erdos_120_finite_set
+
+/-- Erdős #961, Sylvester–Schur (Erdős 1934): `k` consecutive integers above `k` contain one with a
+prime factor `> k`. From `C(n,k)` having a prime factor `p > k` for `2k ≤ n`, with `n = m + k - 1`. -/
+theorem erdos_961_sylvester_schur : type_of% @_root_.Erdos961.erdos_961.sylvester_schur :=
+  ErdosSwarm.Erdos961.erdos_961_main
+
+/-- Erdős #961, `variants.well_defined`: `n = k` works, by Sylvester–Schur. -/
+theorem erdos_961_variants_well_defined : type_of% @_root_.Erdos961.erdos_961.variants.well_defined :=
+  ErdosSwarm.Erdos961.erdos_961_well_defined
+
+/-- Erdős #683, Sylvester–Schur: the largest prime factor of `C(n,k)` exceeds `k` for `0 < k ≤ n/2`. -/
+theorem erdos_683_variant_sylvester_schur : type_of% @_root_.Erdos683.erdos_683.variant.sylvester_schur :=
+  ErdosSwarm.Erdos961.erdos_683_variant
 
 end ErdosSwarm.Results
