@@ -48,10 +48,10 @@ theorem log_pow_four_le {x : ℝ} (hx : (2 : ℝ) ^ 166 ≤ x) :
       _ = x / 10 ^ 35 * 115 ^ 66 := by ring
   exact le_of_mul_le_mul_right key (by positivity)
 
-/-- T1. Both record counts, the cover and the factor `M+1` stay below the rate. -/
-theorem count_rate {M : ℕ} (_hm : LargeHost M) :
+/-- The cover, records and exact-size factor leave at least `√M / 10^10` in the exponent. -/
+theorem count_rate_with_slack {M : ℕ} (_hm : LargeHost M) :
     sampleCost M + firstFrac * m M * (1 + Real.log (firstLevel / 18)) + finalCost M +
-      Real.log ((M : ℝ) + 1) < rate * m M := by
+      Real.log ((M : ℝ) + 1) + m M / 10 ^ 10 < rate * m M := by
   unfold finalCost sampleCost
   set x := m M with hxdef
   set p := sampleRate M with hpdef
@@ -122,10 +122,18 @@ theorem count_rate {M : ℕ} (_hm : LargeHost M) :
     have := mul_le_mul_of_nonneg_right hpu hx0.le
     linarith
   have hconst : firstFrac * (1 + (43 * 0.6931471808 + 1 / 2)) +
-      finalFrac * (1 + (29 * 0.6931471808 + 2 / 5)) + 4 / 10 ^ 10 + 6 / 10 ^ 40 < rate := by
+      finalFrac * (1 + (29 * 0.6931471808 + 2 / 5)) +
+        4 / 10 ^ 10 + 6 / 10 ^ 40 + 1 / 10 ^ 10 < rate := by
     norm_num [firstFrac, firstLevel, finalFrac, capA, lastLevel, rate]
   have hE := mul_lt_mul_of_pos_right hconst hx0
   linarith
+
+/-- T1. Both record counts, the cover and the factor `M+1` stay below the rate. -/
+theorem count_rate {M : ℕ} (_hm : LargeHost M) :
+    sampleCost M + firstFrac * m M * (1 + Real.log (firstLevel / 18)) + finalCost M +
+      Real.log ((M : ℝ) + 1) < rate * m M :=
+  (le_add_of_nonneg_right (by positivity : 0 ≤ m M / 10 ^ 10)).trans_lt
+    (count_rate_with_slack _hm)
 
 open private log_cubic_bounds from ErdosSwarm.Erdos530Gap78.Parameters in
 /-- T2. The tilt exponent exceeds the rate, using Gap78's logarithm enclosures. -/

@@ -115,12 +115,12 @@ theorem retained_leaf_count (hr : FinalRules) {M : ℕ} (hm : LargeHost M) {C : 
       congr 1
       ring
 
-/-- T4. The probability of a surviving target is bounded by the outer count times the
-retained leaf count times the single-leaf tail. The strict margin comes from `count_rate`. -/
-theorem large_event (_ho : OuterCover) (_hr : FinalRules) (_hw : FiniteWidth) (_ht : LeafTail)
-    (_hc : type_of% @count_rate) {M : ℕ} (_hm : LargeHost M) :
-    (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
-      1 / ((M : ℝ) + 1) := by
+/-- The union bound for a surviving target, retaining the full count and tail exponent. -/
+theorem large_event_le_exp (_ho : OuterCover) (_hr : FinalRules) (_hw : FiniteWidth)
+    (_ht : LeafTail) {M : ℕ} (_hm : LargeHost M) :
+    (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} ≤
+      Real.exp (sampleCost M + firstFrac * m M * (1 + Real.log (firstLevel / 18)) +
+        finalCost M - rate * m M) := by
   obtain ⟨𝒞, hcountC, hsizeC, hcoverC⟩ := _ho _hm
   let μ := deletionLaw (host M) delta
   let bad (P : Leaf) : Set (Mask (host M)) :=
@@ -173,7 +173,6 @@ theorem large_event (_ho : OuterCover) (_hr : FinalRules) (_hw : FiniteWidth) (_
       rw [sum_const, nsmul_eq_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_right (retained_leaf_count _hr _hm (hsizeC C hC).2)
       (Real.exp_pos _).le
-  have hmode : 0 < (M : ℝ) + 1 := by positivity
   calc
     _ ≤ μ.real (⋃ C ∈ 𝒞, ⋃ P ∈ retainedLeaves M C, bad P) :=
       measureReal_mono hcov (measure_ne_top _ _)
@@ -185,11 +184,15 @@ theorem large_event (_ho : OuterCover) (_hr : FinalRules) (_hw : FiniteWidth) (_
       mul_le_mul_of_nonneg_right hcountC (by positivity)
     _ = Real.exp (outer + finalCost M - rate * m M) := by
       rw [← mul_assoc, ← Real.exp_add, ← Real.exp_add, neg_mul, sub_eq_add_neg]
-    _ < 1 / ((M : ℝ) + 1) := by
-      rw [one_div, ← Real.exp_log hmode, ← Real.exp_neg]
-      apply Real.exp_lt_exp.mpr
-      dsimp only [outer]
-      linarith only [_hc _hm]
+
+/-- T4. The surviving-target probability is below the exact-size comparison threshold. -/
+theorem large_event (_ho : OuterCover) (_hr : FinalRules) (_hw : FiniteWidth) (_ht : LeafTail)
+    (_hc : type_of% @count_rate) {M : ℕ} (_hm : LargeHost M) :
+    (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
+      1 / ((M : ℝ) + 1) := by
+  refine (large_event_le_exp _ho _hr _hw _ht _hm).trans_lt ?_
+  rw [one_div, ← Real.exp_log (by positivity : 0 < (M : ℝ) + 1), ← Real.exp_neg, Real.exp_lt_exp]
+  linarith only [_hc _hm]
 
 end
 
