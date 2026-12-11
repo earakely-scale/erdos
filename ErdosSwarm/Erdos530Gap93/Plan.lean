@@ -14,7 +14,8 @@ are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C
 `ContinuousLower.lean`: G4′–G5′; `TransferBudget.lean`: E1′).
 The assembly from the edge rows, `visible_gap_93_of_edge_rows`, is in `Main93.lean`.
 Threshold Lemma 5 (R1–R2) is proved in `FinalRules.lean`.
-This standalone module has open obligations (`sorry`); the library root does not import it.
+This standalone module has no open obligations: `edge_rows` cites `Final93.lean`, which
+proves it from the per-length replays. The library root does not import this module.
 The last proof below assembles the plan.
 G3′ `stretch_rows` is proved in the root-imported `StretchRows.lean`.
 T4 `large_event` is proved in the root-imported `LargeEvent.lean`.
@@ -45,8 +46,9 @@ root-imported `Rules.lean`, against the definitions in `Data.lean`. -/
 -- E1′ `transfer_budget` is proved in `Erdos530Gap93/TransferBudget.lean`.
 
 /-- G1a′–G1c′. The packed Lean decoder, its soundness to the integer form of (6) with
-`p_j ≤ 2^16 (Tc)_j < p_j + 5`, and the sharded replay of the 516,096 shift intervals. -/
-theorem edge_rows : EdgeRows := by sorry
+`p_j ≤ 2^16 (Tc)_j < p_j + 5`, and the sharded replay of the 516,096 shift intervals.
+Proved in the root-imported `Final93.lean` from the per-length replays. -/
+theorem edge_rows : EdgeRows := Final93.edge_rows
 
 -- G1c′ coverage (`base_rows_of_edges`), H2 `host_bounds`, H3 `host_of_events`, `outer_cover` and
 -- `finite_width_of_edge_rows` are proved in `Erdos530Gap93/Main93.lean`.
@@ -68,7 +70,7 @@ theorem edge_rows : EdgeRows := by sorry
 
 -- H1 `exact_size_mass` is proved in `Erdos530Gap93/Probability.lean`.
 
-/-- Assembly of the proposed bound (`Main93.lean`), from the open edge rows. -/
+/-- Assembly of the bound (`Main93.lean`) from the edge rows. -/
 theorem visible_gap_93 :
     ∀ N : ℕ, 2 ^ 332 ≤ N → (Erdos530FC.ell N : ℝ) < (93 / 100) * Real.sqrt N :=
   visible_gap_93_of_edge_rows edge_rows
