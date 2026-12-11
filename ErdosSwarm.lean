@@ -618,6 +618,7 @@ import ErdosSwarm.Erdos530Gap93.LookupAssembly
 import ErdosSwarm.Erdos530Gap93.SidonPath
 import ErdosSwarm.Erdos530Gap93.SegmentPack
 import ErdosSwarm.Erdos530Gap93.FastLookup
+import ErdosSwarm.Erdos530Gap93.EdgeCover
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined
