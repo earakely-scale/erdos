@@ -154,6 +154,7 @@ import ErdosSwarm.Erdos669BurrGrunbaumSloane
 import ErdosSwarm.Erdos507Upper
 import ErdosSwarm.Erdos507Lower
 import ErdosSwarm.Erdos673Tao
+import ErdosSwarm.Erdos673Average
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
@@ -1265,6 +1266,11 @@ theorem erdos_669_variants_burr_grunbaum_sloane_atLeast : type_of% @_root_.Erdos
 Textbook variant, not the open problem. -/
 theorem erdos_673_variants_tao : type_of% @Erdos673.erdos_673.variants.tao :=
   @ErdosSwarm.Erdos673.tao
+
+/-- Erdős #673, `variants.average`: `(1 / X) ∑_{n ≤ X} G n → ∞`, via Tao's `τ(k) / 2 ≤ G (2k)` and
+`∑_{k ≤ Y} τ(k) ≥ Y (log (Y + 1) - 1)`. -/
+theorem erdos_673_variants_average : type_of% @_root_.Erdos673.erdos_673.variants.average :=
+  ErdosSwarm.Erdos673.average
 
 /-- Borwein–Loring for Erdős #261: with `n = 2^(m+1) - m - 2`, `n/2^n = ∑_{n<k≤n+m} k/2^k`.
 Textbook variant, not the open problem. -/
