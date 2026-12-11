@@ -139,6 +139,7 @@ import ErdosSwarm.Erdos30
 import ErdosSwarm.Erdos21CardLower
 import ErdosSwarm.Erdos21KFiveCovers
 import ErdosSwarm.Erdos21Lower
+import ErdosSwarm.Erdos23Tight
 import ErdosSwarm.Erdos21FFive
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28AbelLimits
