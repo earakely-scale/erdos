@@ -126,6 +126,7 @@ import ErdosSwarm.Erdos707MianChowla
 import ErdosSwarm.Erdos707Hall
 import ErdosSwarm.Erdos384Strict
 import ErdosSwarm.Erdos392
+import ErdosSwarm.Erdos397
 import ErdosSwarm.Erdos712Limit
 import ErdosSwarm.Erdos712Turan
 import FormalConjectures.ErdosProblems.«707»
@@ -887,6 +888,11 @@ one. Pairing neighbouring factors gives `2 A(n) ≤ A_low(n) + 1`, and `n! ≤ n
 `n ^ n / n! ≤ e ^ n` gives `A(n) ≥ n / 2 − n / (2 log n)`. -/
 theorem erdos_392_variants_implication : type_of% @_root_.Erdos392.erdos_392.variants.implication :=
   ErdosSwarm.Erdos392.implication
+
+/-- Erdős #397 (Somani): infinitely many disjoint `M, N` with `∏_M C(2i, i) = ∏_N C(2j, j)`,
+namely `M = {a, 2a+2, c}`, `N = {a+1, 2a, c+1}` with `c = 8a² + 8a + 1`, `a ≥ 2`. -/
+theorem erdos_397 : type_of% @_root_.Erdos397.erdos_397 :=
+  ErdosSwarm.Erdos397.erdos_397
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently
