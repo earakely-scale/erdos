@@ -211,6 +211,7 @@ import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos368Subpower
 import ErdosSwarm.Erdos370
+import ErdosSwarm.Erdos379
 import ErdosSwarm.Erdos727
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
@@ -1605,6 +1606,13 @@ largest prime factor. By #368 `variants.subpower` with `δ = 1/4`, infinitely ma
 `P(n(n+1)) ≤ n^{1/4} < √n`, and `P(n)`, `P(n+1)` are both at most `P(n(n+1))`. -/
 theorem erdos_370 : type_of% @_root_.Erdos370.erdos_370 :=
   ErdosSwarm.Erdos370.erdos_370
+
+/-- Erdős #379: `limsup S(n) = ∞`, where `S n` is the largest `s` such that every `C(n, k)`,
+`1 ≤ k < n`, has a prime-power factor `p ^ s`. For an odd prime `q > 2^s` and `n = 2^a` with
+`2^a ≡ 1 (mod q^s)`, Kummer's theorem gives `2^s ∣ C(n, k)` unless `2^(a−s+1) ∣ k`, and then
+`k mod q ∉ {0, 1}` gives `s` base-`q` carries, so `q^s ∣ C(n, k)`. -/
+theorem erdos_379 : type_of% @_root_.Erdos379.erdos_379 :=
+  ErdosSwarm.Erdos379.erdos_379
 
 /-- Erdős #727, `variants.k_1` (Balakran): `((n+1)!)² ∣ (2n)!` for infinitely many `n`. Take primes
 `r < q < 2r` with `3r + 1 ≤ 2q` (the accepted 457/500 prime interval supplies `q` for each large

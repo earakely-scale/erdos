@@ -957,6 +957,7 @@ import ErdosSwarm.Erdos477
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos368Subpower
 import ErdosSwarm.Erdos370
+import ErdosSwarm.Erdos379
 import ErdosSwarm.Erdos727
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos1048Best
