@@ -166,6 +166,7 @@ import ErdosSwarm.Erdos882LowerBound
 import ErdosSwarm.Erdos882Greedy
 import ErdosSwarm.Erdos878Barreto
 import ErdosSwarm.Erdos872
+import ErdosSwarm.Erdos264
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos292Egyptian
@@ -355,6 +356,12 @@ elements. Each prime `q ≤ n` has its largest power `Q ≤ n` comparable with s
 `a` serves two primes, since `n < Q · R` for the top powers of two different primes. -/
 theorem erdos_872_variants_prime_question : type_of% @_root_.Erdos872.erdos_872.variants.prime_question :=
   ErdosSwarm.Erdos872.prime_question
+
+/-- Erdős #264, `parts.i` (Kovač–Tao): `2^n` is not an irrationality sequence. With `b n ∈ [1, 6]`,
+the gaps of `1 / (2^n + j)` are at most the range of `1 / (2^(n+1) + j)`, so a greedy choice
+realises every `x` between `∑ 1 / (2^n + 6)` and `∑ 1 / (2^n + 1)`, in particular a rational. -/
+theorem erdos_264_parts_i : type_of% @_root_.Erdos264.erdos_264.parts.i :=
+  ErdosSwarm.Erdos264.parts_i
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper

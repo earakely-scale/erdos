@@ -885,6 +885,7 @@ import ErdosSwarm.Erdos882LowerBound
 import ErdosSwarm.Erdos882Greedy
 import ErdosSwarm.Erdos878Barreto
 import ErdosSwarm.Erdos872
+import ErdosSwarm.Erdos264
 import ErdosSwarm.Erdos588Transfer
 import ErdosSwarm.Erdos588GridBound
 import ErdosSwarm.Erdos358
