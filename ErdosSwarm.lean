@@ -876,6 +876,7 @@ import ErdosSwarm.Erdos1179LowerBound
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos650Selfridge
+import ErdosSwarm.Erdos650Suranyi
 import ErdosSwarm.Erdos645
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal

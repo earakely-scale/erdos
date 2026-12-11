@@ -166,6 +166,7 @@ import ErdosSwarm.Erdos1179LowerBound
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos650Selfridge
+import ErdosSwarm.Erdos650Suranyi
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos1187PrimeStep
@@ -1406,6 +1407,13 @@ pairwise coprime; by Chinese remaindering all their multiples in one interval `(
 a set of `2m` integers. -/
 theorem erdos_650_variants_erdos_selfridge : type_of% @_root_.Erdos650.erdos_650.variants.erdos_selfridge :=
   ErdosSwarm.Erdos650.Selfridge.f_sq_le
+
+/-- Erdős #650, Erdős–Surányi: `√m ≤ f(m)`. A maximum matching of size `k` between `A` and the
+integers in `(x, x + 2N)` leaves every unmatched `a < N` with both of its first two multiples
+used, and `a ↦ {c, c + a}` is injective, so `m ≤ k + C(k, 2) + 1`, hence `m ≤ k²` (`m = 2` is
+`f 2 = 2`). -/
+theorem erdos_650_variants_erdos_suranyi : type_of% @_root_.Erdos650.erdos_650.variants.erdos_suranyi :=
+  ErdosSwarm.Erdos650.Suranyi.erdos_suranyi
 
 /-- Erdős #649: not every pair of distinct primes `p, q` has an `n` with `P(n) = p` and
 `P(n + 1) = q`; `p = 2`, `q = 31` fails. -/
