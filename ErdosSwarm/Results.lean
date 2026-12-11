@@ -3,6 +3,7 @@ import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos902Szekeres
+import ErdosSwarm.Erdos902Upper
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos350
@@ -281,6 +282,11 @@ theorem erdos_902_variants_szekeres_f_three : type_of% @_root_.Erdos902.erdos_90
 /-- `n 2^n ≪ f(n)` (Erdős #902, Szekeres and Szekeres 1965), from `(n+2)·2^(n-1) - 1 ≤ f(n)`. -/
 theorem erdos_902_variants_szekeres_lower : type_of% @_root_.Erdos902.erdos_902.variants.szekeres_lower :=
   ErdosSwarm.Erdos902.szekeres_lower
+
+/-- `f(n) ≤ (log 2 + ε) n² 2ⁿ` eventually (Erdős #902, Erdős 1963): Erdős's union bound over random
+tournaments on `m = ⌊(log 2 + ε) n² 2ⁿ⌋` vertices, with `C(m,n) ≤ mⁿ` and `1 - x ≤ e^(-x)`. -/
+theorem erdos_902_variants_erdos_upper : type_of% @_root_.Erdos902.erdos_902.variants.erdos_upper :=
+  ErdosSwarm.Erdos902.erdos_upper
 
 theorem erdos_311_delta_ge_inv_lcm : type_of% @_root_.Erdos311.delta_ge_inv_lcm :=
   ErdosSwarm.Erdos311.delta_ge_inv_lcm
