@@ -301,6 +301,7 @@ import ErdosSwarm.Erdos627Ramsey
 import ErdosSwarm.Erdos627RamseyGrowth
 import ErdosSwarm.Erdos627RamseyProduct
 import ErdosSwarm.Erdos627RamseyThreshold
+import ErdosSwarm.Erdos627Triangle1961
 import ErdosSwarm.Erdos669Monotone
 import ErdosSwarm.Erdos669ParallelRows
 import ErdosSwarm.Erdos669PairBound
