@@ -146,6 +146,7 @@ import ErdosSwarm.Erdos28DigitBinomialCounts
 import ErdosSwarm.Erdos28DigitBlockLogMean
 import ErdosSwarm.Erdos28DigitLogExponent
 import ErdosSwarm.Erdos28DigitLogExponentUpper
+import ErdosSwarm.Erdos28DigitAlphabetSize
 import ErdosSwarm.Erdos28DigitCarries
 import ErdosSwarm.Erdos28DigitCarryMoments
 import ErdosSwarm.Erdos28DigitDensity
