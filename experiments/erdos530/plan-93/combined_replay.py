@@ -2,6 +2,8 @@
 
 Usage: python3 -B combined_replay.py OUT.lean [--specs combined-specs.txt]
        python3 -B combined_replay.py OUT.lean --reference-timing
+       python3 -B combined_replay.py OUT.lean --shared-tables
+       python3 -B combined_replay.py WORDS.lean --shared-tables words
 The timing run uses the accepted lookup-specs.txt workload and its theorem mix.
 """
 
@@ -191,13 +193,58 @@ def emit_lean(output, entries, groups, timing):
     output.write_text("\n".join(lines))
 
 
+def emit_shared_tables(output, entries):
+    """Check scalar costs using the root library's certified table words."""
+    lines = [
+        "import ErdosSwarm.Erdos530Gap93.ReplayTables",
+        "namespace SharedSample93",
+        "open ErdosSwarm.Erdos530Gap93.CombinedDecoder",
+        "open ErdosSwarm.Erdos530Gap93.ReplayTables",
+    ]
+    for idx, (record, oracle, expected) in enumerate(entries):
+        segments = ", ".join(f"({a}, {b})" for a, b in record.segments())
+        row = f"row {record.n} {record.i} [{segments}]"
+        if expected is None:
+            lines.append(f"example : {row} = 0x{ref.pack(oracle):x} := by decide +kernel")
+        else:
+            cost = f"cost decoder {record.n} {record.i} ({row}) {list(record.cuts)}"
+            lines.append(f"theorem cost{idx} : {cost} = {expected} := by decide +kernel")
+            lines.append(f"example : {cost} ≤ limit {record.n} := cost{idx}.trans_le (by decide +kernel)")
+    lines.append("end SharedSample93\n")
+    output.write_text("\n".join(lines))
+
+
+def emit_table_words(output):
+    """Compare every library lookup word with its Python packed value."""
+    left, right, center, height = lookup.table_rows()
+    words = [("heightWord", ref.pack(height))]
+    for name, make_row, count in [
+        ("centerWord", center, 136), ("leftWord", left, 327), ("rightWord", right, 327)
+    ]:
+        words.extend((f"{name} {i}", ref.pack(make_row(i))) for i in range(count))
+    with output.open("w") as out:
+        out.write("import ErdosSwarm.Erdos530Gap93.ReplayTables\n")
+        out.write("open ErdosSwarm.Erdos530Gap93.ReplayTables\n")
+        for start in range(0, len(words), 8):
+            block = words[start:start+8]
+            names = ", ".join(name for name, _ in block)
+            values = ", ".join(hex(value) for _, value in block)
+            out.write(f"example : [{names}] = [{values}] := by decide +kernel\n")
+    print(f"{len(words)} packed table words written to {output}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     args_group = parser.add_mutually_exclusive_group()
     args_group.add_argument("--specs", type=Path, default=HERE / "combined-specs.txt")
     args_group.add_argument("--reference-timing", action="store_true")
+    parser.add_argument("--shared-tables", nargs="?", const="costs", choices=("costs", "words"),
+                        help="check scalar costs or all packed words against the library tables")
     args = parser.parse_args()
+    if args.shared_tables == "words":
+        emit_table_words(args.output)
+        return
     path = HERE / "lookup-specs.txt" if args.reference_timing else args.specs
     combined.check_bounds()
     records = [combined.Record.parse(s) for s in path.read_text().splitlines()]
@@ -216,7 +263,10 @@ def main():
         print(f"n={n} i={i} least integer slack={slack}")
     if not args.reference_timing:
         entries.extend(regressions())
-    emit_lean(args.output, entries, groups, args.reference_timing)
+    if args.shared_tables:
+        emit_shared_tables(args.output, entries)
+    else:
+        emit_lean(args.output, entries, groups, args.reference_timing)
     print(f"{len(records)} scalar costs checked; Lean replay written to {args.output}")
 
 

@@ -89,4 +89,22 @@ done
 rg '^[[:space:]]+type checking |^wall_s ' "$replay_dir"/*.log
 ```
 
+## Shared library tables
+
+The library stores 791 packed lookup words, comprising the height row, 136 center rows and 327 rows for each endpoint. Lean's `eval%` produces the numeral literals from the defining formulas during the build. The kernel checks every center row against the interpolation formula. For each endpoint lane it checks the payment in the center row at the depth determined by that endpoint. Groups of eight rows bound the size of each reduction. The decoder table is checked against `CombinedDecoder.tableSpec`. The theorem `ReplayTables.row_eq` identifies the resulting lookup with `FastLookup.fastRow` for every length, center and list of segments. [Library tables](../../../ErdosSwarm/Erdos530Gap93/ReplayTables.lean) · [Root-only fixture](CheckReplayTables.lean)
+
+The following commands replay the four centers using the library tables. Python supplies an independent exact cost for each interval. Lean checks its equality to the library cost and compares it with the integer limit. The two clipping cases also compare the entire assembled word.
+
+On a single Lean job the 90 cost equalities, 90 limit comparisons and two full-word checks took 1.50 seconds of kernel type checking and 7.50 seconds of wall time, including imports, with 2.88 GiB peak RSS. The minimum slack was 878,582,776. A separate comparison matched all 791 words exactly against `sample_lookup.table_rows()`. Adding one to left word zero caused the first eight-row kernel check to fail.
+
+```bash
+replay_dir=$(mktemp -d)
+python3 -B experiments/erdos530/plan-93/combined_replay.py "$replay_dir/Shared.lean" --shared-tables
+python3 -B experiments/erdos530/plan-93/combined_replay.py "$replay_dir/Words.lean" --shared-tables words
+lake env lean -j1 -DwarningAsError=true "$replay_dir/Words.lean"
+/usr/bin/time -f 'wall_s %e peak_KiB %M' lake env lean -j1 -DwarningAsError=true \
+  -Dprofiler=true -Dprofiler.threshold=1 "$replay_dir/Shared.lean" > "$replay_dir/shared.log" 2>&1
+rg '^[[:space:]]+type checking |^wall_s ' "$replay_dir/shared.log"
+```
+
 For the underlying Sidon problem, Phal and Gemini give the random-host upper bound. On the lower-bound side, Bailleul and Riblet obtain \(1/(3\sqrt3)\). The October 2026 sidon-palomar report is the earliest full proof of \(2/(3\sqrt3)\) in the offline collection, followed by Park's independent proof. [Phal and Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) · [Bailleul and Riblet](https://arxiv.org/abs/2605.03181) · [October report](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex#L73-L89) · [Park](https://doi.org/10.5281/zenodo.24528338)
