@@ -643,6 +643,7 @@ import ErdosSwarm.Erdos530Gap93.ProgressionPrefixes
 import ErdosSwarm.Erdos530Gap93.UniformProgressions
 import ErdosSwarm.Erdos530Gap93.DeletionWords
 import ErdosSwarm.Erdos530Gap93.WindowSidon
+import ErdosSwarm.Erdos530Gap93.TemplateWindows
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined
