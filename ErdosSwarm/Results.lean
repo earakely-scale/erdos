@@ -17,6 +17,7 @@ import ErdosSwarm.Erdos645
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos1186VdW
 import ErdosSwarm.Erdos1189Sun
+import ErdosSwarm.Erdos1189Simpson
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91Six
@@ -383,6 +384,11 @@ theorem erdos_1189_variants_sun : type_of% @_root_.Erdos1189.erdos_1189.variants
 /-- Erdős #1189, `parts.iv`: infinitely many `n` have irreducible covering divisors `> 1`. -/
 theorem erdos_1189_parts_iv : type_of% @_root_.Erdos1189.erdos_1189.parts.iv :=
   ErdosSwarm.Erdos1189.parts_iv
+
+/-- Erdős #1189, `variants.simpson` (Simpson 1985): every modulus of an irreducible covering set
+`M` is at most `2 ^ (|M| - 1)`. -/
+theorem erdos_1189_variants_simpson : type_of% @_root_.Erdos1189.erdos_1189.variants.simpson :=
+  ErdosSwarm.Erdos1189.simpson
 
 theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitSquare_optimal :=
   ErdosSwarm.Erdos91.unitSquare_optimal
