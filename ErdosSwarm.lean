@@ -876,6 +876,7 @@ import ErdosSwarm.Erdos423
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos882Sandor
 import ErdosSwarm.Erdos882LowerBound
+import ErdosSwarm.Erdos882Greedy
 import ErdosSwarm.Erdos878Barreto
 import ErdosSwarm.Erdos588Transfer
 import ErdosSwarm.Erdos588GridBound

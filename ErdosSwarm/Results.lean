@@ -157,6 +157,7 @@ import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos882Sandor
 import ErdosSwarm.Erdos882LowerBound
+import ErdosSwarm.Erdos882Greedy
 import ErdosSwarm.Erdos878Barreto
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
@@ -322,6 +323,11 @@ theorem erdos_882_variants_lower_bound : type_of% @_root_.Erdos882.erdos_882.var
 /-- Erdős #882, `lower_bound_explicit`: `log₂ n - 1 < maxAntichainCard n` for `n ≥ 1`. -/
 theorem erdos_882_variants_lower_bound_explicit : type_of% @_root_.Erdos882.erdos_882.variants.lower_bound_explicit :=
   @ErdosSwarm.Erdos882.lower_bound_explicit
+
+/-- Erdős #882, `greedy`: eventually `log₃ n - 1 ≤ maxAntichainCard n`, from `lower_bound_explicit`
+and `logb 3 n ≤ logb 2 n` for `n ≥ 1`. -/
+theorem erdos_882_variants_greedy : type_of% @_root_.Erdos882.erdos_882.variants.greedy :=
+  @ErdosSwarm.Erdos882.greedy
 
 /-- Erdős #878 (Barreto): `max_{n ≤ x} f(n) = max_{n ≤ x} F(n)` fails at `x = 210`. The set
 `{2^7, 3^4, 5^2·7}` gives `F 210 ≥ 384`, while `f m ≤ 383` for all `m ≤ 210` (kernel check). -/
