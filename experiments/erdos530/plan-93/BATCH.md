@@ -169,3 +169,74 @@ done
 scripts/check.sh
 lake env lean -DwarningAsError=true experiments/erdos530/plan-93/CheckShortLengths.lean
 ```
+
+## Lean replay at lengths 696 through 1016
+
+`ErdosSwarm.Erdos530Gap93.LengthsMid.lengthRows` proves `EdgeCenters.LengthRows n` for every `n` with `696 ≤ n`, `n ≤ 1016` and `8 ∣ n`. These 41 lengths have 13,621 centers. Each center has all 655 edge shifts, so the proof covers 8,921,755 center–shift pairs. Every length has its own module `Mid/L<n>.lean`, and its theorem `Mid.L<n>.lengthRows` gives `LengthRows n` for that length. From 768 on, the first center `n − 768` has the right arm 768. Its rows carry the shoulder cut at `n − 768 + 384`, which `BoundaryReplay` takes from `EdgeCover.armCuts`. [Range theorem](../../../ErdosSwarm/Erdos530Gap93/LengthsMid.lean) · [Shared replay](../../../ErdosSwarm/Erdos530Gap93/MidReplay.lean) · [Root-import fixture](CheckMidLengths.lean)
+
+[`mid-ends.txt`](mid-ends.txt) has one line `n:i:e₁,…,e_k` per center. It lists the inclusive right endpoints of the center's intervals over the edge-shift indices 0 through 654. There are 155,142 intervals, and the file's SHA-256 is `6d0393bf3928143314457e876c0c5e15c9171308f55046d3660cc77be4ecdc3b`. Lean reads the file with `include_str`. For each center, `BoundaryReplay.checkEnds` rebuilds the intervals and checks the partition and every cost against the limit. The kernel checks each center in its own reduction.
+
+[`mid_gen.py`](mid_gen.py) writes the endpoint lists. Within a length it walks the centers in increasing `i` and starts each one from the previous center's endpoints. The first center starts from the partition P = [48, 71, 95, 130, 468, 544, 571, 595, 625, 654]. At each uncovered index the generator tries the next candidate endpoint and merges forward through later candidates while the interval passes. If the candidate fails, it binary-searches below it. Every emitted interval was evaluated and passed `combined.fast_cost ≤ combined.limit(n)`. At 1016 every center passes with P alone. At 696 and 768 some centers need up to 43 and 45 intervals. The generator's least slack is 7,427,598, at center 148 of length 840. All 41 lengths took about 8 minutes with four processes.
+
+[`mid_to_batch.py`](mid_to_batch.py) expands the lists of one length into the record format `n:i:lo:hi[:cut]` above, and `batch_verify.py` checked each length's file with `--length n`. All 41 runs returned 0. They covered the expected centers and cuts and all 655 shifts per center. The verifier recomputed every cost and cross-checked records with the scalar replay. The 41 runs took about 2 CPU hours, four at a time.
+
+Each row gives the `batch_verify.py` figures: the centers and the capped center's cut, the intervals, the least slack `limit − cost` and the verifier's time in seconds.
+
+| n | centers i | cut | centers | intervals | least slack | verify s |
+|---:|:---|---:|---:|---:|---:|---:|
+| 696 | 0–348 | — | 349 | 4,480 | 393,167,239 | 214 |
+| 704 | 0–352 | — | 353 | 4,529 | 139,740,438 | 238 |
+| 712 | 0–356 | — | 357 | 4,521 | 186,595,245 | 240 |
+| 720 | 0–360 | — | 361 | 4,571 | 13,139,766 | 159 |
+| 728 | 0–364 | — | 365 | 4,620 | 93,442,239 | 161 |
+| 736 | 0–368 | — | 369 | 4,522 | 42,950,029 | 219 |
+| 744 | 0–372 | — | 373 | 4,717 | 139,881,038 | 208 |
+| 752 | 0–376 | — | 377 | 4,766 | 141,649,819 | 196 |
+| 760 | 0–380 | — | 381 | 4,649 | 75,329,469 | 179 |
+| 768 | 0–384 | 384 | 385 | 4,695 | 301,332,239 | 224 |
+| 776 | 8–388 | 392 | 381 | 4,432 | 202,021,220 | 157 |
+| 784 | 16–392 | 400 | 377 | 4,708 | 794,054,449 | 177 |
+| 792 | 24–396 | 408 | 373 | 4,148 | 2,117,209,618 | 169 |
+| 800 | 32–400 | 416 | 369 | 4,682 | 1,190,542,204 | 193 |
+| 808 | 40–404 | 424 | 365 | 4,369 | 189,527,094 | 181 |
+| 816 | 48–408 | 432 | 361 | 4,611 | 1,786,816,386 | 193 |
+| 824 | 56–412 | 440 | 357 | 4,440 | 239,051,742 | 208 |
+| 832 | 64–416 | 448 | 353 | 4,403 | 287,448,544 | 210 |
+| 840 | 72–420 | 456 | 349 | 4,171 | 7,427,598 | 205 |
+| 848 | 80–424 | 464 | 345 | 4,265 | 784,288,111 | 198 |
+| 856 | 88–428 | 472 | 341 | 4,289 | 1,408,310,086 | 184 |
+| 864 | 96–432 | 480 | 337 | 3,475 | 1,510,720,446 | 161 |
+| 872 | 104–436 | 488 | 333 | 3,925 | 1,044,145,744 | 165 |
+| 880 | 112–440 | 496 | 329 | 3,316 | 2,305,152,270 | 151 |
+| 888 | 120–444 | 504 | 325 | 3,250 | 240,425,060 | 142 |
+| 896 | 128–448 | 512 | 321 | 3,210 | 922,846,779 | 144 |
+| 904 | 136–452 | 520 | 317 | 3,187 | 2,529,685,868 | 142 |
+| 912 | 144–456 | 528 | 313 | 3,139 | 1,546,877,360 | 141 |
+| 920 | 152–460 | 536 | 309 | 3,091 | 242,073,421 | 140 |
+| 928 | 160–464 | 544 | 305 | 3,050 | 1,555,941,350 | 134 |
+| 936 | 168–468 | 552 | 301 | 3,010 | 694,945,246 | 133 |
+| 944 | 176–472 | 560 | 297 | 2,970 | 23,532,564,990 | 135 |
+| 952 | 184–476 | 568 | 293 | 2,930 | 25,503,291,713 | 109 |
+| 960 | 192–480 | 576 | 289 | 2,890 | 24,038,818,475 | 113 |
+| 968 | 200–484 | 584 | 285 | 2,850 | 11,082,971,283 | 108 |
+| 976 | 208–488 | 592 | 281 | 2,810 | 16,353,513,406 | 111 |
+| 984 | 216–492 | 600 | 277 | 2,771 | 6,739,424,746 | 129 |
+| 992 | 224–496 | 608 | 273 | 2,730 | 13,755,403,243 | 128 |
+| 1000 | 232–500 | 616 | 269 | 2,690 | 13,412,362,631 | 133 |
+| 1008 | 240–504 | 624 | 265 | 2,650 | 69,304,028,497 | 118 |
+| 1016 | 248–508 | 632 | 261 | 2,610 | 10,615,465,273 | 158 |
+| **all** | | | **13,621** | **155,142** | **7,427,598** (n = 840) | |
+
+The Lean modules check 25 centers per block, one `decide +kernel` per center. A first version that reduced a whole block at once peaked at 21.6 GB at length 1016. With the dependency modules built, a single-threaded strict run of length 768 (4,695 intervals) took 104.9 s of user time and peaked at 4.24 GiB on Lean 4.33.1. A default run of length 1016 (2,610 intervals) took 56.3 s and peaked at 3.64 GiB. The host was shared, with load about 15, so the wall times were 306 s and 125 s. One `lake build` of 18 of the modules (80,470 intervals) used 1,647 s of user time, about 20 ms per interval. That puts the whole range at about 53 CPU minutes. With four jobs, `lake` reported between 132 and 261 s per module.
+
+```bash
+dir=experiments/erdos530/plan-93
+out=$(mktemp -d)
+python3 -B "$dir/mid_gen.py" "$dir" "$out/gen"
+for n in $(seq 696 8 1016); do cat "$out/gen/$n.txt"; done | cut -d: -f1-3 | cmp - "$dir/mid-ends.txt"
+seq 696 8 1016 | xargs -P 4 -I{} sh -c 'python3 -B "$0/mid_to_batch.py" "$0/mid-ends.txt" "$1/{}.txt" --length {} &&
+  python3 -B "$0/batch_verify.py" "$1/{}.txt" --length {} > "$1/{}.log" || echo "FAIL {}"' "$dir" "$out"
+python3 -B "$dir/mid_mkmod.py" 768 | diff - ErdosSwarm/Erdos530Gap93/Mid/L768.lean
+/usr/bin/time -f 'wall_s %e peak_KiB %M' lake env lean -j1 -DwarningAsError=true ErdosSwarm/Erdos530Gap93/Mid/L768.lean
+lake env lean -DwarningAsError=true "$dir/CheckMidLengths.lean"
+```
