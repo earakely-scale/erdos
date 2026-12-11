@@ -18,6 +18,7 @@ import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos1186VdW
 import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos1189Simpson
+import ErdosSwarm.Erdos1209
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91Six
@@ -1809,5 +1810,10 @@ theorem erdos_105_variants_hickerson : type_of% @_root_.Erdos105.erdos_105.varia
 `A` meeting `B`, so the answer is no with `|A| = |B| + 3`. -/
 theorem erdos_105 : type_of% @_root_.Erdos105.erdos_105 :=
   ErdosSwarm.Erdos105.erdos_105
+
+/-- Erdős #1209, `parts.iii.a`: no `n` makes `n + 2 ^ (2 ^ k)` prime for every `k` (for `n ≥ 2`,
+`n + 2 ^ (2 ^ n)` divides a larger term of the sequence). -/
+theorem erdos_1209_parts_iii_a : type_of% @_root_.Erdos1209.erdos_1209.parts.iii.a :=
+  ErdosSwarm.Erdos1209.parts_iii_a
 
 end ErdosSwarm.Results
