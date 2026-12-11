@@ -82,6 +82,7 @@ import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos961SylvesterSchur
+import ErdosSwarm.Erdos699SylvesterSchur
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos350

@@ -1,17 +1,40 @@
-⚠ [9028/9045] Replayed ErdosSwarm.Erdos30Energy
+⚠ [9628/10285] Replayed ErdosSwarm.Erdos530Gap94.GridSound
+warning: ErdosSwarm/Erdos530Gap94/GridSound.lean:447:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ErdosSwarm/Erdos530Gap94/GridSound.lean:448:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ErdosSwarm/Erdos530Gap94/GridSound.lean:639:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ErdosSwarm/Erdos530Gap94/GridSound.lean:641:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ErdosSwarm/Erdos530Gap94/GridSound.lean:876:34: exponent 8064 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [9961/10592] Replayed ErdosSwarm.Erdos627
+warning: ErdosSwarm/Erdos627.lean:35:0: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+warning: ErdosSwarm/Erdos627.lean:252:0: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+⚠ [9986/10592] Replayed ErdosSwarm.Erdos30Energy
 warning: ErdosSwarm/Erdos30Energy.lean:17:76: Variable name `hT` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hT
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [9031/9045] Built ErdosSwarm.Erdos627Ramsey (23s)
-⚠ [9034/9045] Replayed ErdosSwarm.Erdos252K0
-warning: ErdosSwarm/Erdos252K0.lean:5:0: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+⚠ [10169/10592] Replayed ErdosSwarm.Erdos252K0
+warning: ErdosSwarm/Erdos252K0.lean:7:0: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
 
 Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
-✔ [9041/9045] Built ErdosSwarm.Erdos627 (58s)
-✔ [9043/9045] Built ErdosSwarm.Erdos30Transfer (54s)
-✔ [9044/9045] Built ErdosSwarm (12s)
-Build completed successfully (9045 jobs).
-571 theorems use only propext, Classical.choice and Quot.sound; none of the 640 constants under ErdosSwarm uses sorry
+⚠ [10330/10592] Replayed ErdosSwarm.Erdos69ScaleLimits
+warning: ErdosSwarm/Erdos69ScaleLimits.lean:70:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (10594 jobs).
+all 286 type_of% names in ErdosSwarm/Results.lean resolve to upstream constants
+24679 theorems use only propext, Classical.choice and Quot.sound; none of the 32265 constants under ErdosSwarm uses sorry
+exit rc=0
