@@ -607,6 +607,7 @@ import ErdosSwarm.Erdos530Gap93.HeavyList
 import ErdosSwarm.Erdos530Gap93.ChoiceDiscard
 import ErdosSwarm.Erdos530Gap93.IncidencePacking
 import ErdosSwarm.Erdos530Gap93.FinalWindows
+import ErdosSwarm.Erdos530Gap93.CostSound
 import ErdosSwarm.Erdos530Gap93.SidonPath
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize

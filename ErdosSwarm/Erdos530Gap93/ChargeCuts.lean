@@ -109,16 +109,22 @@ theorem shoulder_decode {n i cut : ℕ} (tb : Tables) (mask one loc8 : ℕ) (cut
     Shoulder (n := n) i cut (fun j => (lane (decode tb mask one loc8 cuts) j.val : ℝ) / unit) := by
   exact ⟨hdist, fun _ hj => normalized_charge_at_cut tb mask one loc8 cuts hcuts hmem hj⟩
 
+/-- On the certified lengths the failure sentinel exceeds the cost limit. -/
+theorem allGE_of_integerCost_le {n c : ℕ} (hn : n ≤ 1536)
+    (tb : Tables) (mask loc8 : ℕ)
+    (hcost : integerCost tb mask (ones (n + 1)) loc8 c ≤ limit n) :
+    allGE (ones (n + 1)) (5 * unit * ones (n + 1)) c = true := by
+  by_contra h
+  rw [integerCost, if_neg h] at hcost
+  norm_num [limit, unit] at hcost
+  omega
+
 /-- The guard in a passing cost bounds every lane. Beyond the row each lane is zero. -/
 theorem charges_le_of_integerCost {n c : ℕ} (hn : n ≤ 1536) (hc : Small n 39 c)
     (tb : Tables) (mask loc8 : ℕ)
     (hcost : integerCost tb mask (ones (n + 1)) loc8 c ≤ limit n) (j : ℕ) :
     lane c j ≤ 5 * unit := by
-  have hguard : allGE (ones (n + 1)) (5 * unit * ones (n + 1)) c = true := by
-    by_contra h
-    rw [integerCost, if_neg h] at hcost
-    norm_num [limit, unit] at hcost
-    omega
+  have hguard := allGE_of_integerCost_le hn tb mask loc8 hcost
   by_cases hj : j < n + 1
   · obtain ⟨hlt, hl⟩ := lane_mul_const (5 * unit) (ones_lt (n + 1)) fun k hk => by
       rw [lane_ones, if_pos hk]
