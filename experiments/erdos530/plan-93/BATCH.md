@@ -1,6 +1,6 @@
 # Batch interval records for Erdős #530 (93/100 plan, G1c′)
 
-`batch.py` generates the edge-shift records (n, i, lo, hi, cuts) for any chosen set of lengths. `batch_verify.py` checks them independently. The records feed the future Lean replay shards of `EdgeRows`. All results here are finite Python computations. Nothing in this change is Lean-checked, and the records alone prove nothing about `EdgeRows` until a Lean shard replays them. [Combined decoder](COMBINED.md) · [EdgeRows](../../../ErdosSwarm/Erdos530Gap93/Data.lean)
+`batch.py` generates the edge-shift records (n, i, lo, hi, cuts) for any chosen set of lengths. `batch_verify.py` checks them independently in Python. Lean also checks the complete length-288 certificate below. [Combined decoder](COMBINED.md) · [EdgeRows](../../../ErdosSwarm/Erdos530Gap93/Data.lean)
 
 ## Centers, cuts and intervals
 
@@ -54,4 +54,20 @@ python3 -B "$dir/batch_verify.py" "$out/768.txt" --length 768
 python3 -B "$dir/batch.py" "$out/four.txt" --center 288:0 --center 768:0 --center 1000:500 --center 1536:768
 cmp "$dir/combined-specs.txt" "$out/four.txt"
 python3 -B "$dir/combined.py" "$out/intervals.txt" && cmp "$dir/combined-specs.txt" "$out/intervals.txt"
+```
+
+## Lean replay at length 288
+
+`ErdosSwarm.Erdos530Gap93.Length288.rows` proves that for all `i` and `s` with `2 * i ≤ 288` and `s ≤ 288`, there is a real charge row `c` satisfying `RowOK 288 i s c`. At this length all 289 shifts are edge shifts and neither arm needs a cut. The proof covers 41,905 center–shift pairs. Its corollary `Length288.lengthRows` supplies `EdgeCenters.LengthRows 288` to the assembly over all lengths. [Lean theorems](../../../ErdosSwarm/Erdos530Gap93/Length288.lean)
+
+Lean reads the 145 endpoint lists directly from the committed file. For each center, `BoundaryReplay.checkEnds` reconstructs the intervals and checks their partition and costs using the shared lookup and decoder tables. The kernel checks 1,885 cost comparisons in total. The fixture expands the endpoint lists back to all four fields of every record and compares the resulting text byte for byte. [Endpoint checker](../../../ErdosSwarm/Erdos530Gap93/BoundaryReplay.lean) · [Root-import fixture](CheckLength288.lean) · [Batch records](batch-288-specs.txt)
+
+The scalar replay found the smallest slack on interval 42 through 110 at center 35. The kernel verifies its value there, 233,116,819. Deleting the first endpoint at center 0 keeps a complete partition and merges its first two intervals. The kernel checks that the merged cost is 279,246,803,592,618, above the limit of 274,832,895,686,737. [Cost and mutation checks](CheckLength288.lean)
+
+With the dependency modules built, a single-threaded strict run of the length-288 module took 20.49 seconds and peaked at 3.22 GiB on Lean 4.33.1. Five blocks of 29 centers keep the reductions bounded. Each center gets its own kernel check. Run from the repository root.
+
+```bash
+scripts/check.sh
+/usr/bin/time -f 'wall_s %e peak_KiB %M' lake env lean -j1 -DwarningAsError=true ErdosSwarm/Erdos530Gap93/Length288.lean
+lake env lean -DwarningAsError=true experiments/erdos530/plan-93/CheckLength288.lean
 ```

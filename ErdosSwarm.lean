@@ -622,6 +622,7 @@ import ErdosSwarm.Erdos530Gap93.ReplayTables
 import ErdosSwarm.Erdos530Gap93.EdgeCover
 import ErdosSwarm.Erdos530Gap93.EdgeCenters
 import ErdosSwarm.Erdos530Gap93.BoundaryReplay
+import ErdosSwarm.Erdos530Gap93.Length288
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined
