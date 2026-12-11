@@ -189,6 +189,7 @@ import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos368Stormer
+import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
@@ -1404,6 +1405,12 @@ theorem erdos_649 : type_of% @_root_.Erdos649.erdos_649 :=
 square modulo `q` (quadratic reciprocity) but `-1` is not. -/
 theorem erdos_649_variants_tong : type_of% @_root_.Erdos649.erdos_649.variants.tong :=
   ErdosSwarm.Erdos649.tong
+
+/-- Erdős #649, finite: for all `p, q` only finitely many `n` have `P(n) = p` and
+`P(n + 1) = q`. For `n ≥ 1`, `P(n(n+1)) = max (P n) (P (n + 1)) ≤ max p q`, and by
+Pólya's theorem (#368, `P(n(n+1)) → ∞`) only finitely many such `n` remain. -/
+theorem erdos_649_variants_finite : type_of% @_root_.Erdos649.erdos_649.variants.finite :=
+  ErdosSwarm.Erdos649Finite.finite
 
 /-- Erdős #652, `variants.first` (trivial case `R(x₁) = 1`): the origin and `n - 1` distinct points
 of the unit circle form `n` points, one of which determines a single distance to the others. -/
