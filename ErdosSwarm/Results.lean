@@ -191,6 +191,7 @@ import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos649Finite
+import ErdosSwarm.Erdos368Subpower
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
@@ -1451,6 +1452,13 @@ prime of `n(n+1)` is at most `B ≥ 2`, then `D ∣ ∏_{p ≤ B} p²`, and by S
 `(2n+1, y)` is the fundamental solution of `x² − D·y² = 1`. -/
 theorem erdos_368_variants_tendsto : type_of% @_root_.Erdos368.erdos_368.variants.tendsto :=
   ErdosSwarm.Erdos368Stormer.tendsto_F
+
+/-- Erdős #368, `variants.subpower` (Schinzel): for every `δ > 0`, `F(n) ≤ n^δ` for infinitely
+many `n`. Take `n = 2^M − 1` with `M = m^k` for a primorial `m`: each odd prime factor of `2^M − 1`
+divides some `Φ_d(2) ≤ 3^φ(d)` with `d ∣ M`, and `φ(M)/M = ∏_{p ∣ m} (1 − 1/p) ≤ δ/4` because
+`∑ 1/p` diverges. -/
+theorem erdos_368_variants_subpower : type_of% @_root_.Erdos368.erdos_368.variants.subpower :=
+  ErdosSwarm.Erdos368Subpower.subpower
 
 /-- Erdős #270, `variants.linear` (Crmarić–Kovač): `∑_{m ≥ 1} 1/((m+1)⋯(2m))` is irrational.
 Its `N`-th denominator `P N` is a multiple of all earlier ones, and `P N` times the tail lies in
