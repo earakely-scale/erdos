@@ -628,6 +628,7 @@ import ErdosSwarm.Erdos530Gap93.BoundaryReplay
 import ErdosSwarm.Erdos530Gap93.Length288
 import ErdosSwarm.Erdos530Gap93.ShortLengths
 import ErdosSwarm.Erdos530Gap93.ProgressionRows
+import ErdosSwarm.Erdos530Gap93.CappedReplay
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined

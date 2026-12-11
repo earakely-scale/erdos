@@ -1,6 +1,6 @@
 # Batch interval records for Erdős #530 (93/100 plan, G1c′)
 
-`batch.py` generates the edge-shift records (n, i, lo, hi, cuts) for any chosen set of lengths. `batch_verify.py` checks them independently in Python. Lean also checks the complete length-288 certificate below. [Combined decoder](COMBINED.md) · [EdgeRows](../../../ErdosSwarm/Erdos530Gap93/Data.lean)
+`batch.py` generates the edge-shift records (n, i, lo, hi, cuts) for any chosen set of lengths. `batch_verify.py` checks them independently in Python. Lean checks every center with right arm 768 and the complete length-288 certificate below. [Combined decoder](COMBINED.md) · [EdgeRows](../../../ErdosSwarm/Erdos530Gap93/Data.lean)
 
 ## Centers, cuts and intervals
 
@@ -54,6 +54,24 @@ python3 -B "$dir/batch_verify.py" "$out/768.txt" --length 768
 python3 -B "$dir/batch.py" "$out/four.txt" --center 288:0 --center 768:0 --center 1000:500 --center 1536:768
 cmp "$dir/combined-specs.txt" "$out/four.txt"
 python3 -B "$dir/combined.py" "$out/intervals.txt" && cmp "$dir/combined-specs.txt" "$out/intervals.txt"
+```
+
+## Lean replay for right arm 768
+
+For each left arm `a` from 0 through 768, `CappedReplay.capped_centerRows` gives a real row for every edge shift at length `a + 768`. The same row satisfies the shoulder at `a + 384` and, when `a = 768`, the shoulder at 384. At a length `n` with `¬ 8 ∣ n`, each admissible center has right arm 768. The corollary `CappedReplay.lengthRows_of_not_dvd` therefore supplies `EdgeCenters.LengthRows n` for all such lengths. [Lean theorems](../../../ErdosSwarm/Erdos530Gap93/CappedReplay.lean)
+
+The 769 capped centers comprise 672 off-stride lengths and 97 on-stride centers. Each has 655 edge shifts. The kernel checks 7,710 intervals covering all 503,695 center–shift pairs. The fixture reconstructs the prior boundary records at lengths 769 and 1536 and checks the least slack found by the independent scalar replay. It is 2,447,295 at length 1356, center 588, on indices 137 through 491 with cut 972. The scalar replay checked all 7,710 costs in 878.2 seconds. [Root-import fixture](CheckCappedReplay.lean) · [Endpoint generator](capped.py)
+
+The endpoint module occupies 41,364 bytes and has SHA-256 `7de75c6cfdff7006c2781a6bfc8cd735a16fc36c8f6b119e1667bbd148b018c9`. Six successive Lean modules check 128 centers apiece, one center per kernel reduction. The public theorem checks the last center at `a = 768`. Across two repository builds with the decoder tables cached and `LEAN_NUM_THREADS=1`, Lake reported 193, 60, 55, 55, 89 and 157 seconds for the six prefixes and 11 seconds for the public module. The seven module times total 620 seconds on this shared machine with Lean 4.33.1.
+
+Regenerate the endpoint module and compare it with the committed bytes from the repository root.
+
+```bash
+out=$(mktemp)
+python3 -B experiments/erdos530/plan-93/capped.py "$out"
+cmp "$out" ErdosSwarm/Erdos530Gap93/CappedData.lean
+scripts/check.sh
+lake env lean -j1 -DwarningAsError=true experiments/erdos530/plan-93/CheckCappedReplay.lean
 ```
 
 ## Lean replay at length 288
