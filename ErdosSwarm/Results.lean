@@ -38,6 +38,7 @@ import ErdosSwarm.Erdos423
 import ErdosSwarm.Erdos859
 import FormalConjectures.ErdosProblems.«692»
 import ErdosSwarm.Erdos692CambieThree
+import ErdosSwarm.Erdos692PartsI
 import ErdosSwarm.Erdos944Lattanzio
 import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
@@ -494,6 +495,10 @@ theorem erdos_859_variants_positive_density : type_of% @Erdos859.erdos_859.varia
 /-- Erdős #692 (Cambie): `δ₁(3, 7) = 1/3` is below `δ₁(3, 6) = 7/20` and `δ₁(3, 8) = 38/105`. -/
 theorem erdos_692_variants_cambie_three : type_of% @_root_.Erdos692.erdos_692.variants.cambie_three :=
   ErdosSwarm.Erdos692.cambie_three
+
+/-- Erdős #692 (i): `m ↦ δ₁(n, m)` is not unimodular on `(n + 1, ∞)` for every `n` (it fails at `n = 3`). -/
+theorem erdos_692_parts_i : type_of% @_root_.Erdos692.erdos_692.parts.i :=
+  ErdosSwarm.Erdos692.parts_i
 
 /-- Lattanzio's solved variant of Dirac's conjecture for composite `k - 1`. -/
 theorem erdos_944_variants_dirac_conjecture_k_sub_one_not_prime : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_sub_one_not_prime :=
