@@ -125,6 +125,7 @@ import ErdosSwarm.Singer
 import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos707MianChowla
 import ErdosSwarm.Erdos707Hall
+import ErdosSwarm.Erdos794
 import ErdosSwarm.Erdos384Strict
 import ErdosSwarm.Erdos392
 import ErdosSwarm.Erdos397
@@ -890,6 +891,11 @@ edges would be a triangle plus a vertex joined to two of its corners, a 4-cycle 
 deleting a vertex with at most two neighbours inducts. `K_{2, n-2}` attains the bound. -/
 theorem erdos_767_variants_posa : type_of% @_root_.Erdos767.erdos_767.variants.posa :=
   ErdosSwarm.Erdos767.posa
+
+/-- Erdős #794 (Harris): the answer is no. At `n = 3`, FC's `harrisHypergraph` on `Fin 9` has
+`28 = 3³ + 1` edges and neither `4` vertices spanning `3` edges nor `5` spanning `7`. -/
+theorem erdos_794 : type_of% @_root_.Erdos794.erdos_794 :=
+  ErdosSwarm.Erdos794.erdos_794
 
 /-- Erdős #384, strict variant. At `n = 4` every prime satisfies `4 ≤ 2 * p`. -/
 theorem erdos_384_variants_strict : type_of% @_root_.Erdos384.erdos_384.variants.strict :=
