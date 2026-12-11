@@ -2,6 +2,7 @@ import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos902Lower
+import ErdosSwarm.Erdos902Szekeres
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos350
@@ -253,6 +254,16 @@ property `S_{n+1}` have property `S_n`, and a counting version of Erdős's rando
 that some tournament has property `S_n` for every `n`. -/
 theorem erdos_902_variants_erdos_lower : type_of% @_root_.Erdos902.erdos_902.variants.erdos_lower :=
   ErdosSwarm.Erdos902.erdos_lower
+
+/-- `f(3) = 19` (Erdős #902, Szekeres and Szekeres 1965): every `(n-1)`-set of a tournament with
+property `S_n` has at least `n + 1` common dominators, which gives `(n+2)·2^(n-1) - 1 ≤ f(n)`;
+the Paley tournament on `ℤ/19` has property `S_3`. -/
+theorem erdos_902_variants_szekeres_f_three : type_of% @_root_.Erdos902.erdos_902.variants.szekeres_f_three :=
+  ErdosSwarm.Erdos902.f_three
+
+/-- `n 2^n ≪ f(n)` (Erdős #902, Szekeres and Szekeres 1965), from `(n+2)·2^(n-1) - 1 ≤ f(n)`. -/
+theorem erdos_902_variants_szekeres_lower : type_of% @_root_.Erdos902.erdos_902.variants.szekeres_lower :=
+  ErdosSwarm.Erdos902.szekeres_lower
 
 theorem erdos_311_delta_ge_inv_lcm : type_of% @_root_.Erdos311.delta_ge_inv_lcm :=
   ErdosSwarm.Erdos311.delta_ge_inv_lcm

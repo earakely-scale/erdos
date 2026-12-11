@@ -7,6 +7,7 @@ import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos16Covering
 import ErdosSwarm.Erdos902Lower
+import ErdosSwarm.Erdos902Szekeres
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos311Basic
 import ErdosSwarm.Erdos929
