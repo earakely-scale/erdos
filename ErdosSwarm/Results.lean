@@ -169,6 +169,7 @@ import ErdosSwarm.Erdos882Greedy
 import ErdosSwarm.Erdos878Barreto
 import ErdosSwarm.Erdos872
 import ErdosSwarm.Erdos264
+import ErdosSwarm.Erdos264Example
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos292Egyptian
@@ -371,6 +372,13 @@ the gaps of `1 / (2^n + j)` are at most the range of `1 / (2^(n+1) + j)`, so a g
 realises every `x` between `∑ 1 / (2^n + 6)` and `∑ 1 / (2^n + 1)`, in particular a rational. -/
 theorem erdos_264_parts_i : type_of% @_root_.Erdos264.erdos_264.parts.i :=
   ErdosSwarm.Erdos264.parts_i
+
+/-- Erdős #264, `variants.example`: `2^(2^n)` is an irrationality sequence. If the sum were `p / q`,
+then `I N = q · ∏_{n ≤ N} X n · ∑_{n > N} 1 / X n` would be integers with `|I (N+1) - I N| < 1`
+for large `N`. Two consecutive equalities force `X (N+1) (X (N+1) - 1) = X (N+2) - 1`, which is
+impossible since `X n = 2^(2^n) + O(1)`. -/
+theorem erdos_264_variants_example : type_of% @_root_.Erdos264.erdos_264.variants.example :=
+  ErdosSwarm.Erdos264Example.variants_example
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper
