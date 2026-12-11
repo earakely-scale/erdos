@@ -193,6 +193,7 @@ import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
+import ErdosSwarm.Erdos283Graham
 import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos368Subpower
@@ -1674,6 +1675,12 @@ theorem erdos_983_variants_upper_bound : type_of% @_root_.Erdos983.erdos_983.var
 least `⌊n/2⌋` triangles. -/
 theorem erdos_1010_variants_rademacher : type_of% @_root_.Erdos1010.erdos_1010.variants.rademacher :=
   ErdosSwarm.Erdos1010.rademacher_fin
+
+/-- Erdős #283, Graham's theorem (`p(x) = x`): every `m ≥ 78` is a sum of distinct positive
+integers whose reciprocals sum to `1`. Base cases `78..366` by checked witness lists, then
+`{2} ∪ 2S`, `{3,4,6} ∪ 4S` and `{4,5,6,10,30} ∪ 4S` give `2n+2`, `4n+13` and `4n+55`. -/
+theorem erdos_283_variants_graham : type_of% @_root_.Erdos283.erdos_283.variants.graham :=
+  ErdosSwarm.Erdos283.graham
 
 /-- Erdős #120, `variants.finite_set` (Steinhaus): for finite `A ⊆ ℝ`, every measurable set of
 positive measure contains an affine copy `a • A + b` with `a ≠ 0`, so no `E` witnesses
