@@ -928,6 +928,7 @@ import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos368Subpower
+import ErdosSwarm.Erdos370
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos1033ThreeHalves

@@ -194,6 +194,7 @@ import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos368Subpower
+import ErdosSwarm.Erdos370
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
@@ -1475,6 +1476,12 @@ divides some `Φ_d(2) ≤ 3^φ(d)` with `d ∣ M`, and `φ(M)/M = ∏_{p ∣ m} 
 `∑ 1/p` diverges. -/
 theorem erdos_368_variants_subpower : type_of% @_root_.Erdos368.erdos_368.variants.subpower :=
   ErdosSwarm.Erdos368Subpower.subpower
+
+/-- Erdős #370: infinitely many `n` have `P(n) < √n` and `P(n+1) < √(n+1)`, where `P` is the
+largest prime factor. By #368 `variants.subpower` with `δ = 1/4`, infinitely many `n ≥ 2` have
+`P(n(n+1)) ≤ n^{1/4} < √n`, and `P(n)`, `P(n+1)` are both at most `P(n(n+1))`. -/
+theorem erdos_370 : type_of% @_root_.Erdos370.erdos_370 :=
+  ErdosSwarm.Erdos370.erdos_370
 
 /-- Erdős #270, `variants.linear` (Crmarić–Kovač): `∑_{m ≥ 1} 1/((m+1)⋯(2m))` is irrational.
 Its `N`-th denominator `P N` is a multiple of all earlier ones, and `P N` times the tail lies in
