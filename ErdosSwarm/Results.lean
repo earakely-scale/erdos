@@ -195,6 +195,7 @@ import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos368Subpower
 import ErdosSwarm.Erdos370
+import ErdosSwarm.Erdos727
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
@@ -1482,6 +1483,13 @@ largest prime factor. By #368 `variants.subpower` with `δ = 1/4`, infinitely ma
 `P(n(n+1)) ≤ n^{1/4} < √n`, and `P(n)`, `P(n+1)` are both at most `P(n(n+1))`. -/
 theorem erdos_370 : type_of% @_root_.Erdos370.erdos_370 :=
   ErdosSwarm.Erdos370.erdos_370
+
+/-- Erdős #727, `variants.k_1` (Balakran): `((n+1)!)² ∣ (2n)!` for infinitely many `n`. Take primes
+`r < q < 2r` with `3r + 1 ≤ 2q` (the accepted 457/500 prime interval supplies `q` for each large
+`r`) and `n = qr − 1`; Kummer's theorem gives `q² ∣ C(2n,n)` and `r² ∣ C(2n,n)` from carries in
+the two lowest digits, so `(n+1)² ∣ C(2n,n)`. -/
+theorem erdos_727_variants_k_1 : type_of% @_root_.Erdos727.erdos_727.variants.k_1 :=
+  ErdosSwarm.Erdos727.erdos_727_k_1
 
 /-- Erdős #270, `variants.linear` (Crmarić–Kovač): `∑_{m ≥ 1} 1/((m+1)⋯(2m))` is irrational.
 Its `N`-th denominator `P N` is a multiple of all earlier ones, and `P N` times the tail lies in
