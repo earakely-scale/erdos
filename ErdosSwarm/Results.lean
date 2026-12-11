@@ -168,6 +168,7 @@ import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos650Two
 import ErdosSwarm.Erdos650Selfridge
 import ErdosSwarm.Erdos650Suranyi
+import ErdosSwarm.Erdos657Straus
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos1187PrimeStep
@@ -1424,6 +1425,12 @@ used, and `a ↦ {c, c + a}` is injective, so `m ≤ k + C(k, 2) + 1`, hence `m 
 `f 2 = 2`). -/
 theorem erdos_650_variants_erdos_suranyi : type_of% @_root_.Erdos650.erdos_650.variants.erdos_suranyi :=
   ErdosSwarm.Erdos650.Suranyi.erdos_suranyi
+
+/-- Erdős #657, `variants.straus` (Straus): `2 ^ k` points of `ℝ^k` with no isosceles triangle and
+at most `2 ^ k - 1` distinct distances. The point for `S ⊆ Fin k` has coordinate `√(2 ^ i)` at
+`i ∈ S` and `0` elsewhere, so its squared distances are the binary sums `∑ i ∈ S ∆ T, 2 ^ i`. -/
+theorem erdos_657_variants_straus : type_of% @_root_.Erdos657.erdos_657.variants.straus :=
+  ErdosSwarm.Erdos657.straus
 
 /-- Erdős #649: not every pair of distinct primes `p, q` has an `n` with `P(n) = p` and
 `P(n + 1) = q`; `p = 2`, `q = 31` fails. -/
