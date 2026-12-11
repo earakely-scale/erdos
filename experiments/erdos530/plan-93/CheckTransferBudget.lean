@@ -67,6 +67,13 @@ example {n : ℕ} {neg : Bool} {c c' y z ys zs : ℝ}
       2 * W (z - y) :=
   TransferBudgetProof.pair_local hys hzs hinv hy hys'
 
+open ErdosSwarm.Erdos530Gap103 (iso) in
+/-- E1c. Matched partners use maps of the same orientation. -/
+example {p q : ℕ × ℕ} {t t' : Bool × ℤ} (hp : p.1 ≠ p.2) (hq : q.1 ≠ q.2)
+    (h1 : (q.1 : ℤ) = iso t p.2) (h2 : (q.2 : ℤ) = iso t p.1)
+    (h3 : (p.1 : ℤ) = iso t' q.2) (h4 : (p.2 : ℤ) = iso t' q.1) : t'.1 = t.1 :=
+  TransferBudgetProof.partner_neg hp hq h1 h2 h3 h4
+
 open ErdosSwarm.Erdos530Gap94 (Matched) in
 /-- E1c–E1d. Each matched distance costs at most twice its kernel weight. -/
 example {M n : ℕ} {S B : Finset ℕ} {A : Finset (ℕ × ℕ)} {g : ℕ → Bool × ℤ}

@@ -1,6 +1,6 @@
 # Erdős #530 at \(93/100\) from \(2^{332}\) — plan
 
-**Status (t-7055d9ed1f):** `Plan.lean` compiles through `import ErdosSwarm`. The original assembly of `visible_gap_93` had 20 open declarations. The briefs table records progress. Each lemma takes its inputs as hypotheses. H2 `host_bounds`, H3 `host_of_events` and the G1c′ coverage step `base_rows_of_edges` (with `localRow_interior`) are already proved there. The library root does not import `Plan.lean`. Check it with `lake env lean ErdosSwarm/Erdos530Gap93/Plan.lean`; it prints only `declaration uses 'sorry'` warnings.
+**Status (t-7055d9ed1f):** `Plan.lean` compiles through `import ErdosSwarm`. The original assembly of `visible_gap_93` had 20 open declarations. The briefs table records progress. Each lemma takes its inputs as hypotheses. H2 `host_bounds`, H3 `host_of_events`, the G1c′ coverage step `base_rows_of_edges` (with `localRow_interior`), `outer_cover` and `finite_width_of_edge_rows` are proved in the root-imported `Main93.lean`, which also exports `visible_gap_93_of_edge_rows : EdgeRows → ∀ N, 2 ^ 332 ≤ N → ℓ(N) < (93/100)√N`. So G1a′–G1c′ `edge_rows` is the only open obligation, and `Plan.lean` closes `visible_gap_93` in one line from it. The library root does not import `Plan.lean`. Check it with `lake env lean ErdosSwarm/Erdos530Gap93/Plan.lean`; it prints only `declaration uses 'sorry'` warnings.
 
 Target: `visible_gap_93 : ∀ N : ℕ, 2 ^ 332 ≤ N → (Erdos530FC.ell N : ℝ) < (93 / 100) * Real.sqrt N`. The proof is slope2's row \(b=166\): \(\delta=29243/216000\), \(q=186757/216000\), \(\eta=0.0000298\), \(\gamma=0.000141\), \(L_1=27\cdot2^{43}\), \(L=9\cdot2^{26}\), \(\beta=271/1000\), \(\rho=1/60\). It was checked independently in t-047f869d99. [slope2 §§1–6](../../experiments/erdos530/upper-slope2/NOTES.md) · [Independent check](../../experiments/erdos530/upper-slope2/VERIFY.md) · [Threshold cover and refinements](../../experiments/erdos530/upper-slope-threshold/NOTES.md)
 
@@ -97,7 +97,7 @@ Every Gap94 module, and what carries over:
 | `AlphaUpper`, `Width` | `interval_powers` and the patterns of `alpha_upper`, `nearest_radius`, `error_row` and `width_of_bounds` (W). |
 | `LargeEvent` | Pattern for T4 (`final_leaf_count`, `final_fixed_card`). |
 | `Probability` | `tilt_rate`/`leaf_tail` are the patterns for T2/T3. `exact_size_mass`'s proof only uses \(0<q<1\); H1 copies it with `host93`. |
-| `Main94` | `host_bounds` and `host_of_events` are proved again in `Plan.lean` for \(2^{332}\) and 93/100. |
+| `Main94` | `host_bounds` and `host_of_events` are proved again in `Main93.lean` for \(2^{332}\) and 93/100. |
 | `SeedFacts`, `GraphRecords`, `SeedDegree` | Not used: they belong to the seed-graph cover. |
 
 ## Numerical rows already checked
@@ -139,5 +139,6 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | T3 | `leaf_tail` | T2 | proved |
 | T4 | [`large_event`](LargeEvent.lean) counts the leaves whose records and independence numbers reach the target. The record bounds at \(0\) and \(17/20\) give the exponent `finalCost M`. | C2, R1–R2, W, T3, T1 | proved |
 | H1 | `exact_size_mass` | — | proved |
+| Main | `visible_gap_93_of_edge_rows` in `Main93.lean` (with H2, H3, `outer_cover`, `finite_width_of_edge_rows` and the G1c′ coverage `base_rows_of_edges`) | all but G1a′–G1c′ | proved |
 
 The total is about 42 turns. The briefs with no inputs can start at once: K1, P4, G2, E1′, G1a′ and T1. The critical path is G1a′ → G1b′ → G1c′, about 8 turns. G3′ and G4′–G5′ only need the statements, so they can run beside it.

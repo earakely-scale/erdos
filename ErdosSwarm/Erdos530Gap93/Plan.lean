@@ -12,6 +12,7 @@ are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C
 `FirstLeafSize.lean`: C1; `OuterCover.lean`: C2; `Width.lean`: W;
 `IncidencePacking.lean`: P4; `SampleCover.lean`: K1;
 `ContinuousLower.lean`: G4′–G5′; `TransferBudget.lean`: E1′).
+The assembly from the edge rows, `visible_gap_93_of_edge_rows`, is in `Main93.lean`.
 Threshold Lemma 5 (R1–R2) is proved in `FinalRules.lean`.
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
@@ -47,59 +48,8 @@ root-imported `Rules.lean`, against the definitions in `Data.lean`. -/
 `p_j ≤ 2^16 (Tc)_j < p_j + 5`, and the sharded replay of the 516,096 shift intervals. -/
 theorem edge_rows : EdgeRows := by sorry
 
-theorem K_eq_zero {r : ℕ} (hr : 192 ≤ r) : K r = 0 := by
-  have h0 : r ≠ 0 := by omega
-  have h1 : 42 - r = 0 := by omega
-  have h2 : 108 - r = 0 := by omega
-  have h3 : 132 - r = 0 := by omega
-  have h4 : 156 - r = 0 := by omega
-  have h5 : 192 - r = 0 := by omega
-  simp [K, broad, tents, h0, h1, h2, h3, h4, h5]
-
-theorem pay_eq_zero {r : ℕ} (hr : 192 ≤ r) (t : ℕ) : pay r t = 0 := by
-  simp [pay, payNum, hr]
-
-/-- The transfer table only reads the depth through `min t 135`. -/
-theorem pay_deep {r t : ℕ} (ht : 135 ≤ t) : pay r t = pay r 135 := by
-  simp [pay, payNum, min_eq_right ht]
-
-/-- G1c′ coverage. The kernel and the table vanish from radius `192`, and the depth is
-clipped at `135`, so a local row does not depend on an image center `327 ≤ s ≤ n - 327`. -/
-theorem localRow_deep {n i s : ℕ} (hs : 327 ≤ s) (hsn : s + 327 ≤ n) (j : Nodes n) :
-    localRow n i s j = if Nat.dist j.val i < 192 then
-      240 * K (Nat.dist j.val i) + pay (Nat.dist j.val i) (min i (n - i)) -
-        pay (Nat.dist j.val i) 135 else 0 := by
-  have hj := j.isLt
-  have hdist : Nat.dist j.val i = j.val - i + (i - j.val) := rfl
-  unfold localRow
-  dsimp only
-  split_ifs with himg hr hr
-  · congr 1
-    apply pay_deep
-    simp only [depthAt]
-    omega
-  · simp [K_eq_zero (not_lt.mp hr), pay_eq_zero (not_lt.mp hr)]
-  · exfalso
-    exact himg ⟨by omega, by omega⟩
-  · simp [K_eq_zero (not_lt.mp hr)]
-
-theorem localRow_interior {n i s : ℕ} (hs : 327 ≤ s) (hsn : s + 327 ≤ n) :
-    localRow n i s = localRow n i 327 := by
-  funext j
-  rw [localRow_deep hs hsn, localRow_deep le_rfl (by omega)]
-
-/-- G1c′ coverage: the interior image centers share the row of `s = 327`. -/
-theorem base_rows_of_edges (h : EdgeRows) : BaseRows := by
-  intro a b hab hb hn h8 s hs
-  by_cases he : s ≤ 327 ∨ a + b < s + 327
-  · exact h a b hab hb hn h8 s hs he
-  · simp only [not_or, not_le, not_lt] at he
-    obtain ⟨c, hc, h1, h2⟩ := h a b hab hb hn h8 327 (by omega) (Or.inl le_rfl)
-    refine ⟨c, ?_, h1, h2⟩
-    unfold RowOK rowCost at hc ⊢
-    rwa [localRow_interior he.1.le he.2]
-
-theorem base_rows : BaseRows := base_rows_of_edges edge_rows
+-- G1c′ coverage (`base_rows_of_edges`), H2 `host_bounds`, H3 `host_of_events`, `outer_cover` and
+-- `finite_width_of_edge_rows` are proved in `Erdos530Gap93/Main93.lean`.
 
 -- G3′ `stretch_rows` is proved in `Erdos530Gap93/StretchRows.lean`.
 
@@ -118,65 +68,10 @@ theorem base_rows : BaseRows := base_rows_of_edges edge_rows
 
 -- H1 `exact_size_mass` is proved in `Erdos530Gap93/Probability.lean`.
 
-/-- H2. Floor and coefficient inequalities for the exact-size host. -/
-theorem host_bounds (N : ℕ) (hN : 2 ^ 332 ≤ N) :
-    let M := host93 N
-    LargeHost M ∧ M ≤ 2 * N ∧ kappa * m M ≤ (93 / 100 : ℝ) * Real.sqrt N := by
-  let M := host93 N
-  have hq : 0 < q := by norm_num [q, delta]
-  have hNM : N ≤ M := Nat.le_floor <| (le_div_iff₀ hq).mpr
-    (mul_le_of_le_one_right (Nat.cast_nonneg N) (by norm_num [q, delta]))
-  have hfloor : (M : ℝ) * q ≤ N := (le_div_iff₀ hq).mp (Nat.floor_le (by positivity))
-  have hN' : (2 : ℝ) ^ 332 ≤ N := by exact_mod_cast hN
-  refine ⟨Real.le_sqrt_of_sq_le (by rw [← pow_mul]; exact hN'.trans (by exact_mod_cast hNM)),
-    ?_, ?_⟩
-  · have hh := mul_le_mul_of_nonneg_left (show (1 / 2 : ℝ) ≤ q by norm_num [q, delta])
-        (Nat.cast_nonneg (α := ℝ) M)
-    exact_mod_cast (show (M : ℝ) ≤ 2 * N by linarith only [hh, hfloor])
-  · apply (sq_le_sq₀ (mul_nonneg (by norm_num [kappa, gamma, q, delta]) (Real.sqrt_nonneg M))
-      (by positivity)).mp
-    rw [mul_pow, mul_pow, Real.sq_sqrt (Nat.cast_nonneg M), Real.sq_sqrt (Nat.cast_nonneg N)]
-    have hk : kappa ^ 2 ≤ (93 / 100 : ℝ) ^ 2 * q := by norm_num [kappa, gamma, q, delta]
-    calc kappa ^ 2 * M ≤ ((93 / 100 : ℝ) ^ 2 * q) * M :=
-           mul_le_mul_of_nonneg_right hk (Nat.cast_nonneg _)
-         _ = (93 / 100 : ℝ) ^ 2 * (M * q) := by ring
-         _ ≤ _ := mul_le_mul_of_nonneg_left hfloor (by positivity)
-
-/-- H3. The strict comparison of the two events gives a host of exactly N points. -/
-theorem host_of_events (N : ℕ) (hN : 2 ^ 332 ≤ N)
-    (hbad : (deletionLaw (host (host93 N)) delta).real
-      {ω | containsSidon (survivors (host93 N) ω) (target (host93 N))} <
-        1 / ((host93 N : ℝ) + 1)) (hmass : type_of% @exact_size_mass) :
-    ∃ B ⊆ host (2 * N), B.card = N ∧
-      ∀ S ⊆ B, IsSidon (S : Set ℕ) → (S.card : ℝ) < (93 / 100 : ℝ) * Real.sqrt N := by
-  let M := host93 N
-  let μ := deletionLaw (host M) delta
-  have hex : ∃ ω, (survivors M ω).card = N ∧ ¬containsSidon (survivors M ω) (target M) := by
-    by_contra! h
-    have hsub : {ω | (survivors M ω).card = N} ⊆
-        {ω | containsSidon (survivors M ω) (target M)} := fun _ hω => h _ hω
-    exact (not_le_of_gt hbad) ((hmass N).trans (measureReal_mono (μ := μ) hsub (measure_ne_top _ _)))
-  obtain ⟨ω, hcard, habs⟩ := hex
-  obtain ⟨_, hMN, hk⟩ := host_bounds N hN
-  exact trim_survivors (A := survivors M ω) sdiff_subset hcard.ge hMN habs (by simpa using hk)
-
-theorem outer_cover : OuterCover :=
-  outer_cover_of_parts @sample_cover
-    (first_leaf_size incidence_packing group_window group_exclusion first_error)
-
-theorem finite_width : FiniteWidth :=
-  width_of_bounds final_rules incidence_packing group_window group_exclusion transfer_budget
-    (continuous_lower (stretch_rows base_rows)) width_row
-
-/-- Assembly of the proposed bound. -/
+/-- Assembly of the proposed bound (`Main93.lean`), from the open edge rows. -/
 theorem visible_gap_93 :
-    ∀ N : ℕ, 2 ^ 332 ≤ N → (Erdos530FC.ell N : ℝ) < (93 / 100) * Real.sqrt N := by
-  intro N hN
-  have ht : LeafTail := leaf_tail Erdos530Gap78.indepTail_holds tilt_rate
-  obtain ⟨B, _, hB, hs⟩ := host_of_events N hN
-    (large_event outer_cover final_rules finite_width ht @count_rate (host_bounds N hN).1)
-    exact_size_mass
-  exact ell_lt_of_host hB hs
+    ∀ N : ℕ, 2 ^ 332 ≤ N → (Erdos530FC.ell N : ℝ) < (93 / 100) * Real.sqrt N :=
+  visible_gap_93_of_edge_rows edge_rows
 
 end
 
