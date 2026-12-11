@@ -162,6 +162,7 @@ import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos886
+import ErdosSwarm.Erdos886Bound
 import ErdosSwarm.Erdos887Rosenfeld
 import ErdosSwarm.Erdos882Sandor
 import ErdosSwarm.Erdos882LowerBound
@@ -329,6 +330,12 @@ four divisors in `(n^(1/2), n^(1/2) + 16 n^(1/4))`. For `n = m (m+1) ⋯ (m+7)`,
 all lie in the window. -/
 theorem erdos_886_variants_rosenfeld_infinite : type_of% @_root_.Erdos886.erdos_886.variants.rosenfeld_infinite :=
   ErdosSwarm.Erdos886.rosenfeld_infinite
+
+/-- Erdős #886, `variants.rosenfeld_bound` (Erdős–Rosenfeld): for every `C > 0`, all large `n`
+have at most `1 + C²` divisors in `[n^(1/2), n^(1/2) + C n^(1/4)]`. The integers `d + n/d` are
+distinct for divisors `d ≥ √n` and lie in `[2√n, 2√n + C²]`. -/
+theorem erdos_886_variants_rosenfeld_bound : type_of% @_root_.Erdos886.erdos_886.variants.rosenfeld_bound :=
+  ErdosSwarm.Erdos886.rosenfeld_bound
 
 /-- Erdős #887, `variants.rosenfeld_infinite` (Erdős–Rosenfeld): for `C = 16`, infinitely many `n`
 have at least four divisors in `Ioo ⌊√n⌋₊ ⌈√n + C n^(1/4)⌉₊`. Every divisor in the #886 window
