@@ -11,6 +11,7 @@ are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C
 `Rules.lean`: R0; `Probability.lean`: T1, T2, T3, H1; `GroupWindow.lean`: G2;
 `FirstLeafSize.lean`: C1; `OuterCover.lean`: C2; `Width.lean`: W;
 `IncidencePacking.lean`: P4; `SampleCover.lean`: K1).
+Threshold Lemma 5 (R1–R2) is proved in `FinalRules.lean`.
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
 G3′ `stretch_rows` is proved in the root-imported `StretchRows.lean`.
@@ -33,7 +34,7 @@ noncomputable section
 /- R0, `followT_ordinary : followT C (Thresholds.ordinary l) I = follow C l I`, is proved in the
 root-imported `Rules.lean`, against the definitions in `Data.lean`. -/
 
-theorem final_rules : FinalRules := by sorry
+-- R1–R2 `final_rules` is proved in `Erdos530Gap93/FinalRules.lean`.
 
 -- P4 `incidence_packing` is proved in `Erdos530Gap93/IncidencePacking.lean`.
 
