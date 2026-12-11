@@ -640,6 +640,7 @@ import ErdosSwarm.Erdos530Gap93.FixedSize
 import ErdosSwarm.Erdos530Gap93.InfiniteDeletion
 import ErdosSwarm.Erdos530Gap93.DensitySet
 import ErdosSwarm.Erdos530Gap93.ProgressionPrefixes
+import ErdosSwarm.Erdos530Gap93.UniformProgressions
 import ErdosSwarm.Erdos530Gap93.DeletionWords
 import ErdosSwarm.Erdos530Gap93.WindowSidon
 import ErdosSwarm.Erdos530Gap78.Data
