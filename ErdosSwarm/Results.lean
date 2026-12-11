@@ -195,6 +195,7 @@ import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos283Graham
+import ErdosSwarm.Erdos477
 import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos368Subpower
@@ -1688,6 +1689,12 @@ integers whose reciprocals sum to `1`. Base cases `78..366` by checked witness l
 `{2} ∪ 2S`, `{3,4,6} ∪ 4S` and `{4,5,6,10,30} ∪ 4S` give `2n+2`, `4n+13` and `4n+55`. -/
 theorem erdos_283_variants_graham : type_of% @_root_.Erdos283.erdos_283.variants.graham :=
   ErdosSwarm.Erdos283.graham
+
+/-- Erdős #477, `variants.S_sq` (Sekanina 1959): no `A ⊆ ℤ` represents every integer uniquely as
+`a + k²`. Distinct elements of such an `A` would differ by `2 (mod 4)`, since every odd number and
+every multiple of `4` is a difference of two squares. -/
+theorem erdos_477_variants_S_sq : type_of% @_root_.Erdos477.erdos_477.variants.S_sq :=
+  ErdosSwarm.Erdos477.S_sq
 
 /-- Erdős #120, `variants.finite_set` (Steinhaus): for finite `A ⊆ ℝ`, every measurable set of
 positive measure contains an affine copy `a • A + b` with `a ≠ 0`, so no `E` witnesses

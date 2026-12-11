@@ -940,6 +940,7 @@ import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos283Graham
+import ErdosSwarm.Erdos477
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos368Subpower
 import ErdosSwarm.Erdos370
