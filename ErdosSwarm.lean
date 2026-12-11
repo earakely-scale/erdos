@@ -943,6 +943,7 @@ import ErdosSwarm.Erdos712TetrahedronLower
 import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
+import ErdosSwarm.Erdos151Ramsey
 import ErdosSwarm.Erdos983
 import ErdosSwarm.Erdos934HTwoEven
 import ErdosSwarm.Erdos934HTwoOdd
