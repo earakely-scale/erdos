@@ -840,6 +840,7 @@ import ErdosSwarm.Erdos944Cut
 import ErdosSwarm.Erdos944Separated
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
+import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos821Pillai
 import ErdosSwarm.Erdos418Reduction

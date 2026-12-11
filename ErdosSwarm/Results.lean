@@ -146,6 +146,7 @@ import ErdosSwarm.Erdos507Upper
 import ErdosSwarm.Erdos507Lower
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos261
+import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos882Sandor
@@ -1189,6 +1190,11 @@ theorem erdos_261_variants_borwein_loring_property : type_of% @Erdos261.erdos_26
 /-- Erdős #261 (i): infinitely many `n > 0` have the property (solved; Cusick, Borwein–Loring). -/
 theorem erdos_261_parts_i : type_of% @Erdos261.erdos_261.parts.i :=
   ErdosSwarm.Erdos261.infinite_erdos261Prop
+
+/-- Erdős #261: every `0 < n ≤ 10000` has the property (Tengely–Ulas–Zygadlo), by remainder-walk
+certificates checked with `decide +kernel`. -/
+theorem erdos_261_variants_le_10000 : type_of% @Erdos261.erdos_261.variants.le_10000 :=
+  fun hn_pos hn => ErdosSwarm.Erdos261Walk.le_10000 hn_pos hn
 
 /-- Erdős #261, weak form of (iii): `7/4` has at least two representations `∑ a_k/2^(a_k)` by
 strictly increasing positive integers. Solved variant; the continuum version is open. -/
