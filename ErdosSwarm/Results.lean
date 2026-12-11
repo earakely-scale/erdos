@@ -160,6 +160,7 @@ import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos889Selfridge
+import ErdosSwarm.Erdos886
 import ErdosSwarm.Erdos882Sandor
 import ErdosSwarm.Erdos882LowerBound
 import ErdosSwarm.Erdos882Greedy
@@ -316,6 +317,13 @@ odd prime factor, and since `2 ^ m + 1 = 3 ^ c` forces `m ∈ {1, 3}`, only the 
 remain. -/
 theorem erdos_889_variants_v0_gt_1 : type_of% @_root_.Erdos889.erdos_889.variants.v0_gt_1 :=
   @ErdosSwarm.Erdos889.v0_gt_1
+
+/-- Erdős #886, `variants.rosenfeld_infinite` (Erdős–Rosenfeld): infinitely many `n` have at least
+four divisors in `(n^(1/2), n^(1/2) + 16 n^(1/4))`. For `n = m (m+1) ⋯ (m+7)`, `m ≥ 2`, with
+`s = m (m+7)`, the divisors `(s+10)(s+12)`, `(s+6)(s+12)`, `(s+6)(s+10)` and `(m+1)(m+2)(m+4)(m+7)`
+all lie in the window. -/
+theorem erdos_886_variants_rosenfeld_infinite : type_of% @_root_.Erdos886.erdos_886.variants.rosenfeld_infinite :=
+  ErdosSwarm.Erdos886.rosenfeld_infinite
 
 /-- Erdős #882, `sandor`: `{2^i + m·2^m : i < m}` is a subset-sum antichain for `m ≥ 1`. If
 `s₂ = t·s₁`, comparing quotients and remainders mod `m·2^m` gives `|T₂| = t|T₁|` and
