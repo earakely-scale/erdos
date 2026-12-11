@@ -163,6 +163,7 @@ import ErdosSwarm.Erdos882Sandor
 import ErdosSwarm.Erdos882LowerBound
 import ErdosSwarm.Erdos882Greedy
 import ErdosSwarm.Erdos878Barreto
+import ErdosSwarm.Erdos872
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos292Egyptian
@@ -339,6 +340,12 @@ theorem erdos_882_variants_greedy : type_of% @_root_.Erdos882.erdos_882.variants
 `{2^7, 3^4, 5^2·7}` gives `F 210 ≥ 384`, while `f m ≤ 383` for all `m ≤ 210` (kernel check). -/
 theorem erdos_878_parts_iii_all : type_of% @_root_.Erdos878.erdos_878.parts.iii_all :=
   ErdosSwarm.Erdos878.erdos_878_parts_iii_all
+
+/-- Erdős #872, `variants.prime_question`: a maximal primitive `A ⊆ {2, …, n}` has at least `π(n)`
+elements. Each prime `q ≤ n` has its largest power `Q ≤ n` comparable with some `a ∈ A`, and no
+`a` serves two primes, since `n < Q · R` for the top powers of two different primes. -/
+theorem erdos_872_variants_prime_question : type_of% @_root_.Erdos872.erdos_872.variants.prime_question :=
+  ErdosSwarm.Erdos872.prime_question
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper
