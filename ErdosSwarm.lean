@@ -929,6 +929,7 @@ import ErdosSwarm.Erdos934HFourThree
 import ErdosSwarm.Erdos934HFiveThree
 import ErdosSwarm.Erdos934HTwoThree
 import ErdosSwarm.Erdos10Grechuk
+import ErdosSwarm.Erdos10TwoPows
 import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos436TwoTwo

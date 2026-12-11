@@ -188,6 +188,7 @@ import ErdosSwarm.Erdos340Third
 import ErdosSwarm.Erdos934HOne
 import ErdosSwarm.Erdos934Kneser
 import ErdosSwarm.Erdos10Grechuk
+import ErdosSwarm.Erdos10TwoPows
 import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos436EvenThree
@@ -1265,6 +1266,13 @@ theorem erdos_453 : type_of% @_root_.Erdos453.erdos_453 :=
 (every `1117175146 − s` has a divisor from a fixed list of 38 primes; checked by the kernel). -/
 theorem erdos_10_variants_grechuk_example : type_of% @_root_.Erdos10.erdos_10.variants.grechuk_example :=
   ErdosSwarm.Erdos10.grechuk_example
+
+/-- Erdős #10, `variants.two_pows`: infinitely many even numbers are not a prime plus at most two
+powers of `2`. The witnesses `7629217 · (1 + 11184810 · (t + 1)) + 1` sit one above composite
+members of Erdős's covering progression (`ErdosSwarm.Erdos16.not_eq_two_pow_add_prime`), and the
+case `p = 2` is excluded modulo `7`. -/
+theorem erdos_10_variants_two_pows : type_of% @_root_.Erdos10.erdos_10.variants.two_pows :=
+  ErdosSwarm.Erdos10.two_pows
 
 /-- `f₂(n) = F₂(n) = n.choose 2` (Erdős #669, `k = 2`): an `n`-point set with no three collinear
 points has exactly `n.choose 2` lines, each with exactly two points, and no `n`-point set has more
