@@ -590,6 +590,7 @@ import ErdosSwarm.Erdos530Gap94.ContinuousLower
 import ErdosSwarm.Erdos530Gap94.FirstCover
 import ErdosSwarm.Erdos530Gap94.UnitWindow
 import ErdosSwarm.Erdos530Gap93.StretchRows
+import ErdosSwarm.Erdos530Gap93.ContinuousLower
 import ErdosSwarm.Erdos530Gap94.Main94
 import ErdosSwarm.Erdos530Gap93.Data
 import ErdosSwarm.Erdos530Gap93.Termination

@@ -10,7 +10,8 @@ The definitions are in the root-imported `RowParameters.lean` and `Data.lean`; p
 are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C0, G2′;
 `Rules.lean`: R0; `Probability.lean`: T1, T2, T3, H1; `GroupWindow.lean`: G2;
 `FirstLeafSize.lean`: C1; `OuterCover.lean`: C2; `Width.lean`: W;
-`IncidencePacking.lean`: P4; `SampleCover.lean`: K1).
+`IncidencePacking.lean`: P4; `SampleCover.lean`: K1;
+`ContinuousLower.lean`: G4′–G5′).
 Threshold Lemma 5 (R1–R2) is proved in `FinalRules.lean`.
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
@@ -102,9 +103,7 @@ theorem base_rows : BaseRows := base_rows_of_edges edge_rows
 
 -- G3′ `stretch_rows` is proved in `Erdos530Gap93/StretchRows.lean`.
 
-/-- G4′–G5′. Expand `(z-c)ᵀT(z-c) ≥ 0` (the broad tents count common windows), minimize
-the scalar squares, and average the source phase with the image phase `v'`. -/
-theorem continuous_lower (_hr : AllRows) : ContinuousLower := by sorry
+-- G4′–G5′ `continuous_lower` is proved in `Erdos530Gap93/ContinuousLower.lean`.
 
 -- C1 `first_leaf_size` is proved in `Erdos530Gap93/FirstLeafSize.lean`.
 

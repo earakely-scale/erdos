@@ -131,7 +131,7 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | G1b′ | soundness to the integer form of (6) | G1a′ | 3 |
 | G1c′ | `edge_rows` by 5–6 replay shards. These cover the shifts `certificate.py` checks, `s ≤ 327` or `s > n − 327`. `base_rows_of_edges` (proved) extends them to all `s`: `K` and `pay` vanish from radius 192 and the depth is clipped at 135. | G1b′ | 3 |
 | G3′ | `stretch_rows`, in `StretchRows.lean` | G1c′ statement | proved |
-| G4′–G5′ | `continuous_lower` | G3′ statement | 3 |
+| G4′–G5′ | `continuous_lower`, in `ContinuousLower.lean`. The broad tents are window Gram matrices, so \(T=K-\tfrac{287}{1024}I\) is PSD and (6) follows from \((z-c)^\top T(z-c)\ge0\). At each phase the incidence weight is the local row of the rounded outsider (reflected for a reflection), and averaging the phase with Gap75 `integral_floor_sub` gives (5). | G3′ statement | proved |
 | W0′ | `width_row` | — | proved |
 | W | `width_of_bounds` (Lemma 7), in `Width.lean`. A maximum independent set has \(x\le1+\eta/2\) (window bound with no outsiders). For \(b''\ge5/6\) the error at \(R=1\) is below \(\xi^2\), and G2 with (2) excludes the leaf. For \(b''<5/6\) the budget at the radius nearest \(1/b''\) contradicts the averaged lower bound, since \(\beta-2\delta=1/4320\) and \(R\ge6/5\) absorb the rounding loss. | R1–R2, P4, G2, G2′, E1′, G4′–G5′, W0′ | proved |
 | T1 | `count_rate` | — | proved |
