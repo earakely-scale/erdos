@@ -220,6 +220,7 @@ import ErdosSwarm.Erdos947
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos331
+import ErdosSwarm.Erdos403
 import ErdosSwarm.Erdos400Upper
 
 /-!
@@ -1440,6 +1441,11 @@ theorem erdos_493 : type_of% @_root_.Erdos493.erdos_493 :=
 `0 = ∑_{x < N} ζ^x = ζ^{a_k} · N / n_k`. -/
 theorem erdos_947 : type_of% @_root_.Erdos947.erdos_947 :=
   ErdosSwarm.Erdos947.erdos_947
+
+/-- Erdős #403 (Frankl, Lin): `2 ^ m = ∑ aᵢ!` has finitely many solutions. A kernel-run 2-adic
+search shows `2 ^ 255 ∤ 2 + ∑ a ∈ B, a!` for `B ⊆ [3, ∞)`, so `m ≤ 254` and `A ⊆ range 60`. -/
+theorem erdos_403 : type_of% @_root_.Erdos403.erdos_403 :=
+  ErdosSwarm.Erdos403.erdos_403
 
 /-- Erdős #650, Erdős–Selfridge: `f(m²) ≤ 2m`. The moduli `Q (D + m j + i) - 1` (`Q = (m²)!`) are
 pairwise coprime; by Chinese remaindering all their multiples in one interval `(x, x + 2N)` lie in

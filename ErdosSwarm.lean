@@ -907,6 +907,7 @@ import ErdosSwarm.Erdos392
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos400Legendre
 import ErdosSwarm.Erdos400Upper
+import ErdosSwarm.Erdos403
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos942Small
 import ErdosSwarm.Erdos947
