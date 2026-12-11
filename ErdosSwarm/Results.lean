@@ -223,6 +223,7 @@ import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos331
 import ErdosSwarm.Erdos403
+import ErdosSwarm.Erdos477DegTwo
 import ErdosSwarm.Erdos400Upper
 
 /-!
@@ -1448,6 +1449,12 @@ theorem erdos_947 : type_of% @_root_.Erdos947.erdos_947 :=
 search shows `2 ^ 255 ∤ 2 + ∑ a ∈ B, a!` for `B ⊆ [3, ∞)`, so `m ≤ 254` and `A ⊆ range 60`. -/
 theorem erdos_403 : type_of% @_root_.Erdos403.erdos_403 :=
   ErdosSwarm.Erdos403.erdos_403
+
+/-- Erdős #477, `variants.degree_two_dvd_condition_b_ne_zero`: for `f = a X² + b X + c` with
+`a ≠ 0`, `b ≠ 0` and `a ∣ b`, no `A ⊆ ℤ` represents every integer uniquely as `x + f(k)`. With
+`b = a m`, `f(k + m) - f(k) = 2 b (k + m)`, so `A` is finite, but `f` is bounded on one side. -/
+theorem erdos_477_variants_degree_two_dvd_condition_b_ne_zero : type_of% @_root_.Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero :=
+  ErdosSwarm.Erdos477.degree_two_dvd_condition_b_ne_zero
 
 /-- Erdős #650, Erdős–Selfridge: `f(m²) ≤ 2m`. The moduli `Q (D + m j + i) - 1` (`Q = (m²)!`) are
 pairwise coprime; by Chinese remaindering all their multiples in one interval `(x, x + 2N)` lie in
