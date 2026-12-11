@@ -161,6 +161,7 @@ import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos886
+import ErdosSwarm.Erdos887Rosenfeld
 import ErdosSwarm.Erdos882Sandor
 import ErdosSwarm.Erdos882LowerBound
 import ErdosSwarm.Erdos882Greedy
@@ -325,6 +326,12 @@ four divisors in `(n^(1/2), n^(1/2) + 16 n^(1/4))`. For `n = m (m+1) ⋯ (m+7)`,
 all lie in the window. -/
 theorem erdos_886_variants_rosenfeld_infinite : type_of% @_root_.Erdos886.erdos_886.variants.rosenfeld_infinite :=
   ErdosSwarm.Erdos886.rosenfeld_infinite
+
+/-- Erdős #887, `variants.rosenfeld_infinite` (Erdős–Rosenfeld): for `C = 16`, infinitely many `n`
+have at least four divisors in `Ioo ⌊√n⌋₊ ⌈√n + C n^(1/4)⌉₊`. Every divisor in the #886 window
+`(√n, √n + 16 n^(1/4))` lies in this one, so it follows from the #886 export. -/
+theorem erdos_887_variants_rosenfeld_infinite : type_of% @_root_.Erdos887.erdos_887.variants.rosenfeld_infinite :=
+  ErdosSwarm.Erdos887.rosenfeld_infinite
 
 /-- Erdős #882, `sandor`: `{2^i + m·2^m : i < m}` is a subset-sum antichain for `m ≥ 1`. If
 `s₂ = t·s₁`, comparing quotients and remainders mod `m·2^m` gives `|T₂| = t|T₁|` and

@@ -880,6 +880,7 @@ import ErdosSwarm.Erdos413
 import ErdosSwarm.Erdos423
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos886
+import ErdosSwarm.Erdos887Rosenfeld
 import ErdosSwarm.Erdos882Sandor
 import ErdosSwarm.Erdos882LowerBound
 import ErdosSwarm.Erdos882Greedy
