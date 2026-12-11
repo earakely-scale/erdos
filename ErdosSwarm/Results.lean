@@ -215,6 +215,7 @@ import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
+import ErdosSwarm.Erdos947
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos331
@@ -1432,6 +1433,12 @@ theorem erdos_650_parts_ii : type_of% @_root_.Erdos650.erdos_650.parts.ii :=
 /-- Erdős #493 (Seamans): `k = 2` works, since `n = 2 (n + 2) − (2 + (n + 2))` for every `n ≥ 0`. -/
 theorem erdos_493 : type_of% @_root_.Erdos493.erdos_493 :=
   ErdosSwarm.Erdos493.erdos_493
+
+/-- Erdős #947 (Mirsky–Newman, Davenport–Rado): no exact covering system has distinct moduli. With
+`N = ∏ nᵢ` and `ζ` a primitive root of unity of order the largest modulus, exactness gives
+`0 = ∑_{x < N} ζ^x = ζ^{a_k} · N / n_k`. -/
+theorem erdos_947 : type_of% @_root_.Erdos947.erdos_947 :=
+  ErdosSwarm.Erdos947.erdos_947
 
 /-- Erdős #650, Erdős–Selfridge: `f(m²) ≤ 2m`. The moduli `Q (D + m j + i) - 1` (`Q = (m²)!`) are
 pairwise coprime; by Chinese remaindering all their multiples in one interval `(x, x + 2N)` lie in
