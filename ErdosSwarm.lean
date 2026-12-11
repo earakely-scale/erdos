@@ -626,6 +626,7 @@ import ErdosSwarm.Erdos530Gap93.EdgeCover
 import ErdosSwarm.Erdos530Gap93.EdgeCenters
 import ErdosSwarm.Erdos530Gap93.BoundaryReplay
 import ErdosSwarm.Erdos530Gap93.Length288
+import ErdosSwarm.Erdos530Gap93.ShortLengths
 import ErdosSwarm.Erdos530Gap93.ProgressionRows
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
