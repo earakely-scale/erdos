@@ -32,6 +32,7 @@ import ErdosSwarm.Erdos955Untouchable
 import FormalConjectures.ErdosProblems.«418»
 import ErdosSwarm.Erdos418Noncototient
 import ErdosSwarm.Erdos413
+import ErdosSwarm.Erdos423
 import ErdosSwarm.Erdos859
 import FormalConjectures.ErdosProblems.«692»
 import ErdosSwarm.Erdos692CambieThree
@@ -439,6 +440,15 @@ theorem erdos_418_variants_soln : type_of% @Erdos418.erdos_418.variants.soln :=
 /-- Erdős–Sierpiński: there are infinitely many noncototients (Browkin–Schinzel's family). -/
 theorem erdos_418 : type_of% @Erdos418.erdos_418 :=
   ErdosSwarm.Erdos418.infinite_noncototient
+
+/-- Erdős #423, `variants.infinite_complement` (Bolan–Tang): the Hofstadter sequence omits
+infinitely many positive integers. -/
+theorem erdos_423_variants_infinite_complement : type_of% @_root_.Erdos423.erdos_423.variants.infinite_complement :=
+  ErdosSwarm.Erdos423.infinite_complement
+
+/-- Erdős #423, `variants.unbounded` (Bolan–Tang): `a n - n → ∞` for the Hofstadter sequence. -/
+theorem erdos_423_variants_unbounded : type_of% @_root_.Erdos423.erdos_423.variants.unbounded :=
+  ErdosSwarm.Erdos423.unbounded
 
 /-- Erdős #413, `variants.bigOmega_largest_barrier_lt_100k` (Selfridge): `99840` is the largest
 `Ω`-barrier below `10 ^ 5`. `Ω m ≤ 16` below `2 ^ 17` leaves fifteen `m` to check, and 47 witnesses
