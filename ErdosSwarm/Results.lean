@@ -102,6 +102,7 @@ import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos494SelfridgeStraus
 import ErdosSwarm.Erdos494PrimeDivisor
 import ErdosSwarm.Erdos499OneLe
+import ErdosSwarm.Erdos499Main
 import ErdosSwarm.Erdos36Lower
 import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30ThreeEntry
@@ -1020,6 +1021,11 @@ theorem erdos_494_variants_card_divisible_by_prime_gt_k : type_of% @_root_.Erdos
 `∑ τ, w τ * ∑ i, M i (τ i) = ∑ i j, M i j ^ 2 ≥ 1`, so some `τ` with `w τ > 0` works. -/
 theorem erdos_499_variants_one_le : type_of% @_root_.Erdos499.erdos_499.variants.one_le :=
   ErdosSwarm.Erdos499.erdos_499_variants_one_le
+
+/-- Marcus–Minc: a doubly stochastic `n × n` matrix has a permutation `σ` with
+`n ^ (-n) ≤ ∏ i, M i (σ i)`. -/
+theorem erdos_499 : type_of% @_root_.Erdos499.erdos_499 :=
+  ErdosSwarm.Erdos499.erdos_499
 
 /-- Kárteszi (1963): `f_k(n) ≫_k n log n` for `k ≥ 4`. The grid `{0, …, k-1}^d` has `d k^(d-1)`
 coordinate lines with `k` points each; a faithful projection to the plane gives

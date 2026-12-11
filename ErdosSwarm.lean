@@ -525,6 +525,7 @@ import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos494SelfridgeStraus
 import ErdosSwarm.Erdos494PrimeDivisor
 import ErdosSwarm.Erdos499OneLe
+import ErdosSwarm.Erdos499Main
 import ErdosSwarm.Erdos530Gap75.Energy
 import ErdosSwarm.Erdos530Gap75.GridLower
 import ErdosSwarm.Erdos530Gap75.Main75
