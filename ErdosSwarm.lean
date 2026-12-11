@@ -10,6 +10,7 @@ import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos902Szekeres
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos311Basic
+import ErdosSwarm.Erdos316Divisors
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
