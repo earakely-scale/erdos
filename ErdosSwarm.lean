@@ -593,6 +593,7 @@ import ErdosSwarm.Erdos530Gap93.Data
 import ErdosSwarm.Erdos530Gap93.Termination
 import ErdosSwarm.Erdos530Gap93.FinalReps
 import ErdosSwarm.Erdos530Gap93.FinalCensus
+import ErdosSwarm.Erdos530Gap93.FinalRecord
 import ErdosSwarm.Erdos530Gap93.Rows
 import ErdosSwarm.Erdos530Gap93.ScalarRow
 import ErdosSwarm.Erdos530Gap93.FinalCost
