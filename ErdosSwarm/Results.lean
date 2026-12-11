@@ -216,6 +216,7 @@ import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
+import ErdosSwarm.Erdos331
 import ErdosSwarm.Erdos400Upper
 
 /-!
@@ -1408,6 +1409,12 @@ theorem erdos_340_variants_third : type_of% @_root_.Erdos340.erdos_340.variants.
 elements (same count as #340). -/
 theorem erdos_156_variants_greedy_lower_bound : type_of% @_root_.Erdos156.erdos_156.variants.greedy_lower_bound :=
   ErdosSwarm.Erdos340.erdos_156_greedy_lower_bound
+
+/-- Erdős #331 (Ruzsa): no. Take `A` = base-4 digits in `{0, 1}` and `B` = base-4 digits in `{0, 2}`.
+Both have `≥ √N / 2` elements below `N`, and each `s = a + b` has at most one such representation,
+so `a₁ − a₂ = b₁ − b₂ ≠ 0` has no solutions. -/
+theorem erdos_331 : type_of% @_root_.Erdos331.erdos_331 :=
+  ErdosSwarm.Erdos331.erdos_331
 
 /-- Erdős #650 (ii): `f(m) ≤ √m` fails, since `f(2) = 2`. For `A = {p, q}` with `p < q ≤ N`,
 every interval `(x, x + 2N)` holds a multiple of `q` and two multiples of `p`, and `f(m) ≤ m`. -/
