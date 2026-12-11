@@ -35,15 +35,24 @@ open scoped Classical
 
 noncomputable section
 
-/-- Each edge-free quadruple inside `U ⊆ live` is active or contains a stored triple
-inside `U`. This is `terminal_quadruple_bound` with both families filtered to `U`. -/
-theorem subset_quadruple_bound {s : State} {l : ℕ} (hs : Invariant s l)
-    (stop : query s l = none) {U : Finset ℕ} (hU : U ⊆ s.live) {F : Faces} (hF : F ⊆ quads U)
-    (hind : ∀ q ∈ F, s.leaf.graph.IsIndepSet (q : Set ℕ)) :
-    4 * F.card ≤ U.card * (l ^ 3 + 8 * l ^ 2) := by
+/-- Passing from increasing quadruples to their supports preserves the independent ones. -/
+theorem card_edgeFreeQuadruples_eq_filter_quads (G : SimpleGraph ℕ) (U : Finset ℕ) :
+    (edgeFreeQuadruples G U).card =
+      ((quads U).filter fun q : Finset ℕ => G.IsIndepSet (q : Set ℕ)).card := by
   classical
-  have sel : Selection s l none := stop ▸ selection hs
-  have ha : Bounded (active s) 1 (l ^ 3) := by cases sel with | stop h => exact h
+  rw [quads, filter_image]
+  exact (card_image_of_injOn ((injOn_of_card_image_eq (card_quads U)).mono
+    (filter_subset _ _))).symm
+
+/-- Each independent quadruple in `U` is active or extends one of its stored triples.
+The two vertex degree bounds are applied only to faces contained in `U`. -/
+theorem subset_quadruple_bound_of_degrees {s : State} {dA dT : ℕ}
+    (he : Uniform s.edges s.live 2) (ht : Uniform s.triples s.live 3)
+    (ha : Bounded (active s) 1 dA) (htd : Bounded s.triples 1 dT)
+    {U : Finset ℕ} (hU : U ⊆ s.live) {F : Faces} (hF : F ⊆ quads U)
+    (hind : ∀ q ∈ F, s.leaf.graph.IsIndepSet (q : Set ℕ)) :
+    4 * F.card ≤ U.card * (dA + 4 * dT) := by
+  classical
   set A := (active s).filter (· ⊆ U) with hAdef
   set T := s.triples.filter (· ⊆ U) with hTdef
   have cover : F ⊆ A ∪ T.biUnion (incident (quads U)) := by
@@ -55,28 +64,32 @@ theorem subset_quadruple_bound {s : State} {l : ℕ} (hs : Invariant s l)
         ⟨t, mem_filter.mpr ⟨ht, htq.trans hqU⟩, mem_filter.mpr ⟨hF hq, htq⟩⟩)
     · refine mem_union_left _ (mem_filter.mpr ⟨mem_filter.mpr ⟨quads_mono hU (hF hq), ?_⟩, hqU⟩)
       intro u hu huq
-      rcases mem_union.mp hu with he | ht
-      · obtain ⟨x, y, hxy, rfl⟩ := card_eq_two.mp (hs.edges u he).2
+      rcases mem_union.mp hu with hue | hut
+      · obtain ⟨x, y, hxy, rfl⟩ := card_eq_two.mp (he u hue).2
         exact hind q hq (huq (mem_insert_self _ _)) (huq (mem_insert_of_mem (mem_singleton_self _)))
-          hxy ⟨hxy, he⟩
-      · exact h ⟨u, ht, huq⟩
+          hxy ⟨hxy, hue⟩
+      · exact h ⟨u, hut, huq⟩
   have hc := (card_le_card cover).trans (card_union_le _ _)
   have hd : (T.biUnion (incident (quads U))).card ≤ T.card * 3 := calc
     _ ≤ ∑ p ∈ T, (incident (quads U) p).card := card_biUnion_le
-    _ ≤ ∑ _ ∈ T, 3 := sum_le_sum fun t ht =>
-        quads_triple_degree U t (hs.triples t (mem_filter.mp ht).1).2
+    _ ≤ ∑ _ ∈ T, 3 := sum_le_sum fun t h => quads_triple_degree U t (ht t (mem_filter.mp h).1).2
     _ = _ := by simp
   have hAu : Uniform A U 4 := fun t ht =>
     ⟨(mem_filter.mp ht).2, ((quads_uniform s.live) t (active_sub s (mem_filter.mp ht).1)).2⟩
-  have hAb : Bounded A 1 (l ^ 3) := fun p hp =>
-    (card_le_card (filter_subset_filter _ (filter_subset _ _))).trans (ha p hp)
-  have hTu : Uniform T U 3 := fun t ht =>
-    ⟨(mem_filter.mp ht).2, (hs.triples t (mem_filter.mp ht).1).2⟩
-  have hTb : Bounded T 1 (2 * l ^ 2) := fun p hp =>
-    (card_le_card (filter_subset_filter _ (filter_subset _ _))).trans (hs.tripleDeg p hp)
-  have hA := card_mul_width_le hAu hAb
-  have hT := card_mul_width_le hTu hTb
+  have hTu : Uniform T U 3 := fun t h => ⟨(mem_filter.mp h).2, (ht t (mem_filter.mp h).1).2⟩
+  have hA := card_mul_width_le hAu (ha.subfamily (filter_subset _ _))
+  have hT := card_mul_width_le hTu (htd.subfamily (filter_subset _ _))
   nlinarith only [hc, hd, hA, hT]
+
+/-- The ordinary terminal refinement specializes the two degree bounds to `l³` and `2l²`. -/
+theorem subset_quadruple_bound {s : State} {l : ℕ} (hs : Invariant s l)
+    (stop : query s l = none) {U : Finset ℕ} (hU : U ⊆ s.live) {F : Faces} (hF : F ⊆ quads U)
+    (hind : ∀ q ∈ F, s.leaf.graph.IsIndepSet (q : Set ℕ)) :
+    4 * F.card ≤ U.card * (l ^ 3 + 8 * l ^ 2) := by
+  have sel : Selection s l none := stop ▸ selection hs
+  have ha : Bounded (active s) 1 (l ^ 3) := by cases sel with | stop h => exact h
+  simpa only [← Nat.mul_assoc] using
+    subset_quadruple_bound_of_degrees hs.edges hs.triples ha hs.tripleDeg hU hF hind
 
 /-- The census of `Gap103.leaf_census` on a subset `U` of the terminal live set: degrees
 inside `U` are at most `l`, and `4 Q₄(U) ≤ |U| (l³ + 8 l²)`. -/
@@ -98,16 +111,8 @@ theorem subset_census (C I : Finset ℕ) (l : ℕ) (hl : 3 ≤ l) {U : Finset �
     · intro y hy z _ heq
       have hxy : s.leaf.graph.Adj x y := (mem_filter.mp hy).2
       exact (insert_inj (notMem_singleton.mpr hxy.1.symm)).mp heq
-  · let Q := edgeFreeQuadruples s.leaf.graph U
-    have hQ : Q ⊆ additiveQuadruples U := filter_subset _ _
-    have hcard : (Q.image quadSupport).card = Q.card := card_image_of_injOn
-      ((injOn_of_card_image_eq (card_quads U)).mono hQ)
-    change 4 * Q.card ≤ _
-    rw [← hcard]
-    apply subset_quadruple_bound hs stop hU (image_subset_image hQ)
-    intro t ht
-    obtain ⟨⟨a, b, c, d⟩, hq, rfl⟩ := mem_image.mp ht
-    exact (mem_filter.mp hq).2
+  · rw [card_edgeFreeQuadruples_eq_filter_quads]
+    exact subset_quadruple_bound hs stop hU (filter_subset _ _) fun _ h => (mem_filter.mp h).2
 
 /-- A Sidon set repeats no positive difference, so its seed excess is zero. -/
 theorem excess_eq_zero_of_sidon (M : ℕ) {S : Finset ℕ} (hs : IsSidon (S : Set ℕ)) :

@@ -35,10 +35,9 @@ theorem progCount_eq_sum (U : Finset ℕ) :
 /-- Cauchy–Schwarz on the distinct sums `2a`, followed by the positive-difference
 energy estimate. That estimate counts pairs of progressions with common midpoint using
 `sum_choose_two_progressionStarts_le`. The quadruples are sorted and have four distinct entries. -/
-theorem progCount_sq_le {U : Finset ℕ} {M : ℕ} (hU : U ⊆ host M) :
+theorem progCount_sq_le_of_mem_le {U : Finset ℕ} {M : ℕ} (hD : ∀ a ∈ U, a ≤ M) :
     progCount U ^ 2 ≤ U.card *
       (2 * U.card ^ 2 + 4 * U.card + 12 * (additiveQuadruples U).card) := by
-  have hD : ∀ a ∈ U, a ≤ M := fun a ha => (mem_Icc.mp (hU ha)).2
   rw [progCount_eq_sum]
   refine sq_sum_le_card_mul_sum_sq.trans (Nat.mul_le_mul_left _ ?_)
   calc
@@ -58,6 +57,12 @@ theorem progCount_sq_le {U : Finset ℕ} {M : ℕ} (hU : U ⊆ host M) :
         exact (show 2 * (U.card * (U.card - 1) / 2) ≤ U.card * (U.card - 1) by omega).trans
           (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
       omega
+
+/-- The progression energy estimate for a subset of the positive interval host. -/
+theorem progCount_sq_le {U : Finset ℕ} {M : ℕ} (hU : U ⊆ host M) :
+    progCount U ^ 2 ≤ U.card *
+      (2 * U.card ^ 2 + 4 * U.card + 12 * (additiveQuadruples U).card) :=
+  progCount_sq_le_of_mem_le fun _ ha => (mem_Icc.mp (hU ha)).2
 
 open scoped Classical in
 /-- **W2.** The progression bound `P` on all of `U` (§2, energy identity and Cauchy–Schwarz). -/
