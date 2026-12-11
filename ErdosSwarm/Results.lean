@@ -193,6 +193,7 @@ import ErdosSwarm.Erdos1190LtOne
 import ErdosSwarm.Erdos1193SumRep
 import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
+import ErdosSwarm.Erdos619
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos961SylvesterSchur
@@ -1500,6 +1501,12 @@ theorem erdos_292_variants_two_mul : type_of% @_root_.Erdos292.erdos_292.variant
 vertices induce a graph of chromatic number at least 3. -/
 theorem erdos_640_variants_three : type_of% @_root_.Erdos640.erdos_640.variants.three :=
   ErdosSwarm.Erdos640.three
+
+/-- Erdős #619, `variants.add_edges_diam_three` (Erdős–Gyárfás–Ruszinkó): every connected
+triangle-free graph on a finite vertex type has a triangle-free supergraph of diameter at most
+`3` (a maximal triangle-free supergraph even has diameter at most `2`). -/
+theorem erdos_619_variants_add_edges_diam_three : type_of% @_root_.Erdos619.erdos_619.variants.add_edges_diam_three :=
+  ErdosSwarm.Erdos619.add_edges_diam_three
 
 /-- Erdős #674: `x^x y^y = z^z` has a solution with `x, y, z > 1`, e.g. Ko's
 `(2^12 3^6, 2^8 3^8, 2^11 3^7)` (the exponents of `2` and of `3` balance). -/

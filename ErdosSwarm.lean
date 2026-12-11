@@ -85,6 +85,7 @@ import ErdosSwarm.Erdos338Bateman
 import ErdosSwarm.Erdos1084Line
 import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos640Three
+import ErdosSwarm.Erdos619
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos961SylvesterSchur
