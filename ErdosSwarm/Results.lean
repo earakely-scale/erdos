@@ -230,6 +230,7 @@ import ErdosSwarm.Erdos403
 import ErdosSwarm.Erdos477DegTwo
 import ErdosSwarm.Erdos400Upper
 import ErdosSwarm.Erdos273
+import ErdosSwarm.Erdos105
 
 /-!
 # Results
@@ -1767,5 +1768,10 @@ theorem erdos_400_variants_upper_bound : type_of% @_root_.Erdos400.erdos_400.var
 prime (twelve classes mod `360`). -/
 theorem erdos_273_variants_three : type_of% @_root_.Erdos273.erdos_273.variants.three :=
   ErdosSwarm.Erdos273.three
+
+/-- Erdős #105, `variants.hickerson`: six points `A` and four points `B` in `ℤ²` with every
+line through two points of `A` meeting `B`. -/
+theorem erdos_105_variants_hickerson : type_of% @_root_.Erdos105.erdos_105.variants.hickerson :=
+  ErdosSwarm.Erdos105.hickerson
 
 end ErdosSwarm.Results

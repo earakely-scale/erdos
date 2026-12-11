@@ -976,6 +976,7 @@ import ErdosSwarm.Erdos934HSixThree
 import ErdosSwarm.Erdos934HSevenThree
 import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos273
+import ErdosSwarm.Erdos105
 
 /-!
 # The erdos swarm's proofs
