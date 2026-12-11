@@ -9,8 +9,9 @@ import ErdosSwarm.Erdos530Gap.Fingerprint
 Lemma 6 of `experiments/erdos530/upper-slope2/NOTES.md` (threshold Lemma 3 with 16 cells and
 the cap `193 m`). A point `x` outside a Sidon target `I` is represented by the triples
 `a + b = x + c` in `I` with `b ≠ c`. Each point of `I` lies in at most four of these triples,
-so a greedy disjoint family of supports has at least a twelfth of them. A Bernoulli sample of
-`I` then excludes every represented point with probability `1 - M⁻²`.
+so a greedy disjoint family of supports has at least a twelfth of them. At the prescribed rate,
+a Bernoulli sample of `I` excludes each outside point with at least `m/1024` representing triples
+with probability at least `1 - M⁻²` (`prob_nonexc_le`).
 -/
 
 namespace ErdosSwarm.Erdos530Gap93

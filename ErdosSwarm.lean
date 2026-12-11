@@ -585,6 +585,7 @@ import ErdosSwarm.Erdos530Gap93.FirstLeafSize
 import ErdosSwarm.Erdos530Gap93.GroupWindow
 import ErdosSwarm.Erdos530Gap93.Width
 import ErdosSwarm.Erdos530Gap93.SampleCover
+import ErdosSwarm.Erdos530Gap93.TransferBudget
 import ErdosSwarm.Erdos530Gap94.Transfer
 import ErdosSwarm.Erdos530Gap94.ContinuousLower
 import ErdosSwarm.Erdos530Gap94.FirstCover

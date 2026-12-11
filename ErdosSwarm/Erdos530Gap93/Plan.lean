@@ -11,7 +11,7 @@ are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C
 `Rules.lean`: R0; `Probability.lean`: T1, T2, T3, H1; `GroupWindow.lean`: G2;
 `FirstLeafSize.lean`: C1; `OuterCover.lean`: C2; `Width.lean`: W;
 `IncidencePacking.lean`: P4; `SampleCover.lean`: K1;
-`ContinuousLower.lean`: G4′–G5′).
+`ContinuousLower.lean`: G4′–G5′; `TransferBudget.lean`: E1′).
 Threshold Lemma 5 (R1–R2) is proved in `FinalRules.lean`.
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
@@ -41,7 +41,7 @@ root-imported `Rules.lean`, against the definitions in `Data.lean`. -/
 
 -- G2 `group_window` is proved in `Erdos530Gap93/GroupWindow.lean`.
 
-theorem transfer_budget : TransferBudget := by sorry
+-- E1′ `transfer_budget` is proved in `Erdos530Gap93/TransferBudget.lean`.
 
 /-- G1a′–G1c′. The packed Lean decoder, its soundness to the integer form of (6) with
 `p_j ≤ 2^16 (Tc)_j < p_j + 5`, and the sharded replay of the 516,096 shift intervals. -/
