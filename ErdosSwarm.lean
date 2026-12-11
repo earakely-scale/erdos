@@ -141,6 +141,7 @@ import ErdosSwarm.Erdos28CapFive
 import ErdosSwarm.Erdos28CapFourBases
 import ErdosSwarm.Erdos28Collisions
 import ErdosSwarm.Erdos28CrossDigits
+import ErdosSwarm.Erdos28CrossDigitsAsymptotic
 import ErdosSwarm.Erdos28CubicFirst
 import ErdosSwarm.Erdos28DigitBases
 import ErdosSwarm.Erdos28DigitBasisCriterion
