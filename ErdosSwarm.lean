@@ -635,6 +635,7 @@ import ErdosSwarm.Erdos530Gap93.ShortLengths
 import ErdosSwarm.Erdos530Gap93.ProgressionRows
 import ErdosSwarm.Erdos530Gap93.CappedReplay
 import ErdosSwarm.Erdos530Gap93.Final93
+import ErdosSwarm.Erdos530Gap93.InfiniteDeletion
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined
