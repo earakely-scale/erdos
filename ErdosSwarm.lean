@@ -589,6 +589,7 @@ import ErdosSwarm.Erdos530Gap94.UnitWindow
 import ErdosSwarm.Erdos530Gap93.StretchRows
 import ErdosSwarm.Erdos530Gap94.Main94
 import ErdosSwarm.Erdos530Gap93.Data
+import ErdosSwarm.Erdos530Gap93.Termination
 import ErdosSwarm.Erdos530Gap93.Rows
 import ErdosSwarm.Erdos530Gap93.ScalarRow
 import ErdosSwarm.Erdos530Gap93.FinalCost
