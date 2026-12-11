@@ -225,6 +225,7 @@ import ErdosSwarm.Erdos331
 import ErdosSwarm.Erdos403
 import ErdosSwarm.Erdos477DegTwo
 import ErdosSwarm.Erdos400Upper
+import ErdosSwarm.Erdos273
 
 /-!
 # Results
@@ -1729,5 +1730,10 @@ theorem erdos_699_sylvester_schur : type_of% @_root_.Erdos699.sylvester_schur :=
 /-- Erdős #400, `variants.upper_bound`: `g_k(n) ≪ log n`, from `g_k(n) ≤ k (⌊log₂ n⌋ + 1)`. -/
 theorem erdos_400_variants_upper_bound : type_of% @_root_.Erdos400.erdos_400.variants.upper_bound :=
   ErdosSwarm.Erdos400.upper_bound
+
+/-- Erdős #273, `variants.three`: a strict covering system of `ℕ` with moduli `p − 1`, `p ≥ 3`
+prime (twelve classes mod `360`). -/
+theorem erdos_273_variants_three : type_of% @_root_.Erdos273.erdos_273.variants.three :=
+  ErdosSwarm.Erdos273.three
 
 end ErdosSwarm.Results
