@@ -9,7 +9,7 @@ uses the cover and refinements of `experiments/erdos530/upper-slope-threshold/NO
 The definitions are in the root-imported `RowParameters.lean` and `Data.lean`; proved briefs
 are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C0, G2′;
 `Rules.lean`: R0; `Probability.lean`: T1, T2, T3, H1; `GroupWindow.lean`: G2;
-`FirstLeafSize.lean`: C1; `OuterCover.lean`: C2).
+`FirstLeafSize.lean`: C1; `OuterCover.lean`: C2; `Width.lean`: W).
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
 G3′ `stretch_rows` is proved in the root-imported `StretchRows.lean`.
@@ -112,12 +112,7 @@ theorem continuous_lower (_hr : AllRows) : ContinuousLower := by sorry
 
 -- C2 `outer_cover_of_parts` is proved in `Erdos530Gap93/OuterCover.lean`.
 
-/-- W. Lemma 7 from the window inequality, the final rules, the incidence packing with
-`K₀ = 16`, `H = 6L√(m/R)`, the exclusion (2) at `R = 1`, and for `b'' < 5/6` the budget (4)
-against the lower bound (5) at the certified radius nearest `1/b''`. -/
-theorem width_of_bounds (_hr : FinalRules) (_hp : IncidencePacking) (_hg : GroupWindow)
-    (_hx : type_of% @group_exclusion) (_ht : TransferBudget) (_hc : ContinuousLower)
-    (_hw : type_of% @width_row) : FiniteWidth := by sorry
+-- W `width_of_bounds` (Lemma 7) is proved in `Erdos530Gap93/Width.lean`.
 
 -- T1 `count_rate`, T2 `tilt_rate` and T3 `leaf_tail` are proved in
 -- `Erdos530Gap93/Probability.lean`.

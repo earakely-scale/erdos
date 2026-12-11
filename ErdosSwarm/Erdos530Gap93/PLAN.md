@@ -133,7 +133,7 @@ Lean verifies all seven W0′ inequalities, including the grid row. [WidthRow.le
 | G3′ | `stretch_rows`, in `StretchRows.lean` | G1c′ statement | proved |
 | G4′–G5′ | `continuous_lower` | G3′ statement | 3 |
 | W0′ | `width_row` | — | proved |
-| W | `width_of_bounds` (Lemma 7) | R1–R2, P4, G2, G2′, E1′, G4′–G5′, W0′ | 2 |
+| W | `width_of_bounds` (Lemma 7), in `Width.lean`. A maximum independent set has \(x\le1+\eta/2\) (window bound with no outsiders). For \(b''\ge5/6\) the error at \(R=1\) is below \(\xi^2\), and G2 with (2) excludes the leaf. For \(b''<5/6\) the budget at the radius nearest \(1/b''\) contradicts the averaged lower bound, since \(\beta-2\delta=1/4320\) and \(R\ge6/5\) absorb the rounding loss. | R1–R2, P4, G2, G2′, E1′, G4′–G5′, W0′ | proved |
 | T1 | `count_rate` | — | proved |
 | T2 | `tilt_rate` | — | proved |
 | T3 | `leaf_tail` | T2 | proved |
