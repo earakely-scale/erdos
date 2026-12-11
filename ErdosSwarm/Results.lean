@@ -187,6 +187,7 @@ import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
+import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
@@ -1419,6 +1420,13 @@ theorem erdos_629_variants_property_b : type_of% @_root_.Erdos629.erdos_629.vari
 since `B₂(m) ∣ m` gives the bound `(n + 2)^2 ≤ 9 n²`. -/
 theorem erdos_367_variants_k_le_two : type_of% @_root_.Erdos367.erdos_367.variants.k_le_two :=
   ErdosSwarm.Erdos367.k_le_two
+
+/-- Erdős #368, `variants.tendsto` (Pólya): the largest prime factor of `n(n+1)` tends to
+infinity. Write `4n(n+1) = D·y²` with every prime of `y` dividing a cube-free `D`. If every
+prime of `n(n+1)` is at most `B ≥ 2`, then `D ∣ ∏_{p ≤ B} p²`, and by Størmer's lemma
+`(2n+1, y)` is the fundamental solution of `x² − D·y² = 1`. -/
+theorem erdos_368_variants_tendsto : type_of% @_root_.Erdos368.erdos_368.variants.tendsto :=
+  ErdosSwarm.Erdos368Stormer.tendsto_F
 
 /-- Erdős #270, `variants.linear` (Crmarić–Kovač): `∑_{m ≥ 1} 1/((m+1)⋯(2m))` is irrational.
 Its `N`-th denominator `P N` is a multiple of all earlier ones, and `P N` times the tail lies in
