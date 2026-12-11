@@ -896,6 +896,7 @@ import ErdosSwarm.Erdos650Suranyi
 import ErdosSwarm.Erdos657Straus
 import ErdosSwarm.Erdos645
 import ErdosSwarm.Erdos674Ko
+import ErdosSwarm.Erdos678Pairs
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos1184UpperTwo
 import ErdosSwarm.Erdos1187PrimeStep

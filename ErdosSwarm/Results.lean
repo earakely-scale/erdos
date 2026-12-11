@@ -174,6 +174,7 @@ import ErdosSwarm.Erdos650Selfridge
 import ErdosSwarm.Erdos650Suranyi
 import ErdosSwarm.Erdos657Straus
 import ErdosSwarm.Erdos674Ko
+import ErdosSwarm.Erdos678Pairs
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos1187PrimeStep
 import ErdosSwarm.Erdos1190LtOne
@@ -1435,6 +1436,11 @@ theorem erdos_674 : type_of% @_root_.Erdos674.erdos_674 :=
 `2^(A+n+1) a^(2a+1)` (`a = 2^n - 1`, `A = 2^(n+1)(2^n - n - 1)`, `n ≥ 2`) is unbounded. -/
 theorem erdos_674_variants_infinite : type_of% @_root_.Erdos674.erdos_674.variants.infinite :=
   ErdosSwarm.Erdos674.solutionSet_infinite
+
+/-- Erdős #678, `variants.not_infinitely_many_pairs`: for every `k` only finitely many `(m, n)` have
+`m ≥ n + k` and `M(m, k+1) < M(n, k)`, as `M(n, k) ≤ (n+k)^k` and `(m+1)^(k+1) ≤ M(m, k+1) · C`. -/
+theorem erdos_678_variants_not_infinitely_many_pairs : type_of% @_root_.Erdos678.erdos_678.variants.not_infinitely_many_pairs :=
+  ErdosSwarm.Erdos678.not_infinitely_many_pairs
 
 /-- Erdős #645 (Brown–Landman): every 2-colouring of `ℕ` has a monochromatic `x, x + d, x + 2d`
 with `0 < x < d`. Finite check: 35 such progressions on 22 points of `{1, …, 46}` admit no
