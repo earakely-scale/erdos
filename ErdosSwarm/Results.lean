@@ -15,6 +15,7 @@ import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos645
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos1186VdW
+import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91Six
@@ -355,6 +356,15 @@ theorem erdos_138_monoAP_guarantee_set_nonempty : type_of% @_root_.Erdos138.mono
 `2`-colouring has at least `n² / (16 W³)` monochromatic `k`-term progressions for `n ≥ 4W`. -/
 theorem erdos_1186_variants_van_der_waerden : type_of% @_root_.Erdos1186.erdos_1186.variants.van_der_waerden :=
   ErdosSwarm.Erdos1186.delta_pos
+
+/-- Erdős #1189, `variants.sun` (Sun 2007): for an odd prime `p`, the divisors `> 1` of
+`2 ^ (p - 1) * p` form an irreducible covering set. -/
+theorem erdos_1189_variants_sun : type_of% @_root_.Erdos1189.erdos_1189.variants.sun :=
+  ErdosSwarm.Erdos1189.sun
+
+/-- Erdős #1189, `parts.iv`: infinitely many `n` have irreducible covering divisors `> 1`. -/
+theorem erdos_1189_parts_iv : type_of% @_root_.Erdos1189.erdos_1189.parts.iv :=
+  ErdosSwarm.Erdos1189.parts_iv
 
 theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitSquare_optimal :=
   ErdosSwarm.Erdos91.unitSquare_optimal

@@ -16,6 +16,7 @@ import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos1186VdW
+import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Mono
 import ErdosSwarm.Erdos91Four
