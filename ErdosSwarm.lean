@@ -869,6 +869,7 @@ import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos588NearQuadratic
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos287
+import ErdosSwarm.Erdos290
 import ErdosSwarm.Erdos291Gcd
 import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos292Egyptian

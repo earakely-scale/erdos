@@ -160,6 +160,7 @@ import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos287
+import ErdosSwarm.Erdos290
 import ErdosSwarm.Erdos291Gcd
 import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos1179LowerBound
@@ -1335,6 +1336,13 @@ theorem erdos_282_variants_fibonacci : type_of% @_root_.Erdos282.erdos_282.varia
 unique term of largest 2-adic valuation makes the sum's 2-adic valuation negative. -/
 theorem erdos_287_variants_gap_at_least_two : type_of% @_root_.Erdos287.erdos_287.variants.gap_at_least_two :=
   ErdosSwarm.Erdos287.gap_at_least_two
+
+/-- Erdős #290 (van Doorn): for every `a ≥ 1` some `b > a` makes the reduced denominator of
+`∑_{a ≤ n ≤ b+1} 1/n` smaller than that of `∑_{a ≤ n ≤ b} 1/n`. Take `b = 2·3^a - 1`: adding
+`1/(2·3^a)` to the unique term `1/3^a` of largest 3-adic valuation lowers the 3-adic part, and no
+other prime power of the denominator grows. -/
+theorem erdos_290 : type_of% @_root_.Erdos290.erdos_290 :=
+  ErdosSwarm.Erdos290.erdos_290
 
 /-- At every index `n = 2 * 3^m` with `m ≥ 1`, three divides both `a n` and `L n`.
 These indices witness Erdős #291(ii). -/
