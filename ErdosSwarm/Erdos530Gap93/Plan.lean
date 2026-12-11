@@ -10,7 +10,7 @@ The definitions are in the root-imported `RowParameters.lean` and `Data.lean`; p
 are in root-imported modules beside them (`WidthRow.lean`: W0′; `Rows.lean`: C0, G2′;
 `Rules.lean`: R0; `Probability.lean`: T1, T2, T3, H1; `GroupWindow.lean`: G2;
 `FirstLeafSize.lean`: C1; `OuterCover.lean`: C2; `Width.lean`: W;
-`IncidencePacking.lean`: P4).
+`IncidencePacking.lean`: P4; `SampleCover.lean`: K1).
 This standalone module has open obligations (`sorry`); the library root does not import it.
 The last proof below assembles the plan.
 G3′ `stretch_rows` is proved in the root-imported `StretchRows.lean`.
@@ -28,11 +28,7 @@ open scoped Classical
 
 noncomputable section
 
-/-- K1. Signed-difference count, sparse exceptional sites, disjoint triple supports and a
-p-sample give containers of size `193 m` (slope2 Lemma 6). Gap94's `small_subsets_card`
-counts the samples. -/
-theorem sample_cover {M : ℕ} (_hm : LargeHost M) :
-    Cover M (target M) (193 * m M) (sampleCost M) := by sorry
+-- K1 `sample_cover` is proved in `Erdos530Gap93/SampleCover.lean`.
 
 /- R0, `followT_ordinary : followT C (Thresholds.ordinary l) I = follow C l I`, is proved in the
 root-imported `Rules.lean`, against the definitions in `Data.lean`. -/
