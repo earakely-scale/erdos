@@ -214,6 +214,7 @@ import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
+import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos400Upper
 
@@ -1412,6 +1413,10 @@ theorem erdos_156_variants_greedy_lower_bound : type_of% @_root_.Erdos156.erdos_
 every interval `(x, x + 2N)` holds a multiple of `q` and two multiples of `p`, and `f(m) ≤ m`. -/
 theorem erdos_650_parts_ii : type_of% @_root_.Erdos650.erdos_650.parts.ii :=
   ErdosSwarm.Erdos650.parts_ii
+
+/-- Erdős #493 (Seamans): `k = 2` works, since `n = 2 (n + 2) − (2 + (n + 2))` for every `n ≥ 0`. -/
+theorem erdos_493 : type_of% @_root_.Erdos493.erdos_493 :=
+  ErdosSwarm.Erdos493.erdos_493
 
 /-- Erdős #650, Erdős–Selfridge: `f(m²) ≤ 2m`. The moduli `Q (D + m j + i) - 1` (`Q = (m²)!`) are
 pairwise coprime; by Chinese remaindering all their multiples in one interval `(x, x + 2N)` lie in
