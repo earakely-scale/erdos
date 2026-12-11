@@ -6,7 +6,7 @@ kernels/R10-t3.json: R=10.0 t0=3.0 tents=5 seed=0
 kernels/R11-t2.json: R=11.0 t0=2.0 tents=5 seed=0
   mesh 32: score 0.214912 (saved 0.214912, |diff| 0.0e+00 OK), worst cell t=2.0, min surplus 7321
   mesh 128: score 0.214915, worst cell t=2.0
-  full range (t0=0), mesh 32: score -0.367412, worst cell t=0.0
+  full range (t0=0), mesh 32: positivity passed, min surplus 1168.80 at t=0.0, min squared margin/s^2 -0.367412 at t=0.0
   smallest skip in steps of 1/8 with score >= 0: t0' = 1.375
 kernels/R12-t0-x4.json: R=12.0 t0=0.0 tents=9 seed=0
   mesh 32: score -0.017794 (saved -0.017794, |diff| 0.0e+00 OK), worst cell t=0.0, min surplus 905
@@ -17,7 +17,7 @@ kernels/R12-t0.json: R=12.0 t0=0.0 tents=5 seed=1
 kernels/R12-t1.json: R=12.0 t0=1.0 tents=5 seed=0
   mesh 32: score 0.143408 (saved 0.143408, |diff| 0.0e+00 OK), worst cell t=1.0, min surplus 3603
   mesh 128: score 0.143403, worst cell t=1.0
-  full range (t0=0), mesh 32: score -0.136834, worst cell t=0.0
+  full range (t0=0), mesh 32: positivity passed, min surplus 1805.23 at t=0.0, min squared margin/s^2 -0.136834 at t=0.0
   smallest skip in steps of 1/8 with score >= 0: t0' = 0.5
 kernels/R12.25-t0.json: R=12.25 t0=0.0 tents=9 seed=0
   mesh 32: score -0.007439 (saved -0.007439, |diff| 0.0e+00 OK), worst cell t=0.0, min surplus 955.4

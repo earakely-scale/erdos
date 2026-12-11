@@ -4,7 +4,9 @@ The search objective takes the minimum over cells t >= t0. Each cell contributes
 (surplus^2 - vf*v)/s^2 for positive surplus and the penalty -1e6*abs(surplus)/s^2 otherwise.
 For the saved kernels, values below about -1 signal this penalty. Check each saved score within
 1e-3, then evaluate mesh 128. For kernels with t0 > 0, also check the full range at the search
-mesh. When positivity fails there, report the surplus, squared margin, and optimizer objective.
+mesh. Report whether every surplus is positive and the minimum squared margin divided by s^2.
+If any surplus is nonpositive, also report the squared margin at the minimum surplus and the
+optimizer objective, both divided by s^2.
 The smallest skip in steps of 1/8 requires positive surplus and nonnegative squared margin on
 every remaining cell.
 
@@ -34,18 +36,20 @@ for p in paths:
           f" {'OK' if close else 'MISMATCH'}), worst cell t={cell / mesh}, min surplus {sur:.4g}")
     print(f"  mesh 128: score {m128 / s**2:.6f}, worst cell t={cell128 / 128}")
     if t0 > 0:
-        mf, surf, cellf, cells = margin(*args, mesh=mesh, detail=True)
+        objective, min_surplus, objective_cell, cells = margin(*args, mesh=mesh, detail=True)
         prefix = f"  full range (t0=0), mesh {mesh}"
-        if surf > 0:
-            print(f"{prefix}: score {mf / s**2:.6f}, worst cell t={cellf / mesh}")
+        surplus_cell = min(cells, key=lambda i: cells[i].surplus)
+        margin_cell = min(cells, key=lambda i: cells[i].squared_margin)
+        normalized_min_margin = cells[margin_cell].squared_margin / s**2
+        if cells[surplus_cell].surplus_positive:
+            print(f"{prefix}: positivity passed, min surplus {min_surplus:.2f} at t={surplus_cell / mesh}"
+                  f", min squared margin/s^2 {normalized_min_margin:.6f} at t={margin_cell / mesh}")
         else:
-            surplus_cell = min(cells, key=lambda i: cells[i][0])
-            margin_cell = min(cells, key=lambda i: cells[i][1])
-            kind = "penalty" if cells[cellf][0] <= 0 else "squared margin"
-            print(f"{prefix}: positivity failed, min surplus {surf:.2f} at t={surplus_cell / mesh}"
-                  f", squared margin/s^2 {cells[surplus_cell][1] / s**2:.6f} there"
-                  f" (min {cells[margin_cell][1] / s**2:.6f} at t={margin_cell / mesh})"
-                  f", optimizer {kind}/s^2 {mf / s**2:.6f} at t={cellf / mesh}")
+            kind = "squared margin" if cells[objective_cell].surplus_positive else "penalty"
+            print(f"{prefix}: positivity failed, min surplus {min_surplus:.2f} at t={surplus_cell / mesh}"
+                  f", squared margin/s^2 {cells[surplus_cell].squared_margin / s**2:.6f} there"
+                  f" (min {normalized_min_margin:.6f} at t={margin_cell / mesh})"
+                  f", optimizer {kind}/s^2 {objective / s**2:.6f} at t={objective_cell / mesh}")
         first = None
         for j in range(int(round(8 * t0)) + 1):
             mj, surplus, _ = margin(*args, mesh=mesh, t0=j / 8)

@@ -10,6 +10,8 @@ A cell t = i/mesh corresponds to a point x with y_x = t/R, at distance t*tau*M f
 of [M]. By reflection it suffices to check t <= R/2. A positive t0 skips cells within t0*tau*M
 of either end. The full float check uses t0 = 0.
 """
+from typing import NamedTuple
+
 import numpy as np
 
 SMOOTH, HOST, VSLACK, CUTOFF = 1e-5, 1e14, 1e-3, 1e-4
@@ -21,6 +23,15 @@ def score(w):
     return j - 1 + w / j
 
 
+class CellMargin(NamedTuple):
+    surplus: float
+    squared_margin: float
+
+    @property
+    def surplus_positive(self) -> bool:
+        return bool(self.surplus > 0)
+
+
 def margin(R, s, betas, lengths, weights, ramps, mesh=64, detail=False, t0=0.0):
     """Return the minimum optimizer objective, minimum surplus, and worst objective cell index.
 
@@ -28,7 +39,8 @@ def margin(R, s, betas, lengths, weights, ramps, mesh=64, detail=False, t0=0.0):
     A cell with surplus <= 0 fails positivity and uses the optimizer penalty -1e6*abs(surplus).
     Among the saved kernels, normalized objectives below about -1 come from this penalty. A row
     passes when every surplus and squared margin is positive. With detail=True, a fourth return
-    value maps each cell index to (surplus, squared margin) before the penalty is applied.
+    value maps each cell index to a CellMargin with its surplus and plain squared margin.
+    The surplus_positive property tests the strict surplus condition on that cell.
     """
     lengths, weights = np.asarray(lengths, float), np.asarray(weights, float)
     betas = np.broadcast_to(np.asarray(betas, float), lengths.shape)
@@ -84,7 +96,7 @@ def margin(R, s, betas, lengths, weights, ramps, mesh=64, detail=False, t0=0.0):
         squared_margin = sur**2 - vf * v if positive or detail else None
         m = squared_margin if positive else -abs(sur) * 1e6
         if detail:
-            cells[i] = (sur, squared_margin)
+            cells[i] = CellMargin(sur, squared_margin)
         wsur = min(wsur, sur)
         if m < worst[0]:
             worst = (m, i)

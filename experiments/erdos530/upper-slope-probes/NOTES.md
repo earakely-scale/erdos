@@ -17,8 +17,8 @@ the worst position in each is x (or the centre y) at an end of the interval.
 | Script | What it does | Logs | Time |
 |---|---|---|---|
 | `slope_probe.py scan N` / `table N` / `edge N` | best constant C(s, i, n) in (9) for §4's kernel | `slope-scan-240.log`, `slope-scan-480.log`, `slope-table-480.log`, `slope-edge-480.log` | < 1 min in total |
-| `rowfloat.py` | evaluates cell surpluses and squared margins and reruns the published 25/2 and 13 rows | `rowfloat.log` | ~10 s |
-| `verify_kernels.py` | replays the saved kernel scores and reports the full-range surplus and squared margin when positivity fails | `verify_kernels.log` | ~1 s |
+| `rowfloat.py` | returns the surplus, its positivity, and the plain squared margin for each cell in detail mode and reruns the published 25/2 and 13 rows | `rowfloat.log` | ~10 s |
+| `verify_kernels.py` | replays the saved scores and tests kernels with t₀ > 0 on every cell, reporting surplus positivity, the minimum squared margin, and any penalty that sets the objective | `verify_kernels.log` | ~1 s |
 | `search.py R T0 EXTRA SEED ROUNDS [MESH] [OUT]` | Nelder–Mead search that produced `kernels/*.json` | `search-*.log` | 2–10 min per run on 1 core |
 | `run_searches.sh` (optional) | the seven searches, in parallel | `search-*.log`, `kernels/*.json` | ~10 min wall on 4 vCPUs |
 
@@ -113,17 +113,20 @@ The published 25/2 row scores +0.00323 under the same float objective, so the ex
 little. The zero lies between 12.25 and 12.5, near **R ≈ 12.4**. The worst cell is t = 0 (x at the end
 of [M]) in every run.
 
-*(float)* The same search, skipping the cells t < t₀ (x within t₀τM of an end):
+*(float)* The same search skips cells t < t₀ (x within t₀τM of an end). The two full-range
+columns evaluate the same saved kernel at every mesh-32 cell, including t = 0. Each minimum
+surplus occurs at t = 0.
 
-| R | t₀ | best score (mesh 32) | mesh 128 | same kernel, all cells (t₀ = 0) | smallest skip with score ≥ 0 (steps of 1/8) |
-|---:|---:|---:|---:|---:|---:|
-| 12 | 1 | +0.1434 | +0.1434 | −0.137 (cell t = 0) | 0.5 |
-| 11 | 2 | +0.2149 | +0.2149 | −0.367 (cell t = 0) | 1.375 |
-| 10 | 3 | +0.3031 | +0.3031 | fails positivity for mesh-32 cells t < 1/2 (surplus −7817.21 at t = 0) | 2.375 |
+| R | t₀ | best score (mesh 32) | mesh 128 | full-range minimum surplus | full-range minimum squared margin / s² | smallest skip with score ≥ 0 (steps of 1/8) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 1 | +0.1434 | +0.1434 | +1805.23 | −0.136834 at t = 0 | 0.5 |
+| 11 | 2 | +0.2149 | +0.2149 | +1168.80 | −0.367412 at t = 0 | 1.375 |
+| 10 | 3 | +0.3031 | +0.3031 | −7817.21 | −0.567712 at t = 15/32 | 2.375 |
 
-For R = 10 the normalized squared margin is −0.520745 at t = 0 and reaches its minimum of
-−0.567712 at t = 15/32. Both cells fail the surplus condition before squaring. The normalized
-optimizer penalty at t = 0 is −4.734020.
+For R = 10, all 16 mesh-32 cells with t < 1/2 fail surplus positivity. At t = 0 the normalized
+squared margin is −0.520745 and the normalized optimizer penalty is −4.734020. For R = 11 and
+R = 12, every surplus is positive, so the full-range search score equals the minimum squared
+margin divided by s².
 
 At mesh 32 the worst remaining cell is t₀ itself in all three runs. At mesh 128 the R = 10
 kernel's worst cell is t = 5, but its score there differs by less than 3·10⁻⁵, so the margin is
