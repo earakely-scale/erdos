@@ -234,6 +234,7 @@ import ErdosSwarm.Erdos477DegTwo
 import ErdosSwarm.Erdos400Upper
 import ErdosSwarm.Erdos273
 import ErdosSwarm.Erdos105
+import ErdosSwarm.Erdos105Main
 
 /-!
 # Results
@@ -1791,5 +1792,10 @@ theorem erdos_273_variants_three : type_of% @_root_.Erdos273.erdos_273.variants.
 line through two points of `A` meeting `B`. -/
 theorem erdos_105_variants_hickerson : type_of% @_root_.Erdos105.erdos_105.variants.hickerson :=
   ErdosSwarm.Erdos105.hickerson
+
+/-- Erdős #105: nine points `A` and six points `B` in `ℤ²` with every line through two points of
+`A` meeting `B`, so the answer is no with `|A| = |B| + 3`. -/
+theorem erdos_105 : type_of% @_root_.Erdos105.erdos_105 :=
+  ErdosSwarm.Erdos105.erdos_105
 
 end ErdosSwarm.Results
