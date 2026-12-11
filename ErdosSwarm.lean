@@ -600,6 +600,7 @@ import ErdosSwarm.Erdos530Gap93.CombinedDecoder
 import ErdosSwarm.Erdos530Gap93.ChargeCuts
 import ErdosSwarm.Erdos530Gap93.TentReciprocal
 import ErdosSwarm.Erdos530Gap93.HeavyList
+import ErdosSwarm.Erdos530Gap93.ChoiceDiscard
 import ErdosSwarm.Erdos530Gap93.FinalWindows
 import ErdosSwarm.Erdos530Gap93.SidonPath
 import ErdosSwarm.Erdos530Gap78.Data
