@@ -620,6 +620,7 @@ import ErdosSwarm.Erdos530Gap93.SidonPath
 import ErdosSwarm.Erdos530Gap93.SegmentPack
 import ErdosSwarm.Erdos530Gap93.FastLookup
 import ErdosSwarm.Erdos530Gap93.ReplayTables
+import ErdosSwarm.Erdos530Gap93.UpperGrid
 import ErdosSwarm.Erdos530Gap93.EdgeCover
 import ErdosSwarm.Erdos530Gap93.EdgeCenters
 import ErdosSwarm.Erdos530Gap93.BoundaryReplay
