@@ -24,10 +24,12 @@ structure Pick (s : State) (F : Faces) (k d : ℕ) (p : Finset ℕ) : Prop where
   size : p.card = k
   degree : d ≤ (incident F p).card
 
-private lemma firstRule {s : State} {F : Faces} {k d u : ℕ} {act : LinkAction}
+/-- Inspect the first rule. If it misses, each incident count is at most `d - 1`,
+including at faces outside the live set, whose incident count is zero. -/
+lemma firstRule_cases {s : State} {F : Faces} {k d u : ℕ} {act : LinkAction}
     {tail : List (Option Query)} {R : Option Query → Prop} (hu : Uniform F s.live u)
     (picked : ∀ p, Pick s F k d p → R (some ⟨p, links F p, act⟩))
-    (missed : Bounded F k d → R (tail.findSome? id)) :
+    (missed : Bounded F k (d - 1) → R (tail.findSome? id)) :
     R ((chooseQuery s F k d act :: tail).findSome? id) := by
   classical
   unfold chooseQuery
@@ -43,7 +45,15 @@ private lemma firstRule {s : State} {F : Faces} {k d u : ℕ} {act : LinkAction}
     by_contra! hlarge
     obtain ⟨t, ht⟩ := card_pos.mp (Nat.zero_lt_of_lt hlarge)
     obtain ⟨ht, hpt⟩ := mem_filter.mp ht
-    exact h ⟨p, mem_filter.mpr ⟨mem_powersetCard.mpr ⟨hpt.trans (hu t ht).1, hp⟩, hlarge.le⟩⟩
+    have hd : d ≤ (incident F p).card := by omega
+    exact h ⟨p, mem_filter.mpr ⟨mem_powersetCard.mpr ⟨hpt.trans (hu t ht).1, hp⟩, hd⟩⟩
+
+private lemma firstRule {s : State} {F : Faces} {k d u : ℕ} {act : LinkAction}
+    {tail : List (Option Query)} {R : Option Query → Prop} (hu : Uniform F s.live u)
+    (picked : ∀ p, Pick s F k d p → R (some ⟨p, links F p, act⟩))
+    (missed : Bounded F k d → R (tail.findSome? id)) :
+    R ((chooseQuery s F k d act :: tail).findSome? id) :=
+  firstRule_cases hu picked fun hb => missed (hb.weaken (Nat.sub_le ..))
 
 /-- Evidence for the first applicable rule, including the degree tests already passed. -/
 inductive Selection (s : State) (l : ℕ) : Option Query → Prop

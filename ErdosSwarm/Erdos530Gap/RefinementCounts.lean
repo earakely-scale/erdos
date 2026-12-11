@@ -22,12 +22,17 @@ private lemma card_biUnion_bound {α : Type*} [DecidableEq α] {S : Finset α}
   _ ≤ ∑ _ ∈ S, d := sum_le_sum h
   _ = _ := by simp
 
-/-- Charge every lost constraint using the degrees just before the pruning. -/
-private lemma charge_discarded {s : State} {l : ℕ} {fixed D : Finset ℕ} {E T : Faces}
-    (hs : Invariant s l) (b : Batch s l D E T) :
+/-- Charge a discarded edge to a removed vertex, and a discarded triple to a
+removed vertex or a newly inserted edge. The three degree caps apply before pruning. -/
+theorem prune_insertion_bounds {s : State} {fixed D : Finset ℕ} {E T : Faces}
+    {de dt dp : ℕ} (huE : Uniform (s.edges ∪ E) s.live 2)
+    (huT : Uniform (s.triples ∪ T) s.live 3) (ha : Avoids (s.triples ∪ T) s.edges)
+    (hfE : Disjoint s.edges E) (hfT : Disjoint s.triples T)
+    (he : Bounded (s.edges ∪ E) 1 de) (ht : Bounded (s.triples ∪ T) 1 dt)
+    (hp : Bounded (s.triples ∪ T) 2 dp) :
     let s' := prune s fixed D E T
-    s.edges.card + E.card ≤ s'.edges.card + D.card * (2 * l) ∧
-    s.triples.card + T.card ≤ s'.triples.card + D.card * (2 * l ^ 2) + E.card * (2 * l) := by
+    s.edges.card + E.card ≤ s'.edges.card + D.card * de ∧
+    s.triples.card + T.card ≤ s'.triples.card + D.card * dt + E.card * dp := by
   let s' := prune s fixed D E T
   let edges := s.edges ∪ E
   let triples := s.triples ∪ T
@@ -40,7 +45,7 @@ private lemma charge_discarded {s : State} {l : ℕ} {fixed D : Finset ℕ} {E T
     intro e he
     by_cases h : e ⊆ s'.live
     · exact mem_union_left _ (mem_filter.mpr ⟨he, h⟩)
-    · obtain ⟨x, hx, hxe⟩ := outside e ((hs.edges.union b.edges) e he).1 h
+    · obtain ⟨x, hx, hxe⟩ := outside e (huE e he).1 h
       exact mem_union_right _ (mem_biUnion.mpr ⟨x, hx, mem_filter.mpr ⟨he, singleton_subset_iff.mpr hxe⟩⟩)
   have tripleCover : triples ⊆ (s'.triples ∪ D.biUnion (atVertex triples)) ∪
       E.biUnion (incident triples) := by
@@ -50,26 +55,25 @@ private lemma charge_discarded {s : State} {l : ℕ} {fixed D : Finset ℕ} {E T
       · exact mem_union_left _ (mem_union_left _ (mem_filter.mpr ⟨ht, hlive, hclean⟩))
       · push Not at hclean
         obtain ⟨e, he, het⟩ := hclean
-        have hnew : e ∈ E := (mem_union.mp (mem_filter.mp he).1).resolve_left (fun heOld =>
-          (mem_union.mp ht).elim (fun htOld => hs.avoids t htOld e heOld het)
-            (fun htNew => b.avoids t htNew e heOld het))
+        have hnew : e ∈ E := (mem_union.mp (mem_filter.mp he).1).resolve_left
+          (fun heOld => ha t ht e heOld het)
         exact mem_union_right _ (mem_biUnion.mpr ⟨e, hnew, mem_filter.mpr ⟨ht, het⟩⟩)
-    · obtain ⟨x, hx, hxt⟩ := outside t ((hs.triples.union b.triples) t ht).1 hlive
+    · obtain ⟨x, hx, hxt⟩ := outside t (huT t ht).1 hlive
       exact mem_union_left _ (mem_union_right _ (mem_biUnion.mpr
         ⟨x, hx, mem_filter.mpr ⟨ht, singleton_subset_iff.mpr hxt⟩⟩))
-  have hve : (D.biUnion (atVertex edges)).card ≤ D.card * (2 * l) :=
-    card_biUnion_bound fun x _ => b.edgeDeg {x} (card_singleton x)
-  have hvt : (D.biUnion (atVertex triples)).card ≤ D.card * (2 * l ^ 2) :=
-    card_biUnion_bound fun x _ => b.tripleDeg {x} (card_singleton x)
-  have het : (E.biUnion (incident triples)).card ≤ E.card * (2 * l) :=
-    card_biUnion_bound fun e he => b.pairDeg e (b.edges e he).2
+  have hve : (D.biUnion (atVertex edges)).card ≤ D.card * de :=
+    card_biUnion_bound fun x _ => he {x} (card_singleton x)
+  have hvt : (D.biUnion (atVertex triples)).card ≤ D.card * dt :=
+    card_biUnion_bound fun x _ => ht {x} (card_singleton x)
+  have het : (E.biUnion (incident triples)).card ≤ E.card * dp :=
+    card_biUnion_bound fun e he' => hp e (huE e (mem_union_right _ he')).2
   constructor
   · calc
-      _ = edges.card := (card_union_of_disjoint b.freshEdges).symm
+      _ = edges.card := (card_union_of_disjoint hfE).symm
       _ ≤ _ := (card_le_card edgeCover).trans (card_union_le _ _)
       _ ≤ _ := Nat.add_le_add_left hve _
   · calc
-      _ = triples.card := (card_union_of_disjoint b.freshTriples).symm
+      _ = triples.card := (card_union_of_disjoint hfT).symm
       _ ≤ _ := (card_le_card tripleCover).trans (card_union_le _ _)
       _ ≤ _ := Nat.add_le_add ((card_union_le _ _).trans (Nat.add_le_add_left hvt _)) het
 
@@ -117,7 +121,11 @@ private lemma accounting_after {n l i : ℕ} {s s' : State} {Y : Finset ℕ} {ye
   obtain ⟨fixed, D, E, T, rfl, b, _, cost⟩ := step
   let s' := prune s fixed D E T
   obtain ⟨g, t, hg, ht, hy⟩ := h
-  obtain ⟨he, htr⟩ := charge_discarded (fixed := fixed) hs b
+  have ha : Avoids (s.triples ∪ T) s.edges := fun t ht =>
+    (mem_union.mp ht).elim (hs.avoids t) (b.avoids t)
+  obtain ⟨he, htr⟩ := prune_insertion_bounds (fixed := fixed) (D := D)
+    (hs.edges.union b.edges) (hs.triples.union b.triples) ha b.freshEdges b.freshTriples
+    b.edgeDeg b.tripleDeg b.pairDeg
   have hd : s'.live.card + D.card = s.live.card := card_sdiff_add_card_eq_card b.removed
   change s.edges.card + E.card ≤ s'.edges.card + D.card * (2 * l) at he
   change s.triples.card + T.card ≤ s'.triples.card + D.card * (2 * l ^ 2) + E.card * (2 * l) at htr
