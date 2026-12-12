@@ -27,6 +27,7 @@ import ErdosSwarm.Erdos91Seven
 import ErdosSwarm.Erdos91Eight
 import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos830
+import ErdosSwarm.Erdos834
 import ErdosSwarm.Erdos955AliquotResidues
 import ErdosSwarm.Erdos1205Upper
 import ErdosSwarm.Erdos955AliquotTwoSquares
@@ -488,6 +489,12 @@ theorem erdos_954_variants_lower : type_of% @Erdos954.erdos_954.variants.lower :
 /-- Erdős's sublinear bound for the number of amicable pairs. -/
 theorem erdos_830_variants_erdos : type_of% @Erdos830.erdos_830.variants.erdos :=
   ErdosSwarm.Erdos830.A_isLittleO
+
+/-- Erdős #834, `parts.ii` (Li): a `3`-uniform hypergraph with weak chromatic number `3` that
+becomes `2`-colourable after deleting any edge or any vertex, with minimum degree at least `7`
+(an explicit one on `Fin 9` with `22` edges). -/
+theorem erdos_834_parts_ii : type_of% @_root_.Erdos834.erdos_834.parts.ii :=
+  ErdosSwarm.Erdos834.parts_ii
 
 /-- Pollack's prime-target case of the aliquot-sum conjecture. -/
 theorem erdos_955_variants_pollack_primes : type_of% @Erdos955.erdos_955.variants.pollack_primes :=
