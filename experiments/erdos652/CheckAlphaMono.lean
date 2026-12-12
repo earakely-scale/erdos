@@ -15,6 +15,12 @@ example : Monotone (fun k : ℕ => sInf {a : ℝ | AdmissibleConstant k a}) := a
 
 example : sInf {a : ℝ | AdmissibleConstant 0 a} = 0 := alpha_zero
 
+example : alpha 1 = 0 := alpha_one
+
+example : AdmissibleConstant 1 (1 / 100 : ℝ) := admissibleConstant_one_iff.mpr (by norm_num)
+
+example : ¬ AdmissibleConstant 1 0 := admissibleConstant_one_iff.not.mpr (lt_irrefl _)
+
 example : Tendsto (fun k : ℕ => sInf {a : ℝ | AdmissibleConstant k a}) atTop atTop ↔
     ∀ C : ℝ, ∃ k, C ≤ sInf {a : ℝ | AdmissibleConstant k a} := erdos_652_iff
 
@@ -40,6 +46,14 @@ example : 0 ≤ alpha 1 ∧ alpha 1 ≤ 4 :=
 /-- info: 'ErdosSwarm.Erdos652.AlphaMono.alpha_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms alpha_zero
+
+/-- info: 'ErdosSwarm.Erdos652.AlphaMono.admissibleConstant_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms admissibleConstant_one_iff
+
+/-- info: 'ErdosSwarm.Erdos652.AlphaMono.alpha_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms alpha_one
 
 /-- info: 'ErdosSwarm.Erdos652.AlphaMono.erdos_652_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

@@ -1,4 +1,5 @@
 import ErdosSwarm.Erdos652Elekes
+import ErdosSwarm.Erdos652First
 
 /-!
 # Monotonicity of the distance coefficients in Erdős #652
@@ -6,6 +7,8 @@ import ErdosSwarm.Erdos652Elekes
 A configuration with at least `k + 1` points below the distance threshold also witnesses
 admissibility at `k`. The sets of admissible constants therefore shrink with `k`, and their
 infima increase. Thus divergence to infinity is equivalent to reaching every real threshold.
+At `k = 1`, the centre of the circle construction determines just one distance, so every
+positive constant is admissible and the infimum is zero.
 -/
 
 open Erdos652 Filter
@@ -39,6 +42,20 @@ theorem alpha_zero : alpha 0 = 0 := by
       refine ⟨ha, Eventually.of_forall fun n => ?_⟩
       refine ⟨(Finset.range n).image centre, ?_, Nat.zero_le _⟩
       rw [Finset.card_image_of_injective _ centre_injective, Finset.card_range]
+  rw [alpha, hset, csInf_Ioi]
+
+theorem admissibleConstant_one_iff {a : ℝ} : AdmissibleConstant 1 a ↔ 0 < a := by
+  refine ⟨fun h => h.1, fun ha => ⟨ha, ?_⟩⟩
+  have hlim : Tendsto (fun n : ℕ => a * Real.sqrt n) atTop atTop :=
+    (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop).const_mul_atTop ha
+  filter_upwards [eventually_ge_atTop 2, hlim.eventually_gt_atTop 1] with n hn hbound
+  obtain ⟨points, hcard, point, hpoint, hdist⟩ := first n hn
+  refine ⟨points, hcard, Finset.card_pos.mpr ⟨point, Finset.mem_filter.mpr ⟨hpoint, ?_⟩⟩⟩
+  simpa only [hdist, Nat.cast_one] using hbound
+
+theorem alpha_one : alpha 1 = 0 := by
+  have hset : {a | AdmissibleConstant 1 a} = Set.Ioi 0 :=
+    Set.ext fun _ => admissibleConstant_one_iff
   rw [alpha, hset, csInf_Ioi]
 
 theorem erdos_652_iff :
