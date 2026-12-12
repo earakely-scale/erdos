@@ -152,6 +152,7 @@ import ErdosSwarm.Erdos91Five
 import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos21Lower
 import ErdosSwarm.Erdos23Five
+import ErdosSwarm.Erdos23Blowup
 import ErdosSwarm.Erdos23Tight
 import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos542Sharp
@@ -1339,6 +1340,11 @@ every bipartite subgraph misses at least `25` of its edges (each `2`-colouring l
 monochromatic edges). -/
 theorem erdos_23_variants_n5_tight : type_of% @_root_.Erdos23.erdos_23.variants.n5_tight :=
   ErdosSwarm.Erdos23.n5_tight
+
+/-- Erdős #23, `blowupC5_tight`: every bipartite subgraph of the blow-up of `C₅` with classes of
+size `n` misses at least `n²` edges (a `2`-colouring leaves `x_i x_{i+1} + (n-x_i)(n-x_{i+1})`
+monochromatic pairs between consecutive classes, and these sum to at least `n²`). -/
+theorem erdos_23_blowupC5_tight : type_of% @_root_.Erdos23.blowupC5_tight := ErdosSwarm.Erdos23.blowupC5_tight
 
 /-- The odd-cycle lower bound `4n - 3 ≤ R(Cₙ; 3)` for odd `n ≥ 3` (four-block construction), a
 solved variant of Erdős #556. -/
