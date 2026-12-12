@@ -6,6 +6,7 @@ import ErdosSwarm.Erdos902Szekeres
 import ErdosSwarm.Erdos902Upper
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos311
+import ErdosSwarm.Erdos316Sandor
 import ErdosSwarm.Erdos350
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1194Greedy
@@ -311,6 +312,11 @@ theorem erdos_902_variants_erdos_upper : type_of% @_root_.Erdos902.erdos_902.var
 
 theorem erdos_311_delta_ge_inv_lcm : type_of% @_root_.Erdos311.delta_ge_inv_lcm :=
   ErdosSwarm.Erdos311.delta_ge_inv_lcm
+
+/-- Sándor's generalized counterexample for Erdős #316. For each `n ≥ 2` some finite set of
+denominators has reciprocal sum below `n`, and every partition into at most `n` parts has a part
+whose reciprocal sum is at least one. -/
+theorem erdos_316_variants_generalized : type_of% @_root_.Erdos316.erdos_316.variants.generalized := ErdosSwarm.Erdos316.generalized
 
 /-- Erdős #16 (Erdős 1950): the odd numbers not of the form `2 ^ k + p` contain the progression
 `7629217 + 11184810 m`, by a covering with the primes 3, 5, 7, 13, 17 and 241. -/
