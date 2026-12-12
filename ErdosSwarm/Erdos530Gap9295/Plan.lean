@@ -21,9 +21,10 @@ briefs are in root-imported modules beside it (`TransferBudget.lean`: E1′;
 `LargeEvent.lean`: T4 from T1; `Rows.lean`: C0, G2′, W0′; `Width.lean`: W;
 `FirstLeafSize.lean`: C1; `OuterCover.lean`: K1, C2; `Probability.lean`: T1, T2–T3, H1;
 `StretchRows.lean`: G3′; `ContinuousLower.lean`: G4′–G5′).
-The library root does not import this module. The open declarations below are the
-briefs; the assembly at the end (`visible_gap_9295`, `limsup_le`, `limsup_lt`) and the
-G1c′ coverage step `base_rows_of_edges` are proved here from them.
+The library root does not import this module. The open declaration below is the last
+brief, `edge_rows`; the assembly from it (`visible_gap_9295_of_edge_rows`,
+`limsup_lt_of_edge_rows`, with H2, H3 and the G1c′ coverage step) is in the root-imported
+`Main9295.lean`, and the targets at the end apply it to `edge_rows`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap9295
@@ -54,108 +55,36 @@ theorem edge_rows : EdgeRows := sorry
 
 /- ## Briefs (proved) -/
 
-/-- W. Lemma 7 at the four-fifths split: for `b'' ≥ 4/5` the counting test with
-`ξ = 1/1024`, for `b'' < 4/5` the nearest even radius `R ≥ 5/4`. This is `width_of_bounds`
-(`Erdos530Gap9295/Width.lean`) with G2′ `group_exclusion` and W0′ `width_row` (`Rows.lean`). -/
-theorem finite_width (hr : FinalRules) (hp : IncidencePacking) (hg : GroupWindow)
-    (ht : TransferBudget) (hc : ContinuousLower) : FiniteWidth :=
-  width_of_bounds hr hp hg group_exclusion ht hc width_row
+-- W `finite_width` is `width_of_bounds` (`Erdos530Gap9295/Width.lean`) with G2′
+-- `group_exclusion` and W0′ `width_row` (`Rows.lean`); from the edge rows it is
+-- `finite_width_of_edge_rows` (`Main9295.lean`).
 
 -- C1 `first_leaf_size` is proved in `Erdos530Gap9295/FirstLeafSize.lean`, and K1
 -- `sample_cover` with C2 `outer_cover` in `Erdos530Gap9295/OuterCover.lean`.
 
 -- T2–T3 `leaf_tail`, T1 `count_rate` and H1 `exact_size_mass` are proved in
--- `Erdos530Gap9295/Probability.lean`.
+-- `Erdos530Gap9295/Probability.lean`, and T4 (`large_event_of_count_rate`) in
+-- `Erdos530Gap9295/LargeEvent.lean`.
 
-/-- H2. Floor and coefficient inequalities for the exact-size host. -/
-theorem host_bounds (N : ℕ) (hN : 2 ^ 480 ≤ N) :
-    let M := host9295 N
-    LargeHost M ∧ M ≤ 2 * N ∧ kappa * m M ≤ coeff * Real.sqrt N := by
-  let M := host9295 N
-  have hq : 0 < q := by norm_num [q, delta]
-  have hNM : N ≤ M := Nat.le_floor <| (le_div_iff₀ hq).mpr
-    (mul_le_of_le_one_right (Nat.cast_nonneg N) (by norm_num [q, delta]))
-  have hfloor : (M : ℝ) * q ≤ N := (le_div_iff₀ hq).mp (Nat.floor_le (by positivity))
-  have hN' : (2 : ℝ) ^ 480 ≤ N := by exact_mod_cast hN
-  refine ⟨Real.le_sqrt_of_sq_le (by rw [← pow_mul]; exact hN'.trans (by exact_mod_cast hNM)),
-    ?_, ?_⟩
-  · have hh := mul_le_mul_of_nonneg_left (show (1 / 2 : ℝ) ≤ q by norm_num [q, delta])
-        (Nat.cast_nonneg (α := ℝ) M)
-    exact_mod_cast (show (M : ℝ) ≤ 2 * N by linarith only [hh, hfloor])
-  · apply (sq_le_sq₀ (mul_nonneg (by norm_num [kappa, gamma, q, delta]) (Real.sqrt_nonneg M))
-      (by norm_num [coeff])).mp
-    rw [mul_pow, mul_pow, Real.sq_sqrt (Nat.cast_nonneg M), Real.sq_sqrt (Nat.cast_nonneg N)]
-    have hk : kappa ^ 2 ≤ coeff ^ 2 * q := by norm_num [kappa, gamma, q, delta, coeff]
-    calc kappa ^ 2 * M ≤ (coeff ^ 2 * q) * M :=
-           mul_le_mul_of_nonneg_right hk (Nat.cast_nonneg _)
-         _ = coeff ^ 2 * (M * q) := by ring
-         _ ≤ _ := mul_le_mul_of_nonneg_left hfloor (by positivity)
+-- H2 `host_bounds`, H3 `host_of_events` and the G1c′ coverage step `base_rows_of_edges` are
+-- proved in `Erdos530Gap9295/Main9295.lean`.
 
-/- ## Proved here -/
-
-/-- T4 from T1: `large_event_of_count_rate` (`Erdos530Gap9295/LargeEvent.lean`, Gap93's
-`large_event` with the new constants) with the `count_rate` brief. -/
-theorem large_event (ho : OuterCover) (hr : FinalRules) (hw : FiniteWidth) (ht : LeafTail)
-    {M : ℕ} (hm : LargeHost M) :
-    (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
-      1 / ((M : ℝ) + 1) :=
-  large_event_of_count_rate ho hr hw ht count_rate hm
-
-/-- G1c′ coverage, as in Gap93's `base_rows_of_edges`: the local row does not depend on an
-image center `327 ≤ s ≤ n - 327` (`Erdos530Gap93.localRow_interior`). -/
-theorem base_rows_of_edges (h : EdgeRows) : BaseRows := by
-  intro a b hab hb hn h2 s hs
-  by_cases he : s ≤ 327 ∨ a + b < s + 327
-  · exact h a b hab hb hn h2 s hs he
-  · simp only [not_or, not_le, not_lt] at he
-    obtain ⟨c, hc, h1, h2⟩ := h a b hab hb hn h2 327 (by omega) (Or.inl le_rfl)
-    refine ⟨c, ?_, h1, h2⟩
-    unfold RowOK rowCost at hc ⊢
-    rwa [Erdos530Gap93.localRow_interior he.1.le he.2]
-
-/-- H3. The strict comparison of the two events gives a host of exactly `N` points. -/
-theorem host_of_events (N : ℕ) (hN : 2 ^ 480 ≤ N)
-    (hbad : (deletionLaw (host (host9295 N)) delta).real
-      {ω | containsSidon (survivors (host9295 N) ω) (target (host9295 N))} <
-        1 / ((host9295 N : ℝ) + 1)) :
-    ∃ B ⊆ host (2 * N), B.card = N ∧
-      ∀ S ⊆ B, IsSidon (S : Set ℕ) → (S.card : ℝ) < coeff * Real.sqrt N := by
-  let M := host9295 N
-  let μ := deletionLaw (host M) delta
-  have hex : ∃ ω, (survivors M ω).card = N ∧ ¬containsSidon (survivors M ω) (target M) := by
-    by_contra! h
-    have hsub : {ω | (survivors M ω).card = N} ⊆
-        {ω | containsSidon (survivors M ω) (target M)} := fun _ hω => h _ hω
-    exact (not_le_of_gt hbad)
-      ((exact_size_mass N).trans (measureReal_mono (μ := μ) hsub (measure_ne_top _ _)))
-  obtain ⟨ω, hcard, habs⟩ := hex
-  obtain ⟨_, hMN, hk⟩ := host_bounds N hN
-  exact trim_survivors (A := survivors M ω) sdiff_subset hcard.ge hMN habs (by simpa using hk)
+/- ## Assembly (`Main9295.lean`) -/
 
 /-- **The finite statement.** For every `N ≥ 2^480`, `ℓ(N) < 0.929495 √N`. -/
 theorem visible_gap_9295 :
-    ∀ N : ℕ, 2 ^ 480 ≤ N → (Erdos530FC.ell N : ℝ) < coeff * Real.sqrt N := by
-  intro N hN
-  have hw : FiniteWidth :=
-    finite_width Erdos530Gap93.final_rules Erdos530Gap93.incidence_packing
-      Erdos530Gap93.group_window transfer_budget
-      (continuous_lower (stretch_rows (base_rows_of_edges edge_rows)))
-  have ho : OuterCover :=
-    outer_cover (first_leaf_size Erdos530Gap93.incidence_packing Erdos530Gap93.group_window)
-  obtain ⟨B, _, hB, hs⟩ := host_of_events N hN
-    (large_event ho Erdos530Gap93.final_rules hw (leaf_tail Erdos530Gap78.indepTail_holds)
-      (host_bounds N hN).1)
-  exact Erdos530Gap.ell_lt_of_host hB hs
+    ∀ N : ℕ, 2 ^ 480 ≤ N → (Erdos530FC.ell N : ℝ) < coeff * Real.sqrt N :=
+  visible_gap_9295_of_edge_rows edge_rows
 
 /-- The limsup bound from the finite statement. -/
 theorem limsup_le :
     limsup (fun N : ℕ => (Erdos530FC.ell N : ℝ) / Real.sqrt N) atTop ≤ coeff :=
-  Erdos530Limsup.limsup_ell_div_sqrt_le_of_gap visible_gap_9295
+  limsup_le_of_edge_rows edge_rows
 
 /-- **Target.** `limsup ℓ(N)/√N < 0.9295`. -/
 theorem limsup_lt :
     limsup (fun N : ℕ => (Erdos530FC.ell N : ℝ) / Real.sqrt N) atTop < 9295 / 10000 :=
-  limsup_le.trans_lt (by norm_num [coeff])
+  limsup_lt_of_edge_rows edge_rows
 
 end
 
