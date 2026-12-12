@@ -716,6 +716,7 @@ import ErdosSwarm.Erdos530Gap9295.LargeEvent
 import ErdosSwarm.Erdos530Gap9295.FirstLeafSize
 import ErdosSwarm.Erdos530Gap9295.OuterCover
 import ErdosSwarm.Erdos530Gap9295.Soundness
+import ErdosSwarm.Erdos530Gap9295.OddCapped
 import ErdosSwarm.Erdos530Gap9295.Probability
 import ErdosSwarm.Erdos530Gap9295.TransferBudget
 import ErdosSwarm.Erdos530Gap9295.Rows
