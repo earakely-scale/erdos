@@ -1,0 +1,3 @@
+seed 2: 7200 (graph, q, rule) cases, 0 failures; worst ratios {'L1unit': 0.99992, 'L1A0': 0.99901, 'six': 1.0, 'chain': 0.99677, 'five': 0.6602}
+seed 3: 7200 (graph, q, rule) cases, 0 failures; worst ratios {'L1unit': 0.99992, 'L1A0': 0.99984, 'six': 1.0, 'chain': 0.99665, 'five': 0.66495}
+seed 4: 7200 (graph, q, rule) cases, 0 failures; worst ratios {'L1unit': 0.99992, 'L1A0': 0.999, 'six': 1.0, 'chain': 0.99647, 'five': 0.65199}
