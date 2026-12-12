@@ -803,6 +803,7 @@ import ErdosSwarm.Erdos1205Eventually
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos148FourTerms
+import ErdosSwarm.Erdos148UpperBound
 import ErdosSwarm.Erdos148FFour
 import ErdosSwarm.Erdos148FFive
 import ErdosSwarm.Erdos148FSix
