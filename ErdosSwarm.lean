@@ -173,6 +173,7 @@ import ErdosSwarm.Erdos28DigitLogExponent
 import ErdosSwarm.Erdos28DigitLogExponentUpper
 import ErdosSwarm.Erdos28DigitExponentRegroup
 import ErdosSwarm.Erdos28CarryBracket
+import ErdosSwarm.Erdos28CarryVariance
 import ErdosSwarm.Erdos28DigitAlphabetSize
 import ErdosSwarm.Erdos28DigitCarryMixture
 import ErdosSwarm.Erdos28DigitCarries
