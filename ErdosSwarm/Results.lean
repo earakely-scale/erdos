@@ -157,6 +157,7 @@ import ErdosSwarm.Erdos669PairBound
 import ErdosSwarm.Erdos669BurrGrunbaumSloane
 import ErdosSwarm.Erdos507Upper
 import ErdosSwarm.Erdos507Lower
+import ErdosSwarm.Erdos506Segre
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos673Average
 import ErdosSwarm.Erdos261
@@ -823,6 +824,12 @@ theorem erdos_507_variants_upper_trivial : type_of% @_root_.Erdos507.erdos_507.v
 `n < p ≤ 2n` prime, span only triangles of area at least `1/(8p²) ≥ 1/(32n²)`. -/
 theorem erdos_507_variants_lower_erdos : type_of% @_root_.Erdos507.erdos_507.variants.lower_erdos :=
   ErdosSwarm.Erdos507.lower_erdos
+
+/-- Erdős #506, Segre's observation for `n = 8`: some 8 points, not all on a line or a circle,
+determine fewer than `C(7, 2) = 21` circles. Witness (Elliott's configuration): the origin and 7
+points of the unit circle with 3 antipodal pairs. A circle through `≥ 3` of them is the unit circle
+or passes through the origin and a non-antipodal pair, so there are at most `1 + 18 = 19`. -/
+theorem erdos_506_variants_segre_n_eq_eight : type_of% @_root_.Erdos506.erdos_506.variants.segre_n_eq_eight := ErdosSwarm.Erdos506.segre_n_eq_eight
 
 /-- The binary word `010` has length `2^2 - 1` and contains no abelian square. -/
 theorem erdos_231 : type_of% @_root_.Erdos231.erdos_231 :=
