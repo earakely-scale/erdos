@@ -815,6 +815,7 @@ import ErdosSwarm.Erdos148FFour
 import ErdosSwarm.Erdos148FFive
 import ErdosSwarm.Erdos148FSix
 import ErdosSwarm.Erdos148Monotone
+import ErdosSwarm.Erdos148Growth
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1194Greedy
 import ErdosSwarm.Erdos1119Cover
