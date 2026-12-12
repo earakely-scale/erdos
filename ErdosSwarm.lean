@@ -792,6 +792,7 @@ import ErdosSwarm.Erdos1205Upper
 import ErdosSwarm.Erdos1205Eventually
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos1148Weaker
+import ErdosSwarm.Erdos148FourTerms
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1194Greedy
 import ErdosSwarm.Erdos1119Cover
