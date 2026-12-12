@@ -80,7 +80,7 @@ Optional reduction (not measured): the radius rounding only needs (gap/480)²·2
 
 | Brief | Statement in `Plan.lean` | Inputs | Estimate |
 |---|---|---|---:|
-| G1a″ | soundness: `checkEnds` at the new limit ⇒ `RowOK` (copy `ScalarRow`/`FastLookup.rows_of_checkEnds`/`BoundaryReplay.rows_of_checkEnds` with the limit as a parameter) | — | 1 |
+| G1a″ | `rows_of_checkEnds9295` supplies a row and its prescribed shoulders at each covered edge shift | — | done ([`Soundness.lean`](Soundness.lean)) |
 | G1c″ | `edge_rows : EdgeRows`: records for 2 ∣ n ∈ [300, 1536] and the capped centers, Python verify, about 20 kernel shards | G1a″ | 10–15 (parallel) |
 | G3′ | `stretch_rows : BaseRows → AllRows` | — | 1 |
 | G4′–G5′ | `continuous_lower : AllRows → ContinuousLower` | — | 1 |
