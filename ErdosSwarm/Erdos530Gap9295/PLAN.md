@@ -82,6 +82,8 @@ Optional reduction (not measured): the radius rounding only needs (gap/480)²·2
 |---|---|---|---:|
 | G1a″ | `rows_of_checkEnds9295` supplies a row and its prescribed shoulders at each covered edge shift | — | done ([`Soundness.lean`](Soundness.lean)) |
 | G1c″ | `edge_rows : EdgeRows`: records for 2 ∣ n ∈ [300, 1536] and the capped centers, Python verify, about 20 kernel shards | G1a″ | 10–15 (parallel) |
+| G1c″-0 | framework: [`EdgeCenters.lean`](EdgeCenters.lean) (`LengthRows n`, `even_rows_of_lengthRows`), [`EdgeReplay/Common.lean`](EdgeReplay/Common.lean) (`rangeEndsOK`, one kernel check per center), [`edge_ends.py`](../../experiments/erdos530/plan-9295/edge_ends.py) (`ends`, `lean`, `verify`, `shard`), proof of concept `EdgeReplay/L300.lean` (151 centers, 1,936 records, 39 s, 3.2 GB) | G1a″ | done |
+| G1c″ shards | the odd capped lengths (`OddCapped.lean`) and 16 even ranges `EdgeReplay/R<a>_<b>.lean` : `∀ n, a ≤ n → n ≤ b → 2 ∣ n → LengthRows n`; about 20 ms per record, so about 8 kernel-hours in all | G1c″-0 | parallel |
 | G3′ | `stretch_rows : BaseRows → AllRows` | — | done (`StretchRows.lean`) |
 | G4′–G5′ | `continuous_lower : AllRows → ContinuousLower` | — | done (`ContinuousLower.lean`) |
 | E1′ | `transfer_budget : TransferBudget` | — | done (`TransferBudget.lean`) |
