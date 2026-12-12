@@ -1,0 +1,16 @@
+Old counting root in (0.84272410, 0.84272411)
+New counting root in (0.79884403, 0.79884404)
+A3 floor in (0.89378075, 0.89378076)
+At x=0.81 three inverse-fixed groups have sum of squares 1/3
+The joint bound is strictly below 526015627/2500000000
+count at target: margin 17870196304597/864787500000000000 > 1/50000
+count at split: margin 91365858833557/4087575000000000000 > 1/50000
+slope at split: margin 29473681/1175457000000 > 1/50000
+Squared Sidon coefficient bound 177269907/206000000 < (0.92765)^2
+Inverse-group example: 28 ordered candidates, 20 surviving incidences in doubles
+Copy example: 24 sites, 5 layers, seed multiplicity 2
+Progressions 13, edge-free additive four-sets 25
+  both maps agree: 48 crossed-edge comparisons
+  first map differs: 5 crossed-edge comparisons
+  second map differs: 19 crossed-edge comparisons
+Surviving distances by matching size: [(1, 61), (2, 12), (3, 1)]
