@@ -19,6 +19,7 @@ import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos138VdW
+import ErdosSwarm.Erdos138Small
 import ErdosSwarm.Erdos1186VdW
 import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos1189Simpson
