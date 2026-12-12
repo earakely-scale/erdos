@@ -1,0 +1,48 @@
+n=508 centers=255 i=0..254 records=2659 min_slack=182121316
+n=510 centers=256 i=0..255 records=2670 min_slack=66872191
+n=512 centers=257 i=0..256 records=2680 min_slack=62446290
+verified 8009 records (916 scalar replays) in 526.1 s: all pass
+n=514 centers=258 i=0..257 records=2690 min_slack=151361063
+n=516 centers=259 i=0..258 records=2700 min_slack=153497725
+n=518 centers=260 i=0..259 records=2710 min_slack=488807491
+verified 8100 records (927 scalar replays) in 619.1 s: all pass
+n=520 centers=261 i=0..260 records=2720 min_slack=3534813
+n=522 centers=262 i=0..261 records=2730 min_slack=131412282
+n=524 centers=263 i=0..262 records=2740 min_slack=37697800
+verified 8190 records (937 scalar replays) in 682.4 s: all pass
+n=526 centers=264 i=0..263 records=2750 min_slack=122762375
+n=528 centers=265 i=0..264 records=2761 min_slack=70226604
+n=530 centers=266 i=0..265 records=2771 min_slack=122387879
+verified 8282 records (946 scalar replays) in 601.9 s: all pass
+n=532 centers=267 i=0..266 records=2781 min_slack=294542733
+n=534 centers=268 i=0..267 records=2791 min_slack=282365707
+n=536 centers=269 i=0..268 records=2801 min_slack=235788165
+verified 8373 records (963 scalar replays) in 922.9 s: all pass
+n=538 centers=270 i=0..269 records=2810 min_slack=257207794
+n=540 centers=271 i=0..270 records=2820 min_slack=40213931
+n=542 centers=272 i=0..271 records=2830 min_slack=7605664
+verified 8460 records (972 scalar replays) in 784.2 s: all pass
+n=544 centers=273 i=0..272 records=2841 min_slack=105145090
+n=546 centers=274 i=0..273 records=2851 min_slack=81285166
+n=548 centers=275 i=0..274 records=2861 min_slack=227559301
+verified 8553 records (983 scalar replays) in 723.3 s: all pass
+n=550 centers=276 i=0..275 records=2871 min_slack=13232425
+n=552 centers=277 i=0..276 records=2881 min_slack=14479379
+n=554 centers=278 i=0..277 records=2891 min_slack=84174274
+verified 8643 records (994 scalar replays) in 781.2 s: all pass
+n=556 centers=279 i=0..278 records=2901 min_slack=138513353
+n=558 centers=280 i=0..279 records=2911 min_slack=63560109
+n=560 centers=281 i=0..280 records=2921 min_slack=59446009
+verified 8733 records (1001 scalar replays) in 1008.3 s: all pass
+n=562 centers=282 i=0..281 records=2931 min_slack=45854779
+n=564 centers=283 i=0..282 records=2942 min_slack=244630778
+n=566 centers=284 i=0..283 records=2953 min_slack=50787420
+verified 8826 records (997 scalar replays) in 828.9 s: all pass
+n=568 centers=285 i=0..284 records=2963 min_slack=26246108
+n=570 centers=286 i=0..285 records=2973 min_slack=64171891
+n=572 centers=287 i=0..286 records=2983 min_slack=10772017
+verified 8919 records (1017 scalar replays) in 727.7 s: all pass
+n=574 centers=288 i=0..287 records=2993 min_slack=55843306
+n=576 centers=289 i=0..288 records=3003 min_slack=23924238
+n=578 centers=290 i=0..289 records=3013 min_slack=74636273
+verified 9009 records (1023 scalar replays) in 779.2 s: all pass
