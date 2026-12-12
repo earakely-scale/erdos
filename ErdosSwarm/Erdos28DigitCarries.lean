@@ -106,6 +106,16 @@ private theorem card_carryPairs_step {q : ℕ} {D : Finset ℕ} (hq : 0 < q)
   rw [← count, card_union_of_disjoint disj]
   simp only [straight, carried, card_product]
 
+/-- Split representations by their low-digit carry for an arbitrary finite set of upper parts. -/
+theorem sumRep_place_eq {q : ℕ} {D : Finset ℕ} (hq : 0 < q) (hD : D ⊆ range q)
+    (H : Finset ℕ) (t r : ℕ) (hr : r < q) :
+    sumRep (image₂ (fun a d => q * a + d) H D : Set ℕ) (q * t + r) =
+      sumRep (D : Set ℕ) r * sumRep (H : Set ℕ) t +
+      (if t = 0 then 0 else sumRep (D : Set ℕ) (q + r) * sumRep (H : Set ℕ) (t - 1)) := by
+  have h := card_carryPairs_step hq hD H t r 0 hr (by decide)
+  simp only [card_carryPairs_zero, card_carryPairs_one] at h
+  by_cases ht : t = 0 <;> simpa only [ht, if_true, if_false, mul_zero] using h
+
 /-- A low digit pair adding to `r` leaves the upper target at `t`. A pair adding
 to `q + r` consumes one unit of the upper target. -/
 theorem sumRep_digitBlock_succ_eq {q : ℕ} {D : Finset ℕ} (hq : 0 < q) (hD : D ⊆ range q)
@@ -114,9 +124,7 @@ theorem sumRep_digitBlock_succ_eq {q : ℕ} {D : Finset ℕ} (hq : 0 < q) (hD : 
       sumRep (D : Set ℕ) r * sumRep (digitBlock q D k : Set ℕ) t +
       (if t = 0 then 0 else sumRep (D : Set ℕ) (q + r) *
         sumRep (digitBlock q D k : Set ℕ) (t - 1)) := by
-  have h := card_carryPairs_step hq hD (digitBlock q D k) t r 0 hr (by decide)
-  simp only [card_carryPairs_zero, card_carryPairs_one] at h
-  by_cases ht : t = 0 <;> simpa only [digitBlock, ht, if_true, if_false, mul_zero] using h
+  exact sumRep_place_eq hq hD (digitBlock q D k) t r hr
 
 /-- Compute the two representation counts for a least-significant-first word.
 The second count allows one incoming carry. Each step counts pairs over the single
