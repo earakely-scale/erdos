@@ -108,7 +108,9 @@ private theorem baseFivePair_append_block {k n l d : ℕ} (hn : n < 5 ^ k) (hd :
   rwa [Nat.length_digitsAppend (by decide) l hd,
     (Nat.setInvOn_digitsAppend_ofDigits (by decide : 1 < 5) l).2 hd] at h
 
-private theorem mem_blocks_avoiding_word {m : ℕ} (w : List ℕ) (hw : ∀ r ∈ w, r < 5)
+/-- If one carry count escapes divisibility, every aligned block avoids a word
+that would have made both counts divisible. -/
+theorem mem_blocks_avoiding_word {m : ℕ} (w : List ℕ) (hw : ∀ r ∈ w, r < 5)
     (hword : ∀ p : ℕ × ℕ, let s := w.foldl (fun p r => baseFiveStep r p) p
       m ∣ s.1 ∧ m ∣ s.2) {k n : ℕ} (hn : n < (5 ^ w.length) ^ k)
     (hbad : ¬ (m ∣ (baseFivePair (w.length * k) n).1 ∧
