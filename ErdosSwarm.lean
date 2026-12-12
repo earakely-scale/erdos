@@ -73,6 +73,7 @@ import ErdosSwarm.Erdos1074EHS
 import ErdosSwarm.Erdos1074Init
 import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1099Ratio
+import ErdosSwarm.Erdos1099RatioSum
 import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos508Four
