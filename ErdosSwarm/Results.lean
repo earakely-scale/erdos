@@ -114,6 +114,7 @@ import ErdosSwarm.Erdos503LowerBound
 import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos494SelfridgeStraus
 import ErdosSwarm.Erdos494PrimeDivisor
+import ErdosSwarm.Erdos494KEqThree
 import ErdosSwarm.Erdos499OneLe
 import ErdosSwarm.Erdos499Main
 import ErdosSwarm.Erdos36Lower
@@ -1167,6 +1168,13 @@ multiset of `k`-subset sums, then `A = B`. A Newton-type identity for the power 
 `≡ ±(k-1)! k ^ t ≢ 0 (mod p)`. -/
 theorem erdos_494_variants_card_divisible_by_prime_gt_k : type_of% @_root_.Erdos494.erdos_494.variants.card_divisible_by_prime_gt_k :=
   ErdosSwarm.Erdos494.PrimeDivisor.card_divisible_by_prime_gt_k
+
+/-- Selfridge–Straus, `k = 3`: if `|A| = |B| = n > 6` with `n ∉ {27, 486}` and `A, B ⊆ ℂ` have the
+same multiset of `3`-subset sums, then `A = B`. The coefficient of the new power sum is
+`3n² - 3n(2ᵗ + 1) + 2·3ᵗ`. It vanishes only when `n(2ᵗ + 1 - n) = 2·3ᵗ⁻¹`, and lifting the
+exponent at `3` plus a finite check leaves only `n ∈ {1, 2, 3, 6, 27, 486}`. -/
+theorem erdos_494_variants_k_eq_3_card_gt_6 : type_of% @_root_.Erdos494.erdos_494.variants.k_eq_3_card_gt_6 :=
+  ErdosSwarm.Erdos494.KEqThree.k_eq_3_card_gt_6
 
 /-- Marcus–Ree: a doubly stochastic `n × n` matrix, `n > 0`, has a permutation `σ` with every
 `M i (σ i) ≠ 0` and `∑ i, M i (σ i) ≥ 1`. By Birkhoff, `M = ∑ τ, w τ • P τ`; then

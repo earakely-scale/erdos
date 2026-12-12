@@ -583,6 +583,7 @@ import ErdosSwarm.Erdos494Kruyt
 import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos494SelfridgeStraus
 import ErdosSwarm.Erdos494PrimeDivisor
+import ErdosSwarm.Erdos494KEqThree
 import ErdosSwarm.Erdos499OneLe
 import ErdosSwarm.Erdos499Main
 import ErdosSwarm.Erdos530Gap75.Energy
