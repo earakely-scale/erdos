@@ -60,6 +60,7 @@ import ErdosSwarm.Erdos1028Upper
 import ErdosSwarm.Erdos1022
 import ErdosSwarm.Erdos1022Lovasz
 import ErdosSwarm.Erdos1114Rolle
+import ErdosSwarm.Erdos1028Spencer
 import ErdosSwarm.Erdos1113Sierpinski
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
@@ -631,6 +632,10 @@ size `≥ 3` shrink one element at a time (a tight-set exchange) down to a fores
 2-coloured leaf by leaf. -/
 theorem erdos_1022_variants_lovasz : type_of% @_root_.Erdos1022.erdos_1022.variants.lovasz :=
   ErdosSwarm.Erdos1022Lovasz.lovasz
+
+/-- Erdős #1028, `variants.erdos_spencer`: `n^{3/2} ≪ H n` (Erdős–Spencer; first-moment
+averaging over sign vectors gives `n^{3/2} ≤ 86 · H n` for every `n ≥ 2`). -/
+theorem erdos_1028_variants_erdos_spencer : type_of% @_root_.Erdos1028.erdos_1028.variants.erdos_spencer := ErdosSwarm.Erdos1028.erdos_spencer
 
 /-- Erdős #1114, textbook (Rolle): if `f` has degree `N + 1` and vanishes at `a + d j` for
 `0 ≤ j ≤ N` (`d > 0`), then `f'` has exactly one zero in each `(a + d k, a + d (k + 1))` and no
