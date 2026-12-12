@@ -62,6 +62,7 @@ import ErdosSwarm.Erdos1022Lovasz
 import ErdosSwarm.Erdos1114Rolle
 import ErdosSwarm.Erdos1028Spencer
 import ErdosSwarm.Erdos1028Main
+import ErdosSwarm.Erdos18Factorial
 import ErdosSwarm.Erdos1113Sierpinski
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
@@ -651,6 +652,11 @@ theorem erdos_1028_variants_erdos_spencer : type_of% @_root_.Erdos1028.erdos_102
 /-- Erdős #1028: `H n ≍ n^{3/2}`, from Erdős's upper bound and the Erdős–Spencer lower bound
 (`n^{3/2} / 86 ≤ H n ≤ 5 n^{3/2}` for every `n ≥ 2`). -/
 theorem erdos_1028 : type_of% @_root_.Erdos1028.erdos_1028 := ErdosSwarm.Erdos1028.erdos_1028
+
+/-- Erdős #18, `erdos_18_upper_bound` (Erdős): `h(n!) < n` for all large `n`. Induction on `n`
+gives `h(n!) ≤ n - 1` for every `n ≥ 2`: write `m = (n + 1) q + r`, scale a representation of `q`
+by `n + 1` and add the divisor `r` if it is nonzero. -/
+theorem erdos_18_upper_bound : type_of% @_root_.Erdos18.erdos_18_upper_bound := ErdosSwarm.Erdos18.erdos_18_upper_bound
 
 /-- Erdős #1114, textbook (Rolle): if `f` has degree `N + 1` and vanishes at `a + d j` for
 `0 ≤ j ≤ N` (`d > 0`), then `f'` has exactly one zero in each `(a + d k, a + d (k + 1))` and no
