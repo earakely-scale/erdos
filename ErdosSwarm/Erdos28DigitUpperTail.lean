@@ -76,6 +76,37 @@ theorem ncard_rpow_le_sumRep_digitFamily_shell_of_noCarry {q : ℕ} {D : Finset 
     (E.card : ℝ) ≤ M ^ (k + 1) / U := (le_div_iff₀ hU).mpr hweighted
     _ = _ := by rw [Real.rpow_neg hqR.le, mul_pow, inv_pow, pow_succ, div_eq_mul_inv]; ring
 
+/-- If each radix shell has at most `M B^k` exceptions with `B < m`, then the
+prefix counts are at most `C b^k` for some `1 < b < m`. -/
+theorem exists_radix_prefix_bound_of_shell_bound {S : Set ℕ} {q : ℕ} (hq : 1 < q)
+    {m M B : ℝ} (hm : 1 < m) (hM : 0 ≤ M) (hB : 0 ≤ B) (hBm : B < m)
+    (hshell : ∀ k : ℕ, ((S ∩ Set.Ico (q ^ k) (q ^ (k + 1))).ncard : ℝ) ≤ M * B ^ k) :
+    ∃ b ∈ Set.Ioo 1 m, ∃ C ≥ (1 : ℝ), ∀ k : ℕ, ((S ∩ Set.Iio (q ^ k)).ncard : ℝ) ≤ C * b ^ k := by
+  let b := max ((m + 1) / 2) B
+  have hb : 1 < b := lt_of_lt_of_le (by linarith : 1 < (m + 1) / 2) (le_max_left ..)
+  let C := max 1 (M / (b - 1))
+  have hC : 1 ≤ C := le_max_left ..
+  have hMC : M ≤ C * (b - 1) := (div_le_iff₀ (sub_pos.mpr hb)).mp (le_max_right ..)
+  refine ⟨b, ⟨hb, max_lt (by linarith) hBm⟩, C, hC, ?_⟩
+  intro k
+  induction k with
+  | zero =>
+    have hbase : (S ∩ Set.Iio 1).ncard ≤ 1 := by
+      simpa only [Nat.ncard_Iio] using Set.ncard_inter_le_ncard_right S (Set.Iio 1)
+    simpa using (le_trans (by exact_mod_cast hbase : ((S ∩ Set.Iio 1).ncard : ℝ) ≤ 1) hC)
+  | succ k ih =>
+    have hstep : q ^ k ≤ q ^ (k + 1) := Nat.pow_le_pow_right (by omega) (by omega)
+    calc
+      ((S ∩ Set.Iio (q ^ (k + 1))).ncard : ℝ) ≤
+          ((S ∩ Set.Iio (q ^ k)).ncard : ℝ) + (S ∩ Set.Ico (q ^ k) (q ^ (k + 1))).ncard := by
+        nth_rw 1 [← Set.Iio_union_Ico_eq_Iio hstep, Set.inter_union_distrib_left]
+        exact_mod_cast Set.ncard_union_le _ _
+      _ ≤ C * b ^ k + M * B ^ k := add_le_add ih (hshell k)
+      _ ≤ C * b ^ k + (C * (b - 1)) * b ^ k :=
+        add_le_add le_rfl (mul_le_mul hMC (pow_le_pow_left₀ hB (le_max_right ..) k)
+          (pow_nonneg hB _) (hM.trans hMC))
+      _ = C * b ^ (k + 1) := by rw [pow_succ]; ring
+
 /-- Geometric bounds on successive exceptional shells give relative density zero
 when the reference prefixes grow at a strictly larger rate. -/
 theorem hasDensity_zero_of_relative_radix_shell_bound {S T : Set ℕ} {q : ℕ} (hq : 1 < q)
@@ -83,37 +114,10 @@ theorem hasDensity_zero_of_relative_radix_shell_bound {S T : Set ℕ} {q : ℕ} 
     (hT : ∀ k : ℕ, m ^ k ≤ ((T ∩ Set.Iio (q ^ k)).ncard : ℝ))
     (hshell : ∀ k : ℕ, (((S ∩ T) ∩ Set.Ico (q ^ k) (q ^ (k + 1))).ncard : ℝ) ≤ M * B ^ k) :
     S.HasDensity 0 T := by
-  let b := max ((m + 1) / 2) B
-  have hb : 1 < b := lt_of_lt_of_le (by linarith : 1 < (m + 1) / 2) (le_max_left ..)
-  have hbm : b < m := max_lt (by linarith) hBm
-  let C := max 1 (M / (b - 1))
-  have hC : 1 ≤ C := le_max_left ..
-  have hMC : M ≤ C * (b - 1) := (div_le_iff₀ (sub_pos.mpr hb)).mp (le_max_right ..)
-  refine hasDensity_zero_of_relative_radix_bound hq (C := C) (by linarith) (by linarith : 0 ≤ b)
-    hbm hT fun k => ?_
-  induction k with
-  | zero =>
-    have hbase : ((S ∩ T) ∩ Set.Iio 1).ncard ≤ 1 := by
-      simpa only [Nat.ncard_Iio] using Set.ncard_inter_le_ncard_right (S ∩ T) (Set.Iio 1)
-    simpa using (le_trans (by exact_mod_cast hbase : (((S ∩ T) ∩ Set.Iio 1).ncard : ℝ) ≤ 1) hC)
-  | succ k ih =>
-    let L := (S ∩ T) ∩ Set.Iio (q ^ k)
-    let H := (S ∩ T) ∩ Set.Ico (q ^ k) (q ^ (k + 1))
-    have hsub : (S ∩ T) ∩ Set.Iio (q ^ (k + 1)) ⊆ L ∪ H := by
-      rintro n ⟨hn, hlt⟩
-      by_cases h : n < q ^ k
-      · exact Or.inl ⟨hn, h⟩
-      · exact Or.inr ⟨hn, le_of_not_gt h, hlt⟩
-    have hL : L.Finite := (Set.finite_Iio _).subset Set.inter_subset_right
-    have hH : H.Finite := (Set.finite_Ico ..).subset Set.inter_subset_right
-    calc
-      (((S ∩ T) ∩ Set.Iio (q ^ (k + 1))).ncard : ℝ) ≤ (L.ncard : ℝ) + H.ncard := by
-        exact_mod_cast (Set.ncard_le_ncard hsub (hL.union hH)).trans (Set.ncard_union_le L H)
-      _ ≤ C * b ^ k + M * B ^ k := add_le_add ih (hshell k)
-      _ ≤ C * b ^ k + (C * (b - 1)) * b ^ k :=
-        add_le_add le_rfl (mul_le_mul hMC (pow_le_pow_left₀ hB (le_max_right ..) k)
-          (pow_nonneg hB _) (hM.trans hMC))
-      _ = C * b ^ (k + 1) := by rw [pow_succ]; ring
+  obtain ⟨b, ⟨hb, hbm⟩, C, hC, hprefix⟩ :=
+    exists_radix_prefix_bound_of_shell_bound hq hm hM hB hBm hshell
+  exact hasDensity_zero_of_relative_radix_bound hq (by linarith : 0 ≤ C) (by linarith : 0 ≤ b)
+    hbm hT hprefix
 
 /-- Above the mean digit logarithm divided by `log q`, targets whose representation
 count reaches the corresponding power have natural density zero. -/

@@ -172,6 +172,7 @@ import ErdosSwarm.Erdos28DigitCarryMoments
 import ErdosSwarm.Erdos28DigitDensity
 import ErdosSwarm.Erdos28DigitNoCarry
 import ErdosSwarm.Erdos28DigitPolynomialGrowth
+import ErdosSwarm.Erdos28DigitPowerSaving
 import ErdosSwarm.Erdos28DigitLogMean
 import ErdosSwarm.Erdos28DigitUpperTail
 import ErdosSwarm.Erdos28DigitLogVariance
