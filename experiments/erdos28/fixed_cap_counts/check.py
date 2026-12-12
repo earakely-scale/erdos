@@ -94,7 +94,7 @@ def main_term(k, l):
 
 
 def upper_majorant(k, l):
-    return sum(comb(k, j) * 3**j * 2**(k - j) for j in range(l + 1))
+    return sum(comb(k, j) * 3**j * 2**(k - j) for j in range(min(k, l) + 1))
 
 
 def stretch_constant(cap):
@@ -186,6 +186,8 @@ def main():
     print("G(B) for B = " + " ".join(parts))
 
     # 4. Main term, remainder bound and the binomial sandwich.
+    # For l >= k the full binomial sum counts all 5**k words.
+    assert upper_majorant(23, 36) == 5**23
     for cap in CAPS:
         l = level(cap)
         g = stretch_constant(cap)
