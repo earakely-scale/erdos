@@ -913,6 +913,7 @@ import ErdosSwarm.Erdos264Example
 import ErdosSwarm.Erdos588Transfer
 import ErdosSwarm.Erdos588GridBound
 import ErdosSwarm.Erdos358
+import ErdosSwarm.Erdos359Low
 import ErdosSwarm.Erdos588NearQuadratic
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos287

@@ -182,6 +182,7 @@ import ErdosSwarm.Erdos264
 import ErdosSwarm.Erdos264Example
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
+import ErdosSwarm.Erdos359Low
 import ErdosSwarm.Erdos292Egyptian
 import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
@@ -1431,6 +1432,9 @@ theorem erdos_12_isGood_example : type_of% @_root_.Erdos12.isGood_example :=
 consecutive positive integers) is the number of odd divisors of `n`. -/
 theorem erdos_358_f_id : type_of% @_root_.Erdos358.f_id :=
   ErdosSwarm.Erdos358.f_id_eq_card_odd_divisors
+
+/-- Erdős #359. The greedy sequence starting at one begins with 1, 2, 4, 5, 8, 10, 14, 15. -/
+theorem erdos_359_variants_isGoodFor_1_low_values : type_of% @_root_.Erdos359.erdos_359.variants.isGoodFor_1_low_values := ErdosSwarm.Erdos359.isGoodFor_1_low_values
 
 /-- Erdős #459: for `u ≥ 2`, the least `v > u` whose prime factors all divide `u` satisfies
 `u + 2 ≤ f u ≤ u²` (`u²` qualifies, `u + 1` is coprime to `u`). -/
