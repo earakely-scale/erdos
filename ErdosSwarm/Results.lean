@@ -218,6 +218,7 @@ import ErdosSwarm.Erdos699SylvesterSchur
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos453Pomerance
+import ErdosSwarm.Erdos454Pomerance
 import ErdosSwarm.Erdos629NTwo
 import ErdosSwarm.Erdos629PropertyB
 import ErdosSwarm.Erdos340Third
@@ -1485,6 +1486,11 @@ theorem erdos_459_variants_upper_tight : type_of% @_root_.Erdos459.erdos_459.var
 so the answer is no. Supporting lines of the points `(k, log p_k)`. -/
 theorem erdos_453 : type_of% @_root_.Erdos453.erdos_453 :=
   ErdosSwarm.Erdos453.not_eventuallyHasPrimeWitness
+
+/-- Erdős #454, `two_le_limsup` (Pomerance): `f n ≥ 2 p_n + 2` for infinitely many `n`. At the
+largest minimiser of `p_j - s j` the primes are strictly convex, and odd primes sum to an even
+number. -/
+theorem erdos_454_variants_two_le_limsup : type_of% @_root_.Erdos454.erdos_454.variants.two_le_limsup := ErdosSwarm.Erdos454.two_le_limsup
 
 /-- Erdős #10, Grechuk's example: `1117175146` is not a prime plus at most three powers of `2`
 (every `1117175146 − s` has a divisor from a fixed list of 38 primes; checked by the kernel). -/
