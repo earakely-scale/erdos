@@ -151,6 +151,7 @@ import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
 import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos21Lower
+import ErdosSwarm.Erdos23Five
 import ErdosSwarm.Erdos23Tight
 import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos542Sharp
@@ -1328,6 +1329,9 @@ theorem erdos_542_variants_sharp : type_of% @_root_.Erdos542.erdos_542.variants.
 family (greedy covering with a double-counted maximum degree), a solved variant of Erdős #21. -/
 theorem erdos_21_variants_lower : type_of% @_root_.Erdos21.erdos_21.variants.lower :=
   ErdosSwarm.Erdos21.Lower.lower
+
+/-- A triangle-free graph on five vertices becomes bipartite after deleting at most one edge. -/
+theorem erdos_23_variants_n1 : type_of% @_root_.Erdos23.erdos_23.variants.n1 := ErdosSwarm.Erdos23.n1
 
 /-- Erdős #23, `variants.n5_tight`: the balanced blow-up of `C₅` on `Fin 25` is triangle-free and
 every bipartite subgraph misses at least `25` of its edges (each `2`-colouring leaves `25`
