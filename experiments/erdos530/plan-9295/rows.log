@@ -1,0 +1,7 @@
+stride 1: rho = 1/480, delta = 391819/2880000, q = 2488181/2880000, sqrt(q) ~ 0.9294900409
+stride 2: rho = 1/240, delta = 97951/720000, q = 622049/720000, sqrt(q) ~ 0.9294928426
+stride 2: N >= 2^480, c=185899/200000, L1=313594649253062377472, L=17592186044416, eta=1/5000000, gamma=1/500000; width/allowance < 889/1000, log count/rate < 195/1000
+stride 1: N >= 2^480, c=185899/200000, L1=313594649253062377472, L=17592186044416, eta=1/5000000, gamma=1/500000; width/allowance < 887/1000, log count/rate < 195/1000
+stride 2: N >= 2^432, c=1859/2000, L1=1224979098644774912, L=549755813888, eta=1/1250000, gamma=1/200000; width/allowance < 889/1000, log count/rate < 998/1000
+stride 2: N >= 2^452, c=1859/2000, L1=19599665578316398592, L=2199023255552, eta=1/2000000, gamma=1/250000; width/allowance < 711/1000, log count/rate < 382/1000
+plan row: count < 2.77e-12 < rate = 1e-11 < tilt exponent 1.420261e-11 at y = 64001/64000
