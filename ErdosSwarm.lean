@@ -980,6 +980,7 @@ import ErdosSwarm.Erdos645
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos678Pairs
 import ErdosSwarm.Erdos1182Chvatal
+import ErdosSwarm.Erdos1182SmallValues
 import ErdosSwarm.Erdos1184UpperTwo
 import ErdosSwarm.Erdos1187PrimeStep
 import ErdosSwarm.Erdos1190LtOne
