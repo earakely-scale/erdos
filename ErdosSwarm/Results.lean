@@ -218,6 +218,7 @@ import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos367KThree
+import ErdosSwarm.Erdos367HigherFull
 import ErdosSwarm.Erdos283Graham
 import ErdosSwarm.Erdos477
 import ErdosSwarm.Erdos368Stormer
@@ -1680,6 +1681,12 @@ theorem erdos_367_variants_k_ge_three_lower : type_of% @_root_.Erdos367.erdos_36
 /-- Erdős #367, `parts.ii` (van Doorn): `∏_{n ≤ m < n+k} B₂(m) ≪ n²` fails for `k = 3`, by the
 same family (the ratio to `n²` is at least `2^(j+1)`). -/
 theorem erdos_367_parts_ii : type_of% @_root_.Erdos367.erdos_367.parts.ii := ErdosSwarm.Erdos367.parts_ii
+
+/-- Erdős #367, `variants.higher_full_parts`: for `r ≥ 3` and `k ≥ 2`, `ε = 1/(2r)` gives
+`limsup ∏_{n ≤ m < n+k} B_r(m) / n^(1+ε) = ⊤`. With `x = 2^j + 1` and `n = x^r − 1` (`j ≥ r`),
+`B_r(n) ≥ 2^j` and `B_r(n+1) = x^r`, while `n^(1+ε) ≤ x^r √x`, so the ratio is at least
+`2^j / √x`. -/
+theorem erdos_367_variants_higher_full_parts : type_of% @_root_.Erdos367.erdos_367.variants.higher_full_parts := ErdosSwarm.Erdos367.higher_full_parts
 
 /-- Erdős #368, `variants.tendsto` (Pólya): the largest prime factor of `n(n+1)` tends to
 infinity. Write `4n(n+1) = D·y²` with every prime of `y` dividing a cube-free `D`. If every

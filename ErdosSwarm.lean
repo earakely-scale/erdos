@@ -971,6 +971,7 @@ import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos367KThree
+import ErdosSwarm.Erdos367HigherFull
 import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos283Graham
 import ErdosSwarm.Erdos477
