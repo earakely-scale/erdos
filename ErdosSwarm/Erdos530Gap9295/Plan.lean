@@ -18,7 +18,8 @@ kernel `K`/`W`, the transfer table `pay`, `localRow`, `rowCost`, `Shoulder`, the
 rules `FinalRules`, `IncidencePacking`, `GroupWindow`, `sampleCost` and `recordFrac`.
 The row constants and the brief properties are in the root-imported `Data.lean`; proved
 briefs are in root-imported modules beside it (`TransferBudget.lean`: E1′;
-`LargeEvent.lean`: T4 from T1; `Rows.lean`: C0, G2′, W0′; `Width.lean`: W).
+`LargeEvent.lean`: T4 from T1; `Rows.lean`: C0, G2′, W0′; `Width.lean`: W;
+`FirstLeafSize.lean`: C1; `OuterCover.lean`: K1, C2; `Probability.lean`: T1, T2–T3, H1).
 The library root does not import this module. The open declarations below are the
 briefs; the assembly at the end (`visible_gap_9295`, `limsup_le`, `limsup_lt`) and the
 G1c′ coverage step `base_rows_of_edges` are proved here from them.
@@ -61,13 +62,8 @@ theorem finite_width (hr : FinalRules) (hp : IncidencePacking) (hg : GroupWindow
     (ht : TransferBudget) (hc : ContinuousLower) : FiniteWidth :=
   width_of_bounds hr hp hg group_exclusion ht hc width_row
 
-/- ## Briefs (open) -/
-
-/-- C1 at `m₀ = 2^240`, `L₁ = 17·2^64`, with `ξ = 1/1024` in the first error. -/
-theorem first_leaf_size (hp : IncidencePacking) (hg : GroupWindow) : FirstLeafSize := sorry
-
-/-- C2 from K1 (`sample_cover` at `m₀ = 2^240`) and C1. -/
-theorem outer_cover (h : FirstLeafSize) : OuterCover := sorry
+-- C1 `first_leaf_size` is proved in `Erdos530Gap9295/FirstLeafSize.lean`, and K1
+-- `sample_cover` with C2 `outer_cover` in `Erdos530Gap9295/OuterCover.lean`.
 
 -- T2–T3 `leaf_tail`, T1 `count_rate` and H1 `exact_size_mass` are proved in
 -- `Erdos530Gap9295/Probability.lean`.
