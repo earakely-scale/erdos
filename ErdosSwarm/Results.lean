@@ -158,6 +158,7 @@ import ErdosSwarm.Erdos669BurrGrunbaumSloane
 import ErdosSwarm.Erdos507Upper
 import ErdosSwarm.Erdos507Lower
 import ErdosSwarm.Erdos506Segre
+import ErdosSwarm.Erdos97Danzer
 import ErdosSwarm.Erdos673Tao
 import ErdosSwarm.Erdos673Average
 import ErdosSwarm.Erdos261
@@ -831,6 +832,11 @@ determine fewer than `C(7, 2) = 21` circles. Witness (Elliott's configuration): 
 points of the unit circle with 3 antipodal pairs. A circle through `≥ 3` of them is the unit circle
 or passes through the origin and a non-antipodal pair, so there are at most `1 + 18 = 19`. -/
 theorem erdos_506_variants_segre_n_eq_eight : type_of% @_root_.Erdos506.erdos_506.variants.segre_n_eq_eight := ErdosSwarm.Erdos506.segre_n_eq_eight
+
+/-- Erdős #97, Danzer's construction: a convex 9-gon in which every vertex has 3 other vertices at
+a common distance from it. The 9 points are FC's `A₁ … C₃`, of the form `(a√3, b)` with `a, b`
+rational; each vertex has a separating linear functional, which gives convex independence. -/
+theorem erdos_97_variants_three_equidistant : type_of% @_root_.Erdos97.erdos_97.variants.three_equidistant := ErdosSwarm.Erdos97.three_equidistant
 
 /-- The binary word `010` has length `2^2 - 1` and contains no abelian square. -/
 theorem erdos_231 : type_of% @_root_.Erdos231.erdos_231 :=
