@@ -247,6 +247,7 @@ import ErdosSwarm.Erdos441Bounds
 import ErdosSwarm.Erdos443
 import FormalConjectures.ErdosProblems.«16»
 import ErdosSwarm.Erdos16Covering
+import ErdosSwarm.Erdos18Small
 import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
@@ -335,6 +336,10 @@ theorem erdos_316_variants_generalized : type_of% @_root_.Erdos316.erdos_316.var
 `7629217 + 11184810 m`, by a covering with the primes 3, 5, 7, 13, 17 and 241. -/
 theorem erdos_16_variant_erdos : type_of% @_root_.Erdos16.erdos_16.variant.erdos :=
   ErdosSwarm.Erdos16.exists_progression_subset
+
+/-- Erdős #18. At most five distinct divisors of 56 suffice for each target from 1 through 56,
+and 55 requires five. -/
+theorem erdos_18_practicalH_fiftysix : type_of% @_root_.Erdos18.practicalH_fiftysix := ErdosSwarm.Erdos18.practicalH_fiftysix
 
 /-- Erdős #889, `v0_gt_1` (Erdős–Selfridge): `v₀(n) > 1` for every `n ∉ {0, 1, 2, 3, 4, 7, 8, 16}`.
 Some `k ≤ 2` already works. Otherwise `n` and `n + 1` are prime powers and `n + 2` has at most one
