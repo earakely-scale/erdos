@@ -17,7 +17,8 @@ Everything that does not depend on the row constants is reused from Gap93 verbat
 kernel `K`/`W`, the transfer table `pay`, `localRow`, `rowCost`, `Shoulder`, the final
 rules `FinalRules`, `IncidencePacking`, `GroupWindow`, `sampleCost` and `recordFrac`.
 The row constants and the brief properties are in the root-imported `Data.lean`; proved
-briefs are in root-imported modules beside it (`TransferBudget.lean`: E1′).
+briefs are in root-imported modules beside it (`TransferBudget.lean`: E1′;
+`LargeEvent.lean`: T4 from T1).
 The library root does not import this module. The open declarations below are the
 briefs; the assembly at the end (`visible_gap_9295`, `limsup_le`, `limsup_lt`) and the
 G1c′ coverage step `base_rows_of_edges` are proved here from them.
@@ -70,11 +71,6 @@ theorem count_rate {M : ℕ} (hm : LargeHost M) :
     sampleCost M + firstFrac * m M * (1 + Real.log (firstLevel / 18)) + finalCost M +
       Real.log ((M : ℝ) + 1) < rate * m M := sorry
 
-/-- T4, Gap93's `large_event` with the new constants. -/
-theorem large_event (ho : OuterCover) (hr : FinalRules) (hw : FiniteWidth) (ht : LeafTail)
-    {M : ℕ} (hm : LargeHost M) :
-    (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
-      1 / ((M : ℝ) + 1) := sorry
 
 /-- H1, Gap93's `exact_size_mass` with the new `q`. -/
 theorem exact_size_mass (N : ℕ) :
@@ -107,6 +103,14 @@ theorem host_bounds (N : ℕ) (hN : 2 ^ 480 ≤ N) :
          _ ≤ _ := mul_le_mul_of_nonneg_left hfloor (by positivity)
 
 /- ## Proved here -/
+
+/-- T4 from T1: `large_event_of_count_rate` (`Erdos530Gap9295/LargeEvent.lean`, Gap93's
+`large_event` with the new constants) with the `count_rate` brief. -/
+theorem large_event (ho : OuterCover) (hr : FinalRules) (hw : FiniteWidth) (ht : LeafTail)
+    {M : ℕ} (hm : LargeHost M) :
+    (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
+      1 / ((M : ℝ) + 1) :=
+  large_event_of_count_rate ho hr hw ht count_rate hm
 
 /-- G1c′ coverage, as in Gap93's `base_rows_of_edges`: the local row does not depend on an
 image center `327 ≤ s ≤ n - 327` (`Erdos530Gap93.localRow_interior`). -/

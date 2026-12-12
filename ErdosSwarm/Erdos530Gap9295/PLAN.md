@@ -6,7 +6,7 @@
 * `limsup_le : limsup (fun N => ℓ(N)/√N) atTop ≤ coeff` (by the accepted `Erdos530Limsup.limsup_ell_div_sqrt_le_of_gap`);
 * `limsup_lt : limsup (fun N => ℓ(N)/√N) atTop < 9295/10000`.
 
-`lake env lean ErdosSwarm/Erdos530Gap9295/Plan.lean` prints 10 `declaration uses 'sorry'` warnings, one per open brief below, and nothing else. The row constants and brief properties are in the root-imported `Data.lean`, and proved briefs sit in root-imported modules beside it. The assembly (`visible_gap_9295`, `limsup_le`, `limsup_lt`), H2 `host_bounds`, H3 `host_of_events` and the G1c′ coverage step `base_rows_of_edges` are proved there from the briefs. The library root does not import `Plan.lean`.
+`lake env lean ErdosSwarm/Erdos530Gap9295/Plan.lean` prints 9 `declaration uses 'sorry'` warnings, one per open brief below, and nothing else. The row constants and brief properties are in the root-imported `Data.lean`, and proved briefs sit in root-imported modules beside it. The assembly (`visible_gap_9295`, `limsup_le`, `limsup_lt`), H2 `host_bounds`, H3 `host_of_events` and the G1c′ coverage step `base_rows_of_edges` are proved there from the briefs. The library root does not import `Plan.lean`.
 
 The proof is Gap93's (slope2 §§1–6 with the threshold cover, [Gap93 PLAN](../Erdos530Gap93/PLAN.md)) with the four-fifths split of [upper-slope-floor §2.1](../../experiments/erdos530/upper-slope-floor/NOTES.md). That split was checked independently in t-78d07eda92 and t-b6cc0c7a56.
 
@@ -90,7 +90,7 @@ Optional reduction (not measured): the radius rounding only needs (gap/480)²·2
 | K1, C2 | `outer_cover` (`sample_cover` at 2^240) | C1 | 1–2 |
 | T1 | `count_rate` | — | 1 |
 | T2–T3 | `leaf_tail` (tilt 1 + 1/64000, rate 10⁻¹¹) | — | 1 |
-| T4 | `large_event` | — | 1 |
+| T4 | `large_event` (`large_event_of_count_rate` with the T1 inequality as a hypothesis) | T1 | done (`LargeEvent.lean`; `Plan.lean` derives the brief from `count_rate`) |
 | H1 | `exact_size_mass` | — | 0.5 |
 | H2, H3, G1c′ coverage, assembly, limsup | proved in `Plan.lean` | — | done |
 

@@ -709,6 +709,7 @@ import ErdosSwarm.Erdos530Gap93.DeletionWords
 import ErdosSwarm.Erdos530Gap93.WindowSidon
 import ErdosSwarm.Erdos530Gap93.TemplateWindows
 import ErdosSwarm.Erdos530Gap9295.Data
+import ErdosSwarm.Erdos530Gap9295.LargeEvent
 import ErdosSwarm.Erdos530Gap9295.TransferBudget
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
