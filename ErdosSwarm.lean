@@ -213,6 +213,7 @@ import ErdosSwarm.Erdos28DigitPrefixTotals
 import ErdosSwarm.Erdos28DigitProducts
 import ErdosSwarm.Erdos28DigitRelativeDensity
 import ErdosSwarm.Erdos28DigitSmallCounts
+import ErdosSwarm.Erdos28DigitSecondMoment
 import ErdosSwarm.Erdos28BaseFiveSmallCounts
 import ErdosSwarm.Erdos28BaseFiveCapThree
 import ErdosSwarm.Erdos28StrictAlphabetSize
