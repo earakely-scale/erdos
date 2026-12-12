@@ -803,6 +803,8 @@ import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos148FourTerms
 import ErdosSwarm.Erdos148FFour
+import ErdosSwarm.Erdos148FFive
+import ErdosSwarm.Erdos148FSix
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1194Greedy
 import ErdosSwarm.Erdos1119Cover
