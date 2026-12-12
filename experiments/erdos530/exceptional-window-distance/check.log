@@ -1,0 +1,5 @@
+Joint counts agree for 87,381 template/mask pairs at lengths 0 through 8.
+Two fair aligned blocks miss the word 10 with probability 9/16.
+Among all three starts in four fair bits the hit probability is 11/16.
+Squared threshold slack is 352382219/182250000000000.
+8.62988045e-8 < D((93/100) sqrt(q) || q) < 8.62988046e-8.
