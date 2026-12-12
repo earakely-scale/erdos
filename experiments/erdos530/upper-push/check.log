@@ -1,0 +1,9 @@
+Counting and slope intersect at 0.908347480800 < x < 0.908347480801.
+Published row has target gap (0.0000206, 0.0000207), intersection gap (0.0000228, 0.0000229), corner gap > 0.082.
+One-stage infimum in (0.92762378, 0.92762379) with 1 count interval.
+Two-stage infimum in (0.92077029, 0.92077030) with 33 count intervals.
+Squared coefficient (2 + q^3)/3 tends to 2/3 as q decreases to zero.
+Weighted means, squared marginals and distance excess pass on all 1,024 five-vertex graphs at q = 1/2 and 1/3.
+Finite normalized log cost < 1.2e-15 and tail rate > 5.2e-15.
+At q = 1/2, N >= 2^1023 gives coefficient < 0.84163 in [1, 2N].
+At q = 1/64, N >= 2^1018 gives coefficient < 0.81650 in [1, 64N].
