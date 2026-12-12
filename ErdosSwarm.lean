@@ -180,6 +180,7 @@ import ErdosSwarm.Erdos28BaseFiveRenewal
 import ErdosSwarm.Erdos28BaseFiveRunSum
 import ErdosSwarm.Erdos28BaseFiveSecondMoment
 import ErdosSwarm.Erdos28BaseFiveSeries
+import ErdosSwarm.Erdos28BaseFiveShortWord
 import ErdosSwarm.Erdos28CapFive
 import ErdosSwarm.Erdos28CapFourBases
 import ErdosSwarm.Erdos28Collisions
