@@ -170,6 +170,7 @@ import ErdosSwarm.Erdos28BaseFiveCarry
 import ErdosSwarm.Erdos28BaseFiveBounds
 import ErdosSwarm.Erdos28BaseFiveCountRange
 import ErdosSwarm.Erdos28BaseFiveRenewal
+import ErdosSwarm.Erdos28BaseFiveRunSum
 import ErdosSwarm.Erdos28BaseFiveSeries
 import ErdosSwarm.Erdos28CapFive
 import ErdosSwarm.Erdos28CapFourBases
