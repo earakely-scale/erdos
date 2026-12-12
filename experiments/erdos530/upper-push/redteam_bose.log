@@ -1,0 +1,28 @@
+$ python3 -B redteam_bose.py 1 2 1 400 31 61 101 151 199 251 307
+q=1/2: claimed limit sqrt((2+q^3)/3)=0.8416, single-image heuristic sqrt(q)=0.7071
+p=31 m=960 |R|=506 images=256*960 best=28 (lam=109, t=40) F/sqrt(qm)>=1.2780 F/sqrt|R|>=1.2448 excess over q*p in sqrt(qm) units=0.5705
+p=61 m=3720 |R|=1825 images=400*3720 best=50 (lam=119, t=2110) F/sqrt(qm)>=1.1593 F/sqrt|R|>=1.1704 excess over q*p in sqrt(qm) units=0.4521
+p=101 m=10200 |R|=5097 images=400*10200 best=75 (lam=143, t=7959) F/sqrt(qm)>=1.0502 F/sqrt|R|>=1.0505 excess over q*p in sqrt(qm) units=0.3431
+p=151 m=22800 |R|=11423 images=400*22800 best=107 (lam=427, t=18308) F/sqrt(qm)>=1.0021 F/sqrt|R|>=1.0011 excess over q*p in sqrt(qm) units=0.2950
+p=199 m=39600 |R|=19856 images=400*39600 best=137 (lam=919, t=37599) F/sqrt(qm)>=0.9736 F/sqrt|R|>=0.9722 excess over q*p in sqrt(qm) units=0.2665
+p=251 m=63000 |R|=31524 images=400*63000 best=168 (lam=863, t=48426) F/sqrt(qm)>=0.9466 F/sqrt|R|>=0.9462 excess over q*p in sqrt(qm) units=0.2395
+p=307 m=94248 |R|=47088 images=400*94248 best=201 (lam=577, t=56523) F/sqrt(qm)>=0.9259 F/sqrt|R|>=0.9263 excess over q*p in sqrt(qm) units=0.2188
+$ python3 -B redteam_bose.py 1 3 1 400 31 61 101 151 199 251 307
+q=1/3: claimed limit sqrt((2+q^3)/3)=0.8240, single-image heuristic sqrt(q)=0.5774
+p=31 m=960 |R|=363 images=256*960 best=24 (lam=401, t=129) F/sqrt(qm)>=1.3416 F/sqrt|R|>=1.2597 excess over q*p in sqrt(qm) units=0.7640
+p=61 m=3720 |R|=1195 images=400*3720 best=37 (lam=91, t=2018) F/sqrt(qm)>=1.0507 F/sqrt|R|>=1.0703 excess over q*p in sqrt(qm) units=0.4733
+p=101 m=10200 |R|=3399 images=400*10200 best=59 (lam=133, t=9889) F/sqrt(qm)>=1.0118 F/sqrt|R|>=1.0120 excess over q*p in sqrt(qm) units=0.4345
+p=151 m=22800 |R|=7528 images=400*22800 best=82 (lam=169, t=7609) F/sqrt(qm)>=0.9406 F/sqrt|R|>=0.9451 excess over q*p in sqrt(qm) units=0.3632
+p=199 m=39600 |R|=13230 images=400*39600 best=103 (lam=413, t=21415) F/sqrt(qm)>=0.8965 F/sqrt|R|>=0.8955 excess over q*p in sqrt(qm) units=0.3191
+p=251 m=63000 |R|=21034 images=400*63000 best=126 (lam=1223, t=7587) F/sqrt(qm)>=0.8695 F/sqrt|R|>=0.8688 excess over q*p in sqrt(qm) units=0.2921
+p=307 m=94248 |R|=31197 images=400*94248 best=148 (lam=1261, t=35412) F/sqrt(qm)>=0.8350 F/sqrt|R|>=0.8379 excess over q*p in sqrt(qm) units=0.2576
+$ python3 -B redteam_bose.py 1 10 1 400 31 61 101 151 199 251 307
+q=1/10: claimed limit sqrt((2+q^3)/3)=0.8167, single-image heuristic sqrt(q)=0.3162
+p=31 m=960 |R|=111 images=256*960 best=13 (lam=401, t=708) F/sqrt(qm)>=1.3268 F/sqrt|R|>=1.2339 excess over q*p in sqrt(qm) units=1.0104
+p=61 m=3720 |R|=361 images=400*3720 best=19 (lam=197, t=901) F/sqrt(qm)>=0.9851 F/sqrt|R|>=1.0000 excess over q*p in sqrt(qm) units=0.6688
+p=101 m=10200 |R|=1038 images=400*10200 best=29 (lam=133, t=9889) F/sqrt(qm)>=0.9080 F/sqrt|R|>=0.9001 excess over q*p in sqrt(qm) units=0.5918
+p=151 m=22800 |R|=2326 images=400*22800 best=40 (lam=1111, t=20619) F/sqrt(qm)>=0.8377 F/sqrt|R|>=0.8294 excess over q*p in sqrt(qm) units=0.5215
+p=199 m=39600 |R|=3906 images=400*39600 best=46 (lam=1237, t=23100) F/sqrt(qm)>=0.7310 F/sqrt|R|>=0.7360 excess over q*p in sqrt(qm) units=0.4148
+p=251 m=63000 |R|=6253 images=400*63000 best=53 (lam=1549, t=30549) F/sqrt(qm)>=0.6677 F/sqrt|R|>=0.6702 excess over q*p in sqrt(qm) units=0.3515
+p=307 m=94248 |R|=9363 images=400*94248 best=62 (lam=155, t=12473) F/sqrt(qm)>=0.6386 F/sqrt|R|>=0.6407 excess over q*p in sqrt(qm) units=0.3224
+exit rc=0
