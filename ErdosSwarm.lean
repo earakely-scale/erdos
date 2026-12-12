@@ -101,6 +101,7 @@ import ErdosSwarm.Erdos619
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos652Elekes
+import ErdosSwarm.Erdos652Product
 import ErdosSwarm.Erdos961SylvesterSchur
 import ErdosSwarm.Erdos699SylvesterSchur
 import ErdosSwarm.Erdos349Binary
