@@ -1,0 +1,47 @@
+== Theorem 1: the cap k_* ==
+[ok] F'(0) = 8 + 4 sqrt2 > 0 and F'(1) = 4 > 0, F' linear, so F increasing on [0,1]
+[ok] F(0) < 0 < F(1): F(0) = -(2+C), F(1) = 1
+[ok] 0.79884403 < k_* < 0.79884404
+[ok] closed form (C+2)/(C+1+sqrt(C+3)) lies in the same bracket: [0.79884403400793, 0.79884403400793]
+[ok] F changes sign inside the closed-form enclosure
+[ok] 0.89378075 < sqrt(k_*) < 0.89378076
+[ok] max(k^2/q, q) >= k on q = i/1000 (k = lower enclosure of k_*)
+== Three-group example and the old cap ==
+[ok] x + (sqrt2-1)/3 < 1 at x = 81/100
+[ok] x^2 + 2x < 2 + 1/3 at x = 81/100: 2.2761
+[ok] C_*(1-x)^2 < 1/3 at x = 81/100 (so three groups of 1/3 violate (5))
+[ok] k_* < 81/100 (F(0.81) > 0), so (1) excludes [0.81, old cap] at t >= 1
+[ok] old-cap budget h = (5/2)(1+1/1024-0.84272410) in (1/3, 1/2): 0.39563115
+== Equal inverse-closed groups at t = 1 ==
+[ok] j=1: old constraints already give x <= 0.585786 <= k_*
+[ok] j=2: old constraints already give x <= 0.792893 <= k_*
+[ok] j=3: old constraints allow x up to 0.825741 > k_*; (5) excludes that x
+[ok] j=4: old constraints allow x up to 0.802775 > k_*; (5) excludes that x
+[ok] j=5: old constraints already give x <= 0.788854 <= k_*
+[ok] j=6: old constraints already give x <= 0.779513 <= k_*
+[ok] j=7: old constraints already give x <= 0.772810 <= k_*
+[ok] j=8: old constraints already give x <= 0.767766 <= k_*
+== Loss identity ==
+[ok] b*h - sum h_g h_{g^-1} = h(b - sum h_g) + sum h_g(h-h_g) + 1/2 sum (h_g-h_{g^-1})^2 (2000 random cases)
+== sqrt(j) <= (1+sqrt2)(sqrt(1+j)-1) ==
+[ok] u + v <= 1 + sqrt 2 for 2 <= j <= 2000 (equality at j = 1)
+== The bound (2) ==
+[ok] s = 2/(2721/10000 - 1/288000)
+[ok] C_+ = 5.828428 >= C_* = 3 + 2 sqrt 2
+[ok] H(z) = (2+C)/(2z) - C + (C-1)z/2 (identity at 50 rationals)
+[ok] kappa <= r0 <= 1
+[ok] r0 > 1 - 1/s (four-fifths slope applies on [r0, 1]): 0.86395173
+[ok] delta * s > 1 (so z + delta s (1-z) is decreasing): 2.303104
+[ok] margin x = kappa via (1) > 1/50000: 0.0000206642
+[ok] margin x = r0 via (1) > 1/50000: 0.0000223520
+[ok] margin x = r0 via slope > 1/50000: 0.0000250742
+[ok] grid max of z + delta H(z) on [kappa, r0] is at an endpoint
+[ok] min margin over 2001 grid points of [kappa, 1] > 1/50000: 0.0000206642
+[ok] (7687/10000)^2 * 150/103 < 0.92765^2: coefficient^2 = 0.8605335291
+[ok] (7687/10000) sqrt(150/103) > 0.92764 (bound is sharp to 5 digits)
+[ok] new limit below the previous 0.92949005
+[ok] N < (M+1)q < N+1 and Mq <= N for M = floor(N/q), 1 <= N <= 200000
+== Lemma 2: surviving pairs at one distance form a matching between two fibres ==
+[ok] 300 random layered configurations: matching between two fibres, weight <= 1, excess <= removed pairs: layers used: [1, 2, 3, 4]
+
+38 checks, 0 failed
