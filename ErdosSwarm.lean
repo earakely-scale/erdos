@@ -169,6 +169,7 @@ import ErdosSwarm.Erdos28AlphabetDeficit
 import ErdosSwarm.Erdos28BaseFiveCarry
 import ErdosSwarm.Erdos28BaseFiveBounds
 import ErdosSwarm.Erdos28BaseFiveCountRange
+import ErdosSwarm.Erdos28BaseFiveDivisibility
 import ErdosSwarm.Erdos28BaseFiveRenewal
 import ErdosSwarm.Erdos28BaseFiveRunSum
 import ErdosSwarm.Erdos28BaseFiveSeries
