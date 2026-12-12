@@ -181,6 +181,7 @@ import ErdosSwarm.Erdos28DigitPrefixTotals
 import ErdosSwarm.Erdos28DigitProducts
 import ErdosSwarm.Erdos28DigitRelativeDensity
 import ErdosSwarm.Erdos28DigitSmallCounts
+import ErdosSwarm.Erdos28StrictAlphabetSize
 import ErdosSwarm.Erdos28DigitSumset
 import ErdosSwarm.Erdos28DigitWindows
 import ErdosSwarm.Erdos28DigitalBasis

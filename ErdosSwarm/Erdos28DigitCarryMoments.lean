@@ -45,7 +45,8 @@ private theorem sumRep_le_card (S : Finset ℕ) (n : ℕ) : sumRep (S : Set ℕ)
   rw [← cnt_eq_sumRep]
   exact card_filter_le _ _
 
-private theorem sumRep_top_eq_zero {q : ℕ} {D : Finset ℕ} (hD : D ⊆ range q) :
+/-- The ordered representation count at `q + (q - 1)` is zero for digits below `q`. -/
+theorem sumRep_top_eq_zero {q : ℕ} {D : Finset ℕ} (hD : D ⊆ range q) :
     sumRep (D : Set ℕ) (q + (q - 1)) = 0 := by
   rw [← cnt_eq_sumRep, cnt, card_eq_zero, filter_eq_empty_iff]
   rintro a ha ⟨_, hb⟩
