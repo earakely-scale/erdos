@@ -1,0 +1,6 @@
+Direct ordered sums, lengths 0 through 5: 3906 targets, 66430 pairs.
+All carry pairs, five multipliers and last-reset histograms agree.
+Depth 10: 29524 terms before the tail, 59049 tail words.
+Logarithm scale 1000000000000, 12 terms, integer arithmetic.
+32296038/100000000 < digitLogExponent(5, {0,1,3}) < 32297033/100000000
+Certified width 995/100000000 < 1/100000.
