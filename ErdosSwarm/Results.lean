@@ -64,6 +64,7 @@ import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos1066Pollack
+import ErdosSwarm.Erdos1074EHSInit
 import ErdosSwarm.Erdos1074EHS
 import ErdosSwarm.Erdos1074Init
 import ErdosSwarm.Erdos821Pillai
@@ -672,6 +673,9 @@ theorem erdos_1066_variants_pollack : type_of% @_root_.Erdos1066.erdos_1066.vari
 `p ≢ 1 (mod m)`. Wilson's theorem with `k` odd, `2k + 1` composite and `p ∣ k! + 1`. -/
 theorem erdos_1074_variants_EHSNumbers_infinite : type_of% @_root_.Erdos1074.erdos_1074.variants.EHSNumbers_infinite :=
   ErdosSwarm.Erdos1074.ehsNumbers_infinite
+
+/-- The first seven EHS numbers are 8, 9, 13, 14, 15, 16, and 17. -/
+theorem erdos_1074_variants_EHSNumbers_init : type_of% @_root_.Erdos1074.erdos_1074.variants.EHSNumbers_init := ErdosSwarm.Erdos1074.ehsNumbers_init
 
 /-- Erdős #1074 (Erdős–Hardy–Subbarao): there are infinitely many Pillai primes. -/
 theorem erdos_1074_variants_PillaiPrimes_infinite : type_of% @_root_.Erdos1074.erdos_1074.variants.PillaiPrimes_infinite :=
