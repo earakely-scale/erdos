@@ -339,7 +339,7 @@ def check_energy_estimate():
                 assert divisor_tail <= F(comb(n, 2) * tau, Q0 + 1)
                 assert (2 * mid) ** 2 <= (Q0 - 1) ** 2 * n * E
                 checks += 1
-    print(f"{checks} ratio-count and split checks: N_pq^2 <= nE, W <= Q0 sqrt(nE) + tail.")
+    print(f"{checks} ratio-count and split checks: N_pq^2 <= nE, W <= mid + tail with mid <= ((Q0-1)/2) sqrt(nE) <= (Q0/2) sqrt(nE).")
 
 
 def expected_w(d, sigma):
@@ -379,6 +379,68 @@ def check_random_sparse():
     print("Exhaustive check of the closed form E[w|d] = 1 - E_u (1-sigma)^(gcd(u,d)-1) on [0,9).")
 
 
+def marked_weight(qs, d):
+    """Fraction of u mod d divisible by some q in qs (each q divides d); fast form of sieve_weight."""
+    mark = bytearray(d)
+    for q in set(qs):
+        mark[0::q] = b"\x01" * len(range(0, d, q))
+    return F(sum(mark), d)
+
+
+def tail_weights(points, ks):
+    """W and, for each K in ks, the weight of the denominators above K: sum_{a<c} w(Q_ac cap (K, oo))."""
+    pts = sorted(points)
+    totals = [F(0)] * (len(ks) + 1)
+    for a, c in combinations(pts, 2):
+        qs = denominators(pts, a, c)
+        totals[0] += marked_weight(qs, c - a)
+        for i, k in enumerate(ks):
+            totals[i + 1] += marked_weight([q for q in qs if q > k], c - a)
+    return totals
+
+
+def scaffolded_digit_level(r):
+    """A_r = B_r + G_r of lower-middle-energy section 6: B_r a most frequent level of the squared
+    digit sum among r-digit base-16 numbers with digits 0..7 (smallest such level), H = 4^r and
+    G_r = [0, H] + H [0, H]."""
+    levels = {}
+    for digits in range(8**r):
+        ds = [digits >> (3 * i) & 7 for i in range(r)]
+        x = sum(dig * 16**i for i, dig in enumerate(ds))
+        levels.setdefault(sum(dig * dig for dig in ds), []).append(x)
+    top = max(len(v) for v in levels.values())
+    B = levels[min(k for k, v in levels.items() if len(v) == top)]
+    H = 4**r
+    G = set(range(H + 1)) | {H * i for i in range(H + 1)}
+    return tuple(sorted(B)), tuple(sorted(set(B) | G)), H
+
+
+def check_affine_models():
+    """Proposition 4: x -> c + s x keeps every Q_ac, hence W and each tail, and the energy."""
+    B, A, H = scaffolded_digit_level(2)
+    assert three_aps(B) == 0 and max(A) <= H * H
+    rng = Random(11)
+    inputs = [A] + [tuple(sorted(rng.sample(range(60), rng.randint(3, 12)))) for _ in range(20)]
+    ks = (1, 2, 3, 5, 8)
+    checks = 0
+    for pts in inputs:
+        base = tail_weights(pts, ks)
+        assert base[0] == sieve_total(pts)
+        E = energy(pts)
+        for c, s in ((0, -1), (3, 2), (-5, -6), (1, 12), (0, -60), (7, 720)):
+            image = tuple(sorted(c + s * x for x in pts))
+            for a, b in combinations(pts, 2):
+                lo, hi = sorted((c + s * a, c + s * b))
+                assert denominators(image, lo, hi) == denominators(pts, a, b)
+            if pts is not A or abs(s) <= 60:
+                assert tail_weights(image, ks) == base
+                checks += 1
+            assert energy(image) == E
+    print(f"Affine models: Q_ac and E unchanged by x -> c + s x for s = -1, 2, -6, 12, -60, 720 "
+          f"on 21 inputs; W and its tails above K = {ks} unchanged in {checks} cases. "
+          f"A_2 = B_2 + G_2 has |B_2| = {len(B)} (AP-free) and N = {len(A)}.")
+
+
 if __name__ == "__main__":
     accepted = run_path(str(EXPERIMENTS / "beyond2" / "triples.py"))
     check_identity_and_sieve(accepted)
@@ -387,3 +449,4 @@ if __name__ == "__main__":
     check_midpoints_and_ap_free()
     check_energy_estimate()
     check_random_sparse()
+    check_affine_models()

@@ -8,7 +8,7 @@ $$
 
 at every width $0<h\le1$. It is an equality whenever $\operatorname{diam}(A)\,h\le1$. At the classical modulus the coefficient becomes $c_0(1+\omega)$, with $\omega=n^{-2}\sum_{a<c}w_{ac}$, and it improves to $c_0/\sqrt{1-2\omega}$ when the modulus is optimized. Midpoints alone recover the accepted progression surplus exactly.
 
-Under $E(A)=o(n^3)$ every bounded range of denominators contributes $o(n^2)$. More precisely $\omega\le\sqrt{\tau_{\max}}\,(E/n^3)^{1/4}+\tfrac12(E/n^3)^{1/2}$, where $\tau_{\max}$ is the largest divisor count of a gap. Large denominators therefore give no gain on random sparse sets or on the base-three digit sets, both of which have $E=o(n^3)$. Section 6 states what a gain would still require. Everything below has a paper proof. The exact checker tests each identity, inequality and example. Nothing here is Lean-checked.
+Under $E(A)=o(n^3)$ every bounded range of denominators contributes $o(n^2)$. More precisely $\omega\le\sqrt{\tau_{\max}}\,(E/n^3)^{1/4}+\tfrac12(E/n^3)^{1/2}$, where $\tau_{\max}$ is the largest divisor count of a gap. Large denominators therefore give no gain on random sparse sets or on the base-three digit sets, both of which have $E=o(n^3)$. Section 7 states what a gain would still require. It also shows, with a middle-energy family from the accepted notes, that models of the whole input cannot supply it. The sieve weight and the energy are invariant under the affine maps, which are the only models of that family. Everything below has a paper proof. The exact checker tests each identity, inequality and example. No result of this note is Lean-checked, although Proposition 4 uses two Lean-checked lemmas from the accepted notes.
 
 ## 1. The visible-pair identity
 
@@ -139,7 +139,7 @@ $$
 \frac{\mathbb EW}{\mathbb E\binom n2}\ \le\ \frac{M}{M-1}\,\sigma\bigl(2+\log(1/\sigma)\bigr).
 $$
 
-Ordered additive quadruples number $O(M^3)$ with four distinct entries and $O(M^2)$ otherwise, so $\mathbb EE(A)/(\sigma M)^3=O(\sigma+1/(\sigma M))$. When $\sigma\to0$ and $\sigma M\to\infty$, the energy is $o(n^3)$ in expectation and the expected sieve weight is a vanishing fraction of the pairs. At $\sigma=1/24$, $M=960$, the exact ratio is $0.0681$. Large denominators do not help here. In this regime $\operatorname{diam}\cdot h\to\infty$, and the actual occupation exceeds (2) through wide-arc hits.
+Ordered additive quadruples number $O(M^3)$ with four distinct entries and $O(M^2)$ otherwise, so $\mathbb EE(A)/(\sigma M)^3=O(\sigma+1/(\sigma M))$. When $\sigma\to0$ and $\sigma M\to\infty$, the energy is $o(n^3)$ in expectation and the expected sieve weight is a vanishing fraction of the pairs. At $\sigma=1/24$, $M=960$, the exact ratio is $0.0681$. Large denominators do not help here. The width enters only through the equality case of Theorem 1. At every width $h\le1/\operatorname{diam}(A)$, for instance $h\le1/M$, (2) is an equality for every sample. At the sieve scale $h=\lambda/n$ with $\lambda$ fixed, $\operatorname{diam}(A)\,h\approx\lambda/\sigma\to\infty$ with high probability. There (2) is only a lower bound, and the actual occupation may exceed it through wide-arc hits. We do not estimate that excess.
 
 **Base-three digit sets.** $S_r=\{\sum_{i<r}\varepsilon_i3^i:\varepsilon\in\{0,1\}^r\}$ has $n=2^r$. It has no three-term progression, and $E(S_r)=6^r$ because there are no carries. So $E/n^{5/2}\to\infty$ and $E/n^3=(3/4)^r\to0$, which is the middle range. The exact weights are $\omega=0.0573,\ 0.0892,\ 0.0960,\ 0.0921,\ 0.0824$ for $r=2,\ldots,6$, all from denominators $q\ge3$. The gaps are below $3^r$, so $\log\tau_{\max}=O(r/\log r)$, and (5) gives $\omega(S_r)\to0$. The small-$r$ surplus does not persist.
 
@@ -155,7 +155,27 @@ By (5) this forces $\tau_{\max}\ge(\epsilon^2/4)(n^3/E)^{1/2}$. When $E\le n^{3-
 
 The sieve may be applied to any injective sum-preserving integer model $\Phi(A)$, since a Sidon subset of $\Phi(A)$ pulls back. The weight $W$ depends on the model, and $E(\Phi(A))\ge E(A)$. A model with $E(\Phi(A))\ge\eta n^3$ already gives a gain by the accepted high-energy theorem, applied to $\Phi(A)$; the binary rows of [lower-middle-energy §1](../lower-middle-energy/NOTES.md#1-the-extremal-size-on-the-specified-family) map onto an interval this way. [Positive-energy theorem](../lower-small-doubling/NOTES.md#3-sets-with-large-additive-energy)
 
-The open implication for this method is therefore the following. Every middle-energy sequence should have a model $\Phi$ with $E(\Phi(A))\ge\eta n^3$, or one whose gaps carry, for every $K$, at least $\epsilon n^2$ total weight from intermediate points of denominator above $K$. This must hold along a subsequence, for fixed $\eta$ or $\epsilon$. Theorem 3 shows the second alternative needs divisor-rich gaps. Random sparse sets and the digit sets $S_r$ with their given coordinates satisfy neither condition through the sieve.
+Consider two alternatives for a model $\Phi$ of the whole input, along a subsequence and for fixed $\eta,\epsilon>0$. Either (i) $E(\Phi(A))\ge\eta n^3$, or (ii) for every $K$ the gaps of $\Phi(A)$ carry at least $\epsilon n^2$ total weight from intermediate points of denominator above $K$. An earlier version of this note proposed, as the open step, that every middle-energy sequence has a model meeting (i) or (ii). That is false, by a family already in the accepted notes.
+
+**Proposition 4 (models of the whole input do not suffice).** Let $A_r=B_r\cup G_r$ be the family of [lower-middle-energy §6](../lower-middle-energy/NOTES.md#6-what-a-decomposition-would-still-need-to-prove). Here $B_r$ is a most frequent level of the sum of squared digits among the numbers with $r$ base-16 digits in $\{0,\ldots,7\}$, $H=4^r$ and $G_r=\{0,\ldots,H\}\cup H\{0,\ldots,H\}$. Write $N=|A_r|$. Then $E(A_r)\ge N^{8/3-o(1)}$ and $E(A_r)\le N^{\log_8344+o(1)}$, where $\log_8344=2.8087\ldots$, so $A_r$ is in the middle range. For every injective sum-preserving map $\Phi:A_r\to\mathbb Z$,
+$$
+E(\Phi(A_r))=E(A_r),\qquad W(\Phi(A_r))=W(A_r)=o(N^2),
+$$
+and the same holds for the weight above each $K$. So no model of the whole input meets (i) or (ii) along any subsequence. Even so, $s(A_r)/\sqrt N\ge c_0\sqrt2-o(1)$.
+
+**Proof.** *Size and energy.* $n=|B_r|$ satisfies $8^r/(49r+1)\le n\le8^r$ and $|G_r|=2H$. So $N=(1+o(1))n=8^{r+o(r)}$. All of $A_r$ lies in $[0,16^r]$, so $|A_r-A_r|\le2\cdot16^r+1=N^{4/3+o(1)}$. Cauchy–Schwarz on difference representations then gives $E(A_r)\ge N^4/|A_r-A_r|=N^{8/3-o(1)}$. The Lean-checked estimates $E(B_r)\le344^r$ and $E(B\cup G)\le E(B)+4|G|\,|B\cup G|^2$ give $E(A_r)\le344^r+8\cdot4^rN^2=N^{\log_8344+o(1)}$, since $4^r=N^{2/3+o(1)}$. [Lean proof for the energy](../../../ErdosSwarm/Erdos530DigitEnergy.lean)
+
+*Models are affine.* $A_r\subseteq[0,H^2]$ contains $G_r$. So the Lean theorem `eq_affine_of_preservesSums_scaffolding` gives $\Phi(x)=\Phi(0)+sx$ for an integer $s$, and $s\ne0$ because $\Phi$ is injective. [Lean proof for the scaffolding](../../../ErdosSwarm/Erdos530Scaffolding.lean) An injective affine map preserves every additive equality and creates none, so $E(\Phi(A_r))=E(A_r)$. Take $a<c$ in $A_r$ and $b$ between them with $(b-a)/(c-a)=p/q$. The image pair has gap $|s|(c-a)$. Along it, $\Phi(b)$ has ratio $p/q$ if $s>0$, and $(c-b)/(c-a)=(q-p)/q$ if $s<0$. Both have reduced denominator $q$, so $Q_{ac}$ is unchanged. By §2, $w_{ac}$ is the natural density of the integers with a divisor in $Q_{ac}$. So $w_{ac}$ is unchanged as well, although the gap is multiplied by $|s|$. Hence $W$ and each weight above $K$ are the same for $\Phi(A_r)$ as for $A_r$.
+
+*Weight.* The gaps of $A_r$ are at most $16^r$, so the divisor bound gives $\tau_{\max}=16^{o(r)}=N^{o(1)}$. With $E/N^3\le N^{-0.1912+o(1)}$, (5) gives $\omega(A_r)\le N^{-0.0478+o(1)}\to0$.
+
+*Sidon gain.* $s(A_r)\ge s(B_r)\ge(c_0\sqrt2-o(1))\sqrt n$ by the prime-field test, and $n=(1+o(1))N$. [Middle-energy Theorem 4](../lower-middle-energy/NOTES.md#4-a-test-for-general-inputs-over-a-prime-field) $\square$
+
+The checker tests the affine step exactly. Under $x\mapsto c+sx$ with $s=-1,2,-6,12,-60,720$, every $Q_{ac}$ and the energy stay the same on 20 random inputs and on $A_2$. $W$ and its parts above $K\le8$ stay the same in 125 of these cases. The asymptotic statements are paper proofs.
+
+Dilating by a highly divisible $s$ makes $\tau_{\max}$ of the model as large as one likes and leaves $W$ fixed. So divisor-rich gaps are necessary for (ii) by Theorem 3, but far from sufficient. A model of superpolynomial diameter need not help.
+
+**The implication that remains.** It has to be stated for a larger class than models of the whole input. A Sidon subset of a model of a restriction $B\subseteq A$ also pulls back to $A$. If $|B|=(1-o(1))|A|$, a fixed gain on $B$ is a fixed gain on $A$. If only $|B|\ge\alpha|A|$, a coefficient $c$ on $B$ gives $c\sqrt\alpha$ on $A$. The open step for this method is therefore the following. Every middle-energy sequence should have, along a subsequence, restrictions $B$ with $|B|=(1-o(1))|A|$ and injective sum-preserving integer models $\Phi$ of $B$ satisfying (i) or (ii) with $|B|$ in place of $n$, for fixed $\eta$ or $\epsilon$. Proposition 4 shows that $B=A$ cannot be required. On $A_r$ the restriction $B_r$ gains through the prime-field test, a different argument. We do not know whether the sieve gains on any model of $B_r$. Random sparse sets and the digit sets $S_r$ in their given coordinates satisfy neither condition through the sieve.
 
 ## Verification and sources
 
@@ -165,7 +185,7 @@ From the repository root run
 python3 -ISB experiments/erdos530/lower-visible-pairs/check.py
 ~~~
 
-The standard-library checker runs in about 12 seconds. It integrates the occupation exactly over slope and translation by the circular-gap method, generalized to any rational width. At $h=1/(2m)$ it agrees with the accepted [`beyond2/triples.py`](../beyond2/triples.py) integrator. It computes every $V_{ac}$ by a second exact integration of interval arithmetic over the translations. Over 60 inputs and 8 widths up to $9/10$ it checks:
+The standard-library checker runs in about 15 seconds. It integrates the occupation exactly over slope and translation by the circular-gap method, generalized to any rational width. At $h=1/(2m)$ it agrees with the accepted [`beyond2/triples.py`](../beyond2/triples.py) integrator. It computes every $V_{ac}$ by a second exact integration of interval arithmetic over the translations. Over 60 inputs and 8 widths up to $9/10$ it checks:
 
 - identity (1), 480 times;
 - Theorem 1 for 4,288 pairs, with equality whenever $(c-a)h\le1$;
@@ -178,6 +198,7 @@ On 1,522 slope cells it checks that divisible windings force a hit, that other w
 - $W\ge P/2$ on 200 random inputs;
 - the digit-set weights, energies and the absence of progressions in them;
 - Lemma 2 and (4) on 25 random inputs, 825 checks in all;
-- the closed form for random sets, against all $2^9$ subsets of $[0,9)$ with exact weights, and the bound of Section 6 at four densities.
+- the closed form for random sets, against all $2^9$ subsets of $[0,9)$ with exact weights, and the bound of Section 6 at four densities;
+- the invariance of $Q_{ac}$, $W$, its parts above $K$ and $E$ under affine maps (Proposition 4), on 20 random inputs and on $A_2=B_2\cup G_2$.
 
 Sources: the sidon-palomar October report (extraction, Theorem 5.3), Park's independent proof of $c_0$, Bailleul–Riblet (compression and Singer covering) and Phal–Gemini (upper side). The comparison uses the four supplied offline sources and the accepted notes linked above. A broader literature check was not available offline. [October report](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex) · [Park](https://doi.org/10.5281/zenodo.24528338) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [Phal–Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
