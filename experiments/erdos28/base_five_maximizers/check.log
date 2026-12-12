@@ -1,0 +1,45 @@
+C. finite computations in the proof
+  Lemma 1, k=0: Pareto(step images of [(1, 0)]) = [(2, 1)]
+  Lemma 1, k=1: Pareto(step images of [(2, 1)]) = [(5, 2), (6, 0)]
+  Lemma 1, k=2: Pareto(step images of [(5, 2), (6, 0)]) = [(12, 6), (14, 0)]
+  Lemma 1, k=3: Pareto(step images of [(12, 6), (14, 0)]) = [(28, 14), (30, 12), (36, 0)]
+  Lemma 1, k=4: Pareto(step images of [(28, 14), (30, 12), (36, 0)]) = [(72, 36), (84, 0)]
+  Lemma 1 witnesses ok; P_{k+2} = 6 P_k for k >= 3
+  k=0: P=[(1, 0)] M=1 T=1 S=3 argmax(3a+c)=[(1, 0)] argmax(a+c)=[(1, 0)]
+  k=1: P=[(2, 1)] M=2 T=3 S=7 argmax(3a+c)=[(2, 1)] argmax(a+c)=[(2, 1)]
+  k=2: P=[(5, 2), (6, 0)] M=6 T=7 S=18 argmax(3a+c)=[(6, 0)] argmax(a+c)=[(5, 2)]
+  k=3: P=[(12, 6), (14, 0)] M=14 T=18 S=42 argmax(3a+c)=[(12, 6), (14, 0)] argmax(a+c)=[(12, 6)]
+  k=4: P=[(28, 14), (30, 12), (36, 0)] M=36 T=42 S=108 argmax(3a+c)=[(36, 0)] argmax(a+c)=[(28, 14), (30, 12)]
+  k=5: P=[(72, 36), (84, 0)] M=84 T=108 S=252 argmax(3a+c)=[(72, 36), (84, 0)] argmax(a+c)=[(72, 36)]
+  k=6: P=[(168, 84), (180, 72), (216, 0)] M=216 T=252 S=648 argmax(3a+c)=[(216, 0)] argmax(a+c)=[(168, 84), (180, 72)]
+  part C ok
+D. the proof's recursion as word algebra
+  A_k = claimed words and counts for all k <= 60
+  part D ok
+A. ordinary ordered pairs of digit-family elements
+  k=0: |F cap [0,5^k)|=1, max R=1, maximizers n=[0]
+  k=1: |F cap [0,5^k)|=3, max R=2, maximizers n=[1, 3, 4]
+  k=2: |F cap [0,5^k)|=9, max R=6, maximizers n=[21]
+  k=3: |F cap [0,5^k)|=27, max R=14, maximizers n=[106]
+  k=4: |F cap [0,5^k)|=81, max R=36, maximizers n=[546]
+  k=5: |F cap [0,5^k)|=243, max R=84, maximizers n=[2671, 2731]
+  k=6: |F cap [0,5^k)|=729, max R=216, maximizers n=[13671]
+  k=7: |F cap [0,5^k)|=2187, max R=504, maximizers n=[66796, 68296, 68356]
+  part A ok
+B. carry transitions (1,0) -> step_{w_1} -> ... -> step_{w_k}
+  k= 0: states=     1 max R=     1 maximizers=1 frontier=[(1, 0)] words=['']
+  k= 1: states=     3 max R=     2 maximizers=3 frontier=[(2, 1)] words=['1', '3', '4']
+  k= 2: states=    10 max R=     6 maximizers=1 frontier=[(5, 2), (6, 0)] words=['14']
+  k= 3: states=    28 max R=    14 maximizers=1 frontier=[(12, 6), (14, 0)] words=['114']
+  k= 4: states=    79 max R=    36 maximizers=1 frontier=[(28, 14), (30, 12), (36, 0)] words=['1414']
+  k= 5: states=   212 max R=    84 maximizers=2 frontier=[(72, 36), (84, 0)] words=['11414', '14114']
+  k= 6: states=   582 max R=   216 maximizers=1 frontier=[(168, 84), (180, 72), (216, 0)] words=['141414']
+  k= 7: states=  1564 max R=   504 maximizers=3 frontier=[(432, 216), (504, 0)] words=['1141414', '1411414', '1414114']
+  k= 8: states=  4215 max R=  1296 maximizers=1 frontier=[(1008, 504), (1080, 432), (1296, 0)] words=['14141414']
+  k= 9: states= 11300 max R=  3024 maximizers=4 frontier=[(2592, 1296), (3024, 0)] words=['114141414', '141141414', '141411414', '141414114']
+  k=10: states= 30384 max R=  7776 maximizers=1 frontier=[(6048, 3024), (6480, 2592), (7776, 0)] words=['1414141414']
+  k=11: states= 81579 max R= 18144 maximizers=5 frontier=[(15552, 7776), (18144, 0)] words=['11414141414', '14114141414', '...', '14141414114']
+  k=12: states=219340 max R= 46656 maximizers=1 frontier=[(36288, 18144), (38880, 15552), (46656, 0)] words=['141414141414']
+  k=13: states=590120 max R=108864 maximizers=6 frontier=[(93312, 46656), (108864, 0)] words=['1141414141414', '1411414141414', '...', '1414141414114']
+  part B ok
+all checks passed (5.4 s, Python 3.12.3)
