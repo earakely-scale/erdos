@@ -43,6 +43,15 @@ example : 9280 ≤ Erdos148.F 7 := by
   rw [F_six] at this
   omega
 
+example : ∀ r : ℕ, 4 ^ r * 2320 ≤ Erdos148.F (6 + r) := by
+  intro r
+  simpa only [F_six] using four_pow_mul_F_le 6 r (by decide)
+
+example : 37120 ≤ Erdos148.F 8 := by
+  have h := four_pow_mul_F_le 6 2 (by decide)
+  norm_num [F_six] at h
+  exact h
+
 /-- info: 'ErdosSwarm.Erdos148.not_isPrimePow_sup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms not_isPrimePow_sup
@@ -54,6 +63,10 @@ example : 9280 ≤ Erdos148.F 7 := by
 /-- info: 'ErdosSwarm.Erdos148.four_mul_F_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms four_mul_F_le
+
+/-- info: 'ErdosSwarm.Erdos148.four_pow_mul_F_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms four_pow_mul_F_le
 
 /-- info: 'ErdosSwarm.Erdos148.four_pow_le_F' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

@@ -17,6 +17,7 @@ to `1`:
 * `four_le_card_splitDivisors`: `m` has two primes `p < q`, so `1, p, q, p²` are four such divisors.
 * `four_mul_F_le`: `4 F k ≤ F (k + 1)` for `k ≥ 2`; `four_pow_le_F`: `4 ^ (k - 3) ≤ F k` for
   `k ≥ 3`. With `F 6 = 2320` this gives `F 7 ≥ 9280`.
+* `four_pow_mul_F_le` iterates the growth bound from any `k ≥ 2`, giving `4 ^ r * F k ≤ F (k + r)`.
 
 This exponential bound is far below Konyagin's doubly exponential lower bound
 (`Erdos148.erdos_148.variants.lower_bound`).
@@ -344,6 +345,15 @@ theorem four_mul_F_le (k : ℕ) (hk : 2 ≤ k) : 4 * Erdos148.F k ≤ Erdos148.F
   rw [Set.Finite.mem_toFinset] at hS
   obtain ⟨hcard, h0, hsum⟩ := hS
   exact four_le_card_splitDivisors (hcard ▸ hk) h0 hsum
+
+/-- Each of the next `r` steps multiplies the lower bound for `F k` by four. -/
+theorem four_pow_mul_F_le (k r : ℕ) (hk : 2 ≤ k) :
+    4 ^ r * _root_.Erdos148.F k ≤ _root_.Erdos148.F (k + r) := by
+  induction r with
+  | zero => simp
+  | succ r ih =>
+    rw [pow_succ', Nat.mul_assoc]
+    exact (Nat.mul_le_mul_left 4 ih).trans (four_mul_F_le (k + r) (by omega))
 
 /-- `4 ^ (k - 3) ≤ F k` for every `k ≥ 3`: an exponential lower bound. -/
 theorem four_pow_le_F (k : ℕ) (hk : 3 ≤ k) : 4 ^ (k - 3) ≤ Erdos148.F k := by
