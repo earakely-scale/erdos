@@ -13,6 +13,11 @@ For the upper bounds we enclose both carry coordinates. In units of `6^j`,
 at width `2j` every pair is bounded coordinatewise by one of `(1,0)`,
 `(5/6,1/3)`, `(7/9,7/18)`. At width `2j+1` the two bounds are `(7/3,0)`
 and `(2,1)`. The five digit transitions preserve these alternating bounds.
+
+The even-width maximum has a unique target. Equality forces the last two
+digits, read low to high, to be 1 then 4 and the shorter target to attain
+its own maximum. Thus the digits are `j` copies of this pair, giving
+`7 * (25^j - 1) / 8` as in `experiments/erdos28/base_five_maximizers/README.md`.
 -/
 
 namespace ErdosSwarm.Erdos28Windows
@@ -36,19 +41,20 @@ private theorem odd_to_even {s : ℕ} (p : ℕ × ℕ) (hp : oddBounds s p) (r :
   obtain ⟨a, b⟩ := p
   interval_cases r <;> simp only [evenBounds, oddBounds, baseFiveStep, and_true] at * <;> omega
 
+private theorem split_high_digit {k n : ℕ} (hn : n < 5 ^ (k + 1)) :
+    ∃ m < 5 ^ k, ∃ r < 5, n = m + 5 ^ k * r := by
+  have hpow : 0 < 5 ^ k := by positivity
+  exact ⟨_, Nat.mod_lt n hpow, _, (Nat.div_lt_iff_lt_mul hpow).2 (by
+    simpa [pow_succ'] using hn), (Nat.mod_add_div n _).symm⟩
+
 private theorem bounds_succ {k : ℕ} {P Q : ℕ × ℕ → Prop}
     (lower : ∀ n < 5 ^ k, P (baseFivePair k n))
     (step : ∀ p, P p → ∀ r < 5, Q (baseFiveStep r p)) :
     ∀ n < 5 ^ (k + 1), Q (baseFivePair (k + 1) n) := by
   intro n hn
-  have hpow : 0 < 5 ^ k := by positivity
-  have hlow := Nat.mod_lt n hpow
-  have hdigit : n / 5 ^ k < 5 := (Nat.div_lt_iff_lt_mul hpow).2 (by
-    simpa [pow_succ'] using hn)
-  have hpair := baseFivePair_succ hlow hdigit
-  rw [Nat.mod_add_div] at hpair
-  rw [hpair]
-  exact step _ (lower _ hlow) _ hdigit
+  obtain ⟨m, hm, r, hr, rfl⟩ := split_high_digit hn
+  rw [baseFivePair_succ hm hr]
+  exact step _ (lower m hm) r hr
 
 private theorem even_bounds (j : ℕ) :
     ∀ n < 5 ^ (2 * j), evenBounds (6 ^ j) (baseFivePair (2 * j) n) := by
@@ -94,17 +100,18 @@ private theorem pair_one : baseFivePair 1 1 = (2, 1) := by
   simpa [baseFivePair_zero, baseFiveStep] using
     (baseFivePair_succ (k := 0) (n := 0) (r := 1) (by decide) (by decide))
 
+private theorem sumRep_eq_fst {k n : ℕ} (hn : n < 5 ^ k) :
+    sumRep (digitFamily 5 {0, 1, 3}) n = (baseFivePair k n).1 :=
+  sumRep_digitFamily_eq_block_of_lt (by decide) (by decide) hn
+
 private theorem greatest_of_pair {k m : ℕ}
     (upper : ∀ n < 5 ^ k, (baseFivePair k n).1 ≤ m)
     (witness : ∃ n < 5 ^ k, (baseFivePair k n).1 = m) :
     IsGreatest (sumRep (digitFamily 5 {0, 1, 3}) '' Set.Iio (5 ^ k)) m := by
-  have count {n : ℕ} (hn : n < 5 ^ k) :
-      sumRep (digitFamily 5 {0, 1, 3}) n = (baseFivePair k n).1 :=
-    sumRep_digitFamily_eq_block_of_lt (by decide) (by decide) hn
   obtain ⟨n, hn, heq⟩ := witness
-  refine ⟨⟨n, hn, (count hn).trans heq⟩, ?_⟩
+  refine ⟨⟨n, hn, (sumRep_eq_fst hn).trans heq⟩, ?_⟩
   rintro _ ⟨x, hx, rfl⟩
-  exact (count hx).le.trans (upper x hx)
+  exact (sumRep_eq_fst hx).le.trans (upper x hx)
 
 /-- The largest ordered representation count below `5^(2j)` is `6^j`. -/
 theorem isGreatest_sumRep_baseFive_even (j : ℕ) :
@@ -142,5 +149,73 @@ theorem isGreatest_sumRep_baseFive_odd (j : ℕ) :
       simpa [pair_one] using (baseFivePair_append_one_four (k := 1) (n := 1) (by decide))
     obtain ⟨m, hm, hp⟩ := extend_witness (by decide) h106 j
     exact ⟨m, hm, congrArg Prod.fst hp⟩
+
+-- Only digit 4 can take an odd-width pair to the next even maximum.
+private theorem odd_step_reaches_max {s r : ℕ} (hs : 0 < s) (p : ℕ × ℕ)
+    (hp : oddBounds s p) (hr : r < 5) (h : (baseFiveStep r p).1 = s * 6) :
+    r = 4 ∧ p = (2 * s, s) := by
+  obtain ⟨a, c⟩ := p
+  interval_cases r <;> simp only [baseFiveStep, oddBounds, Prod.mk.injEq, true_and] at * <;> omega
+
+-- At even width, only digit 1 can produce the required intermediate pair.
+private theorem even_step_reaches_double {s r : ℕ} (hs : 0 < s) (p : ℕ × ℕ)
+    (hp : evenBounds s p) (hr : r < 5) (h : baseFiveStep r p = (2 * s, s)) :
+    r = 1 ∧ p.1 = s := by
+  obtain ⟨a, c⟩ := p
+  interval_cases r <;> simp only [baseFiveStep, evenBounds, Prod.mk.injEq, true_and] at * <;> omega
+
+private theorem target_of_even_max (j : ℕ) {n : ℕ} (hn : n < 5 ^ (2 * j))
+    (hmax : (baseFivePair (2 * j) n).1 = 6 ^ j) : 8 * n + 7 = 7 * 25 ^ j := by
+  induction j generalizing n with
+  | zero =>
+    have : n = 0 := by simpa using hn
+    simp [this]
+  | succ j ih =>
+    rw [show 2 * (j + 1) = (2 * j + 1) + 1 by omega] at hn hmax
+    obtain ⟨u, hu, t, ht, rfl⟩ := split_high_digit hn
+    obtain ⟨m, hm, r, hr, rfl⟩ := split_high_digit hu
+    rw [baseFivePair_succ hu ht, pow_succ] at hmax
+    have hs : 0 < 6 ^ j := by positivity
+    obtain ⟨rfl, hpair⟩ := odd_step_reaches_max hs _ (odd_bounds j _ hu) ht hmax
+    rw [baseFivePair_succ hm hr] at hpair
+    obtain ⟨rfl, hprev⟩ := even_step_reaches_double hs _ (even_bounds j m hm) hr hpair
+    have h := ih hm hprev
+    rw [pow_succ 5, pow_mul, show (5 : ℕ) ^ 2 = 25 by decide, pow_succ 25]
+    omega
+
+/-- At even width the unique maximizing word, read low to high, repeats 1 then 4. -/
+theorem sumRep_baseFive_even_eq_max_iff {j n : ℕ} (hn : n < 5 ^ (2 * j)) :
+    sumRep (digitFamily 5 {0, 1, 3}) n = 6 ^ j ↔ 8 * n + 7 = 7 * 25 ^ j := by
+  have locate {m : ℕ} (hm : m < 5 ^ (2 * j))
+      (hmax : sumRep (digitFamily 5 {0, 1, 3}) m = 6 ^ j) : 8 * m + 7 = 7 * 25 ^ j :=
+    target_of_even_max j hm ((sumRep_eq_fst hm).symm.trans hmax)
+  refine ⟨locate hn, fun heq => ?_⟩
+  obtain ⟨m, hm, hmax⟩ := (isGreatest_sumRep_baseFive_even j).1
+  have := locate hm hmax
+  rwa [show n = m by omega]
+
+/-- The targets attaining the even-width maximum form this singleton, including at width zero. -/
+theorem filter_sumRep_baseFive_even_max (j : ℕ) :
+    ((Finset.range (5 ^ (2 * j))).filter fun n => sumRep (digitFamily 5 {0, 1, 3}) n = 6 ^ j) =
+      {7 * (25 ^ j - 1) / 8} := by
+  obtain ⟨m, hm, hmax⟩ := (isGreatest_sumRep_baseFive_even j).1
+  have htarget := (sumRep_baseFive_even_eq_max_iff (j := j) hm).1 hmax
+  rw [show 7 * (25 ^ j - 1) / 8 = m by omega]
+  ext n
+  simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
+  constructor
+  · rintro ⟨hn, heq⟩
+    have := (sumRep_baseFive_even_eq_max_iff hn).1 heq
+    omega
+  · rintro rfl
+    exact ⟨hm, hmax⟩
+
+/-- The one-digit targets attaining the maximum of two are 1, 3 and 4. -/
+theorem sumRep_baseFive_one_eq_max_iff {n : ℕ} (hn : n < 5) :
+    sumRep (digitFamily 5 {0, 1, 3}) n = 2 ↔ n = 1 ∨ n = 3 ∨ n = 4 := by
+  have hpair : baseFivePair 1 n = baseFiveStep n (1, 0) := by
+    simpa [baseFivePair_zero] using (baseFivePair_succ (k := 0) (n := 0) (by decide) hn)
+  rw [sumRep_eq_fst (k := 1) (by simpa using hn), hpair]
+  interval_cases n <;> decide
 
 end ErdosSwarm.Erdos28Windows
