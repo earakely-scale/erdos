@@ -201,6 +201,7 @@ import ErdosSwarm.Erdos28DigitCarryMixture
 import ErdosSwarm.Erdos28DigitCarries
 import ErdosSwarm.Erdos28DigitCarryMoments
 import ErdosSwarm.Erdos28DigitDensity
+import ErdosSwarm.Erdos28DigitEnergy
 import ErdosSwarm.Erdos28DigitNoCarry
 import ErdosSwarm.Erdos28DigitPolynomialGrowth
 import ErdosSwarm.Erdos28DigitPowerSaving
