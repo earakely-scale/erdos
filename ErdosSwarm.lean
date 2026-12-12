@@ -173,6 +173,7 @@ import ErdosSwarm.Erdos28BaseFiveCountRange
 import ErdosSwarm.Erdos28BaseFiveDivisibility
 import ErdosSwarm.Erdos28BaseFiveEnergy
 import ErdosSwarm.Erdos28BaseFiveMaximum
+import ErdosSwarm.Erdos28BaseFiveOddMaximizers
 import ErdosSwarm.Erdos28BaseFiveRenewal
 import ErdosSwarm.Erdos28BaseFiveRunSum
 import ErdosSwarm.Erdos28BaseFiveSeries
