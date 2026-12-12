@@ -708,6 +708,8 @@ import ErdosSwarm.Erdos530Gap93.UniformProgressions
 import ErdosSwarm.Erdos530Gap93.DeletionWords
 import ErdosSwarm.Erdos530Gap93.WindowSidon
 import ErdosSwarm.Erdos530Gap93.TemplateWindows
+import ErdosSwarm.Erdos530Gap9295.StretchRows
+import ErdosSwarm.Erdos530Gap9295.ContinuousLower
 import ErdosSwarm.Erdos530Gap9295.Data
 import ErdosSwarm.Erdos530Gap9295.LargeEvent
 import ErdosSwarm.Erdos530Gap9295.FirstLeafSize

@@ -19,7 +19,8 @@ rules `FinalRules`, `IncidencePacking`, `GroupWindow`, `sampleCost` and `recordF
 The row constants and the brief properties are in the root-imported `Data.lean`; proved
 briefs are in root-imported modules beside it (`TransferBudget.lean`: E1′;
 `LargeEvent.lean`: T4 from T1; `Rows.lean`: C0, G2′, W0′; `Width.lean`: W;
-`FirstLeafSize.lean`: C1; `OuterCover.lean`: K1, C2; `Probability.lean`: T1, T2–T3, H1).
+`FirstLeafSize.lean`: C1; `OuterCover.lean`: K1, C2; `Probability.lean`: T1, T2–T3, H1;
+`StretchRows.lean`: G3′; `ContinuousLower.lean`: G4′–G5′).
 The library root does not import this module. The open declarations below are the
 briefs; the assembly at the end (`visible_gap_9295`, `limsup_le`, `limsup_lt`) and the
 G1c′ coverage step `base_rows_of_edges` are proved here from them.
@@ -45,11 +46,9 @@ and the capped centers, with Gap93's decoder, lookup rows and record format
 (`BoundaryReplay.checkEnds` with the new `limit`). -/
 theorem edge_rows : EdgeRows := sorry
 
-/-- G3′. Gap93's `stretch_rows` with the new gain and the even lengths. -/
-theorem stretch_rows (h : BaseRows) : AllRows := sorry
+-- G3′ `stretch_rows` is proved in `Erdos530Gap9295/StretchRows.lean`.
 
-/-- G4′–G5′. Gap93's `continuous_lower_of_rows`, whose proof passes `8 ∣ n` through. -/
-theorem continuous_lower (h : AllRows) : ContinuousLower := sorry
+-- G4′–G5′ `continuous_lower` is proved in `Erdos530Gap9295/ContinuousLower.lean`.
 
 -- E1′ `transfer_budget` is proved in `Erdos530Gap9295/TransferBudget.lean`.
 
