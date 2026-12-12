@@ -54,6 +54,7 @@ import ErdosSwarm.Erdos1008Main
 import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1026Weighted
+import ErdosSwarm.Erdos1028Lower
 import ErdosSwarm.Erdos1022
 import ErdosSwarm.Erdos1022Lovasz
 import ErdosSwarm.Erdos1114Rolle
@@ -595,6 +596,10 @@ theorem erdos_1026 : type_of% @_root_.Erdos1026.erdos_1026 :=
 /-- Erdős #1026, Hanani's lower bound `c ≥ 1/√2`, a special case of `c = 1` being admissible. -/
 theorem erdos_1026_variants_lower_bound : type_of% @_root_.Erdos1026.erdos_1026.variants.lower_bound :=
   ErdosSwarm.Erdos1026Weighted.lower_bound
+
+/-- Erdős #1028, `variants.lower_bound`: `n / 4 ≤ H n` for all large `n` (Erdős's vertex argument;
+`n ≥ 6` suffices). -/
+theorem erdos_1028_variants_lower_bound : type_of% @_root_.Erdos1028.erdos_1028.variants.lower_bound := ErdosSwarm.Erdos1028.lower_bound
 
 /-- Erdős #1022: `c_t < 2` for every `t`. A 2-degenerate family with edges of size `≥ t + 1`
 (base `Fin (2t+1)`, a gadget of `t + 1` new vertices for each `(t+1)`-subset `T`, edges

@@ -111,6 +111,7 @@ import ErdosSwarm.Erdos1008Main
 import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1026Weighted
+import ErdosSwarm.Erdos1028Lower
 import ErdosSwarm.Erdos1022
 import ErdosSwarm.Erdos1022Lovasz
 import ErdosSwarm.Erdos1114Rolle
