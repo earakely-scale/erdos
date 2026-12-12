@@ -12,8 +12,8 @@ that is `0.3087… ≤ τ ≤ 0.3591…`.
   per-digit bound on the block log mean.
 * Lower bound: write `V = A + B` for the total of `baseFivePair k n = (A, B)`. Over the five high
   digits the new totals multiply to `12 V⁵ + 22 A B V³ + 8 A² B² V ≥ 12 V⁵`, so the mean of `log V`
-  grows by at least `log 12 / 5` per digit. Let `baseFiveRun k n` be the length of the top run of
-  digits of `n` below `3`. The digits `3` and `4` clear `B`, and on the digits `0, 1, 2` the count
+  grows by at least `log 12 / 5` per digit. For `n < 5 ^ k`, `baseFiveRun k n` counts the top run of
+  digits below `3` in the `k`-digit block. The digits `3` and `4` clear `B`, and on the digits `0, 1, 2` the count
   `A` never drops while `V` at most triples. So `V ≤ 3 ^ run · A`, and the runs have mean at most
   `3 / 2`. Hence the block log mean of the ordinary count is at least `k log 12 / 5 - (3 / 2) log 3`.
 -/
@@ -48,7 +48,9 @@ theorem digitLogExponent_baseFive_le :
 /-- The total `A + B` of the base-five carry pair. -/
 noncomputable def baseFiveTotal (k n : ℕ) : ℕ := (baseFivePair k n).1 + (baseFivePair k n).2
 
-/-- The length of the top run of base-five digits below `3` among the `k` low digits of `n`. -/
+/-- For `n < 5 ^ k`, the length of the initial run of digits below `3` in the `k`-digit base-five
+expansion of `n`, read from the most significant digit and including leading zeros.
+For `n ≥ 5 ^ k` the value is zero, for example `baseFiveRun 1 5 = 0`. -/
 def baseFiveRun : ℕ → ℕ → ℕ
   | 0, _ => 0
   | k + 1, n => if 3 ≤ n / 5 ^ k then 0 else baseFiveRun k (n % 5 ^ k) + 1
@@ -61,6 +63,15 @@ theorem baseFiveRun_succ {k n t : ℕ} (hn : n < 5 ^ k) :
   have hmod : (n + 5 ^ k * t) % 5 ^ k = n := by
     rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hn]
   simp only [baseFiveRun, hdiv, hmod]
+
+theorem baseFiveRun_le (k n : ℕ) : baseFiveRun k n ≤ k := by
+  induction k generalizing n with
+  | zero => exact le_rfl
+  | succ k ih =>
+    rw [baseFiveRun]
+    split
+    · exact Nat.zero_le _
+    · exact Nat.succ_le_succ (ih _)
 
 theorem one_le_baseFivePair_fst {k n : ℕ} (hn : n < 5 ^ k) : 1 ≤ (baseFivePair k n).1 :=
   one_le_sumRep_digitBlock (by norm_num) baseFive_cover hn

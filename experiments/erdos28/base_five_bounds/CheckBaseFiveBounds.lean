@@ -51,6 +51,10 @@ example (k n : ℕ) : baseFiveTotal k n =
     sumRep (digitBlock 5 {0, 1, 3} k : Set ℕ) n +
       sumRep (digitBlock 5 {0, 1, 3} k : Set ℕ) (5 ^ k + n) := rfl
 
+example (k n : ℕ) : baseFiveRun k n ≤ k := baseFiveRun_le k n
+
+example : baseFiveRun 1 5 = 0 ∧ baseFiveRun 2 5 = 2 := by decide
+
 -- Run lengths: `59 = (2 1 4)₅` has top run `2`, `19 = (0 3 4)₅` has run `1`, `24 = (0 4 4)₅` has run `1`,
 -- `12 = (0 2 2)₅` has run `3`, and the run sums for `k ≤ 3` (`0, 3, 24, 147`) meet `2 ∑ ≤ 3 · 5 ^ k`.
 example : baseFiveRun 3 59 = 2 ∧ baseFiveRun 3 19 = 1 ∧ baseFiveRun 3 24 = 1 ∧ baseFiveRun 3 12 = 3 := by
