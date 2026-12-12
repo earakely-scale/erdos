@@ -56,6 +56,7 @@ import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
+import ErdosSwarm.Erdos1028Upper
 import ErdosSwarm.Erdos1022
 import ErdosSwarm.Erdos1022Lovasz
 import ErdosSwarm.Erdos1114Rolle
@@ -609,6 +610,10 @@ theorem erdos_1026_variants_lower_bound : type_of% @_root_.Erdos1026.erdos_1026.
 /-- Erdős #1028, `variants.lower_bound`: `n / 4 ≤ H n` for all large `n` (Erdős's vertex argument;
 `n ≥ 6` suffices). -/
 theorem erdos_1028_variants_lower_bound : type_of% @_root_.Erdos1028.erdos_1028.variants.lower_bound := ErdosSwarm.Erdos1028.lower_bound
+
+/-- Erdős #1028, `variants.upper_bound`: `H n ≪ n^{3/2}` (Erdős's counting argument; `H n ≤ 5 n^{3/2}`
+for every `n ≥ 1`). -/
+theorem erdos_1028_variants_upper_bound : type_of% @_root_.Erdos1028.erdos_1028.variants.upper_bound := ErdosSwarm.Erdos1028.upper_bound
 
 /-- Erdős #1022: `c_t < 2` for every `t`. A 2-degenerate family with edges of size `≥ t + 1`
 (base `Fin (2t+1)`, a gadget of `t + 1` new vertices for each `(t+1)`-subset `T`, edges
