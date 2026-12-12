@@ -18,7 +18,7 @@ kernel `K`/`W`, the transfer table `pay`, `localRow`, `rowCost`, `Shoulder`, the
 rules `FinalRules`, `IncidencePacking`, `GroupWindow`, `sampleCost` and `recordFrac`.
 The row constants and the brief properties are in the root-imported `Data.lean`; proved
 briefs are in root-imported modules beside it (`TransferBudget.lean`: E1′;
-`LargeEvent.lean`: T4 from T1).
+`LargeEvent.lean`: T4 from T1; `Rows.lean`: C0, G2′, W0′; `Width.lean`: W).
 The library root does not import this module. The open declarations below are the
 briefs; the assembly at the end (`visible_gap_9295`, `limsup_le`, `limsup_lt`) and the
 G1c′ coverage step `base_rows_of_edges` are proved here from them.
@@ -52,10 +52,16 @@ theorem continuous_lower (h : AllRows) : ContinuousLower := sorry
 
 -- E1′ `transfer_budget` is proved in `Erdos530Gap9295/TransferBudget.lean`.
 
+/- ## Briefs (proved) -/
+
 /-- W. Lemma 7 at the four-fifths split: for `b'' ≥ 4/5` the counting test with
-`ξ = 1/1024`, for `b'' < 4/5` the nearest even radius `R ≥ 5/4`. -/
+`ξ = 1/1024`, for `b'' < 4/5` the nearest even radius `R ≥ 5/4`. This is `width_of_bounds`
+(`Erdos530Gap9295/Width.lean`) with G2′ `group_exclusion` and W0′ `width_row` (`Rows.lean`). -/
 theorem finite_width (hr : FinalRules) (hp : IncidencePacking) (hg : GroupWindow)
-    (ht : TransferBudget) (hc : ContinuousLower) : FiniteWidth := sorry
+    (ht : TransferBudget) (hc : ContinuousLower) : FiniteWidth :=
+  width_of_bounds hr hp hg group_exclusion ht hc width_row
+
+/- ## Briefs (open) -/
 
 /-- C1 at `m₀ = 2^240`, `L₁ = 17·2^64`, with `ξ = 1/1024` in the first error. -/
 theorem first_leaf_size (hp : IncidencePacking) (hg : GroupWindow) : FirstLeafSize := sorry
