@@ -1,0 +1,32 @@
+witnesses (exact ceilings re-checked): r, B, M, H, X = M/sqrt(H) for u <= 1/sqrt(H)
+  r=    1 D=24: B=0.29815 M=0.828525 H=0.95520  X=0.84773175 for u <= 1.02318; G-ceiling 1-X=0.15227 (matched B/(2r)=0.14908)
+  r=13/12 D=24: B=0.30141 M=0.912825 H=1.13070  X=0.85844620 for u <= 0.94043; G-ceiling 1-X=0.14155 (matched B/(2r)=0.13911)
+  r=  7/6 D=24: B=0.30416 M=0.995957 H=1.31764  X=0.86764464 for u <= 0.87117; G-ceiling 1-X=0.13236 (matched B/(2r)=0.13035)
+  r=  5/4 D=48: B=0.30572 M=1.079521 H=1.51845  X=0.87605319 for u <= 0.81152; G-ceiling 1-X=0.12395 (matched B/(2r)=0.12229)
+  r=  4/3 D=24: B=0.30897 M=1.160424 H=1.72865  X=0.88259946 for u <= 0.76058; G-ceiling 1-X=0.11740 (matched B/(2r)=0.11586)
+  r=17/12 D=24: B=0.31111 M=1.243139 H=1.95602  X=0.88885890 for u <= 0.71501; G-ceiling 1-X=0.11114 (matched B/(2r)=0.10980)
+  r=  3/2 D=24: B=0.31306 M=1.326247 H=2.19833  X=0.89449488 for u <= 0.67446; G-ceiling 1-X=0.10551 (matched B/(2r)=0.10435)
+  r=  5/3 D=24: B=0.31636 M=1.492966 H=2.72604  X=0.90423984 for u <= 0.60567; G-ceiling 1-X=0.09576 (matched B/(2r)=0.09491)
+  r= 11/6 D=24: B=0.31907 M=1.659517 H=3.30875  X=0.91232586 for u <= 0.54975; G-ceiling 1-X=0.08767 (matched B/(2r)=0.08702)
+  r=    2 D=24: B=0.32137 M=1.825915 H=3.94640  X=0.91913649 for u <= 0.50338; G-ceiling 1-X=0.08086 (matched B/(2r)=0.08034)
+  r= 13/6 D=24: B=0.32335 M=1.992379 H=4.63979  X=0.92495971 for u <= 0.46425; G-ceiling 1-X=0.07504 (matched B/(2r)=0.07462)
+  r=  7/3 D=24: B=0.32506 M=2.158889 H=5.38884  X=0.92999903 for u <= 0.43078; G-ceiling 1-X=0.07000 (matched B/(2r)=0.06966)
+  r=  5/2 D=24: B=0.32654 M=2.325667 H=6.19469  X=0.93441095 for u <= 0.40178; G-ceiling 1-X=0.06559 (matched B/(2r)=0.06531)
+  r=  8/3 D=24: B=0.32787 M=2.491813 H=7.05288  X=0.93827956 for u <= 0.37654; G-ceiling 1-X=0.06172 (matched B/(2r)=0.06148)
+  r=    3 D=24: B=0.33027 M=2.825384 H=8.94312  X=0.94478524 for u <= 0.33439; G-ceiling 1-X=0.05521 (matched B/(2r)=0.05504)
+  r= 10/3 D=24: B=0.33212 M=3.158485 H=11.05252  X=0.95005362 for u <= 0.30079; G-ceiling 1-X=0.04995 (matched B/(2r)=0.04982)
+  r=    4 D=24: B=0.33495 M=3.825026 H=15.94001  X=0.95805430 for u <= 0.25047; G-ceiling 1-X=0.04195 (matched B/(2r)=0.04187)
+  r=    5 D=24: B=0.33783 M=4.825049 H=24.93964  X=0.96617688 for u <= 0.20024; G-ceiling 1-X=0.03382 (matched B/(2r)=0.03378)
+
+all-R ceiling on the route's boundary, G(t) <= 1 - X(t), against the slope rows:
+  t=    1: 1-X=0.15227 (w r=1); slope4 needs 0.21581: EXCLUDED; slope5 needs 0.18081: EXCLUDED; slope6 needs 0.15748: EXCLUDED
+  t= 9/10: 1-X=0.14155 (w r=13/12); slope4 needs 0.19081: EXCLUDED; slope5 needs 0.16081: EXCLUDED; slope6 needs 0.14081: not excluded
+  t=  4/5: 1-X=0.12395 (w r=5/4); slope4 needs 0.16581: EXCLUDED; slope5 needs 0.14081: EXCLUDED; slope6 needs 0.12415: EXCLUDED
+  t=  2/3: 1-X=0.10551 (w r=3/2); slope4 needs 0.13248: EXCLUDED; slope5 needs 0.11415: EXCLUDED; slope6 needs 0.10193: not excluded
+  t=  1/2: 1-X=0.08086 (w r=2); slope4 needs 0.09081: EXCLUDED; slope5 needs 0.08081: not excluded; slope6 needs 0.07415: not excluded
+  t=  2/5: 1-X=0.06559 (w r=5/2); slope4 needs 0.06581: EXCLUDED; slope5 needs 0.06081: not excluded; slope6 needs 0.05748: not excluded
+  t= 7/20: 1-X=0.06172 (w r=8/3); slope4 needs 0.05331: not excluded; slope5 needs 0.05081: not excluded; slope6 needs 0.04915: not excluded
+  t= 3/10: 1-X=0.04995 (w r=10/3); slope4 needs 0.04081: not excluded; slope5 needs 0.04081: not excluded; slope6 needs 0.04081: not excluded
+EXACT: slope 4 from t=0.3 is out of reach of the per-centre route for every t in [218453/500000, 1] = [0.436906, 1], every R > 0 and every u <= t (6 intervals)
+EXACT: slope 5 from t=0.3 is out of reach of the per-centre route for every t in [19483/31250, 1] = [0.623456, 1], every R > 0 and every u <= t (5 intervals)
+EXACT: slope 6 from t=0.3 is out of reach of the per-centre route for every t in [38749/40000, 1] = [0.968725, 1], every R > 0 and every u <= t (1 intervals)

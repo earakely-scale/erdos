@@ -1,0 +1,5 @@
+18 witnesses, r = 1, 13/12, 7/6, 5/4, 4/3, 17/12, 3/2, 5/3, 11/6, 2, 13/6, 7/3, 5/2, 8/3, 3, 10/3, 4, 5
+matched radius R = 1/b, B interpolated (ceiling_limit.py): old counting cap: c >= 0.921629 at delta 0.1506
+  same with the upper-cap inequality: c >= 0.919345 at delta 0.1549, kappa 0.84515
+every R and u <= t, G(t) = 1 - X(t): old counting cap x <= 0.8427: c >= 0.920903 at delta 0.1520
+  same with the upper-cap inequality: c >= 0.918997 at delta 0.1555, kappa 0.84453

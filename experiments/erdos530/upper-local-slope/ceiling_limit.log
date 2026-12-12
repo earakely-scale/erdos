@@ -1,0 +1,8 @@
+current region (slope 7.35033, counting on [4/5,1]): c = sqrt(1-1/s) = 0.929490
+ideal per-centre kernel route (ceilings B(R)): cap x <= 0.8427; c >= 0.921629 at delta 0.1506
+  R=1.0000 (b=1.000): beta <= 0.29815, local slope >= 6.7080
+  R=1.2500 (b=0.800): beta <= 0.30572, local slope >= 6.5419
+  R=1.5000 (b=0.667): beta <= 0.31306, local slope >= 6.3886
+  R=2.0000 (b=0.500): beta <= 0.32137, local slope >= 6.2234
+  R=2.5000 (b=0.400): beta <= 0.32654, local slope >= 6.1248
+  R=3.3333 (b=0.300): beta <= 0.33212, local slope >= 6.0219

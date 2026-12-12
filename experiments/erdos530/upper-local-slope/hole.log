@@ -1,0 +1,9 @@
+R=1.25 D=80  pure: best h=0.200  max_w Phi=0.4571 (argmax w=0.443)
+   mixed: value 0.4571  support {0.2: 1.0}
+   implied slope >= 4.375
+R=2.0 D=80  pure: best h=0.225  max_w Phi=0.4749 (argmax w=0.487)
+   mixed: value 0.4749  support {0.225: 1.0}
+   implied slope >= 4.211
+R=3.3333333333333335 D=60  pure: best h=0.233  max_w Phi=0.4856 (argmax w=0.508)
+   mixed: value 0.4856  support {0.233: 1.0}
+   implied slope >= 4.119

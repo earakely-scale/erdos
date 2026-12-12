@@ -1,0 +1,14 @@
+R=1 D=24 N=24: C=-0.657050, sup_w Phi ~ 0.298148 at w=0.00000
+  EXACT: Phi(U_w) <= 5963/20000 = 0.29815 for every w > 0  =>  beta(R) <= 0.29815, slope >= 2/B = 6.7080
+R=5/4 D=24 N=30: C=-0.906463, sup_w Phi ~ 0.306645 at w=0.00000
+  EXACT: Phi(U_w) <= 6133/20000 = 0.30665 for every w > 0  =>  beta(R) <= 0.30665, slope >= 2/B = 6.5221
+R=5/4 D=48 N=60: C=-0.909041, sup_w Phi ~ 0.305714 at w=0.00000
+  EXACT: Phi(U_w) <= 7643/25000 = 0.30572 for every w > 0  =>  beta(R) <= 0.30572, slope >= 2/B = 6.5419
+R=3/2 D=24 N=36: C=-1.152493, sup_w Phi ~ 0.313055 at w=0.00000
+  EXACT: Phi(U_w) <= 15653/50000 = 0.31306 for every w > 0  =>  beta(R) <= 0.31306, slope >= 2/B = 6.3886
+R=2 D=24 N=48: C=-1.651830, sup_w Phi ~ 0.321367 at w=0.00000
+  EXACT: Phi(U_w) <= 32137/100000 = 0.32137 for every w > 0  =>  beta(R) <= 0.32137, slope >= 2/B = 6.2234
+R=5/2 D=24 N=60: C=-2.151335, sup_w Phi ~ 0.326537 at w=0.00000
+  EXACT: Phi(U_w) <= 16327/50000 = 0.32654 for every w > 0  =>  beta(R) <= 0.32654, slope >= 2/B = 6.1248
+R=10/3 D=24 N=80: C=-2.983636, sup_w Phi ~ 0.332120 at w=0.26853
+  EXACT: Phi(U_w) <= 8303/25000 = 0.33212 for every w > 0  =>  beta(R) <= 0.33212, slope >= 2/B = 6.0219

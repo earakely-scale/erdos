@@ -1,0 +1,7 @@
+adv_R1.0_D24.npz: Phi(W_shipped) = 0.28809  (must be >= 0.2721 where the shipped dual certifies)
+adv_R1.25_D24.npz: Phi(W_shipped) = 0.29931  (must be >= 0.2721 where the shipped dual certifies)
+adv_R1.25_D48.npz: Phi(W_shipped) = 0.29823  (must be >= 0.2721 where the shipped dual certifies)
+adv_R1.5_D24.npz: Phi(W_shipped) = 0.30639  (must be >= 0.2721 where the shipped dual certifies)
+adv_R2.0_D24.npz: Phi(W_shipped) = 0.31575  (must be >= 0.2721 where the shipped dual certifies)
+adv_R2.5_D24.npz: Phi(W_shipped) = 0.32157  (must be >= 0.2721 where the shipped dual certifies)
+adv_R3.3333333333333335_D24.npz: Phi(W_shipped) = 0.32763  (must be >= 0.2721 where the shipped dual certifies)

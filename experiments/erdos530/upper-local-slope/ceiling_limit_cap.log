@@ -1,0 +1,6 @@
+(1) alone: cap x <= 0.798844 for t >= 1; ray-form A3 floor sqrt = 0.893781
+proven region (TS at s = 7.35033) + (1): c = 0.927622 at delta 0.3133, kappa 0.76870  (upper-cap (2): 0.927649 at delta 0.3133)
+ideal per-centre route (ceilings B(R)) + (1): c = 0.919345 at delta 0.1549, kappa 0.84515
+  hypothetical global slope 6.0 + (1): c = 0.912876 at delta 0.1667
+  hypothetical global slope 5.0 + (1): c = 0.894427 at delta 0.2000
+  hypothetical global slope 4.0 + (1): c = 0.866025 at delta 0.2500
