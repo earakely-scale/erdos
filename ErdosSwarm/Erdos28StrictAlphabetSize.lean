@@ -99,7 +99,7 @@ private theorem exists_log_digitBlockResidueCount_succ (hq : 0 < q) (hD : D ⊆ 
   rfl
 
 /-- An upper bound on the mean log mixture is an upper bound per digit at every block length. -/
-private theorem digitBlockLogMean_le_of_mixture (hq : 0 < q) (hD : D ⊆ range q)
+theorem digitBlockLogMean_le_of_mixture (hq : 0 < q) (hD : D ⊆ range q)
     (hcover : ∀ r < q, ∃ a ∈ D, ∃ b ∈ D, a + b = r) {H : ℝ}
     (hmean : ∀ θ ∈ Set.Icc (0 : ℝ) 1, (∑ r ∈ range q, Real.log (digitResidueMixture q D θ r)) /
       q ≤ H) (k : ℕ) : digitBlockLogMean q D k ≤ (k : ℝ) * H := by

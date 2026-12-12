@@ -172,7 +172,7 @@ theorem digitResidueMixture_nonconstant {q : ℕ} {D : Finset ℕ} (hq : 1 < q)
   simpa only [f, ZMod.val_natCast_of_lt (mem_range.mp hr), ite_eq_left_iff, zero_ne_one,
     imp_false, not_not] using hmem
 
-private theorem sum_digitResidueMixture {q : ℕ} (hq : 0 < q) (D : Finset ℕ) (θ : ℝ) :
+theorem sum_digitResidueMixture {q : ℕ} (hq : 0 < q) (D : Finset ℕ) (θ : ℝ) :
     ∑ r ∈ range q, digitResidueMixture q D θ r = (D.card : ℝ) ^ 2 := by
   let : NeZero q := ⟨hq.ne'⟩
   let P (r : ℕ) : ℝ := (digitResiduePairs q D r).card
@@ -191,7 +191,7 @@ private theorem sum_digitResidueMixture {q : ℕ} (hq : 0 < q) (D : Finset ℕ) 
   rw [sum_add_distrib, ← mul_sum, ← mul_sum, hshift, hs]
   ring
 
-private theorem digitResidueMixture_pos {q : ℕ} (hq : 0 < q) {D : Finset ℕ}
+theorem digitResidueMixture_pos {q : ℕ} (hq : 0 < q) {D : Finset ℕ}
     (hcover : ∀ r < q, ∃ a ∈ D, ∃ b ∈ D, a + b = r)
     {θ : ℝ} (hθ : θ ∈ Set.Icc 0 1) {r : ℕ} (hr : r < q) :
     0 < digitResidueMixture q D θ r := by
