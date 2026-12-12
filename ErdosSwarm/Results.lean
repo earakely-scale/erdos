@@ -214,6 +214,7 @@ import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos619
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
+import ErdosSwarm.Erdos652Elekes
 import ErdosSwarm.Erdos961SylvesterSchur
 import ErdosSwarm.Erdos699SylvesterSchur
 import ErdosSwarm.Erdos942Limsup
@@ -1744,6 +1745,11 @@ theorem erdos_649_variants_finite : type_of% @_root_.Erdos649.erdos_649.variants
 of the unit circle form `n` points, one of which determines a single distance to the others. -/
 theorem erdos_652_variants_first : type_of% @_root_.Erdos652.erdos_652.variants.first :=
   ErdosSwarm.Erdos652.first
+
+/-- Erdős #652, `variants.elekes` (Elekes): for every `k` the constant `2k + 2` is admissible. The
+`k` centres `(i, 0)` see the grid points `(x, √(s² + z − x²))`, `x, z < s = ⌊√n⌋ + 1`, at squared
+distances `s² + z − 2ix + i²`, an integer interval of length at most `(2k + 1)s`. -/
+theorem erdos_652_variants_elekes : type_of% @_root_.Erdos652.erdos_652.variants.elekes := ErdosSwarm.Erdos652.elekes
 
 /-- Erdős #629, `n(2) = 6` (Erdős–Rubin–Taylor): `K₃,₃` with lists `{1,2}, {1,3}, {2,3}` on each
 side is not `2`-choosable, and a bipartite graph on at most five vertices is: colour its class of
