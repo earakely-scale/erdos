@@ -13,6 +13,7 @@ import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos311Basic
 import ErdosSwarm.Erdos316Divisors
 import ErdosSwarm.Erdos316Generalized
+import ErdosSwarm.Erdos316Multiples
 import ErdosSwarm.Erdos316Sandor
 import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
