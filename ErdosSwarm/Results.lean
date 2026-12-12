@@ -263,6 +263,7 @@ import ErdosSwarm.Erdos983
 import ErdosSwarm.Erdos947
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
+import ErdosSwarm.Erdos185Moser
 import ErdosSwarm.Erdos331
 import ErdosSwarm.Erdos403
 import ErdosSwarm.Erdos477DegTwo
@@ -396,6 +397,12 @@ theorem erdos_882_variants_lower_bound_explicit : type_of% @_root_.Erdos882.erdo
 and `logb 3 n ≤ logb 2 n` for `n ≥ 1`. -/
 theorem erdos_882_variants_greedy : type_of% @_root_.Erdos882.erdos_882.variants.greedy :=
   @ErdosSwarm.Erdos882.greedy
+
+/-- Erdős #185, `variants.moser` (Moser): `3ⁿ/√n = O(f₃(n))`. The points of `{0,1,2}ⁿ` with
+exactly `m` coordinates `≠ 1` lie on a sphere about `(1,…,1)`, so no three are collinear; by
+Chebyshev for `∑ᵢ g(xᵢ)` with `g = (1,-2,1)` half of `{0,1,2}ⁿ` lies in `≤ 4⌊√n⌋ + 3` such
+level sets, so `3ⁿ ≤ 2(4⌊√n⌋ + 3)·f₃(n)`. -/
+theorem erdos_185_variants_moser : type_of% @_root_.Erdos185.erdos_185.variants.moser := ErdosSwarm.Erdos185.erdos_185_variants_moser
 
 /-- Erdős #878 (Barreto): `max_{n ≤ x} f(n) = max_{n ≤ x} F(n)` fails at `x = 210`. The set
 `{2^7, 3^4, 5^2·7}` gives `F 210 ≥ 384`, while `f m ≤ 383` for all `m ≤ 210` (kernel check). -/

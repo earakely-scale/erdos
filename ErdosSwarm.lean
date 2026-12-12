@@ -370,6 +370,7 @@ import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos252Prefix
 import ErdosSwarm.Erdos231
 import ErdosSwarm.Erdos198
+import ErdosSwarm.Erdos185Moser
 import ErdosSwarm.Erdos232Third
 import ErdosSwarm.Erdos252LowTails
 import ErdosSwarm.Erdos232Basic
