@@ -216,6 +216,7 @@ import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos367KLeTwo
+import ErdosSwarm.Erdos367KThree
 import ErdosSwarm.Erdos283Graham
 import ErdosSwarm.Erdos477
 import ErdosSwarm.Erdos368Stormer
@@ -1662,6 +1663,16 @@ theorem erdos_629_variants_property_b : type_of% @_root_.Erdos629.erdos_629.vari
 since `B₂(m) ∣ m` gives the bound `(n + 2)^2 ≤ 9 n²`. -/
 theorem erdos_367_variants_k_le_two : type_of% @_root_.Erdos367.erdos_367.variants.k_le_two :=
   ErdosSwarm.Erdos367.k_le_two
+
+/-- Erdős #367, `variants.k_ge_three_lower` (van Doorn): `∏_{n ≤ m < n+3} B₂(m) ≥ (1/24) n² log n`
+infinitely often. With `x + y√2 = (1 + √2)(3 + 2√2)^(2^j)` we get `x² + 1 = 2y²` and
+`2^(j+2) ∣ x² − 1`, so `n = x² − 1` has `B₂(n) B₂(n+1) B₂(n+2) ≥ 2^(j+2) x² y² ≥ 2^(j+1) n²`,
+while `log n ≤ 48 · 2^j`. -/
+theorem erdos_367_variants_k_ge_three_lower : type_of% @_root_.Erdos367.erdos_367.variants.k_ge_three_lower := ErdosSwarm.Erdos367.k_ge_three_lower
+
+/-- Erdős #367, `parts.ii` (van Doorn): `∏_{n ≤ m < n+k} B₂(m) ≪ n²` fails for `k = 3`, by the
+same family (the ratio to `n²` is at least `2^(j+1)`). -/
+theorem erdos_367_parts_ii : type_of% @_root_.Erdos367.erdos_367.parts.ii := ErdosSwarm.Erdos367.parts_ii
 
 /-- Erdős #368, `variants.tendsto` (Pólya): the largest prime factor of `n(n+1)` tends to
 infinity. Write `4n(n+1) = D·y²` with every prime of `y` dividing a cube-free `D`. If every
