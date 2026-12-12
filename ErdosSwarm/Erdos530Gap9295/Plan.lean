@@ -69,20 +69,8 @@ theorem first_leaf_size (hp : IncidencePacking) (hg : GroupWindow) : FirstLeafSi
 /-- C2 from K1 (`sample_cover` at `m₀ = 2^240`) and C1. -/
 theorem outer_cover (h : FirstLeafSize) : OuterCover := sorry
 
-/-- T2–T3 with the new tilt, from Gap78's `IndepTail`. -/
-theorem leaf_tail (h : Erdos530Gap78.IndepTail) : LeafTail := sorry
-
-/-- T1. -/
-theorem count_rate {M : ℕ} (hm : LargeHost M) :
-    sampleCost M + firstFrac * m M * (1 + Real.log (firstLevel / 18)) + finalCost M +
-      Real.log ((M : ℝ) + 1) < rate * m M := sorry
-
-
-/-- H1, Gap93's `exact_size_mass` with the new `q`. -/
-theorem exact_size_mass (N : ℕ) :
-    1 / ((host9295 N : ℝ) + 1) ≤
-      (deletionLaw (host (host9295 N)) delta).real
-        {ω | (survivors (host9295 N) ω).card = N} := sorry
+-- T2–T3 `leaf_tail`, T1 `count_rate` and H1 `exact_size_mass` are proved in
+-- `Erdos530Gap9295/Probability.lean`.
 
 /-- H2. Floor and coefficient inequalities for the exact-size host. -/
 theorem host_bounds (N : ℕ) (hN : 2 ^ 480 ≤ N) :
