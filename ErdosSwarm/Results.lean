@@ -276,6 +276,7 @@ import ErdosSwarm.Erdos18PracticalH
 import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
+import ErdosSwarm.Erdos1129ThreeNodes
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
@@ -2050,6 +2051,12 @@ theorem erdos_1136_variants_mueller : type_of% @_root_.Erdos1136.erdos_1136.vari
 so a set avoiding powers of two has lower density at most `1/2`. -/
 theorem erdos_1136_upper : type_of% @_root_.Erdos1136.erdos_1136.variants.upper_bound :=
   @ErdosSwarm.Erdos1136.upper_bound
+
+/-- Erdős #1129, `variants.three_nodes` (Bernstein): `-1, 0, 1` is the only canonical minimiser of
+the Lebesgue constant for three nodes, with `Λ = 5/4`. At the midpoint of the larger gap
+`L ≥ 1 - 2ℓ ≥ 5/4`, with equality only for equal gaps. -/
+theorem erdos_1129_variants_three_nodes : type_of% @_root_.Erdos1129.erdos_1129.variants.three_nodes :=
+  ErdosSwarm.Erdos1129.three_nodes
 
 /-- Erdős #1148, `variants.weaker`: every `n` is `x² + y² - z²` with `x², y², z² ≤ n + 2√n`. With
 `a = ⌊√n⌋` and `n = a² + r`, take `(a, 0, 0)`, `(a, t+1, t)` for `r = 2t+1`, or
