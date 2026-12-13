@@ -1,11 +1,12 @@
 import FormalConjectures.ErdosProblems.«141»
+import ErdosSwarm.Erdos141Gaps
 
 /-!
 # Five consecutive primes in arithmetic progression
 
 The five primes `9843019 + 30 * j` for `j < 5` give the length-five case of
-Erdős Problem 141. Each gap contains 29 composite numbers, so the prime count
-increases by one from each term to the next.
+Erdős Problem 141. Each gap contains 29 composite numbers, so the shared lemma
+`ErdosSwarm.Erdos141Gaps.nth_prime_of_gaps` certifies that the terms are consecutive primes.
 -/
 
 namespace ErdosSwarm.Erdos141Five
@@ -18,30 +19,6 @@ private theorem term_prime (j : ℕ) (hj : j < 5) : (9843019 + 30 * j).Prime := 
 private theorem gap_composite (j k : ℕ) (hj : j < 4) (hk : k < 29) :
     ¬ (9843019 + 30 * j + 1 + k).Prime := by
   interval_cases j <;> interval_cases k <;> norm_num
-
-private theorem count_after_gap (p m : ℕ) (hp : p.Prime)
-    (hgap : ∀ k < m, ¬ (p + 1 + k).Prime) :
-    Nat.count Nat.Prime (p + 1 + m) = Nat.count Nat.Prime p + 1 := by
-  rw [Nat.count_add Nat.Prime (p + 1) m, Nat.count_iff_forall_not.mpr hgap, Nat.add_zero]
-  exact Nat.count_succ_eq_succ_count hp
-
-private theorem nth_term (p : ℕ) (hp : ∀ j < 5, (p + 30 * j).Prime)
-    (hgap : ∀ j k : ℕ, j < 4 → k < 29 → ¬ (p + 30 * j + 1 + k).Prime)
-    (j : ℕ) (hj : j < 5) :
-    Nat.nth Nat.Prime (Nat.count Nat.Prime p + j) = p + 30 * j := by
-  suffices Nat.count Nat.Prime (p + 30 * j) = Nat.count Nat.Prime p + j by
-    rw [← this, Nat.nth_count (hp j hj)]
-  induction j with
-  | zero => simp only [Nat.mul_zero, Nat.add_zero]
-  | succ j ih =>
-    have h : j < 4 := by omega
-    calc
-      _ = Nat.count Nat.Prime (p + 30 * j + 1 + 29) := by
-        apply congrArg (Nat.count Nat.Prime)
-        omega
-      _ = Nat.count Nat.Prime (p + 30 * j) + 1 :=
-        count_after_gap _ 29 (hp j (by omega)) (fun k hk => hgap j k h hk)
-      _ = _ := congrArg (· + 1) (ih (by omega))
 
 /-- The progression from 9843019 to 9843139 has common difference 30 and consists
 of consecutive primes. -/
@@ -66,7 +43,8 @@ theorem five_consecutive :
   simp only [Set.mem_ofPred_eq, exists_prop]
   refine exists_congr fun j => and_congr_right fun hj => ?_
   have hj' : j < 5 := ENat.natCast_lt_natCast.mp hj
-  rw [nth_term 9843019 term_prime gap_composite j hj']
+  rw [Erdos141Gaps.nth_prime_of_gaps (by norm_num) term_prime
+    (fun j k hj hk => gap_composite j k (by omega) (by omega)) j hj']
   simp [Nat.mul_comm]
 
 /-- There exists a length-five arithmetic progression of consecutive primes. -/

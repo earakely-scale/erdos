@@ -23,6 +23,7 @@ import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos138Small
+import ErdosSwarm.Erdos141Gaps
 import ErdosSwarm.Erdos141Four
 import ErdosSwarm.Erdos141Five
 import ErdosSwarm.Erdos141Six
