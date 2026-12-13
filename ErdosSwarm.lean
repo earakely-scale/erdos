@@ -389,6 +389,7 @@ import ErdosSwarm.Erdos507Upper
 import ErdosSwarm.Erdos507Lower
 import ErdosSwarm.Erdos507Three
 import ErdosSwarm.Erdos506Segre
+import ErdosSwarm.Erdos501ErdosHajnal
 import ErdosSwarm.Erdos97Danzer
 import ErdosSwarm.Erdos503LowerBound
 import ErdosSwarm.Erdos670Separated
