@@ -184,6 +184,7 @@ import ErdosSwarm.Erdos673Average
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
+import ErdosSwarm.Erdos83Extremal
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos886
 import ErdosSwarm.Erdos886Bound
@@ -754,6 +755,11 @@ theorem erdos_1074_variants_PillaiPrimes_init : type_of% @_root_.Erdos1074.erdos
 /-- Erdős #821 (Pillai): `limsup g(n) = ∞`, where `g n` counts the `m` with `φ m = n`. -/
 theorem erdos_821_variants_pillai : type_of% @_root_.Erdos821.erdos_821.variants.pillai :=
   ErdosSwarm.Erdos821.pillai
+
+/-- Erdős #83, `variants.extremal`: the `2n`-subsets of `Fin (4n)` with at least `n + 1` points
+below `2n` pairwise meet in two points, and there are `(C(4n, 2n) - C(2n, n)²) / 2` of them. -/
+theorem erdos_83_variants_extremal : type_of% @_root_.Erdos83.erdos_83.variants.extremal :=
+  ErdosSwarm.Erdos83.extremal
 
 /-- Erdős #1063 (Erdős–Selfridge): for `n ≥ 2k ≥ 4` some `n - i` (`i < k`) does not divide
 `n.choose k`. -/

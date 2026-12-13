@@ -1006,6 +1006,7 @@ import ErdosSwarm.Erdos673Average
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
+import ErdosSwarm.Erdos83Extremal
 import ErdosSwarm.Erdos821Pillai
 import ErdosSwarm.Erdos418Reduction
 import ErdosSwarm.Erdos418Noncototient
