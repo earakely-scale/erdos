@@ -115,6 +115,7 @@ import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos494SelfridgeStraus
 import ErdosSwarm.Erdos494PrimeDivisor
 import ErdosSwarm.Erdos494KEqThree
+import ErdosSwarm.Erdos494KEqFour
 import ErdosSwarm.Erdos499OneLe
 import ErdosSwarm.Erdos499Main
 import ErdosSwarm.Erdos36Lower
@@ -1175,6 +1176,14 @@ same multiset of `3`-subset sums, then `A = B`. The coefficient of the new power
 exponent at `3` plus a finite check leaves only `n ∈ {1, 2, 3, 6, 27, 486}`. -/
 theorem erdos_494_variants_k_eq_3_card_gt_6 : type_of% @_root_.Erdos494.erdos_494.variants.k_eq_3_card_gt_6 :=
   ErdosSwarm.Erdos494.KEqThree.k_eq_3_card_gt_6
+
+/-- Selfridge–Straus, `k = 4`: if `|A| = |B| = n > 12` and `A, B ⊆ ℂ` have the same multiset of
+`4`-subset sums, then `A = B`. The coefficient of the new power sum is
+`M_4 = 2(n G - 3·4ᵗ)` with `G = 2n² - 3(2ᵗ + 2)n + 3·2ᵗ + 4·3ᵗ + 4`. A zero makes `n` and `G`
+divisors of `3·4ᵗ`; since `32 ∤ 3·2ᵗ + 4·3ᵗ + 4`, either `n ≤ 24` or `G ≤ 48`, which bounds `t`,
+and a finite check leaves only `n ∈ {1, 2, 3, 4, 8, 12}`. -/
+theorem erdos_494_variants_k_eq_4_card_gt_12 : type_of% @_root_.Erdos494.erdos_494.variants.k_eq_4_card_gt_12 :=
+  ErdosSwarm.Erdos494.KEqFour.k_eq_4_card_gt_12
 
 /-- Marcus–Ree: a doubly stochastic `n × n` matrix, `n > 0`, has a permutation `σ` with every
 `M i (σ i) ≠ 0` and `∑ i, M i (σ i) ≥ 1`. By Birkhoff, `M = ∑ τ, w τ • P τ`; then
