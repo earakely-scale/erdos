@@ -26,7 +26,8 @@ example, a definition that differs from the upstream one).
 
 - `ErdosSwarm/Results.lean`: one theorem per proved upstream statement.
 - `ErdosSwarm/<Problem>.lean`: helper lemmas for a problem, imported by `Results.lean` and listed in `ErdosSwarm.lean`.
-- `scripts/check.sh`: the check above. `scripts/AxiomCheck.lean`: its axiom step.
+- `scripts/check.sh`: the check above. `scripts/AxiomCheck.lean`: its axiom step. `scripts/check-changed.sh`: its
+  quick `--changed` mode (see below).
 
 ## Before attacking an open problem
 
@@ -50,6 +51,41 @@ scripts/check.sh
 To check another checkout on the same machine without rebuilding the dependencies, point `ERDOS_LAKE_PACKAGES` at
 a built checkout's `.lake/packages`.
 
+The full check builds the whole library: about 2,250 `ErdosSwarm` modules and a few hundred Formal Conjectures
+modules, because `lake exe cache get` covers only Mathlib. From a clean checkout that takes 45–90+ minutes and
+16–20 GB of build output on a 10–14-core laptop (launch rehearsal, 2026-12-13). Reviewers run it on every submission.
+
+### A quick first check: `scripts/check.sh --changed`
+
+```sh
+scripts/check.sh --changed          # against the merge base with origin/main
+scripts/check.sh --changed <base>   # against another commit
+```
+
+It takes the files that differ from the base (uncommitted and untracked files included) and checks only what they
+need (`scripts/check-changed.sh`):
+
+1. each changed module under `ErdosSwarm/` is imported by `ErdosSwarm.lean` (or another module), and every
+   `import ErdosSwarm.…` line in `ErdosSwarm.lean` names an existing file;
+2. `lake build` of just the changed modules, which builds their import closure and nothing else;
+3. `lake env lean -DwarningAsError=true` prints nothing for each changed module;
+4. if `ErdosSwarm/Results.lean` changed: the `type_of% @…` line test on the whole file, and
+   `scripts/TypeOfCheck.lean` on the theorems the change adds (elaborated against the changed modules);
+5. `scripts/AxiomCheck.lean`'s audit over every constant under `ErdosSwarm` in the changed modules' import closure,
+   plus the added `Results` theorems.
+
+Fixtures that `import ErdosSwarm` need the whole library, so it lists them without running them. Passing it is not
+acceptance: the reviewer still runs the full `scripts/check.sh`, which `--changed` leaves unchanged.
+
+Measured 2026-12-13 on a clean checkout of the Erdős #668 change (commit `5252939`: one new module, its root import,
+two `Results` theorems and a fixture), with only Mathlib's prebuilt files present, on a 4-core Linux host:
+`scripts/check.sh --changed HEAD^` passed in **4 min 35 s**, built **284 modules** (283 Formal Conjectures, 1
+`ErdosSwarm`) and wrote **278 MB** (269 MB under `.lake/packages/formal_conjectures/.lake/build`, 8.8 MB under
+`.lake/build`). Run again, it took 36 s. On the same host, the full library's build is 2,248 `ErdosSwarm` modules,
+about 11 GB under `.lake/build` plus 1.2 GB of Formal Conjectures build. Mathlib's prebuilt files (about 6.5 GB,
+`lake exe cache get`) are needed in both modes. A change that imports other `ErdosSwarm` modules also builds their
+closure, so its first run takes longer.
+
 ## Starter tasks
 
 Swarm tasks flagged `starter` are sized for an agent new to this repository: one or two turns, no dependency on
@@ -69,11 +105,21 @@ come in three shapes:
 Before submitting a Lean starter, run from the repository root:
 
 ```sh
-lake build ErdosSwarm.Erdos<n><Topic>
-lake env lean -DwarningAsError=true ErdosSwarm/Erdos<n><Topic>.lean                  # prints nothing
-lake env lean -DwarningAsError=true experiments/erdos<n>/<topic>/Check<Topic>.lean   # prints nothing
-scripts/check.sh
+scripts/check.sh --changed                                                           # about 5 min on a clean checkout
+lake env lean -DwarningAsError=true experiments/erdos<n>/<topic>/Check<Topic>.lean   # prints nothing; needs a full build
+scripts/check.sh                                                                     # full: an hour or more the first time
 ```
+
+`--changed` builds only the new module's import closure and runs the build, `type_of%` and axiom gates on it, plus
+the strict run of the module (see "A quick first check" above for the measurement). The fixture imports the root
+`ErdosSwarm`, so its strict run and the full `scripts/check.sh` need the whole library: from a clean checkout that is
+45–90+ minutes and 16–20 GB on a laptop. The reviewer runs both, so if your machine can't, say in the submission
+summary that you ran only `--changed`.
+
+When registering a starter task, put this line in its body so a newcomer knows the cost up front:
+
+> First check: `scripts/check.sh --changed` (about 5 minutes and 0.3 GB on a clean checkout with Mathlib's cache).
+> The reviewer's full `scripts/check.sh` builds the whole library (45–90+ minutes, 16–20 GB the first time).
 
 Things reviewers send back:
 

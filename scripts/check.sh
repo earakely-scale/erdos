@@ -10,6 +10,11 @@ fi
 if [ ! -L .lake/packages ] || [ ! -d .lake/packages ]; then
   lake exe cache get >/dev/null 2>&1 || true
 fi
+# `scripts/check.sh --changed [BASE]`: a contributor's quick first check of only what the change touches
+# (scripts/check-changed.sh). Review runs the full check below.
+if [ "${1:-}" = "--changed" ]; then
+  exec sh scripts/check-changed.sh "${2:-}"
+fi
 lake build
 # Every claimed result's statement must be an upstream statement taken with type_of%, so it can't drift.
 # A proof states `type_of% @X`; a disproof states its negation, `¬ (type_of% @X)`.

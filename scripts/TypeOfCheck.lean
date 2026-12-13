@@ -92,5 +92,7 @@ unsafe def run (file : System.FilePath) (mainModule : Name) : IO Unit := do
 
 end TypeOfCheck
 
-unsafe def main : IO Unit :=
-  TypeOfCheck.run "ErdosSwarm/Results.lean" `ErdosSwarm.Results
+/-- With no argument, checks `ErdosSwarm/Results.lean`. `scripts/check.sh --changed` passes a scratch file holding only
+the theorems a change adds to it, elaborated in the same namespace. -/
+unsafe def main (args : List String) : IO Unit :=
+  TypeOfCheck.run (args.headD "ErdosSwarm/Results.lean") `ErdosSwarm.Results
