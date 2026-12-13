@@ -91,15 +91,9 @@ theorem marginal_window {M W : ℕ} {G : SimpleGraph ℕ} {U : Finset ℕ} {V D 
 
 /- ## Concentration (new) -/
 
-/-- C. Bounded differences on the Bernoulli cube: if adding or removing one site changes `f`
-by at most one, then `P[f ≥ E f + t] ≤ exp(−2t²/|U|)`. Applied to `α(G[S])`. Doob martingale
-over the sites with Mathlib's `measure_sum_ge_le_of_hasCondSubgaussianMGF` (Azuma–Hoeffding). -/
-theorem bounded_differences (U : Finset ℕ) (f : Finset ℕ → ℝ)
-    (hf : ∀ S ⊆ U, ∀ v ∈ U, |f (insert v S) - f (S.erase v)| ≤ 1) {b t : ℝ} (hb0 : 0 ≤ b)
-    (hb1 : b ≤ 1) (ht : 0 ≤ t) :
-    bern U b (fun S => if bern U b f + t ≤ f S then 1 else 0) ≤
-      Real.exp (-2 * t ^ 2 / U.card) := by
-  sorry
+/- C `bounded_differences` (`P[f ≥ E f + t] ≤ exp(−2t²/|U|)` for `f` changing by at most one
+per site) is proved in `BoundedDifferences.lean` (root-imported) from the C1 moment bound
+`bounded_differences_mgf` in `BoundedDifferencesMGF.lean`. -/
 
 /- ## Cover, terminal budget and the large event -/
 
