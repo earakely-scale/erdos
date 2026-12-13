@@ -252,6 +252,7 @@ import ErdosSwarm.Erdos283Graham
 import ErdosSwarm.Erdos477
 import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos649Finite
+import ErdosSwarm.Erdos649Rmm
 import ErdosSwarm.Erdos368Subpower
 import ErdosSwarm.Erdos370
 import ErdosSwarm.Erdos379
@@ -1825,6 +1826,12 @@ theorem erdos_649_variants_tong : type_of% @_root_.Erdos649.erdos_649.variants.t
 Pólya's theorem (#368, `P(n(n+1)) → ∞`) only finitely many such `n` remain. -/
 theorem erdos_649_variants_finite : type_of% @_root_.Erdos649.erdos_649.variants.finite :=
   ErdosSwarm.Erdos649Finite.finite
+
+/-- Erdős #649, `variants.rmm_2020` (RMM 2020, Problem 6): infinitely many odd primes `p` have
+`P(n) P(n + 1) ≠ 2p` for all `n`. For a prime `ℓ ≥ 7`, the two Aurifeuillian factors of
+`4^ℓ + 1` give primes `p < q`, both `≠ 5`, with `ord_p(2) = ord_q(2) = 4ℓ`; then `q` divides every
+`2^k ± 1` that `p` divides, so `P(2^k ± 1) ≠ p`. -/
+theorem erdos_649_variants_rmm_2020 : type_of% @_root_.Erdos649.erdos_649.variants.rmm_2020 := ErdosSwarm.Erdos649Rmm.rmm_2020
 
 /-- Erdős #652, `variants.first` (trivial case `R(x₁) = 1`): the origin and `n - 1` distinct points
 of the unit circle form `n` points, one of which determines a single distance to the others. -/
