@@ -277,6 +277,7 @@ import ErdosSwarm.Erdos400Upper
 import ErdosSwarm.Erdos273
 import ErdosSwarm.Erdos105
 import ErdosSwarm.Erdos105Main
+import ErdosSwarm.Erdos105SubFour
 
 /-!
 # Results
@@ -2046,6 +2047,11 @@ theorem erdos_105_variants_hickerson : type_of% @_root_.Erdos105.erdos_105.varia
 `A` meeting `B`, so the answer is no with `|A| = |B| + 3`. -/
 theorem erdos_105 : type_of% @_root_.Erdos105.erdos_105 :=
   ErdosSwarm.Erdos105.erdos_105
+
+/-- Erdős #105, `variants.sub_four`: ten points `A` and six points `B` in `ℤ²` with every line
+through two points of `A` meeting `B`, so the answer is no with `|A| = |B| + 4`. -/
+theorem erdos_105_variants_sub_four : type_of% @_root_.Erdos105.erdos_105.variants.sub_four :=
+  ErdosSwarm.Erdos105.sub_four
 
 /-- Erdős #1209, `parts.iii.a`: no `n` makes `n + 2 ^ (2 ^ k)` prime for every `k` (for `n ≥ 2`,
 `n + 2 ^ (2 ^ n)` divides a larger term of the sequence). -/

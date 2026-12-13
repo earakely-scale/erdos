@@ -1127,6 +1127,7 @@ import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos273
 import ErdosSwarm.Erdos105
 import ErdosSwarm.Erdos105Main
+import ErdosSwarm.Erdos105SubFour
 
 /-!
 # The erdos swarm's proofs
