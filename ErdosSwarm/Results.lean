@@ -18,6 +18,7 @@ import ErdosSwarm.Erdos645
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos138Small
 import ErdosSwarm.Erdos1186VdW
+import ErdosSwarm.Erdos141Ten
 import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos1189Simpson
 import ErdosSwarm.Erdos1209
@@ -2062,5 +2063,10 @@ theorem erdos_1209_parts_iii_a : type_of% @_root_.Erdos1209.erdos_1209.parts.iii
 (a kernel walk up to `1024`, then `S n ≤ log n + log 4` and a discrete Abel induction). -/
 theorem erdos_1141_variants_mertens_third : type_of% @_root_.Erdos1141.erdos_1141.variants.mertens_third :=
   ErdosSwarm.Erdos1141Mertens.mertens_third
+
+/-- Erdős #141, `variants.first_cases`: for every `3 ≤ k ≤ 10` there are `k` consecutive primes in
+arithmetic progression (prefixes of the 1998 ten-term progression with difference `210`). -/
+theorem erdos_141_variants_first_cases : type_of% @_root_.Erdos141.erdos_141.variants.first_cases :=
+  ErdosSwarm.Erdos141Ten.first_cases
 
 end ErdosSwarm.Results
