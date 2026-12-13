@@ -7,7 +7,9 @@ theorem visible_gap_82 :
     ∀ N : ℕ, 2 ^ 1024 ≤ N → (Erdos530FC.ell N : ℝ) < (41 / 50) * Real.sqrt N
 ```
 
-**Lean-checked now:** the host lemmas H2 `host_bounds` and H3 `host_of_events`, with a local `trim_survivors'`, and the assembly `visible_gap_82` from the briefs. L1 `squared_marginals` follows from L1d by [SquaredMarginals.lean](SquaredMarginals.lean) (`squared_marginals_of_threshold`, root-imported). The Lemma 1 definitions (`bern`, `alphaW`, `coverW`, `Selection`, `marg`, `dq`) are in [Defs.lean](Defs.lean), which Plan.lean imports through the root. **Open (`sorry`):** every brief in the second table. **Paper:** upper-push, Lemmas 1–2 and "Explicit finite rows". **Computation:** `check.py`, `finite.py` and `marginals.py` in upper-push. The library root does not import Plan.lean.
+H1 `exact_size_mass` proves that retaining each of \(64N\) points independently with probability \(1/64\) leaves exactly \(N\) points with probability at least \(1/(64N+1)\). The library root exports this theorem. [Host.lean](Host.lean)
+
+**Lean-checked now:** the host lemmas H2 `host_bounds` and H3 `host_of_events`, with a local `trim_survivors'`, and the assembly `visible_gap_82` from the briefs. L1 `squared_marginals` follows from L1d by [SquaredMarginals.lean](SquaredMarginals.lean) (`squared_marginals_of_threshold`, root-imported). The Lemma 1 definitions (`bern`, `alphaW`, `coverW`, `Selection`, `marg`, `dq`) are in [Defs.lean](Defs.lean), which Plan.lean imports through the root. The unmarked rows in the briefs table are open (`sorry`). **Paper:** upper-push, Lemmas 1–2 and "Explicit finite rows". **Computation:** `check.py`, `finite.py` and `marginals.py` in upper-push. The library root does not import Plan.lean.
 
 ## Which target and why
 
@@ -40,13 +42,13 @@ The row is the retention \(q=1/64\), which is deletion \(\delta=63/64\), with ho
 | Final refinement | Gap93 `final_rules` (`FinalRules`: path, record, replay, degree, reps, quadruples, progressions), `leavesT`, `Thresholds.final` ([FinalRules.lean](../Erdos530Gap93/FinalRules.lean)) | B, T4 |
 | Distance packing for every independent set | Gap93 `incidence_packing` ([IncidencePacking.lean](../Erdos530Gap93/IncidencePacking.lean)), Gap94 `mapped_packing`, `Matched`, `excessBound_le` | B, L2a |
 | Sliding window | Gap93 `GroupWindowProof.window_ineq`, `GroupWindowProof.fiber_card_le_two`, `GroupWindowProof.card_dist_eq` ([GroupWindow.lean](../Erdos530Gap93/GroupWindow.lean)), `excess` ([Data.lean](../Erdos530Gap93/Data.lean)) | L2, L2a |
-| Exact-size host | the proof of Gap93 `exact_size_mass` (it uses only \(0<q<1\)), `trim_survivors`, `ell_lt_of_host` ([Assembly.lean](../Erdos530Gap/Assembly.lean)) | H1–H3 |
+| Exact-size host | [Gap94 `exact_size_mass`](../Erdos530Gap94/Probability.lean), [Gap9295 `exact_size_mass` and its general form `exact_size_mass_of_lt_one`](../Erdos530Gap9295/Probability.lean), `trim_survivors`, `ell_lt_of_host` ([Assembly.lean](../Erdos530Gap/Assembly.lean)) | H1–H3 |
 
 Nothing from the slope route is used: no energy certificate (`EdgeRows`, GridData, Mid, ProgressionRows, EdgeReplay), no transfer budget, no continuous lower bound, no width row and no tilt. The accepted tail `IndepTail` (graph exponential moment) cannot see the marginals, so concentration is new (brief C).
 
 ## New briefs
 
-All are stated in [Plan.lean](Plan.lean). `bern U b f` is the Bernoulli(\(b\)) expectation as a finite sum over `U.powerset`. `alphaW`/`coverW` are the weighted independence and cover numbers, with weights in \(\mathbb N\), and `marg U b sel v` is \(p_v\). Estimates are in member turns.
+The open briefs are stated in [Plan.lean](Plan.lean). `bern U b f` is the Bernoulli(\(b\)) expectation as a finite sum over `U.powerset`. `alphaW`/`coverW` are the weighted independence and cover numbers, with weights in \(\mathbb N\), and `marg U b sel v` is \(p_v\). Estimates are in member turns.
 
 | Brief | Statement | Route | Est. |
 |---|---|---|---|
@@ -61,7 +63,7 @@ All are stated in [Plan.lean](Plan.lean). `bern U b f` is the Bernoulli(\(b\)) e
 | K `outer_cover` | `Cover M (target M) (24 m) (outerCost M)` | Re-run Gap94 S1–S3 and C1–C2 at seed density \(1/10\) with cap \(A=24\). The constants are the "first two reductions" and "outsiders" assertions of `finite.py`. | 2–3 |
 | B `terminal_budget` | Each final leaf at \(L=\lceil m^{1/8}\rceil\) of a \(24m\) container has `TerminalPacking` with \((\lvert U\rvert+2V+D)/M<\epsilon^2\) and record \(\le12A/w^2\cdot m\) | `final_rules` and `incidence_packing` with \(H=m^{3/4}\), plus \(V\le4Q_4\). The arithmetic is the `discard` assertion of `finite.py`. | 2 |
 | T4 `large_event` | \(P[\text{a target survives}]<1/(M+1)\) | Union bound over K and the final leaves. Let `sel` be a maximum independent set, so \(\sum p_v=\mathbb E\alpha(G_q)\le(1+\epsilon)\sqrt d\,m\) by L2 at \(W=\lceil\epsilon M\rceil\). A survivor needs \(\alpha(G_q)\ge(k-f)m\), and C applies with \(t=gm\). Use `prob_retained_eq` for the law, and `finite.py`'s `log_cost` for T1. | 2–3 |
-| H1 `exact_size_mass` | the exact-size mass at \(M=64N\) | Gap93's proof with \(\delta=63/64\) | 0.5 |
+| H1 `exact_size_mass` (done) | the exact-size mass at \(M=64N\) | Apply Gap9295's `exact_size_mass_of_lt_one` at \(\delta=63/64\). [Host.lean](Host.lean) | — |
 
 The total is about 19–27 member-turns. L1a–L1, L2a–L2, C, K and B are independent, so five members can work at once. L1a, L1c and C are suitable newcomer tasks: they are pure combinatorics and probability, with no #530 data.
 

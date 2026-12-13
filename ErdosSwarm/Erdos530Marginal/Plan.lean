@@ -27,9 +27,6 @@ noncomputable section
 
 /- ## Row constants (upper-push "Explicit finite rows", retention `q = 1/64`) -/
 
-/-- Deletion probability `63/64`, so the retention is `q = 1/64`. -/
-def delta : unitInterval := ⟨63 / 64, by constructor <;> norm_num⟩
-def q : ℝ := 1 - (delta : ℝ)
 /-- The target density `k`: `k² < (41/50)² q`, and `k − (1 + ε)√d(q) > 3·10⁻⁴` (the gap `g`). -/
 def kappa : ℝ := 1024 / 10000
 /-- The window error `ε` of (5) at the width `W = ⌈ε M⌉`. -/
@@ -39,9 +36,6 @@ abbrev m (M : ℕ) : ℝ := Real.sqrt M
 def LargeHost (M : ℕ) : Prop := (2 : ℝ) ^ 512 ≤ m M
 /-- The forbidden Sidon size `⌈k m⌉`. -/
 def target (M : ℕ) : ℕ := seedSize M (1 - kappa)
-def survivors (M : ℕ) (ω : Mask (host M)) := host M \ deleted (host M) ω
-/-- The host `[1, ⌊N/q⌋] = [1, 64N]`. -/
-def hostM (N : ℕ) : ℕ := ⌊(N : ℝ) / q⌋₊
 
 /- ## Bernoulli sums, weighted independence and marginals
 
@@ -169,12 +163,6 @@ theorem large_event (_hk : ∀ {M : ℕ}, LargeHost M →
     (_hc : type_of% @bounded_differences) {M : ℕ} (_hm : LargeHost M) :
     (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
       1 / ((M : ℝ) + 1) := by
-  sorry
-
-/-- H1. Gap93's `exact_size_mass` with this `δ`; its proof uses only `0 < q < 1`. -/
-theorem exact_size_mass (N : ℕ) :
-    let M := hostM N
-    1 / ((M : ℝ) + 1) ≤ (deletionLaw (host M) delta).real {ω | (survivors M ω).card = N} := by
   sorry
 
 /- ## Host and assembly (proved) -/
