@@ -101,6 +101,7 @@ import FormalConjectures.ErdosProblems.«158»
 import ErdosSwarm.Erdos39LogLiminf
 import ErdosSwarm.Erdos1084Line
 import ErdosSwarm.Erdos1084Plane
+import ErdosSwarm.Erdos1085Lenz
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos231
@@ -1498,6 +1499,13 @@ vectors are pairwise `≥ 1` apart (arguments in `[0, π)` binned by `π/3`), an
 is never the lower end, so `f₂(n) ≤ 3 (n - 1)`. -/
 theorem erdos_1084_variants_easy_upper_d2 : type_of% @_root_.Erdos1084.erdos_1084.variants.easy_upper_d2 :=
   fun {_} hn => ErdosSwarm.Erdos1084.f_two_lt hn
+
+/-- Erdős #1085, Lenz: for `d ≥ 4` and `p = ⌊d/2⌋`, `f_d(n) ≥ (p - 1)/(2p) · n² - p/2`. Put point
+`k < n` on circle `k % p` of radius `1/√2` in the plane `(e_{2r}, e_{2r+1})`, at angle
+`k/(n + 1)`. Points on different circles are exactly `1` apart, and there are
+`((p - 1)n² - r(p - r))/(2p)` such pairs, where `r = n % p`. -/
+theorem erdos_1085_variants_lower_d4_lenz : type_of% @_root_.Erdos1085.erdos_1085.variants.lower_d4_lenz :=
+  fun {_} hd => ErdosSwarm.Erdos1085.lower_d4_lenz hd
 
 /-- Erdős #828, textbook variant: `φ n ∣ n` iff `n ≤ 1` or `n = 2^a·3^b` with `a > 0`. -/
 theorem erdos_828_variants_phi_dvd_self_iff_pow2_pow3 : type_of% @Erdos828.erdos_828.variants.phi_dvd_self_iff_pow2_pow3 :=
