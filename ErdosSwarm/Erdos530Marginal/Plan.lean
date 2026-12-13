@@ -12,7 +12,7 @@ density `k = 1024/10000 < (41/50)·√q = 0.1025`, which exceeds `√d(q) = 0.10
 `3.4·10⁻⁴`: room for the record, window and concentration errors.
 `PLAN.md` gives the briefs, the reused Gap93/Gap94 lemmas and the size comparison.
 
-This standalone module has open obligations (`sorry`); the library root does not import it.
+All briefs are proved (no `sorry`); the library root does not import this standalone module.
 The host lemmas H2–H3 and the final assembly are proved here from the briefs.
 -/
 
@@ -88,11 +88,12 @@ per site) is proved in `BoundedDifferences.lean` (root-imported) from the C1 mom
 /- ## Cover, terminal budget and the large event -/
 
 /-- K. The outer cover at seed density `1/10`: the first two reductions of upper-slope §1 and
-the outer packing with `J = 2`, `H = m^(5/8)` give containers of at most `24 m` sites for every
-Sidon target of size `⌈k m⌉` (Gap94 S1–S3 and C1–C2 re-run at this density). -/
+the outer packing with `J = 2`, `H = w^10 = m^(5/8)` give containers of at most `24 m` sites for
+every Sidon target of size `⌈k m⌉` (Gap94 S1–S3 and C1–C2 re-run at this density). Proved in
+[OuterCover.lean](OuterCover.lean) (`outer_cover_of_host`, root-imported, constants written out). -/
 theorem outer_cover {M : ℕ} (_hm : LargeHost M) :
-    Cover M (target M) (24 * m M) (outerCost M) := by
-  sorry
+    Cover M (target M) (24 * m M) (outerCost M) :=
+  outer_cover_of_host _hm
 
 /- B `terminal_budget` (`TerminalBudget`: every final leaf at `L = ⌈m^(1/8)⌉` of a `24 m`
 container has `TerminalPacking` with `(|U| + 2V + D)/M < ε²` and a small record) is proved in
