@@ -132,7 +132,7 @@ All coefficients are nonnegative. Equality occurs only at $h=1$. There $u=1/8$, 
 
 ## Verification
 
-The universal $c_0$ bound has external Lean proofs. Formula (2) and the spacing obstruction (3)–(4) are paper proofs with an exact arithmetic checker. The row lower bound at $h=1$ uses the previously accepted paper proof. The literature comparison used the four offline sources cited above. A wider literature search was unavailable. [October Lean statements](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/Main.lean) · [Park, Lean release](https://doi.org/10.5281/zenodo.24528338)
+The universal $c_0$ bound has external Lean proofs. Formula (2) and the spacing obstruction (3)–(4) were first paper proofs with an exact arithmetic checker. Both are now Lean-checked: (2) and its $2/(3\sqrt3)$ ceiling in `ErdosSwarm/Erdos530MomentLayers.lean`, and the test table $u(h)$, the certificate (4) on all three intervals, and the bound $B(h,\rho,\tau)\le C_{\rm row}$ with equality at $h=1,\rho=11/6$ in `ErdosSwarm/Erdos530SpacingObstruction.lean`. The integrals $T_2,T_3$ behind the table remain paper computations. The row lower bound at $h=1$ uses the previously accepted paper proof. The literature comparison used the four offline sources cited above. A wider literature search was unavailable. [October Lean statements](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/Main.lean) · [Park, Lean release](https://doi.org/10.5281/zenodo.24528338)
 
 Run the checker from the repository root.
 
