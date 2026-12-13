@@ -788,6 +788,7 @@ import ErdosSwarm.Erdos530Limsup
 import ErdosSwarm.Erdos530Marginal.Host
 import ErdosSwarm.Erdos530Marginal.Defs
 import ErdosSwarm.Erdos530Marginal.EndpointWeight
+import ErdosSwarm.Erdos530Marginal.Lowering
 import ErdosSwarm.Erdos530Marginal.MarginalWindow
 import ErdosSwarm.Erdos530Marginal.SquaredMarginals
 import ErdosSwarm.Erdos530Marginal.ThresholdBound

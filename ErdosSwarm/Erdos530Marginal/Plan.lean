@@ -42,13 +42,7 @@ def target (M : ℕ) : ℕ := seedSize M (1 - kappa)
 
 /- ## Lemma 1: squared marginals (new) -/
 
-/-- L1a. Weighted lowering: deleting the vertices of `T` one at a time lowers `τ_w` by at most
-`2τ_w` in total. Blow `v` up into `w v` copies; `exists_vertexCover_kernel` on the blow-up
-gives a witness of at most `2τ_w` copies, and deleting `v` lowers `τ_w` by at most the
-number of its copies in the witness (`card_cover_lowering_le` is the unit-weight case). -/
-theorem weighted_lowering (G : SimpleGraph ℕ) (w : ℕ → ℕ) (T : Finset ℕ) :
-    ∑ v ∈ T, (coverW G w T - coverW G w (T.erase v)) ≤ 2 * coverW G w T := by
-  sorry
+/- L1a `weighted_lowering` is proved in `Lowering.lean` (root-imported). -/
 
 /-- L1b. Weighted graph mean `E α_w(G_b) ≤ b² α_w(G) + b(1−b) w(U)`. From L1a,
 `b F'(b) ≤ 2F(b)` for `F(b) = E τ_w(G_b)`, so `F(b)/b²` decreases (the derivative argument
