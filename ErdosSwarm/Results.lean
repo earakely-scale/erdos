@@ -234,6 +234,7 @@ import ErdosSwarm.Erdos1193SumRep
 import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos619
+import ErdosSwarm.Erdos611Sharp
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos652Elekes
@@ -1790,6 +1791,12 @@ triangle-free graph on a finite vertex type has a triangle-free supergraph of di
 `3` (a maximal triangle-free supergraph even has diameter at most `2`). -/
 theorem erdos_619_variants_add_edges_diam_three : type_of% @_root_.Erdos619.erdos_619.variants.add_edges_diam_three :=
   ErdosSwarm.Erdos619.add_edges_diam_three
+
+/-- Erdős #611, `variants.bollobas_erdos_sharp` (Bollobás–Erdős): for every `m ≥ 2` some graph on
+`m²` vertices has all maximal cliques of size at least `m² + 2 - 2m` and clique transversal number
+at least `2`. It is the complement of a clique of `m` hubs, each carrying `m - 1` pendant leaves. -/
+theorem erdos_611_variants_bollobas_erdos_sharp : type_of% @_root_.Erdos611.erdos_611.variants.bollobas_erdos_sharp :=
+  ErdosSwarm.Erdos611.bollobas_erdos_sharp
 
 /-- Erdős #674: `x^x y^y = z^z` has a solution with `x, y, z > 1`, e.g. Ko's
 `(2^12 3^6, 2^8 3^8, 2^11 3^7)` (the exponents of `2` and of `3` balance). -/

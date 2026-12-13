@@ -112,6 +112,7 @@ import ErdosSwarm.Erdos1085Lenz
 import ErdosSwarm.Erdos661Lenz
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos619
+import ErdosSwarm.Erdos611Sharp
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos652Elekes
