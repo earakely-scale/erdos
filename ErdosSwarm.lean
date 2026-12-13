@@ -100,6 +100,7 @@ import ErdosSwarm.Erdos917Dirac
 import ErdosSwarm.Erdos917Three
 import ErdosSwarm.Erdos999Easy
 import ErdosSwarm.Erdos982
+import ErdosSwarm.Erdos990Extremal
 import ErdosSwarm.Erdos1008Forest
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329Spacing
