@@ -92,6 +92,7 @@ import ErdosSwarm.Erdos767Posa
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
 import ErdosSwarm.Erdos982
+import ErdosSwarm.Erdos990Counterexample
 import ErdosSwarm.Erdos1008Forest
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329PrimeBlocks
@@ -2283,5 +2284,16 @@ theorem erdos_1141_variants_mertens_third : type_of% @_root_.Erdos1141.erdos_114
 arithmetic progression (prefixes of the 1998 ten-term progression with difference `210`). -/
 theorem erdos_141_variants_first_cases : type_of% @_root_.Erdos141.erdos_141.variants.first_cases :=
   ErdosSwarm.Erdos141Ten.first_cases
+
+/-- Erdős #990, `variants.counterexample`: for every `n ≥ 1` a polynomial with `n` nonzero
+coefficients, `M f < 3` and an `(n - 1)`-fold positive real root (Descartes-extremal sparse
+polynomials `∑_{i ∈ s} w_i x⁻ⁱ Xⁱ` with Lagrange nodal weights, `s = {0} ∪ {Lʲ}`). -/
+theorem erdos_990_variants_counterexample : type_of% @_root_.Erdos990.erdos_990.variants.counterexample :=
+  ErdosSwarm.Erdos990.erdos_990_counterexample
+
+/-- Erdős #990, FC's `erdos_990`: the conjectured bound fails for every `C` (take `α = β = 0` in the
+counterexample variant; the `n - 1` roots at a positive real all have argument `0`). -/
+theorem erdos_990 : type_of% @_root_.Erdos990.erdos_990 :=
+  ErdosSwarm.Erdos990.erdos_990
 
 end ErdosSwarm.Results
