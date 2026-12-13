@@ -22,6 +22,7 @@ import ErdosSwarm.Erdos929
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos133Lower
+import ErdosSwarm.Erdos133Main
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos138Small
 import ErdosSwarm.Erdos141Gaps

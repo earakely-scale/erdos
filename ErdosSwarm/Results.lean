@@ -16,6 +16,7 @@ import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos645
 import ErdosSwarm.Erdos133Lower
+import ErdosSwarm.Erdos133Main
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos138Small
 import ErdosSwarm.Erdos1186VdW
@@ -507,6 +508,11 @@ theorem erdos_436_variants_even_three : type_of% @_root_.Erdos436.erdos_436.vari
 `f n` is attained for `n ≥ 3`, so `√n - 1 < f n`. -/
 theorem erdos_133_variants_lower_bound : type_of% @_root_.Erdos133.erdos_133.variants.lower_bound :=
   ErdosSwarm.Erdos133.lower_bound
+
+/-- Erdős #133: `f(n)/√n` does not tend to infinity. For a prime `p ≡ 11 (mod 12)`, the Cayley
+graph of `𝔽_p²` with connection set `±{(x, x²) : x ≠ 0}` is triangle-free with diameter `2` and
+degree `2(p - 1)`, so `f(p²) ≤ 2p`; Dirichlet gives infinitely many such `p`. -/
+theorem erdos_133 : type_of% @_root_.Erdos133.erdos_133 := ErdosSwarm.Erdos133.erdos_133
 
 /-- Van der Waerden's theorem: some `N` forces a monochromatic `k`-term progression in every
 `r`-colouring of `{1, …, N}` (from Mathlib's Hales–Jewett theorem). -/
