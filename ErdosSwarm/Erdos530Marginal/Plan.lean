@@ -86,14 +86,16 @@ theorem squared_marginals (G : SimpleGraph ℕ) (w : ℕ → ℕ) (U : Finset �
 
 /-- L2 (Lemma 2), (5). With `s_v = p_v/√d(q)` and `A₀ = {d : R(d) > 1}`, L1 with the
 endpoint weights and L2a give `2∑(R(d) − 1)₊ ≤ 2V + D`; L1 with unit weights gives
-`∑ s_v² ≤ |U|`; Gap93's `GroupWindowProof.window_ineq` at the natural width `W` finishes. -/
+`∑ s_v² ≤ |U|`; Gap93's `GroupWindowProof.window_ineq` at the natural width `W` finishes.
+Proved from L1 by `marginal_window_of_sq` ([MarginalWindow.lean](MarginalWindow.lean)). -/
 theorem marginal_window {M W : ℕ} {G : SimpleGraph ℕ} {U : Finset ℕ} {V D : ℝ}
     {sel : Finset ℕ → Finset ℕ} {r : ℝ} (hM : 0 < M) (hU : U ⊆ host M)
     (hT : TerminalPacking M G U V D) (hsel : Selection G U sel) (hr0 : 0 < r) (hr1 : r < 1)
     (hW : 0 < W) :
     (∑ v ∈ U, marg U r sel v) ^ 2 ≤
-      dq r * (M + W) * (1 + (U.card + 2 * V + D) / W) := by
-  sorry
+      dq r * (M + W) * (1 + (U.card + 2 * V + D) / W) :=
+  marginal_window_of_sq hM hU hT hsel hr0 hr1 hW fun w =>
+    squared_marginals G w U hsel hr0 hr1
 
 /- ## Concentration (new) -/
 
