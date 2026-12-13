@@ -1,0 +1,22 @@
+common words: M=1 width=4 distinct=1
+common words: M=2 width=6 distinct=2
+common words: M=3 width=8 distinct=3
+common words: M=18 width=14 distinct=18
+common words: M=257 width=22 distinct=257
+C2 x C3: all 6 classes in each of 16 low/high contexts
+direct counts: digits=7 targets=78125 ordered_pairs=4782969 max_R=504
+manual Liouville pairs: 4 disjoint pairs among 25 digit blocks
+Liouville: width=2 bundles=4 avoiding_blocks=17 direct_context_checks=75000
+  k=0 intervals=78125 avoiding=1 max_scaled_discrepancy=1
+  k=1 intervals=3125 avoiding=17 max_scaled_discrepancy=3
+  k=2 intervals=125 avoiding=289 max_scaled_discrepancy=13
+  k=3 intervals=5 avoiding=4913 max_scaled_discrepancy=53
+Liouville: width=4 bundles=217 avoiding_blocks=191 direct_context_checks=108500
+  k=0 intervals=78125 avoiding=1 max_scaled_discrepancy=1
+  k=1 intervals=125 avoiding=191 max_scaled_discrepancy=13
+v2,v3 mod 2: width=4 bundles=10 avoiding_blocks=585 direct_context_checks=5000
+  k=0 intervals=78125 avoiding=1 max_scaled_discrepancy=3
+  k=1 intervals=125 avoiding=585 max_scaled_discrepancy=471
+translated sign sums: intervals=9408 all integer cover bounds passed
+large translate: center=9094947017729282379150390625 length=3143 sign_sum=3 cover_bound=1463
+large translate: center=93626677989959716796875 length=3143 sign_sum=7 cover_bound=1463
