@@ -829,6 +829,7 @@ import ErdosSwarm.Erdos530Marginal.OuterCover
 import ErdosSwarm.Erdos530Marginal.Main82
 import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556C4
+import ErdosSwarm.Erdos552Chen
 import ErdosSwarm.Erdos588
 import ErdosSwarm.Erdos588Acnodal
 import ErdosSwarm.Erdos588Count

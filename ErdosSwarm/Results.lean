@@ -171,6 +171,7 @@ import ErdosSwarm.Erdos23Tight
 import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556Odd
+import ErdosSwarm.Erdos552Chen
 import ErdosSwarm.Erdos554LowerBound
 import ErdosSwarm.Erdos554CycleFive
 import ErdosSwarm.Erdos1198Hindman
@@ -1479,6 +1480,13 @@ theorem erdos_23_blowupC5_tight : type_of% @_root_.Erdos23.blowupC5_tight := Erd
 solved variant of Erdős #556. -/
 theorem erdos_556_variants_odd_lower_bound : type_of% @Erdos556.erdos_556.variants.odd_lower_bound :=
   ErdosSwarm.Erdos556.odd_lower_bound
+
+/-- Erdős #552, `variants.succ_le_add_two` (Chen 1997): `R(C₄, S_{n+1}) ≤ R(C₄, S_n) + 2` for
+`n ≥ 1`. Delete a pair of vertices with no common neighbour of full complement degree; if no such
+pair exists, the graph is a regular friendship graph, which the trace of `A^p` over `ZMod p` rules
+out. -/
+theorem erdos_552_variants_succ_le_add_two : type_of% @_root_.Erdos552.erdos_552.variants.succ_le_add_two :=
+  ErdosSwarm.Erdos552.succ_le_add_two
 
 /-- The odd-cycle lower bound `n·2ᵏ + 1 ≤ R_k(C_{2n+1})` for `n, k ≥ 1` (Bondy–Erdős,
 Erdős–Graham: blocks of `2n` vertices, colour by the level at which block indices merge), a
