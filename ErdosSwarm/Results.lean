@@ -203,6 +203,7 @@ import ErdosSwarm.Erdos669KTwo
 import ErdosSwarm.Erdos670DimOne
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos287
+import ErdosSwarm.Erdos287Prime
 import ErdosSwarm.Erdos290
 import ErdosSwarm.Erdos291Gcd
 import ErdosSwarm.Erdos295ExistsK
@@ -1637,6 +1638,14 @@ theorem erdos_282_variants_fibonacci : type_of% @_root_.Erdos282.erdos_282.varia
 unique term of largest 2-adic valuation makes the sum's 2-adic valuation negative. -/
 theorem erdos_287_variants_gap_at_least_two : type_of% @_root_.Erdos287.erdos_287.variants.gap_at_least_two :=
   ErdosSwarm.Erdos287.gap_at_least_two
+
+/-- Erdős #287, conditional: if for all large `N` some prime `p ∈ [N, 2N]` has `(p + 1)/2` prime,
+then every long enough `1 = ∑ 1/nᵢ` with `1 < n₁ < ⋯ < n_k` has a gap `≥ 3`. With all gaps `≤ 2`
+and `M = n_k`, take `p` for `N = ⌊(M - 1)/2⌋`. A prime `r > 48` whose multiples among the terms
+are all `≤ 4r` divides none of them, so `p` is not a term; the terms are not all `> p` (their
+reciprocals would sum to `< 1`); so `p + 1 = 2q` is a term, `q = (p + 1)/2`, which `r = q` rules out. -/
+theorem erdos_287_variants_prime_conjecture_implies : type_of% @_root_.Erdos287.erdos_287.variants.prime_conjecture_implies :=
+  ErdosSwarm.Erdos287.prime_conjecture_implies
 
 /-- Erdős #290 (van Doorn): for every `a ≥ 1` some `b > a` makes the reduced denominator of
 `∑_{a ≤ n ≤ b+1} 1/n` smaller than that of `∑_{a ≤ n ≤ b} 1/n`. Take `b = 2·3^a - 1`: adding

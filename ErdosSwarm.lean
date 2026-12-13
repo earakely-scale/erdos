@@ -1029,6 +1029,7 @@ import ErdosSwarm.Erdos359Low
 import ErdosSwarm.Erdos588NearQuadratic
 import ErdosSwarm.Erdos282Fibonacci
 import ErdosSwarm.Erdos287
+import ErdosSwarm.Erdos287Prime
 import ErdosSwarm.Erdos290
 import ErdosSwarm.Erdos291Gcd
 import ErdosSwarm.Erdos295ExistsK
