@@ -1,0 +1,8 @@
+relative words: 2080 matrices at common widths, C=1..64; neutral codes 18,23
+two-digit matrices: 16 singleton classes; P4 codes +3,+13,-18,-23; P5 codes -4,-14,-15,+19,+24
+unit-circle polynomial: degree 20; 32 dyadic panels; all 672 Bernstein coefficients >= 10
+least Bernstein coefficient in each eighth, rounded down: 712 166 1053 848 938 10 161 346
+Liouville contraction per two digits: <= 45/2 for all twists, <= 17 at twist zero
+ordinary and overflow counts: 15625 targets versus 531441 ordered pairs
+Liouville twist polynomials: 80 aligned-block/period cases in Z[X]/(X^d-1)
+C2 x C3 residue counts: 435 progressions in translated intervals
