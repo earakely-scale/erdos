@@ -50,8 +50,8 @@ of `cover_moment_le`, linear instead of exponential). -/
 theorem weighted_graph_mean (G : SimpleGraph ℕ) (w : ℕ → ℕ) (U : Finset ℕ) {b : ℝ}
     (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     bern U b (fun S => (alphaW G w S : ℝ)) ≤
-      b ^ 2 * alphaW G w U + b * (1 - b) * ∑ v ∈ U, (w v : ℝ) := by
-  sorry
+      b ^ 2 * alphaW G w U + b * (1 - b) * ∑ v ∈ U, (w v : ℝ) :=
+  weighted_graph_mean_of_lowering G w U hb0 hb1 fun T => weighted_lowering G w T
 
 /- L1c `bern_thin` is proved in `Thin.lean` (root-imported). -/
 
