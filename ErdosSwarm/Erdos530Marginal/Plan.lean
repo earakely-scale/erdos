@@ -94,8 +94,9 @@ theorem outer_cover {M : ℕ} (_hm : LargeHost M) :
     Cover M (target M) (24 * m M) (outerCost M) := by
   sorry
 
-theorem terminal_budget : TerminalBudget := by
-  sorry
+/- B `terminal_budget` (`TerminalBudget`: every final leaf at `L = ⌈m^(1/8)⌉` of a `24 m`
+container has `TerminalPacking` with `(|U| + 2V + D)/M < ε²` and a small record) is proved in
+`TerminalBudget.lean` (root-imported). -/
 
 /-- T4. At the natural width `⌈ε M⌉`, L2 bounds the leaf mean by `0.10207 m`.
 A surviving target needs an excess of at least `0.0003 m` after removal of the record.

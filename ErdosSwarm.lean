@@ -793,7 +793,9 @@ import ErdosSwarm.Erdos530Marginal.Defs
 import ErdosSwarm.Erdos530Marginal.EndpointWeight
 import ErdosSwarm.Erdos530Marginal.Lowering
 import ErdosSwarm.Erdos530Marginal.MarginalWindow
+import ErdosSwarm.Erdos530Marginal.Row
 import ErdosSwarm.Erdos530Marginal.SquaredMarginals
+import ErdosSwarm.Erdos530Marginal.TerminalBudget
 import ErdosSwarm.Erdos530Marginal.Thin
 import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.GraphMean
