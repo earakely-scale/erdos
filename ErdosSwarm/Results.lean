@@ -21,6 +21,7 @@ import ErdosSwarm.Erdos1186VdW
 import ErdosSwarm.Erdos141Ten
 import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos1189Simpson
+import ErdosSwarm.Erdos1199Hindman
 import ErdosSwarm.Erdos1209
 import ErdosSwarm.Erdos1141Mertens
 import ErdosSwarm.Erdos91
@@ -495,6 +496,12 @@ theorem erdos_1189_parts_iv : type_of% @_root_.Erdos1189.erdos_1189.parts.iv :=
 `M` is at most `2 ^ (|M| - 1)`. -/
 theorem erdos_1189_variants_simpson : type_of% @_root_.Erdos1189.erdos_1189.variants.simpson :=
   ErdosSwarm.Erdos1189.simpson
+
+/-- Erdős #1199, `variants.three` (Hindman 1979): colouring `n` by `(⌊log₂ n⌋ + 2 · (second binary
+digit of n)) mod 3`, no infinite `A` has `A + A` monochromatic, since `a + b` and `b + b` differ in
+colour whenever `1 ≤ a` and `4 a ≤ b`. -/
+theorem erdos_1199_variants_three : type_of% @_root_.Erdos1199.erdos_1199.variants.three :=
+  ErdosSwarm.Erdos1199.three
 
 theorem erdos_91_test_unitSquare_optimal : type_of% @Erdos91.erdos_91.test.unitSquare_optimal :=
   ErdosSwarm.Erdos91.unitSquare_optimal
