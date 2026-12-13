@@ -34,6 +34,7 @@ $N-o(N)$ residues as $k\to\infty$ remains open.
 | Theorem E: no $(A,X,Y)$ with $\lvert A\rvert=\lvert X\rvert=\lvert Y\rvert=k$, (i) and the exact tiling (T) in $\mathbb Z_{3k^2}$, for every prime $k\ge97$, and for every $k\ge100$ with $48\,\tau(9k^4)\le k$, in particular every $k\ge131{,}606{,}784$ | proved on paper (§3a), from Proposition 2 and Lemma Z; exact case and cyclic groups only |
 | The same for every $k\ge2$ outside a list $U$ of 2,526 values (`undecided_k.txt`), $\max U=380{,}380$; so for every $k>380{,}380$ | paper proof (criterion (6), Corollary E′, completeness of the enumeration) together with an exact integer computation: the 60,308 values with $48\,\tau(9k^4)>k$ enumerated and (6) evaluated on each (`tiling_threshold.py`) |
 | No balanced system with (i) and (T) in $\mathbb Z_{3k^2}$ for every $k\ge2$, including all of $U$ | [Paper proof for all sizes](EXACT_CYCLIC.md) and [independent exact checks](exact_cyclic.py) |
+| No balanced system with (i) and (T) in any abelian group of order $3p^2$ for every prime $p$ | [Paper proof, including both small primes](PRIME_TILINGS.md) and [exact checks](prime_tilings.py) |
 | No system with (i) and (T) in $\mathbb Z_N$, $6\le N\le26$ (three size triples skipped) | computation, exact enumeration (`tilings_i.py`) |
 | At most $\tfrac25(1+o(1))$ of the characters are zeros of $\widehat{1_A}$, $A$ Sidon of size $\sqrt{N/3}$ | proved on paper (§4), for any abelian group; in $\mathbb Z_N$ superseded by Lemma Z |
 | Small Fourier coefficients along a sequence approaching the group bound $\sqrt3$ | [The finite inequalities and their limit](SMALL_SPECTRUM.md) give a fraction at least $(\sqrt5-1)/6$ at shrinking normalized cutoffs, also for overlapping $X,Y$ and asymptotically equal sizes. |
@@ -580,6 +581,13 @@ Section 3a bounds the number of exact spectral zeros of a Sidon set of size comp
 $\sqrt N$ in $\mathbb Z_N$. The exact balanced tiling is excluded for every $k\ge2$.
 [Balanced exact tiling theorem](EXACT_CYCLIC.md)
 
+At prime block size $p$ the exclusion holds in every abelian group of order $3p^2$.
+In $C_3\times\mathbb F_p^2$ for $p\ge5$, condition (i) bounds the exact zeros of each
+set's Fourier transform by $(p-1)^2/2$. Thus in any admissible sequence here with
+$p\to\infty$, the lower limit of the fraction of nontrivial characters with
+$0<|\widehat{1_A}|\le p^{1/4}$ is at least $(\sqrt5-2)/6$.
+[Prime-size tilings and the zero bound](PRIME_TILINGS.md)
+
 It remains open whether a growing Sidon set whose internal differences occupy one cell of a
 near-partition can attain the required small-coefficient proportion. Every admissible sequence at the finite-group bound requires at least $(\sqrt5-1)/6$, and the quartic constraints
 allow it. A smaller upper bound from additional structure would exclude saturation. Transferring
@@ -618,6 +626,7 @@ python3 -IB $D/sat3.py p3c 75 5,5,5 300     # UNKNOWN within 300 s (also N = 67,
 gcc -O2 -o "$TMPDIR/akkk" $D/admissible_kkk.c && "$TMPDIR/akkk" 75 5      # "labelled admissible triples: 0" (30-60 s); with 12 2, 27 3, 48 4 it prints the NEAR_TILING tables
 gcc -O2 -o "$TMPDIR/akkkx" $D/admissible_kkk_x.c && "$TMPDIR/akkkx" 75 5   # independent program: "labelled admissible triples: 0" (3 min)
 python3 -ISB $D/exact_cyclic.py             # all 2,526 old exceptions and the necessary (A,Y) pairs for k <= 4
+python3 -ISB $D/prime_tilings.py            # mixed-character zeros, small groups and the plane direction bound
 scripts/check.sh
 ```
 

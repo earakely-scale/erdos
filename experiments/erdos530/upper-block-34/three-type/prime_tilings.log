@@ -1,0 +1,31 @@
+mixed primitive characters: p q weight-p-arrays zeros
+2 2 21 3
+2 4 78 6
+5 5 11628 3
+5 25 22537515 15
+7 7 888030 3
+weight-p² mixed zeros: p and the three layer counts
+5 10 10 5
+7 21 14 14
+centered pairs: group k Sidon-sets disjoint-gap-pairs symmetric
+12 2 10 80 0
+2x6 2 8 48 0
+27 3 288 33696 0
+3x9 3 294 34992 0
+3x3x3 3 312 39312 0
+15 3 72 504 4
+3x15 3 888 491904 16
+layer capacity: p differences required by X and Y, spaces left by A
+5 8 4
+7 20 6
+11 60 10
+13 88 12
+17 160 16
+19 204 18
+positive controls: p distinct parabola sums with a mixed zero, exact shifts without (i)
+5 15 75
+7 28 147
+11 66 363
+nonaffine F5 graphs: missing directions, count [(1, 2600), (2, 500)]
+C3 x F5² condition (i) witness: distinct internal differences, zeros of A X Y
+60 8 0 0
