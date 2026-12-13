@@ -1,0 +1,96 @@
+$ python3 -B edge_ends.py verify 1012
+n=1012 centers=263 i=244..506 records=2630 min_slack=172284263
+verified 2630 records (314 scalar replays) in 375.0 s: all pass
+$ python3 -B edge_ends.py verify 1014
+n=1014 centers=262 i=246..507 records=2620 min_slack=68487737
+verified 2620 records (312 scalar replays) in 346.7 s: all pass
+$ python3 -B edge_ends.py verify 1016
+n=1016 centers=261 i=248..508 records=2610 min_slack=196796687
+verified 2610 records (313 scalar replays) in 345.6 s: all pass
+$ python3 -B edge_ends.py verify 1018
+n=1018 centers=260 i=250..509 records=2600 min_slack=41847065
+verified 2600 records (309 scalar replays) in 364.9 s: all pass
+$ python3 -B edge_ends.py verify 1020
+n=1020 centers=259 i=252..510 records=2590 min_slack=56142640
+verified 2590 records (309 scalar replays) in 341.0 s: all pass
+$ python3 -B edge_ends.py verify 1022
+n=1022 centers=258 i=254..511 records=2580 min_slack=265161449
+verified 2580 records (308 scalar replays) in 354.3 s: all pass
+$ python3 -B edge_ends.py verify 1024
+n=1024 centers=257 i=256..512 records=2570 min_slack=283756863
+verified 2570 records (306 scalar replays) in 347.1 s: all pass
+$ python3 -B edge_ends.py verify 1026
+n=1026 centers=256 i=258..513 records=2560 min_slack=332551982
+verified 2560 records (307 scalar replays) in 343.5 s: all pass
+$ python3 -B edge_ends.py verify 1028
+n=1028 centers=255 i=260..514 records=2550 min_slack=274097955
+verified 2550 records (303 scalar replays) in 272.0 s: all pass
+$ python3 -B edge_ends.py verify 1030
+n=1030 centers=254 i=262..515 records=2540 min_slack=41715413
+verified 2540 records (303 scalar replays) in 320.8 s: all pass
+$ python3 -B edge_ends.py verify 1032
+n=1032 centers=253 i=264..516 records=2530 min_slack=19229706
+verified 2530 records (302 scalar replays) in 353.7 s: all pass
+$ python3 -B edge_ends.py verify 1034
+n=1034 centers=252 i=266..517 records=2520 min_slack=14793927
+verified 2520 records (302 scalar replays) in 222.3 s: all pass
+$ python3 -B edge_ends.py verify 1036
+n=1036 centers=251 i=268..518 records=2510 min_slack=6698451
+verified 2510 records (300 scalar replays) in 294.7 s: all pass
+$ python3 -B edge_ends.py verify 1038
+n=1038 centers=250 i=270..519 records=2500 min_slack=21758484
+verified 2500 records (297 scalar replays) in 333.4 s: all pass
+$ python3 -B edge_ends.py verify 1040
+n=1040 centers=249 i=272..520 records=2490 min_slack=15596486
+verified 2490 records (297 scalar replays) in 325.8 s: all pass
+$ python3 -B edge_ends.py verify 1042
+n=1042 centers=248 i=274..521 records=2480 min_slack=38477422
+verified 2480 records (295 scalar replays) in 246.7 s: all pass
+$ python3 -B edge_ends.py verify 1044
+n=1044 centers=247 i=276..522 records=2470 min_slack=1168716441
+verified 2470 records (296 scalar replays) in 249.7 s: all pass
+$ python3 -B edge_ends.py verify 1046
+n=1046 centers=246 i=278..523 records=2460 min_slack=926592695
+verified 2460 records (295 scalar replays) in 270.1 s: all pass
+$ python3 -B edge_ends.py verify 1048
+n=1048 centers=245 i=280..524 records=2450 min_slack=702098017
+verified 2450 records (291 scalar replays) in 251.3 s: all pass
+$ python3 -B edge_ends.py verify 1050
+n=1050 centers=244 i=282..525 records=2440 min_slack=354921000
+verified 2440 records (291 scalar replays) in 273.6 s: all pass
+$ python3 -B edge_ends.py verify 1052
+n=1052 centers=243 i=284..526 records=2430 min_slack=65621914
+verified 2430 records (289 scalar replays) in 264.6 s: all pass
+$ python3 -B edge_ends.py verify 1054
+n=1054 centers=242 i=286..527 records=2420 min_slack=55533527
+verified 2420 records (290 scalar replays) in 266.8 s: all pass
+$ python3 -B edge_ends.py verify 1056
+n=1056 centers=241 i=288..528 records=2410 min_slack=322450706
+verified 2410 records (288 scalar replays) in 256.9 s: all pass
+$ python3 -B edge_ends.py verify 1058
+n=1058 centers=240 i=290..529 records=2400 min_slack=2263952
+verified 2400 records (285 scalar replays) in 245.6 s: all pass
+$ python3 -B edge_ends.py verify 1060
+n=1060 centers=239 i=292..530 records=2390 min_slack=2427337180
+verified 2390 records (285 scalar replays) in 259.2 s: all pass
+$ python3 -B edge_ends.py verify 1062
+n=1062 centers=238 i=294..531 records=2380 min_slack=2051683801
+verified 2380 records (283 scalar replays) in 271.2 s: all pass
+$ python3 -B edge_ends.py verify 1064
+n=1064 centers=237 i=296..532 records=2370 min_slack=1854673007
+verified 2370 records (284 scalar replays) in 238.5 s: all pass
+$ python3 -B edge_ends.py verify 1066
+n=1066 centers=236 i=298..533 records=2360 min_slack=1522412244
+verified 2360 records (282 scalar replays) in 284.2 s: all pass
+$ python3 -B edge_ends.py verify 1068
+n=1068 centers=235 i=300..534 records=2350 min_slack=1200831088
+verified 2350 records (280 scalar replays) in 251.7 s: all pass
+$ python3 -B edge_ends.py verify 1070
+n=1070 centers=234 i=302..535 records=2340 min_slack=768664326
+verified 2340 records (279 scalar replays) in 263.9 s: all pass
+$ python3 -B edge_ends.py verify 1072
+n=1072 centers=233 i=304..536 records=2330 min_slack=381236344
+verified 2330 records (277 scalar replays) in 251.3 s: all pass
+$ python3 -B edge_ends.py verify 1074
+n=1074 centers=232 i=306..537 records=2320 min_slack=111490154
+verified 2320 records (278 scalar replays) in 250.4 s: all pass
