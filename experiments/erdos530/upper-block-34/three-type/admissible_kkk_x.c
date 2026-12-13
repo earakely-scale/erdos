@@ -1,9 +1,9 @@
-/* Independent recount of labelled admissible triples (A,X,Y), |A|=|X|=|Y|=k, in Z_N.
+/* Independent recount of labelled admissible triples (A,X,Y), |A|=|X|=|Y|=k, in Z_N or a product of cyclic groups.
    Written separately from admissible_kkk.c, with a different reduction and different tests:
 
    - The affine reduction is applied to X, not A. X runs over the k-subsets with k(k+1)/2
      distinct sums (Sidon with doubled summands) whose rank in the combinatorial number system is
-     the least among all images u X + t (u a unit). The weight is the number of distinct images.
+     the least among all images u X + t (u a coordinatewise unit). The weight is the number of distinct images.
      Since z -> u z + t applied to all three sets preserves (i)-(iv), the labelled count is the sum
      over representatives X of weight(X) times the number of (A,Y) for that X.
    - A is built by depth-first search using only necessary conditions: A Sidon (sums), D_A
@@ -14,13 +14,13 @@
      accepted predicate cyclic_conditions (check_examples.py), and counted only if it passes.
      The pruning above only discards triples that full() would reject.
 
-   Usage: admissible_kkk_x N k   (N <= 128) */
+   Usage: admissible_kkk_x N k [cyclic factors of N]   (N <= 128) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "product_group.h"
 
 static int N, K;
-static int md(int v) { v %= N; return v < 0 ? v + N : v; }
 
 /* full check of (i)-(iv), straight from the statement */
 static int full(const int *A, const int *X, const int *Y) {
@@ -30,24 +30,24 @@ static int full(const int *A, const int *X, const int *Y) {
     for (int s = 0; s < 3; s++)                     /* (i): all directed differences distinct */
         for (int i = 0; i < K; i++)
             for (int j = 0; j < K; j++)
-                if (i != j && cnt[md(S[s][i] - S[s][j])]++) return 0;
+                if (i != j && cnt[group_sub(S[s][i], S[s][j])]++) return 0;
     for (int s = 0; s < 3; s++) {                   /* Sidon with repeated summands, by sums */
         int sc[128] = {0};
         for (int i = 0; i < K; i++)
             for (int j = i; j < K; j++)
-                if (sc[md(S[s][i] + S[s][j])]++) return 0;
+                if (sc[group_add(S[s][i], S[s][j])]++) return 0;
     }
     int dA[128] = {0}, off[128] = {0}, alls[128] = {0};
     for (int i = 0; i < K; i++)
         for (int j = 0; j < K; j++) {
-            if (i != j) { dA[md(A[i] - A[j])] = 1; off[md(A[i] + A[j])] = 1; }
-            alls[md(A[i] + A[j])] = 1;
+            if (i != j) { dA[group_sub(A[i], A[j])] = 1; off[group_add(A[i], A[j])] = 1; }
+            alls[group_add(A[i], A[j])] = 1;
         }
     for (int i = 0; i < K; i++)
         for (int j = 0; j < K; j++) {
-            if (dA[md(X[i] - Y[j])]) return 0;      /* (ii) */
-            if (off[md(X[i] + X[j])]) return 0;     /* (iii) */
-            if (alls[md(X[i] + Y[j])]) return 0;    /* (iv) */
+            if (dA[group_sub(X[i], Y[j])]) return 0;      /* (ii) */
+            if (off[group_add(X[i], X[j])]) return 0;     /* (iii) */
+            if (alls[group_add(X[i], Y[j])]) return 0;    /* (iv) */
         }
     return 1;
 }
@@ -66,7 +66,7 @@ static void leaf(void) {
     int cov[128] = {0}, c = 0;
     for (int i = 0; i < K; i++)
         for (int j = 0; j < K; j++) {
-            int v[3] = {md(X[i] - A[j]), md(A[j] - X[i]), md(Y[i] - A[j])};
+            int v[3] = {group_sub(X[i], A[j]), group_sub(A[j], X[i]), group_sub(Y[i], A[j])};
             for (int t = 0; t < 3; t++) if (!cov[v[t]]) { cov[v[t]] = 1; c++; }
         }
     covhist[c] += weightX;
@@ -81,7 +81,7 @@ static void searchY(int d, int start) {
         if (!allowedY[y]) continue;
         int g[24], ng = 0, ok = 1;
         for (int i = 0; i < d && ok; i++) {
-            int g1 = md(y - Y[i]), g2 = md(Y[i] - y);
+            int g1 = group_sub(y, Y[i]), g2 = group_sub(Y[i], y);
             if (g1 == g2 || usedGap[g1] || usedGap[g2]) ok = 0;
             else { usedGap[g1] = usedGap[g2] = 1; g[ng++] = g1; g[ng++] = g2; }
         }
@@ -97,14 +97,14 @@ static void searchA(int d, int start) {
         int dA[128] = {0}, alls[128] = {0};
         for (int i = 0; i < K; i++)
             for (int j = 0; j < K; j++) {
-                if (i != j) dA[md(A[i] - A[j])] = 1;
-                alls[md(A[i] + A[j])] = 1;
+                if (i != j) dA[group_sub(A[i], A[j])] = 1;
+                alls[group_add(A[i], A[j])] = 1;
             }
         int n = 0;
         for (int y = 0; y < N; y++) {
             int ok = 1;
             for (int i = 0; i < K && ok; i++)
-                if (dA[md(X[i] - y)] || alls[md(X[i] + y)]) ok = 0;
+                if (dA[group_sub(X[i], y)] || alls[group_add(X[i], y)]) ok = 0;
             allowedY[y] = ok; n += ok;
         }
         if (n >= K) searchY(0, 0);
@@ -115,13 +115,13 @@ static void searchA(int d, int start) {
            new off-diagonal sums a + A[i] must avoid X + X ((iii));
            new gaps +-(a - A[i]) must avoid D_X and earlier gaps ((i)). */
         int ok = 1, sums[13], ns = 0, g[24], ng = 0;
-        int s2 = md(2 * a);
+        int s2 = group_add(a, a);
         if (sA[s2]) ok = 0; else { sA[s2] = 1; sums[ns++] = s2; }
         for (int i = 0; i < d && ok; i++) {
-            int s = md(a + A[i]);
+            int s = group_add(a, A[i]);
             if (sA[s] || sXX[s]) { ok = 0; break; }
             sA[s] = 1; sums[ns++] = s;
-            int g1 = md(a - A[i]), g2 = md(A[i] - a);
+            int g1 = group_sub(a, A[i]), g2 = group_sub(A[i], a);
             if (g1 == g2 || usedGap[g1] || usedGap[g2]) { ok = 0; break; }
             usedGap[g1] = usedGap[g2] = 1; g[ng++] = g1; g[ng++] = g2;
         }
@@ -142,18 +142,16 @@ static int cmpu(const void *a, const void *b) {
     unsigned long long x = *(const unsigned long long *)a, y = *(const unsigned long long *)b;
     return x < y ? -1 : x > y;
 }
-static int gcd(int a, int b) { while (b) { int t = a % b; a = b; b = t; } return a; }
-static int units[128], nunits;
 static unsigned long long nsidon, nreps;
 
 /* is X the least-rank member of its affine orbit? if so return the orbit size, else 0 */
 static unsigned long long rep_weight(void) {
     unsigned long long r0 = rank_of(X);
-    unsigned long long *ranks = malloc(sizeof(unsigned long long) * nunits * N);
+    unsigned long long *ranks = malloc(sizeof(unsigned long long) * group_unit_count * N);
     int img[12], n = 0;
-    for (int u = 0; u < nunits; u++)
+    for (int u = 0; u < group_unit_count; u++)
         for (int t = 0; t < N; t++) {
-            for (int i = 0; i < K; i++) img[i] = md(units[u] * X[i] + t);
+            for (int i = 0; i < K; i++) img[i] = group_affine(u, X[i], t);
             qsort(img, K, sizeof(int), cmpi);
             unsigned long long r = rank_of(img);
             if (r < r0) { free(ranks); return 0; }
@@ -173,7 +171,7 @@ static void enumX(int d, int start) {
         int sc[128] = {0};
         for (int i = 0; i < K; i++)
             for (int j = i; j < K; j++)
-                if (sc[md(X[i] + X[j])]++) return;
+                if (sc[group_add(X[i], X[j])]++) return;
         nsidon++;
         unsigned long long w = rep_weight();
         if (!w) return;
@@ -183,8 +181,8 @@ static void enumX(int d, int start) {
         memset(sA, 0, sizeof sA);
         for (int i = 0; i < K; i++)
             for (int j = 0; j < K; j++) {
-                if (i != j) { dX[md(X[i] - X[j])] = 1; usedGap[md(X[i] - X[j])] = 1; }
-                sXX[md(X[i] + X[j])] = 1;
+                if (i != j) { dX[group_sub(X[i], X[j])] = 1; usedGap[group_sub(X[i], X[j])] = 1; }
+                sXX[group_add(X[i], X[j])] = 1;
             }
         searchA(0, 0);
         return;
@@ -193,13 +191,16 @@ static void enumX(int d, int start) {
 }
 
 int main(int argc, char **argv) {
-    if (argc < 3) { fprintf(stderr, "usage: %s N k\n", argv[0]); return 2; }
+    if (argc < 3) { fprintf(stderr, "usage: %s N k [cyclic factors of N]\n", argv[0]); return 2; }
     N = atoi(argv[1]); K = atoi(argv[2]);
     if (N < 3 || N > 128 || K < 1 || K > 11) return 2;
+    if (!init_group(N, argc - 3, argv + 3)) {
+        fprintf(stderr, "cyclic factors must be integers >= 2 with product N\n");
+        return 2;
+    }
     for (int n = 0; n < 130; n++)
         for (int j = 0; j < 12; j++)
             binom[n][j] = (j == 0) ? 1 : (n == 0 ? 0 : binom[n - 1][j - 1] + binom[n - 1][j]);
-    for (int u = 1; u < N; u++) if (gcd(u, N) == 1) units[nunits++] = u;
     enumX(0, 0);
     printf("N=%d k=%d: Sidon k-sets (by sums) %llu, affine orbits of X %llu\n", N, K, nsidon, nreps);
     printf("complete triples rechecked by full(): %llu, rejected by full(): %llu\n", leaves, rejected);

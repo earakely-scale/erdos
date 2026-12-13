@@ -1,4 +1,4 @@
-/* Exhaustive count of labelled admissible triples (A,X,Y), |A|=|X|=|Y|=k, in Z_N.
+/* Exhaustive count of labelled admissible triples (A,X,Y), |A|=|X|=|Y|=k, in Z_N or a product of cyclic groups.
 
    Admissible = conditions (i)-(iv) of Lemma 1 (NOTES.md §2) read modulo N, exactly as in the
    accepted predicate cyclic_conditions of check_examples.py:
@@ -8,7 +8,7 @@
      (iii) x + x' is not a + a' with a != a' (x = x' included);
      (iv)  x + y is not a + a' (a = a' included).
 
-   Symmetry: z -> u z + t (u a unit of Z_N), applied to all three sets, preserves (i)-(iv).
+   Symmetry: z -> u z + t (u a coordinatewise unit), applied to all three sets, preserves (i)-(iv).
    A runs over one representative per affine orbit (the lexicographically first k-subset of the
    orbit met in lexicographic order); every (X,Y) is enumerated for that representative, and the
    count is multiplied by the size of the orbit of A. This counts labelled triples exactly: g maps
@@ -24,16 +24,16 @@
    Output: number of Sidon k-sets, number of A orbits, labelled triple count, the distribution of
    the shift-2 coverage |(X-A) u (A-X) u (Y-A)| and of |X n Y|, and the first witness found.
 
-   Usage: admissible_kkk N k        (N <= 128) */
+   Usage: admissible_kkk N k [cyclic factors of N]        (N <= 128) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "product_group.h"
 
 typedef unsigned __int128 u128;
 static int N, K;
 #define BIT(i) (((u128)1) << (i))
 
-static int md(int v) { v %= N; return v < 0 ? v + N : v; }
 static int popc(u128 m) { return __builtin_popcountll((unsigned long long)m) + __builtin_popcountll((unsigned long long)(m >> 64)); }
 
 /* rank of a sorted k-subset in the combinatorial number system */
@@ -58,7 +58,7 @@ static void found_triple(void) {
     for (int i = 0; i < K; i++) { mx |= BIT(X[i]); my |= BIT(Y[i]); }
     for (int i = 0; i < K; i++)
         for (int j = 0; j < K; j++) {
-            cov |= BIT(md(X[i] - A[j])) | BIT(md(A[j] - X[i])) | BIT(md(Y[i] - A[j]));
+            cov |= BIT(group_sub(X[i], A[j])) | BIT(group_sub(A[j], X[i])) | BIT(group_sub(Y[i], A[j]));
         }
     covhist[popc(cov)] += weightA;
     meethist[popc(mx & my)] += weightA;
@@ -75,7 +75,7 @@ static void searchY(int depth, int start, u128 P, u128 used) {
         if (!(P & BIT(y))) continue;
         u128 add = 0; int ok = 1;
         for (int i = 0; i < depth; i++) {
-            int g1 = md(y - Y[i]), g2 = md(Y[i] - y);
+            int g1 = group_sub(y, Y[i]), g2 = group_sub(Y[i], y);
             u128 b1 = BIT(g1), b2 = BIT(g2);
             if (g1 == g2 || ((used | add) & (b1 | b2))) { ok = 0; break; }
             add |= b1 | b2;
@@ -93,13 +93,13 @@ static void searchX(int depth, int start, u128 used, u128 P) {
         return;
     }
     for (int x = start; x < N; x++) {
-        if (offA & BIT(md(2 * x))) continue;                 /* (iii), x = x' */
+        if (offA & BIT(group_add(x, x))) continue;                 /* (iii), x = x' */
         u128 add = 0; int ok = 1;
         for (int i = 0; i < depth; i++) {
-            int g1 = md(x - X[i]), g2 = md(X[i] - x);
+            int g1 = group_sub(x, X[i]), g2 = group_sub(X[i], x);
             u128 b1 = BIT(g1), b2 = BIT(g2);
             if (g1 == g2 || ((used | add) & (b1 | b2))) { ok = 0; break; }   /* (i) */
-            if (offA & BIT(md(x + X[i]))) { ok = 0; break; }               /* (iii) */
+            if (offA & BIT(group_add(x, X[i]))) { ok = 0; break; }               /* (iii) */
             add |= b1 | b2;
         }
         if (!ok) continue;
@@ -110,7 +110,6 @@ static void searchX(int depth, int start, u128 used, u128 P) {
     }
 }
 
-static int units[128], nunits;
 
 static int cmp_int(const void *a, const void *b) { return *(const int *)a - *(const int *)b; }
 
@@ -118,9 +117,9 @@ static int cmp_int(const void *a, const void *b) { return *(const int *)a - *(co
 static unsigned long long mark_orbit(const int *a) {
     unsigned long long size = 0;
     int img[12];
-    for (int ui = 0; ui < nunits; ui++)
+    for (int ui = 0; ui < group_unit_count; ui++)
         for (int t = 0; t < N; t++) {
-            for (int i = 0; i < K; i++) img[i] = md(units[ui] * a[i] + t);
+            for (int i = 0; i < K; i++) img[i] = group_affine(ui, a[i], t);
             qsort(img, K, sizeof(int), cmp_int);
             unsigned long long r = rank_of(img);
             if (!(seen[r >> 3] & (1 << (r & 7)))) { seen[r >> 3] |= 1 << (r & 7); size++; }
@@ -134,13 +133,13 @@ static void process_rep(void) {
     DA = offA = allA = 0;
     for (int i = 0; i < K; i++)
         for (int j = 0; j < K; j++) {
-            if (i != j) { DA |= BIT(md(A[i] - A[j])); offA |= BIT(md(A[i] + A[j])); }
-            allA |= BIT(md(A[i] + A[j]));
+            if (i != j) { DA |= BIT(group_sub(A[i], A[j])); offA |= BIT(group_add(A[i], A[j])); }
+            allA |= BIT(group_add(A[i], A[j]));
         }
     for (int x = 0; x < N; x++) {
         u128 m = 0;
         for (int y = 0; y < N; y++)
-            if (!(DA & BIT(md(x - y))) && !(allA & BIT(md(x + y)))) m |= BIT(y);   /* (ii), (iv) */
+            if (!(DA & BIT(group_sub(x, y))) && !(allA & BIT(group_add(x, y)))) m |= BIT(y);   /* (ii), (iv) */
         allowedAt[x] = m;
     }
     countAX = countAXY = 0;
@@ -165,7 +164,7 @@ static void searchA(int depth, int start, u128 used) {
     for (int a = start; a < N; a++) {
         u128 add = 0; int ok = 1;
         for (int i = 0; i < depth; i++) {
-            int g1 = md(a - A[i]), g2 = md(A[i] - a);
+            int g1 = group_sub(a, A[i]), g2 = group_sub(A[i], a);
             u128 b1 = BIT(g1), b2 = BIT(g2);
             if (g1 == g2 || ((used | add) & (b1 | b2))) { ok = 0; break; }
             add |= b1 | b2;
@@ -176,21 +175,21 @@ static void searchA(int depth, int start, u128 used) {
     }
 }
 
-static int gcd(int a, int b) { while (b) { int t = a % b; a = b; b = t; } return a; }
 
 int main(int argc, char **argv) {
-    if (argc < 3) { fprintf(stderr, "usage: %s N k\n", argv[0]); return 2; }
+    if (argc < 3) { fprintf(stderr, "usage: %s N k [cyclic factors of N]\n", argv[0]); return 2; }
     N = atoi(argv[1]); K = atoi(argv[2]);
     if (N < 2 || N > 128 || K < 1 || K > 11) { fprintf(stderr, "need 2<=N<=128, 1<=k<=11\n"); return 2; }
+    if (!init_group(N, argc - 3, argv + 3)) {
+        fprintf(stderr, "cyclic factors must be integers >= 2 with product N\n");
+        return 2;
+    }
     for (int n = 0; n < 130; n++)
         for (int j = 0; j < 12; j++)
             binom[n][j] = (j == 0) ? 1 : (n == 0 ? 0 : binom[n - 1][j - 1] + binom[n - 1][j]);
     unsigned long long nsub = binom[N][K];
     seen = calloc(nsub / 8 + 1, 1);
     if (!seen) { fprintf(stderr, "out of memory\n"); return 1; }
-    nunits = 0;
-    for (int u = 1; u < N; u++) if (gcd(u, N) == 1) units[nunits++] = u;
-    if (N == 2) { units[0] = 1; nunits = 1; }
     searchA(0, 0, 0);
     printf("N=%d k=%d: Sidon k-sets %llu, affine orbits of A %llu\n", N, K, nsidon, norbits);
     printf("labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: %llu\n", totalAX);

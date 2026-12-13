@@ -1,0 +1,41 @@
+Tuple arithmetic (3, 5, 5) passed for 5625 sums, 5625 differences and 32 unit permutations.
+Tuple arithmetic (5, 15) passed for 5625 sums, 5625 differences and 32 unit permutations.
+C5 x C15 to C3 x C5 x C5: bijection and all 5625 additions checked.
+C12, k=2: both searches reproduce 5280 triples and the coverage histogram {9: 3072, 10: 1344, 11: 864}.
+C27, k=3: both searches reproduce 130248 triples and the coverage histogram {21: 22842, 22: 35964, 23: 45198, 24: 26244}.
+C48, k=4: both searches reproduce 9216 triples and the coverage histogram {37: 1536, 38: 1536, 39: 3072, 41: 3072}.
+C4 x C4, k=2: all 1728000 triples checked directly, 73728 admissible, coverage {9: 24576, 10: 6144, 11: 43008}.
+Direct witness (75,), k=4: all four conditions hold, coverage 41.
+Direct witness (3, 5, 5), k=4: all four conditions hold, coverage 43.
+
+C75, A-first
+N=75 k=5: Sidon k-sets 8619750, affine orbits of A 2916
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 6925380000
+labelled admissible triples: 0
+coverage distribution:
+|X n Y| distribution:
+no admissible triple
+
+C75, X-first
+N=75 k=5: Sidon k-sets (by sums) 8619750, affine orbits of X 2916
+complete triples rechecked by full(): 0, rejected by full(): 0
+labelled admissible triples: 0
+coverage distribution:
+no admissible triple
+
+C3 x C5 x C5, A-first
+group = C3 x C5 x C5
+N=75 k=5: Sidon k-sets 8542800, affine orbits of A 3667
+labelled pairs (A,X) with (i),(iii) and at least k residues allowed for Y: 7162380000
+labelled admissible triples: 0
+coverage distribution:
+|X n Y| distribution:
+no admissible triple
+
+C3 x C5 x C5, X-first
+group = C5 x C15
+N=75 k=5: Sidon k-sets (by sums) 8542800, affine orbits of X 3667
+complete triples rechecked by full(): 0, rejected by full(): 0
+labelled admissible triples: 0
+coverage distribution:
+no admissible triple

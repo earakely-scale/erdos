@@ -43,6 +43,7 @@ $N-o(N)$ residues as $k\to\infty$ remains open.
 | No exact tiling (T) with (i)–(iv) in $\mathbb Z_{3k^2}$ for $k=2,3$ | computation, exact, two independent ways (`sat3.py` with cadical; `tiling_bruteforce.py`) |
 | Maximum shift-2 coverage for admissible $(k,k,k)$ at $N=3k^2$, $k=2,3,4$ | 11 of 12, 24 of 27 and 41 of 48 residues by [exact enumeration](NEAR_TILING.md). At $k=4$ every system has one common point of $X,Y$. |
 | No $(5,5,5)$ with (i)–(iv) in $\mathbb Z_N$, permitted coincidences allowed, at $N=67,71,75,79$; so no balanced system in $\mathbb Z_{3k^2}$ at $k=5$ | computation, exact: two independent exhaustive enumerations at $N=75$, one at $67,71,79$; both reproduce the accepted $k=2,3,4$ tables (t-e264bde10d, [ADMISSIBLE_555.md](ADMISSIBLE_555.md)); cyclic model only |
+| Largest common size of three admissible sets in each abelian group of order 75 | Four. Two exhaustive searches exclude five in the noncyclic group as well, and direct witnesses attain four in both groups. [Order-75 classification](ORDER_75.md) |
 | $\limsup_L\max(\lvert A\rvert+\lvert X\rvert+\lvert Y\rvert)/\sqrt L\in[\sqrt2,\sqrt3]$: its value | **open** |
 | The 34 partitions and t-6e4b61e654 | **open**, not addressed |
 
