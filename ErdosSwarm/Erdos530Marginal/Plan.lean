@@ -70,8 +70,9 @@ theorem bern_thin (U : Finset ℕ) {a c : ℝ} (f : Finset ℕ → ℝ) :
 theorem threshold_bound (G : SimpleGraph ℕ) (w : ℕ → ℕ) (U : Finset ℕ)
     {sel : Finset ℕ → Finset ℕ} (hsel : Selection G U sel) {b u : ℝ} (hb0 : 0 < b)
     (hb1 : b < 1) (hu0 : 0 ≤ u) (hu1 : u ≤ b * (1 - b)) :
-    ∑ v ∈ U, (w v : ℝ) * max (marg U b sel v - u) 0 ≤ (1 - u / b) ^ 2 * alphaW G w U := by
-  sorry
+    ∑ v ∈ U, (w v : ℝ) * max (marg U b sel v - u) 0 ≤ (1 - u / b) ^ 2 * alphaW G w U :=
+  threshold_bound_of_mean G w U hsel hb0 hb1 hu0 hu1
+    (fun w' T _ ha0 ha1 => weighted_graph_mean G w' T ha0 ha1) fun _ _ f => bern_thin U f
 
 /-- L1 (Lemma 1). `∑ w_v p_v² ≤ d(q) α_w(G)`: integrate L1d over `u ∈ [0, h]`, `h = q(1−q)`,
 and add `(q − h)` times L1d at `u = h`. -/
