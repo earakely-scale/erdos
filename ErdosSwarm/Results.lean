@@ -236,6 +236,7 @@ import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos619
 import ErdosSwarm.Erdos611Sharp
+import ErdosSwarm.Erdos611BollobasErdos
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos652Elekes
@@ -1805,6 +1806,11 @@ theorem erdos_619_variants_add_edges_diam_three : type_of% @_root_.Erdos619.erdo
 at least `2`. It is the complement of a clique of `m` hubs, each carrying `m - 1` pendant leaves. -/
 theorem erdos_611_variants_bollobas_erdos_sharp : type_of% @_root_.Erdos611.erdos_611.variants.bollobas_erdos_sharp :=
   ErdosSwarm.Erdos611.bollobas_erdos_sharp
+
+/-- Erdős #611, `variants.bollobas_erdos` (Bollobás–Erdős): if every maximal clique of a graph on
+`n` vertices has at least `n + 3 - 2√n` vertices, then `τ(G) = 1`. A smallest maximal clique `I`
+with `M = n - |I|` satisfies `4|I| ≤ (M + 1)²` unless some vertex is adjacent to all others. -/
+theorem erdos_611_variants_bollobas_erdos : type_of% @_root_.Erdos611.erdos_611.variants.bollobas_erdos := ErdosSwarm.Erdos611.bollobas_erdos
 
 /-- Erdős #674: `x^x y^y = z^z` has a solution with `x, y, z > 1`, e.g. Ko's
 `(2^12 3^6, 2^8 3^8, 2^11 3^7)` (the exponents of `2` and of `3` balance). -/
