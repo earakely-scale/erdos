@@ -86,7 +86,8 @@ theorem lt_five_of_mem_baseFiveShortWord {m r : ℕ} (hr : r ∈ baseFiveShortWo
   · omega
   · omega
 
-private theorem foldl_zeros_of_no_overflow (k a : ℕ) :
+/-- Once the overflow is zero, any number of higher zero digits preserves the carry pair. -/
+theorem foldl_zeros_of_no_overflow (k a : ℕ) :
     (List.replicate k 0).foldl (fun p r => baseFiveStep r p) (a, 0) = (a, 0) := by
   induction k with
   | zero => rfl
