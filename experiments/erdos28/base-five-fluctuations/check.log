@@ -1,0 +1,9 @@
+Widths 0 through 5 cover 3906 targets and 66430 ordered pairs.
+Both carry coordinates factor. The complete and unfinished word histograms match direct sums.
+The length-two words (0,3) and (1,3) give reset factors 2 and 5.
+Depth 14 has 4782968 completed words and 4782969 unfinished words.
+The unfinished probability is 4782969/6103515625. All word probabilities sum to 1.
+First-cycle rewards put the mean per digit in [519744736390/1000000000000, 519808284270/1000000000000].
+The exponent certificate refines it to [519784690862/1000000000000, 519800685215/1000000000000].
+158733/1000000 < variance per base-five digit < 159349/1000000.
+Enclosure width 616/1000000.
