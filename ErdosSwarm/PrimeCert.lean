@@ -3,8 +3,8 @@ import Mathlib.NumberTheory.LucasPrimality
 /-!
 # Kernel-checked Pratt (Lucas) primality certificates
 
-`norm_num` proves `Nat.Prime p` by trial division up to `√p`; around `p ≈ 10¹²` this already
-exhausts the kernel's recursion depth. Here `powModAux` is binary modular exponentiation by
+`norm_num` proves `Nat.Prime p` by trial division up to `√p`; around `p ≈ 10¹²` this can
+exhaust the kernel's recursion depth, depending on the environment. Here `powModAux` is binary modular exponentiation by
 structural recursion on a fuel argument, so `decide +kernel` evaluates it with the kernel's
 GMP-accelerated `Nat` operations, and `prime_of_lucas` turns Mathlib's `lucas_primality` into a
 certificate in `ℕ`: a witness `a`, the factorization of `p - 1` as a list of prime powers, and the
