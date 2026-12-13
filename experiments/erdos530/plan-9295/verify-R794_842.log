@@ -1,0 +1,75 @@
+$ python3 -B edge_ends.py verify 794
+n=794 centers=372 i=26..397 records=3513 min_slack=160504
+verified 3513 records (437 scalar replays) in 252.3 s: all pass
+$ python3 -B edge_ends.py verify 796
+n=796 centers=371 i=28..398 records=3500 min_slack=62690050
+verified 3500 records (434 scalar replays) in 250.3 s: all pass
+$ python3 -B edge_ends.py verify 798
+n=798 centers=370 i=30..399 records=3489 min_slack=64888251
+verified 3489 records (436 scalar replays) in 252.5 s: all pass
+$ python3 -B edge_ends.py verify 800
+n=800 centers=369 i=32..400 records=3480 min_slack=212297664
+verified 3480 records (432 scalar replays) in 247.6 s: all pass
+$ python3 -B edge_ends.py verify 802
+n=802 centers=368 i=34..401 records=3472 min_slack=24165761
+verified 3472 records (435 scalar replays) in 244.6 s: all pass
+$ python3 -B edge_ends.py verify 804
+n=804 centers=367 i=36..402 records=3464 min_slack=217599680
+verified 3464 records (429 scalar replays) in 240.7 s: all pass
+$ python3 -B edge_ends.py verify 806
+n=806 centers=366 i=38..403 records=3457 min_slack=25724514
+verified 3457 records (428 scalar replays) in 243.3 s: all pass
+$ python3 -B edge_ends.py verify 808
+n=808 centers=365 i=40..404 records=3449 min_slack=19448988
+verified 3449 records (430 scalar replays) in 240.7 s: all pass
+$ python3 -B edge_ends.py verify 810
+n=810 centers=364 i=42..405 records=3441 min_slack=88573090
+verified 3441 records (431 scalar replays) in 243.7 s: all pass
+$ python3 -B edge_ends.py verify 812
+n=812 centers=363 i=44..406 records=3433 min_slack=493026588
+verified 3433 records (429 scalar replays) in 221.2 s: all pass
+$ python3 -B edge_ends.py verify 814
+n=814 centers=362 i=46..407 records=3427 min_slack=94706429
+verified 3427 records (424 scalar replays) in 219.4 s: all pass
+$ python3 -B edge_ends.py verify 816
+n=816 centers=361 i=48..408 records=3421 min_slack=162908506
+verified 3421 records (428 scalar replays) in 224.6 s: all pass
+$ python3 -B edge_ends.py verify 818
+n=818 centers=360 i=50..409 records=3415 min_slack=103580549
+verified 3415 records (425 scalar replays) in 311.6 s: all pass
+$ python3 -B edge_ends.py verify 820
+n=820 centers=359 i=52..410 records=3407 min_slack=205369829
+verified 3407 records (421 scalar replays) in 304.2 s: all pass
+$ python3 -B edge_ends.py verify 822
+n=822 centers=358 i=54..411 records=3399 min_slack=57185934
+verified 3399 records (422 scalar replays) in 280.7 s: all pass
+$ python3 -B edge_ends.py verify 824
+n=824 centers=357 i=56..412 records=3391 min_slack=51223431
+verified 3391 records (422 scalar replays) in 283.2 s: all pass
+$ python3 -B edge_ends.py verify 826
+n=826 centers=356 i=58..413 records=3383 min_slack=45966051
+verified 3383 records (420 scalar replays) in 282.0 s: all pass
+$ python3 -B edge_ends.py verify 828
+n=828 centers=355 i=60..414 records=3375 min_slack=12766731
+verified 3375 records (419 scalar replays) in 292.6 s: all pass
+$ python3 -B edge_ends.py verify 830
+n=830 centers=354 i=62..415 records=3367 min_slack=28886525
+verified 3367 records (416 scalar replays) in 256.1 s: all pass
+$ python3 -B edge_ends.py verify 832
+n=832 centers=353 i=64..416 records=3359 min_slack=143788559
+verified 3359 records (419 scalar replays) in 284.7 s: all pass
+$ python3 -B edge_ends.py verify 834
+n=834 centers=352 i=66..417 records=3351 min_slack=119056406
+verified 3351 records (419 scalar replays) in 285.6 s: all pass
+$ python3 -B edge_ends.py verify 836
+n=836 centers=351 i=68..418 records=3343 min_slack=164749701
+verified 3343 records (417 scalar replays) in 305.6 s: all pass
+$ python3 -B edge_ends.py verify 838
+n=838 centers=350 i=70..419 records=3335 min_slack=1106841
+verified 3335 records (410 scalar replays) in 225.9 s: all pass
+$ python3 -B edge_ends.py verify 840
+n=840 centers=349 i=72..420 records=3327 min_slack=30018681
+verified 3327 records (411 scalar replays) in 236.2 s: all pass
+$ python3 -B edge_ends.py verify 842
+n=842 centers=348 i=74..421 records=3319 min_slack=81215928
+verified 3319 records (413 scalar replays) in 234.9 s: all pass
