@@ -1,0 +1,17 @@
+ordered pairs: 4782969, both carry counts agree on 78125 residues
+offsets (0,), modulus 15625: 1 rational profiles, 729 unresolved
+offsets (0, 0), modulus 15625: 1 rational profiles, 729 unresolved
+offsets (0, 1), modulus 15625: 375 rational profiles, 1457 unresolved
+joint pair ((0,0),(1,2)): probability in [187/31250, 1009/46875]
+offsets (0, 1, 1, 4), modulus 15625: 759 rational profiles, 2183 unresolved
+offsets (0, 5), modulus 15625: 300 rational profiles, 2425 unresolved
+offsets (0, 3, 7, 11), modulus 15625: 1187 rational profiles, 2905 unresolved
+offsets (0, 2, 25), modulus 15625: 1110 rational profiles, 4025 unresolved
+offsets (0, 5, 26), modulus 15625: 1406 rational profiles, 4051 unresolved
+offsets (0, 31, 125), modulus 15625: 1676 rational profiles, 6625 unresolved
+translated group tuples: 5 intervals, 9782 stopped positions
+adjacent depth 7: signed 1560, unresolved 4373, modulus 78125
+adjacent depth 9: signed 39812, unresolved 39365, modulus 1953125
+adjacent depth 11: signed 995788, unresolved 354293, modulus 48828125
+shared high part depth 13: signed 74688092, unresolved 1594323, modulus 1220703125
+adjacent correlation in [73093769/3662109375, 15256483/732421875]
