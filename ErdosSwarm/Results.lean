@@ -118,6 +118,7 @@ import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos494PowTwo
 import ErdosSwarm.Erdos494Kruyt
 import ErdosSwarm.Erdos503LowerBound
+import ErdosSwarm.Erdos501Gladysz
 import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos494SelfridgeStraus
 import ErdosSwarm.Erdos494PrimeDivisor
@@ -2086,6 +2087,11 @@ theorem erdos_983_variants_upper_bound : type_of% @_root_.Erdos983.erdos_983.var
 least `⌊n/2⌋` triangles. -/
 theorem erdos_1010_variants_rademacher : type_of% @_root_.Erdos1010.erdos_1010.variants.rademacher :=
   ErdosSwarm.Erdos1010.rademacher_fin
+
+/-- Erdős #501, `variants.gladysz_size2` (Gładysz 1962): if every `A x` is closed with measure
+`< 1`, some two distinct reals are independent (`x ∉ A y`, `y ∉ A x`). Tonelli on
+`⋃_I closure {x | I ∩ A x = ∅} ×ˢ I` over rational intervals `I`, restricted to `(0, 3)²`. -/
+theorem erdos_501_variants_gladysz_size2 : type_of% @_root_.Erdos501.erdos_501.variants.gladysz_size2 := ErdosSwarm.Erdos501.gladysz_size2
 
 /-- Erdős #1009, Sauer's example: for `n = 2r + 4`, the graph `K_{4,r,r}` plus a `K₄` on the
 4-part has `⌊n²/4⌋ + 2n - 6` edges, and any family of its triangles that pairwise share at most one

@@ -1138,6 +1138,7 @@ import ErdosSwarm.Erdos934OddCycle
 import ErdosSwarm.Erdos934HTwoFive
 import ErdosSwarm.Erdos934HSixThree
 import ErdosSwarm.Erdos934HSevenThree
+import ErdosSwarm.Erdos501Gladysz
 import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos273
 import ErdosSwarm.Erdos105
