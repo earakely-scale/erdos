@@ -1110,6 +1110,7 @@ import ErdosSwarm.Erdos370
 import ErdosSwarm.Erdos379
 import ErdosSwarm.Erdos727
 import ErdosSwarm.Erdos270Linear
+import ErdosSwarm.Erdos267RatioTwo
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos1033ThreeHalves
 import ErdosSwarm.Erdos1033Butterfly
