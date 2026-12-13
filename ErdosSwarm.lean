@@ -36,6 +36,7 @@ import ErdosSwarm.Erdos141Ten
 import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos1189Simpson
 import ErdosSwarm.Erdos1199Hindman
+import ErdosSwarm.Erdos1199Finite
 import ErdosSwarm.Erdos1209
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Mono
