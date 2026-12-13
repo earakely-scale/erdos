@@ -53,10 +53,7 @@ theorem weighted_graph_mean (G : SimpleGraph ℕ) (w : ℕ → ℕ) (U : Finset 
       b ^ 2 * alphaW G w U + b * (1 - b) * ∑ v ∈ U, (w v : ℝ) := by
   sorry
 
-/-- L1c. Thinning: a Bernoulli(`c`) subset of a Bernoulli(`a`) subset is Bernoulli(`ac`). -/
-theorem bern_thin (U : Finset ℕ) {a c : ℝ} (f : Finset ℕ → ℝ) :
-    bern U (a * c) f = bern U a (fun T => bern T c f) := by
-  sorry
+/- L1c `bern_thin` is proved in `Thin.lean` (root-imported). -/
 
 /-- L1d. The threshold bound (4): `∑ w_v (p_v − u)₊ ≤ (1 − u/q)² α_w(G)` for
 `0 ≤ u ≤ q(1−q)`. Apply L1b conditionally after a first retention `q/a`, `a = 1 − u/q`
