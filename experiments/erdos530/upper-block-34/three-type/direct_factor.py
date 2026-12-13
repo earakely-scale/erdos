@@ -13,7 +13,13 @@
    exact vanishing by division by the cyclotomic polynomial, compared with the
    Ramanujan-sum identity and with inequality (2).
 3. Coverage table for k = 2..30 over all abelian groups of order 3k^2, the
-   k = 25 listing, and the prime-power corollary for p^a <= 10^6.
+   k = 25 listing, and the prime-power corollary for p^a <= 10^6. Besides (5)
+   and the accepted enumerations (k <= 5), the table applies the accepted
+   prime-size theorem (PRIME_TILINGS.md: no group of order 3p^2) and the
+   G[2] test |G[2]| <= k of section 5, in that order.
+4. The G[2] lemma on every tiling (T) with k = 2 in Z_12 and C_2 x C_6:
+   G[2] lies in Y - A, and when Y is Sidon each coset a + G[2] holds at
+   most one point of Y.
 
 Run from the repository root:
     python3 -ISB experiments/erdos530/upper-block-34/three-type/direct_factor.py
@@ -337,7 +343,17 @@ def criterion(G, k):
 def is_cyclic(G):
     return len({p for p, _ in G}) == len(G)
 
+def is_prime(n):
+    return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+
+def two_rank(G):
+    """log_2 |G[2]|: the number of cyclic 2-power factors."""
+    return sum(1 for p, _ in G if p == 2)
+
+CLASSES = ["cyclic", "criterion", "enumeration", "prime", "two_torsion", "open"]
+
 def status(G, k):
+    """First class that excludes G (CLASSES order), with the sets P of (5)."""
     good = criterion(G, k)
     if is_cyclic(G):
         return "cyclic", good
@@ -345,24 +361,43 @@ def status(G, k):
         return "criterion", good
     if k <= 5:
         return "enumeration", good
+    if is_prime(k):
+        return "prime", good          # PRIME_TILINGS.md: every group of order 3p^2
+    if 2 ** two_rank(G) > k:
+        return "two_torsion", good    # section 5: |G[2]| <= k
     return "open", good
 
 def part3(log):
     log.append("== Part 3: abelian groups of order 3k^2, k = 2..30 ==")
-    log.append("k   groups cyclic criterion(noncyclic) enumeration open | open groups (invariant factors)")
+    log.append("k   groups cyclic criterion(noncyclic) enumeration prime-size G[2] open"
+               " | open groups (invariant factors)")
+    total = {c: 0 for c in CLASSES}
+    extra = []
     for k in range(2, 31):
         N = 3 * k * k
         rows = list(groups_of_order(N))
-        cnt = {"cyclic": 0, "criterion": 0, "enumeration": 0, "open": 0}
+        cnt = {c: 0 for c in CLASSES}
         opens = []
         for G in rows:
             st, good = status(G, k)
             cnt[st] += 1
+            total[st] += 1
             if st == "open":
                 opens.append(",".join(map(str, invariant_factors(G))))
-        log.append("%-3d %6d %6d %9d %11d %6d | %s" % (
+            if st in ("prime", "two_torsion"):
+                extra.append("  k=%-2d %-11s %s" % (
+                    k, st, ",".join(map(str, invariant_factors(G)))))
+            # the G[2] test never contradicts an earlier class: where it applies
+            # to a group already excluded, that group is one of the k <= 5 ones
+            if 2 ** two_rank(G) > k and st not in ("two_torsion", "open"):
+                assert st == "enumeration", (k, G, st)
+        log.append("%-3d %6d %6d %9d %11d %10d %4d %4d | %s" % (
             k, len(rows), cnt["cyclic"], cnt["criterion"], cnt["enumeration"],
-            cnt["open"], "; ".join(opens)))
+            cnt["prime"], cnt["two_torsion"], cnt["open"], "; ".join(opens)))
+    log.append("totals over 2<=k<=30: %d groups; %s" % (
+        sum(total.values()), ", ".join("%s %d" % (c, total[c]) for c in CLASSES)))
+    log.append("excluded by the prime-size theorem or the G[2] test (invariant factors):")
+    log.extend(extra)
     # cyclic groups: the criterion itself reproduces the cyclic theorem for k >= 4
     miss = [k for k in range(2, 400)
             if not criterion([(p, e) for p, e in factor(3 * k * k).items()], k)]
@@ -398,11 +433,47 @@ def part3(log):
         assert not bad, (p, bad)
         log.append("k=%d^a, a<=15: criterion applies iff %s" % (p, label))
 
+# ------------------------------------------------------------------ part 4
+
+def part4(log):
+    log.append("== Part 4: the G[2] lemma on all tilings (T) with k = 2 ==")
+    for G in [[(3, 1), (2, 2)], [(2, 1), (2, 1), (3, 1)]]:
+        Gr = Group(G)
+        zero = tuple([0] * len(Gr.mods))
+        H = [g for g in Gr.elems if Gr.add(g, g) == zero]
+        pairs = list(combinations(Gr.elems, 2))
+        tilings = with_sidon_Y = 0
+        for a1 in Gr.elems[1:]:
+            A = (zero, a1)
+            for X in pairs:
+                AX = [Gr.sub(a, x) for a in A for x in X]
+                XA = [Gr.sub(x, a) for a in A for x in X]
+                if len(set(AX + XA)) < 8:
+                    continue
+                for Y in pairs:
+                    YA = [Gr.sub(y, a) for a in A for y in Y]
+                    if len(set(AX + XA + YA)) != Gr.N:
+                        continue
+                    tilings += 1
+                    # first half: (T) alone puts all of G[2] into Y - A
+                    assert all(h in YA for h in H), (G, A, X, Y)
+                    if Gr.add(Gr.sub(Y[0], Y[1]), Gr.sub(Y[0], Y[1])) != zero:
+                        with_sidon_Y += 1
+                        # second half: one point of Y per coset a + G[2]
+                        for a in A:
+                            assert sum(Gr.sub(y, a) in H for y in Y) <= 1
+                        assert len(H) <= 2, (G, A, X, Y)
+        log.append("%-16s |G[2]| = %d: tilings (T) with 0 in A %4d, all with G[2] in Y-A;"
+                   " with Y Sidon %4d" % (name(G), len(H), tilings, with_sidon_Y))
+
 def main():
+    if not __debug__:
+        raise RuntimeError("run with assertions enabled (no -O)")
     log = []
     part1(log)
     part2(log)
     part3(log)
+    part4(log)
     print("\n".join(log))
 
 if __name__ == "__main__":

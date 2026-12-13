@@ -46,7 +46,7 @@ $N-o(N)$ residues as $k\to\infty$ remains open.
 | Noncyclic abelian groups of orders 12, 27 and 48 | Only $C_2\times C_6$ and $C_3\times C_9$ admit balanced triples, with 576 and 103,518 labelled triples and maximum coverages 9 and 24. [Classification, witnesses and two paper exclusions](ABELIAN_SMALL.md) |
 | No $(5,5,5)$ with (i)–(iv) in $\mathbb Z_N$, permitted coincidences allowed, at $N=67,71,75,79$; so no balanced system in $\mathbb Z_{3k^2}$ at $k=5$ | computation, exact: two independent exhaustive enumerations at $N=75$, one at $67,71,79$; both reproduce the accepted $k=2,3,4$ tables (t-e264bde10d, [ADMISSIBLE_555.md](ADMISSIBLE_555.md)); cyclic model only |
 | Largest common size of three admissible sets in each abelian group of order 75 | Four. Two exhaustive searches exclude five in the noncyclic group as well, and direct witnesses attain four in both groups. [Order-75 classification](ORDER_75.md) |
-| No balanced system with (i) and (T) in an abelian group of order $3k^2$ whose largest cyclic factors satisfy criterion (5); in particular at $k=p^a$, $p\ge5$, whenever the $p$-component has exponent above $p^a$ | [Paper proof](DIRECT_FACTOR.md), exact case only; explicit-character checks in all 42 groups with $k\le10$ and a coverage table for $k\le30$: 45 noncyclic groups newly excluded, 132 open (`direct_factor.py`) |
+| No balanced system with (i) and (T) in an abelian group of order $3k^2$ whose largest cyclic factors satisfy criterion (5); in particular at $k=p^a$, $p\ge5$, whenever the $p$-component has exponent above $p^a$ | [Paper proof](DIRECT_FACTOR.md), exact case only; explicit-character checks in all 42 groups with $k\le10$. Coverage table for $k\le30$ (214 groups): 29 cyclic, 45 noncyclic by (5), 8 by the enumerations ($k\le5$), 7 by the prime-size theorem ($C_p\times C_{3p}$, $7\le p\le29$), 20 by the 2-torsion test $|G[2]|\le k$ (Lemma 4, proved on paper; checked on all tilings (T) with $k=2$), 105 open (`direct_factor.py`) |
 | $\limsup_L\max(\lvert A\rvert+\lvert X\rvert+\lvert Y\rvert)/\sqrt L\in[\sqrt2,\sqrt3]$: its value | **open** |
 | The 34 partitions and t-6e4b61e654 | **open**, not addressed |
 
@@ -628,6 +628,7 @@ gcc -O2 -o "$TMPDIR/akkk" $D/admissible_kkk.c && "$TMPDIR/akkk" 75 5      # "lab
 gcc -O2 -o "$TMPDIR/akkkx" $D/admissible_kkk_x.c && "$TMPDIR/akkkx" 75 5   # independent program: "labelled admissible triples: 0" (3 min)
 python3 -ISB $D/exact_cyclic.py             # all 2,526 old exceptions and the necessary (A,Y) pairs for k <= 4
 python3 -ISB $D/prime_tilings.py            # mixed-character zeros, small groups and the plane direction bound
+python3 -ISB $D/direct_factor.py            # = direct_factor.log; k <= 30 totals: 214 groups, cyclic 29, criterion 45, enumeration 8, prime 7, two_torsion 20, open 105 (10 s)
 scripts/check.sh
 ```
 
