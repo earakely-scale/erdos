@@ -888,6 +888,7 @@ import ErdosSwarm.Erdos1148Weaker
 import ErdosSwarm.Erdos1129FreeNodes
 import ErdosSwarm.Erdos1129ThreeNodes
 import ErdosSwarm.Erdos1130Sqrt
+import ErdosSwarm.Erdos1134Sublinear
 import ErdosSwarm.Erdos148FourTerms
 import ErdosSwarm.Erdos148UpperBound
 import ErdosSwarm.Erdos148FFour

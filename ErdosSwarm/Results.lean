@@ -282,6 +282,7 @@ import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos1129FreeNodes
 import ErdosSwarm.Erdos1129ThreeNodes
 import ErdosSwarm.Erdos1130Sqrt
+import ErdosSwarm.Erdos1134Sublinear
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
@@ -2087,6 +2088,17 @@ each such gap (Cauchy–Schwarz), and the divided difference of `Q - 1` over the
 nodes gives a nonpositive top coefficient, which is `∑ lc(ℓ_k)² > 0`. -/
 theorem erdos_1130_variants_erdos_sqrt : type_of% @_root_.Erdos1130.erdos_1130.variants.erdos_sqrt :=
   ErdosSwarm.Erdos1130.erdos_sqrt
+
+/-- Erdős #1134 (Crampin–Hilton): the smallest set containing `1` and closed under `2x + 1`,
+`3x + 1`, `6x + 1` does not have positive lower density. It follows from `variants.sublinear`. -/
+theorem erdos_1134 : type_of% @_root_.Erdos1134.erdos_1134 :=
+  ErdosSwarm.Erdos1134.erdos_1134
+
+/-- Erdős #1134, `variants.sublinear` (Crampin–Hilton): `|A ∩ [0, X]| ≤ C X^{19/20}`. Since
+`h (f x) = f (f (g x))`, every element is `f^j b` with `b` built from `h` and the blocks `g ∘ f^k`;
+the block sum `6^{-σ} + 3^{-σ}/(1 - 2^{-σ})` is below `1` at `σ = 19/20`. -/
+theorem erdos_1134_variants_sublinear : type_of% @_root_.Erdos1134.erdos_1134.variants.sublinear :=
+  ErdosSwarm.Erdos1134.sublinear
 
 /-- Erdős #1148, `variants.weaker`: every `n` is `x² + y² - z²` with `x², y², z² ≤ n + 2√n`. With
 `a = ⌊√n⌋` and `n = a² + r`, take `(a, 0, 0)`, `(a, t+1, t)` for `r = 2t+1`, or
