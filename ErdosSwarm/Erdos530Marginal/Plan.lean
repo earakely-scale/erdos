@@ -13,7 +13,10 @@ density `k = 1024/10000 < (41/50)·√q = 0.1025`, which exceeds `√d(q) = 0.10
 `PLAN.md` gives the briefs, the reused Gap93/Gap94 lemmas and the size comparison.
 
 All briefs are proved (no `sorry`); the library root does not import this standalone module.
-The host lemmas H2–H3 and the final assembly are proved here from the briefs.
+The wiring of the briefs, the host lemmas H2–H3 and the final assembly are in the root-imported
+[Main82.lean](Main82.lean) (namespace `ErdosSwarm.Erdos530Marginal.Main82`), which exports
+`visible_gap_82` and `limsup_le`. This file restates the briefs and the target and proves them
+from that module.
 -/
 
 namespace ErdosSwarm.Erdos530Marginal
@@ -41,7 +44,7 @@ theorem weighted_graph_mean (G : SimpleGraph ℕ) (w : ℕ → ℕ) (U : Finset 
     (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     bern U b (fun S => (alphaW G w S : ℝ)) ≤
       b ^ 2 * alphaW G w U + b * (1 - b) * ∑ v ∈ U, (w v : ℝ) :=
-  weighted_graph_mean_of_lowering G w U hb0 hb1 fun T => weighted_lowering G w T
+  Main82.weighted_graph_mean G w U hb0 hb1
 
 /- L1c `bern_thin` is proved in `Thin.lean` (root-imported). -/
 
@@ -52,8 +55,7 @@ theorem threshold_bound (G : SimpleGraph ℕ) (w : ℕ → ℕ) (U : Finset ℕ)
     {sel : Finset ℕ → Finset ℕ} (hsel : Selection G U sel) {b u : ℝ} (hb0 : 0 < b)
     (hb1 : b < 1) (hu0 : 0 ≤ u) (hu1 : u ≤ b * (1 - b)) :
     ∑ v ∈ U, (w v : ℝ) * max (marg U b sel v - u) 0 ≤ (1 - u / b) ^ 2 * alphaW G w U :=
-  threshold_bound_of_mean G w U hsel hb0 hb1 hu0 hu1
-    (fun w' T _ ha0 ha1 => weighted_graph_mean G w' T ha0 ha1) fun _ _ f => bern_thin U f
+  Main82.threshold_bound G w U hsel hb0 hb1 hu0 hu1
 
 /-- L1 (Lemma 1). `∑ w_v p_v² ≤ d(q) α_w(G)`: integrate L1d over `u ∈ [0, h]`, `h = q(1−q)`,
 and add `(q − h)` times L1d at `u = h`. -/
@@ -61,8 +63,7 @@ theorem squared_marginals (G : SimpleGraph ℕ) (w : ℕ → ℕ) (U : Finset �
     {sel : Finset ℕ → Finset ℕ} (hsel : Selection G U sel) {b : ℝ} (hb0 : 0 < b)
     (hb1 : b < 1) :
     ∑ v ∈ U, (w v : ℝ) * marg U b sel v ^ 2 ≤ dq b * alphaW G w U :=
-  squared_marginals_of_threshold G w U hsel hb0 hb1 fun _ hu0 hu1 =>
-    threshold_bound G w U hsel hb0 hb1 hu0 hu1
+  Main82.squared_marginals G w U hsel hb0 hb1
 
 /- ## Lemma 2: the marginal window (new) -/
 
@@ -76,8 +77,7 @@ theorem marginal_window {M W : ℕ} {G : SimpleGraph ℕ} {U : Finset ℕ} {V D 
     (hW : 0 < W) :
     (∑ v ∈ U, marg U r sel v) ^ 2 ≤
       dq r * (M + W) * (1 + (U.card + 2 * V + D) / W) :=
-  marginal_window_of_sq hM hU hT hsel hr0 hr1 hW fun w =>
-    squared_marginals G w U hsel hr0 hr1
+  Main82.marginal_window hM hU hT hsel hr0 hr1 hW
 
 /- ## Concentration (new) -/
 
@@ -113,73 +113,15 @@ theorem large_event (_hk : ∀ {M : ℕ}, LargeHost M →
   exact _hl (Nat.cast_pos.mp (Real.sqrt_pos.mp _hm.sqrt_pos)) hU hpack hs
     (by norm_num [q, delta]) (by norm_num [q, delta]) hW
 
-/- ## Host and assembly (proved) -/
+/- ## Host and assembly
 
-theorem q_eq : q = 1 / 64 := by norm_num [q, delta]
-
-/-- `M = 64 N`. -/
-theorem hostM_eq (N : ℕ) : hostM N = 64 * N := by
-  unfold hostM
-  rw [q_eq, div_div_eq_mul_div, div_one, mul_comm]
-  exact_mod_cast Nat.floor_natCast (64 * N)
-
-/-- H2. Floor and coefficient inequalities for the exact-size host. -/
-theorem host_bounds (N : ℕ) (hN : 2 ^ 1024 ≤ N) :
-    let M := hostM N
-    LargeHost M ∧ N ≤ M ∧ kappa * m M ≤ (41 / 50 : ℝ) * Real.sqrt N := by
-  intro M
-  have hM : (M : ℝ) = 64 * N := by simp [M, hostM_eq]
-  have hN' : (2 : ℝ) ^ 1024 ≤ N := by exact_mod_cast hN
-  refine ⟨Real.le_sqrt_of_sq_le ?_, by simp [M, hostM_eq]; omega, ?_⟩
-  · rw [← pow_mul, hM]
-    have h64 : (N : ℝ) ≤ 64 * N := le_mul_of_one_le_left (Nat.cast_nonneg _) (by norm_num)
-    exact (le_of_eq (by norm_num)).trans (hN'.trans h64)
-  · rw [m, hM, Real.sqrt_mul (by norm_num), show (64 : ℝ) = 8 ^ 2 by norm_num,
-      Real.sqrt_sq (by norm_num), ← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (by norm_num [kappa]) (Real.sqrt_nonneg _)
-
-/-- `trim_survivors` without `M ≤ 2N` (the host here is `[1, 64N]`). -/
-theorem trim_survivors' {M N : ℕ} {τ c : ℝ} {A : Finset ℕ} (hN : N ≤ A.card)
-    (hbad : ¬ containsSidon A (seedSize M τ)) (hc : (1 - τ) * Real.sqrt M ≤ c) :
-    ∃ B ⊆ A, B.card = N ∧ ∀ S ⊆ B, IsSidon (S : Set ℕ) → (S.card : ℝ) < c := by
-  obtain ⟨B, hBA, hcard⟩ := exists_subset_card_eq hN
-  refine ⟨B, hBA, hcard, ?_⟩
-  intro S hSB hsid
-  by_contra! h
-  have hk : seedSize M τ ≤ S.card := Nat.ceil_le.mpr (hc.trans h)
-  obtain ⟨T, hTS, hkT⟩ := exists_subset_card_eq hk
-  exact hbad ⟨T, hTS.trans (hSB.trans hBA), Set.IsSidon.subset hsid hTS, hkT⟩
-
-/-- H3. The strict comparison of the two events gives a host of exactly `N` points. -/
-theorem host_of_events (N : ℕ) (hN : 2 ^ 1024 ≤ N)
-    (hbad : (deletionLaw (host (hostM N)) delta).real
-      {ω | containsSidon (survivors (hostM N) ω) (target (hostM N))} <
-        1 / ((hostM N : ℝ) + 1)) (hmass : type_of% @exact_size_mass) :
-    ∃ B : Finset ℕ, B.card = N ∧
-      ∀ S ⊆ B, IsSidon (S : Set ℕ) → (S.card : ℝ) < (41 / 50 : ℝ) * Real.sqrt N := by
-  let M := hostM N
-  let μ := deletionLaw (host M) delta
-  have hex : ∃ ω, (survivors M ω).card = N ∧ ¬containsSidon (survivors M ω) (target M) := by
-    by_contra! h
-    have hsub : {ω | (survivors M ω).card = N} ⊆
-        {ω | containsSidon (survivors M ω) (target M)} := fun _ hω => h _ hω
-    exact (not_le_of_gt hbad)
-      ((hmass N).trans (measureReal_mono (μ := μ) hsub (measure_ne_top _ _)))
-  obtain ⟨ω, hcard, habs⟩ := hex
-  obtain ⟨_, _, hk⟩ := host_bounds N hN
-  obtain ⟨B, -, hB, hs⟩ := trim_survivors' (A := survivors M ω) hcard.ge habs
-    (by simpa using hk)
-  exact ⟨B, hB, hs⟩
+`q_eq`, `hostM_eq`, H2 `host_bounds`, `trim_survivors'` (without `M ≤ 2N`) and H3
+`host_of_events` are proved in [Main82.lean](Main82.lean). -/
 
 /-- **Target.** For every `N ≥ 2^1024`, `ℓ(N) < (41/50)√N`. -/
 theorem visible_gap_82 :
-    ∀ N : ℕ, 2 ^ 1024 ≤ N → (Erdos530FC.ell N : ℝ) < (41 / 50) * Real.sqrt N := by
-  intro N hN
-  obtain ⟨B, hB, hs⟩ := host_of_events N hN
-    (large_event outer_cover terminal_budget @marginal_window @bounded_differences
-      (host_bounds N hN).1)
-    exact_size_mass
-  exact ell_lt_of_host hB hs
+    ∀ N : ℕ, 2 ^ 1024 ≤ N → (Erdos530FC.ell N : ℝ) < (41 / 50) * Real.sqrt N :=
+  Main82.visible_gap_82
 
 end
 
