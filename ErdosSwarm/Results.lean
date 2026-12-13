@@ -15,6 +15,7 @@ import ErdosSwarm.Erdos1194Cubic
 import ErdosSwarm.Erdos939
 import ErdosSwarm.Erdos939Triples
 import ErdosSwarm.Erdos645
+import ErdosSwarm.Erdos133Lower
 import ErdosSwarm.Erdos138VdW
 import ErdosSwarm.Erdos138Small
 import ErdosSwarm.Erdos1186VdW
@@ -498,6 +499,12 @@ primes `p ≡ 3 (mod 4 ∏ m)` over `m ≤ N + 2`, `m ≡ 2 (mod 3)`, Jacobi rec
 `m` a non-square, so no run of three residues starts in `[1, N]`; Dirichlet gives such `p`. -/
 theorem erdos_436_variants_even_three : type_of% @_root_.Erdos436.erdos_436.variants.even_three :=
   ErdosSwarm.Erdos436.even_three
+
+/-- Erdős #133, `variants.lower_bound`: `f(n) ≥ (1 - o(1))√n`. A triangle-free graph of diameter
+`2` with all degrees `≤ d` has `n ≤ 1 + d + d²` vertices (Moore bound), and the star shows that
+`f n` is attained for `n ≥ 3`, so `√n - 1 < f n`. -/
+theorem erdos_133_variants_lower_bound : type_of% @_root_.Erdos133.erdos_133.variants.lower_bound :=
+  ErdosSwarm.Erdos133.lower_bound
 
 /-- Van der Waerden's theorem: some `N` forces a monochromatic `k`-term progression in every
 `r`-colouring of `{1, …, N}` (from Mathlib's Hales–Jewett theorem). -/
