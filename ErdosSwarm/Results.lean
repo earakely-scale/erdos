@@ -254,6 +254,7 @@ import ErdosSwarm.Erdos477
 import ErdosSwarm.Erdos368Stormer
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos649Rmm
+import ErdosSwarm.Erdos408Pillai
 import ErdosSwarm.Erdos368Subpower
 import ErdosSwarm.Erdos370
 import ErdosSwarm.Erdos379
@@ -1838,6 +1839,12 @@ theorem erdos_649_variants_finite : type_of% @_root_.Erdos649.erdos_649.variants
 `4^ℓ + 1` give primes `p < q`, both `≠ 5`, with `ord_p(2) = ord_q(2) = 4ℓ`; then `q` divides every
 `2^k ± 1` that `p` divides, so `P(2^k ± 1) ≠ p`. -/
 theorem erdos_649_variants_rmm_2020 : type_of% @_root_.Erdos649.erdos_649.variants.rmm_2020 := ErdosSwarm.Erdos649Rmm.rmm_2020
+
+/-- Erdős #408, `variants.pillai` (Pillai 1929): for `n ≥ 2` the number `f n` of totient
+iterations needed to reach `1` satisfies `⌊log₃ (n / 2)⌋ + 1 ≤ f n ≤ ⌊log₂ n⌋ + 1`. Upper bound:
+`φ m ≤ m / 2` for even `m`. Lower bound: `n ≤ 3 ^ v * o ≤ 3 ^ f n` for `n = 2 ^ v * o`, `o` odd. -/
+theorem erdos_408_variants_pillai : type_of% @_root_.Erdos408.erdos_408.variants.pillai :=
+  ErdosSwarm.Erdos408.pillai
 
 /-- Erdős #652, `variants.first` (trivial case `R(x₁) = 1`): the origin and `n - 1` distinct points
 of the unit circle form `n` points, one of which determines a single distance to the others. -/

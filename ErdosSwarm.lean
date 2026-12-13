@@ -1108,6 +1108,7 @@ import ErdosSwarm.Erdos283Graham
 import ErdosSwarm.Erdos477
 import ErdosSwarm.Erdos649Finite
 import ErdosSwarm.Erdos649Rmm
+import ErdosSwarm.Erdos408Pillai
 import ErdosSwarm.Erdos368Subpower
 import ErdosSwarm.Erdos370
 import ErdosSwarm.Erdos379
