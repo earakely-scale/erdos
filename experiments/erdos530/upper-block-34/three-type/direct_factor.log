@@ -1,0 +1,54 @@
+== Part 1: explicit characters in all abelian groups of order 3k^2, k<=10 ==
+groups 42, (P, factor) choices 245, characters 6450: survivor orders = M, kernels N/n, max threshold N*2^(|P|-1)/prod p^e_p, subset sums nonzero, operator identities: all OK
+== Part 2: Lemma 1 in noncyclic groups, exact ==
+C2 x C2 x C2     Sidon sets with 0:      1 (max size 1), (A, chi) pairs        0, zeros      0, at equality k = D 2^(w-1):     0
+C2 x C4          Sidon sets with 0:      5 (max size 2), (A, chi) pairs       28, zeros      8, at equality k = D 2^(w-1):     0
+C3 x C3          Sidon sets with 0:     33 (max size 3), (A, chi) pairs      256, zeros     48, at equality k = D 2^(w-1):    48
+C2 x C2 x C3     Sidon sets with 0:     15 (max size 3), (A, chi) pairs      154, zeros     24, at equality k = D 2^(w-1):     0
+C4 x C4          Sidon sets with 0:     77 (max size 4), (A, chi) pairs     1140, zeros     96, at equality k = D 2^(w-1):     0
+C2 x C8          Sidon sets with 0:     49 (max size 3), (A, chi) pairs      720, zeros     32, at equality k = D 2^(w-1):     0
+C2 x C2 x C4     Sidon sets with 0:      9 (max size 2), (A, chi) pairs      120, zeros     32, at equality k = D 2^(w-1):     0
+C5 x C5          Sidon sets with 0:   1185 (max size 5), (A, chi) pairs    28416, zeros    480, at equality k = D 2^(w-1):   480
+C3 x C9          Sidon sets with 0:   3021 (max size 5), (A, chi) pairs    78520, zeros    576, at equality k = D 2^(w-1):   108
+C3 x C3 x C3     Sidon sets with 0:   4551 (max size 5), (A, chi) pairs   118300, zeros   1872, at equality k = D 2^(w-1):     0
+== Part 3: abelian groups of order 3k^2, k = 2..30 ==
+k   groups cyclic criterion(noncyclic) enumeration open | open groups (invariant factors)
+2        2      1         0           1      0 | 
+3        3      1         0           2      0 | 
+4        5      1         0           4      0 | 
+5        2      1         0           1      0 | 
+6        6      1         1           0      4 | 3,36; 3,3,12; 6,18; 3,6,6
+7        2      1         0           0      1 | 7,21
+8       11      1         1           0      9 | 4,48; 2,2,48; 8,24; 2,4,24; 2,2,2,24; 4,4,12; 2,2,4,12; 2,2,2,2,12; 2,2,2,2,2,6
+9        7      1         1           0      5 | 9,27; 3,3,27; 3,9,9; 3,3,3,9; 3,3,3,3,3
+10       4      1         1           0      2 | 5,60; 10,30
+11       2      1         0           0      1 | 11,33
+12      15      1         4           0     10 | 3,3,48; 6,72; 3,6,24; 12,36; 3,12,12; 2,6,36; 6,6,12; 2,2,2,54; 2,2,6,18; 2,6,6,6
+13       2      1         0           0      1 | 13,39
+14       4      1         1           0      2 | 7,84; 14,42
+15       6      1         2           0      3 | 15,45; 3,3,75; 3,15,15
+16      22      1         3           0     18 | 8,96; 2,4,96; 2,2,2,96; 16,48; 2,8,48; 4,4,48; 2,2,4,48; 2,2,2,2,48; 4,8,24; 2,2,8,24; 2,4,4,24; 2,2,2,4,24; 2,2,2,2,2,24; 4,4,4,12; 2,2,4,4,12; 2,2,2,2,4,12; 2,2,2,2,2,2,12; 2,2,2,2,2,2,2,6
+17       2      1         0           0      1 | 17,51
+18      14      1         3           0     10 | 9,108; 3,3,108; 3,9,36; 3,3,3,36; 3,3,3,3,12; 18,54; 3,6,54; 3,18,18; 3,3,6,18; 3,3,3,6,6
+19       2      1         0           0      1 | 19,57
+20      10      1         3           0      6 | 5,240; 10,120; 20,60; 2,10,60; 2,2,2,150; 2,2,10,30
+21       6      1         3           0      2 | 21,63; 3,21,21
+22       4      1         1           0      2 | 11,132; 22,66
+23       2      1         0           0      1 | 23,69
+24      33      1         9           0     23 | 3,6,96; 12,144; 3,12,48; 2,6,144; 6,6,48; 24,72; 3,24,24; 2,12,72; 6,12,24; 2,2,6,72; 2,6,6,24; 4,4,108; 4,12,36; 12,12,12; 2,2,4,108; 2,2,12,36; 2,6,12,12; 2,2,2,2,108; 2,2,2,6,36; 2,2,6,6,12; 2,2,2,2,2,54; 2,2,2,2,6,18; 2,2,2,6,6,6
+25       5      1         1           0      3 | 25,75; 5,5,75; 5,5,5,15
+26       4      1         1           0      2 | 13,156; 26,78
+27      15      1         3           0     11 | 27,81; 3,9,81; 3,3,3,81; 3,27,27; 9,9,27; 3,3,9,27; 3,3,3,3,27; 3,9,9,9; 3,3,3,9,9; 3,3,3,3,3,9; 3,3,3,3,3,3,3
+28      10      1         3           0      6 | 7,336; 14,168; 28,84; 2,14,84; 2,2,2,294; 2,2,14,42
+29       2      1         0           0      1 | 29,87
+30      12      1         4           0      7 | 15,180; 3,3,300; 3,15,60; 10,270; 30,90; 3,6,150; 3,30,30
+cyclic Z_(3k^2), 2<=k<400, where the criterion (with P from the primes of N) does not apply: [2, 3]
+== k = 25 (N = 1875) ==
+  C3 x C625                  exponent  1875  cyclic     applicable P: [(5,), (3, 5)]
+  C3 x C125 x C5             exponent   375  criterion  applicable P: [(5,), (3, 5)]
+  C3 x C25 x C25             exponent    75  open       applicable P: -
+  C3 x C25 x C5 x C5         exponent    75  open       applicable P: -
+  C3 x C5 x C5 x C5 x C5     exponent    15  open       applicable P: -
+prime-power corollary k=p^a, 5<=p<=997, p^a<=10^6, exponent p^e, 1<=e<=2a: criterion applies iff e > a in all 1314 cases
+k=2^a, a<=15: criterion applies iff a>=2 and e>=a+2
+k=3^a, a<=15: criterion applies iff a>=2 and e>=a+2

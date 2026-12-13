@@ -46,6 +46,7 @@ $N-o(N)$ residues as $k\to\infty$ remains open.
 | Noncyclic abelian groups of orders 12, 27 and 48 | Only $C_2\times C_6$ and $C_3\times C_9$ admit balanced triples, with 576 and 103,518 labelled triples and maximum coverages 9 and 24. [Classification, witnesses and two paper exclusions](ABELIAN_SMALL.md) |
 | No $(5,5,5)$ with (i)–(iv) in $\mathbb Z_N$, permitted coincidences allowed, at $N=67,71,75,79$; so no balanced system in $\mathbb Z_{3k^2}$ at $k=5$ | computation, exact: two independent exhaustive enumerations at $N=75$, one at $67,71,79$; both reproduce the accepted $k=2,3,4$ tables (t-e264bde10d, [ADMISSIBLE_555.md](ADMISSIBLE_555.md)); cyclic model only |
 | Largest common size of three admissible sets in each abelian group of order 75 | Four. Two exhaustive searches exclude five in the noncyclic group as well, and direct witnesses attain four in both groups. [Order-75 classification](ORDER_75.md) |
+| No balanced system with (i) and (T) in an abelian group of order $3k^2$ whose largest cyclic factors satisfy criterion (5); in particular at $k=p^a$, $p\ge5$, whenever the $p$-component has exponent above $p^a$ | [Paper proof](DIRECT_FACTOR.md), exact case only; explicit-character checks in all 42 groups with $k\le10$ and a coverage table for $k\le30$: 45 noncyclic groups newly excluded, 132 open (`direct_factor.py`) |
 | $\limsup_L\max(\lvert A\rvert+\lvert X\rvert+\lvert Y\rvert)/\sqrt L\in[\sqrt2,\sqrt3]$: its value | **open** |
 | The 34 partitions and t-6e4b61e654 | **open**, not addressed |
 
