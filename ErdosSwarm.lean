@@ -742,6 +742,7 @@ import ErdosSwarm.Erdos530Gap9295.TransferBudget
 import ErdosSwarm.Erdos530Gap9295.Rows
 import ErdosSwarm.Erdos530Gap9295.Width
 import ErdosSwarm.Erdos530Gap9295.Main9295
+import ErdosSwarm.Erdos530Gap9295.Final9295
 import ErdosSwarm.Erdos530Gap78.Data
 import ErdosSwarm.Erdos530Gap78.GraphSize
 import ErdosSwarm.Erdos530Gap78.Refined

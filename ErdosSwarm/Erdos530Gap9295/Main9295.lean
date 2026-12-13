@@ -19,10 +19,9 @@ import ErdosSwarm.Erdos530Limsup
 /-!
 # Assembly of the 0.9295 row of Erdős #530 from the edge rows
 
-This is the finished part of `Plan.lean`'s assembly, moved into the library root, as
-`Erdos530Gap93.Main93` did for the 93/100 row. The only open obligation of plan-9295 is
-G1c″ `edge_rows : EdgeRows`, the replay of the edge certificates at `β = 2721/10000`. Every
-other brief is proved in a root-imported module (see `PLAN.md`).
+The assembly takes G1c″ `EdgeRows`, the replay of the edge certificates at `β = 2721/10000`,
+as its hypothesis. `Final9295.lean` supplies those rows and exports the finite and limsup
+bounds. The proofs of the other inputs are listed in `PLAN.md`.
 
 * G1c′ coverage (`base_rows_of_edges`): a local row does not depend on an interior image
   center `327 ≤ s ≤ n − 327` (`Erdos530Gap93.localRow_interior`), so the edge rows give every
@@ -36,8 +35,6 @@ other brief is proved in a root-imported module (see `PLAN.md`).
 * `limsup_le_of_edge_rows` and `limsup_lt_of_edge_rows`: `limsup ℓ(N)/√N ≤ 0.929495 < 0.9295`
   through `Erdos530Limsup.limsup_ell_div_sqrt_le_of_gap`.
 
-`Plan.lean` keeps `edge_rows` as its only open obligation and closes `visible_gap_9295` with
-`visible_gap_9295_of_edge_rows edge_rows`.
 -/
 
 namespace ErdosSwarm.Erdos530Gap9295

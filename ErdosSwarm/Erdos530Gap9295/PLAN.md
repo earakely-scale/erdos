@@ -6,7 +6,7 @@
 * `limsup_le : limsup (fun N => ℓ(N)/√N) atTop ≤ coeff` (by the accepted `Erdos530Limsup.limsup_ell_div_sqrt_le_of_gap`);
 * `limsup_lt : limsup (fun N => ℓ(N)/√N) atTop < 9295/10000`.
 
-`lake env lean ErdosSwarm/Erdos530Gap9295/Plan.lean` prints 1 `declaration uses 'sorry'` warning, for the one open brief below (`edge_rows`), and nothing else. The row constants and brief properties are in the root-imported `Data.lean`, and proved briefs sit in root-imported modules beside it. H2 `host_bounds`, H3 `host_of_events`, the G1c′ coverage step `base_rows_of_edges` and the assembly from the edge rows (`visible_gap_9295_of_edge_rows`, `limsup_le_of_edge_rows`, `limsup_lt_of_edge_rows`) are proved in the root-imported `Main9295.lean`. `Plan.lean` applies them to `edge_rows` for `visible_gap_9295`, `limsup_le` and `limsup_lt`. The library root does not import `Plan.lean`.
+**The plan is closed.** The root-imported `Final9295` combines sixteen ranges covering all 619 even lengths from 300 through 1536 with the 384 odd capped centers. The kernel replays 1,397,327 intervals to prove `Final9295.edge_rows` for all 137,284 admissible arm pairs. Applying the assembly in `Main9295` gives `Final9295.visible_gap_9295` and `Final9295.limsup_lt`. The standalone `Plan.lean` now uses the same edge rows. [Final proof](Final9295.lean) · [Assembly](Main9295.lean) · [Root-import check](../../experiments/erdos530/plan-9295/CheckFinal9295.lean)
 
 The proof is Gap93's (slope2 §§1–6 with the threshold cover, [Gap93 PLAN](../Erdos530Gap93/PLAN.md)) with the four-fifths split of [upper-slope-floor §2.1](../../experiments/erdos530/upper-slope-floor/NOTES.md). That split was checked independently in t-78d07eda92 and t-b6cc0c7a56.
 
@@ -81,9 +81,9 @@ Optional reduction (not measured): the radius rounding only needs (gap/480)²·2
 | Brief | Statement in `Plan.lean` | Inputs | Estimate |
 |---|---|---|---:|
 | G1a″ | `rows_of_checkEnds9295` supplies a row and its prescribed shoulders at each covered edge shift | — | done ([`Soundness.lean`](Soundness.lean)) |
-| G1c″ | `edge_rows : EdgeRows`: records for 2 ∣ n ∈ [300, 1536] and the capped centers, Python verify, about 20 kernel shards | G1a″ | 10–15 (parallel) |
+| G1c″ | `edge_rows : EdgeRows` for all admissible arm pairs | G1a″ and the range replays | done ([`Final9295.lean`](Final9295.lean)) |
 | G1c″-0 | framework: [`EdgeCenters.lean`](EdgeCenters.lean) (`LengthRows n`, `even_rows_of_lengthRows`), [`EdgeReplay/Common.lean`](EdgeReplay/Common.lean) (`rangeEndsOK`, one kernel check per center), [`edge_ends.py`](../../experiments/erdos530/plan-9295/edge_ends.py) (`ends`, `lean`, `verify`, `shard`), proof of concept `EdgeReplay/L300.lean` (151 centers, 1,936 records, 39 s, 3.2 GB) | G1a″ | done |
-| G1c″ shards | the odd capped lengths (`OddCapped.lean`) and 16 even ranges `EdgeReplay/R<a>_<b>.lean` : `∀ n, a ≤ n → n ≤ b → 2 ∣ n → LengthRows n`; about 20 ms per record, so about 8 kernel-hours in all | G1c″-0 | parallel |
+| G1c″ shards | the odd capped lengths (`OddCapped.lean`) and 16 even ranges `EdgeReplay/R<a>_<b>.lean` proving `∀ n, a ≤ n → n ≤ b → 2 ∣ n → LengthRows n` | G1c″-0 | done |
 | G3′ | `stretch_rows : BaseRows → AllRows` | — | done (`StretchRows.lean`) |
 | G4′–G5′ | `continuous_lower : AllRows → ContinuousLower` | — | done (`ContinuousLower.lean`) |
 | E1′ | `transfer_budget : TransferBudget` | — | done (`TransferBudget.lean`) |
@@ -96,4 +96,4 @@ Optional reduction (not measured): the radius rounding only needs (gap/480)²·2
 | H1 | `exact_size_mass` | — | done (`Probability.lean`) |
 | H2, H3, G1c′ coverage, assembly, limsup | proved in `Main9295.lean` (from `EdgeRows`) | — | done |
 
-About 25 turns, 10–15 of them in the parallel replay. The critical path is G1a″ → G1c″. Every other brief is a copy or a small generalization and can start at once.
+The original estimate was about 25 turns, including 10–15 for the parallel replay.

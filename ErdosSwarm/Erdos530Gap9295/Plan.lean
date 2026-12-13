@@ -21,10 +21,8 @@ briefs are in root-imported modules beside it (`TransferBudget.lean`: E1′;
 `LargeEvent.lean`: T4 from T1; `Rows.lean`: C0, G2′, W0′; `Width.lean`: W;
 `FirstLeafSize.lean`: C1; `OuterCover.lean`: K1, C2; `Probability.lean`: T1, T2–T3, H1;
 `StretchRows.lean`: G3′; `ContinuousLower.lean`: G4′–G5′).
-The library root does not import this module. The open declaration below is the last
-brief, `edge_rows`; the assembly from it (`visible_gap_9295_of_edge_rows`,
-`limsup_lt_of_edge_rows`, with H2, H3 and the G1c′ coverage step) is in the root-imported
-`Main9295.lean`, and the targets at the end apply it to `edge_rows`.
+`Final9295.lean` proves `edge_rows` from the sixteen even ranges and the odd capped
+centers. The targets below apply the assembly in `Main9295.lean` to those rows.
 -/
 
 namespace ErdosSwarm.Erdos530Gap9295
@@ -40,12 +38,12 @@ noncomputable section
 
 -- The row constants and the brief properties are in the root-imported `Data.lean`.
 
-/- ## Briefs (open) -/
+/- ## Edge rows -/
 
 /-- G1′. The replay of the edge rows at `β = 2721/10000`, every even length `300 ≤ n ≤ 1536`
 and the capped centers, with Gap93's decoder, lookup rows and record format
 (`BoundaryReplay.checkEnds` with the new `limit`). -/
-theorem edge_rows : EdgeRows := sorry
+theorem edge_rows : EdgeRows := Final9295.edge_rows
 
 -- G3′ `stretch_rows` is proved in `Erdos530Gap9295/StretchRows.lean`.
 
