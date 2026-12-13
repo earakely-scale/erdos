@@ -35,6 +35,7 @@ import ErdosSwarm.Erdos954
 import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos834
 import ErdosSwarm.Erdos834Transversal
+import ErdosSwarm.Erdos835Johnson
 import ErdosSwarm.Erdos955AliquotResidues
 import ErdosSwarm.Erdos1205Upper
 import ErdosSwarm.Erdos955AliquotTwoSquares
@@ -604,6 +605,13 @@ theorem erdos_834_parts_ii : type_of% @_root_.Erdos834.erdos_834.parts.ii :=
 deleting any edge leaves a `2`-transversal has a vertex of degree at most `6` (in fact every vertex
 has degree at most `6`). -/
 theorem erdos_834_parts_i : type_of% @_root_.Erdos834.erdos_834.parts.i := ErdosSwarm.Erdos834.parts_i
+
+/-- Erdős #835, Johnson's bound: `α(J(n, k)) ≤ johnsonBound n 4 k` (a family of `k`-sets meeting
+pairwise in at most `k - 2` points is a constant-weight code of distance `4`). -/
+theorem erdos_835_indepNum_johnson_le_johnsonBound : type_of% @_root_.Erdos835.indepNum_johnson_le_johnsonBound := ErdosSwarm.Erdos835.indepNum_johnson_le_johnsonBound
+
+/-- Erdős #835: `k + 1 < χ(J(2k, k))` for every odd `k > 2`, from Johnson's bound. -/
+theorem erdos_835_johnson_chromaticNumber_odd : type_of% @_root_.Erdos835.johnson_chromaticNumber_odd := ErdosSwarm.Erdos835.johnson_chromaticNumber_odd
 
 /-- Pollack's prime-target case of the aliquot-sum conjecture. -/
 theorem erdos_955_variants_pollack_primes : type_of% @Erdos955.erdos_955.variants.pollack_primes :=
