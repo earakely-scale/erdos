@@ -149,6 +149,7 @@ import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos707MianChowla
 import ErdosSwarm.Erdos707Hall
 import ErdosSwarm.Erdos794
+import ErdosSwarm.Erdos792AlonKleitman
 import ErdosSwarm.Erdos384Strict
 import ErdosSwarm.Erdos392
 import ErdosSwarm.Erdos397
@@ -1077,6 +1078,11 @@ theorem erdos_767_variants_posa : type_of% @_root_.Erdos767.erdos_767.variants.p
 `28 = 3³ + 1` edges and neither `4` vertices spanning `3` edges nor `5` spanning `7`. -/
 theorem erdos_794 : type_of% @_root_.Erdos794.erdos_794 :=
   ErdosSwarm.Erdos794.erdos_794
+
+/-- Erdős #792, `variants.alon_kleitman`: `N ≥ 3` positive integers contain a sum-free subset of
+size `≥ (N+1)/3` (middle third of `ZMod (3∏A − 1)`, averaged over multipliers). -/
+theorem erdos_792_variants_alon_kleitman : type_of% @_root_.Erdos792.erdos_792.variants.alon_kleitman :=
+  ErdosSwarm.Erdos792.alon_kleitman
 
 /-- Erdős #384, strict variant. At `n = 4` every prime satisfies `4 ≤ 2 * p`. -/
 theorem erdos_384_variants_strict : type_of% @_root_.Erdos384.erdos_384.variants.strict :=
