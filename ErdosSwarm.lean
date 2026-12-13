@@ -788,6 +788,7 @@ import ErdosSwarm.Erdos530Limsup
 import ErdosSwarm.Erdos530Marginal.BoundedDifferencesMGF
 import ErdosSwarm.Erdos530Marginal.BoundedDifferences
 import ErdosSwarm.Erdos530Marginal.Host
+import ErdosSwarm.Erdos530Marginal.LeafCount
 import ErdosSwarm.Erdos530Marginal.Defs
 import ErdosSwarm.Erdos530Marginal.EndpointWeight
 import ErdosSwarm.Erdos530Marginal.Lowering
