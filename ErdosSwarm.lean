@@ -179,6 +179,7 @@ import ErdosSwarm.Erdos28BaseFiveCountRange
 import ErdosSwarm.Erdos28BaseFiveDivisibility
 import ErdosSwarm.Erdos28BaseFiveModuli
 import ErdosSwarm.Erdos28BaseFiveIntervalCounts
+import ErdosSwarm.Erdos28BaseFiveReset
 import ErdosSwarm.Erdos28BaseFiveEnergy
 import ErdosSwarm.Erdos28BaseFiveMaximum
 import ErdosSwarm.Erdos28BaseFiveOddMaximizers
