@@ -279,6 +279,7 @@ import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos1129ThreeNodes
+import ErdosSwarm.Erdos1130Sqrt
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
@@ -2065,6 +2066,13 @@ the Lebesgue constant for three nodes, with `Λ = 5/4`. At the midpoint of the l
 `L ≥ 1 - 2ℓ ≥ 5/4`, with equality only for equal gaps. -/
 theorem erdos_1129_variants_three_nodes : type_of% @_root_.Erdos1129.erdos_1129.variants.three_nodes :=
   ErdosSwarm.Erdos1129.three_nodes
+
+/-- Erdős #1130, `variants.erdos_sqrt` (Erdős 1947): `Υ(x) < √n` for `n ≥ 2` nodes. Some gap
+between consecutive nodes has local maximum `< √n`: otherwise `Q = ∑ ℓ_k² ≥ 1` at a point of
+each such gap (Cauchy–Schwarz), and the divided difference of `Q - 1` over these points and the
+nodes gives a nonpositive top coefficient, which is `∑ lc(ℓ_k)² > 0`. -/
+theorem erdos_1130_variants_erdos_sqrt : type_of% @_root_.Erdos1130.erdos_1130.variants.erdos_sqrt :=
+  ErdosSwarm.Erdos1130.erdos_sqrt
 
 /-- Erdős #1148, `variants.weaker`: every `n` is `x² + y² - z²` with `x², y², z² ≤ n + 2√n`. With
 `a = ⌊√n⌋` and `n = a² + r`, take `(a, 0, 0)`, `(a, t+1, t)` for `r = 2t+1`, or
