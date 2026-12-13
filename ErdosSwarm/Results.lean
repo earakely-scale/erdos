@@ -196,6 +196,7 @@ import ErdosSwarm.Erdos878Barreto
 import ErdosSwarm.Erdos872
 import ErdosSwarm.Erdos264
 import ErdosSwarm.Erdos264Example
+import ErdosSwarm.Erdos267PowTwo
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos359Low
@@ -449,6 +450,11 @@ for large `N`. Two consecutive equalities force `X (N+1) (X (N+1) - 1) = X (N+2)
 impossible since `X n = 2^(2^n) + O(1)`. -/
 theorem erdos_264_variants_example : type_of% @_root_.Erdos264.erdos_264.variants.example :=
   ErdosSwarm.Erdos264Example.variants_example
+
+/-- Erdős #267, `variants.specialization_pow_two` (Good; Bicknell–Hoggatt): `∑ 1/F(2^k)` is
+irrational, since it equals `4 - φ = (7 - √5)/2` (Millin's series, by telescoping). -/
+theorem erdos_267_variants_specialization_pow_two : type_of% @_root_.Erdos267.erdos_267.variants.specialization_pow_two :=
+  ErdosSwarm.Erdos267.specialization_pow_two
 
 theorem erdos_929_variants_trivial_upper : type_of% @Erdos929.erdos_929.variants.trivial_upper :=
   @ErdosSwarm.Erdos929.trivial_upper
