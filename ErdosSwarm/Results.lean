@@ -278,6 +278,8 @@ import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
 import ErdosSwarm.Erdos983
+import ErdosSwarm.Erdos977Aurif.Primes
+import ErdosSwarm.Erdos977Aurif.Size
 import ErdosSwarm.Erdos947
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
@@ -641,6 +643,13 @@ theorem erdos_944_variants_dirac_conjecture_k_sub_one_not_prime : type_of% @Erdo
 
 theorem erdos_945_variants_equivalence : type_of% @Erdos945.erdos_945.variants.equivalence :=
   ErdosSwarm.Erdos945.equivalence
+
+/-- Erdős #977, `variants.schinzel` (Schinzel 1962): `P(2^n - 1) > 2n` for `n > 12`. The accepted
+`Erdos977Partial` reduces it to `n = 4m` with `m` odd and `n + 1` prime. There `2^n - 1` has the
+factors `N(Φ_m(±(1+i)))`; each prime factor of these not dividing `m` is `1` mod `4m`, `4m+1`
+divides at most one of them, and both exceed `m` (the size bound), so one has a prime
+factor `≥ 8m + 1`. -/
+theorem erdos_977_variants_schinzel : type_of% @_root_.Erdos977.erdos_977.variants.schinzel := ErdosSwarm.Erdos977Aurif.Primes.schinzel_of_size ErdosSwarm.Erdos977Aurif.m_lt_norm_cyclotomic
 
 theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
   ErdosSwarm.Erdos1055.exists_prime_of_class
