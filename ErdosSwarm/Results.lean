@@ -277,6 +277,7 @@ import ErdosSwarm.Erdos947
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos185Moser
+import ErdosSwarm.Erdos173Strips
 import ErdosSwarm.Erdos331
 import ErdosSwarm.Erdos403
 import ErdosSwarm.Erdos477DegTwo
@@ -417,6 +418,13 @@ exactly `m` coordinates `≠ 1` lie on a sphere about `(1,…,1)`, so no three a
 Chebyshev for `∑ᵢ g(xᵢ)` with `g = (1,-2,1)` half of `{0,1,2}ⁿ` lies in `≤ 4⌊√n⌋ + 3` such
 level sets, so `3ⁿ ≤ 2(4⌊√n⌋ + 3)·f₃(n)`. -/
 theorem erdos_185_variants_moser : type_of% @_root_.Erdos185.erdos_185.variants.moser := ErdosSwarm.Erdos185.erdos_185_variants_moser
+
+/-- Erdős #173, `variants.equilateral_exception`: colour `p ∈ ℝ²` by the parity of `⌊p_y/s⌋`,
+`s = √3/2`. A unit equilateral triangle has `|Δy| ≤ 1 < 2s`, so equal parities force all three
+strip indices equal (then every `|Δx| > 1/2`, impossible) or one vertex two strips beyond both
+others (then its two edges have `|Δx| < 1/2` and inner product `> 1/2`, not `1/2`). -/
+theorem erdos_173_variants_equilateral_exception : type_of% @_root_.Erdos173.erdos_173.variants.equilateral_exception :=
+  ErdosSwarm.Erdos173.equilateral_exception
 
 /-- Erdős #878 (Barreto): `max_{n ≤ x} f(n) = max_{n ≤ x} F(n)` fails at `x = 210`. The set
 `{2^7, 3^4, 5^2·7}` gives `F 210 ≥ 384`, while `f m ≤ 383` for all `m ≤ 210` (kernel check). -/
