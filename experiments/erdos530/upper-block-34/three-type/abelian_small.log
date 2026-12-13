@@ -1,0 +1,10 @@
+{"factors":[12],"k":2,"sidon_sets":60,"first_set_orbits":4,"histogram":[[9,3072],[10,1344],[11,864]],"triples":5280,"maximum":11,"witness":[[[0],[1]],[[0],[3]],[[5],[7]]]}
+{"factors":[2,6],"k":2,"sidon_sets":48,"first_set_orbits":4,"histogram":[[9,576]],"triples":576,"maximum":9,"witness":[[[0,0],[0,1]],[[0,0],[1,2]],[[0,3],[1,2]]]}
+{"factors":[27],"k":3,"sidon_sets":2592,"first_set_orbits":6,"histogram":[[21,22842],[22,35964],[23,45198],[24,26244]],"triples":130248,"maximum":24,"witness":[[[0],[1],[4]],[[1],[10],[26]],[[8],[15],[20]]]}
+{"factors":[3,9],"k":3,"sidon_sets":2646,"first_set_orbits":19,"histogram":[[21,17496],[22,30618],[23,34992],[24,20412]],"triples":103518,"maximum":24,"witness":[[[0,0],[0,1],[1,0]],[[0,2],[0,4],[2,6]],[[1,0],[2,1],[2,6]]]}
+{"factors":[3,3,3],"k":3,"sidon_sets":2808,"first_set_orbits":52,"histogram":[],"triples":0,"maximum":null,"witness":null}
+{"factors":[48],"k":4,"sidon_sets":119040,"first_set_orbits":184,"histogram":[[37,1536],[38,1536],[39,3072],[41,3072]],"triples":9216,"maximum":41,"witness":[[[0],[1],[5],[21]],[[1],[9],[32],[43]],[[24],[34],[43],[46]]]}
+{"factors":[2,24],"k":4,"sidon_sets":86400,"first_set_orbits":256,"histogram":[],"triples":0,"maximum":null,"witness":null}
+{"factors":[4,12],"k":4,"sidon_sets":92736,"first_set_orbits":502,"histogram":[],"triples":0,"maximum":null,"witness":null}
+{"factors":[2,2,12],"k":4,"sidon_sets":39168,"first_set_orbits":204,"histogram":[],"triples":0,"maximum":null,"witness":null}
+{"factors":[2,2,2,6],"k":4,"sidon_sets":0,"first_set_orbits":0,"histogram":[],"triples":0,"maximum":null,"witness":null}
