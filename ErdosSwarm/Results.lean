@@ -119,6 +119,7 @@ import ErdosSwarm.Erdos494PowTwo
 import ErdosSwarm.Erdos494Kruyt
 import ErdosSwarm.Erdos503LowerBound
 import ErdosSwarm.Erdos501Gladysz
+import ErdosSwarm.Erdos501ClosedSize3
 import ErdosSwarm.Erdos494Tao
 import ErdosSwarm.Erdos494SelfridgeStraus
 import ErdosSwarm.Erdos494PrimeDivisor
@@ -2106,6 +2107,13 @@ theorem erdos_1010_variants_rademacher : type_of% @_root_.Erdos1010.erdos_1010.v
 `< 1`, some two distinct reals are independent (`x ∉ A y`, `y ∉ A x`). Tonelli on
 `⋃_I closure {x | I ∩ A x = ∅} ×ˢ I` over rational intervals `I`, restricted to `(0, 3)²`. -/
 theorem erdos_501_variants_gladysz_size2 : type_of% @_root_.Erdos501.erdos_501.variants.gladysz_size2 := ErdosSwarm.Erdos501.gladysz_size2
+
+/-- Erdős #501, `variants.closed_size3` (implied by Newelski–Pawlikowski–Seredyński 1987): if every
+`A x` is closed with measure `< 1`, some three distinct reals are pairwise independent. A set
+with no independent pair has outer measure `≤ 2` (Gładysz's Tonelli over a measurable hull), so
+without a triple every `{u | v ∉ A u}` has outer measure `≤ 3` on `(0, 5)`; Tonelli on
+`⋃_I toMeasurable {u | I ∩ A u = ∅} ×ˢ I` then gives `4 · 5 ≤ 3 · 5`. -/
+theorem erdos_501_variants_closed_size3 : type_of% @_root_.Erdos501.erdos_501.variants.closed_size3 := ErdosSwarm.Erdos501.closed_size3
 
 /-- Erdős #1009, Sauer's example: for `n = 2r + 4`, the graph `K_{4,r,r}` plus a `K₄` on the
 4-part has `⌊n²/4⌋ + 2n - 6` edges, and any family of its triangles that pairwise share at most one
