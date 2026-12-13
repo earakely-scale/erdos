@@ -58,6 +58,7 @@ import ErdosSwarm.Erdos1008Folkman
 import ErdosSwarm.Erdos1008Main
 import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
+import ErdosSwarm.Erdos1009Sauer
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
 import ErdosSwarm.Erdos1028Upper
@@ -2009,6 +2010,13 @@ theorem erdos_983_variants_upper_bound : type_of% @_root_.Erdos983.erdos_983.var
 least `⌊n/2⌋` triangles. -/
 theorem erdos_1010_variants_rademacher : type_of% @_root_.Erdos1010.erdos_1010.variants.rademacher :=
   ErdosSwarm.Erdos1010.rademacher_fin
+
+/-- Erdős #1009, Sauer's example: for `n = 2r + 4`, the graph `K_{4,r,r}` plus a `K₄` on the
+4-part has `⌊n²/4⌋ + 2n - 6` edges, and any family of its triangles that pairwise share at most one
+vertex has at most `2n - 7` members (each triangle off the `K₄` uses two of the `8r` pairs between
+the 4-part and the rest; at most one lies in the `K₄`). -/
+theorem erdos_1009_variants_sauer : type_of% @_root_.Erdos1009.erdos_1009.variants.sauer :=
+  ErdosSwarm.Erdos1009.sauer_variant
 
 /-- Erdős #283, Graham's theorem (`p(x) = x`): every `m ≥ 78` is a sum of distinct positive
 integers whose reciprocals sum to `1`. Base cases `78..366` by checked witness lists, then
