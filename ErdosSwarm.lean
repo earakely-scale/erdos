@@ -1141,6 +1141,7 @@ import ErdosSwarm.Erdos273
 import ErdosSwarm.Erdos105
 import ErdosSwarm.Erdos105Main
 import ErdosSwarm.Erdos105SubFour
+import ErdosSwarm.Erdos977Aurif.Size
 
 /-!
 # The erdos swarm's proofs
