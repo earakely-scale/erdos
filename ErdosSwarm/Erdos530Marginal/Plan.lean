@@ -24,17 +24,7 @@ open scoped Classical
 
 noncomputable section
 
-/- ## Row constants (upper-push "Explicit finite rows", retention `q = 1/64`) -/
-
-/-- The target density `k`: `k² < (41/50)² q`, and `k − (1 + ε)√d(q) > 3·10⁻⁴` (the gap `g`). -/
-def kappa : ℝ := 1024 / 10000
-/-- The window error `ε` of (5) at the width `W = ⌈ε M⌉`. -/
-def eps : ℝ := 1 / 10 ^ 8
-
-abbrev m (M : ℕ) : ℝ := Real.sqrt M
-def LargeHost (M : ℕ) : Prop := (2 : ℝ) ^ 512 ≤ m M
-/-- The forbidden Sidon size `⌈k m⌉`. -/
-def target (M : ℕ) : ℕ := seedSize M (1 - kappa)
+/- The finite-row parameters are in `Row.lean`, and the terminal budget is in `TerminalBudget.lean`. -/
 
 /- ## Bernoulli sums, weighted independence and marginals
 
@@ -97,10 +87,6 @@ per site) is proved in `BoundedDifferences.lean` (root-imported) from the C1 mom
 
 /- ## Cover, terminal budget and the large event -/
 
-/-- Log count of the outer cover at seed density `1/10` (upper-slope §5 (12)). -/
-def outerCost (M : ℕ) : ℝ := m M ^ (7 / 8 : ℝ) * (74 + 12 * 24 + (81 / 4 + 3 * 24 / 2) *
-  Real.log (m M))
-
 /-- K. The outer cover at seed density `1/10`: the first two reductions of upper-slope §1 and
 the outer packing with `J = 2`, `H = m^(5/8)` give containers of at most `24 m` sites for every
 Sidon target of size `⌈k m⌉` (Gap94 S1–S3 and C1–C2 re-run at this density). -/
@@ -108,31 +94,22 @@ theorem outer_cover {M : ℕ} (_hm : LargeHost M) :
     Cover M (target M) (24 * m M) (outerCost M) := by
   sorry
 
-/-- B. The terminal budget at the final level `L = ⌈m^(1/8)⌉`: every leaf of Gap93's
-final refinement of a `24 m` container has `TerminalPacking` with
-`(|U| + 2V + D)/M < ε²` (upper-push "Explicit finite rows"; Gap93 `final_rules`,
-`incidence_packing`). -/
-def TerminalBudget : Prop :=
-  ∀ {M : ℕ}, LargeHost M → ∀ {C : Finset ℕ}, C ⊆ host M → (C.card : ℝ) ≤ 24 * m M →
-    ∀ P ∈ Erdos530Gap93.leavesT C (Erdos530Gap93.Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
-      ∃ V D : ℝ, TerminalPacking M P.graph P.live V D ∧
-        ((P.live.card : ℝ) + 2 * V + D) / M < eps ^ 2 ∧
-        (P.fixed.card : ℝ) ≤ 12 * 24 / m M ^ (1 / 8 : ℝ) * m M
-
 theorem terminal_budget : TerminalBudget := by
   sorry
 
-/-- T4. The union bound over containers and final leaves: on each leaf the mean of
-`α(G_q)` is at most `(1 + ε)√d(q) m` (L2 at `W = ⌈εM⌉`, maximum independent set with ties broken
-by vertex order), a surviving target needs `α(G_q) ≥ (k − f) m`, and C bounds the excess
-by `exp(−2g² m/24)`; `finite.py`'s entropy budget makes the total `< 1/(M+1)`. -/
+/-- T4. At the natural width `⌈ε M⌉`, L2 bounds the leaf mean by `0.10207 m`.
+A surviving target needs an excess of at least `0.0003 m` after removal of the record.
+The deletion-law tail and the count of the actual leaves give the strict host-size bound. -/
 theorem large_event (_hk : ∀ {M : ℕ}, LargeHost M →
       Cover M (target M) (24 * m M) (outerCost M))
     (_hb : TerminalBudget) (_hl : type_of% @marginal_window)
     (_hc : type_of% @bounded_differences) {M : ℕ} (_hm : LargeHost M) :
     (deletionLaw (host M) delta).real {ω | containsSidon (survivors M ω) (target M)} <
       1 / ((M : ℝ) + 1) := by
-  sorry
+  apply large_event_of_cover _hm (_hk _hm) _hb
+  intro G U V D sel hU hpack hs W hW
+  exact _hl (Nat.cast_pos.mp (Real.sqrt_pos.mp _hm.sqrt_pos)) hU hpack hs
+    (by norm_num [q, delta]) (by norm_num [q, delta]) hW
 
 /- ## Host and assembly (proved) -/
 

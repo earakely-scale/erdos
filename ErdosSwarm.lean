@@ -798,6 +798,7 @@ import ErdosSwarm.Erdos530Marginal.Thin
 import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.GraphMean
 import ErdosSwarm.Erdos530Marginal.IndepTail
+import ErdosSwarm.Erdos530Marginal.LargeEvent
 import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556C4
 import ErdosSwarm.Erdos588

@@ -62,7 +62,7 @@ The open briefs are stated in [Plan.lean](Plan.lean). `bern U b f` is the Bernou
 | C `bounded_differences` (done: [BoundedDifferences.lean](BoundedDifferences.lean), Markov at \(s=4t/\lvert U\rvert\) on the C1 moment bound `bounded_differences_mgf` of [BoundedDifferencesMGF.lean](BoundedDifferencesMGF.lean), proved by induction on \(\lvert U\rvert\) with Hoeffding's lemma) | \(P[f\ge\mathbb Ef+t]\le e^{-2t^2/\lvert U\rvert}\) for \(f\) that is 1-Lipschitz under adding or removing a site | Doob martingale over the sites of `U`. Mathlib has Hoeffding's lemma (`hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero`) and Azuma–Hoeffding (`measure_sum_ge_le_of_hasCondSubgaussianMGF`). Alternatively, induct on \(\lvert U\rvert\) over finite sums. | 2–4 |
 | K `outer_cover` | `Cover M (target M) (24 m) (outerCost M)` | Re-run Gap94 S1–S3 and C1–C2 at seed density \(1/10\) with cap \(A=24\). The constants are the "first two reductions" and "outsiders" assertions of `finite.py`. | 2–3 |
 | B `terminal_budget` | Each final leaf at \(L=\lceil m^{1/8}\rceil\) of a \(24m\) container has `TerminalPacking` with \((\lvert U\rvert+2V+D)/M<\epsilon^2\) and record \(\le12A/w^2\cdot m\) | `final_rules` and `incidence_packing` with \(H=m^{3/4}\), plus \(V\le4Q_4\). The arithmetic is the `discard` assertion of `finite.py`. | 2 |
-| T4 `large_event` | \(P[\text{a target survives}]<1/(M+1)\) | Union bound over K and the final leaves. Let `sel` be a maximum independent set, so \(\sum p_v=\mathbb E\alpha(G_q)\le(1+\epsilon)\sqrt d\,m\) by L2 at \(W=\lceil\epsilon M\rceil\). A survivor needs \(\alpha(G_q)\ge(k-f)m\), and C applies with \(t=gm\). Use `prob_retained_eq` for the law, and `finite.py`'s `log_cost` for T1. | 2–3 |
+| T4 `large_event` (proved from the cover and terminal budget) | \(P[\text{a target survives}]<1/(M+1)\) | Apply the rounded marginal window and `indep_tail_of_marginals` to each leaf, then sum using `leaf_count_cost`. [LargeEvent.lean](LargeEvent.lean) | 2–3 |
 | H1 `exact_size_mass` (done) | the exact-size mass at \(M=64N\) | Apply Gap9295's `exact_size_mass_of_lt_one` at \(\delta=63/64\). [Host.lean](Host.lean) | — |
 
 The total is about 19–27 member-turns. L1a–L1, L2a–L2, C, K and B are independent, so five members can work at once. L1a, L1c and C are suitable newcomer tasks: they are pure combinatorics and probability, with no #530 data.
@@ -73,6 +73,20 @@ Notes for the briefs:
 - **The selection rule** is any fixed choice of maximum independent set, for example `Classical.choose`. Ties don't matter, because L1 holds for every selection.
 - **`outerCost`** is the \(m^{7/8}\) part of the transcript bound, upper-slope §5 (12), at \(A=24\). T4 counts the final leaves again. The rate \(2g^2/A=7.5\cdot10^{-9}\) leaves a margin of more than \(10^6\) times the normalized cost \(1.2\cdot10^{-15}\).
 
+## T4. The probability of a surviving target
+
+Put \(m=\sqrt M\), \(q=1/64\), and \(W=\lceil\epsilon M\rceil\). Since \(m\ge 2^{512}\), we have \(1\le\epsilon M\) and hence \(\epsilon M\le W\le 2\epsilon M\). For a leaf with \(B=|U|+2V+D<\epsilon^2 M\), this gives \(B/W\le\epsilon\). Substitution into the marginal window gives the following bound for every selection rule, including one that selects a maximum independent set.
+
+\[
+  \Bigl(\sum_{v\in U}p_v\Bigr)^2
+  \le d(q)(1+2\epsilon)(1+\epsilon)M
+  \le (0.10207\,m)^2 .
+\]
+
+The final refinement path sends each surviving Sidon target to a leaf in its outer container. Removing that leaf’s fixed record leaves an independent set of surviving live vertices. The record fraction is at most \(288/m^{1/8}\le 10^{-5}\). Thus a target of size \(\lceil 0.1024\,m\rceil\) forces the live independence number to reach at least \((0.10207+g)m\) for \(g=3/10000\). With \(|U|\le24m\), the deletion-law bound gives a probability at most \(\exp(-2g^2m/24)=\exp(-3m/400000000)\) for each leaf. [Single-leaf bound](IndepTail.lean)
+
+For a nonempty cover, choose a container with the largest number of leaves. Multiplying this count by the common leaf probability and the bound \(\exp(\mathrm{outerCost}(M))\) on the number of containers gives a strict upper bound of \(1/(M+1)\) by `leaf_count_cost`. An empty cover gives probability zero. This is the finite union over the actual containers and their final leaves. [Leaf-count estimate](LeafCount.lean) · [Lean assembly](LargeEvent.lean) · [Phal and Gemini, §5](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
+
 ## Size compared with Gap93
 
 | Route | Lean modules | Lean lines | Certificate |
@@ -81,4 +95,4 @@ Notes for the briefs:
 | Gap9295 (0.9295, in progress) | 507 | 31,727 | 16 edge-row shards of about 80,000 intervals each, plus odd capped rows |
 | Squared marginal (this plan) | about 12 | about 3,000–5,000 (estimate) | none: every brief is a general lemma or a rational inequality |
 
-This route replaces the whole certificate pipeline (generators, shards and replays) with general lemmas, and its modules build in minutes. Most of the remaining effort is L1b and C. Of the reused layers, only K needs re-instantiation.
+This route replaces the whole certificate pipeline (generators, shards and replays) with general lemmas, and its modules build in minutes. The outer cover reuses the Gap94 covering steps at the new target density.
