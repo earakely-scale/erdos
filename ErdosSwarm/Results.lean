@@ -279,6 +279,7 @@ import ErdosSwarm.Erdos18PracticalH
 import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos1119
 import ErdosSwarm.Erdos1136
+import ErdosSwarm.Erdos1129FreeNodes
 import ErdosSwarm.Erdos1129ThreeNodes
 import ErdosSwarm.Erdos1130Sqrt
 import ErdosSwarm.Erdos150Seymour
@@ -2067,6 +2068,12 @@ theorem erdos_1136_variants_mueller : type_of% @_root_.Erdos1136.erdos_1136.vari
 so a set avoiding powers of two has lower density at most `1/2`. -/
 theorem erdos_1136_upper : type_of% @_root_.Erdos1136.erdos_1136.variants.upper_bound :=
   @ErdosSwarm.Erdos1136.upper_bound
+
+/-- Erdős #1129, `variants.free_nodes_not_unique` ([RaVa15, Theorem 2.5]): for `n ≥ 3` the node sets
+in `[-1, 1]` with minimal Lebesgue constant are uncountable. A canonical minimiser `x*` exists by
+compactness, and `c • x*` stays minimal for all `c` near `1` because `L(±1) = 1 < Λ*`. -/
+theorem erdos_1129_variants_free_nodes_not_unique : type_of% @_root_.Erdos1129.erdos_1129.variants.free_nodes_not_unique :=
+  ErdosSwarm.Erdos1129.free_nodes_not_unique
 
 /-- Erdős #1129, `variants.three_nodes` (Bernstein): `-1, 0, 1` is the only canonical minimiser of
 the Lebesgue constant for three nodes, with `Λ = 5/4`. At the midpoint of the larger gap

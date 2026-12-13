@@ -885,6 +885,7 @@ import ErdosSwarm.Erdos1205Upper
 import ErdosSwarm.Erdos1205Eventually
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos1148Weaker
+import ErdosSwarm.Erdos1129FreeNodes
 import ErdosSwarm.Erdos1129ThreeNodes
 import ErdosSwarm.Erdos1130Sqrt
 import ErdosSwarm.Erdos148FourTerms
