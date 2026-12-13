@@ -212,6 +212,7 @@ import ErdosSwarm.Erdos28BaseFiveSeries
 import ErdosSwarm.Erdos28BaseFiveShortWord
 import ErdosSwarm.Erdos28BaseFiveSimultaneous
 import ErdosSwarm.Erdos28BaseFiveFirstMoment
+import ErdosSwarm.Erdos28BaseFiveLowDigits
 import ErdosSwarm.Erdos28CapFive
 import ErdosSwarm.Erdos28CapFourBases
 import ErdosSwarm.Erdos28Collisions
