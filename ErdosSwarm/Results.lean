@@ -21,6 +21,7 @@ import ErdosSwarm.Erdos1186VdW
 import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos1189Simpson
 import ErdosSwarm.Erdos1209
+import ErdosSwarm.Erdos1141Mertens
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
 import ErdosSwarm.Erdos91Six
@@ -93,6 +94,7 @@ import ErdosSwarm.Erdos329Thinning
 import ErdosSwarm.Erdos329Turan
 import ErdosSwarm.Erdos338Bateman
 import FormalConjectures.ErdosProblems.«1191»
+import FormalConjectures.ErdosProblems.«1141»
 import FormalConjectures.ErdosProblems.«158»
 import ErdosSwarm.Erdos39LogLiminf
 import ErdosSwarm.Erdos1084Line
@@ -2049,5 +2051,10 @@ theorem erdos_105 : type_of% @_root_.Erdos105.erdos_105 :=
 `n + 2 ^ (2 ^ n)` divides a larger term of the sequence). -/
 theorem erdos_1209_parts_iii_a : type_of% @_root_.Erdos1209.erdos_1209.parts.iii.a :=
   ErdosSwarm.Erdos1209.parts_iii_a
+
+/-- Erdős #1141, `variants.mertens_third`: `1 / (3 log n) ≤ ∏_{p ≤ n} (1 - 1/p)` for `n ≥ 3`
+(a kernel walk up to `1024`, then `S n ≤ log n + log 4` and a discrete Abel induction). -/
+theorem erdos_1141_variants_mertens_third : type_of% @_root_.Erdos1141.erdos_1141.variants.mertens_third :=
+  ErdosSwarm.Erdos1141Mertens.mertens_third
 
 end ErdosSwarm.Results

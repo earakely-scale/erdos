@@ -140,6 +140,7 @@ import ErdosSwarm.Erdos1028Main
 import ErdosSwarm.Erdos18Factorial
 import ErdosSwarm.Erdos1113Sierpinski
 import ErdosSwarm.Erdos1119Agree
+import ErdosSwarm.Erdos1141Mertens
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos20
 import ErdosSwarm.Erdos20Lower
