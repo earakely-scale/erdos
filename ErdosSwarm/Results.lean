@@ -103,6 +103,7 @@ import ErdosSwarm.Erdos39LogLiminf
 import ErdosSwarm.Erdos1084Line
 import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos1085Lenz
+import ErdosSwarm.Erdos661Lenz
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos231
@@ -1547,6 +1548,11 @@ theorem erdos_1084_variants_easy_upper_d2 : type_of% @_root_.Erdos1084.erdos_108
 `((p - 1)n² - r(p - r))/(2p)` such pairs, where `r = n % p`. -/
 theorem erdos_1085_variants_lower_d4_lenz : type_of% @_root_.Erdos1085.erdos_1085.variants.lower_d4_lenz :=
   fun {_} hd => ErdosSwarm.Erdos1085.lower_d4_lenz hd
+
+/-- Erdős #661, `variants.lenz`: in `ℝ⁴` there are disjoint `n`-point sets `A`, `B` with every
+cross distance equal to `1` (Lenz's two orthogonal circles of radius `1/√2`). -/
+theorem erdos_661_variants_lenz : type_of% @_root_.Erdos661.erdos_661.variants.lenz :=
+  ErdosSwarm.Erdos661.lenz
 
 /-- Erdős #828, textbook variant: `φ n ∣ n` iff `n ≤ 1` or `n = 2^a·3^b` with `a > 0`. -/
 theorem erdos_828_variants_phi_dvd_self_iff_pow2_pow3 : type_of% @Erdos828.erdos_828.variants.phi_dvd_self_iff_pow2_pow3 :=
