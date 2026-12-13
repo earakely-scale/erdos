@@ -185,6 +185,7 @@ import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
 import ErdosSwarm.Erdos83Extremal
+import ErdosSwarm.Erdos668FourPoints
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos886
 import ErdosSwarm.Erdos886Bound
@@ -774,6 +775,17 @@ theorem erdos_821_variants_pillai : type_of% @_root_.Erdos821.erdos_821.variants
 below `2n` pairwise meet in two points, and there are `(C(4n, 2n) - C(2n, n)²) / 2` of them. -/
 theorem erdos_83_variants_extremal : type_of% @_root_.Erdos83.erdos_83.variants.extremal :=
   ErdosSwarm.Erdos83.extremal
+
+/-- Erdős #668, `variants.four_points`: four points of the plane are never pairwise at unit
+distance (Gram determinant `½ ≠ 0`), so `maxUnitDistances 4 = 5`, and five unit pairs force two
+unit equilateral triangles on a common edge, i.e. an isometric copy of the unit rhombus. -/
+theorem erdos_668_variants_four_points : type_of% @_root_.Erdos668.erdos_668.variants.four_points :=
+  ErdosSwarm.Erdos668.four_points
+
+/-- Erdős #668, `parts.ii`: for `n = 4` every two maximisers are congruent, by FC's
+`four_points_implies_parts_ii` applied to `erdos_668_variants_four_points`. -/
+theorem erdos_668_parts_ii : type_of% @_root_.Erdos668.erdos_668.parts.ii :=
+  Erdos668.erdos_668.variants.four_points_implies_parts_ii erdos_668_variants_four_points
 
 /-- Erdős #1063 (Erdős–Selfridge): for `n ≥ 2k ≥ 4` some `n - i` (`i < k`) does not divide
 `n.choose k`. -/
