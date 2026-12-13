@@ -73,6 +73,7 @@ import ErdosSwarm.Erdos944K6
 import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos1052Unitary
+import ErdosSwarm.Erdos1052Examples
 import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos667Ramsey

@@ -52,6 +52,7 @@ import ErdosSwarm.Erdos945
 import ErdosSwarm.Erdos1055
 import ErdosSwarm.Erdos1186Random
 import ErdosSwarm.Erdos1052Unitary
+import ErdosSwarm.Erdos1052Examples
 import ErdosSwarm.Erdos667Monotone
 import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos1088
@@ -673,6 +674,17 @@ theorem erdos_1055_exists_p : type_of% @Erdos1055.exists_p :=
 `p ^ k` of a prime gives `σ*(p ^ k m) = (1 + p ^ k) σ*(m)`, so `4 ∣ σ*(n) = 2n` for odd `n`. -/
 theorem erdos_1052_even : type_of% @_root_.Erdos1052.even_of_isUnitaryPerfect :=
   ErdosSwarm.Erdos1052.even_of_unitaryPerfect
+
+/-- Erdős #1052, FC test value: `87360 = 2 ^ 6 · 3 · 5 · 7 · 13` is unitary perfect, since
+`σ*(87360) = 65 · 4 · 6 · 8 · 14 = 2 · 87360` by splitting off one prime power at a time. -/
+theorem erdos_1052_isUnitaryPerfect_87360 : type_of% @_root_.Erdos1052.isUnitaryPerfect_87360 :=
+  ErdosSwarm.Erdos1052.isUnitaryPerfect_87360_fc
+
+/-- Erdős #1052, FC test value:
+`146361946186458562560000 = 2 ^ 18 · 3 · 5 ^ 4 · 7 · 11 · 13 · 19 · 37 · 79 · 109 · 157 · 313`
+is unitary perfect: `∏ (1 + p ^ a) = 2n`, splitting off one prime power at a time. -/
+theorem erdos_1052_isUnitaryPerfect_146361946186458562560000 : type_of% @_root_.Erdos1052.isUnitaryPerfect_146361946186458562560000 :=
+  ErdosSwarm.Erdos1052.isUnitaryPerfect_146361946186458562560000_fc
 
 theorem erdos_1088_f_isLeast : type_of% @_root_.Erdos1088.f_isLeast :=
   ErdosSwarm.Erdos1088.f_isLeast
