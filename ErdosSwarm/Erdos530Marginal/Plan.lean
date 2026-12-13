@@ -19,8 +19,7 @@ The host lemmas H2–H3 and the final assembly are proved here from the briefs.
 namespace ErdosSwarm.Erdos530Marginal
 
 open Finset MeasureTheory ErdosSwarm.Erdos530Gap
-open ErdosSwarm.Erdos530Gap94 (Cover Matched)
-open ErdosSwarm.Erdos530Gap93 (excess)
+open ErdosSwarm.Erdos530Gap94 (Cover)
 open scoped Classical
 
 noncomputable section
@@ -84,24 +83,6 @@ theorem squared_marginals (G : SimpleGraph ℕ) (w : ℕ → ℕ) (U : Finset �
     threshold_bound G w U hsel hb0 hb1 hu0 hu1
 
 /- ## Lemma 2: the marginal window (new) -/
-
-/-- The endpoint weight of a distance set `A₀`: `w_v = #{z ∈ U : |z − v| ∈ A₀}`. -/
-def endW (U A₀ : Finset ℕ) (v : ℕ) : ℕ := (U.filter fun z => Nat.dist z v ∈ A₀).card
-
-/-- The terminal hypotheses of Lemma 2: every independent seed has excess at most `V`, and
-packing discards at most `D` incidences (Gap93 `IncidencePacking` with `FinalRules`). -/
-def TerminalPacking (M : ℕ) (G : SimpleGraph ℕ) (U : Finset ℕ) (V D : ℝ) : Prop :=
-  ∀ S ⊆ U, G.IsIndepSet (S : Set ℕ) → excess M S ≤ V ∧
-    ∃ (A : Finset (ℕ × ℕ)) (g : ℕ → Bool × ℤ), Matched S (U \ S) A g ∧
-      ((((U \ S) ×ˢ S) \ A).card : ℝ) ≤ D
-
-/-- L2a, (6). `α_w(G) ≤ 2|A₀| + 2V + D` for the endpoint weights: count each independent
-seed's weight by distance (one internal pair per seed distance, at most two matched cross
-incidences per other distance, `GroupWindowProof.fiber_card_le_two`). -/
-theorem endpoint_weight {M : ℕ} {G : SimpleGraph ℕ} {U A₀ : Finset ℕ} {V D : ℝ}
-    (hU : U ⊆ host M) (hT : TerminalPacking M G U V D) (hA : A₀ ⊆ Icc 1 M) :
-    (alphaW G (endW U A₀) U : ℝ) ≤ 2 * A₀.card + 2 * V + D := by
-  sorry
 
 /-- L2 (Lemma 2), (5). With `s_v = p_v/√d(q)` and `A₀ = {d : R(d) > 1}`, L1 with the
 endpoint weights and L2a give `2∑(R(d) − 1)₊ ≤ 2V + D`; L1 with unit weights gives

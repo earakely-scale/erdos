@@ -787,6 +787,7 @@ import ErdosSwarm.Erdos530Gap78.Main78
 import ErdosSwarm.Erdos530Limsup
 import ErdosSwarm.Erdos530Marginal.Host
 import ErdosSwarm.Erdos530Marginal.Defs
+import ErdosSwarm.Erdos530Marginal.EndpointWeight
 import ErdosSwarm.Erdos530Marginal.SquaredMarginals
 import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556C4
