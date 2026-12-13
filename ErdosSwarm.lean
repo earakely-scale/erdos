@@ -27,6 +27,7 @@ import ErdosSwarm.Erdos141Four
 import ErdosSwarm.Erdos141Five
 import ErdosSwarm.Erdos141Six
 import ErdosSwarm.Erdos1186VdW
+import ErdosSwarm.PrimeCert
 import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos1189Simpson
 import ErdosSwarm.Erdos1209
