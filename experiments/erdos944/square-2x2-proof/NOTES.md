@@ -12,6 +12,7 @@ Task t-286f83a881. **Status.**
 Files (standard library only, `python3 -B <file>`):
 - `check.py`: L1–L4 and the tile partition for s = 2..8, plus every numbered remark in §8 (under 1 s).
 - `reduction_check.py [smax]`: the computation in §6 (s = 2..8 by default, about 30 s; smax = 9 takes about 3.5 min).
+- `indep_check.py`: independent recount of the §6 classes for s = 2..8, plus the direct minimum of e(T) for s = 2, 3 (see REPRODUCE.md).
 
 Currently `check.py` ends with "remarks (a)-(d) of NOTES §8: ok", and `reduction_check.py` ends with "theorem holds for s=8"
 (or s=9 with argument 9).
