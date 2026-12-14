@@ -1131,6 +1131,7 @@ import ErdosSwarm.Erdos400Legendre
 import ErdosSwarm.Erdos400Upper
 import ErdosSwarm.Erdos403
 import ErdosSwarm.Erdos406Small
+import ErdosSwarm.Erdos409SigmaSmall
 import ErdosSwarm.Erdos477DegTwo
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos942Small
