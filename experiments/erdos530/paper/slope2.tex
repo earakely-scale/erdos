@@ -85,7 +85,7 @@ extending the certificate to every allowed length. An independent
 implementation rebuilt the transfer table and certified the cases in
 516,057 blocks using its own trial charges \cite{SlopeTwoCheck}.
 
-\begin{proof}[Limiting bound in Theorem~\ref{thm:main}]
+\begin{proof}[Limiting bound in Theorem~\ref{thm:v9}]
 Apply the five queries at \(L=\lceil m^{1/8}\rceil\) to containers of
 size \(O(m)\). Along any convergent subsequence let \(x=\lim x_M\)
 and \(t=\lim t_M\). The seed window bound gives \(x\le1\), and
@@ -142,7 +142,7 @@ Here \(q=186757/216000\), \(m_0=2^{b_0}\) and \(\kappa=q+\gamma\).
 \end{center}
 \end{corollary}
 
-\begin{proof}[Finite bound in Theorem~\ref{thm:main} and Corollary~\ref{cor:rows}]
+\begin{proof}[Finite bound in Theorem~\ref{thm:v9} and Corollary~\ref{cor:rows}]
 Let \(M=\lfloor N/q\rfloor\), so \(m=\sqrt M\ge m_0\).
 A sample of the target gives an initial cover by sets of size at most
 \(193m\) \cite[Lemma~6]{SlopeTwo}. After the first refinement at
@@ -170,7 +170,7 @@ The union probability is therefore below \(1/(M+1)\). By
 \eqref{eq:mode} there is an \(N\)-point host \(A\subseteq[M]\subseteq[2N]\)
 in which \(\sid(A)\le\lceil\kappa m\rceil-1<\kappa m\le c\sqrt N\).
 Taking \(2b_0=332\) and using \(q<1\) gives the stated range of
-Theorem~\ref{thm:main}.
+Theorem~\ref{thm:v9}.
 \end{proof}
 
 \subsection{Finer radii and the limits of the slope estimate}\label{sec:finer-radii}

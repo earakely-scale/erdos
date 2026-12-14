@@ -268,8 +268,49 @@ def check_coupled_host(threshold, peak, coefficient, allocation, width_bound, ra
         print(f"{coefficient} from 2^512: log count < 1.4012e-9, {left} < corner rate < {right}.")
 
 
+def check_marginal():
+    """Scalar claims of the squared-marginal section and Theorem A (version 10)."""
+    def d(q):
+        return q * (2 + q**3) / 3
+
+    grid = [Fraction(a, b) for b in (2, 3, 5, 7, 10, 64) for a in range(1, b)]
+    for q in grid:
+        h = q * (1 - q)
+        assert 1 - h / q == q and q - h == q**2
+        # 2 * int_0^h (1 - u/q)^2 du + (q - h) q^2 = d(q)
+        integral = h - h**2 / q + h**3 / (3 * q**2)
+        assert 2 * integral + (q - h) * q**2 == d(q) == 2 * q * (1 - q**3) / 3 + q**4
+        # 2 int_0^h (p-u)_+ du + (q-h)(p-h)_+ = p^2 + (p-h)_+(q-p) >= p^2 on [0, q]
+        for j in range(0, 41):
+            p = q * j / 40
+            lo = min(p, h)
+            lhs = 2 * (p * lo - lo**2 / 2) + (q - h) * max(p - h, 0)
+            assert lhs == p**2 + max(p - h, 0) * (q - p) >= p**2
+        assert d(q) - q**2 == q * (1 - q)**2 * (2 + q) / 3 >= 0
+        clique = q / (2 - q)
+        assert d(q) - clique == q * (1 - q)**3 * (1 + q) / (3 * (2 - q)) > 0
+        for n in range(1, 8):
+            priority = sum((q * (1 - q)**(i - 1))**2 for i in range(1, n + 1))
+            assert priority == q * (1 - (1 - q)**(2 * n)) / (2 - q) < clique
+        assert 0 <= 1 - d(q) <= 2 * (1 - q)
+    half = Fraction(1, 2)
+    assert sum((half * half**i)**2 for i in range(2)) == Fraction(5, 16)
+    assert half / (2 - half) == Fraction(1, 3) and d(half) == Fraction(17, 48)
+
+    two_thirds = Fraction(2, 3)
+    assert Fraction("0.81649658")**2 < two_thirds < Fraction("0.81649659")**2
+    assert (Fraction("0.81650") - Fraction(4, 10**6))**2 < two_thirds
+    assert Fraction("0.81650") < Fraction(41, 50)
+    rows = [(Fraction(1, 2), "0.595122", "0.84163"), (Fraction(1, 64), "0.10206249", "0.81650")]
+    for q, k, c in rows:
+        k, c = Fraction(k), Fraction(c)
+        assert d(q) < k**2 and k**2 < c**2 * q
+        assert (2 + q**3) / 3 < c**2
+    print("Theorem A: d(q) identities, clique gap, sqrt(2/3) < 0.81649659 and both rows pass.")
+
+
 def check_paired_slope(experiments):
-    """Use the independent finite checks for Theorem A and its six rows."""
+    """Use the independent finite checks for the version 9 theorem and its six rows."""
     source = run_path(str(experiments / "upper-slope2" / "verify_slope2.py"))
     q = source["q"]
     assert q == Fraction(186757, 216000) < Fraction("0.92985") ** 2
@@ -283,7 +324,7 @@ def check_paired_slope(experiments):
         if row[0] == 166:
             assert bounds["werr_ratio"] < Fraction("0.999")
             assert bounds["count_ratio"] < Fraction("0.964")
-    print(f"Theorem A: q = {q}, sqrt(q) < 0.92985; all six finite rows pass.")
+    print(f"Version 9 theorem: q = {q}, sqrt(q) < 0.92985; all six finite rows pass.")
 
     # The finer grid changes only the half-spacing used in the slope calculation.
     delta = (source["beta"] - Fraction(1, 480) ** 2 / source["R_min"]) / 2
@@ -346,6 +387,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run the arithmetic checks with assertions enabled.")
     experiments = Path(__file__).resolve().parents[1]
+    check_marginal()
     check_paired_slope(experiments)
     check_slope(experiments)
     check_two_tents()

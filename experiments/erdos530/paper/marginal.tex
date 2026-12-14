@@ -1,0 +1,179 @@
+\section{Squared marginals of independent-set selections}\label{sec:marginals}
+
+This section is about finite graphs only. It does not use the Sidon
+setting and may be read on its own. Let \(G\) be a finite simple graph
+on \(V\), let \(w\colon V\to[0,\infty)\) be weights, and write
+\(\alpha_w(G)\) and \(\tau_w(G)\) for the largest weight of an
+independent set and the smallest weight of a vertex cover, so that
+\(\alpha_w(G)+\tau_w(G)=w(V)\). For \(0<b\le1\) let \(G_b\) be the
+subgraph induced by a random set \(S\) that contains each vertex
+independently with probability \(b\). A \emph{selection rule} assigns
+to each \(S\) an independent set \(I\subseteq S\) of \(G[S]\), possibly
+using extra randomness independent of \(S\). Its \emph{marginals} are
+\(p_v=\Prob(v\in I)\). Since \(v\in I\) forces \(v\in S\),
+\(0\le p_v\le b\).
+
+\begin{lemma}[Weighted graph mean]\label{lem:wmean}
+For \(0<b\le1\),
+\[
+ \E\alpha_w(G_b)\le b^2\alpha_w(G)+b(1-b)\,w(V).
+\]
+\end{lemma}
+
+\begin{proof}
+First let the weights be integers. Replace each vertex \(v\) by an
+independent class of \(w_v\) copies and each edge by the complete
+bipartite graph between the two classes. A maximum independent set of
+the expansion may be taken to contain every copy of each class it
+meets, so the expansion of any induced subgraph \(J\) has cover number
+\(\tau_w(J)\). By the lemma of Erd\H{o}s and Gallai
+(Lemma~\ref{lem:witness}; \cite[Theorem~3.5]{EG}), every finite graph of
+cover number \(t\) has an induced subgraph on at most \(2t\) vertices
+with the same cover number. So the expansion of \(J\) has an
+induced subgraph on a set \(W\) of at most \(2\tau_w(J)\) copies with the
+same cover number. Removing the whole class of \(v\) lowers the cover
+number by at most the number of its copies in \(W\), since adding those
+copies back to a cover of the rest covers the induced graph on \(W\).
+Hence
+\[
+ \sum_{v\in J}\bigl[\tau_w(J)-\tau_w(J-v)\bigr]\le|W|\le2\tau_w(J).
+\]
+Put \(F(b)=\E\tau_w(G_b)\), a polynomial in \(b\). Differentiating the
+product expectation in the individual retention probabilities and
+setting them equal gives \(bF'(b)=\E\sum_{v\in G_b}[\tau_w(G_b)-
+\tau_w(G_b-v)]\le2F(b)\). Thus \(F(b)/b^2\) does not increase on
+\((0,1]\), and \(F(b)\ge b^2\tau_w(G)\). Taking complements,
+\(\E\alpha_w(G_b)=b\,w(V)-F(b)\le b\,w(V)-b^2(w(V)-\alpha_w(G))\), which
+is the claim. Both sides are homogeneous of degree one in \(w\), so the
+bound holds for rational weights, and by continuity for real weights.
+\end{proof}
+
+For unit weights this is the mean bound of Lemma~\ref{lem:moment}.
+Isolated vertices and disjoint edges attain equality.
+
+Lemma~\ref{lem:wmean} bounds the mean of the largest independent weight.
+The next theorem bounds the \emph{second moment of the inclusion
+probabilities} of any one selection rule. It is the new ingredient of
+Theorem~\ref{thm:main}, and we state it for arbitrary finite graphs.
+
+\begin{theorem}[Squared marginals]\label{thm:sqmarg}
+For every \(0<q<1\), every selection rule in \(G_q\) and every
+\(w\ge0\),
+\[
+ \sum_{v\in V}w_vp_v^2\le d(q)\,\alpha_w(G),
+ \qquad d(q)=\frac{q(2+q^3)}{3}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Two stages.} Let \(q\le a\le1\). Retain first with probability
+\(q/a\) and then with probability \(a\); the result is \(G_q\). Given the
+first stage \(G'\), Lemma~\ref{lem:wmean} bounds the conditional mean
+of \(\alpha_w(G_q)\) by \(a^2\alpha_w(G')+a(1-a)w(G')\). Here
+\(\alpha_w(G')\le\alpha_w(G)\) and \(\E w(G')=(q/a)w(V)\). Since
+\(w(I)\le\alpha_w(G_q)\) for every rule,
+\[
+ \sum_v w_vp_v\le a^2\alpha_w(G)+q(1-a)\,w(V).
+\]
+
+\emph{Thresholds.} Put \(h=q(1-q)\) and let \(0\le u\le h\). The
+marginals are fixed numbers once \(G\), \(q\) and the rule are fixed.
+Apply the two-stage bound with \(a=1-u/q\ge q\) to the weights
+\(w_v\mathbf 1_{\{p_v>u\}}\), whose largest independent weight is at
+most \(\alpha_w(G)\). Since \(q(1-a)=u\),
+\begin{equation}\label{eq:threshold}
+ \sum_v w_v(p_v-u)_+\le\Bigl(1-\frac uq\Bigr)^2\alpha_w(G).
+\end{equation}
+
+\emph{Integration.} For \(0\le p\le q\), a direct computation in the
+cases \(p\le h\) and \(p>h\) gives
+\[
+ 2\int_0^h(p-u)_+\,du+(q-h)(p-h)_+=p^2+(p-h)_+(q-p)\ge p^2 .
+\]
+So twice the integral of \eqref{eq:threshold} over \([0,h]\), plus
+\(q-h\) times \eqref{eq:threshold} at \(u=h\), bounds
+\(\sum_vw_vp_v^2\). Using \(1-h/q=q\), its coefficient on
+\(\alpha_w(G)\) is
+\[
+ 2\int_0^h\Bigl(1-\frac uq\Bigr)^2du+(q-h)q^2
+ =\frac{2q(1-q^3)}3+q^4=d(q). \qedhere
+\]
+\end{proof}
+
+The trivial bound is \(\sum_vw_vp_v^2\le q\sum_vw_vp_v\le
+q\,\alpha_w(G)\), since \(p_v\le q\) and the marginal vector is a
+mixture of indicator vectors of independent sets. For small \(q\),
+Theorem~\ref{thm:sqmarg} improves the constant from \(q\) to
+\((2/3+O(q^3))q\). Also \(d(q)-q^2=q(1-q)^2(2+q)/3\ge0\).
+
+\begin{proposition}[Cliques and perfect graphs]\label{prop:clique}
+If \(G\) is a clique, every selection rule in \(G_q\) satisfies
+\(\sum_vp_v^2\le q/(2-q)\). The constant is sharp: with \(n\)
+vertices in a fixed priority order, selecting the first retained vertex
+gives \(\sum_vp_v^2=q(1-(1-q)^{2n})/(2-q)\). If \(G\) is perfect, then
+\(\sum_vw_vp_v^2\le\frac q{2-q}\,\alpha_w(G)\) for all \(w\ge0\).
+\end{proposition}
+
+\begin{proof}
+Let \(C\) be a clique of \(G\) (for the first claim, \(C=V\)). The rule
+selects at most one vertex of \(C\), and only a retained one, so
+\[
+ \sum_{v\in C}p_v^2=\E\sum_{v\in I\cap C}p_v
+ \le\E\max_{v\in S\cap C}p_v ,
+\]
+with the maximum of the empty set read as zero. Order \(C\) so that
+\(p_{(1)}\ge p_{(2)}\ge\cdots\). The maximum equals \(p_{(k)}\) when
+\(k\) is the first retained index, so by Cauchy--Schwarz
+\[
+ \E\max_{v\in S\cap C}p_v=\sum_{k\ge1}p_{(k)}\,q(1-q)^{k-1}
+ \le\Bigl(\sum_{v\in C}p_v^2\Bigr)^{1/2}
+    \Bigl(\sum_{k\ge1}q^2(1-q)^{2k-2}\Bigr)^{1/2}.
+\]
+The last sum is \(q/(2-q)\), which gives the clique bound. The priority
+rule has \(p_{(k)}=q(1-q)^{k-1}\), and summing the squares gives the
+stated value. If \(G\) is perfect, its stable-set polytope is cut out
+by the clique inequalities, so by linear programming duality there are
+\(y_C\ge0\) on the cliques with \(\sum_{C\ni v}y_C\ge w_v\) for every
+\(v\) and \(\sum_Cy_C=\alpha_w(G)\). Then
+\(\sum_vw_vp_v^2\le\sum_Cy_C\sum_{v\in C}p_v^2\le\frac q{2-q}\sum_Cy_C\).
+\end{proof}
+
+The same argument bounds \(\sum_vw_vp_v^2\) by \(q/(2-q)\) times the
+fractional clique-cover weight for every graph. This can exceed
+\(\alpha_w(G)\) by a large factor, and the terminal graphs of
+\S\ref{sec:marginal-proof} need not be perfect. The gap between the two
+constants is
+\[
+ d(q)-\frac q{2-q}=\frac{q(1-q)^3(1+q)}{3(2-q)}>0\qquad(0<q<1).
+\]
+An adversarial search over all graphs on at most five vertices and 31
+graphs on six to twelve vertices, with weights and rules optimized,
+found no ratio above the clique value \cite{PushRed}. If the clique
+constant held for all graphs, the argument of
+\S\ref{sec:marginal-proof} would give
+\(\limsup_N\ell(N)/\sqrt N\le\lim_{q\to0}\sqrt{1/(2-q)}=1/\sqrt2\).
+Whether it does is open.
+
+\begin{remark}[Formal status and literature]\label{rem:sqmarg-status}
+Lean~4 proves Lemma~\ref{lem:wmean} and Theorem~\ref{thm:sqmarg} for
+natural-number weights and deterministic selection rules
+(\nolinkurl{weighted_graph_mean} and \nolinkurl{squared_marginals} in
+\cite{PushLean}). The general statements follow on paper. Both sides of
+Theorem~\ref{thm:sqmarg} are homogeneous of degree one in \(w\), so
+rational weights follow by scaling and real weights by continuity. A
+randomized rule is a mixture of deterministic rules, and
+\(\sum_vw_vp_v^2\) is a convex function of the marginal vector, so the
+bound for each deterministic rule gives it for the mixture.
+Proposition~\ref{prop:clique} is a paper proof, supported by the
+adversarial search above. We searched the offline copies of
+\cite{PG,BR,SP,Park} for bounds on inclusion probabilities of independent
+sets in random induced subgraphs and found nothing equivalent to
+Theorem~\ref{thm:sqmarg} or Proposition~\ref{prop:clique}. The closest
+statement is the uniform marginal guarantee of \cite{SP}, a
+\emph{lower} bound on inclusion probabilities for a distribution on
+Sidon subsets. The red team's literature check of the same copies found
+nothing contradicting Theorem~\ref{thm:main} \cite[A3]{PushRed}. The
+search was limited to these copies, so we make no claim of novelty
+beyond them.
+\end{remark}
+
