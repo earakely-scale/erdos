@@ -51,7 +51,7 @@ def main():
     src = open(sys.argv[1], encoding="utf-8").read()
     for bad in ("sorry", "admit", "native_decide"):
         assert not re.search(r"\b%s\b" % bad, re.sub(r"/-.*?-/", "", src, flags=re.S)), bad
-    m = re.search(r"theorem cert_ok : certOK (\d+) cert = true := by decide \+kernel", src)
+    m = re.search(r"^theorem cert_ok : certOK (\d+) cert = true :=", src, re.M)
     assert m, "cert_ok not found"
     B = int(m.group(1))
     assert re.search(r"N ≤ %d → Erdos49\.f N = Nat\.primeCounting N" % B, src)

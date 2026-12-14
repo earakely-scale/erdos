@@ -12,9 +12,11 @@ the extra hypothesis `N ≤ 1000`.
   Each p is prime with p ≤ max a 2 for every a ∈ l. The p's are strictly increasing, and every
   1 ≤ n ≤ B lies in a pile. A strictly φ-increasing A meets each pile at most once. So
   a ↦ (the p of a's pile) is injective on A, and its values are primes ≤ N.
-- `cert_ok`: `certOK 1000 cert`, by `decide +kernel`. φ is computed by `phiC n`, a gcd count over
-  `List.range n`, and `phiC_eq` proves it equals `Nat.totient n`. This step takes about 3 minutes,
-  and B = 1000 is set by that kernel time.
+- `cert_ok` proves `certOK 1000 cert = true`. The kernel checks the piles using Euler’s product
+  over the distinct prime divisors for φ and the least prime factor for primality. To check
+  coverage, each entry `x` contributes a bit at position `x`. The kernel checks bits 1 through
+  1000 in the union of the pile masks. The bitwise OR law identifies each bit with membership
+  in at least one pile. Both finite checks use `decide +kernel`.
 
 **Certificate.** `cert` comes from patience sorting of φ(1), …, φ(1000), with 168 piles, the
 longest of 24 elements. Python shows the pile count after step n is π(n) for every 2 ≤ n ≤ 10⁵.

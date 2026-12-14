@@ -1,4 +1,6 @@
-import FormalConjectures.ErdosProblems.«49»
+module
+
+public import FormalConjectures.ErdosProblems.«49»
 
 /-!
 # Erdős Problem 49, `primes_maximal`, for `N ≤ 1000`
@@ -13,39 +15,32 @@ Method:
 * Upper bound: a patience-sorting certificate `cert`, a list of piles `(p, l)`. The pile `l` is
   strictly increasing, `φ` is non-increasing along it (`List.IsChain R l`), `p` is prime and
   `p ≤ max a 2` for every `a ∈ l`, and the representatives `p` are strictly increasing. Every
-  `1 ≤ n ≤ 1000` lies in some pile (`certOK`, checked by `decide +kernel`; `φ` is computed by
-  `phiC`, a gcd count). A set on which `φ` is strictly increasing meets each pile at most once,
-  so `a ↦` (the representative of its pile) is injective on it, with values among the primes
-  `≤ N`.
+  `1 ≤ n ≤ 1000` lies in some pile. The kernel checks the totients using Euler's product over
+  the prime factors and checks coverage using one bit per integer. A set on which `φ` is strictly
+  increasing meets each pile at most once, so mapping each element to its pile's representative
+  gives an injection into the primes `≤ N`.
 
 No `native_decide`; the axioms are `propext`, `Classical.choice` and `Quot.sound`.
 -/
+
+@[expose] public section
 
 namespace ErdosSwarm.Erdos49Small
 
 open Finset
 
-/-- `φ n` as a gcd count. -/
-def phiC (n : ℕ) : ℕ := (List.range n).countP fun a => Nat.gcd n a == 1
+/-- Euler's product over the distinct prime divisors of `n`. -/
+def phiC (n : ℕ) : ℕ :=
+  (n / ∏ p ∈ n.primeFactors, p) * ∏ p ∈ n.primeFactors, (p - 1)
 
-theorem phiC_eq (n : ℕ) : phiC n = Nat.totient n := by
-  rw [Nat.totient, Finset.card, Finset.filter_val, Finset.range_val, Multiset.range,
-    Multiset.filter_coe, Multiset.coe_card, phiC, List.countP_eq_length_filter]
-  congr 1
+theorem phiC_eq (n : ℕ) : phiC n = Nat.totient n :=
+  (Nat.totient_eq_div_primeFactors_mul n).symm
 
-/-- Trial division. -/
-def isP (n : ℕ) : Bool :=
-  decide (2 ≤ n) && (List.range' 2 (n - 2)).all fun d => n % d != 0
+/-- Test primality using the least prime factor. -/
+def isP (n : ℕ) : Bool := decide (2 ≤ n) && n.minFac == n
 
 theorem isP_iff {n : ℕ} : isP n = true ↔ n.Prime := by
-  rw [Nat.prime_def_lt']
-  simp only [isP, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range'_1,
-    bne_iff_ne, ne_eq]
-  constructor
-  · rintro ⟨h2, h⟩
-    refine ⟨h2, fun m hm hmn hdvd => h m (by omega) (Nat.mod_eq_zero_of_dvd hdvd)⟩
-  · rintro ⟨h2, h⟩
-    exact ⟨h2, fun m hm hmod => h m hm.1 (by omega) (Nat.dvd_of_mod_eq_zero hmod)⟩
+  simp [isP, Nat.prime_def_minFac]
 
 /-- Consecutive elements of a pile: increasing in `n`, non-increasing in `φ`. -/
 def R (a b : ℕ) : Prop := a < b ∧ phiC b ≤ phiC a
@@ -309,8 +304,33 @@ def cert : List (ℕ × List ℕ) := [(2, [1,2]),
   (991, [991]),
   (997, [997])]
 
+/-- Combine the bit masks of all entries in a list by bitwise OR. -/
+private def bitUnion {α : Type*} (mask : α → ℕ) (l : List α) : ℕ :=
+  l.foldr (fun x m => mask x ||| m) 0
+
+private theorem testBit_bitUnion {α : Type*} (mask : α → ℕ) (l : List α) (n : ℕ) :
+    (bitUnion mask l).testBit n = l.any (fun x => (mask x).testBit n) := by
+  induction l with
+  | nil => simp [bitUnion]
+  | cons x xs ih =>
+    change (mask x ||| bitUnion mask xs).testBit n = _
+    rw [Nat.testBit_or, ih, List.any_cons]
+
+/-- Each entry `x` sets bit `x`. Take the union within each pile and then across all piles. -/
+private theorem cert_covers :
+    (List.range' 1 1000).all (fun n => cert.any fun q => q.2.contains n) = true := by
+  have h : (List.range' 1 1000).all
+      (bitUnion (fun q : ℕ × List ℕ => bitUnion (fun x => 2 ^ x) q.2) cert).testBit = true := by
+    decide +kernel
+  rw [List.all_eq_true] at h ⊢
+  intro n hn
+  simpa only [testBit_bitUnion, Nat.testBit_two_pow, List.any_eq_true, decide_eq_true_eq,
+    List.contains_iff_mem, exists_prop, exists_eq_right] using h n hn
+
 /-- The certificate passes its checks for `1 ≤ n ≤ 1000`. -/
-theorem cert_ok : certOK 1000 cert = true := by decide +kernel
+theorem cert_ok : certOK 1000 cert = true := by
+  unfold certOK
+  exact Bool.and_eq_true_iff.mpr ⟨by decide +kernel, cert_covers⟩
 
 /-- FC `erdos_49.variants.primes_maximal` with the extra hypothesis `N ≤ 1000`. -/
 theorem primes_maximal_le :
