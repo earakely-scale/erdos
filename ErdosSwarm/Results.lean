@@ -38,6 +38,7 @@ import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos834
 import ErdosSwarm.Erdos834Transversal
 import ErdosSwarm.Erdos835Johnson
+import ErdosSwarm.Erdos762
 import ErdosSwarm.Erdos955AliquotResidues
 import ErdosSwarm.Erdos1205Upper
 import ErdosSwarm.Erdos955AliquotTwoSquares
@@ -642,6 +643,16 @@ theorem erdos_835_indepNum_johnson_le_johnsonBound : type_of% @_root_.Erdos835.i
 
 /-- Erdős #835: `k + 1 < χ(J(2k, k))` for every odd `k > 2`, from Johnson's bound. -/
 theorem erdos_835_johnson_chromaticNumber_odd : type_of% @_root_.Erdos835.johnson_chromaticNumber_odd := ErdosSwarm.Erdos835.johnson_chromaticNumber_odd
+
+/-- Erdős #762, `variants.steiner`: a graph with `ω = 4`, `ζ = 4` and `χ = 7` (Steiner's shape, on
+`19` vertices). `χ > 6` and `ζ > 3` are kernel-replayed LRAT refutations of two CNFs. -/
+theorem erdos_762_variants_steiner : type_of% @_root_.Erdos762.erdos_762.variants.steiner :=
+  ErdosSwarm.Erdos762.steiner
+
+/-- Erdős #762, FC's `erdos_762`: the Erdős–Gimbel–Straight conjecture `χ ≤ ζ + 2` for `K₅`-free
+graphs with `ζ ≥ 4` fails, by the same `19`-vertex graph. -/
+theorem erdos_762 : type_of% @_root_.Erdos762.erdos_762 :=
+  ErdosSwarm.Erdos762.erdos_762
 
 /-- Pollack's prime-target case of the aliquot-sum conjecture. -/
 theorem erdos_955_variants_pollack_primes : type_of% @Erdos955.erdos_955.variants.pollack_primes :=
