@@ -1192,6 +1192,7 @@ import ErdosSwarm.Erdos441Bounds
 import ErdosSwarm.Erdos443
 import ErdosSwarm.Erdos712TetrahedronLimit
 import ErdosSwarm.Erdos712TetrahedronLower
+import ErdosSwarm.Erdos1135Small
 import ErdosSwarm.Erdos1136
 import ErdosSwarm.Erdos150Seymour
 import ErdosSwarm.Erdos151
