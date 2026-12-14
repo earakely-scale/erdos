@@ -205,6 +205,7 @@ import ErdosSwarm.Erdos23Five
 import ErdosSwarm.Erdos23Blowup
 import ErdosSwarm.Erdos23Tight
 import ErdosSwarm.Erdos21FFive
+import ErdosSwarm.Erdos21SmallValues
 import ErdosSwarm.Erdos28
 import ErdosSwarm.Erdos28AbelLimits
 import ErdosSwarm.Erdos28AbelPrefix
