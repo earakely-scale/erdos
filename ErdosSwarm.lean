@@ -1179,6 +1179,7 @@ import ErdosSwarm.Erdos318Univ
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos436EvenThree
+import ErdosSwarm.Erdos436ThreeTwo
 import ErdosSwarm.Erdos364Small
 import ErdosSwarm.Erdos366Small
 import ErdosSwarm.Erdos375Small
