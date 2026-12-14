@@ -1,0 +1,3 @@
+checked N = 100000, 4 chunks, P = [2, 3, 5, 7, 11, 13, 17, 19, 23] (coverage, scans, sieve to N, dl <= τ, n = 24)
+computation only: no n with 24 < n <= 10000000
+ALL PASS

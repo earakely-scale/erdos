@@ -129,6 +129,7 @@ import ErdosSwarm.Erdos639HalfSplit
 import ErdosSwarm.Erdos619
 import ErdosSwarm.Erdos611Sharp
 import ErdosSwarm.Erdos611BollobasErdos
+import ErdosSwarm.Erdos647Small
 import ErdosSwarm.Erdos649
 import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos652Elekes
