@@ -1,0 +1,3 @@
+brute force m <= 150: solutions []
+walk m <= 1000: (m,k) pairs 3555, (m,n,k) triples 1933927, n+1 | M(m,k) filter passed 254791, solutions []
+OK

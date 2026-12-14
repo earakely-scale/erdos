@@ -1193,6 +1193,7 @@ import ErdosSwarm.Erdos408Pillai
 import ErdosSwarm.Erdos368Subpower
 import ErdosSwarm.Erdos370
 import ErdosSwarm.Erdos373Suranyi
+import ErdosSwarm.Erdos677Small
 import ErdosSwarm.Erdos379
 import ErdosSwarm.Erdos727
 import ErdosSwarm.Erdos270Linear
