@@ -1,0 +1,8 @@
+[0] known = (7, 7, 62, 4), isPrimeSmall: n < 2704, trial d in 2..51
+[1] no sorry/admit/native_decide outside comments
+[2] 4 chunks cover 0..500, cuts [250, 354, 433]
+[3] all chunks true under the module's semantics (562 pairs (m2, k2))
+[4] independent table: FC set with m2 <= 500 = [(7, 7, 62, 4)]
+[5] computation only: FC set with m2 <= 1000 = [(7, 7, 62, 4)]
+ALL PASS
+exit rc=0
