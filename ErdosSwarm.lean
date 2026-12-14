@@ -78,6 +78,7 @@ import ErdosSwarm.Erdos944
 import ErdosSwarm.Erdos944K4
 import ErdosSwarm.Erdos944K6
 import ErdosSwarm.Erdos1055
+import ErdosSwarm.Erdos1056Small
 import ErdosSwarm.Erdos782FourSquaresAP
 import ErdosSwarm.Erdos787Integers
 import ErdosSwarm.Erdos1052Unitary
