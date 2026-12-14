@@ -5,6 +5,7 @@ import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos902Szekeres
 import ErdosSwarm.Erdos902Upper
 import ErdosSwarm.Erdos895
+import ErdosSwarm.Erdos617Three
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos316Sandor
@@ -436,6 +437,12 @@ theorem erdos_895_variants_eighteen : type_of% @_root_.Erdos895.erdos_895.varian
 /-- Erdős #895, FC's `erdos_895`: the eventual form of `variants.eighteen`. -/
 theorem erdos_895 : type_of% @_root_.Erdos895.erdos_895 :=
   ErdosSwarm.Erdos895.erdos_895
+
+/-- Erdős #617, `variants.r_eq_3` (Erdős–Gyárfás): every `3`-colouring of the edges of `K₁₀` has
+`4` vertices on which some colour is missing. After sorting the star of one vertex by colour, the
+CNF's LRAT refutation is replayed by the kernel through `lrat_fmla_proof` from Erdős #895. -/
+theorem erdos_617_variants_r_eq_3 : type_of% @_root_.Erdos617.erdos_617.variants.r_eq_3 :=
+  ErdosSwarm.Erdos617.Three.r_eq_3
 
 /-- Erdős #882, `sandor`: `{2^i + m·2^m : i < m}` is a subset-sum antichain for `m ≥ 1`. If
 `s₂ = t·s₁`, comparing quotients and remainders mod `m·2^m` gives `|T₂| = t|T₁|` and
