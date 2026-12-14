@@ -1131,6 +1131,7 @@ import ErdosSwarm.Erdos477DegTwo
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos942Small
 import ErdosSwarm.Erdos947
+import ErdosSwarm.Erdos458Small
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos473Small
 import ErdosSwarm.Erdos453Pomerance
