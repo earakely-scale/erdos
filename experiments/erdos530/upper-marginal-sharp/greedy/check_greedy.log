@@ -1,0 +1,11 @@
+cliques K_1..K_8, identity order: p_i = q(1-q)^(i-1) and
+  sum p^2 = q(1-(1-q)^(2n))/(2-q), so the gap to q/(2-q) is q(1-q)^(2n)/(2-q) -> 0;
+  d(q) - q/(2-q) = q(1-q)^3(1+q)/(3(2-q)) at every tested q
+path y-a-b-z, maximum-independent-set rule (ties a,b,y,z): S={y,a}, S'={b,z} give
+  I(S)={a}, I(S+b)={y,b}, I(S')={b}, I(S'+a)={a,z}, so A={a} and B={b} are adjacent;
+  the expectation bound still holds for this rule (the path is perfect), checked at 20 random w per q
+graphs per n (up to isomorphism): {1: 1, 2: 2, 3: 4, 4: 11, 5: 34}
+greedy: 26238 (graph, order, q) cases, every pair (S,S') has A u B independent;
+  per-vertex certificate ((2-q)/q) p_v^2 <= P(v in A u B) holds exactly; P(v in A) = p_v^2/q
+  random integer weights: largest sum w p^2 / (q/(2-q) alpha_w) = 25599999733/25600000000 (= 1.000000) <= 1
+all checks passed
