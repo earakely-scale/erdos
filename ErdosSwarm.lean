@@ -147,6 +147,7 @@ import ErdosSwarm.Erdos1008Main
 import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1009Sauer
+import ErdosSwarm.Erdos1009Complete
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
 import ErdosSwarm.Erdos1028Upper
