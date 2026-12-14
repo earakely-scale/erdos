@@ -311,6 +311,7 @@ import ErdosSwarm.Erdos273
 import ErdosSwarm.Erdos105
 import ErdosSwarm.Erdos105Main
 import ErdosSwarm.Erdos105SubFour
+import ErdosSwarm.Erdos382Ramachandra
 
 /-!
 # Results
@@ -2304,5 +2305,11 @@ theorem erdos_990_variants_counterexample : type_of% @_root_.Erdos990.erdos_990.
 counterexample variant; the `n - 1` roots at a positive real all have argument `0`). -/
 theorem erdos_990 : type_of% @_root_.Erdos990.erdos_990 :=
   ErdosSwarm.Erdos990.erdos_990
+
+/-- Erdős #382, `variants.ramachandra`: `v − u ≤ v ^ (1/2 + ε)`. In fact `(v − u + 1)² ≤ v` for every
+pair with `LargestPrimeRepeated u v`: Sylvester–Schur makes the largest prime `p` exceed `v − u`, so
+`p` divides only one factor `m₀`, and `p² ∣ m₀ ≤ v`. -/
+theorem erdos_382_variants_ramachandra : type_of% @_root_.Erdos382.erdos_382.variants.ramachandra :=
+  ErdosSwarm.Erdos382Ramachandra.erdos_382_variants_ramachandra
 
 end ErdosSwarm.Results
