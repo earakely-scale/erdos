@@ -462,6 +462,7 @@ import ErdosSwarm.Erdos252FiniteIndependence
 import ErdosSwarm.Erdos252PolynomialWeights
 import ErdosSwarm.Erdos30Lower
 import ErdosSwarm.Erdos44Lower
+import ErdosSwarm.Erdos49Small
 import ErdosSwarm.Erdos36Lower
 import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30Chebyshev
