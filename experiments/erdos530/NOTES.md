@@ -168,6 +168,10 @@ the argument above.
     Poisson heuristic. That is maximized near m ≈ 0.4n, at ≈ 0.451√n. Proving it would need
     higher-order correlations of the fibre sizes for adversarial A, which I have not done.
 * The upper bound is still ℓ(N) ≤ (1+o(1))√N.
+  *(Update 2026-12-14: this was true when written. Main now proves limsup ℓ(N)/√N ≤ 41/50,
+  `ErdosSwarm.Erdos530Marginal.Main82.limsup_le` in `ErdosSwarm/Erdos530Marginal/Main82.lean`.
+  See "Lean-checked asymptotic bounds" in `NOTE.md` and the fixture
+  `experiments/erdos530/headline/CheckHeadline.lean`.)*
 
 ## Beyond 2/(3√3)? (task t-125e63bb52)
 

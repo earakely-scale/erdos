@@ -251,8 +251,31 @@ sampled output for the Sidon property. The universal probability
 formula and asymptotic theorem are established by the proof above.
 The accepted Lean theorem `exists_sidon_subset_sqrt` gives a Sidon
 subset of size at least $(7/32)(\sqrt n-1)$ in every $n$-element set of
-integers. The swarm’s derivation here is on paper. The sidon-palomar and Park
+integers. That is the swarm's finite Lean bound. The swarm’s derivation here is on paper. The sidon-palomar and Park
 repositories contain Lean proofs of the asymptotic bound.
+
+**Lean-checked asymptotic bounds on main (update 2026-12-14).** With
+$\ell$ = `Erdos530FC.ell`, the swarm's Lean library now proves the following
+bounds for $\ell(N)/\sqrt N$:
+
+* $6\sqrt7/49\le\liminf_N \ell(N)/\sqrt N$:
+  `ErdosSwarm.Erdos530Mono.liminf_ell_div_sqrt_ge` in
+  `ErdosSwarm/Erdos530Liminf.lean` (Park's coefficient, from Bertrand's
+  postulate).
+* $2/(3\sqrt3)\le\limsup_N \ell(N)/\sqrt N$:
+  `ErdosSwarm.Erdos530Mono.limsup_ell_div_sqrt_ge` in
+  `ErdosSwarm/Erdos530Mono.lean`. This is this note's constant along the
+  subsequence $N_p=\lfloor4p(p-1)/3\rfloor$, through Ruzsa's Sidon sets and cyclic compression.
+* $\limsup_N \ell(N)/\sqrt N\le41/50$:
+  `ErdosSwarm.Erdos530Marginal.Main82.limsup_le` in
+  `ErdosSwarm/Erdos530Marginal/Main82.lean`, from `visible_gap_82`
+  ($\ell(N)<(41/50)\sqrt N$ for $N\ge2^{1024}$). On main `5febd23` this is the
+  strongest Lean upper bound of this form. The others, $93/100$, $9295/10000$ and the
+  earlier ones in `ErdosSwarm/Erdos530Limsup.lean`, are weaker.
+
+The fixture `experiments/erdos530/headline/CheckHeadline.lean` (`import ErdosSwarm`
+only) restates these three bounds and the finite bound, and pins the axioms of
+the three asymptotic theorems to `[propext, Classical.choice, Quot.sound]`.
 [Swarm Lean source](../../ErdosSwarm/Erdos530.lean) ·
 [sidon-palomar](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/Main.lean) ·
 [Park](https://doi.org/10.5281/zenodo.24528338).
