@@ -111,6 +111,7 @@ import ErdosSwarm.Erdos982
 import ErdosSwarm.Erdos990Extremal
 import ErdosSwarm.Erdos990Counterexample
 import ErdosSwarm.Erdos1008Forest
+import ErdosSwarm.Erdos324Small
 import ErdosSwarm.Erdos329
 import ErdosSwarm.Erdos329Spacing
 import ErdosSwarm.Erdos329PrimeBlocks
