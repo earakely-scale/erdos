@@ -1,0 +1,2 @@
+n=5: induced-C4-free connected graphs=16, unsat=0; (n<=5 only) graphs with induced C4=5, of them sat=0
+[ec_c4free5] rc=0 1s: python3 ec_c4free.py 5

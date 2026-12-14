@@ -1,0 +1,2 @@
+mode=max tested 39: repair falls short for some vertex in 8; worst shortfall 0.003313
+[patch_test] rc=0 0s: python3 patch_test.py 1 60 5 max 1

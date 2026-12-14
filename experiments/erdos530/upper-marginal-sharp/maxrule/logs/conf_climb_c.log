@@ -1,0 +1,4 @@
+K34: adversarial min s* = 0.87202 at pi=[0.03, 0.5, 0.898, 0.128, 0.798, 0.5, 0.417]
+C7: adversarial min s* = 0.93582 at pi=[0.802, 0.99, 0.9, 0.9, 0.3, 0.601, 0.28]
+C5C4: adversarial min s* = 0.89466 at pi=[0.856, 0.522, 0.7, 0.01, 0.88, 0.575, 0.116]
+[conf_climb_c] rc=0 30s: python3 conf_climb.py 7 2 60 K34 C7 C5C4

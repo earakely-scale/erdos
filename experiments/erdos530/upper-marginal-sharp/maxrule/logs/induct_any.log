@@ -1,0 +1,2 @@
+tested 30: graphs where no vertex satisfies the naive step = 5
+[induct_any] rc=0 6s: python3 induct_any.py 1 41 6

@@ -1,0 +1,2 @@
+tested 16: dual target failures 0; naive induction step (heaviest v, optimal x') fails in 11
+[induct_test] rc=0 5s: python3 induct_test.py 1 30 6

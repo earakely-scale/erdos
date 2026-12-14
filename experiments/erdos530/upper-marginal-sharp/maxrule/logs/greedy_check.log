@@ -1,0 +1,8 @@
+A: n=1 greedy (graph,order) cases checked: 1, all K&R independent
+A: n=2 greedy (graph,order) cases checked: 4, all K&R independent
+A: n=3 greedy (graph,order) cases checked: 48, all K&R independent
+A: n=4 greedy (graph,order) cases checked: 1536, all K&R independent
+A: n=5 greedy (graph,order) cases checked: 3072, all K&R independent
+B: 60 random greedy cases on n=6,7: all K&R independent
+C: max-weight rules: 9 of 40 random cases have some (X,X') with K&R not independent
+[greedy_check] rc=0 5s: python3 greedy_check.py

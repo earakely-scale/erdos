@@ -1,0 +1,2 @@
+variant 4 (drop later endpoint in random order, augment): tested 17, short in 2, worst shortfall 0.000231
+[patch_order] rc=0 2s: python3 patch_order.py 1 30 5

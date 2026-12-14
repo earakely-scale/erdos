@@ -1,0 +1,9 @@
+C4: worst s* = 0.93031 (lam 0.155) at pi=[0.5, 0.3, 0.1, 0.3]
+C6: worst s* = 0.91387 (lam 0.000) at pi=[0.5, 0.16, 0.1, 0.03, 0.1, 0.7]
+K23: worst s* = 0.90055 (lam 0.450) at pi=[0.7, 0.1, 0.3, 0.03, 0.7]
+C4+pend: worst s* = 0.92419 (lam 0.150) at pi=[0.7, 0.5, 0.03, 0.1, 0.7]
+g5c: worst s* = 0.87704 (lam 0.115) at pi=[0.5, 0.03, 0.5, 0.1, 0.7]
+g5d: worst s* = 0.93925 (lam 0.130) at pi=[0.1, 0.9, 0.03, 0.1, 0.5]
+g5e: worst s* = 0.94051 (lam 0.140) at pi=[0.5, 0.16, 0.3, 0.1, 0.03]
+C5: worst s* = 0.92843 (lam 0.000) at pi=[0.03, 0.3, 0.506, 0.1, 0.5]
+[conf_repair] rc=0 1s: python3 conf_repair.py 1 10 0 C4 C6 K23 C4+pend g5c g5d g5e C5

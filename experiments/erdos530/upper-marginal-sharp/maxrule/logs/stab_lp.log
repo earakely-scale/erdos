@@ -1,0 +1,5 @@
+q=0.05 max-weight rules: max LP value of rho*gamma^2 over STAB = 0.459640
+q=0.20 max-weight rules: max LP value of rho*gamma^2 over STAB = 0.931281
+q=0.50 max-weight rules: max LP value of rho*gamma^2 over STAB = 0.999756
+q=0.80 max-weight rules: max LP value of rho*gamma^2 over STAB = 1.000000
+[stab_lp] rc=0 2s: python3 stab_lp.py

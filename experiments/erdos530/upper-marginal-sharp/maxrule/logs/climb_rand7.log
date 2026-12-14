@@ -1,0 +1,10 @@
+graph 1: worst so far 0.937726291
+graph 2: worst so far 0.992837151
+graph 3: worst so far 0.992837151
+graph 4: worst so far 0.992837151
+graph 5: worst so far 0.992837151
+graph 6: worst so far 0.992980667
+graph 7: worst so far 0.992980667
+graph 8: worst so far 0.992980667
+n 7 final worst (0.9929806670818777, ([(0, 1), (0, 4), (0, 5), (0, 6), (1, 3), (1, 4), (2, 4), (2, 5), (3, 4), (4, 5)], [0.8, 0.2, 0.2, 0.4, 0.6, 0.017, 0.6]))
+[climb_rand7] rc=0 5s: python3 climb_rand.py 7 8 3 150 2

@@ -1,0 +1,7 @@
+lin J=0.9378 ratio=0.4689
+sq J=0.9425 ratio=0.4713
+cube J=0.9417 ratio=0.4708
+sqrt J=0.9315 ratio=0.4658
+exp5 J=0.9411 ratio=0.4705
+log J=0.9401 ratio=0.4700
+[c5] rc=0 5s: python3 c5.py

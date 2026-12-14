@@ -1,0 +1,8 @@
+C4: adversarial min s* = 0.85041 at pi=[0.666, 0.399, 0.01, 0.611]
+C5: adversarial min s* = 0.84948 at pi=[0.65, 0.01, 0.625, 0.319, 0.01]
+K23: adversarial min s* = 0.85176 at pi=[0.674, 0.01, 0.01, 0.111, 0.68]
+C4+pend: adversarial min s* = 0.83340 at pi=[0.01, 0.553, 0.601, 0.218, 0.785]
+g5c: adversarial min s* = 0.85320 at pi=[0.278, 0.548, 0.99, 0.776, 0.01]
+g5d: adversarial min s* = 0.84582 at pi=[0.187, 0.01, 0.662, 0.573, 0.031]
+g5e: adversarial min s* = 0.83212 at pi=[0.63, 0.532, 0.015, 0.037, 0.465]
+[conf_climb_a] rc=0 46s: python3 conf_climb.py 3 4 400 C4 C5 K23 C4+pend g5c g5d g5e

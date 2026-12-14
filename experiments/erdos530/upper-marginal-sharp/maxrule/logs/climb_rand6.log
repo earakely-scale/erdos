@@ -1,0 +1,27 @@
+graph 1: worst so far 0.975098865
+graph 2: worst so far 0.994749199
+graph 3: worst so far 0.996682448
+graph 4: worst so far 0.996682448
+graph 5: worst so far 0.997903565
+graph 6: worst so far 0.999442466
+graph 7: worst so far 0.999442466
+graph 8: worst so far 0.999442466
+graph 9: worst so far 0.999442466
+graph 10: worst so far 0.999442466
+graph 11: worst so far 0.999974928
+graph 12: worst so far 0.999974928
+graph 13: worst so far 0.999974928
+graph 14: worst so far 0.999974928
+graph 15: worst so far 0.999974928
+graph 16: worst so far 0.999974928
+graph 17: worst so far 0.999974928
+graph 18: worst so far 0.999974928
+graph 19: worst so far 0.999974928
+graph 20: worst so far 0.999974928
+graph 21: worst so far 0.999974928
+graph 22: worst so far 0.999974928
+graph 23: worst so far 0.999974928
+graph 24: worst so far 0.999974928
+graph 25: worst so far 0.999974928
+n 6 final worst (0.9999749279319904, ([(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 4), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)], [0.8, 0.132, 0.6, 0.934, 0.8, 0.05]))
+[climb_rand6] rc=0 11s: python3 climb_rand.py 6 25 3 150 1

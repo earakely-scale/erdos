@@ -1,0 +1,9 @@
+C3: edge-consistent maximum rule exists = True
+C4: edge-consistent maximum rule exists = False
+C5: edge-consistent maximum rule exists = True
+C6: edge-consistent maximum rule exists = False
+C7: edge-consistent maximum rule exists = True
+C8: edge-consistent maximum rule exists = False
+C9: edge-consistent maximum rule exists = True
+n=7 random connected even-hole-free graphs: 60, without edge-consistent maximum rule: 0
+[ec_cycles] rc=0 1s: python3 ec_cycles.py

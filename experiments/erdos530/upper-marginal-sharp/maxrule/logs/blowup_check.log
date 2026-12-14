@@ -1,0 +1,14 @@
+C5 sizes=[2, 2, 2, 1, 1] q=1/3 w=[4, 5, 2, 3, 2]: both sides = 44726527/43046721 (exact)
+C5 sizes=[2, 2, 2, 1, 1] q=1/3 w=[3, 4, 1, 4, 1]: both sides = 37013093/43046721 (exact)
+C5 sizes=[2, 2, 2, 1, 1] q=1/2 w=[5, 5, 3, 4, 5]: both sides = 142061/65536 (exact)
+C5 sizes=[2, 2, 2, 1, 1] q=1/2 w=[1, 3, 4, 3, 4]: both sides = 96055/65536 (exact)
+C4 sizes=[2, 3, 1, 2] q=1/3 w=[5, 4, 2, 5]: both sides = 52030591/43046721 (exact)
+C4 sizes=[2, 3, 1, 2] q=1/3 w=[5, 3, 2, 1]: both sides = 30441452/43046721 (exact)
+C4 sizes=[2, 3, 1, 2] q=1/2 w=[5, 4, 1, 3]: both sides = 30125/16384 (exact)
+C4 sizes=[2, 3, 1, 2] q=1/2 w=[1, 1, 1, 2]: both sides = 38413/65536 (exact)
+P3 sizes=[3, 3, 3] q=1/3 w=[3, 1, 3]: both sides = 117029626/129140163 (exact)
+P3 sizes=[3, 3, 3] q=1/3 w=[4, 2, 2]: both sides = 425179454/387420489 (exact)
+P3 sizes=[3, 3, 3] q=1/2 w=[3, 5, 5]: both sides = 688233/262144 (exact)
+P3 sizes=[3, 3, 3] q=1/2 w=[1, 4, 1]: both sides = 159621/262144 (exact)
+blow-up identity: all cases exact
+[blowup_check] rc=0 0s: python3 blowup_check.py

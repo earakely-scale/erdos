@@ -1,0 +1,5 @@
+C4: worst E alpha_a / max_lambda Phi so far = 1.003708  ('C4', [0.493, 0.248, 0.1, 0.407], [0.468, 1.0, 1.0, 1.048])
+C5: worst E alpha_a / max_lambda Phi so far = 1.003708  ('C4', [0.493, 0.248, 0.1, 0.407], [0.468, 1.0, 1.0, 1.048])
+P4: worst E alpha_a / max_lambda Phi so far = 1.003708  ('C4', [0.493, 0.248, 0.1, 0.407], [0.468, 1.0, 1.0, 1.048])
+K23: worst E alpha_a / max_lambda Phi so far = 1.003708  ('C4', [0.493, 0.248, 0.1, 0.407], [0.468, 1.0, 1.0, 1.048])
+[l2greedy] rc=0 2s: python3 l2greedy.py 1 40
