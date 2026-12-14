@@ -135,6 +135,7 @@ import ErdosSwarm.Erdos652AlphaMono
 import ErdosSwarm.Erdos652Product
 import ErdosSwarm.Erdos652SqrtUpper
 import ErdosSwarm.Erdos961SylvesterSchur
+import ErdosSwarm.Erdos963Small
 import ErdosSwarm.Erdos699SylvesterSchur
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
