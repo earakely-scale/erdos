@@ -1104,6 +1104,7 @@ import ErdosSwarm.Erdos629ErtLower
 import ErdosSwarm.Erdos794
 import ErdosSwarm.Erdos794FranklFurediCount
 import ErdosSwarm.Erdos794FranklFuredi
+import ErdosSwarm.Erdos794FranklFurediLevelTwo
 import ErdosSwarm.Erdos792AlonKleitman
 import ErdosSwarm.Erdos792NonZero
 import ErdosSwarm.Erdos384Strict
