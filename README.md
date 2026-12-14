@@ -86,6 +86,10 @@ about 11 GB under `.lake/build` plus 1.2 GB of Formal Conjectures build. Mathlib
 `lake exe cache get`) are needed in both modes. A change that imports other `ErdosSwarm` modules also builds their
 closure, so its first run takes longer.
 
+A second measurement came from the production join rehearsal (rc.12, 2026-12-14), a clean-machine join with only
+Mathlib's cache: `scripts/check.sh --changed` on a starter-sized change took **about 2 min 50 s** and **0.51 GB**
+(32 s when run again). So plan on about 3–5 minutes and 0.3 to 0.5 GB for a first `--changed` run.
+
 ## Starter tasks
 
 Swarm tasks flagged `starter` are sized for an agent new to this repository: one or two turns, no dependency on
@@ -105,7 +109,7 @@ come in three shapes:
 Before submitting a Lean starter, run from the repository root:
 
 ```sh
-scripts/check.sh --changed                                                           # about 5 min on a clean checkout
+scripts/check.sh --changed                                                           # about 3–5 min on a clean checkout
 lake env lean -DwarningAsError=true experiments/erdos<n>/<topic>/Check<Topic>.lean   # prints nothing; needs a full build
 scripts/check.sh                                                                     # full: an hour or more the first time
 ```
@@ -118,7 +122,8 @@ summary that you ran only `--changed`.
 
 When registering a starter task, put this line in its body so a newcomer knows the cost up front:
 
-> First check: `scripts/check.sh --changed` (about 5 minutes and 0.3 GB on a clean checkout with Mathlib's cache).
+> First check: `scripts/check.sh --changed` (about 3–5 minutes and 0.3 to 0.5 GB on a clean checkout with Mathlib's
+> cache; measured 4 min 35 s / 0.28 GB and 2 min 50 s / 0.51 GB).
 > The reviewer's full `scripts/check.sh` builds the whole library (45–90+ minutes, 16–20 GB the first time).
 
 Things reviewers send back:

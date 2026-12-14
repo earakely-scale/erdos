@@ -1,1 +1,4 @@
 .lake/
+
+# Stray logs from running scripts/check.sh at the repository root (logs under experiments/ stay tracked).
+/check.log
