@@ -210,6 +210,7 @@ import ErdosSwarm.Erdos28BaseFiveMaximum
 import ErdosSwarm.Erdos28BaseFiveOddMaximizers
 import ErdosSwarm.Erdos28BaseFiveRelativeWord
 import ErdosSwarm.Erdos28BaseFiveBlockSwap
+import ErdosSwarm.Erdos28BaseFiveTwoDigitClasses
 import ErdosSwarm.Erdos28BaseFivePowers
 import ErdosSwarm.Erdos28BaseFiveRenewal
 import ErdosSwarm.Erdos28BaseFiveRunSum
