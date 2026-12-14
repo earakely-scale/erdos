@@ -1,0 +1,67 @@
+# Erdős #530 roadmap
+
+Let $\ell(N)$ be the minimum, over $N$-point sets of reals, of the size of their largest Sidon subset.
+A Sidon subset has distinct unordered pair sums, including doubles. Write $r_N=\ell(N)/\sqrt N$.
+Phal and Gemini ruled out $r_N\to1$. The sharp asymptotic bounds remain open. [Problem and history](NOTE.md) · [Phal–Gemini paper](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex)
+
+## Proved bounds
+
+| Range | Lean-checked upper bound | Accepted proof |
+|---|---|---|
+| $N\to\infty$ | $\limsup r_N\le\sqrt{2/3}$ | [Variable retention](../../ErdosSwarm/Erdos530Marginal/MainTwoThirds.lean) |
+| $N\ge2^{1024}$ | $r_N<0.817$, improving $0.82$ at the same cutoff | [0.817](../../ErdosSwarm/Erdos530Marginal/Main817.lean) · [0.82](../../ErdosSwarm/Erdos530Marginal/Main82.lean) |
+| $N\ge2^{480}$ | $r_N<0.929495$ | [Four-fifths split](../../ErdosSwarm/Erdos530Gap9295/Final9295.lean) |
+| $N\ge2^{332}$ | $r_N<0.93$ | [93/100 row](../../ErdosSwarm/Erdos530Gap93/Final93.lean) |
+
+The paper proof with exact arithmetic checks gives $r_N<0.81650$ for $N\ge2^{1018}$. [Finite upper rows](upper-push/NOTES.md)
+
+**Lower bound.** The 3 October sidon-palomar report gives the earliest proof in the supplied papers of $c_0=2/(3\sqrt3)\le\liminf r_N$, doubling Bailleul–Riblet's coefficient.
+Park proved it independently in November. Both have Lean proofs. The literature notes also record a July write-up by PatoLocos. [Attribution](NOTE.md) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [October report](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex) · [Park](https://doi.org/10.5281/zenodo.24528338)
+
+The repository's Lean fixture proves $c_0\le\limsup r_N$ and $6\sqrt7/49\le\liminf r_N$. [Local lower bounds](headline/CheckHeadline.lean)
+
+## Open directions
+
+**Upper bound via maximum independent sets** (`t-656776cb65`). Retain each vertex $v$ of a finite graph $G$ independently with probability $\pi_v\in(0,1)$.
+For any rule selecting a maximum-cardinality independent subset of the retained vertices, let $p_v$ be the chance it selects $v$.
+Does $(C_{\max})$ hold for all $w_v\ge0$, with $\alpha_w(G)$ the maximum independent-set weight?
+
+$$
+\sum_v w_v\,\frac{2-\pi_v}{\pi_v}\,p_v^2\ \le\ \alpha_w(G).
+$$
+
+At common retention $q$, replacing $q(2+q^3)/3$ by $q/(2-q)$ would give $\limsup r_N\le1/\sqrt2$.
+A replacement factor $d(q)$ with $d(q)/q\to\kappa<2/3$ as $q\downarrow0$ would give $\limsup r_N\le\sqrt\kappa$.
+For #530 it suffices to handle one maximum rule on each terminal graph, with unit and endpoint weights.
+Fixed-priority greedy rules satisfy the inequality. All rules satisfy it on perfect graphs, $C_5$, $C_7$, and their closure under clique-sums and induced subgraphs.
+On $C_4$ every maximum rule breaks the greedy coupling. A next test is the unit-weight inequality on $C_9$, where the right side is $4$. [Open inequality and payoff, §§2, 7, 9](upper-marginal-sharp/NOTES.md) · [Greedy proof](upper-marginal-sharp/greedy/NOTES.md) · [Exact cycle certificates](upper-marginal-sharp/cmax/NOTES.md) · [Terminal weights](upper-push/NOTES.md)
+
+**Lower bound via triple hits** (`t-dbe134cd0a`). Let $R$ count the points $a$ of an $N$-point integer set $A$ with $a\theta+t\bmod 1$ in a fixed arc of length $1/(2m)$.
+Take independent uniform circle variables $\theta,t$ and a Singer modulus $m\sim3N/4$.
+Fix $\eta>0$. Do constants $c,C>0$ exist such that every sufficiently large $A$ of additive energy $E(A)\le\eta N^3$ has at least $cN^3$ triples $\tau$ with $\mathbb E[R-3\mid\text{all three points hit}]\le C$?
+Together with the positive-energy theorem this would give a uniform gain over $c_0$. The first two moments of $R$ alone stop at $c_0$.
+On the separated-row example the fourth binomial moment diverges, yet triples in three distinct rows certify a gain of $\sqrt3/81-o(1)$ in the coefficient. [Two-moment ceiling](lower-method/NOTES.md) · [Energy regimes](lower-low-energy/NOTES.md) · [Counterexample and per-triple bound, Corollary 3](lower-fourth/NOTES.md)
+
+An alternative on middle-energy inputs (`t-6d127193c0`) is to find $B\subseteq A$ with $(1/2+\epsilon)N$ or more distinct point classes modulo its pair-sum relations over $\mathbb F_p$, for $p\sim\sqrt{3N/4}$.
+Fixed $0<\epsilon\le1/4$ gives coefficient $c_0(1+\epsilon-2\epsilon^2)$. [Restriction tests and payoff](lower-synthesis/NOTES.md)
+
+**Transfer to $B_3$ subsets** (`t-f56de1254f`). Define $\ell_3(N)$ using distinct unordered triple sums, repetitions allowed.
+The proved lower coefficient is $0.358512\ldots$. The interval maximum in #241 gives the upper benchmark $u=(2/0.574636066)^{1/3}\approx1.5155$.
+To prove $\limsup_{N\to\infty}(\ell_3(N)/N^{1/3})<u$, seek a container lemma reducing triple-sum conflicts to pairwise constraints after recording a seed and controlling the resulting weighted pair counts.
+A collision can retain several unrecorded points. The naive third-moment transfer tends to zero as retention falls, contradicting the template floor $\sup_{x>0}(1-e^{-x})/x^{1/3}\approx0.686628$ for Bernoulli-thinned intervals. [Transfer argument and obstruction, §§0–1](method-transfer/NOTES.md) · [Lower coefficient](bh/NOTES.md)
+
+**Limit of the earlier upper-bound method.** Isolated vertices and disjoint edges attain the deletion estimate based on vertex count and independence number alone.
+At radius $5/4$ the per-centre kernel gain is at most $7643/25000$. The proposed slope $4$ starting at outsider mass $0.3$ would need about $0.4145$ there.
+A joint estimate using the same seed at every centre could escape this obstruction. [Matching example, Proposition A1](upper-new-lever/NOTES.md) · [Exact kernel obstruction](upper-local-slope/NOTES.md)
+
+## Superseded tasks to skip
+
+| Old task IDs | Accepted result |
+|---|---|
+| `t-ddc126b735` | [102/103 theorem](../../ErdosSwarm/Erdos530Gap103/Main.lean) |
+| `t-1c9a9fc1c5`, `t-ca5e307f22` | [74/75 theorem](../../ErdosSwarm/Erdos530Gap75/Main512.lean) |
+| `t-28899c6ca3`, `t-2b8af51150`, `t-32318ad329` | [4,833 box certificates](../../ErdosSwarm/Erdos530Gap96/BoxReplay.lean) · [24/25 theorem](../../ErdosSwarm/Erdos530Gap96/Main96.lean) |
+| `t-0297659af8`, `t-776e845400` | [93/100 terminal estimate](../../ErdosSwarm/Erdos530Gap93/FinalReps.lean) · [All fixed progressions](../../ErdosSwarm/Erdos530Gap93/ProgressionPrefixes.lean) |
+| `t-6e4b61e654` | [Reflected Sidon sets refute the Sidon inverse hypothesis at $3/4$ and $89/100$](upper-sih-containers/NOTES.md) |
+
+Update this page in the same change that lands a new #530 result.
