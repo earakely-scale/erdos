@@ -122,6 +122,7 @@ import ErdosSwarm.Erdos1085Grid
 import ErdosSwarm.Erdos661Lenz
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos639Small
+import ErdosSwarm.Erdos639HalfSplit
 import ErdosSwarm.Erdos619
 import ErdosSwarm.Erdos611Sharp
 import ErdosSwarm.Erdos611BollobasErdos
