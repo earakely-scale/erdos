@@ -83,6 +83,6 @@ The geometric sum $\sum_h2^{-h-1}<1$ is where one factor of $k$ is saved. An unr
 
 ## Status of the claims
 
-- **Lean-checked (accepted):** the carry table, the initial column and the identification $R(n)=a$ (files linked above). The submitted task t-57cbfbb931, not yet accepted when this note was written, proves in Lean the finite sandwich between `digitBinomialMajorant 2 2 k l` and `digitBinomialMajorant 3 2 k l`, together with $E_k(1)=2^k$ and $E_k(2)+1=(k+2)2^k$.
+- **Lean-checked (accepted):** the carry table, the initial column and the identification $R(n)=a$ (files linked above). Also **Lean-checked (accepted)**, task t-57cbfbb931, in `ErdosSwarm/Erdos28BaseFiveSmallCounts.lean`: the finite sandwich between `digitBinomialMajorant 2 2 k l` and `digitBinomialMajorant 3 2 k l` (`baseFiveSmallCount_bounds`), $E_k(1)=2^k$ (`baseFiveSmallCount_one`) and $E_k(2)+1=(k+2)2^k$ (`baseFiveSmallCount_two`). Fixture: `experiments/erdos28/base_five_small_counts/CheckBaseFiveSmallCounts.lean`. The `check.py` computations of these quantities below remain as cross-checks.
 - **Proved on paper (this note):** the decomposition into the main term and $\mathcal R_k(B)$, the explicit bound with $K(B)$, the bound on $G(B)$, the limit $1/l!$, and $E_k(3)=E_k(2)$.
 - **Computation (`check.py`):** the agreements and inequalities listed above, for the stated ranges, and the observation on the second-order constant.

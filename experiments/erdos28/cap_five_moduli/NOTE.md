@@ -38,8 +38,8 @@ q ∈ {25, 27, 28}. At q = 28 the only good set is
 | every q in 1..23, 25, 27, 28 has a good set (table `WITNESS`) | computed: brute-force check from the definition |
 | no good set for q = 24, 26, 29, …, 70; good-set counts for every q ≤ 70; uniqueness at 28 | computed: complete DFS, no node or time cutoff |
 | DFS counts equal exhaustive counts over all 2^q masks, q ≤ 20 | computed |
-| `¬ Feasible 0 5 70` (no cap-five window on [0, 70]) and `Feasible 0 5 69` | computed: two independent searches (section 5). Not yet in Lean: t-a1db0be791 (claimed) proves it. |
-| no good set for any q ≥ 71 | Lean restriction step + the computed obstruction at 70 |
+| `¬ Feasible 0 5 70` (no cap-five window on [0, 70]) and `Feasible 0 5 69` | **Lean-checked (t-a1db0be791)**: `not_feasible_zero_five_seventy`, `feasible_zero_five_sixtynine` and `feasible_zero_five_iff` (`Feasible 0 5 N ↔ N < 70`) in `ErdosSwarm/Erdos28CapFive.lean`; fixture `experiments/erdos28/cap_five_window/CheckCapFive.lean`. The two searches of section 5 remain as computed cross-checks. |
+| no good set for any q ≥ 71 | both ingredients are **Lean-checked**: `le_of_goodDigits_of_not_feasible` (`Erdos28RadixTwentyEight.lean`) applied to `not_feasible_zero_five_seventy` (`Erdos28CapFive.lean`) gives q ≤ 70 for every q with a good set. No single named theorem combines them; the combination is a one-line term. |
 
 The good-set counts are 1, 1, 2, 3, 6, 9, 14, 16, 35, 36, 50, 38, 80, 50, 99, 66,
 81, 20, 67, 13, 42, 7, 21 for q = 1..23, then 16, 10 and 1 for q = 25, 27 and 28.
@@ -63,9 +63,14 @@ In Lean, this is `feasible_pred_of_goodDigits` (the k = 1 case of
 `feasible_digitBlock`) followed by `Feasible.of_le`. The result is
 `le_of_goodDigits_of_not_feasible`, proved for every q, C and N. The fixture
 specializes it to C = 5 and N = 70 under the hypothesis `¬ Feasible 0 5 70`.
+That hypothesis is now Lean-checked as `not_feasible_zero_five_seventy` in
+`ErdosSwarm/Erdos28CapFive.lean` (t-a1db0be791), so
+`le_of_goodDigits_of_not_feasible hq h not_feasible_zero_five_seventy` proves
+q ≤ 70 for every good D at cap 5. No single named theorem in the repository
+states this combination.
 
-Section 5 of the log supplies that hypothesis by computation, and two
-independent searches agree on it:
+Section 5 of the log, written before that Lean proof, computes the same
+hypothesis. Its two independent searches remain as cross-checks:
 
 * `ordinary_first_failure` replays the Lean window `search` (ordinary counts
   from 0, cap B; it decides k ∈ S in turn and drops a branch once the count at k
