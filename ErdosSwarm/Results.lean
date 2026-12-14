@@ -210,6 +210,8 @@ import ErdosSwarm.Erdos264
 import ErdosSwarm.Erdos264Example
 import ErdosSwarm.Erdos267PowTwo
 import ErdosSwarm.Erdos787Integers
+import ErdosSwarm.Erdos782Descent
+import ErdosSwarm.Erdos782FourSquaresAP
 import ErdosSwarm.Erdos358
 import ErdosSwarm.Erdos359Low
 import ErdosSwarm.Erdos292Egyptian
@@ -342,6 +344,13 @@ reals maps into `ℤ` injectively and additively on its own sums (a `ℚ`-linear
 by a common denominator), and good subsets pull back along such maps. -/
 theorem erdos_787_variants_integers : type_of% @_root_.Erdos787.erdos_787.variants.integers :=
   ErdosSwarm.Erdos787.g_int_eq_g_real
+
+/-- Erdős #782, `variants.no_four_term_ap` (Fermat): the squares contain no four-term arithmetic
+progression. `Erdos782FourSquaresAP` reduces it to the descent step (no coprime `u, v > 0` with
+`u² + v²` and `u² + 4uv + v²` both square), and `Erdos782Descent` proves that step. -/
+theorem erdos_782_variants_no_four_term_ap : type_of% @_root_.Erdos782.erdos_782.variants.no_four_term_ap :=
+  ErdosSwarm.Erdos782FourSquaresAP.erdos_782_no_four_term_ap_of_descentStep
+    ErdosSwarm.Erdos782.descentStep
 
 /-- `f(2) = 7` (Erdős #902): Erdős's tournament on `ℤ/7` has property `S_2`, and every tournament
 with property `S_n` on at least `n` vertices has at least `2^(n+1) - 1` vertices. -/
