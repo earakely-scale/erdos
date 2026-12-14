@@ -1,0 +1,4 @@
+C7: 2072 distinct generic MWIS_c rules found in 200000 samples (60 samples skipped for a near-tie) [sampled, not exhaustive]
+C7: max over sampled rules and pi in [0.0025, 0.9975]^n of R = 0.9999979520040982; min over rules of the per-rule max = 0.9983495767926945; rules with max R > 0.99: 2072 of 2072
+C7: max R <= 1 + 1e-9: True
+[c5exact_C7] rc=0 343s: timeout 1800 python3 -B c5exact.py C7 200000

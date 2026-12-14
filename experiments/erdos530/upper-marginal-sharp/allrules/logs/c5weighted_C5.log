@@ -1,0 +1,4 @@
+C5: 120 distinct generic MWIS_c rules found in 20000 samples (3 skipped for a near-tie) [sampled, not exhaustive]
+C5: weighted max R = 0.9999999999252415 at pi [0.9975 0.0025 0.9975 0.0025 0.9975] w [4.034288e+02 2.500000e-03 2.500000e-03 2.500000e-03 4.034288e+02]
+C5: max R <= 1 + 1e-9: True
+[c5weighted_C5] rc=0 34s: timeout 900 python3 -B c5weighted.py C5 20000 2

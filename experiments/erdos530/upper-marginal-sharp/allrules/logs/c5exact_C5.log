@@ -1,0 +1,4 @@
+C5: 120 distinct generic MWIS_c rules found in 20000 samples (5 samples skipped for a near-tie) [sampled, not exhaustive]
+C5: max over sampled rules and pi in [0.0025, 0.9975]^n of R = 0.9999999849200947; min over rules of the per-rule max = 0.9999878176767285; rules with max R > 0.99: 120 of 120
+C5: max R <= 1 + 1e-9: True
+[c5exact_C5] rc=0 20s: timeout 900 python3 -B c5exact.py C5 20000
