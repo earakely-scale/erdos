@@ -844,6 +844,7 @@ import ErdosSwarm.Erdos530Marginal.LeafCount
 import ErdosSwarm.Erdos530Marginal.Defs
 import ErdosSwarm.Erdos530Marginal.EndpointWeight
 import ErdosSwarm.Erdos530Marginal.Lowering
+import ErdosSwarm.Erdos530Marginal.LargeEventK
 import ErdosSwarm.Erdos530Marginal.MarginalWindow
 import ErdosSwarm.Erdos530Marginal.Row
 import ErdosSwarm.Erdos530Marginal.SquaredMarginals
