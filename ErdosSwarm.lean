@@ -1174,6 +1174,7 @@ import ErdosSwarm.Erdos436TwoTwo
 import ErdosSwarm.Erdos436EvenThree
 import ErdosSwarm.Erdos364Small
 import ErdosSwarm.Erdos366Small
+import ErdosSwarm.Erdos375Small
 import ErdosSwarm.Erdos367KLeTwo
 import ErdosSwarm.Erdos367KThree
 import ErdosSwarm.Erdos367HigherFull
