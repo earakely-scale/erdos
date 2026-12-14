@@ -859,6 +859,7 @@ import ErdosSwarm.Erdos530Marginal.LargeEvent
 import ErdosSwarm.Erdos530Marginal.OuterCover
 import ErdosSwarm.Erdos530Marginal.OuterCoverK
 import ErdosSwarm.Erdos530Marginal.Main82
+import ErdosSwarm.Erdos530Marginal.Main817
 import ErdosSwarm.Erdos530ThreeTypeTorsion
 import ErdosSwarm.Erdos530ThreeTypeWindows
 import ErdosSwarm.Erdos538MatchingUpper
