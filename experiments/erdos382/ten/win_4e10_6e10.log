@@ -1,0 +1,11 @@
+# win.c from experiments/erdos382/small/ (gcc -O2 -lm), two segments run in parallel on 2026-12-14:
+# ./win 50000000000 8 40000000000   (m in [40000000000, 50000000000], prints windows with v - u >= 8: v-u u v m p)
+10 40533366231 40533366241 40533366241 201329
+# stderr: done N=50000000000 hits=1
+# time: 449.38user 1.21system 8:10.36elapsed 91%CPU (0avgtext+0avgdata 55448maxresident)k
+# ./win 60000000000 8 50000000000   (m in [50000000000, 60000000000], prints windows with v - u >= 8: v-u u v m p)
+8 50441117274 50441117282 50441117281 224591
+8 57043112564 57043112572 57043112569 238837
+8 59612640647 59612640655 59612640649 244157
+# stderr: done N=60000000000 hits=3
+# time: 447.52user 0.98system 8:09.15elapsed 91%CPU (0avgtext+0avgdata 55588maxresident)k

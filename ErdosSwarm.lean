@@ -1128,6 +1128,7 @@ import ErdosSwarm.Erdos396Small
 import ErdosSwarm.Erdos397
 import ErdosSwarm.Erdos389Small
 import ErdosSwarm.Erdos382Small
+import ErdosSwarm.Erdos382Ten
 import ErdosSwarm.Erdos398Small
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos400Legendre
