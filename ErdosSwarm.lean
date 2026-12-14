@@ -1144,6 +1144,7 @@ import ErdosSwarm.Erdos382Fifteen
 import ErdosSwarm.Erdos382Seventeen
 import ErdosSwarm.Erdos382Eighteen
 import ErdosSwarm.Erdos382Ramachandra
+import ErdosSwarm.Erdos382Twenty
 import ErdosSwarm.Erdos398Small
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos400Legendre
