@@ -1,0 +1,27 @@
+n 5 K 19/10 rules 12
+rule 0 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 0 result False boxes 1 maxdepth corner violation
+rule 1 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 1 result False boxes 1 maxdepth corner violation
+rule 2 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 2 result False boxes 1 maxdepth corner violation
+rule 3 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 3 result False boxes 1 maxdepth corner violation
+rule 4 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 4 result False boxes 1 maxdepth corner violation
+rule 5 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 5 result False boxes 1 maxdepth corner violation
+rule 6 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 6 result False boxes 1 maxdepth corner violation
+rule 7 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 7 result False boxes 1 maxdepth corner violation
+rule 8 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 8 result False boxes 1 maxdepth corner violation
+rule 9 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 9 result False boxes 1 maxdepth corner violation
+rule 10 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 10 result False boxes 1 maxdepth corner violation
+rule 11 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 11 result False boxes 1 maxdepth corner violation
+NOT ALL VERIFIED
+[bern5_neg] rc=1 1s: python3 bern_check.py 5 logs/rules5.json 19/10

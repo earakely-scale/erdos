@@ -169,6 +169,7 @@ Fix a finite graph G and π ∈ (0,1)^V, and put c_v = π_v/(2−π_v). With Ψ(
 - Status: the clique value for every rule, hence (C_max), is proved for cliques (§5) and for perfect graphs (clique covers, greedy/NOTES.md).
   If G has an edge-consistent maximum rule, *that* rule has the clique value (§1). That is all Lemma 2 needs on such G, but it does not prove (C_max) for G.
   (C_max) is open in general. All searches found it true (§4, and the founder's 38543), and the two-copy method provably cannot settle it (§2).
+  Update (t-788385d4bd): [cmax/NOTES.md](cmax/NOTES.md) proves the clique value for every rule at every π on C₅ and C₇ (exact computation), hence on all clique-sums of perfect graphs, C₅ and C₇.
 
 Routes:
 

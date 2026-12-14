@@ -1,0 +1,3 @@
+branching X 99 LP calls 179780 pruned branches with exact Farkas certificates 176366 leaves 2072 time 314
+generic max-a rules 2072 up to dihedral symmetry 148
+[enum7] rc=0 321s: python3 enum_rules.py 7 logs/rules7.json

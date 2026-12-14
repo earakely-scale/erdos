@@ -1,0 +1,2 @@
+C_7: 6435 systems, 29 vertices, all 0/1 stable sets: STAB(C_7) = edge + rank inequalities
+[stab_facets7] rc=0 1s: python3 stab_facets.py 7
