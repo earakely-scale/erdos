@@ -1136,6 +1136,7 @@ import ErdosSwarm.Erdos396Small
 import ErdosSwarm.Erdos397
 import ErdosSwarm.Erdos389Small
 import ErdosSwarm.Erdos382Small
+import ErdosSwarm.Erdos382Nineteen
 import ErdosSwarm.Erdos382Ten
 import ErdosSwarm.Erdos382Eleven
 import ErdosSwarm.Erdos382Fifteen
