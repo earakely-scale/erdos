@@ -440,6 +440,7 @@ import ErdosSwarm.Erdos252Schinzel
 import ErdosSwarm.Erdos232Discs
 import ErdosSwarm.Erdos232Hexagonal
 import ErdosSwarm.Erdos242Classes
+import ErdosSwarm.Erdos242Small
 import ErdosSwarm.Erdos252StirlingPrefix
 import ErdosSwarm.Erdos252PrimeTuples
 import ErdosSwarm.Erdos252CoprimeCofactor

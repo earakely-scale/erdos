@@ -1,0 +1,113 @@
+import ErdosSwarm.Erdos242Classes
+
+/-!
+# Erdős #242 (Erdős–Straus) for every `2 < n ≤ @NMAX@`
+
+`ErdosSwarm.Erdos242Classes.erdos_242_of_mod_840` proves FC's body of `Erdos242.erdos_242` for
+every `n > 2` outside Mordell's six classes `1, 121, 169, 289, 361, 529` mod 840. This file covers
+the rest of the range `n < 840 * @Q@` with an explicit table: `cert` lists one triple `(x, y, z)`
+for each `n = 840 q + r` (`q < @Q@`, `r` in Mordell's list, in that order), and the kernel checks
+`1 ≤ x < y < z` and `4 x y z = n (y z + x z + x y)` for all @LEN@ entries in one `decide +kernel`.
+The triples come from experiments/erdos242/small/gen.py (the smallest `x ≥ ⌊n/4⌋ + 1` that
+has a split, then the split with the smallest `z`), and this file is written by `mk.py` there.
+
+* `erdos_242_of_le`: the FC body for every `2 < n ≤ @NMAX@`.
+* `erdos_242_type_of_le`: the same with FC's statement at `n` through `type_of%`.
+-/
+
+namespace ErdosSwarm.Erdos242Small
+
+open ErdosSwarm.Erdos242Classes
+
+/-- Mordell's six residues mod 840, in the order `cert` uses. -/
+def res : List ℕ := [1, 121, 169, 289, 361, 529]
+
+/-- The `n` that entry `k` of `cert` is for. -/
+def nOf (k : ℕ) : ℕ := 840 * (k / 6) + res.getD (k % 6) 0
+
+/-- A checked witness for `n`; `n ≤ 2` needs none. -/
+def good (n x y z : ℕ) : Bool :=
+  Nat.ble n 2 || (Nat.ble 1 x && Nat.blt x y && Nat.blt y z &&
+    Nat.beq (4 * x * y * z) (n * (y * z + x * z + x * y)))
+
+/-- Every entry of the list checks, entry `j` for `n = nOf (k + j)`. -/
+def allGood : ℕ → List (ℕ × ℕ × ℕ) → Bool
+  | _, [] => true
+  | k, (x, y, z) :: t => good (nOf k) x y z && allGood (k + 1) t
+
+/-- A checked witness gives FC's body. -/
+theorem es_of_good {n x y z : ℕ} (h : good n x y z = true) (hn : 2 < n) : ES n := by
+  simp only [good, Bool.or_eq_true, Bool.and_eq_true, Nat.ble_eq, Nat.blt_eq, Nat.beq_eq] at h
+  rcases h with h | ⟨⟨⟨hx, hxy⟩, hyz⟩, he⟩
+  · omega
+  refine ⟨x, y, z, hx, hxy, hyz, ?_⟩
+  have hn0 : (n : ℚ) ≠ 0 := by positivity
+  have hx0 : (x : ℚ) ≠ 0 := by positivity
+  have hy0 : (y : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+  have hz0 : (z : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+  have he' : (4 * x * y * z : ℚ) = n * (y * z + x * z + x * y) := by exact_mod_cast he
+  field_simp
+  linear_combination he'
+
+/-- Entry `j` of a checked list gives FC's body at `nOf (k + j)`. -/
+theorem allGood_get {k : ℕ} {l : List (ℕ × ℕ × ℕ)} (h : allGood k l = true) :
+    ∀ j < l.length, 2 < nOf (k + j) → ES (nOf (k + j)) := by
+  induction l generalizing k with
+  | nil => intro j hj; simp at hj
+  | cons e t ih =>
+    obtain ⟨x, y, z⟩ := e
+    simp only [allGood, Bool.and_eq_true] at h
+    intro j hj hn
+    cases j with
+    | zero => exact es_of_good h.1 (by simpa using hn)
+    | succ j =>
+      have := ih h.2 j (by simpa using hj)
+      rw [show k + (j + 1) = k + 1 + j by omega] at hn ⊢
+      exact this hn
+
+@CHUNKS@
+/-- One `(x, y, z)` for each `n = 840 q + r`, `q < @Q@`, `r ∈ res` (entry `6 q + i` is for
+`r = res[i]`), in chunks of @CS@ entries; the entry for `n = 1` is a placeholder. -/
+def cert : List (ℕ × ℕ × ℕ) :=
+  @CAT@
+
+theorem cert_length : cert.length = 6 * @Q@ := by decide +kernel
+
+theorem allGood_cert : allGood 0 cert = true := by decide +kernel
+
+/-- FC's body for every `n > 2` in Mordell's classes with `n < 840 * @Q@`, from `cert`. -/
+theorem es_of_mordell (n : ℕ) (hn : 2 < n) (hN : n < 840 * @Q@)
+    (h840 : n % 840 ∈ ({1, 121, 169, 289, 361, 529} : Finset ℕ)) : ES n := by
+  have key : ∀ i < 6, res.getD i 0 = n % 840 → ES n := by
+    intro i hi hr
+    have hk : nOf (6 * (n / 840) + i) = n := by
+      simp only [nOf]
+      rw [show (6 * (n / 840) + i) / 6 = n / 840 by omega,
+        show (6 * (n / 840) + i) % 6 = i by omega, hr]
+      omega
+    have := allGood_get allGood_cert (6 * (n / 840) + i) (by rw [cert_length]; omega)
+    rw [Nat.zero_add, hk] at this
+    exact this hn
+  simp only [Finset.mem_insert, Finset.mem_singleton] at h840
+  rcases h840 with h | h | h | h | h | h
+  · exact key 0 (by norm_num) (by simp [res, h])
+  · exact key 1 (by norm_num) (by simp [res, h])
+  · exact key 2 (by norm_num) (by simp [res, h])
+  · exact key 3 (by norm_num) (by simp [res, h])
+  · exact key 4 (by norm_num) (by simp [res, h])
+  · exact key 5 (by norm_num) (by simp [res, h])
+
+/-- **Erdős #242 up to @NMAX@.** For every `2 < n ≤ @NMAX@` there are `1 ≤ x < y < z` with
+`4/n = 1/x + 1/y + 1/z`. -/
+theorem erdos_242_of_le (n : ℕ) (hn : 2 < n) (hN : n ≤ @NMAX@) :
+    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
+  by_cases h840 : n % 840 ∈ ({1, 121, 169, 289, 361, 529} : Finset ℕ)
+  · exact es_of_mordell n hn (by omega) h840
+  · exact erdos_242_of_mod_840 n hn h840
+
+/-- `erdos_242_of_le` stated with FC's own statement through `type_of%`. -/
+theorem erdos_242_type_of_le (n : ℕ) (hN : n ≤ @NMAX@) :
+    type_of% (_root_.Erdos242.erdos_242 n) :=
+  fun hn => erdos_242_of_le n hn hN
+
+end ErdosSwarm.Erdos242Small
