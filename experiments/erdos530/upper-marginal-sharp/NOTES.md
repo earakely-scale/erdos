@@ -164,7 +164,7 @@ Fix a finite graph G and π ∈ (0,1)^V, and put c_v = π_v/(2−π_v). With Ψ(
 - By §5, (C_max) for G and π ⟺ every maximum rule has the clique value Σ_v w_v p_v²/c_v ≤ α_w(G) for all w ≥ 0.
 - At π ≡ q this is Lemma 1 with constant q/(2−q) for the rule Lemma 2 uses, and the upper-push chain then gives 1/√2 (§7). Only q → 0 matters for the limit.
 - By §3, the homogeneous small-q case for all graphs already implies (C_max) at every heterogeneous π.
-- The all-rules version, E α_a(G_π) ≤ Ψ(a), is stronger: it is equivalent to the clique value for every rule.
+- For fixed G and π the all-rules version, E α_a(G_π) ≤ Ψ(a), is equivalent to the clique value for every independent-set rule. Universally over graphs, it follows from (C_max) even if the latter is assumed only on well-covered graphs. Adding a private clique at each vertex lets any rule on the original graph extend to a maximum rule with probability tending to one. [Private-clique reduction, §3](reduce/NOTES.md)
 - Lemma 2 needs less than either: one maximum rule (ties broken by vertex order), and only the weights the chain uses.
 - Status: the clique value for every rule, hence (C_max), is proved for cliques (§5) and for perfect graphs (clique covers, greedy/NOTES.md).
   If G has an edge-consistent maximum rule, *that* rule has the clique value (§1). That is all Lemma 2 needs on such G, but it does not prove (C_max) for G.

@@ -36,6 +36,11 @@ For #530 it suffices to handle one maximum rule on each terminal graph, with uni
 Fixed-priority greedy rules satisfy the inequality. All rules satisfy it on perfect graphs, $C_5$, $C_7$, and their closure under clique-sums and induced subgraphs.
 On $C_4$ every maximum rule breaks the greedy coupling. A next test is the unit-weight inequality on $C_9$, where the right side is $4$. [Open inequality and payoff, §§2, 7, 9](upper-marginal-sharp/NOTES.md) · [Greedy proof](upper-marginal-sharp/greedy/NOTES.md) · [Exact cycle certificates](upper-marginal-sharp/cmax/NOTES.md) · [Terminal weights](upper-push/NOTES.md)
 
+On $K_{3,3}$ at $0<q\le1/6$, every maximum rule has a larger sum of squared marginals than any fixed greedy order, even after averaging the squared greedy marginals over orders.
+Attaching private cliques shows that proving the weighted inequality for every maximum rule on every well-covered graph would prove it for every independent-set rule on every graph.
+For #530, a loss of $o(\sqrt{qM})$ in expected size for the best fixed order, uniformly on the relevant terminal graphs, suffices for the $1/\sqrt2$ coefficient when $M\to\infty$ before $q\downarrow0$.
+On each full-fibre Singer family the loss is $o(\sqrt M)$ at fixed $q$. [Reduction, exact obstruction and terminal examples](upper-marginal-sharp/reduce/NOTES.md)
+
 **Lower bound via triple hits** (`t-dbe134cd0a`). Let $R$ count the points $a$ of an $N$-point integer set $A$ with $a\theta+t\bmod 1$ in a fixed arc of length $1/(2m)$.
 Take independent uniform circle variables $\theta,t$ and a Singer modulus $m\sim3N/4$.
 Fix $\eta>0$. Do constants $c,C>0$ exist such that every sufficiently large $A$ of additive energy $E(A)\le\eta N^3$ has at least $cN^3$ triples $\tau$ with $\mathbb E[R-3\mid\text{all three points hit}]\le C$?
