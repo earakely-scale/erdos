@@ -1139,6 +1139,7 @@ import ErdosSwarm.Erdos382Ten
 import ErdosSwarm.Erdos382Eleven
 import ErdosSwarm.Erdos382Fifteen
 import ErdosSwarm.Erdos382Seventeen
+import ErdosSwarm.Erdos382Eighteen
 import ErdosSwarm.Erdos398Small
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos400Legendre
