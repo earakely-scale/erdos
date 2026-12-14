@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos780Inside
 import ErdosSwarm.Erdos780Meeting
 import ErdosSwarm.Erdos780Sharp
+import ErdosSwarm.Erdos782Descent
 import ErdosSwarm.Erdos11SmallRange
 import ErdosSwarm.Erdos12Squares
 import ErdosSwarm.Erdos16Covering
