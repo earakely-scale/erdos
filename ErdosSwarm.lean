@@ -70,6 +70,7 @@ import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos849Small
 import ErdosSwarm.Erdos692CambieThree
 import ErdosSwarm.Erdos692PartsI
+import ErdosSwarm.Erdos694Small
 import ErdosSwarm.Erdos840
 import ErdosSwarm.Erdos844Small
 import ErdosSwarm.Erdos944Basic
