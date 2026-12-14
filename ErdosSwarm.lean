@@ -1065,6 +1065,7 @@ import ErdosSwarm.Erdos821Pillai
 import ErdosSwarm.Erdos418Reduction
 import ErdosSwarm.Erdos418Noncototient
 import ErdosSwarm.Erdos413
+import ErdosSwarm.Erdos414Small
 import ErdosSwarm.Erdos423
 import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos886
