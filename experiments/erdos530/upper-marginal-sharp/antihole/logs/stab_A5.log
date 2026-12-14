@@ -1,0 +1,2 @@
+A5: alpha 2, 5 maximal cliques of sizes [2]; 462 systems, 11 vertices, all 0/1 stable sets: STAB(A5) = nonnegativity + clique + [([1, 1, 1, 1, 1], 2)]
+[stab_A5] rc=0 0s: python3 -B stab_check.py A5

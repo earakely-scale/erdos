@@ -33,8 +33,8 @@ $$
 At common retention $q$, replacing $q(2+q^3)/3$ by $q/(2-q)$ would give $\limsup r_N\le1/\sqrt2$.
 A replacement factor $d(q)$ with $d(q)/q\to\kappa<2/3$ as $q\downarrow0$ would give $\limsup r_N\le\sqrt\kappa$.
 For #530 it suffices to handle one maximum rule on each terminal graph, with unit and endpoint weights.
-Fixed-priority greedy rules satisfy the inequality. All rules satisfy it on perfect graphs, $C_5$, $C_7$, and their closure under clique-sums and induced subgraphs.
-On $C_4$ every maximum rule breaks the greedy coupling. A next test is the unit-weight inequality on $C_9$, where the right side is $4$. [Open inequality and payoff, §§2, 7, 9](upper-marginal-sharp/NOTES.md) · [Greedy proof](upper-marginal-sharp/greedy/NOTES.md) · [Exact cycle certificates](upper-marginal-sharp/cmax/NOTES.md) · [Terminal weights](upper-push/NOTES.md)
+Fixed-priority greedy rules satisfy the inequality. All rules satisfy it on perfect graphs, $C_5$, $C_7$, the 5-wheel $W_5$, and their closure under clique-sums and induced subgraphs, and on every h-perfect graph with at most eight vertices. The odd antiholes $\bar C_7$ and $\bar C_9$ are open (task t-35a3498a34).
+On $C_4$ every maximum rule breaks the greedy coupling. A next test is the unit-weight inequality on $C_9$, where the right side is $4$. [Open inequality and payoff, §§2, 7, 9](upper-marginal-sharp/NOTES.md) · [Greedy proof](upper-marginal-sharp/greedy/NOTES.md) · [Exact cycle certificates](upper-marginal-sharp/cmax/NOTES.md) · [5-wheel certificate](upper-marginal-sharp/antihole/NOTES.md) · [Terminal weights](upper-push/NOTES.md)
 
 On $K_{3,3}$ at $0<q\le1/6$, every maximum rule has a larger sum of squared marginals than any fixed greedy order, even after averaging the squared greedy marginals over orders.
 Attaching private cliques shows that proving the weighted inequality for every maximum rule on every well-covered graph would prove it for every independent-set rule on every graph.

@@ -1,0 +1,2 @@
+A7: alpha 2, 7 maximal cliques of sizes [3]; 6435 systems, 15 vertices, all 0/1 stable sets: STAB(A7) = nonnegativity + clique + [([1, 1, 1, 1, 1, 1, 1], 2)]
+[stab_A7] rc=0 : python3 -B stab_check.py A7

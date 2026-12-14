@@ -1,0 +1,27 @@
+graph A5 n 5 weights [1, 1, 1, 1, 1] K 2 rules 12
+rule 0 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 0 result True boxes 1 maxdepth 0
+rule 1 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 1 result True boxes 1 maxdepth 0
+rule 2 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 2 result True boxes 1 maxdepth 0
+rule 3 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 3 result True boxes 1 maxdepth 0
+rule 4 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 4 result True boxes 1 maxdepth 0
+rule 5 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 5 result True boxes 5 maxdepth 2
+rule 6 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 6 result True boxes 7 maxdepth 2
+rule 7 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 7 result True boxes 1 maxdepth 0
+rule 8 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 8 result True boxes 1 maxdepth 0
+rule 9 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 9 result True boxes 1 maxdepth 0
+rule 10 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 10 result True boxes 1 maxdepth 0
+rule 11 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 11 result True boxes 1 maxdepth 0
+ALL VERIFIED
+[bern_A5] rc=0 1s: python3 -B bern_check_g.py A5 logs/rules_A5.json

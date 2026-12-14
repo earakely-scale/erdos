@@ -1,0 +1,3 @@
+branching X 21 LP calls 2053 pruned branches with exact Farkas certificates 1860 leaves 120 time 7
+generic max-a rules 120 up to dihedral symmetry of A5 12
+[enum_A5] rc=0 8s: python3 -B enum_rules_g.py A5 logs/rules_A5.json

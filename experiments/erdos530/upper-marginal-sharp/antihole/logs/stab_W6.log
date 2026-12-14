@@ -1,0 +1,2 @@
+W6: alpha 2, 5 maximal cliques of sizes [3]; 1716 systems, 12 vertices, all 0/1 stable sets: STAB(W6) = nonnegativity + clique + [([1, 1, 1, 1, 1, 0], 2), ([1, 1, 1, 1, 1, 2], 2)]
+[stab_W6] rc=0 : python3 -B stab_check.py W6

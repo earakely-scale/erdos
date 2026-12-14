@@ -1,0 +1,231 @@
+graph W6 n 6 weights [1, 1, 1, 1, 1, 2] K 2 rules 207
+rule 0 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 0 result True boxes 1 maxdepth 0
+rule 1 result True boxes 1 maxdepth 0
+rule 2 result True boxes 1 maxdepth 0
+rule 3 result True boxes 1 maxdepth 0
+rule 4 result True boxes 1 maxdepth 0
+rule 5 result True boxes 1 maxdepth 0
+rule 6 result True boxes 1 maxdepth 0
+rule 7 result True boxes 1 maxdepth 0
+rule 8 result True boxes 1 maxdepth 0
+rule 9 result True boxes 1 maxdepth 0
+rule 10 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 10 result True boxes 1 maxdepth 0
+rule 11 result True boxes 1 maxdepth 0
+rule 12 result True boxes 1 maxdepth 0
+rule 13 result True boxes 1 maxdepth 0
+rule 14 result True boxes 1 maxdepth 0
+rule 15 result True boxes 1 maxdepth 0
+rule 16 result True boxes 1 maxdepth 0
+rule 17 result True boxes 1 maxdepth 0
+rule 18 result True boxes 1 maxdepth 0
+rule 19 result True boxes 1 maxdepth 0
+rule 20 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 20 result True boxes 1 maxdepth 0
+rule 21 result True boxes 1 maxdepth 0
+rule 22 result True boxes 1 maxdepth 0
+rule 23 result True boxes 1 maxdepth 0
+rule 24 result True boxes 1 maxdepth 0
+rule 25 result True boxes 1 maxdepth 0
+rule 26 result True boxes 1 maxdepth 0
+rule 27 result True boxes 1 maxdepth 0
+rule 28 result True boxes 1 maxdepth 0
+rule 29 result True boxes 1 maxdepth 0
+rule 30 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 30 result True boxes 1 maxdepth 0
+rule 31 result True boxes 1 maxdepth 0
+rule 32 result True boxes 1 maxdepth 0
+rule 33 result True boxes 1 maxdepth 0
+rule 34 result True boxes 1 maxdepth 0
+rule 35 result True boxes 1 maxdepth 0
+rule 36 result True boxes 1 maxdepth 0
+rule 37 result True boxes 1 maxdepth 0
+rule 38 result True boxes 1 maxdepth 0
+rule 39 result True boxes 1 maxdepth 0
+rule 40 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 40 result True boxes 1 maxdepth 0
+rule 41 result True boxes 1 maxdepth 0
+rule 42 result True boxes 1 maxdepth 0
+rule 43 result True boxes 1 maxdepth 0
+rule 44 result True boxes 1 maxdepth 0
+rule 45 result True boxes 1 maxdepth 0
+rule 46 result True boxes 1 maxdepth 0
+rule 47 result True boxes 1 maxdepth 0
+rule 48 result True boxes 1 maxdepth 0
+rule 49 result True boxes 1 maxdepth 0
+rule 50 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 50 result True boxes 1 maxdepth 0
+rule 51 result True boxes 1 maxdepth 0
+rule 52 result True boxes 1 maxdepth 0
+rule 53 result True boxes 1 maxdepth 0
+rule 54 result True boxes 1 maxdepth 0
+rule 55 result True boxes 1 maxdepth 0
+rule 56 result True boxes 1 maxdepth 0
+rule 57 result True boxes 1 maxdepth 0
+rule 58 result True boxes 1 maxdepth 0
+rule 59 result True boxes 1 maxdepth 0
+rule 60 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 60 result True boxes 1 maxdepth 0
+rule 61 result True boxes 1 maxdepth 0
+rule 62 result True boxes 1 maxdepth 0
+rule 63 result True boxes 1 maxdepth 0
+rule 64 result True boxes 1 maxdepth 0
+rule 65 result True boxes 1 maxdepth 0
+rule 66 result True boxes 1 maxdepth 0
+rule 67 result True boxes 1 maxdepth 0
+rule 68 result True boxes 1 maxdepth 0
+rule 69 result True boxes 1 maxdepth 0
+rule 70 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 70 result True boxes 1 maxdepth 0
+rule 71 result True boxes 1 maxdepth 0
+rule 72 result True boxes 1 maxdepth 0
+rule 73 result True boxes 1 maxdepth 0
+rule 74 result True boxes 1 maxdepth 0
+rule 75 result True boxes 1 maxdepth 0
+rule 76 result True boxes 1 maxdepth 0
+rule 77 result True boxes 1 maxdepth 0
+rule 78 result True boxes 1 maxdepth 0
+rule 79 result True boxes 1 maxdepth 0
+rule 80 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 80 result True boxes 1 maxdepth 0
+rule 81 result True boxes 1 maxdepth 0
+rule 82 result True boxes 1 maxdepth 0
+rule 83 result True boxes 1 maxdepth 0
+rule 84 result True boxes 1 maxdepth 0
+rule 85 result True boxes 1 maxdepth 0
+rule 86 result True boxes 1 maxdepth 0
+rule 87 result True boxes 1 maxdepth 0
+rule 88 result True boxes 1 maxdepth 0
+rule 89 result True boxes 1 maxdepth 0
+rule 90 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 90 result True boxes 1 maxdepth 0
+rule 91 result True boxes 1 maxdepth 0
+rule 92 result True boxes 1 maxdepth 0
+rule 93 result True boxes 1 maxdepth 0
+rule 94 result True boxes 1 maxdepth 0
+rule 95 result True boxes 1 maxdepth 0
+rule 96 result True boxes 1 maxdepth 0
+rule 97 result True boxes 1 maxdepth 0
+rule 98 result True boxes 1 maxdepth 0
+rule 99 result True boxes 1 maxdepth 0
+rule 100 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 100 result True boxes 1 maxdepth 0
+rule 101 result True boxes 1 maxdepth 0
+rule 102 result True boxes 1 maxdepth 0
+rule 103 result True boxes 1 maxdepth 0
+rule 104 result True boxes 1 maxdepth 0
+rule 105 result True boxes 1 maxdepth 0
+rule 106 result True boxes 1 maxdepth 0
+rule 107 result True boxes 1 maxdepth 0
+rule 108 result True boxes 1 maxdepth 0
+rule 109 result True boxes 1 maxdepth 0
+rule 110 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 110 result True boxes 1 maxdepth 0
+rule 111 result True boxes 1 maxdepth 0
+rule 112 result True boxes 1 maxdepth 0
+rule 113 result True boxes 1 maxdepth 0
+rule 114 result True boxes 1 maxdepth 0
+rule 115 result True boxes 1 maxdepth 0
+rule 116 result True boxes 1 maxdepth 0
+rule 117 result True boxes 1 maxdepth 0
+rule 118 result True boxes 1 maxdepth 0
+rule 119 result True boxes 1 maxdepth 0
+rule 120 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 120 result True boxes 1 maxdepth 0
+rule 121 result True boxes 1 maxdepth 0
+rule 122 result True boxes 1 maxdepth 0
+rule 123 result True boxes 1 maxdepth 0
+rule 124 result True boxes 1 maxdepth 0
+rule 125 result True boxes 1 maxdepth 0
+rule 126 result True boxes 1 maxdepth 0
+rule 127 result True boxes 1 maxdepth 0
+rule 128 result True boxes 1 maxdepth 0
+rule 129 result True boxes 1 maxdepth 0
+rule 130 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 130 result True boxes 1 maxdepth 0
+rule 131 result True boxes 1 maxdepth 0
+rule 132 result True boxes 1 maxdepth 0
+rule 133 result True boxes 1 maxdepth 0
+rule 134 result True boxes 1 maxdepth 0
+rule 135 result True boxes 1 maxdepth 0
+rule 136 result True boxes 1 maxdepth 0
+rule 137 result True boxes 1 maxdepth 0
+rule 138 result True boxes 1 maxdepth 0
+rule 139 result True boxes 1 maxdepth 0
+rule 140 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 140 result True boxes 1 maxdepth 0
+rule 141 result True boxes 1 maxdepth 0
+rule 142 result True boxes 1 maxdepth 0
+rule 143 result True boxes 1 maxdepth 0
+rule 144 result True boxes 1 maxdepth 0
+rule 145 result True boxes 1 maxdepth 0
+rule 146 result True boxes 1 maxdepth 0
+rule 147 result True boxes 1 maxdepth 0
+rule 148 result True boxes 1 maxdepth 0
+rule 149 result True boxes 1 maxdepth 0
+rule 150 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 150 result True boxes 1 maxdepth 0
+rule 151 result True boxes 1 maxdepth 0
+rule 152 result True boxes 1 maxdepth 0
+rule 153 result True boxes 1 maxdepth 0
+rule 154 result True boxes 1 maxdepth 0
+rule 155 result True boxes 7 maxdepth 2
+rule 156 result True boxes 7 maxdepth 2
+rule 157 result True boxes 7 maxdepth 2
+rule 158 result True boxes 7 maxdepth 2
+rule 159 result True boxes 7 maxdepth 2
+rule 160 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 160 result True boxes 7 maxdepth 2
+rule 161 result True boxes 7 maxdepth 2
+rule 162 result True boxes 7 maxdepth 2
+rule 163 result True boxes 7 maxdepth 2
+rule 164 result True boxes 7 maxdepth 2
+rule 165 result True boxes 7 maxdepth 2
+rule 166 result True boxes 7 maxdepth 2
+rule 167 result True boxes 7 maxdepth 2
+rule 168 result True boxes 7 maxdepth 2
+rule 169 result True boxes 7 maxdepth 2
+rule 170 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 170 result True boxes 7 maxdepth 2
+rule 171 result True boxes 7 maxdepth 2
+rule 172 result True boxes 7 maxdepth 2
+rule 173 result True boxes 1 maxdepth 0
+rule 174 result True boxes 1 maxdepth 0
+rule 175 result True boxes 1 maxdepth 0
+rule 176 result True boxes 1 maxdepth 0
+rule 177 result True boxes 1 maxdepth 0
+rule 178 result True boxes 1 maxdepth 0
+rule 179 result True boxes 1 maxdepth 0
+rule 180 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 180 result True boxes 1 maxdepth 0
+rule 181 result True boxes 1 maxdepth 0
+rule 182 result True boxes 1 maxdepth 0
+rule 183 result True boxes 1 maxdepth 0
+rule 184 result True boxes 1 maxdepth 0
+rule 185 result True boxes 1 maxdepth 0
+rule 186 result True boxes 1 maxdepth 0
+rule 187 result True boxes 1 maxdepth 0
+rule 188 result True boxes 1 maxdepth 0
+rule 189 result True boxes 1 maxdepth 0
+rule 190 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 190 result True boxes 1 maxdepth 0
+rule 191 result True boxes 5 maxdepth 2
+rule 192 result True boxes 5 maxdepth 2
+rule 193 result True boxes 5 maxdepth 2
+rule 194 result True boxes 5 maxdepth 2
+rule 195 result True boxes 5 maxdepth 2
+rule 196 result True boxes 5 maxdepth 2
+rule 197 result True boxes 5 maxdepth 2
+rule 198 result True boxes 5 maxdepth 2
+rule 199 result True boxes 5 maxdepth 2
+rule 200 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 200 result True boxes 5 maxdepth 2
+rule 201 result True boxes 5 maxdepth 2
+rule 202 result True boxes 5 maxdepth 2
+rule 203 result True boxes 5 maxdepth 2
+rule 204 result True boxes 5 maxdepth 2
+rule 205 result True boxes 5 maxdepth 2
+rule 206 result True boxes 5 maxdepth 2
+ALL VERIFIED
+[bern_W6] rc=0: python3 bern_check_g.py W6 rules_W6.json   (run 2026-12-14 20:31-20:39 UTC in the author's scratch copy of this folder, identical scripts; rules file then copied to logs/)

@@ -1,0 +1,231 @@
+graph W6 n 6 weights [1, 1, 1, 1, 1, 2] K 19/10 rules 207
+rule 0 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 0 result False boxes 1 maxdepth corner violation
+rule 1 result False boxes 1 maxdepth corner violation
+rule 2 result False boxes 1 maxdepth corner violation
+rule 3 result False boxes 1 maxdepth corner violation
+rule 4 result False boxes 1 maxdepth corner violation
+rule 5 result False boxes 1 maxdepth corner violation
+rule 6 result False boxes 1 maxdepth corner violation
+rule 7 result False boxes 1 maxdepth corner violation
+rule 8 result False boxes 1 maxdepth corner violation
+rule 9 result False boxes 1 maxdepth corner violation
+rule 10 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 10 result False boxes 1 maxdepth corner violation
+rule 11 result False boxes 1 maxdepth corner violation
+rule 12 result False boxes 1 maxdepth corner violation
+rule 13 result False boxes 1 maxdepth corner violation
+rule 14 result False boxes 1 maxdepth corner violation
+rule 15 result False boxes 1 maxdepth corner violation
+rule 16 result False boxes 1 maxdepth corner violation
+rule 17 result False boxes 1 maxdepth corner violation
+rule 18 result False boxes 1 maxdepth corner violation
+rule 19 result False boxes 1 maxdepth corner violation
+rule 20 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 20 result False boxes 1 maxdepth corner violation
+rule 21 result False boxes 1 maxdepth corner violation
+rule 22 result False boxes 1 maxdepth corner violation
+rule 23 result False boxes 1 maxdepth corner violation
+rule 24 result False boxes 1 maxdepth corner violation
+rule 25 result False boxes 1 maxdepth corner violation
+rule 26 result False boxes 1 maxdepth corner violation
+rule 27 result False boxes 1 maxdepth corner violation
+rule 28 result False boxes 1 maxdepth corner violation
+rule 29 result False boxes 1 maxdepth corner violation
+rule 30 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 30 result False boxes 1 maxdepth corner violation
+rule 31 result False boxes 1 maxdepth corner violation
+rule 32 result False boxes 1 maxdepth corner violation
+rule 33 result False boxes 1 maxdepth corner violation
+rule 34 result False boxes 1 maxdepth corner violation
+rule 35 result False boxes 1 maxdepth corner violation
+rule 36 result False boxes 1 maxdepth corner violation
+rule 37 result False boxes 1 maxdepth corner violation
+rule 38 result False boxes 1 maxdepth corner violation
+rule 39 result False boxes 1 maxdepth corner violation
+rule 40 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 40 result False boxes 1 maxdepth corner violation
+rule 41 result False boxes 1 maxdepth corner violation
+rule 42 result False boxes 1 maxdepth corner violation
+rule 43 result False boxes 1 maxdepth corner violation
+rule 44 result False boxes 1 maxdepth corner violation
+rule 45 result False boxes 1 maxdepth corner violation
+rule 46 result False boxes 1 maxdepth corner violation
+rule 47 result False boxes 1 maxdepth corner violation
+rule 48 result False boxes 1 maxdepth corner violation
+rule 49 result False boxes 1 maxdepth corner violation
+rule 50 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 50 result False boxes 1 maxdepth corner violation
+rule 51 result False boxes 1 maxdepth corner violation
+rule 52 result False boxes 1 maxdepth corner violation
+rule 53 result False boxes 1 maxdepth corner violation
+rule 54 result False boxes 1 maxdepth corner violation
+rule 55 result False boxes 1 maxdepth corner violation
+rule 56 result False boxes 1 maxdepth corner violation
+rule 57 result False boxes 1 maxdepth corner violation
+rule 58 result False boxes 1 maxdepth corner violation
+rule 59 result False boxes 1 maxdepth corner violation
+rule 60 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 60 result False boxes 1 maxdepth corner violation
+rule 61 result False boxes 1 maxdepth corner violation
+rule 62 result False boxes 1 maxdepth corner violation
+rule 63 result False boxes 1 maxdepth corner violation
+rule 64 result False boxes 1 maxdepth corner violation
+rule 65 result False boxes 1 maxdepth corner violation
+rule 66 result False boxes 1 maxdepth corner violation
+rule 67 result False boxes 1 maxdepth corner violation
+rule 68 result False boxes 1 maxdepth corner violation
+rule 69 result False boxes 1 maxdepth corner violation
+rule 70 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 70 result False boxes 1 maxdepth corner violation
+rule 71 result False boxes 1 maxdepth corner violation
+rule 72 result False boxes 1 maxdepth corner violation
+rule 73 result False boxes 1 maxdepth corner violation
+rule 74 result False boxes 1 maxdepth corner violation
+rule 75 result False boxes 1 maxdepth corner violation
+rule 76 result False boxes 1 maxdepth corner violation
+rule 77 result False boxes 1 maxdepth corner violation
+rule 78 result False boxes 1 maxdepth corner violation
+rule 79 result False boxes 1 maxdepth corner violation
+rule 80 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 80 result False boxes 1 maxdepth corner violation
+rule 81 result False boxes 1 maxdepth corner violation
+rule 82 result False boxes 1 maxdepth corner violation
+rule 83 result False boxes 1 maxdepth corner violation
+rule 84 result False boxes 1 maxdepth corner violation
+rule 85 result False boxes 1 maxdepth corner violation
+rule 86 result False boxes 1 maxdepth corner violation
+rule 87 result False boxes 1 maxdepth corner violation
+rule 88 result False boxes 1 maxdepth corner violation
+rule 89 result False boxes 1 maxdepth corner violation
+rule 90 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 90 result False boxes 1 maxdepth corner violation
+rule 91 result False boxes 1 maxdepth corner violation
+rule 92 result False boxes 1 maxdepth corner violation
+rule 93 result False boxes 1 maxdepth corner violation
+rule 94 result False boxes 1 maxdepth corner violation
+rule 95 result False boxes 1 maxdepth corner violation
+rule 96 result False boxes 1 maxdepth corner violation
+rule 97 result False boxes 1 maxdepth corner violation
+rule 98 result False boxes 1 maxdepth corner violation
+rule 99 result False boxes 1 maxdepth corner violation
+rule 100 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 100 result False boxes 1 maxdepth corner violation
+rule 101 result False boxes 1 maxdepth corner violation
+rule 102 result False boxes 1 maxdepth corner violation
+rule 103 result False boxes 1 maxdepth corner violation
+rule 104 result False boxes 1 maxdepth corner violation
+rule 105 result False boxes 1 maxdepth corner violation
+rule 106 result False boxes 1 maxdepth corner violation
+rule 107 result False boxes 1 maxdepth corner violation
+rule 108 result False boxes 1 maxdepth corner violation
+rule 109 result False boxes 1 maxdepth corner violation
+rule 110 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 110 result False boxes 1 maxdepth corner violation
+rule 111 result False boxes 1 maxdepth corner violation
+rule 112 result False boxes 1 maxdepth corner violation
+rule 113 result False boxes 1 maxdepth corner violation
+rule 114 result False boxes 1 maxdepth corner violation
+rule 115 result False boxes 1 maxdepth corner violation
+rule 116 result False boxes 1 maxdepth corner violation
+rule 117 result False boxes 1 maxdepth corner violation
+rule 118 result False boxes 1 maxdepth corner violation
+rule 119 result False boxes 1 maxdepth corner violation
+rule 120 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 120 result False boxes 1 maxdepth corner violation
+rule 121 result False boxes 1 maxdepth corner violation
+rule 122 result False boxes 1 maxdepth corner violation
+rule 123 result False boxes 1 maxdepth corner violation
+rule 124 result False boxes 1 maxdepth corner violation
+rule 125 result False boxes 1 maxdepth corner violation
+rule 126 result False boxes 1 maxdepth corner violation
+rule 127 result False boxes 1 maxdepth corner violation
+rule 128 result False boxes 1 maxdepth corner violation
+rule 129 result False boxes 1 maxdepth corner violation
+rule 130 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 130 result False boxes 1 maxdepth corner violation
+rule 131 result False boxes 1 maxdepth corner violation
+rule 132 result False boxes 1 maxdepth corner violation
+rule 133 result False boxes 1 maxdepth corner violation
+rule 134 result False boxes 1 maxdepth corner violation
+rule 135 result False boxes 1 maxdepth corner violation
+rule 136 result False boxes 1 maxdepth corner violation
+rule 137 result False boxes 1 maxdepth corner violation
+rule 138 result False boxes 1 maxdepth corner violation
+rule 139 result False boxes 1 maxdepth corner violation
+rule 140 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 140 result False boxes 1 maxdepth corner violation
+rule 141 result False boxes 1 maxdepth corner violation
+rule 142 result False boxes 1 maxdepth corner violation
+rule 143 result False boxes 1 maxdepth corner violation
+rule 144 result False boxes 1 maxdepth corner violation
+rule 145 result False boxes 1 maxdepth corner violation
+rule 146 result False boxes 1 maxdepth corner violation
+rule 147 result False boxes 1 maxdepth corner violation
+rule 148 result False boxes 1 maxdepth corner violation
+rule 149 result False boxes 1 maxdepth corner violation
+rule 150 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 150 result False boxes 1 maxdepth corner violation
+rule 151 result False boxes 1 maxdepth corner violation
+rule 152 result False boxes 1 maxdepth corner violation
+rule 153 result False boxes 1 maxdepth corner violation
+rule 154 result False boxes 1 maxdepth corner violation
+rule 155 result False boxes 1 maxdepth corner violation
+rule 156 result False boxes 1 maxdepth corner violation
+rule 157 result False boxes 1 maxdepth corner violation
+rule 158 result False boxes 1 maxdepth corner violation
+rule 159 result False boxes 1 maxdepth corner violation
+rule 160 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 160 result False boxes 1 maxdepth corner violation
+rule 161 result False boxes 1 maxdepth corner violation
+rule 162 result False boxes 1 maxdepth corner violation
+rule 163 result False boxes 1 maxdepth corner violation
+rule 164 result False boxes 1 maxdepth corner violation
+rule 165 result False boxes 1 maxdepth corner violation
+rule 166 result False boxes 1 maxdepth corner violation
+rule 167 result False boxes 1 maxdepth corner violation
+rule 168 result False boxes 1 maxdepth corner violation
+rule 169 result False boxes 1 maxdepth corner violation
+rule 170 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 170 result False boxes 1 maxdepth corner violation
+rule 171 result False boxes 1 maxdepth corner violation
+rule 172 result False boxes 1 maxdepth corner violation
+rule 173 result False boxes 1 maxdepth corner violation
+rule 174 result False boxes 1 maxdepth corner violation
+rule 175 result False boxes 1 maxdepth corner violation
+rule 176 result False boxes 1 maxdepth corner violation
+rule 177 result False boxes 1 maxdepth corner violation
+rule 178 result False boxes 1 maxdepth corner violation
+rule 179 result False boxes 1 maxdepth corner violation
+rule 180 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 180 result False boxes 1 maxdepth corner violation
+rule 181 result False boxes 1 maxdepth corner violation
+rule 182 result False boxes 1 maxdepth corner violation
+rule 183 result False boxes 1 maxdepth corner violation
+rule 184 result False boxes 1 maxdepth corner violation
+rule 185 result False boxes 1 maxdepth corner violation
+rule 186 result False boxes 1 maxdepth corner violation
+rule 187 result False boxes 1 maxdepth corner violation
+rule 188 result False boxes 1 maxdepth corner violation
+rule 189 result False boxes 1 maxdepth corner violation
+rule 190 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 190 result False boxes 1 maxdepth corner violation
+rule 191 result False boxes 1 maxdepth corner violation
+rule 192 result False boxes 1 maxdepth corner violation
+rule 193 result False boxes 1 maxdepth corner violation
+rule 194 result False boxes 1 maxdepth corner violation
+rule 195 result False boxes 1 maxdepth corner violation
+rule 196 result False boxes 1 maxdepth corner violation
+rule 197 result False boxes 1 maxdepth corner violation
+rule 198 result False boxes 1 maxdepth corner violation
+rule 199 result False boxes 1 maxdepth corner violation
+rule 200 Bernstein self-test at 2 random rational points: equal; split-average identity at 3 random e: equal
+rule 200 result False boxes 1 maxdepth corner violation
+rule 201 result False boxes 1 maxdepth corner violation
+rule 202 result False boxes 1 maxdepth corner violation
+rule 203 result False boxes 1 maxdepth corner violation
+rule 204 result False boxes 1 maxdepth corner violation
+rule 205 result False boxes 1 maxdepth corner violation
+rule 206 result False boxes 1 maxdepth corner violation
+NOT ALL VERIFIED
+[bern_W6_neg] rc=1: python3 bern_check_g.py W6 rules_W6.json 19/10   (run 2026-12-14 20:31-20:39 UTC in the author's scratch copy of this folder, identical scripts; rules file then copied to logs/)

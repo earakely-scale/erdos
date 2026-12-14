@@ -1,0 +1,3 @@
+branching X 52 LP calls 128086 pruned branches with exact Farkas certificates 124940 leaves 2070 time 440
+generic max-a rules 2070 up to dihedral symmetry of W6 207
+[enum_W6] rc=0: python3 enum_rules_g.py W6 rules_W6.json   (run 2026-12-14 20:31-20:39 UTC in the author's scratch copy of this folder, identical scripts; rules file then copied to logs/)
