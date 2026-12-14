@@ -4,6 +4,7 @@ import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos902Szekeres
 import ErdosSwarm.Erdos902Upper
+import ErdosSwarm.Erdos895
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos316Sandor
@@ -425,6 +426,16 @@ have at least four divisors in `Ioo ⌊√n⌋₊ ⌈√n + C n^(1/4)⌉₊`. Ev
 `(√n, √n + 16 n^(1/4))` lies in this one, so it follows from the #886 export. -/
 theorem erdos_887_variants_rosenfeld_infinite : type_of% @_root_.Erdos887.erdos_887.variants.rosenfeld_infinite :=
   ErdosSwarm.Erdos887.rosenfeld_infinite
+
+/-- Erdős #895, `variants.eighteen` (Barber, by SAT solver): for `n ≥ 18` every triangle-free graph
+on `{1, …, n}` has an independent triple `{a, b, a + b}` with `a ≠ b`. The `n = 18` CNF's LRAT
+refutation is replayed by the kernel through Mathlib's `lrat_proof` machinery. -/
+theorem erdos_895_variants_eighteen : type_of% @_root_.Erdos895.erdos_895.variants.eighteen :=
+  ErdosSwarm.Erdos895.eighteen
+
+/-- Erdős #895, FC's `erdos_895`: the eventual form of `variants.eighteen`. -/
+theorem erdos_895 : type_of% @_root_.Erdos895.erdos_895 :=
+  ErdosSwarm.Erdos895.erdos_895
 
 /-- Erdős #882, `sandor`: `{2^i + m·2^m : i < m}` is a subset-sum antichain for `m ≥ 1`. If
 `s₂ = t·s₁`, comparing quotients and remainders mod `m·2^m` gives `|T₂| = t|T₁|` and
