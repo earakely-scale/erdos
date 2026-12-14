@@ -66,6 +66,7 @@ import ErdosSwarm.Erdos834
 import ErdosSwarm.Erdos834Transversal
 import ErdosSwarm.Erdos835Johnson
 import ErdosSwarm.Erdos859
+import ErdosSwarm.Erdos849Small
 import ErdosSwarm.Erdos692CambieThree
 import ErdosSwarm.Erdos692PartsI
 import ErdosSwarm.Erdos840
