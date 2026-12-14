@@ -6,7 +6,7 @@ This note shows the following.
 
 1. **Counterexample in the open range (Proposition 1).** The explicit rows family of lower-low-energy §4 has middle energy: $E(A)/N^3\to0$ and $E(A)/N^{5/2}\to\infty$. On it, $T$ stays bounded while $F\ge(\lambda^2/24+o(1))k^2\to\infty$. Thus $F\le T/4$ fails, by exact certified bounds for $2\le k\le30$ and asymptotically for all large $k$. The Jensen gain $3T^2/(3T+4F)$ in (7) tends to zero. No reduction to $E(A)\le\eta N^3$ can rescue the condition as stated.
 2. **What survives (Lemmas 1–2, Corollary 3).** A truncated version of (7) together with a per-triple Markov bound gives a weaker sufficient condition. It asks that triples carrying a fixed share of the triple mass have bounded **conditional excess** $\mathbb E[R-3\mid\text{the triple hits}]$. On the rows family this certifies a surplus $\mathbb E G(R)\ge 2/81-o(1)$, a coefficient gain of $\sqrt3/81\approx0.0214$, where the $F$ route gives $0$.
-3. **Still open.** No unconditional constant above $2/(3\sqrt3)$ is proved here. The remaining claim is the per-triple condition for every input with $E(A)\le\eta N^3$. It is stated precisely at the end.
+3. **Subsequent result.** Sparse subsets of short intervals disprove the uniform per-triple condition in §3, even on positive-density restrictions. The sharp conditional-mean estimate gives coefficient $59\sqrt3/243$ on the separated rows. [Counterexample and proof](../lower-triple/NOTES.md)
 
 Status: Proposition 1, Lemmas 1–2 and Corollary 3 are paper proofs. Every displayed constant and the finite bounds are checked by exact rational arithmetic in [check.py](check.py). The closing paragraph on forced fourth points is a heuristic and is not proved.
 
@@ -99,7 +99,7 @@ The best choice is $K=4$, which gives $\mathbb EG(R)\ge\frac34T_4\to\frac34\cdot
 
 For comparison, intervals have $F=\Omega(n)$, yet the true interval occupation tends to $2/3-4/(3\pi^2)$. Thus $\mathbb EG(R)\to2/9-4/(3\pi^2)=0.08713\ldots$. [Interval occupation limit](../lower-fixed-moments/NOTES.md)
 
-## 3. The open step, stated precisely
+## 3. The proposed uniform condition
 
 Combined with the positive-energy theorem, the following claim would give an unconditional constant above $2/(3\sqrt3)$. Fix $\eta>0$. At the classical parameters, are there $c,C>0$ such that every input with $E(A)\le\eta N^3$ has at least $cN^3$ triples with conditional excess $D(\tau)/P(\tau)\le C$? [Positive-energy and low-energy theorems](../lower-low-energy/NOTES.md)
 

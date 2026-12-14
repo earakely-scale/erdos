@@ -41,11 +41,11 @@ Attaching private cliques shows that proving the weighted inequality for every m
 For #530, a loss of $o(\sqrt{qM})$ in expected size for the best fixed order, uniformly on the relevant terminal graphs, suffices for the $1/\sqrt2$ coefficient when $M\to\infty$ before $q\downarrow0$.
 On each full-fibre Singer family the loss is $o(\sqrt M)$ at fixed $q$. [Reduction, exact obstruction and terminal examples](upper-marginal-sharp/reduce/NOTES.md)
 
-**Lower bound via triple hits** (`t-dbe134cd0a`). Let $R$ count the points $a$ of an $N$-point integer set $A$ with $a\theta+t\bmod 1$ in a fixed arc of length $1/(2m)$.
-Take independent uniform circle variables $\theta,t$ and a Singer modulus $m\sim3N/4$.
-Fix $\eta>0$. Do constants $c,C>0$ exist such that every sufficiently large $A$ of additive energy $E(A)\le\eta N^3$ has at least $cN^3$ triples $\tau$ with $\mathbb E[R-3\mid\text{all three points hit}]\le C$?
-Together with the positive-energy theorem this would give a uniform gain over $c_0$. The first two moments of $R$ alone stop at $c_0$.
-On the separated-row example the fourth binomial moment diverges, yet triples in three distinct rows certify a gain of $\sqrt3/81-o(1)$ in the coefficient. [Two-moment ceiling](lower-method/NOTES.md) · [Energy regimes](lower-low-energy/NOTES.md) · [Counterexample and per-triple bound, Corollary 3](lower-fourth/NOTES.md)
+**Lower bound via triples in small cells.** For an $N$-point integer set $A$, let $R$ count its points $a$ with $a\theta+t\bmod1$ in a fixed arc of length $1/(2m)$. Take independent uniform circle variables $\theta,t$ and a Singer modulus $m\sim3N/4$.
+Fix $\eta>0$. Are there an integer $K\ge3$ and $\delta>0$ such that $\mathbb E[\binom R3\mathbf1_{R\le K}]\ge\delta$ on every sufficiently large input with additive energy $E(A)\le\eta N^3$?
+This would give coefficient at least $c_0+3\sqrt3\,\delta/(2K)$ on those inputs, and the positive-energy theorem would give a uniform gain. [Truncated surplus, Lemma 1](lower-fourth/NOTES.md#2-what-survives-a-per-triple-condition) · [Energy regimes](lower-low-energy/NOTES.md)
+
+The per-triple conditional-mean criterion fails (`t-dbe134cd0a`). On sparse subsets of short intervals of energy $\Theta(N^{11/4})$, triples with bounded conditional excess carry $o(1)$ hit mass. Some of these same examples have $\Pr(R=3)\to e^{-2/3}(2/3)^3/6$. On separated rows the criterion gives $59\sqrt3/243$ at the classical load and $0.44386616\ldots$ at the optimal load. [Counterexample, constants and exact checks](lower-triple/NOTES.md)
 
 An alternative on middle-energy inputs (`t-6d127193c0`) is to find $B\subseteq A$ with $(1/2+\epsilon)N$ or more distinct point classes modulo its pair-sum relations over $\mathbb F_p$, for $p\sim\sqrt{3N/4}$.
 Fixed $0<\epsilon\le1/4$ gives coefficient $c_0(1+\epsilon-2\epsilon^2)$. [Restriction tests and payoff](lower-synthesis/NOTES.md)
