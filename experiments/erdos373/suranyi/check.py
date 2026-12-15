@@ -2,20 +2,21 @@
 
 Usage: python3 -I experiments/erdos373/suranyi/check.py ErdosSwarm/Erdos373Suranyi.lean [NCOMP]
 
-Reads the chunks `theorem chunk_i : checkRange lo len = true` and the case split in
+Reads the chunks `theorem chunk_i : chunk p top = true` and the case split in
 `sol_le_10000` from the Lean file. Then:
 1. checks there is no sorry, admit or native_decide outside comments;
-2. checks that the chunks cover 2..10000 with no gap, and that `sol_le_10000` sends each n to a
-   chunk that covers it;
-3. re-runs each chunk with the module's semantics (`scanDown` from a = n - 2 with Q = n!/a!,
-   stopping at a < 2 or a + 1 prime by trial division; `bLoop` over b with b! <= Q, fuel
-   included) and checks it returns true;
+2. checks that the chunks chain from p = 2 (each chunk starts at the previous top), that the last
+   top is at least 10000, and that `sol_le_10000` sends each n to a chunk with p < n <= top;
+3. re-runs each chunk with the module's semantics (`isPrimeTD` of p, `primesIn`, `walk` over
+   consecutive primes, `checkN` and `scanB` with b carried, fuel included) and checks it returns
+   true;
 4. independently (no prime stop, no b-loop: residues of factorials mod 2^61 - 1 give every
    candidate b for each (n, a), and candidates are checked exactly with integers) computes the set
    {(n, a, b) | n! = a! b!, 1 < n <= 10000, 1 < a, 1 < b <= a, a + 1 != n} and checks it is
    {(10, 7, 6)}, the right-hand side of `erdos_373_suranyi_inter_le_10000` (a >= n is impossible
    since b! >= 2, so a <= n - 2);
-5. with NCOMP > 10000, repeats 3's scan for n <= NCOMP (computation only, not Lean-checked).
+5. with NCOMP > 10000, runs 3's chunk from 10007 to the first prime >= NCOMP (computation only,
+   not Lean-checked).
 Every check sets a flag; nothing relies on assert, so `python3 -O` checks the same.
 """
 import math
@@ -49,30 +50,39 @@ def is_prime_td(p):
     return True
 
 
-def b_loop(n, a, q, fuel, b, fb):
+def scan_b(n, p, fuel, a, q, b, fb):
+    """scanB: advance b while b! < Q; then b! != Q unless (10, 7, 6); stop after a = p."""
     for _ in range(fuel):
-        if q < fb:
-            return True
+        if fb < q:
+            b, fb = b + 1, fb * (b + 1)
+            continue
         if not (fb != q or (n == 10 and a == 7 and b == 6)):
             return False
-        b, fb = b + 1, fb * (b + 1)
-    return False
-
-
-def scan_down(n, fuel, a, q):
-    for _ in range(fuel):
-        if a < 2:
+        if a <= p:
             return True
-        if is_prime_td(a + 1):
-            return True
-        if not b_loop(n, a, q, n + 2, 2, 2):
-            return False
         a, q = a - 1, q * a
     return False
 
 
-def check_range(lo, length):
-    return all(scan_down(n, n, n - 2, n * (n - 1)) for n in range(lo, lo + length))
+def check_n(n, p):
+    return True if n < p + 2 else scan_b(n, p, 2 * n, n - 2, n * (n - 1), 1, 1)
+
+
+def walk(top, lst):
+    if not lst:
+        return False
+    for p, p2 in zip(lst, lst[1:]):
+        if not all(check_n(n, p) for n in range(p + 1, p + 1 + max(p2 - p, 0))):
+            return False
+    return top <= lst[-1]
+
+
+def primes_in(lo, length):
+    return [x for x in range(lo, lo + length) if is_prime_td(x)]
+
+
+def chunk(p, top):
+    return is_prime_td(p) and walk(top, [p] + primes_in(p + 1, max(top - p, 0)))
 
 
 def main():
@@ -87,26 +97,24 @@ def main():
     else:
         print("[1] PASS no sorry/admit/native_decide")
     # [2]
-    chunks = [(int(lo), int(ln)) for lo, ln in
-              re.findall(r"theorem chunk_\d+ : checkRange (\d+) (\d+) = true := by decide \+kernel",
-                         code)]
+    chunks = [(int(p), int(top)) for p, top in
+              re.findall(r"theorem chunk_\d+ : chunk (\d+) (\d+) = true := by decide \+kernel", code)]
     covered = sorted(chunks)
     nxt = 2
-    for lo, ln in covered:
-        if lo != nxt:
-            fail(f"[2] gap or overlap at {nxt} (chunk starts {lo})")
-        nxt = lo + ln
-    if nxt != N + 1:
-        fail(f"[2] chunks end at {nxt - 1}, not {N}")
+    for p, top in covered:
+        if p != nxt:
+            fail(f"[2] chunk starts at {p}, not at the previous top {nxt}")
+        nxt = top
+    if nxt < N:
+        fail(f"[2] chunks end at {nxt}, below {N}")
     m = re.search(r"theorem sol_le_10000.*?(?=\ntheorem|\n/--)", code, flags=re.S)
-    cuts = [int(c) for c in re.findall(r"Nat\.lt_or_ge n (\d+)", m.group(0))] if m else []
-    los = [lo for lo, _ in covered]
-    if cuts != los[1:]:
-        fail(f"[2] case split {cuts} does not match chunk starts {los[1:]}")
+    cuts = sorted(int(c) for c in re.findall(r"Nat\.lt_or_ge (\d+) n", m.group(0))) if m else []
+    if cuts != [p for p, _ in covered][1:]:
+        fail(f"[2] case split {cuts} does not match chunk starts {[p for p, _ in covered][1:]}")
     if len(chunks) == 4 and ok:
-        print(f"[2] PASS chunks {covered} cover 2..{N}; case split {cuts}")
+        print(f"[2] PASS chunks (p, top) {covered} chain from 2 to {nxt} >= {N}; case split {cuts}")
     # [3]
-    bad = [(lo, ln) for lo, ln in chunks if not check_range(lo, ln)]
+    bad = [(p, top) for p, top in chunks if not chunk(p, top)]
     if bad or not chunks:
         fail(f"[3] chunks fail under the module's semantics: {bad}")
     else:
@@ -151,10 +159,13 @@ def main():
     # [5]
     if len(sys.argv) > 2:
         ncomp = int(sys.argv[2])
-        if check_range(N + 1, ncomp - N):
-            print(f"[5] computation only: scan passes for {N} < n <= {ncomp}")
+        top = ncomp
+        while not is_prime_td(top):
+            top += 1
+        if chunk(10007, top):
+            print(f"[5] computation only: chunk(10007, {top}) passes, so no solution for 10007 < n <= {top}")
         else:
-            fail(f"[5] scan fails somewhere in {N} < n <= {ncomp}")
+            fail(f"[5] chunk(10007, {top}) fails")
     print("ALL PASS" if ok else "SOME CHECKS FAILED")
     if not ok:
         sys.exit(1)
