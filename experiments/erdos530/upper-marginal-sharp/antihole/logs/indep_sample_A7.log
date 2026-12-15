@@ -1,0 +1,7 @@
+seed = 530
+weight samples = 5000 (2500 uniform, 2500 products of two uniforms)
+sample 0 table row (zero-based) = 5968
+distinct table classes hit = 2590 of 8790
+distinct sampled classes missing = 0
+rational retention vectors checked = 250
+minimum D = 49/262144
