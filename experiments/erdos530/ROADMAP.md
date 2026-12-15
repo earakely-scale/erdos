@@ -37,6 +37,7 @@ Fixed-priority greedy rules satisfy the inequality. All rules satisfy it on perf
 For every graph with at most seven vertices, every independent-set rule satisfies the inequality at every retention vector **[exact computation]**. The census covers all 996 connected isomorphism classes and certifies the 21 additional weighted facet supports on their full retention boxes. [Seven-vertex theorem and replay](upper-marginal-sharp/exact7/NOTES.md)
 
 On $C_4$ every maximum rule breaks the greedy coupling. $C_{11}$ and longer odd holes are open. [Open inequality and payoff, §§2, 7, 9](upper-marginal-sharp/NOTES.md) · [Greedy proof](upper-marginal-sharp/greedy/NOTES.md) · [Exact cycle certificates](upper-marginal-sharp/cmax/NOTES.md) · [5-wheel, 7-antihole and 9-cycle certificates](upper-marginal-sharp/antihole/NOTES.md) · [Terminal weights](upper-push/NOTES.md)
+For every non-bipartite $H$ of odd girth at least seven on at most nine vertices, every ordering of its edges followed by its vertices satisfies the rank bound $x(V)\le 2$ on $\bar H$ after averaging over the splits of each retention pattern [exact computation]. [S7 graph certificates](upper-marginal-sharp/alpha2/S7graphs.md)
 
 On $K_{3,3}$ at $0<q\le1/6$, every maximum rule has a larger sum of squared marginals than any fixed greedy order, even after averaging the squared greedy marginals over orders.
 Attaching private cliques shows that proving the weighted inequality for every maximum rule on every well-covered graph would prove it for every independent-set rule on every graph.

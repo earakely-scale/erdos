@@ -1,0 +1,57 @@
+Core augmentation: 1 graph at 7, 3 at 8, 22 at 9 (including C9); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+5 DLo 5 10 120 12 6 144 35 9/4 0.000836
+  off-top B witness I=0 edge_order=[0, 1, 3, 4, 2] sum=72 splits=32
+7 F@Ue? 7 14 5040 360 20 14400 293 2 0.001011
+  off-top B witness I=6 edge_order=[6, 2, 4, 0, 1, 3, 5] sum=64 splits=32
+8 G?Cib? 7 14 5040 360 40 28800 533 2 0.001443
+  off-top B witness I=12 edge_order=[6, 2, 4, 0, 1, 3, 5] sum=128 splits=64
+8 G?Cif? 8 2 40320 20160 268 1350720 4199 2 0.002714
+  off-top B witness I=12 edge_order=[7, 3, 5, 0, 1, 2, 4, 6] sum=128 splits=64
+8 G?Cmf? 9 4 362880 90720 190 7660800 6122 2 0.003461
+  off-top B witness I=12 edge_order=[8, 4, 6, 0, 1, 2, 3, 5, 7] sum=128 splits=64
+9 H??GhOo 7 28 5040 360 60 43200 773 2 0.002505
+  off-top B witness I=24 edge_order=[6, 2, 4, 0, 1, 3, 5] sum=256 splits=128
+9 H??GhPo 8 2 40320 20160 536 2701440 7907 2 0.006019
+  off-top B witness I=24 edge_order=[7, 3, 5, 0, 1, 2, 4, 6] sum=256 splits=128
+9 H??GjPo 9 4 362880 90720 380 15321600 11915 2 0.007918
+  off-top B witness I=24 edge_order=[8, 4, 6, 0, 1, 2, 3, 5, 7] sum=256 splits=128
+9 H_?GhOo 8 28 40320 2880 78 393120 1450 2 0.003055
+  off-top B witness I=24 edge_order=[7, 3, 5, 0, 1, 2, 4, 6] sum=256 splits=128
+9 H?Cic@` 9 2 362880 181440 608 24514560 11874 2 0.008605
+  off-top B witness I=3 edge_order=[8, 0, 2, 1, 3, 4, 5, 6, 7] sum=256 splits=128
+9 H??XQa` 9 2 362880 181440 584 23546880 15611 2 0.009599
+  off-top B witness I=3 edge_order=[8, 0, 1, 2, 3, 4, 5, 6, 7] sum=256 splits=128
+9 H??Haig 9 2 362880 181440 584 23546880 12203 2 0.008474
+  off-top B witness I=18 edge_order=[8, 1, 5, 6, 0, 2, 3, 4, 7] sum=256 splits=128
+9 H??GjQo 9 2 362880 181440 584 23546880 12434 2 0.008048
+  off-top B witness I=24 edge_order=[8, 4, 6, 0, 1, 2, 3, 5, 7] sum=256 splits=128
+9 H?CibAB 10 2 3628800 1814400 664 240952320 45825 2 0.021520
+  off-top B witness I=3 edge_order=[8, 0, 1, 2, 3, 4, 5, 6, 7, 9] sum=256 splits=128
+9 H??ZBQQ 10 2 3628800 1814400 832 301916160 41387 2 0.022581
+  off-top B witness I=3 edge_order=[9, 0, 1, 2, 3, 4, 5, 6, 7, 8] sum=256 splits=128
+9 H??GhRo 9 4 362880 90720 420 16934400 10562 2 0.007948
+  off-top B witness I=24 edge_order=[8, 4, 6, 0, 1, 2, 3, 5, 7] sum=256 splits=128
+9 H??HjbG 10 2 3628800 1814400 832 301916160 35613 2 0.020099
+  off-top B witness I=20 edge_order=[9, 3, 5, 7, 0, 1, 2, 4, 6, 8] sum=256 splits=128
+9 H??GjRo 10 2 3628800 1814400 832 301916160 41850 2 0.021711
+  off-top B witness I=24 edge_order=[9, 5, 7, 0, 1, 2, 3, 4, 6, 8] sum=256 splits=128
+9 HW?WqMW 12 8 479001600 59875200 312 12454041600 192575 2 0.078115
+  off-top B witness I=10 edge_order=[10, 3, 4, 0, 1, 2, 5, 6, 7, 8, 9, 11] sum=256 splits=128
+9 H@@KQa` 10 2 3628800 1814400 656 238049280 30119 2 0.015690
+  off-top B witness I=3 edge_order=[9, 1, 3, 0, 2, 4, 5, 6, 7, 8] sum=256 splits=128
+9 H?LCIec 11 2 39916800 19958400 712 2583705600 113900 2 0.047121
+  off-top B witness I=3 edge_order=[8, 0, 2, 1, 3, 4, 5, 6, 7, 9, 10] sum=256 splits=128
+9 H?CeAYo 10 4 3628800 907200 360 130636800 14435 2 0.010478
+  off-top B witness I=6 edge_order=[9, 3, 4, 0, 1, 2, 5, 6, 7, 8] sum=256 splits=128
+9 H@SaCME 11 4 39916800 9979200 452 1640217600 86573 2 0.034482
+  off-top B witness I=3 edge_order=[9, 0, 3, 1, 2, 4, 5, 6, 7, 8, 10] sum=256 splits=128
+9 H?CidB? 9 18 362880 20160 72 2903040 1742 2 0.003345
+  off-top B witness I=12 edge_order=[8, 4, 6, 0, 1, 2, 3, 5, 7] sum=256 splits=128
+9 H??ZKr_ 11 8 39916800 4989600 306 1110412800 41901 2 0.024639
+  off-top B witness I=10 edge_order=[10, 2, 4, 6, 0, 1, 3, 5, 7, 8, 9] sum=256 splits=128
+9 H??HmRo 11 8 39916800 4989600 306 1110412800 40042 2 0.022369
+  off-top B witness I=20 edge_order=[10, 4, 6, 8, 0, 1, 2, 3, 5, 7, 9] sum=256 splits=128
+9 H??GnRo 11 12 39916800 3326400 264 958003200 33962 2 0.018937
+  off-top B witness I=24 edge_order=[10, 6, 8, 0, 1, 2, 3, 4, 5, 7, 9] sum=256 splits=128
+rc=0

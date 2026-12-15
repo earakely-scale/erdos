@@ -1,0 +1,35 @@
+Core augmentation: 1 graph at 7, 3 at 8, 22 at 9 (including C9); C5 control.
+alpha2_check.py generator agrees graph by graph for n=7,8,9.
+Rule source: alpha2_check.py rule_from_orders/pivots; seed=530; random rules/graph=100
+n=5 graph6=DLo rules=100 max_sampled_actual=17/8
+  actual excess: edge_order=[1, 0, 4, 3, 2] vertex_order=[4, 2, 3, 0, 1] I=0 sum=68 splits=32
+n=7 graph6=F@Ue? rules=100 max_sampled_actual=2
+n=8 graph6=G?Cib? rules=100 max_sampled_actual=2
+n=8 graph6=G?Cif? rules=100 max_sampled_actual=2
+n=8 graph6=G?Cmf? rules=100 max_sampled_actual=2
+n=9 graph6=H??GhOo rules=100 max_sampled_actual=2
+n=9 graph6=H??GhPo rules=100 max_sampled_actual=2
+n=9 graph6=H??GjPo rules=100 max_sampled_actual=2
+n=9 graph6=H_?GhOo rules=100 max_sampled_actual=2
+n=9 graph6=H?Cic@` rules=100 max_sampled_actual=2
+n=9 graph6=H??XQa` rules=100 max_sampled_actual=2
+n=9 graph6=H??Haig rules=100 max_sampled_actual=2
+n=9 graph6=H??GjQo rules=100 max_sampled_actual=2
+n=9 graph6=H?CibAB rules=100 max_sampled_actual=2
+n=9 graph6=H??ZBQQ rules=100 max_sampled_actual=2
+n=9 graph6=H??GhRo rules=100 max_sampled_actual=2
+n=9 graph6=H??HjbG rules=100 max_sampled_actual=2
+n=9 graph6=H??GjRo rules=100 max_sampled_actual=2
+n=9 graph6=HW?WqMW rules=100 max_sampled_actual=2
+n=9 graph6=H@@KQa` rules=100 max_sampled_actual=2
+n=9 graph6=H?LCIec rules=100 max_sampled_actual=2
+n=9 graph6=H?CeAYo rules=100 max_sampled_actual=2
+n=9 graph6=H@SaCME rules=100 max_sampled_actual=2
+n=9 graph6=H?CidB? rules=100 max_sampled_actual=2
+n=9 graph6=H??ZKr_ rules=100 max_sampled_actual=2
+n=9 graph6=H??HmRo rules=100 max_sampled_actual=2
+n=9 graph6=H??GnRo rules=100 max_sampled_actual=2
+2700 random rules, 1219200 pattern sums each for actual and B; sha256=e66556991d8936835aa003c5cfff82e798ef2e526b7e002da45165b4b0d51973
+C5 plain Python: 120 orders, all intersections, maximum B=9/4
+C7 plain Python: 5040 orders, all intersections, maximum B=2
+rc=0
