@@ -262,6 +262,7 @@ import ErdosSwarm.Erdos652First
 import ErdosSwarm.Erdos652Elekes
 import ErdosSwarm.Erdos652Product
 import ErdosSwarm.Erdos961SylvesterSchur
+import ErdosSwarm.Erdos962Tao
 import ErdosSwarm.Erdos699SylvesterSchur
 import ErdosSwarm.Erdos697Density
 import ErdosSwarm.Erdos942Limsup
@@ -2378,6 +2379,11 @@ theorem erdos_961_sylvester_schur : type_of% @_root_.Erdos961.erdos_961.sylveste
 /-- Erdős #961, `variants.well_defined`: `n = k` works, by Sylvester–Schur. -/
 theorem erdos_961_variants_well_defined : type_of% @_root_.Erdos961.erdos_961.variants.well_defined :=
   ErdosSwarm.Erdos961.erdos_961_well_defined
+
+/-- Erdős #962, `variants.tao_upper_bound`, with `ε = 0`: `k(n) ≤ √n`. The window `m + 1, …, m + k`
+contains a multiple `k t` of `k`, and its prime factor `p > k` divides `t`, so `k (k + 1) ≤ n + k`. -/
+theorem erdos_962_variants_tao_upper_bound : type_of% @_root_.Erdos962.erdos_962.variants.tao_upper_bound :=
+  ErdosSwarm.Erdos962.tao_upper_bound
 
 /-- Erdős #683, Sylvester–Schur: the largest prime factor of `C(n,k)` exceeds `k` for `0 < k ≤ n/2`. -/
 theorem erdos_683_variant_sylvester_schur : type_of% @_root_.Erdos683.erdos_683.variant.sylvester_schur :=
