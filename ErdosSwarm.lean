@@ -857,6 +857,7 @@ import ErdosSwarm.Erdos530Limsup
 import ErdosSwarm.Erdos530CliqueStep
 import ErdosSwarm.Erdos530SplitSwap
 import ErdosSwarm.Erdos530CycleComponents
+import ErdosSwarm.Erdos530S7C5
 import ErdosSwarm.Erdos530Marginal.BoundedDifferencesMGF
 import ErdosSwarm.Erdos530Marginal.BoundedDifferences
 import ErdosSwarm.Erdos530Marginal.Host
