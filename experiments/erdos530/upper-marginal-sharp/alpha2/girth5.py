@@ -4,11 +4,13 @@
 sample draws distinct generic maximum-a and abstract edge-first rules on each H.
 exhaustive enumerates every edge-first rule on C5 plus three isolated vertices,
 and decides which of these rules come from generic vertex weights.
+The nine-vertex experiment imports the same rule, coefficient and grid checks.
 Use --bound 199/100 for the negative control. Python standard library only.
 """
 import argparse
 from collections import Counter
 from fractions import Fraction
+from functools import cache
 from hashlib import sha256
 from itertools import combinations, combinations_with_replacement, permutations
 from math import lcm, prod
@@ -16,6 +18,7 @@ from pathlib import Path
 import random
 import sys
 from time import monotonic, process_time
+from typing import NamedTuple
 
 if not __debug__:
     raise SystemExit("run without -O so that the certificate checks execute")
@@ -32,31 +35,48 @@ from search.near1 import lp_feasible, row
 N = 8
 SIZE = 1 << N
 FULL = SIZE - 1
-STRIDES = [3**v for v in range(N)]
-# Index (little-endian base 3) of a binary exponent vector.
-INDEX = [sum(step for v, step in enumerate(STRIDES) if mask >> v & 1)
-         for mask in range(SIZE)]
-CORNERS = [(FULL, 2 * INDEX[FULL])] + [(m, 2 * INDEX[m]) for m in range(FULL)]
 
 
-def split_patterns():
+class Cube(NamedTuple):
+    size: int
+    strides: list[int]
+    index: list[int]
+    corners: list[tuple[int, int]]
+    triples: list[list[tuple[int, int, int]]]
+
+
+@cache
+def cube(n):
+    """Indices of the degree-two tensor in n variables (little-endian base 3)."""
+    size = 1 << n
+    strides = [3**v for v in range(n)]
+    index = [sum(step for v, step in enumerate(strides) if mask >> v & 1) for mask in range(size)]
+    full = size - 1
+    corners = [(full, 2 * index[full])] + [(m, 2 * index[m]) for m in range(full)]
+    triples = [[(i, i + step, i + 2 * step) for i in range(3**n) if i // step % 3 == 0]
+               for step in strides]
+    return Cube(size, strides, index, corners, triples)
+
+
+def split_patterns(n=N):
     """Group unordered pairs of copies by the sum of their indicator vectors."""
-    pairs = [[] for _ in range(3**N)]
-    for x, y in combinations_with_replacement(range(SIZE), 2):
-        pairs[INDEX[x] + INDEX[y]].append((x, y))
+    layout = cube(n)
+    pairs = [[] for _ in range(3**n)]
+    for x, y in combinations_with_replacement(range(layout.size), 2):
+        pairs[layout.index[x] + layout.index[y]].append((x, y))
     groups = []
     for group in pairs:
         x, y = group[0]
         # For D nonempty every unordered split has two orientations. For D
         # empty the single diagonal pair is its own reverse.
         assert len(group) == 1 << max(0, (x ^ y).bit_count() - 1)
-        groups.append((x | y, group, SIZE // len(group)))
+        groups.append((x | y, group, layout.size // len(group)))
     return groups
 
 
 def root_values(groups, f):
-    """Bernstein coefficients of S on the full cube, with common denominator SIZE."""
-    pivots = alpha.pivots(N, f)
+    """Bernstein coefficients of S on the full cube, with common denominator len(f)."""
+    pivots = alpha.pivots(len(f).bit_length() - 1, f)
     return [scale * sum((pivots[x] & pivots[y] & union).bit_count() for x, y in group)
             for union, group, scale in groups]
 
@@ -65,17 +85,19 @@ def check_root(adj, f, values):
     """Compare all coefficients, the full-support split sums, and a direct interior value."""
     # lg_check enumerates the oriented splits of each ternary pattern. With
     # bound 0 its slack coefficients are those of -S, at the same scale.
-    assert bern_coeffs(f, N, FULL, 0) == [-value for value in values]
-    pv = alpha.pivots(N, f)
-    for both, total in enumerate(split_sums(N, pv)):
-        singles = FULL ^ both
-        assert values[INDEX[FULL] + INDEX[both]] == total * (SIZE >> singles.bit_count())
-    maximum, both = alpha.full_support_max(N, pv)
-    assert max(values[INDEX[FULL] + k] for k in INDEX) == maximum * SIZE
-    assert values[INDEX[FULL] + INDEX[both]] == maximum * SIZE
-    numerators = list(range(1, N + 1))
-    pi = [Fraction(k, N + 1) for k in numerators]
-    assert bern_eval(values, N, pi) / SIZE == alpha.S_exact(adj, f, numerators, N + 1)
+    n, size = len(adj), len(f)
+    full, index = size - 1, cube(n).index
+    assert bern_coeffs(f, n, full, 0) == [-value for value in values]
+    pv = alpha.pivots(n, f)
+    for both, total in enumerate(split_sums(n, pv)):
+        singles = full ^ both
+        assert values[index[full] + index[both]] == total * (size >> singles.bit_count())
+    maximum, both = alpha.full_support_max(n, pv)
+    assert max(values[index[full] + k] for k in index) == maximum * size
+    assert values[index[full] + index[both]] == maximum * size
+    numerators = list(range(1, n + 1))
+    pi = [Fraction(k, n + 1) for k in numerators]
+    assert bern_eval(values, n, pi) / size == alpha.S_exact(adj, f, numerators, n + 1)
     return maximum
 
 
@@ -89,14 +111,10 @@ def subinterval(path, axis):
     return index, den
 
 
-TRIPLES = [[(j, j + step, j + 2 * step) for j in range(3**N) if j // step % 3 == 0]
-           for step in STRIDES]
-
-
-def bisect(values, axis):
+def bisect(values, axis, n=N):
     """de Casteljau at the midpoint; both children have four times the denominator."""
     left, right = [0] * len(values), [0] * len(values)
-    for i, j, k in TRIPLES[axis]:
+    for i, j, k in cube(n).triples[axis]:
         a, b, c = values[i], values[j], values[k]
         mid = a + 2 * b + c
         left[i], left[j], left[k] = 4 * a, 2 * (a + b), mid
@@ -111,7 +129,7 @@ def direct_value(f, pi):
         bit = 1 << v
         gamma = sum(prod(p if x >> u & 1 else 1 - p
                          for u, p in enumerate(pi) if u != v)
-                    for x in range(SIZE) if not x & bit and f[x | bit] & bit)
+                    for x in range(len(f)) if not x & bit and f[x | bit] & bit)
         total += retention * (2 - retention) * gamma**2
     return total
 
@@ -161,10 +179,11 @@ class InsufficientGrid(Exception):
     """A coefficient is still negative on the requested fixed subdivision."""
 
 
-def certify(values, bound, stats, axes=None):
+def certify(values, bound, stats, axes=None, n=N):
     """Return an exact violating corner, or certify every leaf and record its splits."""
-    den = bound.denominator * SIZE
-    slack = [bound.numerator * SIZE - bound.denominator * x for x in values]
+    layout = cube(n)
+    den = bound.denominator * layout.size
+    slack = [bound.numerator * layout.size - bound.denominator * x for x in values]
     stack = [(slack, ())]
     cuts = 0
     while stack:
@@ -172,17 +191,17 @@ def certify(values, bound, stats, axes=None):
         worst = min(coeff)
         if worst >= 0:
             continue
-        for mask, idx in CORNERS:
+        for mask, idx in layout.corners:
             if coeff[idx] < 0:
                 pi = []
-                for v in range(N):
+                for v in range(n):
                     start, divisions = subinterval(path, v)
                     pi.append(Fraction(start + ((mask >> v) & 1), divisions))
                 return pi, bound - Fraction(coeff[idx], den * 4**len(path))
         if len(path) >= 40:
             raise ArithmeticError(f"uncertified box at depth 40: {path}")
         idx = coeff.index(worst)
-        middle = [v for v, step in enumerate(STRIDES) if idx // step % 3 == 1]
+        middle = [v for v, step in enumerate(layout.strides) if idx // step % 3 == 1]
         if axes is not None:
             used = {v for v, _ in path}
             middle = [v for v in middle if v in axes and v not in used]
@@ -191,9 +210,9 @@ def certify(values, bound, stats, axes=None):
                 raise InsufficientGrid(f"path={path} index={idx} "
                                        f"slack={Fraction(worst, den * 4**len(path))}")
         # The dyadic checker in ../exact7/bernstein.py uses this same criterion.
-        axis = max(middle, key=lambda v: coeff[idx - STRIDES[v]] + coeff[idx + STRIDES[v]])
+        axis = max(middle, key=lambda v: coeff[idx - layout.strides[v]] + coeff[idx + layout.strides[v]])
         stats.record_split(path, axis)
-        left, right = bisect(coeff, axis)
+        left, right = bisect(coeff, axis, n)
         stack.extend(((right, path + ((axis, 1),)), (left, path + ((axis, 0),))))
         cuts += 1
     stats.histogram[cuts] += 1
@@ -205,7 +224,7 @@ def check_rule(adj, f, witness, values, bound, stats, crosscheck=False, axes=Non
     if crosscheck:
         check_root(adj, f, values)
     try:
-        bad = certify(values, bound, stats, axes)
+        bad = certify(values, bound, stats, axes, len(adj))
     except InsufficientGrid as err:
         raise InsufficientGrid(f"H_adj={list(adj)} witness={witness} {err}") from err
     if bad is None:
@@ -213,15 +232,15 @@ def check_rule(adj, f, witness, values, bound, stats, crosscheck=False, axes=Non
     pi, value = bad
     assert direct_value(f, pi) == value > bound
     if isinstance(witness, list):  # generic weights
-        assert all(f[x] == alpha.rule_direct(adj, witness, x) for x in range(SIZE))
+        assert all(f[x] == alpha.rule_direct(adj, witness, x) for x in range(len(f)))
     print(f"VIOLATION H_adj={list(adj)} witness={witness} "
           f"pi={[str(x) for x in pi]} S={value} bound={bound}")
     # On the negative control also give a strictly interior witness.
     if bound == Fraction(199, 100):
-        near_one = [Fraction(999, 1000)] * N
+        near_one = [Fraction(999, 1000)] * len(adj)
         interior = direct_value(f, near_one)
-        assert interior == alpha.S_exact(adj, f, [999] * N, 1000) > bound
-        print(f"interior pi=(999/1000)^8 S={interior} > {bound}")
+        assert interior == alpha.S_exact(adj, f, [999] * len(adj), 1000) > bound
+        print(f"interior pi=(999/1000)^{len(adj)} S={interior} > {bound}")
     return False
 
 
@@ -293,7 +312,7 @@ def sample_rules(adj, count, rng, abstract):
     for _ in range(max(1000, 100 * count)):
         if abstract:
             edges = alpha.edges(adj)
-            order = list(range(N))
+            order = list(range(len(adj)))
             rng.shuffle(edges)
             rng.shuffle(order)
             witness = (edges, order)
@@ -301,7 +320,7 @@ def sample_rules(adj, count, rng, abstract):
         else:
             witness = alpha.generic_a(adj, rng)
             f = alpha.rule(adj, witness)
-        key = bytes(f)
+        key = tuple(f)
         if key not in seen:
             seen.add(key)
             yield f, witness

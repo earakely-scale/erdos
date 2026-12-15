@@ -1,0 +1,29 @@
+All 756 rule-table SHA-256 digests reproduced.
+stratum graphs rules_per_family | max_a: split face cuts depth grid_fail | edge_first: split face cuts depth grid_fail
+all 756 37800 | 31544 31544 66411 7 3 | 9962 7373 12861 6 0
+cycles=1..1 135 6750 | 4554 4554 4689 3 0 | 695 492 732 2 0
+cycles=2..3 310 15500 | 12719 12719 21310 5 0 | 3322 2428 3926 4 0
+cycles=4..7 255 12750 | 11622 11622 29831 6 0 | 4500 3359 5912 4 0
+cycles=8..16 56 2800 | 2649 2649 10581 7 3 | 1445 1094 2291 6 0
+edges=5..8 34 1700 | 1185 1185 1276 2 0 | 187 132 200 2 0
+edges=9..10 189 9450 | 7166 7166 9853 4 0 | 1567 1170 1777 3 0
+edges=11..12 336 16800 | 14230 14230 28432 6 0 | 4350 3192 5397 4 0
+edges=13..14 168 8400 | 7621 7621 21832 7 0 | 3186 2371 4423 5 0
+edges=15..17 29 1450 | 1342 1342 5018 7 3 | 672 508 1064 6 0
+degree_0=0..0 104 5200 | 4145 4145 6947 5 0 | 1084 832 1317 3 0
+degree_0=1..1 384 19200 | 15618 15618 27209 5 0 | 4402 3260 5288 4 0
+degree_0=2..2 257 12850 | 11253 11253 29751 6 0 | 4175 3051 5745 6 0
+degree_0=3..3 11 550 | 528 528 2504 7 3 | 301 230 511 5 0
+common_vertex=yes 722 36100 | 29898 29898 60443 7 1 | 9196 6798 11713 6 0
+common_vertex=no 34 1700 | 1646 1646 5968 7 2 | 766 575 1148 5 0
+max_a graphs_with_both_split_and_unsplit_rules=740
+edge_first graphs_with_both_split_and_unsplit_rules=756
+omitted=0 graph=1890 max_a_rule=14 path=((4, 0), (6, 1), (7, 0), (8, 0), (3, 0)) index=9604 slack=-1/512 repaired=axis_0_at_1/2
+omitted=1 graph=1890 max_a_rule=14 path=((0, 0), (4, 0), (6, 1), (7, 0), (8, 0), (3, 0)) index=9606 slack=-1/512 repaired=axis_1_at_1/2
+omitted=2 graph=1887 max_a_rule=24 path=((0, 0), (1, 0), (5, 0), (4, 1), (8, 0), (7, 0)) index=9136 slack=-1/512 repaired=axis_2_at_1/2
+omitted=3 graph=1516 max_a_rule=49 path=((2, 0), (5, 0), (8, 0), (6, 0), (7, 1), (0, 0)) index=9910 slack=-1/512 repaired=axis_3_at_1/2
+omitted=4 graph=1887 max_a_rule=37 path=((0, 0), (6, 0), (8, 0), (2, 1), (3, 0)) index=7894 slack=-1/512 repaired=axis_4_at_1/2
+omitted=5 graph=1866 max_a_rule=49 path=((2, 1), (7, 0), (8, 0), (4, 0), (0, 0)) index=9136 slack=-1/512 repaired=axis_5_at_1/2
+omitted=6 graph=1890 max_a_rule=15 path=((4, 0), (0, 0), (1, 1), (5, 0), (3, 0), (8, 0), (2, 1)) index=7582 slack=-1/1024 repaired=axis_6_at_1/2
+omitted=7 graph=1887 max_a_rule=25 path=((2, 0), (0, 1), (1, 0), (4, 0), (5, 0), (8, 0), (3, 0)) index=10318 slack=-1/512 repaired=axis_7_at_1/2
+omitted=8 graph=1740 max_a_rule=9 path=((2, 0), (0, 0), (1, 1), (3, 0), (5, 0), (7, 1)) index=11218 slack=-1/1024 repaired=axis_8_at_1/2

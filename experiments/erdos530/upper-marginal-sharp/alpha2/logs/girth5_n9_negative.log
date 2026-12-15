@@ -1,0 +1,6 @@
+n=9 triangle_free=1897 nonbipartite=778 odd_girth={5: 756, 7: 21, 9: 1} selected=756
+mode=sample graphs=1 seed=530 rules_per_family=1 bound=199/100 midpoint_axes=[1, 2, 3, 4, 5, 6, 7, 8] boxes=256 jobs=1
+VIOLATION H_adj=[0, 0, 0, 0, 384, 320, 160, 80, 48] witness=[793870, 236091, 679356, 565114, 602726, 176588, 449718, 508441, 110464] pi=['1', '1', '1', '1', '1', '1', '1', '1', '1'] S=2 bound=199/100
+interior pi=(999/1000)^9 S=1999996002005974056956001005995025956031991999998003997/1000000000000000000000000000000000000000000000000000000 > 199/100
+violation graph=12 family=max_a rule=0
+VIOLATION VERIFIED

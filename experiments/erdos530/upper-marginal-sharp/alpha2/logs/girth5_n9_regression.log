@@ -1,0 +1,12 @@
+n=8 triangle_free=410 nonbipartite=107 odd_girth={5: 104, 7: 3} selected=104
+mode=n8 graphs=6 seed=530 rules_per_family=100 bound=2 midpoint_axes=[1, 2, 3, 4, 5, 6, 7] boxes=128 jobs=1
+{"graph":85,"H":"G??XrG","edges":8,"cycles":2,"common_vertices":4,"omission_controls":[5],"max_a":{"rules":100,"split":84,"cuts":137,"depth":2,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":100,"split":22,"cuts":24,"depth":2,"max_root":"17/8","grid_fail":0},"sha256":"7c1ab57d473251786143da92a1daaeaa1a3d4f332aa1c01514692e51cad2a293","cpu_s":2.241}
+{"graph":97,"H":"G?KqZ_","edges":10,"cycles":4,"common_vertices":3,"omission_controls":[2,3],"max_a":{"rules":100,"split":86,"cuts":176,"depth":3,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":100,"split":27,"cuts":35,"depth":2,"max_root":"17/8","grid_fail":0},"sha256":"ccaa5061e378619b3b9ad2150b05b49058da237f993c345d1bd7bbb3474fcb40","cpu_s":2.3002}
+{"graph":103,"H":"G??Jjo","edges":9,"cycles":3,"common_vertices":4,"omission_controls":[7],"max_a":{"rules":100,"split":76,"cuts":135,"depth":4,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":100,"split":23,"cuts":26,"depth":2,"max_root":"17/8","grid_fail":0},"sha256":"51e8215b55ccc6c1185401c64c94e7be95fcb61f4001185a41d12202be54a437","cpu_s":2.2282}
+{"graph":131,"H":"G?AJjo","edges":10,"cycles":3,"common_vertices":4,"omission_controls":[6],"max_a":{"rules":100,"split":84,"cuts":165,"depth":4,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":100,"split":21,"cuts":28,"depth":2,"max_root":"17/8","grid_fail":0},"sha256":"65b8dd5b20707267b5ac81b58c072ea9fb25fe8e274ed1c6fa3712d83a8dd2df","cpu_s":2.2545}
+{"graph":201,"H":"G?Cq\\O","edges":9,"cycles":2,"common_vertices":4,"omission_controls":[4],"max_a":{"rules":100,"split":74,"cuts":101,"depth":2,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":100,"split":15,"cuts":17,"depth":2,"max_root":"17/8","grid_fail":0},"sha256":"351dc99c3845925a9e6bdacbcb1636fae24756f8ad05ab0785261bb0eadf4e6e","cpu_s":2.1796}
+{"graph":407,"H":"G?NNf_","edges":13,"cycles":8,"common_vertices":2,"omission_controls":[1],"max_a":{"rules":100,"split":95,"cuts":318,"depth":5,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":100,"split":42,"cuts":61,"depth":3,"max_root":"17/8","grid_fail":0},"sha256":"d11f880b3d3b3bbcaecd0e898f4621f6511cb70b999dcfcdba2210a99ab29ef5","cpu_s":2.5014}
+max_a {'rules': 600, 'split': 499, 'cuts': 1032, 'grid_fail': 0} max_depth=5
+edge_first {'rules': 600, 'split': 150, 'cuts': 191, 'grid_fail': 0} max_depth=3
+graphs_verified=6 graph_cpu_s=13.705 wall_s=26.790
+ALL VERIFIED

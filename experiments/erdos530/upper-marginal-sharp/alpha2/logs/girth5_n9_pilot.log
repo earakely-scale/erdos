@@ -1,0 +1,11 @@
+n=9 triangle_free=1897 nonbipartite=778 odd_girth={5: 756, 7: 21, 9: 1} selected=756
+mode=pilot graphs=5 seed=530 rules_per_family=20 bound=2 midpoint_axes=[1, 2, 3, 4, 5, 6, 7, 8] boxes=256 jobs=1
+{"graph":12,"H":"H???GSK","edges":5,"cycles":1,"common_vertices":5,"max_a":{"rules":20,"split":17,"cuts":17,"depth":1,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":20,"split":1,"cuts":1,"depth":1,"max_root":"17/8","grid_fail":0},"sha256":"05b74a80002258ea42e3ecf719f9822b39ee9693efdb49950e31e579d79a777e","cpu_s":1.2453}
+{"graph":1192,"H":"H??GhFX","edges":10,"cycles":2,"common_vertices":4,"max_a":{"rules":20,"split":17,"cuts":21,"depth":2,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":20,"split":3,"cuts":3,"depth":1,"max_root":"17/8","grid_fail":0},"sha256":"8a73adb2a52d3ce3d1a859b6c3ede2b02108358ef8fa83c1cc956e867e6788bc","cpu_s":1.1481}
+{"graph":623,"H":"H??ySOr","edges":11,"cycles":4,"common_vertices":3,"max_a":{"rules":20,"split":15,"cuts":30,"depth":3,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":20,"split":7,"cuts":7,"depth":1,"max_root":"17/8","grid_fail":0},"sha256":"62a6af8b54cf2fc57198476f294b823fbba79411835e322a59bd662c162ac574","cpu_s":1.1963}
+{"graph":1732,"H":"H@OZKr_","edges":13,"cycles":2,"common_vertices":3,"max_a":{"rules":20,"split":18,"cuts":43,"depth":4,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":20,"split":5,"cuts":6,"depth":2,"max_root":"17/8","grid_fail":0},"sha256":"676c2e87d0f83f327feeec2fd24849923dad2b290e7acd91631dbe74d006fb7a","cpu_s":1.3075}
+{"graph":1874,"H":"H_@ztqw","edges":17,"cycles":12,"common_vertices":2,"max_a":{"rules":20,"split":18,"cuts":71,"depth":7,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":20,"split":12,"cuts":21,"depth":4,"max_root":"17/8","grid_fail":0},"sha256":"7c05e06b9098d0288b6956552b479f8914f5148314b91012e3ac48818d617b9b","cpu_s":1.3014}
+max_a {'rules': 100, 'split': 85, 'cuts': 182, 'grid_fail': 0} max_depth=7
+edge_first {'rules': 100, 'split': 28, 'cuts': 38, 'grid_fail': 0} max_depth=4
+graphs_verified=5 graph_cpu_s=6.199 wall_s=28.453
+ALL VERIFIED
