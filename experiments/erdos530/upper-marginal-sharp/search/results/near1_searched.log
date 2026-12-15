@@ -1,0 +1,14 @@
+C5 a=[100, 11, 102, 30, 40]: f(V)=[0, 2], D coefficients (w = 1/2, normalized) eps^0..4 = ['0', '0', '2', '-5', '-2']
+C5 39917 normalization (w = 1, rhs 2): eps^2 coefficient = 4, D/eps^2 at eps = 1/1000: 3.989996042
+C5 all rules, K = 3: {"facets": 1, "I": 5, "nodes": 50, "settled": {"2": 5}, "maxorder": 2}, violations 0, undecided 0
+searched n = 7: 113 graphs (results/results_n7.jsonl, records without 'skip')
+searched_n7: 113 graphs, wall 11.0 s, cpu 20.7 s (max 2.26 s per graph), 164 nonclique facets; graphs by max leading order {'1': 22, '2': 27, '3': 64} (0 = no nonclique facet tight at any maximum independent set: 0); (I, facet) pairs by max leading order over rules {'1': 195, '2': 189, '3': 138}; final K {'3': 113}; graphs with undecided cells 0; VIOLATIONS 0
+searched n = 8: 3207 graphs (results/results_n8.jsonl, records without 'skip')
+  searched_n8: 500/3207 done, 106 s
+  searched_n8: 1000/3207 done, 275 s
+  searched_n8: 1500/3207 done, 537 s
+  searched_n8: 2000/3207 done, 792 s
+  searched_n8: 2500/3207 done, 1185 s
+  searched_n8: 3000/3207 done, 1481 s
+searched_n8: 3207 graphs, wall 1622.3 s, cpu 1716.0 s (max 22.60 s per graph), 5618 nonclique facets; graphs by max leading order {'0': 2, '1': 897, '2': 1128, '3': 1058, '4': 122} (0 = no nonclique facet tight at any maximum independent set: 2); (I, facet) pairs by max leading order over rules {'1': 9814, '2': 5207, '3': 2678, '4': 310}; final K {'3': 3085, '4': 122}; graphs with undecided cells 0; VIOLATIONS 0
+rc 0

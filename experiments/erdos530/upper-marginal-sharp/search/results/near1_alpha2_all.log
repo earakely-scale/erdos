@@ -1,0 +1,91 @@
+triangle-free graphs on 1 vertices: 1 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 2 vertices: 2 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 3 vertices: 3 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 4 vertices: 7 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 5 vertices: 14 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 6 vertices: 38 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 7 vertices: 107 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 8 vertices: 410 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 9 vertices: 1897 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 10 vertices: 12172 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+n = 8: 410 triangle-free graphs, 303 bipartite, 107 non-bipartite (OEIS A006785, A033995); complements = the imperfect alpha = 2 graphs
+alpha2_n8_all: 107 graphs, wall 6.3 s, cpu 9.6 s (max 0.27 s per graph), 151 nonclique facets; graphs by max leading order {'2': 30, '3': 77} (0 = no nonclique facet tight at any maximum independent set: 0); (I, facet) pairs by max leading order over rules {'1': 126, '2': 860, '3': 334}; final K {'3': 107}; graphs with undecided cells 0; VIOLATIONS 0
+n = 9: 1897 triangle-free graphs, 1119 bipartite, 778 non-bipartite (OEIS A006785, A033995); complements = the imperfect alpha = 2 graphs
+  alpha2_n9_all: 500/778 done, 78 s
+alpha2_n9_all: 778 graphs, wall 166.8 s, cpu 219.3 s (max 4.05 s per graph), 1400 nonclique facets; graphs by max leading order {'2': 86, '3': 589, '4': 103} (0 = no nonclique facet tight at any maximum independent set: 0); (I, facet) pairs by max leading order over rules {'1': 1293, '2': 7819, '3': 4739, '4': 226}; final K {'3': 675, '4': 103}; graphs with undecided cells 0; VIOLATIONS 0
+n = 10: 12172 triangle-free graphs, 5479 bipartite, 6693 non-bipartite (OEIS A006785, A033995); complements = the imperfect alpha = 2 graphs
+  alpha2_n10_all: 500/6693 done, 237 s
+rc 124
+triangle-free graphs on 1 vertices: 1 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 2 vertices: 2 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 3 vertices: 3 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 4 vertices: 7 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 5 vertices: 14 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 6 vertices: 38 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 7 vertices: 107 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 8 vertices: 410 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 9 vertices: 1897 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 10 vertices: 12172 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+n = 10: 12172 triangle-free graphs, 5479 bipartite, 6693 non-bipartite (OEIS A006785, A033995); complements = the imperfect alpha = 2 graphs
+  alpha2_n10_all: resuming, 888 records already in results/near1_alpha2_n10_all.jsonl
+  alpha2_n10_all: 500/6693 done, 0 s
+  alpha2_n10_all: 1000/6693 done, 354 s
+  alpha2_n10_all: 1500/6693 done, 579 s
+  alpha2_n10_all: 2000/6693 done, 1478 s
+  alpha2_n10_all: 2500/6693 done, 1515 s
+  alpha2_n10_all: 3000/6693 done, 1785 s
+  alpha2_n10_all: 3500/6693 done, 2479 s
+rc 124
+=== resume Tue Dec 15 05:05:04 UTC 2026
+triangle-free graphs on 1 vertices: 1 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 2 vertices: 2 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 3 vertices: 3 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 4 vertices: 7 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 5 vertices: 14 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 6 vertices: 38 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 7 vertices: 107 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 8 vertices: 410 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 9 vertices: 1897 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 10 vertices: 12172 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+n = 10: 12172 triangle-free graphs, 5479 bipartite, 6693 non-bipartite (OEIS A006785, A033995); complements = the imperfect alpha = 2 graphs
+  alpha2_n10_all: resuming, 3800 records already in results/near1_alpha2_n10_all.jsonl
+  alpha2_n10_all: 500/6693 done, 0 s
+  alpha2_n10_all: 1000/6693 done, 0 s
+  alpha2_n10_all: 1500/6693 done, 0 s
+  alpha2_n10_all: 2000/6693 done, 0 s
+  alpha2_n10_all: 2500/6693 done, 0 s
+  alpha2_n10_all: 3000/6693 done, 0 s
+  alpha2_n10_all: 3500/6693 done, 0 s
+  alpha2_n10_all: 4000/6693 done, 823 s
+  alpha2_n10_all: 4500/6693 done, 1444 s
+  alpha2_n10_all: 5000/6693 done, 1810 s
+  alpha2_n10_all: 5500/6693 done, 2426 s
+rc 124
+=== resume 05:53 ===
+triangle-free graphs on 1 vertices: 1 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 2 vertices: 2 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 3 vertices: 3 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 4 vertices: 7 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 5 vertices: 14 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 6 vertices: 38 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 7 vertices: 107 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 8 vertices: 410 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 9 vertices: 1897 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+triangle-free graphs on 10 vertices: 12172 (cache /home/oas-founder/ws/drafts/t-7bc29bae07/cache/trianglefree_upto10.json)
+n = 10: 12172 triangle-free graphs, 5479 bipartite, 6693 non-bipartite (OEIS A006785, A033995); complements = the imperfect alpha = 2 graphs
+  alpha2_n10_all: resuming, 5764 records already in results/near1_alpha2_n10_all.jsonl
+  alpha2_n10_all: 500/6693 done, 0 s
+  alpha2_n10_all: 1000/6693 done, 0 s
+  alpha2_n10_all: 1500/6693 done, 0 s
+  alpha2_n10_all: 2000/6693 done, 0 s
+  alpha2_n10_all: 2500/6693 done, 0 s
+  alpha2_n10_all: 3000/6693 done, 0 s
+  alpha2_n10_all: 3500/6693 done, 0 s
+  alpha2_n10_all: 4000/6693 done, 0 s
+  alpha2_n10_all: 4500/6693 done, 0 s
+  alpha2_n10_all: 5000/6693 done, 0 s
+  alpha2_n10_all: 5500/6693 done, 0 s
+  alpha2_n10_all: 6000/6693 done, 825 s
+  alpha2_n10_all: 6500/6693 done, 1567 s
+alpha2_n10_all: 6693 graphs, wall 2192.9 s, cpu 15374.4 s (max 141.54 s per graph), 16408 nonclique facets; graphs by max leading order {'2': 218, '3': 4058, '4': 2417} (0 = no nonclique facet tight at any maximum independent set: 0); (I, facet) pairs by max leading order over rules {'1': 14499, '2': 88041, '3': 74782, '4': 8059}; final K {'3': 4276, '4': 2417}; graphs with undecided cells 0; VIOLATIONS 0
+rc=0

@@ -1,0 +1,5 @@
+{"adj": [24, 52, 42, 37, 35, 30], "n": 6, "K": 3, "facets": 1, "clique_facets": 5, "I": 6, "nodes": 64, "settled": {"2": 5, "1": 1}, "maxorder": 2, "undecided": [], "violations": [], "cpu": 0.201}
+{"adj": [34, 17, 56, 52, 14, 13], "n": 6, "K": 3, "facets": 1, "clique_facets": 5, "I": 7, "nodes": 96, "settled": {"2": 7}, "maxorder": 2, "undecided": [], "violations": [], "cpu": 0.092}
+{"adj": [48, 40, 56, 22, 13, 7], "n": 6, "K": 3, "facets": 1, "clique_facets": 6, "I": 1, "nodes": 50, "settled": {"3": 1}, "maxorder": 3, "undecided": [], "violations": [], "cpu": 0.03}
+{"adj": [48, 48, 40, 20, 11, 7], "n": 6, "K": 3, "facets": 2, "clique_facets": 7, "I": 2, "nodes": 134, "settled": {"3": 4}, "maxorder": 3, "undecided": [], "violations": [], "cpu": 0.116}
+{"adj": [56, 52, 42, 37, 35, 31], "n": 6, "K": 3, "facets": 1, "clique_facets": 5, "I": 5, "nodes": 50, "settled": {"2": 5}, "maxorder": 2, "undecided": [], "violations": [], "cpu": 0.021}

@@ -1,0 +1,9 @@
+C5 a=[100, 11, 102, 30, 40]: f(V)=[0, 2], D coefficients (w = 1/2, normalized) eps^0..4 = ['0', '0', '2', '-5', '-2']
+C5 39917 normalization (w = 1, rhs 2): eps^2 coefficient = 4, D/eps^2 at eps = 1/1000: 3.989996042
+C5 all rules, K = 3: {"facets": 1, "I": 5, "nodes": 50, "settled": {"2": 5}, "maxorder": 2}, violations 0, undecided 0
+complete_rule regression C5 a=[100, 11, 102, 30, 40]: f(V)=[0, 2], series through eps^2 ['0', '0', '2'] kept
+complete_rule regression C5 a=[40, 100, 11, 102, 30]: f(V)=[1, 3] (not the first maximum set), series through eps^2 ['0', '0', '2'] kept
+complete_rule regression C5 a=[30, 40, 100, 11, 102]: f(V)=[2, 4] (not the first maximum set), series through eps^2 ['0', '0', '2'] kept
+complete_rule regression C5 a=[102, 30, 40, 100, 11]: f(V)=[0, 3] (not the first maximum set), series through eps^2 ['0', '0', '2'] kept
+complete_rule regression C5 a=[11, 102, 30, 40, 100]: f(V)=[1, 4] (not the first maximum set), series through eps^2 ['0', '0', '2'] kept
+rc 0

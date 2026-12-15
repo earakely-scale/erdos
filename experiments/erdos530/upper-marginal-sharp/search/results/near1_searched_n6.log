@@ -1,0 +1,5 @@
+searched n = 5: 0 graphs (results/results_n5.jsonl, records without 'skip')
+searched_n5: 0 graphs, wall 0.1 s, cpu 0.0 s (max 0.00 s per graph), 0 nonclique facets; graphs by max leading order {} (0 = no nonclique facet tight at any maximum independent set: 0); (I, facet) pairs by max leading order over rules {}; final K {}; graphs with undecided cells 0; VIOLATIONS 0
+searched n = 6: 5 graphs (results/results_n6.jsonl, records without 'skip')
+searched_n6: 5 graphs, wall 0.9 s, cpu 0.5 s (max 0.20 s per graph), 6 nonclique facets; graphs by max leading order {'2': 3, '3': 2} (0 = no nonclique facet tight at any maximum independent set: 0); (I, facet) pairs by max leading order over rules {'1': 1, '2': 17, '3': 5}; final K {'3': 5}; graphs with undecided cells 0; VIOLATIONS 0
+rc 0

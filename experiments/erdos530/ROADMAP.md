@@ -48,6 +48,7 @@ Whether the clique value passes from $G_1,G_2$ to $G_1\vee G_2$ in general is op
 
 On $K_{3,3}$ at $0<q\le1/6$, every maximum rule has a larger sum of squared marginals than any fixed greedy order, even after averaging the squared greedy marginals over orders.
 Attaching private cliques shows that proving the weighted inequality for every maximum rule on every well-covered graph would prove it for every independent-set rule on every graph.
+Near common retention $q=1$, every maximum rule satisfies the inequality on every STAB facet, for all $q$ in some interval $(1-\varepsilon_0(G),1)$, on every graph that attack C searched with at most eight vertices and on every imperfect graph with $\alpha=2$ and at most ten vertices (5 + 113 + 3 207 = 3 325 searched graphs and 107 + 778 + 6 693 α = 2 graphs; no undecided cell) [exact computation, ε-expansion to order 4]. Heterogeneous $\pi$ near 1 and a uniform $\varepsilon_0$ are open. [Near q = 1](upper-marginal-sharp/search/NOTES.md#near-q--1-t-7bc29bae07-exact-computation)
 For #530, a loss of $o(\sqrt{qM})$ in expected size for the best fixed order, uniformly on the relevant terminal graphs, suffices for the $1/\sqrt2$ coefficient when $M\to\infty$ before $q\downarrow0$.
 On each full-fibre Singer family the loss is $o(\sqrt M)$ at fixed $q$. [Reduction, exact obstruction and terminal examples](upper-marginal-sharp/reduce/NOTES.md)
 

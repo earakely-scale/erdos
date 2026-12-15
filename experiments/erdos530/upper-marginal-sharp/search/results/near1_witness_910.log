@@ -1,0 +1,4 @@
+n7 [80, 40, 104, 70, 97, 22, 29] q = 9/10: cmax_search worst float 0.9999845787907800, exact clique value 49999228939539/50000000000000 = 0.9999845787907800 (1 - value = 1.5421209220e-05) on facet ['1', '0', '0', '0', '1', '0', '1'], the 3-clique [0, 4, 6] (clique facet, proved for every rule)
+n8 [48, 48, 200, 196, 131, 67, 172, 92] q = 9/10: cmax_search worst float 0.9999998457879076, exact clique value 4999999228939539/5000000000000000 = 0.9999998457879078 (1 - value = 1.5421209220e-07) on facet ['0', '0', '1', '1', '0', '0', '1', '1'], the 4-clique [2, 3, 6, 7] (clique facet, proved for every rule)
+n7 [80, 40, 104, 70, 97, 22, 29] has clique number 3 (no 4-clique), so its q = 9/10 worst value is on a triangle
+rc 0

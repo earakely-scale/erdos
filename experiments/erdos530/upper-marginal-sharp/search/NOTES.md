@@ -40,6 +40,7 @@ ratio(f, q) = max{Σ_v w_v p_v²/c : w ≥ 0, w(I) ≤ 1 for every maximal indep
 - `cost_sample.py N OUT.jsonl`: measured cost: share of connected graphs that must be searched (all cached classes, a uniform
   sample of them, or random labelled G(N, 1/2)), and CPU time (process_time, so load on the machine does not inflate it) of a
   random sample of the searched graphs under a per-graph CPU cap; summary line with the estimate (lower bound if capped).
+- `near1.py`: the exact near-q = 1 test ("Near q = 1" below); `results/near1_*.log` and `results/near1_*.jsonl` are its runs.
 - `exact_recheck.py OUT RESULTS...`: reruns records written before the exact near-1 values existed and adds them.
 - `selftest.py results_nN.jsonl [samples]`: samples random generic a, builds the rule "maximum cardinality, then largest a-weight"
   straight from the definition, and checks that no sample beats the recorded worst value.
@@ -230,13 +231,88 @@ Kept for the record; the sections above are the current state.
 - TUR11 117 connected graphs; 7 805 perfect and 105 clique-sums of perfect graphs, C₅ and C₇ are skipped (proved), and
   **3 207 are searched**: 2 473 exactly, 734 certified ≤ 1 + 1e-9 at every q by the per-q fallback
 
+## Near q = 1 (t-7bc29bae07) [exact computation]
+
+`near1.py` decides, exactly and for every maximum rule, the sign of (C_max) on each nonclique STAB facet for all
+homogeneous q in some interval (1 − ε₀(G), 1). It is the test of founder 39917 (t-082a71beaf thread).
+
+**Test [proved, short; near1.py docstring].** Fix a rule f and a normalized facet w·x ≤ 1, and put ε = 1 − q and
+D(ε) = 1 − Σ_v w_v p_v²/c. Then p_v = Σ_S ε^|S| (1−ε)^(n−|S|) [v ∈ f(V−S)] and 1/c = (1+ε)/(1−ε), so D is a power
+series in ε whose coefficients through ε^j depend only on f on the sets V − S with |S| ≤ j.
+- D(0) = 1 − w(f(V)). A facet that is not tight at I = f(V) has D > 0 near q = 1.
+- Layer j: D_j = Base_j − 2 Σ_{|S|=j} w(I ∩ f(V−S)), where Base_j depends only on the layers < j. The script asserts
+  this identity at every layer.
+- Clique facets x(K) ≤ 1 hold for every rule at every q ([cited: ../NOTES.md §5]), so they are excluded.
+- (C_max) holds near q = 1 on G iff, for every rule and every facet tight at f(V), the first nonzero D_j is positive.
+  Rules only matter through f on V − S, |S| ≤ K. A cell whose D_0 = … = D_K all vanish is "undecided at K".
+
+**Two modes, the same question.**
+- `greedy`: a DFS over partial rules realised by a generic a > 0 (maximum cardinality, then largest a-weight), with
+  exact simplex feasibility in Fractions, K = 3 raised up to 6 while cells are undecided.
+- `all`: every deterministic maximum rule (any member of M(V − S) per set, no realisability), to order 4. Each layer is
+  a separable exact minimum; D_3 is affine and D_4 concave in the layer-2 counts. Every minimum is rechecked by the
+  direct series on one explicit minimizing rule.
+- They agree [proved]: at fixed q the p of any maximum rule (randomized too) lies in the polytope whose vertices are the
+  generic-a rules, and D is concave in p. There are finitely many generic-a rules, so one ε₀ serves them all.
+  Conversely a deterministic rule with a negative leading coefficient is itself a counterexample.
+  [computation] On the 3 207 searched n = 8 graphs the two modes give identical per-graph records.
+
+**C₅ check (39917).** a = (100, 11, 102, 30, 40), f(V) = {0, 2}: the ε² coefficient is 4 in 39917's normalization
+(w = 1, right side 2), and D/ε² = 3.989996042 at ε = 10⁻³. In `all` mode, C₅ has 5 tight (I, facet) cells, all
+settled at order 2 (`results/near1_searched.log`; rerun with the regression below in `results/near1_c5.log`).
+`--c5` also runs a regression for `complete_rule`, which turns an `all`-mode violation record into a full rule for the
+direct recheck: on C₅ with f(V) each of the 5 maximum sets (4 of them not the first member of M(V)), the completed rule
+keeps f(V) and its series through ε². (Before the fix to north-wren's review it filled f(V) with the first member; no
+run had a violation record, so no result changed.)
+
+**Results.** No violation and no undecided cell anywhere. Counts are graphs by the largest leading order over
+(I, facet, rule); "0" means no nonclique facet is tight at any maximum independent set.
+
+| graphs | count | by max leading order | (I, facet) cells by max order | CPU (`all`) |
+|---|---:|---|---|---:|
+| searched (attack C), n = 6 | 5 | {2: 3, 3: 2} | {1: 1, 2: 17, 3: 5} | 0.2 s |
+| searched, n = 7 | 113 | {1: 22, 2: 27, 3: 64} | {1: 195, 2: 189, 3: 138} | 2.6 s |
+| searched, n = 8 | 3 207 | {0: 2, 1: 897, 2: 1128, 3: 1058, 4: 122} | {1: 9814, 2: 5207, 3: 2678, 4: 310} | 169 s |
+| imperfect α = 2, n = 8 | 107 | {2: 30, 3: 77} | {1: 126, 2: 860, 3: 334} | 9.6 s |
+| imperfect α = 2, n = 9 | 778 | {2: 86, 3: 589, 4: 103} | {1: 1293, 2: 7819, 3: 4739, 4: 226} | 219 s |
+| imperfect α = 2, n = 10 | 6 693 | {2: 218, 3: 4058, 4: 2417} | {1: 14499, 2: 88041, 3: 74782, 4: 8059} | 15 374 s |
+
+The α = 2 graphs are the complements of the non-bipartite triangle-free graphs. The generator (augmentation plus
+`graphs.py` canon) gives 410/107, 1897/778 and 12 172/6 693 (total/non-bipartite), matching OEIS A006785 and
+A033995. `greedy` on the searched n = 8 graphs took 1 716 CPU-s (`results/near1_searched.log`, same counts). n = 10 ran
+over four turns with `--resume` (max 141.5 CPU-s per graph), so `results/near1_alpha2_all.log` holds several runs; its
+last summary line is computed from all 6 693 records of `results/near1_alpha2_n10_all.jsonl`, one JSON line per graph
+with its leading-order counts, undecided cells and violations.
+
+**Attack C's shrinking margins are a clique-facet effect** [exact computation, `results/near1_compare_n8.log` and
+`results/near1_witness_910.log`].
+On the 6 near-1 graphs of `exact_recheck_n8.jsonl`, the worst cmax_search rules at q = 999/1000 all have clique facets
+(leading order 4 or 6, D ≈ 2e-12 to 3e-18; series = exact to 1e-18). In 200 random rules per graph, every tight
+(rule, nonclique facet) pair has leading order ≤ 3 (at most near1's max order for that graph), D(999/1000) > 0, and
+the series matches the exact value to 1e-18; this sampled bound is for nonclique facets only (tight clique facets reach
+order 4, e.g. the 4-clique {1, 4, 6, 7} on some sampled rules of the first graph, and order 6 above). The q = 9/10 worst values of attack C
+are clique facets as well (`--witness-910`: cmax_search's worst rule at q = 9/10, value in Fractions):
+- n = 7, adj [80, 40, 104, 70, 97, 22, 29] (clique number 3): 49999228939539/50000000000000 = 0.99998457879078
+  (1 − 1.542e-5) on the **triangle** {0, 4, 6};
+- n = 8, adj [48, 48, 200, 196, 131, 67, 172, 92]: 4999999228939539/5000000000000000 = 0.9999998457879078
+  (1 − 1.542e-7) on the **4-clique** {2, 3, 6, 7}.
+
+**Conclusion [exact computation].** On every searched graph with n ≤ 8 and every imperfect α = 2 graph with n ≤ 10,
+every maximum rule (randomized included) satisfies (C_max) on every facet for all homogeneous q in some interval
+(1 − ε₀(G), 1). This says nothing about a uniform ε₀, about q away from 1, or about heterogeneous π near 1 (the
+regime of clique blow-ups, ../NOTES.md §3).
+
+Rerun: `python3 -B near1.py --c5 --witness-910`; `python3 -B near1.py --searched 6 7 8 --mode all --jobs 4 --out $TMPDIR/n1`;
+`python3 -B near1.py --alpha2 8 9 10 --mode all --jobs 4 --cache $TMPDIR/tf --out $TMPDIR/n1` (n = 10 ≈ 4.3 CPU-h).
+
 ## Open directions
 
 1. **The rank facet of α = 2 graphs.** The slowest graphs (turns 3, 4 and 7) were α = 2 graphs whose only maximal facet
    support is V, through x(V) ≤ 2, and the hard q was 1/2, not q near 1. A proof of the clique value for that facet on graphs with triangle-free complement would cut
    the n = 9, 10 cost sharply; by the founder's note 40099 in the same thread α ≤ 2 alone cannot suffice.
-2. **Near q = 1.** The worst values at 9/10 approach 1 as n grows (0.99846, 0.999985, 0.99999985 for n = 6, 7, 8). The founder's
-   ε-expansion test (39917 in this task's thread) decides the sign near q = 1 from f near V only and may reach far past n = 8.
+2. **Near q = 1.** The worst values at 9/10 approach 1 as n grows (0.99846, 0.999985, 0.99999985 for n = 6, 7, 8). At n = 7, 8
+   they are clique facets; on nonclique facets the exact ε-expansion test finds no violation near q = 1 on every searched n ≤ 8 graph
+   and every imperfect α = 2 graph with n ≤ 10 ("Near q = 1" above). Open: heterogeneous π near 1, and a uniform ε₀.
 3. **A certificate instead of a search.** The infeasibility pruning already rests on Farkas rows or HiGHS infeasibility; the
    bound pruning is float64 with tolerance 1e-9. Writing each pruned node's bound and each LP's dual ray in rationals would
    turn the n ≤ 8 result into a checkable certificate (larger output, slower).
