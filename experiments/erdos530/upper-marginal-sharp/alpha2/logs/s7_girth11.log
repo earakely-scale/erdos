@@ -1,0 +1,34 @@
+P3+E+E        n=7 r=4 orders=24 colourings=4 min=32 separated=8
+E+E+E+E       n=8 r=4 orders=24 colourings=8 min=124 separated=16
+P5+E          n=7 r=5 orders=120 colourings=2 min=14 separated=4
+P4+P3         n=7 r=5 orders=120 colourings=2 min=16 separated=4
+P4+E+E        n=8 r=5 orders=120 colourings=4 min=52 separated=8
+S4+E+E        n=8 r=5 orders=120 colourings=4 min=80 separated=8
+C4+E+E        n=8 r=5 orders=720 colourings=4 min=52 separated=8
+P3+P3+E       n=8 r=5 orders=120 colourings=4 min=86 separated=8
+P3+E+E+E      n=9 r=5 orders=120 colourings=8 min=248 separated=16
+E+E+E+E+E     n=10 r=5 orders=120 colourings=16 min=820 separated=32
+seed=5301109, random intersections per order=200
+C5 control: edges=[(0, 1), (1, 2), (2, 3), (4, 0), (3, 4)], vertices=[0, 1, 2, 3, 4], I=[], sum=68, splits=32, average=17/8
+C11 prefix: unmatched events 7/128 + 7/256 = 21/256, allowance 4/32
+C11 prescribed: 2048 splits, separated=64, outside=48, zeros on separation=16, new allowance=1/16, opposite-edge event=1/16, average=115/128
+C11 prescribed, all intersections: 2048 patterns, 177147 splits, peak=2
+C11 prescribed, all supports: 177147 patterns, 4194304 splits, peak=2
+C9 with a leaf, prescribed two stars: 1024 patterns, 59049 splits, peak=2
+C9 with a leaf, prescribed first remote edge: 1024 patterns, 59049 splits, peak=2
+C9, prescribed three disjoint edges: 512 patterns, 19683 splits, peak=2
+C9, prescribed fourth edge: 512 patterns, 19683 splits, peak=2
+C9, prescribed P3 and two edges: 512 patterns, 19683 splits, peak=2
+C9, prescribed P5 and one edge: 512 patterns, 19683 splits, peak=2
+C11 with a leaf (n=12, odd girth=11), 100 random orders: {'one star': 13, 'opposite edges': 87}
+  patterns=20285, splits=3101162, separated=2922, outside=1974, zeros on separation=902, peak=2
+C11 with a second three-edge path from 0 to 3 (n=13, odd girth=11), 100 random orders: {'one star': 19, 'opposite edges': 81}
+  patterns=20295, splits=4971058, separated=3936, outside=2648, zeros on separation=1180, peak=2
+C11 with two doubled vertices and a leaf (n=14, odd girth=11), 100 random orders: {'one star': 15, 'opposite edges': 85}
+  patterns=20297, splits=7831894, separated=5804, outside=3452, zeros on separation=1804, peak=2
+C9 with a doubled vertex (n=10, odd girth=9), 100 random orders: {'P3 and two edges': 1, 'first remote edge': 1, 'one star': 25, 'opposite edges': 70, 'three disjoint edges': 2, 'two stars': 1}
+  patterns=20240, splits=1267454, separated=2092, outside=1738, zeros on separation=762, peak=2
+K4 with every edge subdivided into three edges (n=16, odd girth=9), 100 random orders: {'P3 and two edges': 1, 'one star': 13, 'opposite edges': 86}
+  patterns=20299, splits=20273854, separated=32328, outside=16636, zeros on separation=17308, peak=2
+All checks passed.
+exit_code=0
