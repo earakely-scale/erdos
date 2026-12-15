@@ -448,6 +448,7 @@ import ErdosSwarm.Erdos252LowPair
 import ErdosSwarm.Erdos252K2
 import ErdosSwarm.Erdos252Prefix
 import ErdosSwarm.Erdos231
+import ErdosSwarm.Erdos213
 import ErdosSwarm.Erdos198
 import ErdosSwarm.Erdos185Moser
 import ErdosSwarm.Erdos173Strips

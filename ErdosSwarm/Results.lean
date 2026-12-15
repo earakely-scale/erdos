@@ -121,6 +121,7 @@ import ErdosSwarm.Erdos602Countable
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos231
+import ErdosSwarm.Erdos213
 import ErdosSwarm.Erdos198
 import ErdosSwarm.Erdos252K0
 import ErdosSwarm.Erdos252K1
@@ -1081,6 +1082,11 @@ theorem erdos_97_variants_three_equidistant : type_of% @_root_.Erdos97.erdos_97.
 /-- The binary word `010` has length `2^2 - 1` and contains no abelian square. -/
 theorem erdos_231 : type_of% @_root_.Erdos231.erdos_231 :=
   ErdosSwarm.Erdos231.not_forall_containsAbelianSquare
+
+/-- Erdős #213, `variants.KK08` (Kreisel–Kurz): seven points of the plane, no three on a line and no
+four on a circle, with integer pairwise distances; an explicit witness of diameter `22270` with
+coordinates in `ℚ × ℚ√2002`, all checks reduced to integer tables. -/
+theorem erdos_213_variants_KK08 : type_of% @_root_.Erdos213.erdos_213.variants.KK08 := ErdosSwarm.Erdos213.KK08
 
 /-- Erdős #198: the Sidon set `{n ! + n | n}` meets every infinite arithmetic progression, so not
 every Sidon set misses one. -/
