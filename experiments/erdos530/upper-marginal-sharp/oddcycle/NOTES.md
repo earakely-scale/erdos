@@ -1,18 +1,20 @@
-# (C_max) on odd cycles: split-averaged two-copy counts — a reduction to one open case
+# (C_max) on odd cycles: split-averaged two-copy counts — the reduction to case (Ω)
 
 Task t-581992d587. Builds on [../NOTES.md](../NOTES.md) §1 (two-copy sets K, R) and [../cmax/NOTES.md](../cmax/NOTES.md) §§1–2 (support-function reduction, the Bernstein Remark).
 
-**Status: partial.** The statement (OC_k) below is **not proved** for any k ≥ 5. What is proved:
+**[Proved reduction.]** This note reduces (OC_k) to case (Ω). Its two main results are
+
 - (OC_k) holds, for every k ≥ 2, at every pattern with a zero, for every rule with a dominant vertex, and at every pattern whose 1-set O has no edge (§§1–3).
 - For every k ≥ 4, (OC_{k−1}) implies (OC_k) at every pattern outside one case, **(Ω)** (§§4–5).
-So (OC_k) for all k ≥ 3, and with it the rank facet of (C_max) on every odd cycle, follows from (OC_3) (exact, C₇) and the bound μ ≤ k on case (Ω) alone. Case (Ω) is open (§6), except when O contains no four consecutive vertices, which [OMEGA.md](OMEGA.md) proves for every k ≥ 2 (t-c87780d955). No counterexample was found: every pattern and every split of 10 000 random rules on C₉ and on C₁₁, and all 148 C₇ classes (§7).
+
+The exact C₇ base and this reduction give (OC_k) for every k ≥ 3 once (Ω) is proved for k ≥ 4. Theorem P3 handles patterns with no four consecutive one-copy vertices. The complementary case is now proved from exact computation for every run structure. Section 7 records the earlier checks of all 148 C₇ classes and 10 000 random rules each on C₉ and C₁₁. [Theorem P3](OMEGA.md) · [Completion of (Ω)](OMEGA4.md)
 
 Labels:
 - **[proved]**: the paper proof is in this file.
 - **[cited: file §]**: proved or computed in the file named.
-- **[computation]**: [split_check.py](split_check.py), exact integer/Fraction arithmetic over the rules named in §7. Evidence for the open case, not a proof of it.
+- **[computation]**: [split_check.py](split_check.py), exact integer/Fraction arithmetic over the rules named in §7. Section 7 gives the counts for these tests.
 
-`run_all.sh` reruns every check and writes `logs/*.log`; each log ends with its command line and rc, and the driver exits 1 if any run fails or two digests differ (`./run_all.sh c7_rules.log full11.log` reruns only the named logs). The Python part takes about 36 minutes on 4 cores at load 7–11 (longer at higher load, §7) and the split_full.c part about 12 minutes. It needs python3 (standard library) and a C compiler (`cc -O2 -pthread`).
+`run_all.sh` reruns every check and writes `logs/*.log`; each log ends with its command line and rc, and the driver exits 1 if any run fails or two digests differ (`./run_all.sh c7_rules.log full11.log` reruns only the named logs). The Python part takes about 36 minutes on 4 cores at load 7–11 (longer at higher load, §7) and the split_full.c part about 12 minutes. It needs python3 (standard library) and a C compiler (`cc -O2 -pthread`). The additional census in [OMEGA4.md](OMEGA4.md) uses C++20.
 
 ## 0. Statement
 
@@ -107,9 +109,9 @@ So μ(e) ≤ 1 + max μ′ ≤ 1 + (k−1) = k under (OC_{k−1}).
 
 **Where k ≥ 3 is used.** Only in the base of the induction. The fold lowers k by one, and (OC_2) is false, so the induction must start at the exact C₇ result and cannot be pushed down to C₅. The C₅ failures are at the all-ones pattern, which is in case (Ω) whenever the rule has no dominant vertex, and at the |D| = 1 pattern above. [computation, scratch] Every sampled weight vector realizing entry 9 (4 097 draws) or entry 11 (1 596 draws) of rules5.json has no dominant vertex and no local maximum in D, so both failing patterns are in case (Ω) for all of them.
 
-## 6. The open case (Ω)
+## 6. Identities for the residual case (Ω)
 
-[OMEGA.md](OMEGA.md) (t-c87780d955) proves μ(e) ≤ k at every pattern with R = V whose O contains no four consecutive vertices, for every k ≥ 2, from a flip lemma and a parity edge count. What follows concerns the rest of (Ω).
+[OMEGA.md](OMEGA.md) (t-c87780d955) proves μ(e) ≤ k at every pattern with R = V whose O contains no four consecutive vertices, for every k ≥ 2, from a flip lemma and a parity edge count. The identities below concern the remaining patterns. The full bound on them follows from a separate local argument and exact computation. [Proof](OMEGA4.md)
 
 Fix a strict local maximum y, so y ∈ O. Lemma F2 describes h(A) when y ∈ A, but then y ∉ B: B lives on the path C − y, whose ends are x and z, and h(B) does not fold.
 
@@ -123,7 +125,7 @@ Fix a strict local maximum y, so y ∈ O. Lemma F2 describes h(A) when y ∈ A, 
 - For a neighbour u ∈ {x, z} of y, Δ_u(Y) ≤ 0: if u ∈ h(Y + y), then y ∉ f(Y + y + u); removing a vertex outside f(Z) from Z does not change f(Z), so u ∈ f(Y + u).
 - Δ_v(Y) ≠ 0 only if the run (maximal arc) of Y + v through v contains x or z: otherwise adding y does not touch that component, and f is computed component by component.
 
-**Parity of Δ [proved; cited: cx-brisk-tern, swarm entry 41053, rechecked here].** Along such a run, a nonzero Δ_v has sign + at even distance from y and − at odd distance. Proof: put U = Y + v, I = f(U), J = f(U + y), and suppose I ≠ J, so y ∈ J. On a component of the graph induced by I △ J that avoids y, swapping the two selections gives an independent competitor in U and one in U + y. By uniqueness each selection would have to be strictly heavier than the other there, which is impossible. So I △ J is connected. It is 2-coloured by I and J, so it is a proper arc of the odd cycle. Starting from y ∈ J, membership alternates along the arc, which gives the sign. Consequently a negative product Δ_v(A₀)Δ_v(B₀) needs A₀ + v and B₀ + v to reach v from y around opposite sides of the cycle; the two distances then have different parities because n is odd. How these signs add up over (Ω) is still open.
+**Parity of Δ [proved; cited: cx-brisk-tern, swarm entry 41053, rechecked here].** Along such a run, a nonzero Δ_v has sign + at even distance from y and − at odd distance. Proof: put U = Y + v, I = f(U), J = f(U + y), and suppose I ≠ J, so y ∈ J. On a component of the graph induced by I △ J that avoids y, swapping the two selections gives an independent competitor in U and one in U + y. By uniqueness each selection would have to be strictly heavier than the other there, which is impossible. So I △ J is connected. It is 2-coloured by I and J, so it is a proper arc of the odd cycle. Starting from y ∈ J, membership alternates along the arc, which gives the sign. Consequently a negative product Δ_v(A₀)Δ_v(B₀) needs A₀ + v and B₀ + v to reach v from y around opposite sides of the cycle; the two distances then have different parities because n is odd. The proof in OMEGA4.md bounds the count directly and does not require summing these signs.
 
 **Things tried that fail [computation, floats, drafts only].**
 - Pairing each excess split (|K| > k) with a deficit split by flipping one conflict edge: 30 of 8 722 C₇ excess splits have no such flip.

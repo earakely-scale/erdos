@@ -45,6 +45,28 @@ neg omega_c7_negative.log omega_check.py 7 --rules $C/rules7.json --weights rule
 run omega_c9_random.log omega_check.py 9 --random 1000 --seed 9 --jobs 3
 run omega_c11_random.log omega_check.py 11 --random 1000 --seed 11 --jobs 3
 run omega_c13_random.log omega_check.py 13 --random 30 --seed 13 --jobs 3
+run omega4.log -ISB omega4_check.py
+neg omega4_c5_negative.log -ISB omega4_check.py --negative-control
+if sel omega4_c5_negative.log; then
+  grep -qx 'EXPECTED FAILURE: all 12 classes checked, four violations of the proposed C5 base' \
+    logs/omega4_c5_negative.log || fail=1
+fi
+if sel omega4_census.log; then
+  (
+    set -e
+    c++ -std=c++20 -O3 -Wall -Wextra -pedantic omega4_census.cpp -o "$TMP/omega4_census"
+    "$TMP/omega4_census" cycle 13
+    "$TMP/omega4_census" cycle 15
+    "$TMP/omega4_census" path 14
+    "$TMP/omega4_census" windows
+  ) >logs/omega4_census.log 2>&1
+  rc=$?
+  echo '$ sh run_all.sh omega4_census.log' >>logs/omega4_census.log
+  echo "rc=$rc" >>logs/omega4_census.log
+  echo "omega4_census.log rc=$rc"
+  [ "$rc" -eq 0 ] || fail=1
+fi
+run omega4_replay.log -ISB omega4_replay.py
 same c7_random.log full7.log
 same c11_random_all.log full11_300.log
 if [ $fail -eq 0 ]; then echo "ALL RUNS PASSED"; else echo "SOME RUN FAILED"; exit 1; fi

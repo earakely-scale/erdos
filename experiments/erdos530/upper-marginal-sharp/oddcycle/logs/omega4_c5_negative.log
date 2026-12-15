@@ -1,0 +1,7 @@
+C5 base inequality fails: class 9, D=00000, mu=17/8 > 2, certificate margin -4/32
+C5 base inequality fails: class 9, D=10000, mu=17/8 > 2, certificate margin -2/16
+C5 base inequality fails: class 11, D=00000, mu=17/8 > 2, certificate margin -4/32
+C5 base inequality fails: class 11, D=00100, mu=17/8 > 2, certificate margin -2/16
+EXPECTED FAILURE: all 12 classes checked, four violations of the proposed C5 base
+$ python3 -ISB omega4_check.py --negative-control
+rc=1 (expected 1)

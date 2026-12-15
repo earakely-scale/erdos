@@ -1,0 +1,26 @@
+C7 classes: 148 rules, 18944 full-support patterns, 323676 splits; 1409 long-run Omega patterns, max mu 3
+  triples: 845 shortened, 66 dominant middle, 125 nonpositive boundary; 83916 split checks
+  optimizer envelopes, flip counts and interval bounds: 2697 long-run patterns without a dominant vertex
+C9 seed 9: 1000 rules, 512000 full-support patterns, 19683000 splits; 15539 long-run Omega patterns, max mu 4
+  triples: 5334 shortened, 1367 dominant middle, 2299 nonpositive boundary; 6561000 split checks
+  optimizer envelopes, flip counts and interval bounds: 56695 long-run patterns without a dominant vertex
+C11 seed 11: 100 rules, 204800 full-support patterns, 17714700 splits; 4416 long-run Omega patterns, max mu 311/64
+  triples: 689 shortened, 152 dominant middle, 259 nonpositive boundary; 7217100 split checks
+  optimizer envelopes, flip counts and interval bounds: 26637 long-run patterns without a dominant vertex
+C11 example from OMEGA section 4: original and flipped K reproduced, mu=269/64
+C11 named example: 1 rules, 2048 full-support patterns, 177147 splits; 89 long-run Omega patterns, max mu 1149/256
+  triples: 11 shortened, 0 dominant middle, 0 nonpositive boundary; 72171 split checks
+  optimizer envelopes, flip counts and interval bounds: 683 long-run patterns without a dominant vertex
+C13 labelled patterns with four consecutive ones: 1651/3121 shorten to length at most 11
+C13 seed 13 index 2: 1 rules, 8192 full-support patterns, 1594323 splits; 193 long-run Omega patterns, max mu 11021/2048
+  triples: 13 shortened, 0 dominant middle, 0 nonpositive boundary; 767637 split checks
+  optimizer envelopes, flip counts and interval bounds: 3121 long-run patterns without a dominant vertex
+C15 labelled patterns with four consecutive ones: 3210/13926 shorten to length at most 11
+C15 seed 15 index 2: 1 rules, 32768 full-support patterns, 14348907 splits; 1463 long-run Omega patterns, max mu 23867/4096
+  triples: 15 shortened, 0 dominant middle, 0 nonpositive boundary; 7971615 split checks
+  optimizer envelopes, flip counts and interval bounds: 13926 long-run patterns without a dominant vertex
+C17 seed 17 index 2: all exterior availabilities agree with the 14-window bounds; all 16384 splits at D=114688, mu=50385/8192
+C19 final-window example: 14/16/18 margin numerators [-32, -32, 5768]; both exterior availabilities and all 16384 splits checked, mu=28315/4096
+ALL CHECKS PASSED
+$ python3 -ISB omega4_check.py
+rc=0

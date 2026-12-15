@@ -2,7 +2,7 @@
 
 Task t-c87780d955. Builds on [NOTES.md](NOTES.md) in this folder (t-581992d587): §0 for the setting, §1 for Lemma E and the identity μ = k + ½ − ½ Σ_e s_e, and §5 for case (Ω).
 
-**Status: partial.** The bound μ(e) ≤ k is proved at every pattern with R = V whose 1-set O contains no four consecutive vertices, for every k ≥ 2 (Theorem P3, §3). This covers every (Ω) pattern of that kind: 1 823 of the 3 232 (Ω) patterns of the 148 C₇ classes. (Ω) patterns where O contains four consecutive vertices stay open (§4). No counterexample was found there (§5).
+**Theorem P3 [proved].** For every k ≥ 2, the bound μ(e) ≤ k holds at every pattern with R = V whose one-copy set O contains no four consecutive vertices (§3). This covers 1 823 of the 3 232 (Ω) patterns of the 148 C₇ classes. Section 4 exhibits the obstruction when O contains four consecutive vertices. A subsequent proof with exact computation settles all such patterns for k ≥ 3. [Four consecutive one-copy vertices](OMEGA4.md)
 
 Labels:
 - **[proved]**: the paper proof is in this file.
@@ -95,7 +95,7 @@ A *unit* is a pair (S, e) with e ⊆ K(S). By §0 there are Σ_S j(S) units. The
 
 **Where k is used.** Nowhere. P1–P3 hold for every k ≥ 2, with no hypothesis on the weights beyond genericity. (n ≥ 5 is used in Lemma W (c), so that t, u, v and w are distinct.)
 
-This agrees with C₅. Each of the two failing C₅ classes fails at exactly two patterns: the all-ones pattern, and one pattern with |D| = 1 whose O is a run of four vertices [cited: NOTES.md §0]. Both have four consecutive ones. So the cycle length can enter only in the open part. On C₅ the bound fails for patterns whose longest O-run has length 4 or 5; on C₇, C₉, C₁₁ and C₁₃ no sampled pattern fails (§5).
+This agrees with C₅. Each of the two failing C₅ classes fails at exactly two patterns: the all-ones pattern, and one pattern with |D| = 1 whose O is a run of four vertices [cited: NOTES.md §0]. Both have four consecutive ones. The dependence on cycle length therefore occurs among patterns with four consecutive one-copy vertices. On C₅ the bound fails for patterns whose longest O-run has length 4 or 5; on C₇, C₉, C₁₁ and C₁₃ no sampled pattern fails (§5).
 
 **What this covers in (Ω) [computation, §5].**
 - 148 C₇ classes: 1 823 of the 3 232 (Ω) patterns, of which 927 have O a matching and 712 have one O-edge.
@@ -103,9 +103,9 @@ This agrees with C₅. Each of the two failing C₅ classes fails at exactly two
 
 The share falls as n grows, because long O-runs become typical.
 
-## 4. What stays open
+## 4. The obstruction to the P3 argument
 
-Open: (Ω) patterns where O contains four consecutive vertices. The proof of P3 needs, for each unit, a second out-of-K edge at its image, attributed to it alone.
+Consider an (Ω) pattern where O contains four consecutive vertices. The proof of P3 needs, for each unit, a second out-of-K edge at its image, attributed to it alone.
 
 Lemma W (c) frees an outer neighbour w of v only when w ∈ A. That means w ∈ D, or w ∈ O with its coin opposite to v's at S. It fails exactly for an O-edge uv whose outer neighbours t, w are in O with coins (A, A, B, B) on t, u, v, w. Then the flip makes the coins alternate (A, B, A, B), and Lemma W guarantees only u, v ∉ K(S′), one edge instead of two.
 

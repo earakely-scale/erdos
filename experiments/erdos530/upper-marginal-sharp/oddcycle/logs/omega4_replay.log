@@ -1,0 +1,10 @@
+C13: 72 dihedral representatives, all per-mask orientation counts and all minimum-margin witnesses reproduced
+C15: 212 dihedral representatives, all per-mask orientation counts and all minimum-margin witnesses reproduced
+All-one path: 8192 orientations independently evaluated, minimum 768/16384
+Mixed 14-window: 1843200 eligible pairs counted independently, all 924 recorded negative margins reproduced
+Window 16: all 3214 extensions generated and rescored independently, 200 uncertified
+Closure 17: all 232 extensions generated and rescored independently, 0 uncertified
+Window 18: all 360 extensions generated and rescored independently, 0 uncertified
+ALL REPLAY CHECKS PASSED
+$ python3 -ISB omega4_replay.py
+rc=0
