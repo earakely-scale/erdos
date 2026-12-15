@@ -1,0 +1,29 @@
+n=7 graph=92 odd_girth=7 adj=[96, 80, 40, 20, 10, 5, 3] max_split_avg=2
+n=8 graph=92 odd_girth=7 adj=[0, 192, 160, 80, 40, 20, 10, 6] max_split_avg=2
+n=8 graph=313 odd_girth=7 adj=[128, 192, 160, 80, 40, 20, 10, 7] max_split_avg=2
+n=8 graph=383 odd_girth=7 adj=[192, 192, 160, 80, 40, 20, 11, 7] max_split_avg=2
+n=9 graph=92 odd_girth=7 adj=[0, 0, 384, 320, 160, 80, 40, 20, 12] max_split_avg=2
+n=9 graph=313 odd_girth=7 adj=[0, 256, 384, 320, 160, 80, 40, 20, 14] max_split_avg=2
+n=9 graph=412 odd_girth=7 adj=[2, 1, 384, 320, 160, 80, 40, 20, 12] max_split_avg=2
+n=9 graph=383 odd_girth=7 adj=[0, 384, 384, 320, 160, 80, 40, 22, 14] max_split_avg=2
+n=9 graph=658 odd_girth=7 adj=[128, 320, 288, 80, 40, 20, 10, 257, 134] max_split_avg=2
+n=9 graph=943 odd_girth=7 adj=[256, 128, 320, 160, 96, 24, 20, 266, 133] max_split_avg=2
+n=9 graph=949 odd_girth=7 adj=[256, 128, 320, 192, 288, 144, 12, 42, 21] max_split_avg=2
+n=9 graph=989 odd_girth=7 adj=[256, 128, 384, 320, 160, 80, 40, 22, 13] max_split_avg=2
+n=9 graph=1037 odd_girth=7 adj=[256, 192, 160, 80, 40, 20, 266, 262, 193] max_split_avg=2
+n=9 graph=1409 odd_girth=7 adj=[256, 384, 192, 192, 288, 80, 44, 14, 19] max_split_avg=2
+n=9 graph=1056 odd_girth=7 adj=[256, 192, 192, 288, 160, 24, 262, 22, 73] max_split_avg=2
+n=9 graph=1326 odd_girth=7 adj=[256, 256, 384, 320, 160, 80, 40, 20, 15] max_split_avg=2
+n=9 graph=1457 odd_girth=7 adj=[256, 384, 384, 320, 160, 80, 40, 22, 15] max_split_avg=2
+n=9 graph=1541 odd_girth=7 adj=[320, 160, 264, 132, 96, 18, 17, 266, 133] max_split_avg=2
+n=9 graph=1543 odd_girth=7 adj=[320, 160, 272, 144, 12, 322, 161, 74, 37] max_split_avg=2
+n=9 graph=1500 odd_girth=7 adj=[260, 132, 3, 352, 352, 152, 152, 98, 25] max_split_avg=2
+n=9 graph=1549 odd_girth=7 adj=[320, 192, 288, 272, 136, 132, 3, 50, 13] max_split_avg=2
+n=9 graph=1590 odd_girth=7 adj=[384, 80, 40, 20, 10, 388, 386, 97, 97] max_split_avg=2
+n=9 graph=1675 odd_girth=9 adj=[384, 320, 160, 80, 40, 20, 10, 5, 3] max_split_avg=2
+n=9 graph=1720 odd_girth=7 adj=[384, 320, 320, 160, 160, 88, 38, 25, 7] max_split_avg=2
+n=9 graph=1808 odd_girth=7 adj=[384, 384, 320, 320, 160, 80, 44, 19, 15] max_split_avg=2
+n=9 graph=1837 odd_girth=7 adj=[384, 384, 384, 320, 160, 80, 40, 23, 15] max_split_avg=2
+split: 26 graphs x 300 rules, 0 graphs with a split average > 2, 227 s
+split: OK (all <= 2)
+rc=0

@@ -1,0 +1,10 @@
+n=1: 1 triangle-free, 0 non-bipartite, odd girth {}
+n=2: 2 triangle-free, 0 non-bipartite, odd girth {}
+n=3: 3 triangle-free, 0 non-bipartite, odd girth {}
+n=4: 7 triangle-free, 0 non-bipartite, odd girth {}
+n=5: 14 triangle-free, 1 non-bipartite, odd girth {5: 1}
+n=6: 38 triangle-free, 3 non-bipartite, odd girth {5: 3}
+n=7: 107 triangle-free, 19 non-bipartite, odd girth {5: 18, 7: 1}
+n=8: 410 triangle-free, 107 non-bipartite, odd girth {5: 104, 7: 3}  expected (410, 107): OK
+n=9: 1897 triangle-free, 778 non-bipartite, odd girth {5: 756, 7: 21, 9: 1}  expected (1897, 778): OK
+rc=0

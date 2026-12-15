@@ -1,0 +1,8 @@
+steps: C5 example a=[134, 847, 764, 255, 495], X={0,4}, X'={1,3,4}: K cap R = [0, 3, 4]; swap 0 <-> 3: K~ = [2], K~ cap R = [], bound (f(X+t)-t) u (f(X'+s)-s) = [1, 4]
+steps: 130 non-bipartite triangle-free graphs (n in [5, 6, 7, 8]) x 20 rules (alternately maximum-a and abstract lists), every pattern and split: {'top_in_I': 80126500, 'top_same': 32050600, 'delete': 32050600, 'swap_pairs': 4410996, 'excess': 4089276}, 51 s
+steps: OK (top edge, deletion identity and corrected pair swap hold split by split)
+
+real	0m51.215s
+user	1m33.323s
+sys	0m0.066s
+rc=0

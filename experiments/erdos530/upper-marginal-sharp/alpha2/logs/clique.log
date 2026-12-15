@@ -1,0 +1,584 @@
+n=2 graph=0 adj=[0, 0] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=1
+n=2 graph=1 adj=[2, 1] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=3 graph=0 adj=[0, 0, 0] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=1
+n=3 graph=1 adj=[0, 4, 2] bipartite=True swaps=12 max_clique_split_avg=1 max_split_avg=2
+n=3 graph=2 adj=[4, 4, 3] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=4 graph=0 adj=[0, 0, 0, 0] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=1
+n=4 graph=4 adj=[8, 4, 10, 5] bipartite=True swaps=40 max_clique_split_avg=1 max_split_avg=2
+n=4 graph=2 adj=[0, 8, 8, 6] bipartite=True swaps=16 max_clique_split_avg=1 max_split_avg=2
+n=4 graph=5 adj=[8, 8, 8, 7] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=4 graph=1 adj=[0, 0, 8, 4] bipartite=True swaps=28 max_clique_split_avg=1 max_split_avg=2
+n=4 graph=3 adj=[8, 4, 2, 1] bipartite=True swaps=46 max_clique_split_avg=1 max_split_avg=2
+n=4 graph=6 adj=[12, 12, 3, 3] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=0 adj=[0, 0, 0, 0, 0] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=1
+n=5 graph=1 adj=[0, 0, 0, 16, 8] bipartite=True swaps=40 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=2 adj=[0, 0, 16, 16, 12] bipartite=True swaps=48 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=4 adj=[0, 16, 8, 20, 10] bipartite=True swaps=32 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=5 adj=[0, 16, 16, 16, 14] bipartite=True swaps=12 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=6 adj=[0, 24, 24, 6, 6] bipartite=True swaps=48 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=3 adj=[0, 16, 8, 4, 2] bipartite=True swaps=230 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=7 adj=[16, 8, 24, 6, 5] bipartite=True swaps=156 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=10 adj=[16, 16, 16, 16, 15] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=9 adj=[16, 16, 8, 20, 11] bipartite=True swaps=124 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=8 adj=[16, 16, 8, 4, 3] bipartite=True swaps=174 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=11 adj=[16, 24, 24, 6, 7] bipartite=True swaps=32 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=13 adj=[24, 24, 24, 7, 7] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=5 graph=12 adj=[24, 20, 10, 5, 3] bipartite=False swaps=156 max_clique_split_avg=1
+n=6 graph=0 adj=[0, 0, 0, 0, 0, 0] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=1
+n=6 graph=1 adj=[0, 0, 0, 0, 32, 16] bipartite=True swaps=204 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=2 adj=[0, 0, 0, 32, 32, 24] bipartite=True swaps=320 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=5 adj=[0, 0, 32, 32, 32, 28] bipartite=True swaps=168 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=4 adj=[0, 0, 32, 16, 40, 20] bipartite=True swaps=616 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=6 adj=[0, 0, 48, 48, 12, 12] bipartite=True swaps=276 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=3 adj=[0, 0, 32, 16, 8, 4] bipartite=True swaps=1016 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=7 adj=[0, 32, 16, 48, 12, 10] bipartite=True swaps=602 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=10 adj=[0, 32, 32, 32, 32, 30] bipartite=True swaps=60 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=9 adj=[0, 32, 32, 16, 40, 22] bipartite=True swaps=234 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=8 adj=[0, 32, 32, 16, 8, 6] bipartite=True swaps=704 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=13 adj=[0, 48, 48, 48, 14, 14] bipartite=True swaps=16 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=11 adj=[0, 32, 48, 48, 12, 14] bipartite=True swaps=440 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=12 adj=[0, 48, 40, 20, 10, 6] bipartite=False swaps=584 max_clique_split_avg=1
+n=6 graph=14 adj=[2, 1, 48, 48, 12, 12] bipartite=True swaps=436 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=15 adj=[16, 40, 40, 6, 33, 22] bipartite=True swaps=428 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=17 adj=[32, 16, 8, 4, 34, 17] bipartite=True swaps=1234 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=18 adj=[32, 16, 8, 36, 34, 25] bipartite=True swaps=614 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=16 adj=[32, 16, 8, 4, 2, 1] bipartite=True swaps=1764 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=19 adj=[32, 16, 40, 20, 10, 5] bipartite=True swaps=768 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=20 adj=[32, 16, 40, 20, 42, 21] bipartite=True swaps=812 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=21 adj=[32, 16, 48, 48, 14, 13] bipartite=True swaps=244 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=24 adj=[32, 32, 16, 16, 44, 19] bipartite=True swaps=440 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=22 adj=[32, 24, 24, 38, 38, 25] bipartite=True swaps=464 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=25 adj=[32, 32, 16, 48, 12, 11] bipartite=True swaps=558 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=23 adj=[32, 32, 16, 16, 12, 3] bipartite=True swaps=642 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=28 adj=[32, 32, 32, 32, 32, 31] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=26 adj=[32, 32, 32, 16, 8, 7] bipartite=True swaps=562 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=27 adj=[32, 32, 32, 16, 40, 23] bipartite=True swaps=244 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=29 adj=[32, 32, 48, 48, 12, 15] bipartite=True swaps=408 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=31 adj=[32, 48, 48, 48, 14, 15] bipartite=True swaps=368 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=30 adj=[32, 48, 40, 20, 10, 7] bipartite=False swaps=826 max_clique_split_avg=1
+n=6 graph=33 adj=[48, 12, 50, 50, 13, 13] bipartite=True swaps=128 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=32 adj=[40, 36, 18, 17, 44, 19] bipartite=True swaps=536 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=34 adj=[48, 40, 24, 6, 5, 3] bipartite=True swaps=692 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=35 adj=[48, 48, 40, 20, 11, 7] bipartite=False swaps=626 max_clique_split_avg=1
+n=6 graph=36 adj=[48, 48, 48, 48, 15, 15] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=6 graph=37 adj=[56, 56, 56, 7, 7, 7] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=0 adj=[0, 0, 0, 0, 0, 0, 0] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=1
+n=7 graph=1 adj=[0, 0, 0, 0, 0, 64, 32] bipartite=True swaps=1792 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=2 adj=[0, 0, 0, 0, 64, 64, 48] bipartite=True swaps=816 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=4 adj=[0, 0, 0, 64, 32, 80, 40] bipartite=True swaps=2660 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=5 adj=[0, 0, 0, 64, 64, 64, 56] bipartite=True swaps=668 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=3 adj=[0, 0, 0, 64, 32, 16, 8] bipartite=True swaps=2684 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=6 adj=[0, 0, 0, 96, 96, 24, 24] bipartite=True swaps=648 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=10 adj=[0, 0, 64, 64, 64, 64, 60] bipartite=True swaps=216 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=9 adj=[0, 0, 64, 64, 32, 80, 44] bipartite=True swaps=1232 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=7 adj=[0, 0, 64, 32, 96, 24, 20] bipartite=True swaps=2532 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=8 adj=[0, 0, 64, 64, 32, 16, 12] bipartite=True swaps=2456 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=11 adj=[0, 0, 64, 96, 96, 24, 28] bipartite=True swaps=622 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=13 adj=[0, 0, 96, 96, 96, 28, 28] bipartite=True swaps=576 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=12 adj=[0, 0, 96, 80, 40, 20, 12] bipartite=False swaps=2422 max_clique_split_avg=1
+n=7 graph=14 adj=[0, 4, 2, 96, 96, 24, 24] bipartite=True swaps=2972 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=15 adj=[0, 32, 80, 80, 12, 66, 44] bipartite=True swaps=1326 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=17 adj=[0, 64, 32, 16, 8, 68, 34] bipartite=True swaps=4072 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=18 adj=[0, 64, 32, 16, 72, 68, 50] bipartite=True swaps=2938 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=16 adj=[0, 64, 32, 16, 8, 4, 2] bipartite=True swaps=5928 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=19 adj=[0, 64, 32, 80, 40, 20, 10] bipartite=True swaps=3712 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=20 adj=[0, 64, 32, 80, 40, 84, 42] bipartite=True swaps=1878 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=21 adj=[0, 64, 32, 96, 96, 28, 26] bipartite=True swaps=1546 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=22 adj=[0, 64, 48, 48, 76, 76, 50] bipartite=True swaps=1138 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=23 adj=[0, 64, 64, 32, 32, 24, 6] bipartite=True swaps=2430 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=24 adj=[0, 64, 64, 32, 32, 88, 38] bipartite=True swaps=1922 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=25 adj=[0, 64, 64, 32, 96, 24, 22] bipartite=True swaps=1910 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=27 adj=[0, 64, 64, 64, 32, 80, 46] bipartite=True swaps=1384 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=26 adj=[0, 64, 64, 64, 32, 16, 14] bipartite=True swaps=1968 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=28 adj=[0, 64, 64, 64, 64, 64, 62] bipartite=True swaps=184 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=29 adj=[0, 64, 64, 96, 96, 24, 30] bipartite=True swaps=1196 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=31 adj=[0, 64, 96, 96, 96, 28, 30] bipartite=True swaps=1394 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=30 adj=[0, 64, 96, 80, 40, 20, 14] bipartite=False swaps=2632 max_clique_split_avg=1
+n=7 graph=33 adj=[0, 96, 24, 100, 100, 26, 26] bipartite=True swaps=1144 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=32 adj=[0, 80, 72, 36, 34, 88, 38] bipartite=True swaps=1618 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=34 adj=[0, 96, 80, 48, 12, 10, 6] bipartite=True swaps=2644 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=36 adj=[0, 96, 96, 96, 96, 30, 30] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=37 adj=[0, 112, 112, 112, 14, 14, 14] bipartite=True swaps=12 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=35 adj=[0, 96, 96, 80, 40, 22, 14] bipartite=False swaps=1422 max_clique_split_avg=1
+n=7 graph=40 adj=[8, 96, 96, 17, 104, 22, 22] bipartite=True swaps=2536 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=39 adj=[2, 1, 96, 96, 96, 28, 28] bipartite=True swaps=1300 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=41 adj=[16, 96, 96, 96, 65, 14, 30] bipartite=True swaps=1708 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=42 adj=[16, 96, 96, 96, 97, 30, 30] bipartite=True swaps=1428 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=38 adj=[2, 1, 96, 80, 40, 20, 12] bipartite=False swaps=6160 max_clique_split_avg=1
+n=7 graph=43 adj=[32, 16, 8, 68, 66, 65, 56] bipartite=True swaps=4458 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=45 adj=[32, 96, 80, 80, 12, 3, 14] bipartite=True swaps=3044 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=46 adj=[64, 4, 2, 96, 96, 24, 25] bipartite=True swaps=4028 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=44 adj=[32, 80, 72, 20, 10, 65, 38] bipartite=False swaps=5896 max_clique_split_avg=1
+n=7 graph=47 adj=[64, 16, 72, 36, 34, 88, 37] bipartite=True swaps=2072 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=48 adj=[64, 16, 96, 96, 34, 28, 13] bipartite=True swaps=2282 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=50 adj=[64, 32, 16, 96, 68, 10, 25] bipartite=True swaps=4312 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=51 adj=[64, 32, 16, 96, 100, 26, 25] bipartite=True swaps=4000 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=49 adj=[64, 32, 8, 4, 96, 18, 17] bipartite=True swaps=5184 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=52 adj=[64, 32, 24, 100, 100, 26, 25] bipartite=True swaps=1696 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=56 adj=[64, 32, 80, 80, 44, 82, 45] bipartite=True swaps=2228 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=55 adj=[64, 32, 80, 80, 12, 66, 45] bipartite=True swaps=2612 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=53 adj=[64, 32, 80, 48, 12, 10, 5] bipartite=True swaps=4290 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=54 adj=[64, 32, 80, 48, 12, 74, 37] bipartite=False swaps=2534 max_clique_split_avg=1
+n=7 graph=58 adj=[64, 32, 96, 96, 96, 30, 29] bipartite=True swaps=1684 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=57 adj=[64, 32, 96, 80, 40, 22, 13] bipartite=False swaps=3000 max_clique_split_avg=1
+n=7 graph=60 adj=[64, 48, 112, 112, 14, 14, 13] bipartite=True swaps=1988 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=59 adj=[64, 48, 40, 20, 74, 70, 49] bipartite=False swaps=2986 max_clique_split_avg=1
+n=7 graph=62 adj=[64, 64, 32, 16, 8, 68, 35] bipartite=True swaps=3570 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=63 adj=[64, 64, 32, 16, 40, 20, 3] bipartite=True swaps=5024 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=61 adj=[64, 64, 32, 16, 8, 4, 3] bipartite=True swaps=5668 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=64 adj=[64, 64, 32, 16, 40, 84, 35] bipartite=True swaps=3532 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=66 adj=[64, 64, 32, 32, 96, 28, 19] bipartite=True swaps=2046 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=65 adj=[64, 64, 32, 16, 72, 68, 51] bipartite=True swaps=3674 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=68 adj=[64, 64, 32, 80, 40, 84, 43] bipartite=True swaps=2104 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=67 adj=[64, 64, 32, 80, 40, 20, 11] bipartite=True swaps=3752 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=69 adj=[64, 64, 32, 96, 96, 28, 27] bipartite=True swaps=416 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=72 adj=[64, 64, 48, 48, 76, 76, 51] bipartite=True swaps=768 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=71 adj=[64, 64, 48, 48, 12, 76, 35] bipartite=True swaps=1642 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=70 adj=[64, 64, 48, 48, 12, 12, 3] bipartite=True swaps=2380 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=74 adj=[64, 64, 64, 32, 32, 88, 39] bipartite=True swaps=1808 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=73 adj=[64, 64, 64, 32, 32, 24, 7] bipartite=True swaps=2638 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=75 adj=[64, 64, 64, 32, 96, 24, 23] bipartite=True swaps=1690 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=76 adj=[64, 64, 64, 64, 32, 16, 15] bipartite=True swaps=1470 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=78 adj=[64, 64, 64, 64, 64, 64, 63] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=77 adj=[64, 64, 64, 64, 32, 80, 47] bipartite=True swaps=1468 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=79 adj=[64, 64, 64, 96, 96, 24, 31] bipartite=True swaps=1444 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=81 adj=[64, 64, 96, 96, 96, 28, 31] bipartite=True swaps=896 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=80 adj=[64, 64, 96, 80, 40, 20, 15] bipartite=False swaps=2376 max_clique_split_avg=1
+n=7 graph=82 adj=[64, 80, 72, 36, 34, 88, 39] bipartite=True swaps=3324 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=83 adj=[64, 96, 24, 100, 100, 26, 27] bipartite=True swaps=728 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=84 adj=[64, 96, 40, 20, 104, 22, 19] bipartite=True swaps=1978 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=85 adj=[64, 96, 48, 48, 76, 14, 19] bipartite=False swaps=2344 max_clique_split_avg=1
+n=7 graph=88 adj=[64, 96, 96, 96, 96, 30, 31] bipartite=True swaps=240 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=87 adj=[64, 96, 96, 80, 40, 22, 15] bipartite=False swaps=1932 max_clique_split_avg=1
+n=7 graph=86 adj=[64, 96, 80, 48, 12, 10, 7] bipartite=True swaps=3978 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=89 adj=[64, 112, 112, 112, 14, 14, 15] bipartite=True swaps=792 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=91 adj=[96, 20, 10, 100, 98, 25, 25] bipartite=False swaps=3066 max_clique_split_avg=1
+n=7 graph=90 adj=[80, 48, 72, 36, 3, 74, 37] bipartite=False swaps=3732 max_clique_split_avg=1
+n=7 graph=93 adj=[96, 80, 40, 84, 42, 21, 11] bipartite=False swaps=1930 max_clique_split_avg=1
+n=7 graph=92 adj=[96, 80, 40, 20, 10, 5, 3] bipartite=False swaps=3972 max_clique_split_avg=1
+n=7 graph=94 adj=[96, 80, 48, 112, 14, 13, 11] bipartite=True swaps=1380 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=95 adj=[96, 80, 72, 36, 34, 25, 7] bipartite=False swaps=4414 max_clique_split_avg=1
+n=7 graph=96 adj=[96, 80, 112, 112, 14, 13, 15] bipartite=True swaps=336 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=98 adj=[96, 96, 24, 100, 100, 27, 27] bipartite=True swaps=1480 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=97 adj=[96, 88, 88, 38, 38, 25, 7] bipartite=False swaps=2900 max_clique_split_avg=1
+n=7 graph=99 adj=[96, 96, 72, 20, 104, 19, 23] bipartite=True swaps=870 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=100 adj=[96, 96, 80, 48, 12, 11, 7] bipartite=True swaps=1716 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=101 adj=[96, 96, 80, 80, 12, 3, 15] bipartite=True swaps=3156 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=104 adj=[96, 96, 96, 96, 96, 31, 31] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=102 adj=[96, 96, 80, 80, 44, 19, 15] bipartite=False swaps=2604 max_clique_split_avg=1
+n=7 graph=103 adj=[96, 96, 96, 80, 40, 23, 15] bipartite=False swaps=1544 max_clique_split_avg=1
+n=7 graph=106 adj=[112, 112, 112, 112, 15, 15, 15] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=7 graph=105 adj=[96, 112, 112, 112, 14, 15, 15] bipartite=True swaps=1296 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=0 adj=[0, 0, 0, 0, 0, 0, 0, 0] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=1
+n=8 graph=1 adj=[0, 0, 0, 0, 0, 0, 128, 64] bipartite=True swaps=1920 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=2 adj=[0, 0, 0, 0, 0, 128, 128, 96] bipartite=True swaps=1564 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=4 adj=[0, 0, 0, 0, 128, 64, 160, 80] bipartite=True swaps=11132 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=5 adj=[0, 0, 0, 0, 128, 128, 128, 112] bipartite=True swaps=336 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=6 adj=[0, 0, 0, 0, 192, 192, 48, 48] bipartite=True swaps=2620 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=3 adj=[0, 0, 0, 0, 128, 64, 32, 16] bipartite=True swaps=10736 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=10 adj=[0, 0, 0, 128, 128, 128, 128, 120] bipartite=True swaps=888 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=9 adj=[0, 0, 0, 128, 128, 64, 160, 88] bipartite=True swaps=8008 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=7 adj=[0, 0, 0, 128, 64, 192, 48, 40] bipartite=True swaps=8334 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=8 adj=[0, 0, 0, 128, 128, 64, 32, 24] bipartite=True swaps=11060 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=11 adj=[0, 0, 0, 128, 192, 192, 48, 56] bipartite=True swaps=6946 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=13 adj=[0, 0, 0, 192, 192, 192, 56, 56] bipartite=True swaps=2128 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=12 adj=[0, 0, 0, 192, 160, 80, 40, 24] bipartite=False swaps=8304 max_clique_split_avg=1
+n=8 graph=14 adj=[0, 0, 8, 4, 192, 192, 48, 48] bipartite=True swaps=10768 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=15 adj=[0, 0, 64, 160, 160, 24, 132, 88] bipartite=True swaps=7636 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=16 adj=[0, 0, 128, 64, 32, 16, 8, 4] bipartite=True swaps=24464 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=17 adj=[0, 0, 128, 64, 32, 16, 136, 68] bipartite=True swaps=18768 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=18 adj=[0, 0, 128, 64, 32, 144, 136, 100] bipartite=True swaps=11022 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=19 adj=[0, 0, 128, 64, 160, 80, 40, 20] bipartite=True swaps=13338 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=22 adj=[0, 0, 128, 96, 96, 152, 152, 100] bipartite=True swaps=3992 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=20 adj=[0, 0, 128, 64, 160, 80, 168, 84] bipartite=True swaps=5334 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=23 adj=[0, 0, 128, 128, 64, 64, 48, 12] bipartite=True swaps=7320 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=21 adj=[0, 0, 128, 64, 192, 192, 56, 52] bipartite=True swaps=3680 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=24 adj=[0, 0, 128, 128, 64, 64, 176, 76] bipartite=True swaps=4524 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=25 adj=[0, 0, 128, 128, 64, 192, 48, 44] bipartite=True swaps=8736 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=27 adj=[0, 0, 128, 128, 128, 64, 160, 92] bipartite=True swaps=3110 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=26 adj=[0, 0, 128, 128, 128, 64, 32, 28] bipartite=True swaps=6608 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=28 adj=[0, 0, 128, 128, 128, 128, 128, 124] bipartite=True swaps=100 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=29 adj=[0, 0, 128, 128, 192, 192, 48, 60] bipartite=True swaps=5054 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=31 adj=[0, 0, 128, 192, 192, 192, 56, 60] bipartite=True swaps=1732 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=30 adj=[0, 0, 128, 192, 160, 80, 40, 28] bipartite=False swaps=11948 max_clique_split_avg=1
+n=8 graph=32 adj=[0, 0, 160, 144, 72, 68, 176, 76] bipartite=True swaps=10444 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=33 adj=[0, 0, 192, 48, 200, 200, 52, 52] bipartite=True swaps=5690 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=36 adj=[0, 0, 192, 192, 192, 192, 60, 60] bipartite=True swaps=552 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=37 adj=[0, 0, 224, 224, 224, 28, 28, 28] bipartite=True swaps=152 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=34 adj=[0, 0, 192, 160, 96, 24, 20, 12] bipartite=True swaps=10820 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=35 adj=[0, 0, 192, 192, 160, 80, 44, 28] bipartite=False swaps=7908 max_clique_split_avg=1
+n=8 graph=39 adj=[0, 4, 2, 192, 192, 192, 56, 56] bipartite=True swaps=8856 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=41 adj=[0, 32, 192, 192, 192, 130, 28, 60] bipartite=True swaps=8116 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=40 adj=[0, 16, 192, 192, 34, 208, 44, 44] bipartite=True swaps=7116 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=42 adj=[0, 32, 192, 192, 192, 194, 60, 60] bipartite=True swaps=4410 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=38 adj=[0, 4, 2, 192, 160, 80, 40, 24] bipartite=False swaps=21572 max_clique_split_avg=1
+n=8 graph=44 adj=[0, 64, 160, 144, 40, 20, 130, 76] bipartite=False swaps=15340 max_clique_split_avg=1
+n=8 graph=43 adj=[0, 64, 32, 16, 136, 132, 130, 112] bipartite=True swaps=16662 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=45 adj=[0, 64, 192, 160, 160, 24, 6, 28] bipartite=True swaps=8476 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=46 adj=[0, 128, 8, 4, 192, 192, 48, 50] bipartite=True swaps=14188 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=48 adj=[0, 128, 32, 192, 192, 68, 56, 26] bipartite=True swaps=12096 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=47 adj=[0, 128, 32, 144, 72, 68, 176, 74] bipartite=True swaps=15296 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=49 adj=[0, 128, 64, 16, 8, 192, 36, 34] bipartite=True swaps=18536 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=50 adj=[0, 128, 64, 32, 192, 136, 20, 50] bipartite=True swaps=18782 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=51 adj=[0, 128, 64, 32, 192, 200, 52, 50] bipartite=True swaps=6830 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=52 adj=[0, 128, 64, 48, 200, 200, 52, 50] bipartite=True swaps=8404 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=54 adj=[0, 128, 64, 160, 96, 24, 148, 74] bipartite=False swaps=9566 max_clique_split_avg=1
+n=8 graph=55 adj=[0, 128, 64, 160, 160, 24, 132, 90] bipartite=True swaps=13096 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=53 adj=[0, 128, 64, 160, 96, 24, 20, 10] bipartite=True swaps=15238 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=56 adj=[0, 128, 64, 160, 160, 88, 164, 90] bipartite=True swaps=6476 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=57 adj=[0, 128, 64, 192, 160, 80, 44, 26] bipartite=False swaps=12476 max_clique_split_avg=1
+n=8 graph=58 adj=[0, 128, 64, 192, 192, 192, 60, 58] bipartite=True swaps=2330 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=60 adj=[0, 128, 96, 224, 224, 28, 28, 26] bipartite=True swaps=3458 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=59 adj=[0, 128, 96, 80, 40, 148, 140, 98] bipartite=False swaps=18096 max_clique_split_avg=1
+n=8 graph=62 adj=[0, 128, 128, 64, 32, 16, 136, 70] bipartite=True swaps=11888 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=63 adj=[0, 128, 128, 64, 32, 80, 40, 6] bipartite=True swaps=14988 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=61 adj=[0, 128, 128, 64, 32, 16, 8, 6] bipartite=True swaps=24312 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=64 adj=[0, 128, 128, 64, 32, 80, 168, 70] bipartite=True swaps=10820 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=66 adj=[0, 128, 128, 64, 64, 192, 56, 38] bipartite=True swaps=7804 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=65 adj=[0, 128, 128, 64, 32, 144, 136, 102] bipartite=True swaps=12800 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=67 adj=[0, 128, 128, 64, 160, 80, 40, 22] bipartite=True swaps=13596 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=68 adj=[0, 128, 128, 64, 160, 80, 168, 86] bipartite=True swaps=9218 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=69 adj=[0, 128, 128, 64, 192, 192, 56, 54] bipartite=True swaps=6912 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=70 adj=[0, 128, 128, 96, 96, 24, 24, 6] bipartite=True swaps=7870 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=72 adj=[0, 128, 128, 96, 96, 152, 152, 102] bipartite=True swaps=4258 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=71 adj=[0, 128, 128, 96, 96, 24, 152, 70] bipartite=True swaps=8266 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=73 adj=[0, 128, 128, 128, 64, 64, 48, 14] bipartite=True swaps=9250 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=74 adj=[0, 128, 128, 128, 64, 64, 176, 78] bipartite=True swaps=7236 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=75 adj=[0, 128, 128, 128, 64, 192, 48, 46] bipartite=True swaps=5672 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=76 adj=[0, 128, 128, 128, 128, 64, 32, 30] bipartite=True swaps=9992 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=78 adj=[0, 128, 128, 128, 128, 128, 128, 126] bipartite=True swaps=128 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=77 adj=[0, 128, 128, 128, 128, 64, 160, 94] bipartite=True swaps=2700 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=79 adj=[0, 128, 128, 128, 192, 192, 48, 62] bipartite=True swaps=8216 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=81 adj=[0, 128, 128, 192, 192, 192, 56, 62] bipartite=True swaps=9242 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=80 adj=[0, 128, 128, 192, 160, 80, 40, 30] bipartite=False swaps=8988 max_clique_split_avg=1
+n=8 graph=82 adj=[0, 128, 160, 144, 72, 68, 176, 78] bipartite=True swaps=8168 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=83 adj=[0, 128, 192, 48, 200, 200, 52, 54] bipartite=True swaps=9376 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=84 adj=[0, 128, 192, 80, 40, 208, 44, 38] bipartite=True swaps=12902 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=85 adj=[0, 128, 192, 96, 96, 152, 28, 38] bipartite=False swaps=6658 max_clique_split_avg=1
+n=8 graph=87 adj=[0, 128, 192, 192, 160, 80, 44, 30] bipartite=False swaps=10128 max_clique_split_avg=1
+n=8 graph=88 adj=[0, 128, 192, 192, 192, 192, 60, 62] bipartite=True swaps=6820 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=86 adj=[0, 128, 192, 160, 96, 24, 20, 14] bipartite=True swaps=15144 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=89 adj=[0, 128, 224, 224, 224, 28, 28, 30] bipartite=True swaps=1672 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=91 adj=[0, 192, 40, 20, 200, 196, 50, 50] bipartite=False swaps=10580 max_clique_split_avg=1
+n=8 graph=90 adj=[0, 160, 96, 144, 72, 6, 148, 74] bipartite=False swaps=17146 max_clique_split_avg=1
+n=8 graph=93 adj=[0, 192, 160, 80, 168, 84, 42, 22] bipartite=False swaps=8330 max_clique_split_avg=1
+n=8 graph=92 adj=[0, 192, 160, 80, 40, 20, 10, 6] bipartite=False swaps=16908 max_clique_split_avg=1
+n=8 graph=94 adj=[0, 192, 160, 96, 224, 28, 26, 22] bipartite=True swaps=8420 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=96 adj=[0, 192, 160, 224, 224, 28, 26, 30] bipartite=True swaps=4676 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=97 adj=[0, 192, 176, 176, 76, 76, 50, 14] bipartite=False swaps=7056 max_clique_split_avg=1
+n=8 graph=95 adj=[0, 192, 160, 144, 72, 68, 50, 14] bipartite=False swaps=17176 max_clique_split_avg=1
+n=8 graph=98 adj=[0, 192, 192, 48, 200, 200, 54, 54] bipartite=True swaps=4038 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=99 adj=[0, 192, 192, 144, 40, 208, 38, 46] bipartite=True swaps=7978 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=100 adj=[0, 192, 192, 160, 96, 24, 22, 14] bipartite=True swaps=8266 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=101 adj=[0, 192, 192, 160, 160, 24, 6, 30] bipartite=True swaps=7320 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=102 adj=[0, 192, 192, 160, 160, 88, 38, 30] bipartite=False swaps=9626 max_clique_split_avg=1
+n=8 graph=104 adj=[0, 192, 192, 192, 192, 192, 62, 62] bipartite=True swaps=32 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=103 adj=[0, 192, 192, 192, 160, 80, 46, 30] bipartite=False swaps=7226 max_clique_split_avg=1
+n=8 graph=105 adj=[0, 192, 224, 224, 224, 28, 30, 30] bipartite=True swaps=844 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=106 adj=[0, 224, 224, 224, 224, 30, 30, 30] bipartite=True swaps=216 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=108 adj=[2, 1, 192, 48, 200, 200, 52, 52] bipartite=True swaps=10452 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=107 adj=[2, 1, 160, 144, 72, 68, 176, 76] bipartite=True swaps=14060 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=109 adj=[2, 1, 192, 160, 96, 24, 20, 12] bipartite=True swaps=20944 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=111 adj=[2, 1, 192, 192, 192, 192, 60, 60] bipartite=True swaps=4746 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=110 adj=[2, 1, 192, 192, 160, 80, 44, 28] bipartite=False swaps=21300 max_clique_split_avg=1
+n=8 graph=112 adj=[2, 1, 224, 224, 224, 28, 28, 28] bipartite=True swaps=8970 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=113 adj=[2, 129, 224, 224, 224, 28, 28, 30] bipartite=True swaps=4768 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=114 adj=[4, 192, 33, 224, 224, 28, 26, 26] bipartite=True swaps=11752 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=116 adj=[8, 192, 48, 129, 196, 196, 50, 58] bipartite=True swaps=18068 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=115 adj=[8, 4, 2, 1, 192, 192, 48, 48] bipartite=True swaps=17036 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=117 adj=[16, 192, 136, 36, 65, 200, 50, 38] bipartite=True swaps=14442 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=119 adj=[16, 192, 192, 48, 9, 200, 38, 38] bipartite=True swaps=11560 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=121 adj=[16, 192, 192, 192, 33, 208, 46, 46] bipartite=True swaps=6330 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=118 adj=[16, 192, 136, 68, 33, 208, 42, 38] bipartite=False swaps=18808 max_clique_split_avg=1
+n=8 graph=120 adj=[16, 192, 192, 160, 33, 88, 38, 14] bipartite=False swaps=15138 max_clique_split_avg=1
+n=8 graph=125 adj=[32, 32, 192, 192, 192, 3, 28, 28] bipartite=True swaps=10114 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=124 adj=[32, 16, 192, 192, 194, 193, 60, 60] bipartite=True swaps=8314 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=122 adj=[32, 16, 136, 68, 130, 65, 168, 84] bipartite=True swaps=19974 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=123 adj=[32, 16, 192, 192, 130, 65, 44, 28] bipartite=True swaps=14784 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=127 adj=[32, 192, 24, 196, 196, 193, 58, 58] bipartite=True swaps=6182 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=126 adj=[32, 144, 136, 68, 66, 129, 152, 102] bipartite=True swaps=18108 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=128 adj=[32, 192, 192, 144, 72, 129, 22, 46] bipartite=False swaps=15870 max_clique_split_avg=1
+n=8 graph=129 adj=[32, 192, 192, 144, 72, 193, 54, 46] bipartite=False swaps=13910 max_clique_split_avg=1
+n=8 graph=130 adj=[32, 192, 192, 192, 160, 17, 14, 30] bipartite=True swaps=10466 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=131 adj=[32, 192, 192, 192, 160, 81, 46, 30] bipartite=False swaps=9404 max_clique_split_avg=1
+n=8 graph=133 adj=[32, 192, 192, 192, 192, 193, 62, 62] bipartite=True swaps=1936 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=132 adj=[32, 192, 192, 192, 192, 129, 30, 62] bipartite=True swaps=4854 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=134 adj=[32, 192, 192, 224, 224, 25, 30, 30] bipartite=True swaps=6554 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=135 adj=[32, 208, 208, 208, 14, 193, 46, 46] bipartite=True swaps=4118 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=136 adj=[48, 12, 194, 194, 193, 193, 60, 60] bipartite=True swaps=4968 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=138 adj=[64, 16, 160, 160, 130, 76, 161, 92] bipartite=True swaps=11140 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=137 adj=[64, 4, 2, 160, 160, 24, 129, 88] bipartite=True swaps=15884 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=140 adj=[64, 32, 144, 144, 12, 130, 129, 108] bipartite=True swaps=18392 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=141 adj=[64, 64, 160, 160, 160, 28, 131, 92] bipartite=True swaps=9364 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=139 adj=[64, 32, 16, 192, 132, 130, 9, 56] bipartite=True swaps=17846 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=142 adj=[64, 160, 136, 20, 168, 82, 161, 86] bipartite=True swaps=7194 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=144 adj=[64, 160, 160, 80, 168, 22, 137, 86] bipartite=True swaps=11032 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=145 adj=[64, 160, 160, 144, 72, 6, 17, 14] bipartite=True swaps=18108 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=146 adj=[64, 160, 160, 144, 72, 6, 145, 78] bipartite=True swaps=13820 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=143 adj=[64, 160, 144, 48, 12, 10, 129, 70] bipartite=True swaps=25824 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=147 adj=[64, 160, 160, 144, 104, 22, 145, 78] bipartite=False swaps=9596 max_clique_split_avg=1
+n=8 graph=148 adj=[64, 160, 176, 176, 76, 14, 145, 78] bipartite=True swaps=9478 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=150 adj=[64, 192, 160, 160, 224, 28, 19, 30] bipartite=True swaps=9420 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=152 adj=[96, 96, 144, 144, 12, 131, 131, 108] bipartite=True swaps=9204 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=151 adj=[64, 192, 192, 160, 160, 24, 7, 30] bipartite=True swaps=13204 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=149 adj=[64, 192, 160, 144, 40, 20, 3, 14] bipartite=False swaps=20688 max_clique_split_avg=1
+n=8 graph=153 adj=[96, 132, 18, 112, 140, 137, 137, 114] bipartite=True swaps=10296 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=155 adj=[96, 144, 136, 100, 98, 153, 153, 102] bipartite=True swaps=7100 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=154 adj=[96, 144, 136, 68, 34, 145, 137, 102] bipartite=True swaps=19834 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=156 adj=[96, 152, 152, 70, 38, 145, 137, 102] bipartite=True swaps=4200 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=157 adj=[128, 4, 2, 96, 96, 152, 152, 97] bipartite=True swaps=16000 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=159 adj=[128, 4, 2, 192, 192, 192, 56, 57] bipartite=True swaps=7186 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=160 adj=[128, 8, 96, 18, 104, 148, 148, 97] bipartite=True swaps=11664 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=161 adj=[128, 16, 96, 96, 130, 140, 140, 113] bipartite=True swaps=5658 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=158 adj=[128, 4, 2, 192, 160, 80, 40, 25] bipartite=False swaps=21636 max_clique_split_avg=1
+n=8 graph=162 adj=[128, 16, 192, 192, 34, 208, 44, 45] bipartite=True swaps=6224 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=163 adj=[128, 32, 80, 80, 12, 130, 140, 97] bipartite=True swaps=14284 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=164 adj=[128, 32, 96, 144, 72, 6, 148, 73] bipartite=True swaps=13812 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=165 adj=[128, 32, 144, 80, 12, 66, 168, 69] bipartite=False swaps=18490 max_clique_split_avg=1
+n=8 graph=168 adj=[128, 32, 192, 192, 192, 66, 60, 29] bipartite=True swaps=8172 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=167 adj=[128, 32, 192, 192, 96, 18, 28, 13] bipartite=True swaps=18080 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=166 adj=[128, 32, 192, 144, 72, 66, 52, 13] bipartite=False swaps=20232 max_clique_split_avg=1
+n=8 graph=169 adj=[128, 32, 192, 192, 192, 130, 28, 61] bipartite=True swaps=7004 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=170 adj=[128, 32, 192, 192, 192, 194, 60, 61] bipartite=True swaps=6674 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=171 adj=[128, 48, 136, 68, 194, 194, 56, 53] bipartite=False swaps=16746 max_clique_split_avg=1
+n=8 graph=173 adj=[128, 64, 8, 4, 160, 80, 162, 81] bipartite=True swaps=18798 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=172 adj=[128, 64, 8, 4, 160, 80, 34, 17] bipartite=True swaps=25422 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=174 adj=[128, 64, 8, 4, 192, 192, 50, 49] bipartite=True swaps=14164 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=175 adj=[128, 64, 16, 160, 36, 88, 162, 73] bipartite=True swaps=18506 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=176 adj=[128, 64, 16, 192, 36, 208, 42, 41] bipartite=True swaps=24794 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=178 adj=[128, 64, 32, 16, 8, 4, 130, 65] bipartite=True swaps=32184 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=179 adj=[128, 64, 32, 16, 8, 132, 130, 97] bipartite=True swaps=28172 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=177 adj=[128, 64, 32, 16, 8, 4, 2, 1] bipartite=True swaps=49304 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=180 adj=[128, 64, 32, 16, 136, 68, 34, 17] bipartite=True swaps=20992 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=181 adj=[128, 64, 32, 16, 136, 68, 162, 81] bipartite=True swaps=21954 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=182 adj=[128, 64, 32, 16, 136, 132, 130, 113] bipartite=True swaps=26394 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=183 adj=[128, 64, 32, 16, 200, 196, 50, 49] bipartite=True swaps=14056 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=184 adj=[128, 64, 32, 144, 72, 132, 18, 41] bipartite=True swaps=18194 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=185 adj=[128, 64, 32, 144, 72, 132, 146, 105] bipartite=True swaps=14250 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=187 adj=[128, 64, 32, 144, 104, 148, 146, 105] bipartite=True swaps=12020 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=186 adj=[128, 64, 32, 144, 72, 196, 50, 41] bipartite=False swaps=9372 max_clique_split_avg=1
+n=8 graph=189 adj=[128, 64, 32, 192, 160, 84, 42, 25] bipartite=False swaps=14844 max_clique_split_avg=1
+n=8 graph=188 adj=[128, 64, 32, 192, 160, 20, 10, 25] bipartite=True swaps=17000 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=191 adj=[128, 64, 32, 192, 192, 196, 58, 57] bipartite=True swaps=5060 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=190 adj=[128, 64, 32, 192, 192, 132, 26, 57] bipartite=True swaps=9070 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=193 adj=[128, 64, 40, 20, 168, 84, 162, 81] bipartite=True swaps=10150 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=192 adj=[128, 64, 32, 224, 224, 28, 26, 25] bipartite=True swaps=18704 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=195 adj=[128, 64, 48, 48, 12, 12, 130, 65] bipartite=True swaps=14264 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=194 adj=[128, 64, 40, 20, 200, 196, 50, 49] bipartite=False swaps=18198 max_clique_split_avg=1
+n=8 graph=197 adj=[128, 64, 48, 112, 140, 140, 138, 113] bipartite=True swaps=10246 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=196 adj=[128, 64, 48, 48, 140, 76, 162, 81] bipartite=False swaps=10046 max_clique_split_avg=1
+n=8 graph=199 adj=[128, 64, 64, 160, 160, 24, 134, 89] bipartite=True swaps=9472 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=198 adj=[128, 64, 64, 160, 160, 24, 6, 25] bipartite=True swaps=14576 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=200 adj=[128, 64, 96, 144, 40, 148, 134, 105] bipartite=True swaps=8628 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=201 adj=[128, 64, 160, 48, 200, 76, 50, 21] bipartite=False swaps=14692 max_clique_split_avg=1
+n=8 graph=203 adj=[128, 64, 160, 80, 40, 20, 138, 69] bipartite=True swaps=17926 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=205 adj=[128, 64, 160, 80, 168, 84, 170, 85] bipartite=True swaps=5280 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=202 adj=[128, 64, 160, 80, 40, 20, 10, 5] bipartite=True swaps=24986 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=204 adj=[128, 64, 160, 80, 168, 84, 42, 21] bipartite=True swaps=10282 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=206 adj=[128, 64, 160, 96, 224, 28, 26, 21] bipartite=True swaps=11334 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=208 adj=[128, 64, 160, 144, 40, 84, 162, 77] bipartite=False swaps=18518 max_clique_split_avg=1
+n=8 graph=207 adj=[128, 64, 160, 144, 40, 20, 130, 77] bipartite=False swaps=15724 max_clique_split_avg=1
+n=8 graph=209 adj=[128, 64, 160, 144, 72, 68, 50, 13] bipartite=True swaps=19102 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=210 adj=[128, 64, 160, 144, 72, 68, 178, 77] bipartite=True swaps=13212 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=213 adj=[128, 64, 176, 176, 76, 76, 50, 13] bipartite=True swaps=6116 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=211 adj=[128, 64, 160, 160, 96, 28, 146, 77] bipartite=False swaps=11216 max_clique_split_avg=1
+n=8 graph=212 adj=[128, 64, 160, 224, 224, 28, 26, 29] bipartite=True swaps=6018 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=214 adj=[128, 64, 176, 176, 76, 76, 178, 77] bipartite=True swaps=4382 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=215 adj=[128, 64, 192, 48, 200, 200, 54, 53] bipartite=True swaps=11396 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=216 adj=[128, 64, 192, 144, 40, 208, 38, 45] bipartite=True swaps=5326 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=217 adj=[128, 64, 192, 160, 96, 24, 22, 13] bipartite=True swaps=15988 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=218 adj=[128, 64, 192, 160, 160, 24, 6, 29] bipartite=True swaps=13588 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=219 adj=[128, 64, 192, 160, 160, 88, 38, 29] bipartite=False swaps=12562 max_clique_split_avg=1
+n=8 graph=220 adj=[128, 64, 192, 192, 160, 80, 46, 29] bipartite=False swaps=7806 max_clique_split_avg=1
+n=8 graph=221 adj=[128, 64, 192, 192, 192, 192, 62, 61] bipartite=True swaps=462 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=222 adj=[128, 64, 224, 224, 224, 28, 30, 29] bipartite=True swaps=3418 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=224 adj=[128, 80, 40, 196, 162, 84, 42, 25] bipartite=False swaps=8914 max_clique_split_avg=1
+n=8 graph=223 adj=[128, 68, 34, 224, 224, 28, 26, 25] bipartite=False swaps=11440 max_clique_split_avg=1
+n=8 graph=225 adj=[128, 80, 72, 36, 34, 152, 134, 97] bipartite=False swaps=11384 max_clique_split_avg=1
+n=8 graph=226 adj=[128, 96, 80, 48, 12, 138, 134, 97] bipartite=True swaps=11220 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=227 adj=[128, 96, 80, 48, 140, 138, 134, 113] bipartite=True swaps=6618 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=228 adj=[128, 96, 80, 112, 140, 138, 14, 49] bipartite=True swaps=11192 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=229 adj=[128, 96, 80, 112, 140, 138, 142, 113] bipartite=True swaps=7720 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=232 adj=[128, 96, 96, 144, 72, 134, 150, 105] bipartite=True swaps=8446 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=230 adj=[128, 96, 80, 224, 164, 26, 14, 25] bipartite=False swaps=18132 max_clique_split_avg=1
+n=8 graph=231 adj=[128, 96, 96, 144, 72, 134, 22, 41] bipartite=True swaps=11666 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=233 adj=[128, 96, 96, 144, 104, 150, 150, 105] bipartite=True swaps=8702 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=234 adj=[128, 96, 112, 112, 140, 142, 142, 113] bipartite=True swaps=8996 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=237 adj=[128, 112, 112, 112, 142, 142, 142, 113] bipartite=True swaps=2524 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=236 adj=[128, 96, 224, 224, 224, 30, 30, 29] bipartite=True swaps=1794 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=235 adj=[128, 96, 208, 208, 44, 146, 14, 45] bipartite=False swaps=8218 max_clique_split_avg=1
+n=8 graph=238 adj=[128, 128, 8, 4, 192, 192, 48, 51] bipartite=True swaps=17648 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=240 adj=[128, 128, 32, 144, 72, 68, 176, 75] bipartite=True swaps=10952 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=241 adj=[128, 128, 32, 192, 192, 68, 56, 27] bipartite=True swaps=12184 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=239 adj=[128, 128, 32, 16, 72, 68, 176, 67] bipartite=True swaps=20132 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=242 adj=[128, 128, 64, 16, 8, 192, 36, 35] bipartite=True swaps=17464 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=245 adj=[128, 128, 64, 32, 96, 152, 148, 99] bipartite=True swaps=9000 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=244 adj=[128, 128, 64, 32, 96, 24, 148, 67] bipartite=True swaps=16680 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=243 adj=[128, 128, 64, 32, 96, 24, 20, 3] bipartite=True swaps=17596 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=247 adj=[128, 128, 64, 32, 192, 136, 20, 51] bipartite=True swaps=17504 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=248 adj=[128, 128, 64, 32, 192, 200, 52, 51] bipartite=True swaps=10692 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=246 adj=[128, 128, 64, 32, 192, 72, 52, 19] bipartite=True swaps=16198 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=249 adj=[128, 128, 64, 48, 200, 200, 52, 51] bipartite=True swaps=10202 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=252 adj=[128, 128, 64, 64, 32, 144, 12, 35] bipartite=True swaps=13720 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=251 adj=[128, 128, 64, 64, 32, 16, 140, 67] bipartite=True swaps=14244 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=253 adj=[128, 128, 64, 64, 32, 144, 140, 99] bipartite=True swaps=14574 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=250 adj=[128, 128, 64, 64, 32, 16, 12, 3] bipartite=True swaps=21652 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=254 adj=[128, 128, 64, 64, 32, 208, 44, 35] bipartite=True swaps=9370 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=256 adj=[128, 128, 64, 64, 160, 80, 172, 83] bipartite=True swaps=9582 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=255 adj=[128, 128, 64, 64, 160, 80, 44, 19] bipartite=True swaps=14674 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=257 adj=[128, 128, 64, 64, 192, 192, 60, 51] bipartite=True swaps=6990 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=260 adj=[128, 128, 64, 96, 96, 152, 156, 99] bipartite=True swaps=6558 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=259 adj=[128, 128, 64, 96, 96, 152, 28, 35] bipartite=True swaps=9382 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=258 adj=[128, 128, 64, 80, 40, 208, 44, 35] bipartite=True swaps=10336 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=261 adj=[128, 128, 64, 160, 96, 24, 20, 11] bipartite=True swaps=16408 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=264 adj=[128, 128, 64, 160, 160, 88, 164, 91] bipartite=True swaps=9778 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=263 adj=[128, 128, 64, 160, 160, 24, 132, 91] bipartite=True swaps=11206 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=262 adj=[128, 128, 64, 160, 96, 24, 148, 75] bipartite=False swaps=13228 max_clique_split_avg=1
+n=8 graph=265 adj=[128, 128, 64, 192, 160, 80, 44, 27] bipartite=False swaps=10662 max_clique_split_avg=1
+n=8 graph=266 adj=[128, 128, 64, 192, 192, 192, 60, 59] bipartite=True swaps=5610 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=270 adj=[128, 128, 96, 96, 96, 156, 156, 99] bipartite=True swaps=6592 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=268 adj=[128, 128, 96, 80, 40, 20, 140, 67] bipartite=False swaps=17750 max_clique_split_avg=1
+n=8 graph=269 adj=[128, 128, 96, 80, 40, 148, 140, 99] bipartite=False swaps=15944 max_clique_split_avg=1
+n=8 graph=267 adj=[128, 128, 96, 80, 40, 20, 12, 3] bipartite=False swaps=20616 max_clique_split_avg=1
+n=8 graph=271 adj=[128, 128, 96, 96, 224, 28, 28, 19] bipartite=True swaps=7840 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=272 adj=[128, 128, 96, 224, 224, 28, 28, 27] bipartite=True swaps=7246 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=274 adj=[128, 128, 128, 64, 32, 16, 136, 71] bipartite=True swaps=18232 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=276 adj=[128, 128, 128, 64, 32, 80, 168, 71] bipartite=True swaps=7754 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=275 adj=[128, 128, 128, 64, 32, 80, 40, 7] bipartite=True swaps=11550 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=273 adj=[128, 128, 128, 64, 32, 16, 8, 7] bipartite=True swaps=24236 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=279 adj=[128, 128, 128, 64, 64, 64, 184, 71] bipartite=True swaps=5540 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=278 adj=[128, 128, 128, 64, 64, 64, 56, 7] bipartite=True swaps=10846 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=280 adj=[128, 128, 128, 64, 64, 192, 56, 39] bipartite=True swaps=8548 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=277 adj=[128, 128, 128, 64, 32, 144, 136, 103] bipartite=True swaps=10290 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=281 adj=[128, 128, 128, 64, 160, 80, 40, 23] bipartite=True swaps=15072 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=283 adj=[128, 128, 128, 64, 192, 192, 56, 55] bipartite=True swaps=7772 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=282 adj=[128, 128, 128, 64, 160, 80, 168, 87] bipartite=True swaps=6696 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=284 adj=[128, 128, 128, 96, 96, 24, 24, 7] bipartite=True swaps=8184 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=286 adj=[128, 128, 128, 96, 96, 152, 152, 103] bipartite=True swaps=8896 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=285 adj=[128, 128, 128, 96, 96, 24, 152, 71] bipartite=True swaps=5252 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=288 adj=[128, 128, 128, 128, 64, 64, 176, 79] bipartite=True swaps=2452 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=287 adj=[128, 128, 128, 128, 64, 64, 48, 15] bipartite=True swaps=12464 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=292 adj=[128, 128, 128, 128, 128, 128, 128, 127] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=289 adj=[128, 128, 128, 128, 64, 192, 48, 47] bipartite=True swaps=4662 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=291 adj=[128, 128, 128, 128, 128, 64, 160, 95] bipartite=True swaps=4492 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=290 adj=[128, 128, 128, 128, 128, 64, 32, 31] bipartite=True swaps=10576 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=293 adj=[128, 128, 128, 128, 192, 192, 48, 63] bipartite=True swaps=3608 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=295 adj=[128, 128, 128, 192, 192, 192, 56, 63] bipartite=True swaps=3916 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=294 adj=[128, 128, 128, 192, 160, 80, 40, 31] bipartite=False swaps=8476 max_clique_split_avg=1
+n=8 graph=296 adj=[128, 128, 160, 144, 72, 68, 176, 79] bipartite=True swaps=14628 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=297 adj=[128, 128, 192, 48, 200, 200, 52, 55] bipartite=True swaps=8132 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=298 adj=[128, 128, 192, 80, 40, 208, 44, 39] bipartite=True swaps=6462 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=299 adj=[128, 128, 192, 96, 96, 24, 28, 7] bipartite=True swaps=14192 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=300 adj=[128, 128, 192, 96, 96, 152, 28, 39] bipartite=False swaps=11374 max_clique_split_avg=1
+n=8 graph=303 adj=[128, 128, 192, 192, 192, 192, 60, 63] bipartite=True swaps=4708 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=301 adj=[128, 128, 192, 160, 96, 24, 20, 15] bipartite=True swaps=15314 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=302 adj=[128, 128, 192, 192, 160, 80, 44, 31] bipartite=False swaps=7692 max_clique_split_avg=1
+n=8 graph=304 adj=[128, 128, 224, 224, 224, 28, 28, 31] bipartite=True swaps=6704 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=306 adj=[128, 144, 96, 224, 98, 28, 28, 11] bipartite=False swaps=5214 max_clique_split_avg=1
+n=8 graph=305 adj=[128, 136, 80, 66, 36, 208, 44, 35] bipartite=False swaps=13640 max_clique_split_avg=1
+n=8 graph=307 adj=[128, 160, 144, 96, 68, 10, 152, 71] bipartite=False swaps=11002 max_clique_split_avg=1
+n=8 graph=308 adj=[128, 192, 40, 20, 200, 196, 50, 51] bipartite=False swaps=12002 max_clique_split_avg=1
+n=8 graph=309 adj=[128, 192, 80, 48, 12, 200, 38, 35] bipartite=False swaps=10096 max_clique_split_avg=1
+n=8 graph=310 adj=[128, 192, 96, 48, 200, 140, 22, 51] bipartite=False swaps=11092 max_clique_split_avg=1
+n=8 graph=312 adj=[128, 192, 96, 224, 224, 28, 30, 27] bipartite=True swaps=4878 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=311 adj=[128, 192, 96, 80, 40, 148, 14, 35] bipartite=False swaps=14398 max_clique_split_avg=1
+n=8 graph=314 adj=[128, 192, 160, 80, 40, 84, 42, 7] bipartite=False swaps=10456 max_clique_split_avg=1
+n=8 graph=315 adj=[128, 192, 160, 80, 168, 84, 42, 23] bipartite=False swaps=8620 max_clique_split_avg=1
+n=8 graph=313 adj=[128, 192, 160, 80, 40, 20, 10, 7] bipartite=False swaps=15010 max_clique_split_avg=1
+n=8 graph=316 adj=[128, 192, 160, 96, 96, 28, 26, 7] bipartite=True swaps=8848 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=319 adj=[128, 192, 160, 224, 224, 28, 26, 31] bipartite=True swaps=4372 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=320 adj=[128, 192, 176, 176, 76, 76, 50, 15] bipartite=False swaps=7482 max_clique_split_avg=1
+n=8 graph=317 adj=[128, 192, 160, 96, 224, 28, 26, 23] bipartite=True swaps=11208 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=318 adj=[128, 192, 160, 144, 72, 68, 50, 15] bipartite=False swaps=12918 max_clique_split_avg=1
+n=8 graph=321 adj=[128, 192, 192, 48, 200, 200, 54, 55] bipartite=True swaps=3492 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=322 adj=[128, 192, 192, 80, 40, 208, 46, 39] bipartite=True swaps=11170 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=323 adj=[128, 192, 192, 96, 96, 152, 30, 39] bipartite=False swaps=10284 max_clique_split_avg=1
+n=8 graph=324 adj=[128, 192, 192, 144, 40, 208, 38, 47] bipartite=True swaps=5366 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=327 adj=[128, 192, 192, 160, 160, 88, 38, 31] bipartite=False swaps=9442 max_clique_split_avg=1
+n=8 graph=326 adj=[128, 192, 192, 160, 160, 24, 6, 31] bipartite=True swaps=8278 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=325 adj=[128, 192, 192, 160, 96, 24, 22, 15] bipartite=True swaps=7884 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=328 adj=[128, 192, 192, 192, 160, 80, 46, 31] bipartite=False swaps=10166 max_clique_split_avg=1
+n=8 graph=329 adj=[128, 192, 192, 192, 192, 192, 62, 63] bipartite=True swaps=1880 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=330 adj=[128, 192, 224, 224, 224, 28, 30, 31] bipartite=True swaps=994 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=332 adj=[128, 224, 224, 224, 224, 30, 30, 31] bipartite=True swaps=2844 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=331 adj=[128, 224, 152, 100, 100, 26, 26, 7] bipartite=False swaps=7454 max_clique_split_avg=1
+n=8 graph=333 adj=[130, 65, 176, 176, 76, 76, 50, 13] bipartite=True swaps=11192 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=334 adj=[130, 65, 176, 176, 76, 76, 178, 77] bipartite=True swaps=4712 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=335 adj=[130, 65, 224, 224, 224, 28, 30, 29] bipartite=False swaps=9564 max_clique_split_avg=1
+n=8 graph=338 adj=[144, 104, 104, 134, 97, 150, 150, 105] bipartite=True swaps=1628 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=337 adj=[136, 68, 34, 17, 200, 196, 50, 49] bipartite=True swaps=12744 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=339 adj=[144, 224, 224, 224, 97, 30, 30, 15] bipartite=False swaps=5478 max_clique_split_avg=1
+n=8 graph=336 adj=[136, 68, 34, 17, 104, 148, 146, 97] bipartite=False swaps=25152 max_clique_split_avg=1
+n=8 graph=340 adj=[160, 80, 72, 164, 162, 25, 134, 89] bipartite=True swaps=13086 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=342 adj=[160, 80, 136, 68, 162, 81, 42, 21] bipartite=True swaps=9690 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=343 adj=[160, 80, 136, 68, 162, 81, 170, 85] bipartite=True swaps=12568 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=341 adj=[160, 80, 136, 68, 34, 17, 138, 69] bipartite=True swaps=13166 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=344 adj=[160, 80, 168, 84, 138, 69, 170, 85] bipartite=True swaps=4940 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=345 adj=[160, 80, 224, 208, 42, 21, 14, 13] bipartite=False swaps=11584 max_clique_split_avg=1
+n=8 graph=347 adj=[160, 144, 136, 68, 66, 65, 56, 7] bipartite=True swaps=13230 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=348 adj=[160, 144, 136, 68, 66, 65, 184, 71] bipartite=True swaps=19240 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=346 adj=[160, 96, 144, 80, 12, 3, 138, 69] bipartite=False swaps=25028 max_clique_split_avg=1
+n=8 graph=349 adj=[160, 160, 80, 80, 12, 3, 140, 67] bipartite=True swaps=8670 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=350 adj=[160, 160, 80, 80, 140, 67, 172, 83] bipartite=True swaps=6712 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=351 adj=[176, 168, 152, 70, 69, 67, 184, 71] bipartite=True swaps=3260 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=352 adj=[192, 40, 24, 6, 196, 194, 49, 49] bipartite=True swaps=9070 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=353 adj=[192, 48, 136, 68, 194, 194, 57, 53] bipartite=False swaps=18572 max_clique_split_avg=1
+n=8 graph=356 adj=[192, 48, 200, 52, 202, 202, 53, 53] bipartite=True swaps=6422 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=355 adj=[192, 48, 200, 52, 138, 74, 37, 21] bipartite=True swaps=8606 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=357 adj=[192, 48, 224, 224, 194, 14, 29, 29] bipartite=False swaps=7968 max_clique_split_avg=1
+n=8 graph=354 adj=[192, 48, 168, 84, 138, 70, 41, 21] bipartite=False swaps=20860 max_clique_split_avg=1
+n=8 graph=358 adj=[192, 56, 56, 198, 198, 198, 57, 57] bipartite=True swaps=2700 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=359 adj=[192, 132, 34, 224, 224, 28, 25, 27] bipartite=False swaps=7822 max_clique_split_avg=1
+n=8 graph=360 adj=[192, 144, 136, 68, 34, 208, 41, 39] bipartite=False swaps=16536 max_clique_split_avg=1
+n=8 graph=361 adj=[192, 160, 24, 196, 164, 82, 41, 27] bipartite=False swaps=11482 max_clique_split_avg=1
+n=8 graph=362 adj=[192, 160, 72, 20, 168, 82, 37, 19] bipartite=False swaps=15886 max_clique_split_avg=1
+n=8 graph=363 adj=[192, 160, 72, 36, 224, 26, 21, 19] bipartite=False swaps=13666 max_clique_split_avg=1
+n=8 graph=366 adj=[192, 160, 80, 224, 164, 26, 13, 27] bipartite=False swaps=7956 max_clique_split_avg=1
+n=8 graph=365 adj=[192, 160, 80, 48, 140, 74, 37, 19] bipartite=False swaps=14796 max_clique_split_avg=1
+n=8 graph=364 adj=[192, 160, 80, 48, 12, 10, 5, 3] bipartite=True swaps=22188 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=367 adj=[192, 160, 96, 144, 72, 6, 21, 11] bipartite=False swaps=19522 max_clique_split_avg=1
+n=8 graph=368 adj=[192, 160, 96, 144, 104, 22, 21, 11] bipartite=False swaps=15022 max_clique_split_avg=1
+n=8 graph=369 adj=[192, 160, 96, 224, 224, 30, 29, 27] bipartite=True swaps=3992 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=370 adj=[192, 160, 112, 112, 140, 14, 13, 19] bipartite=False swaps=14860 max_clique_split_avg=1
+n=8 graph=371 adj=[192, 160, 144, 224, 100, 26, 25, 15] bipartite=False swaps=11060 max_clique_split_avg=1
+n=8 graph=373 adj=[192, 160, 224, 224, 224, 30, 29, 31] bipartite=True swaps=7032 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=372 adj=[192, 160, 208, 208, 44, 82, 45, 15] bipartite=False swaps=7996 max_clique_split_avg=1
+n=8 graph=374 adj=[192, 192, 40, 20, 168, 84, 35, 19] bipartite=False swaps=8996 max_clique_split_avg=1
+n=8 graph=375 adj=[192, 192, 40, 20, 200, 196, 51, 51] bipartite=False swaps=5940 max_clique_split_avg=1
+n=8 graph=376 adj=[192, 192, 48, 48, 12, 12, 3, 3] bipartite=True swaps=11702 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=377 adj=[192, 192, 48, 48, 140, 76, 35, 19] bipartite=True swaps=9676 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=378 adj=[192, 192, 48, 48, 204, 204, 51, 51] bipartite=True swaps=1260 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=379 adj=[192, 192, 48, 112, 140, 140, 11, 51] bipartite=False swaps=10356 max_clique_split_avg=1
+n=8 graph=380 adj=[192, 192, 96, 144, 40, 148, 7, 43] bipartite=False swaps=15148 max_clique_split_avg=1
+n=8 graph=382 adj=[192, 192, 160, 48, 200, 76, 51, 23] bipartite=False swaps=9704 max_clique_split_avg=1
+n=8 graph=381 adj=[192, 192, 144, 48, 12, 200, 35, 39] bipartite=False swaps=9558 max_clique_split_avg=1
+n=8 graph=383 adj=[192, 192, 160, 80, 40, 20, 11, 7] bipartite=False swaps=13230 max_clique_split_avg=1
+n=8 graph=385 adj=[192, 192, 160, 96, 224, 28, 27, 23] bipartite=True swaps=8080 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=384 adj=[192, 192, 160, 80, 168, 84, 43, 23] bipartite=False swaps=8798 max_clique_split_avg=1
+n=8 graph=386 adj=[192, 192, 160, 144, 40, 20, 3, 15] bipartite=False swaps=19958 max_clique_split_avg=1
+n=8 graph=389 adj=[192, 192, 160, 160, 96, 28, 19, 15] bipartite=True swaps=9200 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=390 adj=[192, 192, 160, 160, 224, 28, 19, 31] bipartite=True swaps=7538 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=387 adj=[192, 192, 160, 144, 40, 84, 35, 15] bipartite=False swaps=13610 max_clique_split_avg=1
+n=8 graph=388 adj=[192, 192, 160, 144, 72, 68, 51, 15] bipartite=False swaps=13080 max_clique_split_avg=1
+n=8 graph=393 adj=[192, 192, 192, 48, 200, 200, 55, 55] bipartite=True swaps=2164 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=391 adj=[192, 192, 160, 224, 224, 28, 27, 31] bipartite=True swaps=6896 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=394 adj=[192, 192, 192, 144, 40, 208, 39, 47] bipartite=True swaps=10112 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=392 adj=[192, 192, 176, 176, 76, 76, 51, 15] bipartite=False swaps=8168 max_clique_split_avg=1
+n=8 graph=395 adj=[192, 192, 192, 160, 96, 24, 23, 15] bipartite=True swaps=10080 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=396 adj=[192, 192, 192, 160, 160, 24, 7, 31] bipartite=True swaps=5360 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=397 adj=[192, 192, 192, 160, 160, 88, 39, 31] bipartite=False swaps=7536 max_clique_split_avg=1
+n=8 graph=398 adj=[192, 192, 192, 192, 160, 80, 47, 31] bipartite=False swaps=4088 max_clique_split_avg=1
+n=8 graph=399 adj=[192, 192, 192, 192, 192, 192, 63, 63] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=400 adj=[192, 192, 224, 224, 224, 28, 31, 31] bipartite=True swaps=4404 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=402 adj=[192, 224, 224, 224, 224, 30, 31, 31] bipartite=True swaps=448 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=403 adj=[200, 196, 50, 49, 204, 204, 51, 51] bipartite=True swaps=4532 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=404 adj=[224, 28, 226, 226, 226, 29, 29, 29] bipartite=True swaps=256 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=401 adj=[192, 224, 176, 176, 76, 14, 19, 15] bipartite=False swaps=6404 max_clique_split_avg=1
+n=8 graph=408 adj=[224, 224, 224, 224, 224, 31, 31, 31] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=407 adj=[224, 224, 208, 208, 44, 19, 15, 15] bipartite=False swaps=8040 max_clique_split_avg=1
+n=8 graph=409 adj=[240, 240, 240, 240, 15, 15, 15, 15] bipartite=True swaps=0 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=406 adj=[224, 208, 176, 112, 14, 13, 11, 7] bipartite=True swaps=8358 max_clique_split_avg=1 max_split_avg=2
+n=8 graph=405 adj=[224, 208, 168, 84, 42, 21, 11, 7] bipartite=False swaps=11670 max_clique_split_avg=1
+clique: 581 graphs x 3 rules, 4605362 swaps checked, 132 s
+clique: OK (Lemma C holds; bipartite split averages <= 2)
+rc=0

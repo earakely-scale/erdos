@@ -1,0 +1,11 @@
+top2 n=4 eps=1/2: S = 2.109375
+top2 n=20 eps=1/10: S = 2.242756
+top2 n=200 eps=1/100: S = 2.268332
+top2 n=oo eps=1/2: S = 2.222222222  (5/2 - S = 2.778e-01)
+top2 n=oo eps=1/10: S = 2.448753463  (5/2 - S = 5.125e-02)
+top2 n=oo eps=1/100: S = 2.494987500  (5/2 - S = 5.012e-03)
+top2 n=oo eps=1/10000: S = 2.499949999  (5/2 - S = 5.000e-05)
+top2 n=oo eps=1/1000000: S = 2.499999500  (5/2 - S = 5.000e-07)
+top2 Poisson limit 2*int_0^oo e^(-2t)(1+t)^2 dt = 5/2
+top2: OK (exceeds 2, limit 5/2)
+rc=0

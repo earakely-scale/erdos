@@ -1,0 +1,6 @@
+cycle C_5: 3000 maximum-a rules, max full-support split avg = 17/8 (at a=[486850, 341915, 87249, 239551, 586191] I=0b0), rules above 2: 2019, rules attaining 2: 981, 0 s
+cycle C_7: 3000 maximum-a rules, max full-support split avg = 2 (at a=[133358, 99973, 467334, 10728, 621695, 510602, 652912] I=0b10001), rules above 2: 0, rules attaining 2: 3000, 2 s
+cycle C_9: 3000 maximum-a rules, max full-support split avg = 2 (at a=[733075, 646174, 274236, 542321, 363966, 40673, 215451, 825072, 267327] I=0b11), rules above 2: 0, rules attaining 2: 3000, 13 s
+cycle C_11: 3000 maximum-a rules, max full-support split avg = 2 (at a=[872294, 297749, 736993, 388407, 557245, 322967, 969637, 878638, 427155, 366949, 392335] I=0b1100000), rules above 2: 0, rules attaining 2: 3000, 120 s
+cycle: OK (C_5 exceeds 2, longer odd cycles stay <= 2)
+rc=0

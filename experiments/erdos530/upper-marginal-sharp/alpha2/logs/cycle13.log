@@ -1,0 +1,3 @@
+cycle C_13: 200 maximum-a rules, max full-support split avg = 2 (at a=[879070, 605347, 287724, 312921, 900907, 138507, 453167, 492307, 985754, 94964, 153527, 967559, 243289] I=0b11), rules above 2: 0, rules attaining 2: 200, 67 s
+cycle: OK (C_5 exceeds 2, longer odd cycles stay <= 2)
+rc=0
