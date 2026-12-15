@@ -1,0 +1,31 @@
+C5 + 3K1 full-support control: maximum=17/8 (all 256 patterns checked)
+C5 + 3K1 graph=12 adj=[18, 5, 10, 20, 9, 0, 0, 0] bound=2
+normalized core order pairs=1440 feasible=37 interleavings=56 orbit_size=60 generic_reps=612 generic_labelled=36720 abstract_reps=18720 abstract_labelled=1123200 enumeration_cpu_s=8.276
+1,000 independently drawn labelled rules per family normalized into their lists
+generic representative tables sha256=efe60b99674dd606021c679cc2b2dc94d557d6d3ee1c8389aa82d204ec0917ef
+abstract representative tables sha256=bcbac76a8d69bf7813838d7654033e6ad37b9146040bed64d84c32413fd3c9ee
+C5 + 3K1 generic representatives rules=612 split_rules=283 cuts=283 max_depth=1 max_root_S=17/8 cuts_per_rule={0: 329, 1: 283}
+cut parents={'root': 283}
+axis=0 midpoint_counts=[]
+axis=1 midpoint_counts=[('1/2', 283)]
+axis=2 midpoint_counts=[]
+axis=3 midpoint_counts=[]
+axis=4 midpoint_counts=[]
+axis=5 midpoint_counts=[]
+axis=6 midpoint_counts=[]
+axis=7 midpoint_counts=[]
+common grid interiors: [[], ['1/2'], [], [], [], [], [], []] boxes= 2
+C5 + 3K1 all abstract representatives rules=18720 split_rules=2500 cuts=2658 max_depth=2 max_root_S=17/8 cuts_per_rule={0: 16220, 1: 2342, 2: 158}
+cut parents={'lower': 158, 'root': 2500}
+axis=0 midpoint_counts=[('1/2', 1346)]
+axis=1 midpoint_counts=[('1/2', 1098)]
+axis=2 midpoint_counts=[('1/2', 214)]
+axis=3 midpoint_counts=[]
+axis=4 midpoint_counts=[]
+axis=5 midpoint_counts=[]
+axis=6 midpoint_counts=[]
+axis=7 midpoint_counts=[]
+common grid interiors: [['1/2'], ['1/2'], ['1/2'], [], [], [], [], []] boxes= 8
+certificate_cpu_s=179.212
+ALL VERIFIED
+wall_s=253.022 cpu_s=191.854 rc=0

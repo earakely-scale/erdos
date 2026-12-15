@@ -1,0 +1,7 @@
+C5 + 3K1 full-support control: maximum=17/8 (all 256 patterns checked)
+n=8 triangle_free=410 nonbipartite=107 girths={5: 104, 7: 3} selected=104
+seed=530 distinct rules per graph and family=100 bound=199/100
+VIOLATION H_adj=[0, 0, 0, 192, 160, 80, 40, 24] witness=[250263, 735085, 924323, 842970, 994771, 126036, 905317, 690171] pi=['1', '1', '1', '1', '1', '1', '1', '1'] S=2 bound=199/100
+interior pi=(999/1000)^8 S=1996011984009988017003967033984996007997999999999/1000000000000000000000000000000000000000000000000 > 199/100
+VIOLATION VERIFIED
+wall_s=7.285 cpu_s=4.445 rc=1
