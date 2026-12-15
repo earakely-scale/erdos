@@ -1,0 +1,6 @@
+split_full n=11 k=5: 300 weight vectors, every pattern, every split, every lemma
+300 rules, 53144100 patterns; max mu 5/1; case Omega: 19676 patterns in 113 rules, max mu there 5/1, 2 rules attain mu = k there
+digest fnv1a64 6d38f96724f7674e over 300 rules
+rules with mu > k: 0 (expected 0); rules with a lemma failure: 0; OK
+$ python3 split_check.py 11 --random 300 --seed 111 --dump-weights | split_full 11 --jobs 4
+rc=0

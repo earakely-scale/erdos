@@ -1,0 +1,8 @@
+split_check n=7 k=3 patterns=all lemma_every=1
+148 rules from ../cmax/logs/rules7.json
+weights from rules7_weights.json: each vector must rebuild its rule exactly
+max mu over all rules and patterns: 3
+all 148 weight vectors rebuild their rules; Lemma D and F2 ran on every rule, Lemma E and Prop. F on every rule with index divisible by 1; case Omega: 3232 patterns in 93 rules, max mu there 3
+rules with mu > k: 0 (expected 0); rules with a lemma failure: 0; 12 s; OK
+$ python3 split_check.py 7 --rules ../cmax/logs/rules7.json --weights rules7_weights.json
+rc=0

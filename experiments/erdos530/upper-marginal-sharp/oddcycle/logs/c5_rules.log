@@ -1,0 +1,14 @@
+split_check n=5 k=2 patterns=all lemma_every=1
+12 rules from ../cmax/logs/rules5.json
+weights from rules5_weights.json: each vector must rebuild its rule exactly
+rule 9: mu > k at 2 patterns, max 17/8 at D=00000 O=11111
+  mu = 17/8 at D=00000 O=11111 (bit v from the right is vertex v)
+  mu = 17/8 at D=10000 O=01111 (bit v from the right is vertex v)
+rule 11: mu > k at 2 patterns, max 17/8 at D=00000 O=11111
+  mu = 17/8 at D=00000 O=11111 (bit v from the right is vertex v)
+  mu = 17/8 at D=00100 O=11011 (bit v from the right is vertex v)
+max mu over all rules and patterns: 17/8
+all 12 weight vectors rebuild their rules; Lemma D and F2 ran on every rule, Lemma E and Prop. F on every rule with index divisible by 1; case Omega: 66 patterns in 6 rules, max mu there 17/8
+rules with mu > k: 2 (expected 2); rules with a lemma failure: 0; 0 s; OK
+$ python3 split_check.py 5 --rules ../cmax/logs/rules5.json --weights rules5_weights.json --expect-fail 2
+rc=0

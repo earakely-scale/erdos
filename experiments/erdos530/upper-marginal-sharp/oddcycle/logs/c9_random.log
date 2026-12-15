@@ -1,0 +1,16 @@
+split_check n=9 k=4 patterns=all lemma_every=10
+  1000 rules, max mu 4, 122 s
+  2000 rules, max mu 4, 218 s
+  3000 rules, max mu 4, 323 s
+  4000 rules, max mu 4, 446 s
+  5000 rules, max mu 4, 562 s
+  6000 rules, max mu 4, 671 s
+  7000 rules, max mu 4, 757 s
+  8000 rules, max mu 4, 840 s
+  9000 rules, max mu 4, 909 s
+  10000 rules, max mu 4, 995 s
+10000 random rules (0 non-generic draws redrawn); max mu 4; rules whose max mu = k, by the case of the first maximising pattern: [('dominant', 680), ('zero', 9320)]
+case Omega (open in NOTES.md): 289840 patterns in 4050 rules, max mu there 4, 184 rules attain mu = k there
+rules with mu > k: 0 (expected 0); rules with a lemma failure: 0; 995 s; OK
+$ python3 split_check.py 9 --random 10000 --seed 9 --lemma-every 10
+rc=0

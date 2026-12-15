@@ -1,0 +1,16 @@
+split_check n=11 k=5 patterns=rv lemma_every=10
+  1000 rules, max mu 5, 179 s
+  2000 rules, max mu 5, 351 s
+  3000 rules, max mu 5, 526 s
+  4000 rules, max mu 5, 696 s
+  5000 rules, max mu 5, 850 s
+  6000 rules, max mu 5, 941 s
+  7000 rules, max mu 5, 1044 s
+  8000 rules, max mu 5, 1152 s
+  9000 rules, max mu 5, 1256 s
+  10000 rules, max mu 5, 1352 s
+10000 random rules (0 non-generic draws redrawn); max mu 5; rules whose max mu = k, by the case of the first maximising pattern: [('Omega', 60), ('dominant', 5556), ('fold', 3738)]
+case Omega (open in NOTES.md): 721808 patterns in 3798 rules, max mu there 5, 86 rules attain mu = k there
+rules with mu > k: 0 (expected 0); rules with a lemma failure: 0; 1352 s; OK
+$ python3 split_check.py 11 --random 10000 --seed 11 --patterns rv --lemma-every 10
+rc=0

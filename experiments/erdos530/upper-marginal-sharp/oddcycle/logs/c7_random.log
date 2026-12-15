@@ -1,0 +1,10 @@
+split_check n=7 k=3 patterns=all lemma_every=1
+  1000 rules, max mu 3, 21 s
+  2000 rules, max mu 3, 43 s
+  3000 rules, max mu 3, 62 s
+3000 random rules (0 non-generic draws redrawn); max mu 3; rules whose max mu = k, by the case of the first maximising pattern: [('Omega', 366), ('dominant', 474), ('zero', 2160)]
+case Omega (open in NOTES.md): 34148 patterns in 1285 rules, max mu there 3, 538 rules attain mu = k there
+digest fnv1a64 a8165aa27f0ef8e1 over 3000 rules (patterns=all)
+rules with mu > k: 0 (expected 0); rules with a lemma failure: 0; 62 s; OK
+$ python3 split_check.py 7 --random 3000 --seed 7 --digest
+rc=0

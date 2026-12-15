@@ -1,0 +1,39 @@
+#!/bin/sh
+# Reruns every check of NOTES.md; each log ends with its command line and exit code.
+# Python part about 36 min at load 7-11 (longer at higher load), split_full part about 12 min, on 4 cores.
+# With arguments, runs only the named logs (e.g. ./run_all.sh c7_rules.log full11.log).
+# Exits 1 if any child exits nonzero or two digests differ (every log is still written first).
+cd "$(dirname "$0")"
+C=../cmax/logs
+fail=0
+sel() { [ -z "$ONLY" ] && return 0; case " $ONLY " in *" $1 "*) return 0;; esac; return 1; }
+ONLY="$*"
+run() { log=$1; shift; sel $log || return 0
+  python3 "$@" > logs/$log 2>&1; rc=$?; echo "\$ python3 $*" >> logs/$log; echo "rc=$rc" >> logs/$log
+  echo "$log rc=$rc"; [ $rc -eq 0 ] || fail=1; }
+# split_full: the same weight vectors as split_check.py --random (read from --dump-weights), every
+# pattern, every split, every lemma on every rule.
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+cc -O2 -pthread -o "$TMP/split_full" split_full.c || { echo "cc failed"; exit 1; }
+full() { log=$1; n=$2; m=$3; seed=$4; sel $log || return 0
+  python3 split_check.py $n --random $m --seed $seed --dump-weights > "$TMP/w" 2> logs/$log; rc=$?
+  if [ $rc -eq 0 ]; then "$TMP/split_full" $n --jobs 4 < "$TMP/w" > logs/$log 2>&1; rc=$?; fi
+  echo "\$ python3 split_check.py $n --random $m --seed $seed --dump-weights | split_full $n --jobs 4" >> logs/$log
+  echo "rc=$rc" >> logs/$log; echo "$log rc=$rc"; [ $rc -eq 0 ] || fail=1; }
+same() { sel $1 || sel $2 || return 0
+  d1=$(grep -o 'digest fnv1a64 [0-9a-f]*' logs/$1); d2=$(grep -o 'digest fnv1a64 [0-9a-f]*' logs/$2)
+  if [ -n "$d1" ] && [ "$d1" = "$d2" ]; then echo "digest $1 = $2: $d1"; else echo "DIGEST MISMATCH $1 / $2"; fail=1; fi; }
+
+run c5_rules.log split_check.py 5 --rules $C/rules5.json --weights rules5_weights.json --expect-fail 2
+run c7_rules.log split_check.py 7 --rules $C/rules7.json --weights rules7_weights.json
+run c7_random.log split_check.py 7 --random 3000 --seed 7 --digest
+run c9_random.log split_check.py 9 --random 10000 --seed 9 --lemma-every 10
+run c11_random_rv.log split_check.py 11 --random 10000 --seed 11 --patterns rv --lemma-every 10
+run c11_random_all.log split_check.py 11 --random 300 --seed 111 --lemma-every 10 --digest
+full full7.log 7 3000 7
+full full9.log 9 10000 9
+full full11.log 11 10000 11
+full full11_300.log 11 300 111
+same c7_random.log full7.log
+same c11_random_all.log full11_300.log
+if [ $fail -eq 0 ]; then echo "ALL RUNS PASSED"; else echo "SOME RUN FAILED"; exit 1; fi

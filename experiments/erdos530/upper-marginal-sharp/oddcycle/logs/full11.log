@@ -1,0 +1,6 @@
+split_full n=11 k=5: 10000 weight vectors, every pattern, every split, every lemma
+10000 rules, 1771470000 patterns; max mu 5/1; case Omega: 721808 patterns in 3798 rules, max mu there 5/1, 86 rules attain mu = k there
+digest fnv1a64 fd23c0af5f0fafcf over 10000 rules
+rules with mu > k: 0 (expected 0); rules with a lemma failure: 0; OK
+$ python3 split_check.py 11 --random 10000 --seed 11 --dump-weights | split_full 11 --jobs 4
+rc=0
