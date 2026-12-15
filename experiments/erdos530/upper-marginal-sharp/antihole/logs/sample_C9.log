@@ -1,0 +1,66 @@
+listed classes 1903
+orbit sizes {size: classes} {6: 1, 18: 1902} rules 34242
+batch 1 distribution 0 drawn 10000 kept (generic) 10000 missing 0
+batch 2 distribution 1 drawn 20000 kept (generic) 19647 missing 0
+batch 3 distribution 2 drawn 30000 kept (generic) 29625 missing 0
+batch 4 distribution 0 drawn 40000 kept (generic) 39625 missing 0
+batch 5 distribution 1 drawn 50000 kept (generic) 49308 missing 0
+batch 6 distribution 2 drawn 60000 kept (generic) 59286 missing 0
+batch 7 distribution 0 drawn 70000 kept (generic) 69286 missing 0
+batch 8 distribution 1 drawn 80000 kept (generic) 78929 missing 0
+batch 9 distribution 2 drawn 90000 kept (generic) 88905 missing 0
+batch 10 distribution 0 drawn 100000 kept (generic) 98905 missing 0
+batch 11 distribution 1 drawn 110000 kept (generic) 108595 missing 0
+batch 12 distribution 2 drawn 120000 kept (generic) 118572 missing 0
+batch 13 distribution 0 drawn 130000 kept (generic) 128572 missing 0
+batch 14 distribution 1 drawn 140000 kept (generic) 138241 missing 0
+batch 15 distribution 2 drawn 150000 kept (generic) 148219 missing 0
+batch 16 distribution 0 drawn 160000 kept (generic) 158219 missing 0
+batch 17 distribution 1 drawn 170000 kept (generic) 167909 missing 0
+batch 18 distribution 2 drawn 180000 kept (generic) 177892 missing 0
+batch 19 distribution 0 drawn 190000 kept (generic) 187892 missing 0
+batch 20 distribution 1 drawn 200000 kept (generic) 197539 missing 0
+batch 21 distribution 2 drawn 210000 kept (generic) 207523 missing 0
+batch 22 distribution 0 drawn 220000 kept (generic) 217523 missing 0
+batch 23 distribution 1 drawn 230000 kept (generic) 227156 missing 0
+batch 24 distribution 2 drawn 240000 kept (generic) 237144 missing 0
+batch 25 distribution 0 drawn 250000 kept (generic) 247144 missing 0
+batch 26 distribution 1 drawn 260000 kept (generic) 256797 missing 0
+batch 27 distribution 2 drawn 270000 kept (generic) 266781 missing 0
+batch 28 distribution 0 drawn 280000 kept (generic) 276781 missing 0
+batch 29 distribution 1 drawn 290000 kept (generic) 286414 missing 0
+batch 30 distribution 2 drawn 300000 kept (generic) 296382 missing 0
+batch 31 distribution 0 drawn 310000 kept (generic) 306382 missing 0
+batch 32 distribution 1 drawn 320000 kept (generic) 316022 missing 0
+batch 33 distribution 2 drawn 330000 kept (generic) 326009 missing 0
+batch 34 distribution 0 drawn 340000 kept (generic) 336008 missing 0
+batch 35 distribution 1 drawn 350000 kept (generic) 345659 missing 0
+batch 36 distribution 2 drawn 360000 kept (generic) 355642 missing 0
+batch 37 distribution 0 drawn 370000 kept (generic) 365642 missing 0
+batch 38 distribution 1 drawn 380000 kept (generic) 375314 missing 0
+batch 39 distribution 2 drawn 390000 kept (generic) 385298 missing 0
+batch 40 distribution 0 drawn 400000 kept (generic) 395298 missing 0
+batch 41 distribution 1 drawn 410000 kept (generic) 404938 missing 0
+batch 42 distribution 2 drawn 420000 kept (generic) 414915 missing 0
+batch 43 distribution 0 drawn 430000 kept (generic) 424915 missing 0
+batch 44 distribution 1 drawn 440000 kept (generic) 434585 missing 0
+batch 45 distribution 2 drawn 450000 kept (generic) 444564 missing 0
+batch 46 distribution 0 drawn 460000 kept (generic) 454564 missing 0
+batch 47 distribution 1 drawn 470000 kept (generic) 464221 missing 0
+batch 48 distribution 2 drawn 480000 kept (generic) 474197 missing 0
+batch 49 distribution 0 drawn 490000 kept (generic) 484197 missing 0
+batch 50 distribution 1 drawn 500000 kept (generic) 493892 missing 0
+batch 51 distribution 2 drawn 510000 kept (generic) 503876 missing 0
+batch 52 distribution 0 drawn 520000 kept (generic) 513876 missing 0
+batch 53 distribution 1 drawn 530000 kept (generic) 523538 missing 0
+batch 54 distribution 2 drawn 540000 kept (generic) 533512 missing 0
+batch 55 distribution 0 drawn 550000 kept (generic) 543512 missing 0
+batch 56 distribution 1 drawn 560000 kept (generic) 553166 missing 0
+batch 57 distribution 2 drawn 570000 kept (generic) 563146 missing 0
+batch 58 distribution 0 drawn 580000 kept (generic) 573146 missing 0
+batch 59 distribution 1 drawn 590000 kept (generic) 582842 missing 0
+batch 60 distribution 2 drawn 600000 kept (generic) 592827 missing 0
+batch 61 distribution 0 drawn 607173 kept (generic) 600000 missing 0
+samples kept 600000 of 607173 drawn; distinct rules hit 27687 classes hit 1898 of 1903
+ALL SAMPLED RULES IN THE LIST
+[sample_C9] rc=0 81s: python3 -B c9_sample_check.py logs/rules_C9.json 600000

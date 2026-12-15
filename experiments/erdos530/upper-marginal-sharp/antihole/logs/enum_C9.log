@@ -1,0 +1,27 @@
+C9 branching X 436 split depth 18 samples 60000 jobs dir /home/oas-founder/ws/drafts/t-999d5a5e8d/jobs_C9
+frontier nodes (jobs) 926 frontier stats {'nodes': 7691, 'sample': 7646, 'cert2': 5838, 'cert3': 0, 'lp_feasible': 44, 'lp_farkas': 2} 1 s
+jobs to run 592 already done 334
+job 336 done 1 / 592 3 s
+job 363 done 30 / 592 27 s
+job 393 done 59 / 592 42 s
+job 420 done 88 / 592 55 s
+job 446 done 117 / 592 70 s
+job 481 done 146 / 592 86 s
+job 509 done 175 / 592 99 s
+job 539 done 204 / 592 109 s
+job 558 done 233 / 592 119 s
+job 596 done 262 / 592 128 s
+job 625 done 291 / 592 137 s
+job 652 done 320 / 592 148 s
+job 680 done 349 / 592 162 s
+job 713 done 378 / 592 172 s
+job 741 done 407 / 592 187 s
+job 771 done 436 / 592 201 s
+job 800 done 465 / 592 217 s
+job 829 done 494 / 592 226 s
+job 858 done 523 / 592 237 s
+job 887 done 552 / 592 249 s
+job 916 done 581 / 592 263 s
+subtree stats (summed over jobs): {'nodes': 4476466, 'sample': 4444351, 'cert2': 15797198, 'cert3': 2382, 'lp_feasible': 31189, 'lp_farkas': 714} pruned branches with exact certificates 15800294
+generic max-a rules 34242 up to dihedral symmetry of C9 1903 time 2216
+[enum_C9] rc=0 2218s: python3 -B enum_fast.py C9 logs/rules_C9.json --workers 3 --jobs /home/oas-founder/ws/drafts/t-999d5a5e8d/jobs_C9

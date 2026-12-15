@@ -1,0 +1,13 @@
+listed classes 1903
+orbit sizes {size: classes} {6: 1, 18: 1902} rules 34242
+negative control: dropped class 1222
+batch 1 distribution 0 drawn 10000 kept (generic) 10000 missing 12
+batch 2 distribution 1 drawn 20000 kept (generic) 19647 missing 12
+batch 3 distribution 2 drawn 30000 kept (generic) 29625 missing 12
+batch 4 distribution 0 drawn 40000 kept (generic) 39625 missing 22
+batch 5 distribution 1 drawn 50000 kept (generic) 49308 missing 22
+batch 6 distribution 2 drawn 60000 kept (generic) 59286 missing 22
+batch 7 distribution 0 drawn 60714 kept (generic) 60000 missing 24
+samples kept 60000 of 60714 drawn; distinct rules hit 12978 classes hit 1666 of 1903
+MISSING: 24 sampled rules are not in the list; the first comes from a = [14052184, 4389124, 1833842, 5007851, 6942641, 13660441, 7571056, 1542094, 5618405]
+[sample_C9_neg] rc=1 11s: python3 -B c9_sample_check.py logs/rules_C9.json 60000 --negative

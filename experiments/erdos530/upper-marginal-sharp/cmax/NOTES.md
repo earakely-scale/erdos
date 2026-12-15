@@ -67,9 +67,10 @@ So the C₇ result says more: **for every max-a rule on C₇ and every pattern (
 ## 3. Longer cycles: cost
 
 C₉ has 255 comparison forms (C₅: 15, C₇: 63). The certified enumeration grew from 2 039 LPs (C₅, 3 s) to 179 780 (C₇, 5 min). Extrapolated, C₉ would take hours, so it was not run. The Bernstein step itself is cheap (C₇: 16 s for 148 rules).
+*Update (t-999d5a5e8d):* C₉ was later run with the fast enumerator of ../antihole/NOTES.md §2. It has 34 242 generic maximum rules, and all of them satisfy x(V) ≤ 4 with no bisection, so the conjecture of §4 holds for k = 4 too (../antihole/NOTES.md §7).
 
 ## 4. What remains open
 
-- **Odd cycles in general.** Conjecture: Σ_v ρ_vγ_v² ≤ k for every rule on C_{2k+1} and every π. It is proved here for k ≤ 3 (k = 1 is the triangle, a clique). With Lemmas 1a–1d, it would give the clique value for every rule on every **h-perfect** graph (STAB given by clique and odd-cycle inequalities), which includes all t-perfect graphs such as series-parallel graphs. A paper proof would need an argument that is not an edge cover: the edge inequalities alone only give (2k+1)/2.
+- **Odd cycles in general.** Conjecture: Σ_v ρ_vγ_v² ≤ k for every rule on C_{2k+1} and every π. It is proved here for k ≤ 3 (k = 1 is the triangle, a clique). k = 4 (C₉) is proved by exact computation in ../antihole/NOTES.md §7. With Lemmas 1a–1d, it would give the clique value for every rule on every **h-perfect** graph (STAB given by clique and odd-cycle inequalities), which includes all t-perfect graphs such as series-parallel graphs. A paper proof would need an argument that is not an edge cover: the edge inequalities alone only give (2k+1)/2.
   For S = K∩R of ../NOTES.md §1, any S ⊊ V(C_{2k+1}) satisfies |S| = m(S) + e(S), where m(S) ≤ k is the number of path components and e(S) the number of edges inside S. So E|S| ≤ k follows if E e(S) ≤ E(k − m(S)): the expected number of conflict edges must be paid for by the expected number of missing components. That is not proved. The Remark in §2 suggests averaging over splits first, which works for every rule on C₇ but not on C₅.
 - **The general (C_max), and κ < 2/3** (the task's main targets) are untouched by this file.

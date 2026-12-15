@@ -1,0 +1,5 @@
+C11 branching 1849 max choices 22
+dist 0 samples 20000 distinct 15717 f1 13153 f2 1704 chao1 66480
+dist 1 samples 40000 distinct 22694 f1 16639 f2 3027 chao1 68425
+dist 2 samples 60000 distinct 24496 f1 17064 f2 3193 chao1 70092
+[sample_C11] rc=0 399s: python3 -B sample_count.py C11 60000
