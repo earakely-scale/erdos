@@ -1,0 +1,24 @@
+H5:m5#1                  m= 5 matchings=  11 odd-set facets=1 (sizes [5]) all valid and facet-defining
+H5:m6#1                  m= 6 matchings=  13 odd-set facets=2 (sizes [3, 5]) all valid and facet-defining
+H5:m7#1                  m= 7 matchings=  15 odd-set facets=4 (sizes [3, 3, 3, 5]) all valid and facet-defining
+H5:m7#2                  m= 7 matchings=  16 odd-set facets=3 (sizes [3, 3, 5]) all valid and facet-defining
+H5:m8#1                  m= 8 matchings=  18 odd-set facets=6 (sizes [3, 3, 3, 3, 3, 5]) all valid and facet-defining
+H5:m8#2                  m= 8 matchings=  19 odd-set facets=5 (sizes [3, 3, 3, 3, 5]) all valid and facet-defining
+H5:m9#1                  m= 9 matchings=  22 odd-set facets=8 (sizes [3, 3, 3, 3, 3, 3, 3, 5]) all valid and facet-defining
+H5:m10#1                 m=10 matchings=  26 odd-set facets=11 (sizes [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5]) all valid and facet-defining
+H7:C7+1:m8#1             m= 8 matchings=  34 odd-set facets=2 (sizes [3, 7]) all valid and facet-defining
+H7:C7+1:m8#2             m= 8 matchings=  35 odd-set facets=2 (sizes [5, 7]) all valid and facet-defining
+H7:theta(2,3,3):m8#1     m= 8 matchings=  34 odd-set facets=3 (sizes [5, 5, 7]) all valid and facet-defining
+H7:C7+2:m9#1             m= 9 matchings=  40 odd-set facets=4 (sizes [3, 3, 5, 7]) all valid and facet-defining
+H7:C7+2:m9#2             m= 9 matchings=  41 odd-set facets=4 (sizes [3, 5, 5, 7]) all valid and facet-defining
+H7:C7+2:m9#3             m= 9 matchings=  39 odd-set facets=4 (sizes [3, 3, 5, 7]) all valid and facet-defining
+H7:C7+2:m9#4             m= 9 matchings=  40 odd-set facets=3 (sizes [3, 5, 7]) all valid and facet-defining
+H7:C7+2:m9#5             m= 9 matchings=  42 odd-set facets=3 (sizes [3, 3, 7]) all valid and facet-defining
+H7:C7+2:m9#6             m= 9 matchings=  42 odd-set facets=4 (sizes [3, 5, 5, 7]) all valid and facet-defining
+H7:C7+2:m9#7             m= 9 matchings=  42 odd-set facets=3 (sizes [3, 5, 7]) all valid and facet-defining
+H7:C7+2:m9#8             m= 9 matchings=  40 odd-set facets=4 (sizes [3, 3, 5, 7]) all valid and facet-defining
+H7:C7+2:m9#9             m= 9 matchings=  43 odd-set facets=3 (sizes [5, 5, 7]) all valid and facet-defining
+H7:C7+2:m9#10            m= 9 matchings=  42 odd-set facets=4 (sizes [5, 5, 5, 7]) all valid and facet-defining
+checked 83 odd-set inequalities: valid, tight matchings of affine rank m-1
+command: lg_check.py facets  rc=0
+[facets] rc=0 9s: python3 lg_check.py facets

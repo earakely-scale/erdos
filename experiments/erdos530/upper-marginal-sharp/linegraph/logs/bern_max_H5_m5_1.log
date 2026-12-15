@@ -1,0 +1,3 @@
+H5:m5#1                  max-matching rules (distinct, from 300 samples)=59: S=11111 x(E(S)) <= 2 certified on the whole box; bisections per rule {0: 39, 1: 4, 2: 2, 3: 7, 4: 4, 5: 1, 6: 2}; seconds=0.1
+command: lg_check.py bern --only H5:m5#1 --samples 300 --all-sets  rc=0
+[bern_max_H5_m5_1] rc=0 9s: python3 lg_check.py bern --only H5:m5#1 --samples 300 --all-sets

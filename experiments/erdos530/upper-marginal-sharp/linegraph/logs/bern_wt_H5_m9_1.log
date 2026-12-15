@@ -1,0 +1,3 @@
+H5:m9#1                  max-weight rules (distinct, from 300 samples)=300: S=11111 x(E(S)) <= 2 certified on the whole box; bisections per rule {0: 141, 1: 24, 2: 7, 3: 44, 4: 11, 5: 14, 6: 13, 7: 4, 8: 5, 9: 9, 10: 3, 11: 5, 13: 6, 14: 2, 15: 2, 16: 2, 17: 1, 18: 2, 19: 1, 20: 3, 22: 1}; seconds=128.1
+command: lg_check.py bern --only H5:m9#1 --samples 300 --weight  rc=0
+[bern_wt_H5_m9_1] rc=0 134s: python3 lg_check.py bern --only H5:m9#1 --samples 300 --weight

@@ -1,0 +1,5 @@
+H7:C7+2:m9#6             max-matching rules (distinct, from 300 samples)=300: S=1111100 x(E(S)) <= 2 certified on the whole box; bisections per rule {0: 72, 1: 51, 2: 6, 3: 100, 4: 31, 5: 9, 6: 31}; seconds=165.4
+H7:C7+2:m9#6             max-matching rules (distinct, from 300 samples)=300: S=1011011 x(E(S)) <= 2 certified on the whole box; bisections per rule {0: 63, 1: 50, 2: 8, 3: 94, 4: 37, 5: 10, 6: 38}; seconds=326.4
+H7:C7+2:m9#6             max-matching rules (distinct, from 300 samples)=300: S=1111111 x(E(S)) <= 3 certified on the whole box; bisections per rule {0: 38, 1: 39, 2: 11, 3: 89, 4: 28, 5: 24, 6: 30, 7: 4, 8: 3, 9: 18, 10: 8, 11: 2, 12: 6}; seconds=495.5
+command: lg_check.py bern --only H7:C7+2:m9#6 --samples 300 --all-sets  rc=0
+[bern_max_H7_C7_2_m9_6] rc=0 498s: python3 lg_check.py bern --only H7:C7+2:m9#6 --samples 300 --all-sets

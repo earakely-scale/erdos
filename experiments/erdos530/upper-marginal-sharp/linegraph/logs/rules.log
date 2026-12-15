@@ -1,0 +1,108 @@
+H5:m5#1                  max-matching rules=1000 distinct=60 full odd set, max ratio: q=1/2:0.902344 q=9/10:0.985012 q=99/100:0.999805 q=1/10:0.395112 random:0.960811 random-near-1:0.999042
+    max ratio over all 1 odd-set facets and 6 pi: 3124390681007837703/3125000000000000000 = 0.999805018
+H5:m5#1                  max-weight   rules=1000 distinct=116 full odd set, max ratio: q=1/2:0.919922 q=9/10:0.999099 q=99/100:0.999999 q=1/10:0.395112 random:0.970737 random-near-1:0.999997
+    max ratio over all 1 odd-set facets and 6 pi: 19999980199970199/20000000000000000 = 0.999999010
+    seconds=0.8
+H5:m6#1                  max-matching rules=1000 distinct=366 full odd set, max ratio: q=1/2:0.915527 q=9/10:0.991386 q=99/100:0.999901 q=1/10:0.437846 random:0.945124 random-near-1:0.995056
+    max ratio over all 2 odd-set facets and 6 pi: 499950524402769800977749/500000000000000000000000 = 0.999901049
+H5:m6#1                  max-weight   rules=1000 distinct=670 full odd set, max ratio: q=1/2:0.929077 q=9/10:0.999139 q=99/100:0.999999 q=1/10:0.437846 random:0.984399 random-near-1:0.999905
+    max ratio over all 2 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=1.2
+H5:m7#1                  max-matching rules=1000 distinct=788 full odd set, max ratio: q=1/2:0.924774 q=9/10:0.997747 q=99/100:0.999997 q=1/10:0.473383 random:0.917796 random-near-1:0.999976
+    max ratio over all 4 odd-set facets and 6 pi: 999998059401940901851197/1000000000000000000000000 = 0.999998059
+H5:m7#1                  max-weight   rules=1000 distinct=965 full odd set, max ratio: q=1/2:0.932098 q=9/10:0.999172 q=99/100:0.999999 q=1/10:0.473385 random:0.958554 random-near-1:0.999998
+    max ratio over all 4 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=1.8
+H5:m7#2                  max-matching rules=1000 distinct=849 full odd set, max ratio: q=1/2:0.891174 q=9/10:0.989801 q=99/100:0.999899 q=1/10:0.482299 random:0.994727 random-near-1:0.996389
+    max ratio over all 3 odd-set facets and 6 pi: 1999798178001940619848799199/2000000000000000000000000000 = 0.999899089
+H5:m7#2                  max-weight   rules=1000 distinct=975 full odd set, max ratio: q=1/2:0.932648 q=9/10:0.999139 q=99/100:0.999999 q=1/10:0.482290 random:0.999838 random-near-1:0.999909
+    max ratio over all 3 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=1.7
+H5:m8#1                  max-matching rules=1000 distinct=981 full odd set, max ratio: q=1/2:0.908020 q=9/10:0.997516 q=99/100:0.999997 q=1/10:0.511858 random:0.962561 random-near-1:0.999945
+    max ratio over all 6 odd-set facets and 6 pi: 99999803999407831229461427750799/100000000000000000000000000000000 = 0.999998040
+H5:m8#1                  max-weight   rules=1000 distinct=999 full odd set, max ratio: q=1/2:0.937317 q=9/10:0.999179 q=99/100:0.999999 q=1/10:0.511073 random:0.990573 random-near-1:0.999998
+    max ratio over all 6 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=2.9
+H5:m8#2                  max-matching rules=1000 distinct=986 full odd set, max ratio: q=1/2:0.892296 q=9/10:0.997398 q=99/100:0.999997 q=1/10:0.518826 random:0.958173 random-near-1:0.999757
+    max ratio over all 5 odd-set facets and 6 pi: 99999800079885981612660719830599/100000000000000000000000000000000 = 0.999998001
+H5:m8#2                  max-weight   rules=1000 distinct=998 full odd set, max ratio: q=1/2:0.933563 q=9/10:0.999172 q=99/100:0.999999 q=1/10:0.518819 random:0.982907 random-near-1:0.999982
+    max ratio over all 5 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=2.6
+H5:m9#1                  max-matching rules=1000 distinct=1000 full odd set, max ratio: q=1/2:0.887964 q=9/10:0.997406 q=99/100:0.999997 q=1/10:0.550085 random:0.948710 random-near-1:0.999965
+    max ratio over all 8 odd-set facets and 6 pi: 999998020006879904049805800423770799/1000000000000000000000000000000000000 = 0.999998020
+H5:m9#1                  max-weight   rules=1000 distinct=1000 full odd set, max ratio: q=1/2:0.939812 q=9/10:0.999179 q=99/100:0.999999 q=1/10:0.549822 random:0.967732 random-near-1:0.999999
+    max ratio over all 8 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=4.4
+H5:m10#1                 max-matching rules=1000 distinct=1000 full odd set, max ratio: q=1/2:0.871924 q=9/10:0.997391 q=99/100:0.999997 q=1/10:0.581797 random:0.985632 random-near-1:0.999644
+    max ratio over all 11 odd-set facets and 6 pi: 1999996039610116803744841205480927862639/2000000000000000000000000000000000000000 = 0.999998020
+H5:m10#1                 max-weight   rules=1000 distinct=1000 full odd set, max ratio: q=1/2:0.940620 q=9/10:0.999179 q=99/100:0.999999 q=1/10:0.581011 random:0.995387 random-near-1:0.999965
+    max ratio over all 11 odd-set facets and 6 pi: 9999999998029996980499950399/10000000000000000000000000000 = 1.000000000
+    seconds=7.5
+H7:C7+1:m8#1             max-matching rules=1000 distinct=819 full odd set, max ratio: q=1/2:0.856522 q=9/10:0.937405 q=99/100:0.993337 q=1/10:0.397362 random:0.853182 random-near-1:0.990602
+    max ratio over all 2 odd-set facets and 6 pi: 24985644239381577214331525768199/25000000000000000000000000000000 = 0.999425770
+H7:C7+1:m8#1             max-weight   rules=1000 distinct=935 full odd set, max ratio: q=1/2:0.883850 q=9/10:0.996121 q=99/100:0.999966 q=1/10:0.397361 random:0.935044 random-near-1:0.999962
+    max ratio over all 2 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=2.5
+H7:C7+1:m8#2             max-matching rules=1000 distinct=833 full odd set, max ratio: q=1/2:0.860413 q=9/10:0.974903 q=99/100:0.999674 q=1/10:0.398484 random:0.810074 random-near-1:0.995175
+    max ratio over all 2 odd-set facets and 6 pi: 312398174352172815717395624391/312500000000000000000000000000 = 0.999674158
+H7:C7+1:m8#2             max-weight   rules=1000 distinct=967 full odd set, max ratio: q=1/2:0.893372 q=9/10:0.998357 q=99/100:0.999998 q=1/10:0.398478 random:0.815434 random-near-1:0.999950
+    max ratio over all 2 odd-set facets and 6 pi: 19999980199970199/20000000000000000 = 0.999999010
+    seconds=2.6
+H7:theta(2,3,3):m8#1     max-matching rules=1000 distinct=835 full odd set, max ratio: q=1/2:0.872284 q=9/10:0.984844 q=99/100:0.999805 q=1/10:0.397134 random:0.974270 random-near-1:0.995885
+    max ratio over all 3 odd-set facets and 6 pi: 99980504098251877156168602914193/100000000000000000000000000000000 = 0.999805041
+H7:theta(2,3,3):m8#1     max-weight   rules=1000 distinct=969 full odd set, max ratio: q=1/2:0.891846 q=9/10:0.998356 q=99/100:0.999998 q=1/10:0.397120 random:0.985793 random-near-1:0.999949
+    max ratio over all 3 odd-set facets and 6 pi: 19999980199970199/20000000000000000 = 0.999999010
+    seconds=2.8
+H7:C7+2:m9#1             max-matching rules=1000 distinct=986 full odd set, max ratio: q=1/2:0.865692 q=9/10:0.981953 q=99/100:0.999800 q=1/10:0.421984 random:0.970836 random-near-1:0.997233
+    max ratio over all 4 odd-set facets and 6 pi: 24999856391241447606545967229797/25000000000000000000000000000000 = 0.999994256
+H7:C7+2:m9#1             max-weight   rules=1000 distinct=999 full odd set, max ratio: q=1/2:0.888382 q=9/10:0.998325 q=99/100:0.999998 q=1/10:0.421188 random:0.988497 random-near-1:0.999968
+    max ratio over all 4 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=6.1
+H7:C7+2:m9#2             max-matching rules=1000 distinct=988 full odd set, max ratio: q=1/2:0.859192 q=9/10:0.982231 q=99/100:0.999801 q=1/10:0.422879 random:0.797574 random-near-1:0.992548
+    max ratio over all 4 odd-set facets and 6 pi: 249950215550745801946352668017614481/250000000000000000000000000000000000 = 0.999800862
+H7:C7+2:m9#2             max-weight   rules=1000 distinct=998 full odd set, max ratio: q=1/2:0.892593 q=9/10:0.998352 q=99/100:0.999998 q=1/10:0.422692 random:0.808457 random-near-1:0.999768
+    max ratio over all 4 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=5.2
+H7:C7+2:m9#3             max-matching rules=1000 distinct=980 full odd set, max ratio: q=1/2:0.861618 q=9/10:0.943700 q=99/100:0.993462 q=1/10:0.421319 random:0.808624 random-near-1:0.950683
+    max ratio over all 4 odd-set facets and 6 pi: 999613973710845977766791906228049999/1000000000000000000000000000000000000 = 0.999613974
+H7:C7+2:m9#3             max-weight   rules=1000 distinct=992 full odd set, max ratio: q=1/2:0.885670 q=9/10:0.996143 q=99/100:0.999966 q=1/10:0.421324 random:0.833460 random-near-1:0.998431
+    max ratio over all 4 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=5.4
+H7:C7+2:m9#4             max-matching rules=1000 distinct=985 full odd set, max ratio: q=1/2:0.861557 q=9/10:0.979386 q=99/100:0.999739 q=1/10:0.422397 random:0.888645 random-near-1:0.995463
+    max ratio over all 3 odd-set facets and 6 pi: 249951024055854244542677332913397999/250000000000000000000000000000000000 = 0.999804096
+H7:C7+2:m9#4             max-weight   rules=1000 distinct=999 full odd set, max ratio: q=1/2:0.893002 q=9/10:0.998348 q=99/100:0.999998 q=1/10:0.422391 random:0.903995 random-near-1:0.999900
+    max ratio over all 3 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=6.4
+H7:C7+2:m9#5             max-matching rules=1000 distinct=989 full odd set, max ratio: q=1/2:0.826488 q=9/10:0.939275 q=99/100:0.993455 q=1/10:0.426898 random:0.831097 random-near-1:0.991974
+    max ratio over all 3 odd-set facets and 6 pi: 62463503192762879193705772593533499/62500000000000000000000000000000000 = 0.999416051
+H7:C7+2:m9#5             max-weight   rules=1000 distinct=998 full odd set, max ratio: q=1/2:0.883301 q=9/10:0.996112 q=99/100:0.999966 q=1/10:0.426249 random:0.859520 random-near-1:0.999954
+    max ratio over all 3 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=6.7
+H7:C7+2:m9#6             max-matching rules=1000 distinct=985 full odd set, max ratio: q=1/2:0.853958 q=9/10:0.977499 q=99/100:0.999736 q=1/10:0.427482 random:0.894770 random-near-1:0.989782
+    max ratio over all 4 odd-set facets and 6 pi: 124967025029311006223117422587357207/125000000000000000000000000000000000 = 0.999736200
+H7:C7+2:m9#6             max-weight   rules=1000 distinct=1000 full odd set, max ratio: q=1/2:0.892883 q=9/10:0.998317 q=99/100:0.999998 q=1/10:0.427025 random:0.927361 random-near-1:0.999804
+    max ratio over all 4 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=7.0
+H7:C7+2:m9#7             max-matching rules=1000 distinct=981 full odd set, max ratio: q=1/2:0.848595 q=9/10:0.973871 q=99/100:0.999673 q=1/10:0.427536 random:0.720740 random-near-1:0.987511
+    max ratio over all 3 odd-set facets and 6 pi: 249951024151443508479256813073768199/250000000000000000000000000000000000 = 0.999804097
+H7:C7+2:m9#7             max-weight   rules=1000 distinct=997 full odd set, max ratio: q=1/2:0.890606 q=9/10:0.998343 q=99/100:0.999998 q=1/10:0.426967 random:0.721242 random-near-1:0.999657
+    max ratio over all 3 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=5.2
+H7:C7+2:m9#8             max-matching rules=1000 distinct=982 full odd set, max ratio: q=1/2:0.853378 q=9/10:0.936635 q=99/100:0.993336 q=1/10:0.425971 random:0.941140 random-near-1:0.974431
+    max ratio over all 4 odd-set facets and 6 pi: 999613973710865199340604350520000199/1000000000000000000000000000000000000 = 0.999613974
+H7:C7+2:m9#8             max-weight   rules=1000 distinct=996 full odd set, max ratio: q=1/2:0.886047 q=9/10:0.996122 q=99/100:0.999966 q=1/10:0.425985 random:0.949674 random-near-1:0.999618
+    max ratio over all 4 odd-set facets and 6 pi: 999999999999/1000000000000 = 1.000000000
+    seconds=4.6
+H7:C7+2:m9#9             max-matching rules=1000 distinct=990 full odd set, max ratio: q=1/2:0.851864 q=9/10:0.976657 q=99/100:0.999735 q=1/10:0.428720 random:0.877582 random-near-1:0.991404
+    max ratio over all 3 odd-set facets and 6 pi: 999794405296640573092833100200307683/1000000000000000000000000000000000000 = 0.999794405
+H7:C7+2:m9#9             max-weight   rules=1000 distinct=999 full odd set, max ratio: q=1/2:0.898865 q=9/10:0.998379 q=99/100:0.999998 q=1/10:0.428417 random:0.928612 random-near-1:0.999780
+    max ratio over all 3 odd-set facets and 6 pi: 19999980199970199/20000000000000000 = 0.999999010
+    seconds=4.7
+H7:C7+2:m9#10            max-matching rules=1000 distinct=991 full odd set, max ratio: q=1/2:0.864758 q=9/10:0.982207 q=99/100:0.999801 q=1/10:0.428160 random:0.977866 random-near-1:0.993238
+    max ratio over all 4 odd-set facets and 6 pi: 999894320527513046519825013615078789/1000000000000000000000000000000000000 = 0.999894321
+H7:C7+2:m9#10            max-weight   rules=1000 distinct=999 full odd set, max ratio: q=1/2:0.899570 q=9/10:0.998383 q=99/100:0.999998 q=1/10:0.427568 random:0.985829 random-near-1:0.999796
+    max ratio over all 4 odd-set facets and 6 pi: 19999980199970199/20000000000000000 = 0.999999010
+    seconds=5.3
+no violation; overall max ratio 1.000000000
+command: lg_check.py rules --samples 1000  rc=0
+[rules] rc=0 91s: python3 lg_check.py rules --samples 1000
