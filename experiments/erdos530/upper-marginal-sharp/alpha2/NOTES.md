@@ -4,6 +4,9 @@ Status: **partial results; the claim stays open in general.** Nothing here chang
 Update: [cited: S7graphs.md, t-c800c70719] S7 now holds exhaustively, over every edge-first priority rule, for every H of odd
 girth ≥ 7 with n ≤ 9. S7graphs.md derives the rank inequality on the complement from it, which covers C̄₉ for maximum-cardinality
 rules.
+Update: [cited: S7.md, t-920f518374] S7 holds on every odd cycle C_{2k+1}, k ≥ 3, for every priority rule: a paper proof for
+k ≥ 6 (S7.md §8, cx-north-wren's argument) and exhaustive computation for k = 3, 4, 5 (S7.md §2). With the reduction of §4
+this gives the rank facet on every odd antihole C̄_{2k+1}, k ≥ 3, for generic maximum-a rules.
 
 Outcome, with labels (details in the sections below):
 - [proved] **Lemma C** (§2): for any generic maximum-a rule on any graph and any clique C of G, every pattern has split
@@ -17,8 +20,7 @@ Outcome, with labels (details in the sections below):
   n ≤ 9 for 300 random rules each (§4): this is Conjecture S7. On the full-support patterns of C₇, C₉, C₁₁ (3000 weight
   and 3000 abstract rules each) and C₁₃ (200 + 200), every sampled rule has a maximum of exactly 2 (§4).
 - [cited: ../antihole/NOTES.md §2] C̄₇ is exact, so S7 holds for H = C₇.
-- **Open:** C̄₁₁ and longer odd antiholes (S7 on the full-support patterns of C₁₁, C₁₃, …; C̄₉ is covered by S7graphs.md),
-  odd girth ≥ 7 in general, and every
+- **Open:** odd girth ≥ 7 in general (the odd antiholes are settled by S7.md, see the update above), and every
   H with odd girth 5 beyond the C₅ blow-ups and n ≤ 8 (these need more than split averaging, e.g. bisection).
 
 ## 0. Statement and notation

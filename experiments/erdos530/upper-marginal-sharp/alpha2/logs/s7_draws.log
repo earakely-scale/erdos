@@ -1,0 +1,7 @@
+$ python3 -B s7_check.py draws
+C_13: 45000 draws, 44998 distinct edge lists; logged witnesses found among their run's draws
+C_15: 4500 draws, 4500 distinct edge lists; logged witnesses found among their run's draws
+C_17: 450 draws, 450 distinct edge lists; logged witnesses found among their run's draws
+all: 6 runs, 49950 draws, 49948 distinct edge lists
+draws: OK
+rc=0

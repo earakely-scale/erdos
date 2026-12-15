@@ -1,0 +1,15 @@
+$ python3 -B s7_check.py monosep --rules 300
+C_5: 300 abstract + 300 maximum-a rules, 4800 (rule, I) with I missing e_1: [v in K] is invariant under flipping v (259200 flips); K inside e_1 on every non-separating split; on separating splits K - e_1 equals the path rule's and |K & e_1| = [u in g(X_u)] + [w in g(X_w)]; sum over non-separating splits of |K| = sum over separating splits of |K & e_1| at every I; largest separating average of |K| + |K & e_1|: 17/4 (4 <=> split average 2)
+C_7: 300 abstract + 300 maximum-a rules, 19200 (rule, I) with I missing e_1: [v in K] is invariant under flipping v (3110400 flips); K inside e_1 on every non-separating split; on separating splits K - e_1 equals the path rule's and |K & e_1| = [u in g(X_u)] + [w in g(X_w)]; sum over non-separating splits of |K| = sum over separating splits of |K & e_1| at every I; largest separating average of |K| + |K & e_1|: 4 (4 <=> split average 2)
+C_9: 300 abstract + 300 maximum-a rules, 76800 (rule, I) with I missing e_1: [v in K] is invariant under flipping v (34992000 flips); K inside e_1 on every non-separating split; on separating splits K - e_1 equals the path rule's and |K & e_1| = [u in g(X_u)] + [w in g(X_w)]; sum over non-separating splits of |K| = sum over separating splits of |K & e_1| at every I; largest separating average of |K| + |K & e_1|: 4 (4 <=> split average 2)
+monosep: OK
+rc=0
+$ python3 -B s7_check.py monosep --n 7 9 --rules 3000 --seed 2
+C_7: 3000 abstract + 3000 maximum-a rules, 192000 (rule, I) with I missing e_1: [v in K] is invariant under flipping v (31104000 flips); K inside e_1 on every non-separating split; on separating splits K - e_1 equals the path rule's and |K & e_1| = [u in g(X_u)] + [w in g(X_w)]; sum over non-separating splits of |K| = sum over separating splits of |K & e_1| at every I; largest separating average of |K| + |K & e_1|: 4 (4 <=> split average 2)
+C_9: 3000 abstract + 3000 maximum-a rules, 768000 (rule, I) with I missing e_1: [v in K] is invariant under flipping v (349920000 flips); K inside e_1 on every non-separating split; on separating splits K - e_1 equals the path rule's and |K & e_1| = [u in g(X_u)] + [w in g(X_w)]; sum over non-separating splits of |K| = sum over separating splits of |K & e_1| at every I; largest separating average of |K| + |K & e_1|: 4 (4 <=> split average 2)
+monosep: OK
+rc=0
+$ python3 -B s7_check.py monosep --n 11 --rules 20 --seed 3
+C_11: 20 abstract + 20 maximum-a rules, 20480 (rule, I) with I missing e_1: [v in K] is invariant under flipping v (25194240 flips); K inside e_1 on every non-separating split; on separating splits K - e_1 equals the path rule's and |K & e_1| = [u in g(X_u)] + [w in g(X_w)]; sum over non-separating splits of |K| = sum over separating splits of |K & e_1| at every I; largest separating average of |K| + |K & e_1|: 4 (4 <=> split average 2)
+monosep: OK
+rc=0

@@ -1,0 +1,26 @@
+# s7_exhaust.c sampling mode, 2026-12-15, 4 parallel jobs on 4 busy cores (load ~10), 6.5 min wall
+# every listed I has I & {0,1} empty (I meeting the top edge: top-edge lemma); bound B(S) of S7.md Lemma 1, so each edge list covers every vertex list
+$ s7_exhaust 13 r 30000 1
+C_13: 30000 edge orders, max split average (adversarial vertex order) = 2/1, (order, I) above 2: 0, skipped (I meets the top edge) 184320000
+worst order: 0 12 1 11 6 2 3 5 10 4 9 8 7  I = 0x1004
+rc=0 340s
+$ s7_exhaust 13 r 15000 2 1; s7_exhaust 15 r 1500 3 1
+C_13: 15000 edge orders, max split average (adversarial vertex order) = 2/1, (order, I) above 2: 0, skipped (I meets the top edge) 92160000
+worst order: 0 1 12 6 2 5 10 7 9 8 3 11 4  I = 0x1004
+rc=0
+C_15: 1500 edge orders, max split average (adversarial vertex order) = 2/1, (order, I) above 2: 0, skipped (I meets the top edge) 36864000
+worst order: 0 1 14 8 6 11 13 7 10 9 2 5 3 4 12  I = 0x4004
+rc=0
+321s
+$ s7_exhaust 15 r 3000 4
+C_15: 3000 edge orders, max split average (adversarial vertex order) = 2/1, (order, I) above 2: 0, skipped (I meets the top edge) 73728000
+worst order: 0 1 14 10 13 12 3 8 9 7 6 4 2 5 11  I = 0x4004
+rc=0 306s
+$ s7_exhaust 17 r 300 5; s7_exhaust 17 r 150 6 1
+C_17: 300 edge orders, max split average (adversarial vertex order) = 2/1, (order, I) above 2: 0, skipped (I meets the top edge) 29491200
+worst order: 0 16 1 4 7 8 3 2 12 9 14 6 13 5 10 15 11  I = 0x10004
+rc=0
+C_17: 150 edge orders, max split average (adversarial vertex order) = 2/1, (order, I) above 2: 0, skipped (I meets the top edge) 14745600
+worst order: 0 1 16 13 12 3 9 7 15 14 10 11 8 6 4 5 2  I = 0x10004
+rc=0
+382s

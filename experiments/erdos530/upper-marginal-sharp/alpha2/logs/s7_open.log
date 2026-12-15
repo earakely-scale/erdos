@@ -1,0 +1,33 @@
+$ s7_exhaust 7 o; s7_exhaust 9 o
+C_7: 720 edge orders, max split average (adversarial vertex order) = 2/1, (order, I) above 2: 0, skipped (I meets the top edge) 0
+open patterns: 2400; tight shape: max 2/1, tight 12; off the shape: max 63/32, tight 0; worst off-shape order: 0 1 2 6 3 4 5  I = 0
+worst order: 0 1 6 3 2 4 5  I = 0x44
+C_9: 40320 edge orders, max split average (adversarial vertex order) = 2/1, (order, I) above 2: 0, skipped (I meets the top edge) 0
+open patterns: 188440; tight shape: max 2/1, tight 520; off the shape: max 29/16, tight 0; worst off-shape order: 0 1 2 8 3 5 4 6 7  I = 0x110
+worst order: 0 1 8 3 2 4 5 6 7  I = 0x104
+rc=0
+$ s7_exhaust 11 o 1 1
+C_11: 362880 edge orders, max split average (adversarial vertex order) = 2/1, (order, I) above 2: 0, skipped (I meets the top edge) 557383680
+open patterns: 2661120; tight shape: max 2/1, tight 19320; off the shape: max 229/128, tight 0; worst off-shape order: 0 1 2 10 3 5 4 6 7 8 9  I = 0x410
+worst order: 0 1 10 3 2 4 5 6 7 8 9  I = 0x404
+rc=0
+$ s7_exhaust 11 o 2 1
+C_11: 362880 edge orders, max split average (adversarial vertex order) = 197/128, (order, I) above 2: 0, skipped (I meets the top edge) 557383680
+open patterns: 1695960; tight shape: max 0/1, tight 0; off the shape: max 197/128, tight 0; worst off-shape order: 0 2 1 3 10 5 4 6 7 8 9  I = 0x410
+worst order: 0 2 1 3 10 5 4 6 7 8 9  I = 0x410
+rc=0
+$ s7_exhaust 11 o 3 1
+C_11: 362880 edge orders, max split average (adversarial vertex order) = 13/8, (order, I) above 2: 0, skipped (I meets the top edge) 557383680
+open patterns: 2842560; tight shape: max 0/1, tight 0; off the shape: max 13/8, tight 0; worst off-shape order: 0 3 1 2 4 10 5 6 7 8 9  I = 0x404
+worst order: 0 3 1 2 4 10 5 6 7 8 9  I = 0x404
+rc=0
+$ s7_exhaust 11 o 4 1
+C_11: 362880 edge orders, max split average (adversarial vertex order) = 3/2, (order, I) above 2: 0, skipped (I meets the top edge) 557383680
+open patterns: 2419200; tight shape: max 0/1, tight 0; off the shape: max 3/2, tight 0; worst off-shape order: 0 4 1 3 5 10 2 6 7 8 9  I = 0x404
+worst order: 0 4 1 3 5 10 2 6 7 8 9  I = 0x404
+rc=0
+$ s7_exhaust 11 o 5 1
+C_11: 362880 edge orders, max split average (adversarial vertex order) = 3/2, (order, I) above 2: 0, skipped (I meets the top edge) 557383680
+open patterns: 2313360; tight shape: max 0/1, tight 0; off the shape: max 3/2, tight 0; worst off-shape order: 0 5 1 4 6 10 3 2 7 8 9  I = 0x404
+worst order: 0 5 1 4 6 10 3 2 7 8 9  I = 0x404
+rc=0

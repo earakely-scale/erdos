@@ -1,0 +1,18 @@
+$ python3 -B s7_check.py sepfrac
+families C1, C2 independent, avoiding the end neighbours, multiplicities k-1 (odd positions) and k (even) for k = 2..60; the uniform point meets every inequality for k <= 8 (value 4 + 1/k)
+C_5: 50 abstract + 50 maximum-a rules, 800 (rule, I) with I missing e_1: Lemma C on B over the separating splits, Lemma C on u + C1[j] and w + C2[j] over all splits, a + b + |K & A_int| <= 2 and (a = b = 1 => K - e_1 inside the end neighbours) split by split; largest separating average of |K| + |K & e_1|: 17/4 (bound 4 + 1/2)
+C_7: 50 abstract + 50 maximum-a rules, 3200 (rule, I) with I missing e_1: Lemma C on B over the separating splits, Lemma C on u + C1[j] and w + C2[j] over all splits, a + b + |K & A_int| <= 2 and (a = b = 1 => K - e_1 inside the end neighbours) split by split; largest separating average of |K| + |K & e_1|: 4 (bound 4 + 1/3)
+C_9: 50 abstract + 50 maximum-a rules, 12800 (rule, I) with I missing e_1: Lemma C on B over the separating splits, Lemma C on u + C1[j] and w + C2[j] over all splits, a + b + |K & A_int| <= 2 and (a = b = 1 => K - e_1 inside the end neighbours) split by split; largest separating average of |K| + |K & e_1|: 4 (bound 4 + 1/4)
+sepfrac: OK
+rc=0
+$ python3 -B s7_check.py sepfrac --n 7 9 --rules 1000 --seed 2
+families C1, C2 independent, avoiding the end neighbours, multiplicities k-1 (odd positions) and k (even) for k = 2..60; the uniform point meets every inequality for k <= 8 (value 4 + 1/k)
+C_7: 1000 abstract + 1000 maximum-a rules, 64000 (rule, I) with I missing e_1: Lemma C on B over the separating splits, Lemma C on u + C1[j] and w + C2[j] over all splits, a + b + |K & A_int| <= 2 and (a = b = 1 => K - e_1 inside the end neighbours) split by split; largest separating average of |K| + |K & e_1|: 4 (bound 4 + 1/3)
+C_9: 1000 abstract + 1000 maximum-a rules, 256000 (rule, I) with I missing e_1: Lemma C on B over the separating splits, Lemma C on u + C1[j] and w + C2[j] over all splits, a + b + |K & A_int| <= 2 and (a = b = 1 => K - e_1 inside the end neighbours) split by split; largest separating average of |K| + |K & e_1|: 4 (bound 4 + 1/4)
+sepfrac: OK
+rc=0
+$ python3 -B s7_check.py sepfrac --n 11 --rules 20 --seed 3
+families C1, C2 independent, avoiding the end neighbours, multiplicities k-1 (odd positions) and k (even) for k = 2..60; the uniform point meets every inequality for k <= 8 (value 4 + 1/k)
+C_11: 20 abstract + 20 maximum-a rules, 20480 (rule, I) with I missing e_1: Lemma C on B over the separating splits, Lemma C on u + C1[j] and w + C2[j] over all splits, a + b + |K & A_int| <= 2 and (a = b = 1 => K - e_1 inside the end neighbours) split by split; largest separating average of |K| + |K & e_1|: 4 (bound 4 + 1/5)
+sepfrac: OK
+rc=0

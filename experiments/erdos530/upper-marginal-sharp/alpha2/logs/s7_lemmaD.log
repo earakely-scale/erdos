@@ -1,0 +1,51 @@
+# s7_exhaust.c mode d: Lemma D of S7.md section 4 (split sum of |K & A|, A = alternating set through the LAST listed edge, bound 1 * 2^|D|)
+# vertex-list-free bound (S7.md Lemma 1 restricted to A), so each edge list covers every vertex list
+$ s7_exhaust 5 d; s7_exhaust 7 d; s7_exhaust 9 d     (every I)
+Lemma D (|K & A|, bound 1): C_5: 24 edge orders, max split average (adversarial vertex order) = 19/16, (order, I) above 1: 30, skipped (I meets the top edge) 0
+worst order: 0 1 2 4 3  I = 0
+Lemma D (|K & A|, bound 1): C_7: 720 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 0
+worst order: 0 1 2 3 4 5 6  I = 0x2
+Lemma D (|K & A|, bound 1): C_9: 40320 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 0
+worst order: 0 1 2 3 4 5 6 7 8  I = 0x2
+$ for s in 1 2 3 4 5; do s7_exhaust 11 d $s 1 & done; wait     (second edge s, I & {0,1} empty; ~10 min wall on 4 busy cores)
+Lemma D (|K & A|, bound 1): C_11: 362880 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 557383680
+worst order: 0 1 2 3 4 5 6 7 8 10 9  I = 0x4
+rc=0 577s
+Lemma D (|K & A|, bound 1): C_11: 362880 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 557383680
+worst order: 0 2 1 3 4 5 6 7 8 10 9  I = 0x4
+rc=0 592s
+Lemma D (|K & A|, bound 1): C_11: 362880 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 557383680
+worst order: 0 3 1 2 4 5 6 7 8 10 9  I = 0x4
+rc=0 567s
+Lemma D (|K & A|, bound 1): C_11: 362880 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 557383680
+worst order: 0 4 1 2 3 5 6 7 8 10 9  I = 0x14
+rc=0 581s
+Lemma D (|K & A|, bound 1): C_11: 362880 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 557383680
+worst order: 0 5 1 2 3 4 6 7 8 10 9  I = 0x44
+rc=0 586s
+$ for s in 11 12 13 14; do s7_exhaust 13 d r 5000 $s & done; wait     (random edge lists, I & {0,1} empty)
+Lemma D (|K & A|, bound 1): C_13: 5000 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 30720000
+worst order: 0 1 2 6 3 8 4 11 10 5 12 9 7  I = 0x4
+rc=0 68s
+Lemma D (|K & A|, bound 1): C_13: 5000 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 30720000
+worst order: 0 1 2 7 9 10 12 3 4 11 8 6 5  I = 0x4
+rc=0 69s
+Lemma D (|K & A|, bound 1): C_13: 5000 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 30720000
+worst order: 0 1 10 9 5 6 11 12 7 8 2 4 3  I = 0x4
+rc=0 69s
+Lemma D (|K & A|, bound 1): C_13: 5000 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 30720000
+worst order: 0 9 1 2 12 8 4 7 10 11 6 3 5  I = 0x204
+rc=0 67s
+$ for s in 21 22 23 24; do s7_exhaust 15 d r 500 $s & done; wait
+Lemma D (|K & A|, bound 1): C_15: 500 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 12288000
+worst order: 0 1 6 4 7 8 13 9 5 3 10 12 14 2 11  I = 0x4
+rc=0 56s
+Lemma D (|K & A|, bound 1): C_15: 500 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 12288000
+worst order: 0 6 1 5 12 9 8 11 14 10 2 4 13 7 3  I = 0x24
+rc=0 56s
+Lemma D (|K & A|, bound 1): C_15: 500 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 12288000
+worst order: 0 8 1 3 6 14 4 2 11 10 7 12 13 5 9  I = 0x104
+rc=0 48s
+Lemma D (|K & A|, bound 1): C_15: 500 edge orders, max split average (adversarial vertex order) = 1/1, (order, I) above 1: 0, skipped (I meets the top edge) 12288000
+worst order: 0 1 14 9 3 11 12 13 7 5 10 4 6 8 2  I = 0x4000
+rc=0 60s

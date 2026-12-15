@@ -1,0 +1,23 @@
+C_5, a = [486850, 341915, 87249, 239551, 586191]: largest full-support split average = 17/8 at I = 0b0
+c5: OK
+C_5: 24 edge orders, max bound 9/4, (order, I) above 2: 30
+C_7: 720 edge orders, max bound 2, (order, I) above 2: 0
+bound: OK
+C_7, edges [(4, 5), (1, 2), (2, 3), (0, 1), (5, 6), (3, 4), (0, 6)], vertices [0, 6, 1, 5, 2, 4, 3], I = 0b1001001: separating splits average 5/2, the others 1/2, all 3/2
+sep: OK
+C_7: Lemma 2 agrees with K on all 720 edge lists, 1391760 splits with both copies edged
+C_9: Lemma 2 agrees with K on 300 random edge lists, 5598300 splits with both copies edged
+phases: OK
+C_5: 100 abstract + 100 maximum-a rules, C exact sums == alpha2_check sums: True; xcheck: 200 rules, all splits within the bound; largest split average 17/8
+C_7: 100 abstract + 100 maximum-a rules, C exact sums == alpha2_check sums: True; xcheck: 200 rules, all splits within the bound; largest split average 2
+C_9: 100 abstract + 100 maximum-a rules, C exact sums == alpha2_check sums: True; xcheck: 200 rules, all splits within the bound; largest split average 2
+xcheck: OK
+rc=0
+$ python3 -B s7_check.py lemmad
+C_5: 24 edge orders, Lemma D bound max 19/16, (order, I) above 1: 30
+C_7: 720 edge orders, Lemma D bound max 1, (order, I) above 1: 0
+C_5: 100 abstract + 100 maximum-a rules, 6400 (rule, I), exact: largest split average of |K & A| = 9/8, of |K & B| <= 1 (Lemma C), of |K| = 17/8; Lemma D_I (e* inside I): 1600 (rule, I), claims 1-2 split by split, 0 injective swaps into K & A = 0
+C_7: 100 abstract + 100 maximum-a rules, 25600 (rule, I), exact: largest split average of |K & A| = 1, of |K & B| <= 1 (Lemma C), of |K| = 2; Lemma D_I (e* inside I): 6400 (rule, I), claims 1-2 split by split, 222 injective swaps into K & A = 0
+C_9: 100 abstract + 100 maximum-a rules, 102400 (rule, I), exact: largest split average of |K & A| = 1, of |K & B| <= 1 (Lemma C), of |K| = 2; Lemma D_I (e* inside I): 25600 (rule, I), claims 1-2 split by split, 3512 injective swaps into K & A = 0
+lemmad: OK
+rc=0

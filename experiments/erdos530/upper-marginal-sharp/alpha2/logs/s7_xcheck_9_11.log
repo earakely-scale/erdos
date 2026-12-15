@@ -1,0 +1,7 @@
+# s7_check.py xcheck at criterion scale (review 41846), 2026-12-15; E = $TMPDIR/s7_exhaust built by the Rerun gcc line (ord/vord sized 17)
+$ python3 -B s7_check.py xcheck --n 9 11 --rules 3000 --seed 73 --exe $E
+C_9: 3000 abstract + 3000 maximum-a rules, C exact sums == alpha2_check sums: True; xcheck: 6000 rules, all splits within the bound; largest split average 2
+C_11: 3000 abstract + 3000 maximum-a rules, C exact sums == alpha2_check sums: True; xcheck: 6000 rules, all splits within the bound; largest split average 2
+xcheck: OK
+wall 496.73 s, max RSS 265096 KB
+rc=0

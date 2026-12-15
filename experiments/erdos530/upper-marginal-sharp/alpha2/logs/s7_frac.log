@@ -1,0 +1,6 @@
+C_5: 50 abstract + 50 maximum-a rules, every I: Lemma C holds for all 5 sets C_i, sum_i = 2 * split sum; bound 2 + 1/2 = 5/2; largest split average 17/8; (rule, I) with some C_i tight: 3026
+C_7: 50 abstract + 50 maximum-a rules, every I: Lemma C holds for all 7 sets C_i, sum_i = 3 * split sum; bound 2 + 1/3 = 7/3; largest split average 2; (rule, I) with some C_i tight: 10922
+C_9: 50 abstract + 50 maximum-a rules, every I: Lemma C holds for all 9 sets C_i, sum_i = 4 * split sum; bound 2 + 1/4 = 9/4; largest split average 2; (rule, I) with some C_i tight: 42364
+C_11: 50 abstract + 50 maximum-a rules, every I: Lemma C holds for all 11 sets C_i, sum_i = 5 * split sum; bound 2 + 1/5 = 11/5; largest split average 2; (rule, I) with some C_i tight: 167456
+frac: OK
+rc=0

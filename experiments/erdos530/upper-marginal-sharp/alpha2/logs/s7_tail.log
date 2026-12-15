@@ -1,0 +1,12 @@
+$ python3 -B s7_check.py tail --rules 1000 --seed 1
+C_13: 1000 abstract + 1000 maximum-a rules; r - 1 = |F| ranges over 6..11 (>= k = 6); 4262 (I, x) with I meeting V(F): x never in K; 4786 (I, x) with I missing V(F): x in K only when F separates, P(x in K) <= 2^-|F|, Lemma C swap for A injective into zeros, event + mirror (d free: 7462, d in I: 732 (I, x, u)) has probability >= 1/64 and only unmatched zeros, so average |K & A| <= 63/64 (largest 189/256); largest split average of |K| there: 3019/2048
+tail: OK
+rc=0
+$ python3 -B s7_check.py tail --n 15 --rules 100 --seed 2
+C_15: 100 abstract + 100 maximum-a rules; r - 1 = |F| ranges over 9..13 (>= k = 7); 410 (I, x) with I meeting V(F): x never in K; 430 (I, x) with I missing V(F): x in K only when F separates, P(x in K) <= 2^-|F|, Lemma C swap for A injective into zeros, event + mirror (d free: 712, d in I: 62 (I, x, u)) has probability >= 1/64 and only unmatched zeros, so average |K & A| <= 63/64 (largest 5835/8192); largest split average of |K| there: 725/512
+tail: OK
+rc=0
+$ python3 -B s7_check.py tail --n 17 --rules 5 --seed 3
+C_17: 5 abstract + 5 maximum-a rules; r - 1 = |F| ranges over 11..15 (>= k = 8); 20 (I, x) with I meeting V(F): x never in K; 20 (I, x) with I missing V(F): x in K only when F separates, P(x in K) <= 2^-|F|, Lemma C swap for A injective into zeros, event + mirror (d free: 32, d in I: 2 (I, x, u)) has probability >= 1/64 and only unmatched zeros, so average |K & A| <= 63/64 (largest 21101/32768); largest split average of |K| there: 20155/16384
+tail: OK
+rc=0
