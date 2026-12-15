@@ -4,7 +4,7 @@
 
 **[Proved from the computation]** Conjecture S7 therefore holds for every graph $H$ of odd girth at least seven on at most ten vertices and every edge-first priority rule. By [S7graphs.md, "Rank inequality at arbitrary retentions"](S7graphs.md), the rank inequality $x(V)\le2$ holds on $\bar H$ for these $H$, at every retention vector and for randomized maximum-cardinality rules. Nothing is claimed for eleven or more vertices except the odd cycles of [S7.md](S7.md) (pending t-920f518374).
 
-**n = 11 was started but not finished.** The measured cost is below; the partial run is committed so that it can be resumed.
+**n = 11 was started but not finished here.** The measured cost is below. [S7graphs11.md](S7graphs11.md) resumed the committed partial run and completed every 11-vertex graph with at most 16 edges (1062 graphs, max $B=2$) [exact computation]. The 32 graphs with 17–19 edges are still open.
 
 ## Method [proved: S7graphs.md]
 
@@ -37,7 +37,7 @@ Cross-checks [computation, [crosscheck log](logs/s7_graphs10_crosscheck.log)]:
 
 ## Cost, and why n = 11 is not finished [computation]
 
-The table gives the measured CPU seconds per C run on this shared 4-core host, at load 12–20. $n=10$ is the complete run; $n=11$ is from the runs finished so far (`logs/s7_graphs11_partial.jsonl`).
+The table gives the measured CPU seconds per C run on this shared 4-core host, at load 12–20. $n=10$ is the complete run; $n=11$ is from the runs finished when this note was written: the first 316 lines of `logs/s7_graphs11.jsonl`, which was then `logs/s7_graphs11_partial.jsonl`.
 
 | $m$ | $n=10$: graphs, mean s/graph | $n=11$: runs done, mean s/run | runs per graph ($n=11$) |
 |---:|:---|:---|---:|
@@ -49,12 +49,7 @@ The table gives the measured CPU seconds per C run on this shared 4-core host, a
 
 Extrapolating by edge count, a factor of about 3 per extra edge, gives about $4.8\cdot10^4$ CPU-s (≈ 13 CPU-h) for all of $n=11$. About $1.9\cdot10^4$ CPU-s of that is the two graphs with $m=19$, at 32 runs of ≈ 290 s each. At this host's load that is several turns, so the full run is left as a follow-up. **[Partial computation]** When this note was written, 148 of the 1094 graphs at $n=11$ were complete (every chunk run), all with max $B=2$, and no finished run exceeded 2. This is recorded in the committed cache only and is not claimed in the result above.
 
-Resume with the same cache, then `survey` prints the full table once every run is present:
-
-```sh
-cp logs/s7_graphs11_partial.jsonl $TMPDIR/cache11.jsonl
-python3 -IB s7_graphs.py survey /tmp/s7-graphs --max-n 11 --jobs 4 --cache $TMPDIR/cache11.jsonl
-```
+The resumed run, its full per-edge-count costs (about 5× per extra edge, not 3×) and the resume commands for $m\ge17$ are in [S7graphs11.md](S7graphs11.md).
 
 ## Reproduction
 

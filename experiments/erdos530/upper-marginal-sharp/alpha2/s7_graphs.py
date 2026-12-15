@@ -9,7 +9,7 @@ from pathlib import Path
 import random
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from fractions import Fraction
 
 if not __debug__:
@@ -153,25 +153,38 @@ def combine(results):
     return total
 
 
-def survey(binary, graphs, jobs=1, cache_path=None, min_n=5):
+def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
+           recheck=0, seed=530, only_graphs=None, only_chunks=None):
     cache = {}
     if cache_path and cache_path.exists():
         for line in cache_path.read_text().splitlines():
             record = json.loads(line)
             cache[record["key"]] = record["result"]
     work = []
+    skipped = {}
+    not_run = []
     for n, group in graphs.items():
         if n < min_n:
             continue
         for adj in group:
             m = len(edges(adj))
+            if only_graphs is not None and graph6(adj) not in only_graphs:
+                continue
+            if max_m is not None and m > max_m:
+                skipped[n, m] = skipped.get((n, m), 0) + 1
+                not_run.append((n, m, graph6(adj)))
+                continue
             reps, aut, edge_action = pattern_orbits(adj)
             k = min(chunks_for(m), len(reps))
             keys = [f"{graph6(adj)} {j}/{k}" for j in range(k)]
             work.append((n, adj, m, reps, aut, edge_action, keys,
                          [reps[j::k] for j in range(k)]))
-    pending = [(adj, part, key) for _, adj, _, _, _, _, keys, parts in work
-               for part, key in zip(parts, keys) if key not in cache]
+    # Cheapest edge counts first, so that whole edge counts finish early.
+    pending = [(adj, part, key) for _, adj, _, _, _, _, keys, parts in
+               sorted(work, key=lambda w: w[2])
+               for part, key in zip(parts, keys) if key not in cache
+               and (only_chunks is None
+                    or int(key.split()[1].split("/")[0]) in only_chunks)]
     if pending:
         out = open(cache_path, "a") if cache_path else None
 
@@ -180,7 +193,10 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5):
             return key, run_chunk(binary, adj, part, None, key)
 
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            for key, result in pool.map(task, pending):
+            # Record each run as soon as it finishes, so that an interrupted
+            # survey loses only the runs still in progress.
+            for future in as_completed([pool.submit(task, item) for item in pending]):
+                key, result = future.result()
                 cache[key] = result
                 if out:
                     out.write(json.dumps({"key": key, "result": result}) + "\n")
@@ -190,7 +206,22 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5):
     print("n graph6 edges aut raw_lists edge_order_orbits pattern_orbits"
           " certified_tails prefix_nodes max_B cpu_s", flush=True)
     exceed = []
+    totals = {}
     for n, adj, m, reps, aut, edge_action, keys, parts in work:
+        done = [cache[key] for key in keys if key in cache]
+        if len(done) < len(keys):
+            # Measurement only (--chunks): not a result for this graph.
+            part_max = max([Fraction(int(r["scaled"]), int(r["denom"])) for r in done]
+                           + [Fraction(2)])
+            cpu = sum(float(r["cpu"]) for r in done)
+            print(f"PARTIAL {n} {graph6(adj)} {m}: {len(done)}/{len(keys)} runs,"
+                  f" cpu_s {cpu:.1f}, projected per graph"
+                  f" {cpu / max(1, len(done)) * len(keys):.0f} cpu_s,"
+                  f" max B so far {part_max}", flush=True)
+            if part_max != 2:
+                exceed.append((n, graph6(adj), part_max))
+                print("  MAX B EXCEEDS 2: needs the exact |K| check", flush=True)
+            continue
         if True:
             result = combine([cache[key] for key in keys])
             assert int(result["requests"]) == len(reps)
@@ -211,6 +242,13 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5):
                   result["nodes"], maximum, result["cpu"], flush=True)
             print(f"  off-top B witness I={i} edge_order={list(order)}"
                   f" sum={bound} splits={den}", flush=True)
+            row = totals.setdefault((n, m), [0, 0, 0, 0, 0, 0, 0.0, 0])
+            for j, value in enumerate((1, math.factorial(m),
+                                       math.factorial(m) // edge_action, len(reps),
+                                       int(result["tails"]), int(result["nodes"]),
+                                       float(result["cpu"]), len(keys))):
+                row[j] += value
+            row.append(maximum)
             if n <= 9:
                 assert maximum == disjoint_max == (Fraction(9, 4) if n == 5 else 2)
             elif maximum != 2:
@@ -219,7 +257,61 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5):
                 print("  MAX B EXCEEDS 2: needs the exact |K| check", flush=True)
     counts = {n: sum(1 for w in work if w[0] == n) for n in graphs if n >= min_n}
     print("graphs surveyed by n:", counts, flush=True)
+    if any(n >= 10 for n, _ in totals):
+        print("totals by (n, m) for n >= 10: graphs raw_lists edge_order_orbits"
+              " pattern_orbits certified_tails prefix_nodes cpu_s runs max_B",
+              flush=True)
+        for (n, m), row in sorted(totals.items()):
+            if n >= 10:
+                print(f"  n={n} m={m}", *row[:6], "%.1f" % row[6], row[7],
+                      max(row[8:]), flush=True)
+    if skipped:
+        print(f"NOT RUN (edges > {max_m}), graphs by (n, m):",
+              dict(sorted(skipped.items())), flush=True)
+        # Graph ids for follow-ups: numbered within each (n, m) in survey order,
+        # with the runs already in the cache (keys "graph6 j/k").
+        number = {}
+        for n, m, g6 in sorted(not_run, key=lambda t: (t[0], t[1])):
+            number[n, m] = number.get((n, m), 0) + 1
+            runs = [(key, r) for key, r in cache.items() if key.split()[0] == g6]
+            k = runs[0][0].split()[1].split("/")[1] if runs else "?"
+            cpu = sum(float(r["cpu"]) for _, r in runs)
+            projected = (f" projected_cpu_s {cpu / len(runs) * int(k):.0f}"
+                         f" max_B_so_far {max([Fraction(2)] + [Fraction(int(r['scaled']), int(r['denom'])) for _, r in runs])}"
+                         if runs else "")
+            print(f"  not run n={n} m={m} #{number[n, m]} {g6}"
+                  f" cached_runs {len(runs)}/{k} cpu_s {cpu:.1f}{projected}",
+                  flush=True)
     assert not exceed, exceed
+    if recheck:
+        rerun_from_scratch(binary, work, cache, recheck, seed, jobs)
+
+
+def rerun_from_scratch(binary, work, cache, count, seed, jobs):
+    """Rerun randomly chosen graphs of the largest n without the cache."""
+    top = max(w[0] for w in work)
+    pool = [w for w in work if w[0] == top and all(key in cache for key in w[6])]
+    chosen = random.Random(seed).sample(pool, min(count, len(pool)))
+    print(f"rerun from scratch: {len(chosen)} random graphs with n={top},"
+          f" seed {seed}", flush=True)
+    items = [(adj, part, key) for _, adj, _, _, _, _, keys, parts in chosen
+             for part, key in zip(parts, keys)]
+
+    def task(item):
+        adj, part, key = item
+        return key, run_chunk(binary, adj, part, None, key)
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool_:
+        fresh = dict(pool_.map(task, items))
+    for n, adj, m, reps, aut, edge_action, keys, parts in chosen:
+        for key in keys:
+            old = {f: v for f, v in cache[key].items() if f != "cpu"}
+            new = {f: v for f, v in fresh[key].items() if f != "cpu"}
+            assert old == new, (key, old, new)
+        result = combine([fresh[key] for key in keys])
+        maximum = max(2, Fraction(int(result["scaled"]), int(result["denom"])))
+        print("  rerun", n, graph6(adj), m, len(keys), "runs", result["tails"],
+              result["nodes"], maximum, result["cpu"], "= cached", flush=True)
 
 
 def rule_masks(adj, order, vertices, reference=None):
@@ -410,6 +502,16 @@ def main():
     parser.add_argument("--max-n", type=int, default=9, choices=(9, 10, 11))
     parser.add_argument("--min-n", type=int, default=5,
                         help="survey only graphs with at least this many vertices")
+    parser.add_argument("--max-m", type=int,
+                        help="survey only graphs with at most this many edges")
+    parser.add_argument("--recheck", type=int, default=0,
+                        help="after the survey, rerun this many random graphs of"
+                             " the largest n without the cache (seed --seed)")
+    parser.add_argument("--graphs", nargs="+", metavar="GRAPH6",
+                        help="survey only these graphs (graph6 strings)")
+    parser.add_argument("--chunks", type=int, nargs="+", metavar="J",
+                        help="start only runs with these chunk indices j (cost"
+                             " measurement); incomplete graphs print as PARTIAL")
     parser.add_argument("--jobs", type=int, default=1, help="parallel C runs")
     parser.add_argument("--cache", type=Path,
                         help="JSON-lines file of finished C runs (resume)")
@@ -426,7 +528,10 @@ def main():
         f"{COUNTS[n]} at {n}" for n in range(7, args.max_n + 1))
         + " (including odd cycles); C5 control.", flush=True)
     if args.mode == "survey":
-        survey(args.binary.resolve(), graphs, args.jobs, args.cache, args.min_n)
+        survey(args.binary.resolve(), graphs, args.jobs, args.cache, args.min_n,
+               args.max_m, args.recheck, args.seed,
+               set(args.graphs) if args.graphs else None,
+               set(args.chunks) if args.chunks is not None else None)
     else:
         crosscheck(args.binary.resolve(), graphs, args)
     print("rc=0", flush=True)

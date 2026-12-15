@@ -4,7 +4,7 @@
 
 **[Proved from the computation]** Conjecture S7 therefore holds for every graph $H$ of odd girth at least seven on at most nine vertices and for every edge-first priority rule. On the complement $G$ this gives the rank inequality $\sum_v \rho_v\gamma_v^2\le 2$ at every independent retention vector, including for randomized maximum-cardinality rules. The finite certificate concerns the rank inequality. The unrestricted odd-girth conjecture remains open.
 
-**Ten vertices:** [S7graphs10.md](S7graphs10.md) extends this search to all 136 graphs on ten vertices (max $B=2$ on each) [exact computation], with the same code raised to $n\le11$.
+**Ten vertices:** [S7graphs10.md](S7graphs10.md) extends this search to all 136 graphs on ten vertices (max $B=2$ on each) [exact computation], with the same code raised to $n\le11$. **Eleven vertices:** [S7graphs11.md](S7graphs11.md) completes the 1062 graphs on eleven vertices with at most 16 edges (max $B=2$ on each) [exact computation]. The 32 graphs with 17–19 edges are not finished; their measured costs are given there.
 
 ## Splits and the edge-order bound [proved]
 
