@@ -1,0 +1,37 @@
+ 1 H_?GhOo attachments=(0, 0, 1) edges=8 aut=28 labelled=25872 orbits=1188 pairs=2544
+   sampled=500 refined=0 CPU_s=0.020 ms/orbit=0.0394 projected_h=0.000
+ 2 H??GhRo attachments=(1, 1, 0) edges=9 aut=4 labelled=152928 orbits=24318 pairs=51192
+   sampled=500 refined=10 CPU_s=0.036 ms/orbit=0.0717 projected_h=0.000
+ 3 H??XQa` attachments=(1, 2, 0) edges=9 aut=2 labelled=152928 orbits=42696 pairs=92160
+   sampled=500 refined=4 CPU_s=0.028 ms/orbit=0.0556 projected_h=0.001
+ 4 H??Haig attachments=(1, 8, 0) edges=9 aut=2 labelled=152928 orbits=43596 pairs=92928
+   sampled=500 refined=1 CPU_s=0.023 ms/orbit=0.0450 projected_h=0.001
+ 5 H??GjQo attachments=(1, 4, 0) edges=9 aut=2 labelled=152928 orbits=43776 pairs=92976
+   sampled=500 refined=3 CPU_s=0.026 ms/orbit=0.0528 projected_h=0.001
+ 6 H?Cic@` attachments=(0, 1, 1) edges=9 aut=2 labelled=228672 orbits=57504 pairs=121296
+   sampled=500 refined=0 CPU_s=0.021 ms/orbit=0.0412 projected_h=0.001
+ 7 H?CeAYo attachments=(1, 8, 1) edges=10 aut=4 labelled=1768320 orbits=148188 pairs=310440
+   sampled=500 refined=0 CPU_s=0.021 ms/orbit=0.0422 projected_h=0.002
+ 8 H??ZBQQ attachments=(1, 10, 0) edges=10 aut=2 labelled=1516320 orbits=274608 pairs=585000
+   sampled=500 refined=3 CPU_s=0.027 ms/orbit=0.0536 projected_h=0.004
+ 9 H??HjbG attachments=(1, 20, 0) edges=10 aut=2 labelled=1516320 orbits=283368 pairs=593736
+   sampled=500 refined=4 CPU_s=0.028 ms/orbit=0.0566 projected_h=0.004
+10 H??GjRo attachments=(1, 5, 0) edges=10 aut=2 labelled=1516320 orbits=329568 pairs=691032
+   sampled=500 refined=18 CPU_s=0.049 ms/orbit=0.0985 projected_h=0.009
+11 H?CibAB attachments=(0, 5, 1) edges=10 aut=2 labelled=1830240 orbits=347508 pairs=727776
+   sampled=500 refined=5 CPU_s=0.030 ms/orbit=0.0594 projected_h=0.006
+12 H??ZKr_ attachments=(5, 40, 0) edges=11 aut=8 labelled=15194880 orbits=353712 pairs=732900
+   sampled=500 refined=5 CPU_s=0.030 ms/orbit=0.0608 projected_h=0.006
+13 H@@KQa` attachments=(1, 2, 1) edges=10 aut=2 labelled=2698560 orbits=470148 pairs=986544
+   sampled=500 refined=0 CPU_s=0.022 ms/orbit=0.0431 projected_h=0.006
+14 H??HmRo attachments=(5, 20, 0) edges=11 aut=8 labelled=15194880 orbits=488742 pairs=1017348
+   sampled=500 refined=9 CPU_s=0.035 ms/orbit=0.0695 projected_h=0.009
+15 H??GnRo attachments=(5, 5, 0) edges=11 aut=12 labelled=21375360 orbits=554556 pairs=1154224
+   sampled=500 refined=7 CPU_s=0.032 ms/orbit=0.0634 projected_h=0.010
+16 H@SaCME attachments=(1, 66, 1) edges=11 aut=4 labelled=28512000 orbits=1812306 pairs=3771288
+   sampled=500 refined=6 CPU_s=0.032 ms/orbit=0.0645 projected_h=0.032
+17 H?LCIec attachments=(1, 10, 1) edges=11 aut=2 labelled=22331520 orbits=2792364 pairs=5811216
+   sampled=500 refined=3 CPU_s=0.028 ms/orbit=0.0557 projected_h=0.043
+18 HW?WqMW attachments=(5, 10, 1) edges=12 aut=8 labelled=319196160 orbits=7226994 pairs=14940504
+   sampled=500 refined=6 CPU_s=0.033 ms/orbit=0.0665 projected_h=0.133
+exit_code=0

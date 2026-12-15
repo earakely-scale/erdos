@@ -1,0 +1,7 @@
+ 1 H_?GhOo attachments=(0, 0, 1) edges=8 aut=28 labelled=25872 orbits=1188 pairs=2544
+   exhausted=1188 refined=0 failed=0 direct_violations=0 CPU_s=1.371 ms/orbit=1.1537
+ 2 H??GhRo attachments=(1, 1, 0) edges=9 aut=4 labelled=152928 orbits=24318 pairs=51192
+   exhausted=24318 refined=387 failed=0 direct_violations=0 CPU_s=33.997 ms/orbit=1.3980
+ 3 H??XQa` attachments=(1, 2, 0) edges=9 aut=2 labelled=152928 orbits=42696 pairs=92160
+   exhausted=42696 refined=463 failed=0 direct_violations=0 CPU_s=56.200 ms/orbit=1.3163
+exit_code=0

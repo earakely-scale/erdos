@@ -1,0 +1,4 @@
+On C5 the empty intersection gives bound 70/32 and direct sum 68/32. Sharing vertex 4 gives 34/16 for both.
+Both projected-tail solvers satisfy 2 of 3 cyclic preferences and match the optimum over all 6! permutations on each of 32 further inputs.
+Packed and scalar agree on 18000 sampled prefixes, 37882 intersection numerators and 173 exact tail optima.
+exit_code=0

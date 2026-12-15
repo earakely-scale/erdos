@@ -42,6 +42,53 @@ def best_tail(candidates, weights):
     return best(0)
 
 
+def best_tail_by_loss(candidates, weights):
+    """The same optimum, memoized by the outstanding inputs."""
+    # Start with the sum of the separate row maxima and minimize the lost reward.
+    cover = [0] * len(candidates)
+    penalties = [{} for _ in candidates]
+    loss_rows = [0] * len(candidates)
+    upper = unresolved = 0
+    members = [tuple(bits(c)) for c in candidates]
+    for row, (subset, counts) in enumerate(weights.items()):
+        scores = [(j, sum(counts.get(v, 0) for v in members[j]))
+                  for j, c in enumerate(candidates) if c & subset == c]
+        peak = max((score for _, score in scores), default=0)
+        upper += peak
+        if all(score == peak for _, score in scores):
+            continue
+        bit = 1 << row
+        unresolved |= bit
+        for j, score in scores:
+            cover[j] |= bit
+            loss = peak - score
+            if loss:
+                penalties[j][loss] = penalties[j].get(loss, 0) | bit
+                loss_rows[j] |= bit
+
+    @lru_cache(None)
+    def min_loss(remaining):
+        if not remaining:
+            return 0
+        # A candidate optimal on every row it still covers can move to the front.
+        for j, covered in enumerate(cover):
+            if remaining & covered and not remaining & loss_rows[j]:
+                return min_loss(remaining & ~covered)
+        choices = []
+        for j, covered in enumerate(cover):
+            if remaining & covered:
+                loss = sum(k * (remaining & mask).bit_count() for k, mask in penalties[j].items())
+                choices.append((loss, remaining & ~covered))
+        best = upper
+        for loss, tail in sorted(choices):
+            if loss >= best:
+                break
+            best = min(best, loss + min_loss(tail))
+        return best
+
+    return upper - min_loss(unresolved)
+
+
 class Extension:
     def __init__(self, adj, prefix, support, has_edge):
         self.support = support
@@ -65,8 +112,8 @@ class Extension:
             components += 1
         self.separating = 2 ** components if bipartite else 0
 
-    def bound(self, shared):
-        """Return an upper numerator and the number of splits with both copies inactive."""
+    def bound(self, shared, *, table_only=False, tail_solver=best_tail):
+        """Return (upper numerator, both-inactive split count, whether the tail was used)."""
         w, pv = self.winner, self.pv
         fixed = inactive = mixed = 0
         unresolved = []
@@ -84,7 +131,7 @@ class Extension:
         base = fixed + 4 * inactive
         coarse = base + 2 * mixed
         assert inactive == (0 if shared else self.separating)
-        if coarse <= 2 << (self.support ^ shared).bit_count():
+        if table_only or coarse <= 2 << (self.support ^ shared).bit_count():
             return coarse, inactive, False
 
         forced = 0
@@ -96,57 +143,71 @@ class Extension:
                     forced += bool(w[subset] & v)
                 else:
                     weights.setdefault(subset, Counter())[v] += 1
-        optimum = best_tail(self.candidates, weights)
+        optimum = tail_solver(self.candidates, weights)
         # Both upper bounds are valid. Their relative size can depend on the relaxation.
         return min(coarse, base + 2 * (forced + optimum)), inactive, True
 
 
-def check_small_prefixes(name, adj):
-    """Check all orders whose first non-bipartite induced endpoint set is this whole graph."""
-    n, full = len(adj), (1 << len(adj)) - 1
-    pairs = edges(adj)
-    edge_masks = list(map(mask_of, pairs))
-    has_edge = [any(x & e == e for e in edge_masks) for x in range(1 << n)]
-    cycles = [mask for _, mask in odd_cycles(adj)]
-    nonbip = [any(c & ~x == 0 for c in cycles) for x in range(1 << n)]
-    for x in range(1 << n):
-        induced = [row & x if x & (1 << v) else 0 for v, row in enumerate(adj)]
-        assert nonbip[x] == (odd_girth(induced) <= n)
-    # Quotient by the exact automorphisms of the given graph, preserving list positions.
-    actions = [tuple(pairs.index(tuple(sorted((perm[u], perm[v])))) for u, v in pairs)
-               for perm in automorphisms(adj)]
-    stats = Counter()
+class PrefixSearch:
+    """Ordered prefixes whose first non-bipartite induced endpoint set is all of adj."""
 
-    def visit(order, support, stabilizer):
-        for j, edge in enumerate(edge_masks):
-            if j in order or any(action[j] < j for action in stabilizer):
-                continue
-            extended = (*order, j)
-            enlarged = support | edge
-            if not nonbip[enlarged]:
-                visit(extended, enlarged, [a for a in stabilizer if a[j] == j])
-            elif enlarged == full:
-                extension = Extension(adj, [pairs[i] for i in extended], full, has_edge)
-                stats["prefixes"] += 1
-                fixed = sum(a[j] == j for a in stabilizer)
-                orbit = len(actions) // fixed
-                stats["edge orders"] += orbit * math.factorial(len(pairs) - len(extended))
-                for shared in submasks(full ^ support):
-                    numerator, _, refined = extension.bound(shared)
-                    splits = 1 << (full ^ shared).bit_count()
-                    assert numerator <= 2 * splits, (name, extended, shared, numerator, splits)
-                    stats["patterns"] += 1
-                    stats["refined"] += refined
-    visit((), 0, actions)
+    def __init__(self, adj):
+        n = len(adj)
+        self.adj = adj
+        self.full = (1 << n) - 1
+        self.pairs = edges(adj)
+        self.edge_masks = list(map(mask_of, self.pairs))
+        self.has_edge = [any(x & e == e for e in self.edge_masks) for x in range(1 << n)]
+        cycles = [mask for _, mask in odd_cycles(adj)]
+        self.nonbip = [any(c & ~x == 0 for c in cycles) for x in range(1 << n)]
+        for x in range(1 << n):
+            induced = [row & x if x & (1 << v) else 0 for v, row in enumerate(adj)]
+            assert self.nonbip[x] == (odd_girth(induced) <= n)
+        self.actions = [
+            tuple(self.pairs.index(tuple(sorted((perm[u], perm[v])))) for u, v in self.pairs)
+            for perm in automorphisms(adj)
+        ]
+
+    def orbits(self):
+        """Yield (edge indices in order, newly added vertices, labelled orbit size)."""
+        def visit(order, support, stabilizer):
+            for j, edge in enumerate(self.edge_masks):
+                if j in order or any(action[j] < j for action in stabilizer):
+                    continue
+                extended = (*order, j)
+                enlarged = support | edge
+                if not self.nonbip[enlarged]:
+                    yield from visit(extended, enlarged, [a for a in stabilizer if a[j] == j])
+                elif enlarged == self.full:
+                    fixed = sum(a[j] == j for a in stabilizer)
+                    yield extended, self.full ^ support, len(self.actions) // fixed
+        yield from visit((), 0, self.actions)
+
+
+def check_small_prefixes(name, adj):
+    """Check the table and recurrence on every prefix, then recount labelled orders."""
+    search = PrefixSearch(adj)
+    stats = Counter()
+    for order, added, orbit in search.orbits():
+        prefix = [search.pairs[i] for i in order]
+        extension = Extension(adj, prefix, search.full, search.has_edge)
+        stats["prefixes"] += 1
+        stats["edge orders"] += orbit * math.factorial(len(search.pairs) - len(order))
+        for shared in submasks(added):
+            numerator, _, refined = extension.bound(shared)
+            splits = 1 << (search.full ^ shared).bit_count()
+            assert numerator <= 2 * splits, (name, order, shared, numerator, splits)
+            stats["patterns"] += 1
+            stats["refined"] += refined
     assert stats["prefixes"]
     # Independent orbit-coverage check, in all labelled orders without pruning.
     total = 0
-    for order in itertools.permutations(edge_masks):
+    for order in itertools.permutations(search.edge_masks):
         support = 0
         for e in order:
             support |= e
-            if nonbip[support]:
-                total += support == full
+            if search.nonbip[support]:
+                total += support == search.full
                 break
     assert total == stats["edge orders"]
     print(f"{name} as first non-bipartite induced support: {stats['prefixes']} prefix orbits, "

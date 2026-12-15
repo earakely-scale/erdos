@@ -2,7 +2,7 @@
 
 **[Proved on paper]** If a finite graph has exactly one odd cycle and its length is at least seven, S7 holds for every edge-first priority rule, on every support. The graph can have arbitrarily many vertices and even cycles. Consequently the rank facet $x(V)\le2$ holds on its complement for every randomized maximum-cardinality rule at arbitrary independent retentions.
 
-**[Proved from exact computation]** There is also a result for graphs with arbitrarily many odd cycles. Fix a support and its edge order in a graph of odd girth at least seven. Read edges until the **induced graph on their endpoints** first becomes non-bipartite. If this induced graph has at most eight vertices, S7 holds on the support for every choice of the remaining priorities. This covers every occurrence of $C_7$ as the first such graph, including occurrences inside graphs of unbounded order.
+**[Proved from exact computation]** Fix a support and its edge order in a graph of odd girth at least seven. Read edges until the **induced graph on their endpoints** first becomes non-bipartite. If this induced graph has at most nine vertices, S7 holds on the support for every choice of the remaining priorities. Sections 3 and 3b cover the cases containing a seven-cycle, including all 18 nine-vertex stopping graphs. The result applies inside graphs of unbounded order. [Odd-girth-nine case](S7girth11.md)
 
 ## 1. A paper criterion using the first completed odd cycle
 
@@ -80,11 +80,72 @@ $$
 | $C_7$ with a leaf | 25,872 | 7,560 | 16,224 | 231 |
 | $C_7$ with an extra common neighbour | 245,952 | 23,484 | 49,680 | 1,088 |
 
-**[Proved from exact computation]** The enumeration exhausts $J$ and the proof allows arbitrary remaining vertices, edges, vertex priorities and exterior assignments. It therefore proves the second stated result for graphs of every order. [Recurrence and exhaustive check](s7_prefix_extension.py) · [Reproduction log](logs/s7_girth7.log)
+**[Proved from exact computation]** For each of these three stopping graphs the enumeration exhausts the prefixes and the proof allows arbitrary remaining vertices, edges, vertex priorities and exterior assignments. This proves the result for $|W|\le8$ in graphs of every order. [Recurrence and exhaustive check](s7_prefix_extension.py) · [Reproduction log](logs/s7_girth7.log)
+
+## 3b. Nine-vertex stopping graphs containing a seven-cycle
+
+**[Proved]** A nine-vertex graph $J$ of odd girth seven occurs at the stop in §3 precisely when there is an edge $e$ and a nonempty subset $A$ of its endpoints such that $J[W_0]$ is bipartite and has no isolated vertex, where $W_0=V(J)\setminus A$. Indeed, every vertex seen before $e$ lies on an earlier edge. Conversely, list all edges of $J[W_0]$ and then $e$. Every earlier endpoint set induces a bipartite graph, and $e$ brings the endpoint set to all of $J$.
+
+**[Exact computation]** There are **18 isomorphism types**. The first count filters the 22 nine-vertex graphs in the odd-girth-at-least-seven census by shortest odd cycle and existence of a stopping prefix. An independent count starts with a fixed $C_7$ on $0,\ldots,6$. Any chord would make a triangle or a five-cycle. The two remaining vertices $a,b$ have $2^{15}$ possible attachments, including the choice of the edge $ab$. The checker tries them all, excludes shorter odd cycles, and applies the preceding endpoint criterion. To identify the unmarked graph, it minimizes the two neighbourhood masks and the $ab$ indicator over every seven-cycle, both orientations, all starts and both orders of $a,b$. The resulting triples agree in the two counts. For each triple the number of markings attaining it also agrees with the separately enumerated automorphism group order. The disconnected type is $C_7\sqcup K_2$. [Graph census](logs/s7_prefix9_census.log) · [Nine-vertex graph generator](s7_graphs.py)
+
+**[Proved]** There is an independent count of the work in the prefix search. On a fixed labelled $J$ with $m$ edges, choose a set $F$ of earlier edges and the stopping edge $e$. Keep the choice if the endpoints of $F$ induce a bipartite graph and adjoining $e$ covers $V(J)$. Write $k=|F|$ and let $s$ count the automorphisms fixing each edge in $F\cup\{e\}$ as an unordered pair. All $k!$ orders of $F$ are valid, and each prefix has $|\mathrm{Aut}(J)|/s$ labelled images. This choice therefore contributes
+
+$$
+k!(m-k-1)!\quad\text{to the labelled full-order count},\qquad
+\frac{k!s}{|\mathrm{Aut}(J)|}\quad\text{to the prefix-orbit count}.
+$$
+
+For the number of prefix/intersection tests, multiply the second contribution by $2^{|A|}$. The search tests every $i\subseteq A$ on each prefix representative. Intersections meeting $W_0$ are covered by §3. The same formula gives a uniform pilot sample of prefix orbits by choosing $(F,e)$ with weight $k!s$ and uniformly ordering $F$.
+
+**[Proved]** The checker evaluates the table in §3 with one bit per assignment $x\supseteq i$. Let bit $x$ of $B_v$ indicate that $v$ lies on the first listed edge contained in $x$. Its bit can be set only when $v\in x$, so $B_v$ together with its shift right by $2^v$ gives exactly the assignments with $v\in P_0(x)$. A second table uses the reversed index $V(J)\setminus x$. On the valid assignments, subtracting the numerical mask $i$ from $x$ removes those shared vertices without a borrow. Shifting the reversed table left by $i$ thus reads the other copy $y$. Intersecting bitsets gives the both-active pivot sum. In the mixed row, a union over vertices detects a nonempty $Q$, and a union over edges detects an edge inside $Q$. Counting set bits gives the integer numerator of the same table.
+
+**[Proved]** When that numerator exceeds $2\cdot2^{9-|i|}$, the checker solves the projected-tail recurrence of §3. For each request input $T$, let $m_T$ be its maximum reward over eligible candidates. Reading $c$ next resolves all outstanding inputs containing $c$ and loses $m_T-r(T,c)$ on each of them, where $r(T,c)$ is its reward. The maximum reward over lists equals $\sum_T m_T$ minus the minimum total loss. The set of outstanding inputs determines all future choices, since every previously read candidate covers none of them. A candidate attaining the maximum on every outstanding input it covers can move to the front of an optimal list. Otherwise the recursion tries each candidate that resolves an input. This gives a second implementation to compare with the original recurrence indexed by used candidates. [Prefix search and recurrences](s7_prefix_extension.py) · [Packed split table](s7_prefix9.py)
+
+**[Exact computation]** All **31,775,104** prefix/intersection pairs satisfy the bound $2\cdot2^{9-|i|}$, including all **140,682** pairs that needed the recurrence. Each row uses one labelled graph. The neighbourhoods in the table refer to the marked cycle $C$, and the type number can be passed to the checker. The two counts of labelled orders, prefix orbits and intersection tests agree in every row. The last column gives the CPU time spent on the exhaustive search for that graph. [Full enumeration](logs/s7_prefix9_all.log)
+
+| Type | $N_C(a)$ | $N_C(b)$ | Edge $ab$ | Labelled orders | Prefix orbits | Pairs | Refined | CPU s |
+| ---: | --- | --- | :---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | $\varnothing$ | $\varnothing$ | yes | 25,872 | 1,188 | 2,544 | 0 | 0.03 |
+| 2 | $\{0\}$ | $\{0\}$ | no | 152,928 | 24,318 | 51,192 | 387 | 0.95 |
+| 3 | $\{0\}$ | $\{1\}$ | no | 152,928 | 42,696 | 92,160 | 463 | 1.44 |
+| 4 | $\{0\}$ | $\{3\}$ | no | 152,928 | 43,596 | 92,928 | 16 | 1.05 |
+| 5 | $\{0\}$ | $\{2\}$ | no | 152,928 | 43,776 | 92,976 | 420 | 1.40 |
+| 6 | $\varnothing$ | $\{0\}$ | yes | 228,672 | 57,504 | 121,296 | 14 | 1.33 |
+| 7 | $\{0\}$ | $\{3\}$ | yes | 1,768,320 | 148,188 | 310,440 | 28 | 3.53 |
+| 8 | $\{0\}$ | $\{1,3\}$ | no | 1,516,320 | 274,608 | 585,000 | 2,020 | 8.50 |
+| 9 | $\{0\}$ | $\{2,4\}$ | no | 1,516,320 | 283,368 | 593,736 | 1,040 | 7.75 |
+| 10 | $\{0\}$ | $\{0,2\}$ | no | 1,516,320 | 329,568 | 691,032 | 7,494 | 14.97 |
+| 11 | $\varnothing$ | $\{0,2\}$ | yes | 1,830,240 | 347,508 | 727,776 | 3,472 | 11.72 |
+| 12 | $\{0,2\}$ | $\{3,5\}$ | no | 15,194,880 | 353,712 | 732,900 | 1,576 | 9.89 |
+| 13 | $\{0\}$ | $\{1\}$ | yes | 2,698,560 | 470,148 | 986,544 | 1,275 | 12.26 |
+| 14 | $\{0,2\}$ | $\{2,4\}$ | no | 15,194,880 | 488,742 | 1,017,348 | 7,592 | 18.67 |
+| 15 | $\{0,2\}$ | $\{0,2\}$ | no | 21,375,360 | 554,556 | 1,154,224 | 14,837 | 26.84 |
+| 16 | $\{0\}$ | $\{1,6\}$ | yes | 28,512,000 | 1,812,306 | 3,771,288 | 13,693 | 57.79 |
+| 17 | $\{0\}$ | $\{1,3\}$ | yes | 22,331,520 | 2,792,364 | 5,811,216 | 19,903 | 142.91 |
+| 18 | $\{0,2\}$ | $\{1,3\}$ | yes | 319,196,160 | 7,226,994 | 14,940,504 | 66,452 | 348.18 |
+| **Total** | | | | **433,517,136** | **15,295,140** | **31,775,104** | **140,682** | **669.2** |
+
+**[Proved from exact computation]** In a support of any size and odd girth at least seven, suppose the first non-bipartite induced endpoint graph has nine vertices and contains a seven-cycle. Section 3 and the table above bound the conditional expected number of common pivots by two for every fixed exterior assignment and every continuation of the order. The earlier finite-graph census gives the rank result for complements of graphs on at most nine vertices with odd girth at least seven. [Earlier finite-graph result](S7graphs.md)
+
+**[Computation]** The first pilot sampled 200 prefix orbits per graph with replacement and projected 6.83 CPU-hours for the scalar calculation. The packed pilot used 500 per graph and projected 0.27 CPU-hours. Both estimates include drawing the prefixes. The scalar checker also exhausted the three smallest types, with 0, 387 and 463 pairs requiring the recurrence. [Scalar pilot](logs/s7_prefix9_pilot.log) · [Packed pilot](logs/s7_prefix9_packed_pilot.log) · [Three scalar enumerations](logs/s7_prefix9_scalar.log)
+
+**[Computation]** The packed and scalar tables agreed on all 37,882 intersection numerators for 18,000 sampled prefixes. Both recurrences gave identical optima on all 173 refined pairs. They also agreed with direct permutation on 32 six-candidate reward tables. For the $C_5$ prefix $01,12,23,04$ and $i=\varnothing$, the refined bound is $70/32$. Appending $34$ and listing singletons in numerical order gives the direct split sum $68/32=17/8>2$. With vertex $4$ shared, both the bound and the direct sum are $34/16$. The default seven- and eight-vertex check reproduced the §3 rows and the rest of its recorded output byte for byte. [Controls](logs/s7_prefix9_controls.log) · [Default regression output](logs/s7_girth7.log)
+
+Run the following commands in this directory to replay the classification, controls, pilots and exhaustive check. The benchmark logs use process CPU time. The final line gives the command for the earlier default regression.
+
+~~~sh
+python3 -IB s7_prefix9.py census
+python3 -IB s7_prefix9.py controls --samples 1000
+python3 -IB s7_prefix9.py pilot --scalar
+python3 -IB s7_prefix9.py check --scalar --types 1 2 3
+python3 -IB s7_prefix9.py pilot --samples 500
+python3 -IB s7_prefix9.py check
+/usr/bin/time -f 'exit_code=%x' python3 -IB s7_girth7.py
+~~~
 
 ## 4. Scope and checks
 
-**[Cited: S7girth11.md §4]** For a given pattern, the odd-girth-nine proof applies whenever the first non-bipartite induced endpoint graph $J$ has odd girth at least nine, even if the full graph has a seven-cycle. Together with §3, this leaves only patterns in which $J$ contains a seven-cycle and has at least nine vertices. The paper criterion (1) covers some of these as well. [Odd-girth-nine proof](S7girth11.md)
+**[Cited: S7girth11.md §4]** For a given pattern, the odd-girth-nine proof applies whenever the first non-bipartite induced endpoint graph $J$ has odd girth at least nine, even if the full graph has a seven-cycle. Together with §§3–3b, this leaves only patterns in which $J$ contains a seven-cycle and has at least ten vertices. The paper criterion (1) covers some of these as well. [Odd-girth-nine proof](S7girth11.md)
 
 **[Proved]** The two stopping rules can both leave a case open. Join two vertex-disjoint seven-cycles $0,\ldots,6$ and $7,\ldots,13$ by the edge $\{0,7\}$. Begin the priority list with
 
