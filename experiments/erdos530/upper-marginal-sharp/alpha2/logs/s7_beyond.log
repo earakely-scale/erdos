@@ -1,0 +1,21 @@
+seed=5301311, random intersections per rule=200
+C5 control: edges=[(0, 1), (1, 2), (2, 3), (4, 0), (3, 4)], vertices=[0, 1, 2, 3, 4], I=[], sum=68, splits=32, average=17/8
+C11 prefix: unmatched events 7/128 + 7/256 = 21/256, allowance 4/32
+Subdivided K4: 4 odd cycles of length 13, empty common intersection; 12 prescribed patterns, 26624 splits, peak=2
+C13 with a leaf (n=14, odd girth=13): 100 random rules + 1 prescribed
+  patterns=20499, splits=8227021, separated=3758, outside pivots=2160, event incidences=286782, peak=2
+  connected=30, one remote edge=156, three disjoint edges=1, cyclic prefixes=0
+C13 with three leaves at one vertex (n=16, odd girth=13): 100 random rules + 1 prescribed
+  patterns=20500, splits=22004189, separated=5660, outside pivots=2992, event incidences=945924, peak=2
+  connected=27, one remote edge=156, three disjoint edges=1, cyclic prefixes=0
+C13 with a second path of length two from 0 to 2 (n=14, odd girth=13): 100 random rules + 1 prescribed
+  patterns=20500, splits=8143129, separated=3382, outside pivots=1930, event incidences=264750, peak=2
+  connected=28, one remote edge=156, three disjoint edges=2, cyclic prefixes=35
+C13 with two doubled vertices (n=15, odd girth=13): 100 random rules + 1 prescribed
+  patterns=20502, splits=13433477, separated=4650, outside pivots=2630, event incidences=568992, peak=2
+  connected=33, one remote edge=154, three disjoint edges=1, cyclic prefixes=51
+C15 with a second path of length three from 0 to 1 (n=17, odd girth=15): 100 random rules + 1 prescribed
+  patterns=20502, splits=39091053, separated=3524, outside pivots=1380, event incidences=2546976, peak=2
+  connected=20, one remote edge=174, three disjoint edges=0, cyclic prefixes=40
+All checks passed.
+exit_code=0
