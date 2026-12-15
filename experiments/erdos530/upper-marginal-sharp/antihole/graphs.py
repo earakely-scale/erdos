@@ -1,9 +1,35 @@
 """Named small graphs for the antihole scripts: adjacency bitmasks, independence number and a symmetry group.
   C<n>: the cycle C_n.   A<n>: the antihole, the complement of C_n (n >= 5).
   W<n>: the odd wheel on n vertices: rim C_{n-1} on 0..n-2 (n-1 odd), hub n-1 adjacent to the whole rim.
+The exact7 runner also accepts g6:<graph6>:<weights separated by commas>:<rhs>,
+with the automorphisms preserving those weights.
 C and A have the dihedral group of order 2n as automorphisms (complementation keeps automorphisms);
 W has the dihedral group of its rim (hub fixed)."""
+def _graph6_facet(name):
+    """g6:<graph6>:<comma-separated positive integer weights>:<positive integer rhs>."""
+    import sys
+    from pathlib import Path
+    base = str(Path(__file__).resolve().parent.parent)
+    if base not in sys.path:
+        sys.path.insert(0, base)
+    from search.graphs import automorphisms, from_graph6, to_graph6
+
+    _, code, coeffs, bound = name.split(':')
+    assert code and 1 <= ord(code[0]) - 63 <= 7
+    adj = from_graph6(code)
+    n = len(adj)
+    assert to_graph6(adj) == code, "invalid or noncanonical graph6 padding"
+    w = tuple(map(int, coeffs.split(',')))
+    rhs = int(bound)
+    assert len(w) == n and min(w) > 0 and rhs > 0
+    indep = [s for s in range(1 << n) if all(not (s >> i & 1 and adj[i] & s) for i in range(n))]
+    syms = [p for p in automorphisms(adj) if all(w[i] == w[p[i]] for i in range(n))]
+    return (n, adj, indep, max(s.bit_count() for s in indep), syms), (w, rhs)
+
+
 def graph(name):
+    if name.startswith('g6:'):
+        return _graph6_facet(name)[0]
     kind, n = name[0], int(name[1:])
     assert kind in 'CAW' and n >= 3 and (kind == 'C' or n >= 5) and (kind != 'W' or n % 2 == 0), name
     m = n - 1 if kind == 'W' else n          # length of the (rim) cycle
@@ -31,6 +57,8 @@ def extra_ineqs(name):
     """Valid inequalities (coefficient list, rhs) of STAB(G) besides x >= 0 and the clique inequalities:
     the rank inequality x(V) <= alpha for C and A; for the wheel W<n> (rim k-perfect: k = (n-2)/2)
     the rim rank inequality x(rim) <= k and the odd-wheel inequality x(rim) + k x(hub) <= k."""
+    if name.startswith('g6:'):
+        return [_graph6_facet(name)[1]]
     n, adj, I, alpha, _ = graph(name)
     if name[0] in 'CA': return [([1] * n, alpha)]
     k = (n - 2) // 2

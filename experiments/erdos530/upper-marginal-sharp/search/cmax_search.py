@@ -40,6 +40,7 @@ from scipy.optimize import linprog
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import graphs as Gr
+from graphs import automorphisms, from_graph6, to_graph6
 
 
 def indep_sets(adj):
@@ -87,32 +88,6 @@ def stab_facets(adj, I):
             raise RuntimeError(f"facet rationalization failed: {w} max {top}")
         out[w] = True
     return list(out)
-
-
-def automorphisms(adj):
-    """All automorphisms of the graph (backtracking; fine for n <= 10)."""
-    n = len(adj)
-    deg = [popcount(x) for x in adj]
-    out = []
-    p = [-1] * n
-    used = [False] * n
-
-    def bt(v):
-        if v == n:
-            out.append(tuple(p))
-            return
-        for u in range(n):
-            if used[u] or deg[u] != deg[v]:
-                continue
-            if all((adj[v] >> w & 1) == (adj[u] >> p[w] & 1) for w in range(v)):
-                p[v] = u
-                used[u] = True
-                bt(v + 1)
-                used[u] = False
-        p[v] = -1
-
-    bt(0)
-    return out
 
 
 def symmetry_rows(adj):
@@ -461,33 +436,6 @@ def exact_violation(adj, n, cnt, w, q):
     p = [sum(cnt[v][k] * q ** k * (1 - q) ** (n - k) for k in range(n + 1)) for v in range(n)]
     lhs = sum(wr[v] * p[v] ** 2 for v in range(n))
     return lhs > q / (2 - q), lhs / (q / (2 - q))
-
-
-def from_graph6(s):
-    """Adjacency bitmasks of a graph6 line (nauty's geng output; n <= 62)."""
-    s = s.strip()
-    n = ord(s[0]) - 63
-    bits = []
-    for ch in s[1:]:
-        x = ord(ch) - 63
-        bits.extend((x >> (5 - t)) & 1 for t in range(6))
-    adj = [0] * n
-    k = 0
-    for j in range(1, n):
-        for i in range(j):
-            if bits[k]:
-                adj[i] |= 1 << j
-                adj[j] |= 1 << i
-            k += 1
-    return tuple(adj)
-
-
-def to_graph6(adj):
-    n = len(adj)
-    bits = [(adj[i] >> j) & 1 for j in range(1, n) for i in range(j)]
-    bits += [0] * (-len(bits) % 6)
-    return chr(n + 63) + "".join(chr(63 + sum(b << (5 - t) for t, b in enumerate(bits[k:k + 6])))
-                                 for k in range(0, len(bits), 6))
 
 
 def search_record(g, qs, say):

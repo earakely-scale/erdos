@@ -14,16 +14,16 @@ Every leaf is re-checked at the end in exact integer arithmetic against all its 
 has an exact certificate (types 2, 3 or LP-Farkas), so the enumeration is complete and exact.
 Resumable: the tree is cut at depth --split; each subtree is a job whose leaves go to <jobs>/job_<k>.json (written
 atomically). A rerun skips finished jobs. --workers runs jobs in parallel processes.
+For n <= 7, --cones selects the exact ray enumeration in ../exact7/cones.py.
 Usage: python3 enum_fast.py A7 logs/rules_A7.json [--workers 3] [--split 14] [--jobs jobs/A7] [--samples 60000]"""
 import sys, os, json, time, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fractions import Fraction as Fr
-import numpy as np
-from scipy.optimize import linprog
 from graphs import graph
 if not __debug__: raise RuntimeError("run with assertions enabled")
 ap = argparse.ArgumentParser()
 ap.add_argument('name'); ap.add_argument('out')
+ap.add_argument('--cones', action='store_true', help='use exact cone cuts for n <= 7 (exact7/NOTES.md)')
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--split', type=int, default=None, help='job depth (number of branching subsets fixed per job)')
 ap.add_argument('--jobs', default=None, help='job directory (default jobs/<name> beside this script)')
@@ -31,7 +31,17 @@ ap.add_argument('--samples', type=int, default=60000)
 ap.add_argument('--seed', type=int, default=1)
 args = ap.parse_args()
 name = args.name
-n, adj, I, _, syms = graph(name)
+graph_data = graph(name)
+n, adj, I, _, syms = graph_data
+if args.cones and __name__ == '__main__':
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from exact7.cones import enumerate_rules
+    enumerate_rules(name, graph_data, args.out)
+    sys.exit(0)
+
+import numpy as np
+from scipy.optimize import linprog
+
 def maximal_in(X):
     c = [S for S in I if not S & ~X]
     return [S for S in c if not any(T != S and (T & S) == S for T in c)]
@@ -209,7 +219,8 @@ def main():
         return tuple(g)
     canon = {min(perm_rule(f, p) for p in syms) for f in rules}
     print('subtree stats (summed over jobs):', tot, 'pruned branches with exact certificates', tot['cert2'] + tot['cert3'] + tot['lp_farkas'], flush=True)
-    print('generic max-a rules', len(rules), 'up to dihedral symmetry of', name, len(canon), 'time', round(time.time() - t0), flush=True)
+    symmetry = 'up to weight-preserving symmetry of' if name.startswith('g6:') else 'up to dihedral symmetry of'
+    print('generic max-a rules', len(rules), symmetry, name, len(canon), 'time', round(time.time() - t0), flush=True)
     json.dump([list(f) for f in sorted(canon)], open(args.out, 'w'))
 
 if __name__ == '__main__':

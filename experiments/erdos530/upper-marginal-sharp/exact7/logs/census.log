@@ -1,0 +1,31 @@
+n=1 connected=1 covered_by_known=1 other=0 facets={'clique': 1, 'nonneg': 1}
+n=2 connected=1 covered_by_known=1 other=0 facets={'clique': 1, 'nonneg': 2}
+n=3 connected=2 covered_by_known=2 other=0 facets={'clique': 3, 'nonneg': 6}
+n=4 connected=6 covered_by_known=6 other=0 facets={'clique': 15, 'nonneg': 24}
+n=5 connected=21 covered_by_known=21 other=0 facets={'C5': 1, 'clique': 70, 'nonneg': 105}
+n=6 connected=112 covered_by_known=110 other=2 facets={'C5': 5, 'W6': 1, 'clique': 496, 'extra': 2, 'nonneg': 672}
+n=7 connected=853 covered_by_known=790 other=63 facets={'A7': 1, 'C5': 88, 'C7': 1, 'W6': 14, 'clique': 4751, 'extra': 76, 'nonneg': 5971}
+support EqKw:1,1,1,1,1,1:2 occurrences=25 source=EqKw:1,1,1,1,1,1:2
+support EqLw:1,1,1,1,1,1:2 occurrences=34 source=EqKw:1,1,1,1,1,1:2
+support FCS~?:1,1,1,1,1,1,2:3 occurrences=1 source=FCS~?:1,1,1,1,1,1,2:3
+support FtPHw:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support FqKxw:1,1,1,1,1,1,1:2 occurrences=1 source=FqKxw:1,1,1,1,1,1,1:2
+support FqSxw:1,1,1,1,1,1,1:2 occurrences=1 source=FqSxw:1,1,1,1,1,1,1:2
+support FsXXw:1,1,1,1,2,2,2:3 occurrences=1 source=FsXXw:1,1,1,1,2,2,2:3
+support FqhXw:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support F`zPw:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support FqKzw:1,1,1,1,1,1,1:2 occurrences=1 source=FqKxw:1,1,1,1,1,1,1:2
+support FtXXw:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support Fkczw:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support F\diw:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support FMiZw:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support FqLzw:1,1,1,1,1,1,1:2 occurrences=1 source=FqKxw:1,1,1,1,1,1,1:2
+support FqMzw:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support F[Uzw:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support FqK~w:1,1,1,1,1,1,2:2 occurrences=1 source=FqK~w:1,1,1,1,1,1,2:2
+support FrS~W:1,1,1,1,1,1,1:2 occurrences=1 source=FtPHw:1,1,1,1,1,1,1:2
+support FqL~w:1,1,1,1,1,1,2:2 occurrences=1 source=FqK~w:1,1,1,1,1,1,2:2
+support FqN~w:1,1,1,1,1,2,2:2 occurrences=1 source=FqN~w:1,1,1,1,1,2,2:2
+21 distinct additional weighted supports, 8 minimal spanning certificates
+reverse H-to-V check: 996 graphs, 20838 stable-set vertices
+census seconds=50.53 rc=0

@@ -19,6 +19,8 @@ ratio(f, q) = max{Σ_v w_v p_v²/c : w ≥ 0, w(I) ≤ 1 for every maximal indep
   `diff <(python3 summarize.py $TMPDIR/r6/results_n6.jsonl | grep q=) <(python3 summarize.py results/results_n6.jsonl | grep q=)`
   prints nothing (same worst value and graph at all 8 q).
 
+**Seven-vertex theorem [exact computation].** For every graph on at most seven vertices, every independent-set rule has the clique value for every vector of independent retention probabilities in $[0,1]^V$. The facet census checked all 996 connected graphs and reduced the additional inequalities to 21 weighted supports. An exhaustive rule enumeration and rational Bernstein certificates cover each support. [Exact theorem, facet data and replay](../exact7/NOTES.md)
+
 ## Files
 
 - `graphs.py`: pure-Python generation of all graphs on n vertices up to isomorphism (vertex augmentation plus a canonical form by

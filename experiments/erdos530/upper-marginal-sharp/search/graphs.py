@@ -5,6 +5,7 @@
   are isomorphic iff their canonical forms are equal.
 * all_graphs(n, cache_dir): every graph on n vertices once, built from the graphs on n - 1
   vertices by adding a vertex with every possible neighbourhood. Cached as JSON per n.
+* automorphisms, from_graph6, to_graph6: permutations and graph6 I/O shared by the exact7 census.
 * is_connected, has_odd_hole_or_antihole (n <= 8: induced C5, C7 or complement of C7, so for
   n <= 8 "imperfect" is exactly this), atoms (clique-cutset decomposition).
 """
@@ -181,3 +182,56 @@ def induced(adj, mask):
     vs = [v for v in range(len(adj)) if mask >> v & 1]
     pos = {v: i for i, v in enumerate(vs)}
     return tuple(sum(1 << pos[u] for u in vs if adj[v] >> u & 1) for v in vs)
+
+
+def automorphisms(adj):
+    """All automorphisms of the graph (backtracking; fine for n <= 10)."""
+    n = len(adj)
+    deg = [popcount(x) for x in adj]
+    out = []
+    p = [-1] * n
+    used = [False] * n
+
+    def bt(v):
+        if v == n:
+            out.append(tuple(p))
+            return
+        for u in range(n):
+            if used[u] or deg[u] != deg[v]:
+                continue
+            if all((adj[v] >> w & 1) == (adj[u] >> p[w] & 1) for w in range(v)):
+                p[v] = u
+                used[u] = True
+                bt(v + 1)
+                used[u] = False
+        p[v] = -1
+
+    bt(0)
+    return out
+
+
+def from_graph6(s):
+    """Adjacency bitmasks of a graph6 line (nauty's geng output; n <= 62)."""
+    s = s.strip()
+    n = ord(s[0]) - 63
+    bits = []
+    for ch in s[1:]:
+        x = ord(ch) - 63
+        bits.extend((x >> (5 - t)) & 1 for t in range(6))
+    adj = [0] * n
+    k = 0
+    for j in range(1, n):
+        for i in range(j):
+            if bits[k]:
+                adj[i] |= 1 << j
+                adj[j] |= 1 << i
+            k += 1
+    return tuple(adj)
+
+
+def to_graph6(adj):
+    n = len(adj)
+    bits = [(adj[i] >> j) & 1 for j in range(1, n) for i in range(j)]
+    bits += [0] * (-len(bits) % 6)
+    return chr(n + 63) + "".join(chr(63 + sum(b << (5 - t) for t, b in enumerate(bits[k:k + 6])))
+                                 for k in range(0, len(bits), 6))

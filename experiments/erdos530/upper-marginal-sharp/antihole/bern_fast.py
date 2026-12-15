@@ -9,6 +9,7 @@ coefficients are turned into Fractions and the box is bisected (de Casteljau) ex
 until every sub-box has all coefficients >= 0; a negative coefficient at a box corner is a genuine violation.
 Self-tests: for every 50th rule, the coefficients equal those of bern_check_g.py's construction (--crosscheck)
 and the Bernstein form at 2 random rational points equals a direct exact evaluation of P.
+For n <= 7, --dyadic uses common integer denominators and cross-checks the first, middle and last classes.
 Usage: python3 bern_fast.py A7 rules_A7.json [K, e.g. 19/10 for the negative control] [--crosscheck]"""
 import sys, os, itertools, json, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,13 +18,20 @@ from math import comb
 import numpy as np
 from graphs import graph, extra_ineqs
 if not __debug__: raise RuntimeError("run with assertions enabled")
-argv = [a for a in sys.argv[1:] if not a.startswith('--')]
-cross = '--crosscheck' in sys.argv
-if len(argv) not in (2, 3): sys.exit(__doc__)
-name = argv[0]; n, adj, I, alpha, _ = graph(name)
+import argparse
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument('name')
+ap.add_argument('rules')
+ap.add_argument('bound', type=Fr, nargs='?')
+ap.add_argument('--crosscheck', action='store_true')
+ap.add_argument('--dyadic', action='store_true', help='use common integer denominators for n <= 7')
+args = ap.parse_args()
+cross = args.crosscheck
+name = args.name
+n, adj, I, alpha, _ = graph(name)
 wts, k = extra_ineqs(name)[-1]; assert all(x >= 0 for x in wts)
-k = Fr(argv[2]) if len(argv) > 2 else Fr(k)
-rules = [tuple(f) for f in json.load(open(argv[1]))]
+k = args.bound if args.bound is not None else Fr(k)
+rules = [tuple(f) for f in json.load(open(args.rules))]
 assert all(len(f) == 1 << n for f in rules)
 for f in rules:   # every rule picks a maximal independent subset of X
     for X in range(1 << n):
@@ -47,11 +55,13 @@ W = [int(w) for w in wts]; assert all(Fr(w) == x for w, x in zip(W, wts))
 def coeffs_int(f):
     """q * 2^|ones(e)| * P[e] for every e, as int64 (exact)."""
     farr = np.array(f, dtype=np.int64)
-    T = np.zeros(len(eid), dtype=np.int64)
+    dtype = np.int64 if (abs(kq) + q * sum(W)) * (1 << n) < (1 << 62) else object
+    T = np.zeros(len(eid), dtype=dtype)
     for v in range(n):
         g = (farr[np.arange(1 << n) | (1 << v)] >> v) & 1            # g[Y] = [v in f(Y + v)]
-        T += W[v] * (g[Xs] & g[Xps]) * ACT[v]
-    return np.bincount(eid, weights=None, minlength=len(E)).astype(np.int64) * kq - q * np.bincount(eid, weights=T, minlength=len(E)).astype(np.int64)
+        T += W[v] * ((g[Xs] & g[Xps]) * ACT[v]).astype(dtype, copy=False)
+    counts = 1 << NONES
+    return counts.astype(dtype, copy=False) * kq - q * np.add.reduceat(T, np.cumsum(counts) - counts)
 assert (np.bincount(eid) == 2 ** NONES).all()
 def to_frac(S):
     P = np.empty((3,) * n, dtype=object)
@@ -111,6 +121,24 @@ def poly_P_ref(f):
         term = out * np.array([Fr(0), Fr(1), Fr(1)], dtype=object).reshape(shp) * wts[v]
         tot = term if tot is None else tot + term
     return np.full((3,) * n, k, dtype=object) - tot
+if args.dyadic:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from exact7.bernstein import certify_rules
+    def crosscheck(f, coeff, denom):
+        P = to_frac(coeffs_int(f))
+        assert (P * denom == coeff).all(), "dyadic split coefficients disagree"
+        if cross:
+            assert (P == poly_P_ref(f)).all(), "tensor-product coefficients disagree"
+        pi = [Fr(v + 1, n + 1) for v in range(n)]
+        assert bern_eval(P, pi) == direct(f, pi), "direct rational evaluation disagrees"
+    def check_corner(f, pi, slack):
+        from exact7.cones import rule_witness
+        assert direct(f, pi) == slack < 0
+        print(f"generic weights a={rule_witness(adj, f)}")
+    ok = certify_rules(n, wts, k, rules, Xs, Xps, eid, NONES, crosscheck, check_corner)
+    print('ALL VERIFIED' if ok else 'NOT ALL VERIFIED')
+    sys.exit(0 if ok else 1)
+
 random.seed(7)
 ok_all = True; nosplit = 0; hist = {}
 for t, f in enumerate(rules):

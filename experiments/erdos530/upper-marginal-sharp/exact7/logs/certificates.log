@@ -1,0 +1,201 @@
+support Ehfw:1,1,1,1,1,2:2
+g6:Ehfw:1,1,1,1,1,2:2 rules=2070 classes=207 symmetries=10 cone_cuts=2069 seconds=0.52
+enum_fast.py rc=0
+W6 matches published canonical rule list byte for byte
+graph g6:Ehfw:1,1,1,1,1,2:2 n 6 weights (1, 1, 1, 1, 1, 2) K 2 rules 207
+classes=207 bisections=34 max_depth=1 bisections_per_class={0: 173, 1: 34} seconds=0.60
+ALL VERIFIED
+bern_fast.py rc=0
+verified Ehfw:1,1,1,1,1,2:2 rules=2070 classes=207 bisections=34 seconds=3.82 rule_sha256=92f227914284008abd911f10adc41f929bacaddf803a4c4bbf7145ec0808e49e
+graph g6:Ehfw:1,1,1,1,1,2:2 n 6 weights (1, 1, 1, 1, 1, 2) K 19/10 rules 207
+generic weights a=(513, 322, 260, 200, 144, 96)
+corner violation: rule=0 pi=['0', '0', '0', '0', '0', '1'] value=2 bound=19/10
+rule masks=[0, 1, 2, 1, 4, 5, 2, 5, 8, 9, 10, 9, 4, 5, 10, 5, 16, 1, 18, 1, 20, 5, 18, 5, 8, 9, 10, 9, 20, 5, 10, 5, 32, 1, 2, 1, 4, 5, 2, 5, 8, 9, 10, 9, 4, 5, 10, 5, 16, 1, 18, 1, 20, 5, 18, 5, 8, 9, 10, 9, 20, 5, 10, 5]
+NOT ALL VERIFIED
+bern_fast.py rc=1
+support FUzro:1,1,1,1,1,1,1:2
+g6:FUzro:1,1,1,1,1,1,1:2 rules=123060 classes=8790 symmetries=14 cone_cuts=123059 seconds=32.52
+enum_fast.py rc=0
+A7 matches published canonical rule list byte for byte
+graph g6:FUzro:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 8790
+classes=8790 bisections=0 max_depth=0 bisections_per_class={0: 8790} seconds=8.24
+ALL VERIFIED
+bern_fast.py rc=0
+verified FUzro:1,1,1,1,1,1,1:2 rules=123060 classes=8790 bisections=0 seconds=49.99 rule_sha256=ce5d7964b55ef67bdb4acb216340dd6310ebb1f23f083094699453f43028730d
+graph g6:FUzro:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 19/10 rules 8790
+generic weights a=(1025, 770, 516, 392, 272, 160, 192)
+corner violation: rule=0 pi=['0', '0', '0', '0', '0', '1', '1'] value=2 bound=19/10
+rule masks=[0, 1, 2, 3, 4, 1, 6, 3, 8, 1, 2, 3, 12, 1, 6, 3, 16, 1, 2, 3, 4, 1, 6, 3, 24, 1, 2, 3, 12, 1, 6, 3, 32, 1, 2, 3, 4, 1, 6, 3, 8, 1, 2, 3, 12, 1, 6, 3, 48, 1, 2, 3, 4, 1, 6, 3, 24, 1, 2, 3, 12, 1, 6, 3, 64, 65, 2, 3, 4, 65, 6, 3, 8, 65, 2, 3, 12, 65, 6, 3, 16, 65, 2, 3, 4, 65, 6, 3, 24, 65, 2, 3, 12, 65, 6, 3, 96, 65, 2, 3, 4, 65, 6, 3, 8, 65, 2, 3, 12, 65, 6, 3, 48, 65, 2, 3, 4, 65, 6, 3, 24, 65, 2, 3, 12, 65, 6, 3]
+NOT ALL VERIFIED
+bern_fast.py rc=1
+support EqKw:1,1,1,1,1,1:2
+g6:EqKw:1,1,1,1,1,1:2 rules=1180 classes=295 symmetries=4 cone_cuts=1179 seconds=0.31
+enum_fast.py rc=0
+graph g6:EqKw:1,1,1,1,1,1:2 n 6 weights (1, 1, 1, 1, 1, 1) K 2 rules 295
+classes=295 bisections=94 max_depth=2 bisections_per_class={0: 215, 1: 70, 2: 6, 3: 4} seconds=1.12
+ALL VERIFIED
+bern_fast.py rc=0
+verified EqKw:1,1,1,1,1,1:2 rules=1180 classes=295 bisections=94 seconds=3.57 rule_sha256=26a788b66b22612da8ae61d557c2639fc98263013202f62c54277d6d796fd644
+support EqLw:1,1,1,1,1,1:2
+g6:EqLw:1,1,1,1,1,1:2 rules=2184 classes=1092 symmetries=2 cone_cuts=2183 seconds=0.87
+enum_fast.py rc=0
+graph g6:EqLw:1,1,1,1,1,1:2 n 6 weights (1, 1, 1, 1, 1, 1) K 2 rules 1092
+classes=1092 bisections=187 max_depth=1 bisections_per_class={0: 905, 1: 187} seconds=1.35
+ALL VERIFIED
+bern_fast.py rc=0
+verified EqLw:1,1,1,1,1,1:2 rules=2184 classes=1092 bisections=187 seconds=5.44 rule_sha256=7743d74661b9cd2a44acfbc81a37f427b33e8ce22da453064cdd122dc1ee3237
+support FCS~?:1,1,1,1,1,1,2:3
+g6:FCS~?:1,1,1,1,1,1,2:3 rules=14682 classes=2447 symmetries=6 cone_cuts=14681 seconds=3.10
+enum_fast.py rc=0
+graph g6:FCS~?:1,1,1,1,1,1,2:3 n 7 weights (1, 1, 1, 1, 1, 1, 2) K 3 rules 2447
+classes=2447 bisections=284 max_depth=3 bisections_per_class={0: 2270, 1: 98, 2: 55, 3: 20, 4: 4} seconds=6.80
+ALL VERIFIED
+bern_fast.py rc=0
+verified FCS~?:1,1,1,1,1,1,2:3 rules=14682 classes=2447 bisections=284 seconds=14.56 rule_sha256=efc7e086633204ce5476e1136cad1af3b904e0b658cd078a962169aa240b7898
+support FtPHw:1,1,1,1,1,1,1:2
+g6:FtPHw:1,1,1,1,1,1,1:2 rules=15144 classes=1893 symmetries=8 cone_cuts=15143 seconds=3.24
+enum_fast.py rc=0
+graph g6:FtPHw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 1893
+classes=1893 bisections=1183 max_depth=4 bisections_per_class={0: 1075, 1: 595, 2: 106, 3: 101, 4: 7, 5: 9} seconds=5.80
+ALL VERIFIED
+bern_fast.py rc=0
+verified FtPHw:1,1,1,1,1,1,1:2 rules=15144 classes=1893 bisections=1183 seconds=12.21 rule_sha256=e9b76f5707b2f4728822c672ed4d4eb17a3a4ea8303c501d1c632e8fac71b12d
+support FqKxw:1,1,1,1,1,1,1:2
+g6:FqKxw:1,1,1,1,1,1,1:2 rules=13008 classes=1084 symmetries=12 cone_cuts=13007 seconds=2.60
+enum_fast.py rc=0
+graph g6:FqKxw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 1084
+classes=1084 bisections=469 max_depth=4 bisections_per_class={0: 717, 1: 302, 2: 30, 3: 33, 4: 2} seconds=6.66
+ALL VERIFIED
+bern_fast.py rc=0
+verified FqKxw:1,1,1,1,1,1,1:2 rules=13008 classes=1084 bisections=469 seconds=12.17 rule_sha256=97148030991714e90cd9a737f6eb53ec6d78ca7f8278d180c85054dcac112ae7
+support FqSxw:1,1,1,1,1,1,1:2
+g6:FqSxw:1,1,1,1,1,1,1:2 rules=24424 classes=3053 symmetries=8 cone_cuts=24423 seconds=6.92
+enum_fast.py rc=0
+graph g6:FqSxw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 3053
+classes=3053 bisections=1714 max_depth=3 bisections_per_class={0: 1852, 1: 886, 2: 150, 3: 141, 4: 19, 5: 1, 6: 4} seconds=3.88
+ALL VERIFIED
+bern_fast.py rc=0
+verified FqSxw:1,1,1,1,1,1,1:2 rules=24424 classes=3053 bisections=1714 seconds=14.40 rule_sha256=406414ba8803e1b00a1dab6e9e373c77c8b07e034c9b14c23d7ab6d2f915276f
+support FsXXw:1,1,1,1,2,2,2:3
+g6:FsXXw:1,1,1,1,2,2,2:3 rules=73626 classes=12271 symmetries=6 cone_cuts=73625 seconds=18.20
+enum_fast.py rc=0
+graph g6:FsXXw:1,1,1,1,2,2,2:3 n 7 weights (1, 1, 1, 1, 2, 2, 2) K 3 rules 12271
+classes=12271 bisections=6470 max_depth=3 bisections_per_class={0: 7316, 1: 3712, 2: 1023, 3: 181, 4: 26, 5: 13} seconds=15.89
+ALL VERIFIED
+bern_fast.py rc=0
+verified FsXXw:1,1,1,1,2,2,2:3 rules=73626 classes=12271 bisections=6470 seconds=44.94 rule_sha256=bd530a4cc024eca234e76a951cae923655c49311aa1d4f42d3cc6ab6a429de82
+support FqhXw:1,1,1,1,1,1,1:2
+g6:FqhXw:1,1,1,1,1,1,1:2 rules=36258 classes=18129 symmetries=2 cone_cuts=36257 seconds=13.80
+enum_fast.py rc=0
+graph g6:FqhXw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 18129
+classes=18129 bisections=8374 max_depth=3 bisections_per_class={0: 11658, 1: 5182, 2: 693, 3: 578, 4: 18} seconds=20.28
+ALL VERIFIED
+bern_fast.py rc=0
+verified FqhXw:1,1,1,1,1,1,1:2 rules=36258 classes=18129 bisections=8374 seconds=50.10 rule_sha256=f3cefd808b51f55b267450fe4a3a446ac400861dd72b8710dad48afe2f196004
+support F`zPw:1,1,1,1,1,1,1:2
+g6:F`zPw:1,1,1,1,1,1,1:2 rules=32264 classes=8066 symmetries=4 cone_cuts=32263 seconds=9.05
+enum_fast.py rc=0
+graph g6:F`zPw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 8066
+classes=8066 bisections=2692 max_depth=2 bisections_per_class={0: 5752, 1: 2057, 2: 136, 3: 121} seconds=10.67
+ALL VERIFIED
+bern_fast.py rc=0
+verified F`zPw:1,1,1,1,1,1,1:2 rules=32264 classes=8066 bisections=2692 seconds=27.58 rule_sha256=16549ffe0b2d421121155becc875f1baa05c1d84adafdab58e605049e641fcef
+support FqKzw:1,1,1,1,1,1,1:2
+g6:FqKzw:1,1,1,1,1,1,1:2 rules=29206 classes=14603 symmetries=2 cone_cuts=29205 seconds=11.27
+enum_fast.py rc=0
+graph g6:FqKzw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 14603
+classes=14603 bisections=4644 max_depth=2 bisections_per_class={0: 10618, 1: 3527, 2: 257, 3: 201} seconds=16.03
+ALL VERIFIED
+bern_fast.py rc=0
+verified FqKzw:1,1,1,1,1,1,1:2 rules=29206 classes=14603 bisections=4644 seconds=41.43 rule_sha256=e307ec4831d3c81c9e9d672557acb13e0ec51fe802f84fd4cecb8f8ab4f9e18a
+support FtXXw:1,1,1,1,1,1,1:2
+g6:FtXXw:1,1,1,1,1,1,1:2 rules=67212 classes=16803 symmetries=4 cone_cuts=67211 seconds=18.02
+enum_fast.py rc=0
+graph g6:FtXXw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 16803
+classes=16803 bisections=5560 max_depth=2 bisections_per_class={0: 11903, 1: 4362, 2: 416, 3: 122} seconds=17.10
+ALL VERIFIED
+bern_fast.py rc=0
+verified FtXXw:1,1,1,1,1,1,1:2 rules=67212 classes=16803 bisections=5560 seconds=52.12 rule_sha256=11669482d05fcdfb0c2e2b1017f7fb8e0331b4fa7338270856df6edaad9c6c8a
+support Fkczw:1,1,1,1,1,1,1:2
+g6:Fkczw:1,1,1,1,1,1,1:2 rules=43694 classes=21847 symmetries=2 cone_cuts=43693 seconds=15.33
+enum_fast.py rc=0
+graph g6:Fkczw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 21847
+classes=21847 bisections=6827 max_depth=2 bisections_per_class={0: 16092, 1: 4988, 2: 462, 3: 305} seconds=18.77
+ALL VERIFIED
+bern_fast.py rc=0
+verified Fkczw:1,1,1,1,1,1,1:2 rules=43694 classes=21847 bisections=6827 seconds=49.04 rule_sha256=7f0b77f5a14277d4b53c51b2e4114a31eb86d068487d099be964e599b71718ba
+support F\diw:1,1,1,1,1,1,1:2
+g6:F\diw:1,1,1,1,1,1,1:2 rules=66550 classes=33275 symmetries=2 cone_cuts=66549 seconds=19.82
+enum_fast.py rc=0
+graph g6:F\diw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 33275
+classes=33275 bisections=5673 max_depth=1 bisections_per_class={0: 27602, 1: 5673} seconds=17.52
+ALL VERIFIED
+bern_fast.py rc=0
+verified F\diw:1,1,1,1,1,1,1:2 rules=66550 classes=33275 bisections=5673 seconds=54.80 rule_sha256=02af22fe5ae812a3816ba172f294d777cf2b0fef3f119abcfca9df679f34f6b1
+support FMiZw:1,1,1,1,1,1,1:2
+g6:FMiZw:1,1,1,1,1,1,1:2 rules=43790 classes=21895 symmetries=2 cone_cuts=43789 seconds=8.97
+enum_fast.py rc=0
+graph g6:FMiZw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 21895
+classes=21895 bisections=6816 max_depth=2 bisections_per_class={0: 16017, 1: 5236, 2: 346, 3: 296} seconds=13.12
+ALL VERIFIED
+bern_fast.py rc=0
+verified FMiZw:1,1,1,1,1,1,1:2 rules=43790 classes=21895 bisections=6816 seconds=30.30 rule_sha256=bbde4a5644cbeb81372cb8f312a3c676561c1049259a837e125f50f008e426f9
+support FqLzw:1,1,1,1,1,1,1:2
+g6:FqLzw:1,1,1,1,1,1,1:2 rules=39432 classes=9858 symmetries=4 cone_cuts=39431 seconds=6.64
+enum_fast.py rc=0
+graph g6:FqLzw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 9858
+classes=9858 bisections=1712 max_depth=1 bisections_per_class={0: 8146, 1: 1712} seconds=7.42
+ALL VERIFIED
+bern_fast.py rc=0
+verified FqLzw:1,1,1,1,1,1,1:2 rules=39432 classes=9858 bisections=1712 seconds=19.54 rule_sha256=7304613a0de811f50ec064bb0479b0ee2d138ddfc600730300bd07a2b7c0f400
+support FqMzw:1,1,1,1,1,1,1:2
+g6:FqMzw:1,1,1,1,1,1,1:2 rules=56042 classes=28021 symmetries=2 cone_cuts=56041 seconds=12.69
+enum_fast.py rc=0
+graph g6:FqMzw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 28021
+classes=28021 bisections=4685 max_depth=1 bisections_per_class={0: 23336, 1: 4685} seconds=14.51
+ALL VERIFIED
+bern_fast.py rc=0
+verified FqMzw:1,1,1,1,1,1,1:2 rules=56042 classes=28021 bisections=4685 seconds=42.12 rule_sha256=56ebeadf8cc48386136bb21c3902f80531c7b802bed95d2ac5937927a5f97896
+support F[Uzw:1,1,1,1,1,1,1:2
+g6:F[Uzw:1,1,1,1,1,1,1:2 rules=56350 classes=28175 symmetries=2 cone_cuts=56349 seconds=13.85
+enum_fast.py rc=0
+graph g6:F[Uzw:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 28175
+classes=28175 bisections=4807 max_depth=1 bisections_per_class={0: 23368, 1: 4807} seconds=13.36
+ALL VERIFIED
+bern_fast.py rc=0
+verified F[Uzw:1,1,1,1,1,1,1:2 rules=56350 classes=28175 bisections=4807 seconds=42.33 rule_sha256=ea12d15f97ecd612774376aa66a9331748dbf0bcb45bd196a997be307db7962e
+support FqK~w:1,1,1,1,1,1,2:2
+g6:FqK~w:1,1,1,1,1,1,2:2 rules=29004 classes=7251 symmetries=4 cone_cuts=29003 seconds=4.88
+enum_fast.py rc=0
+graph g6:FqK~w:1,1,1,1,1,1,2:2 n 7 weights (1, 1, 1, 1, 1, 1, 2) K 2 rules 7251
+classes=7251 bisections=2231 max_depth=2 bisections_per_class={0: 5343, 1: 1681, 2: 131, 3: 96} seconds=6.46
+ALL VERIFIED
+bern_fast.py rc=0
+verified FqK~w:1,1,1,1,1,1,2:2 rules=29004 classes=7251 bisections=2231 seconds=15.79 rule_sha256=0d98fd6be5ee9b4fa855127afe48cdd20f84e277e3e8ca1472b6c4a593dc0926
+support FrS~W:1,1,1,1,1,1,1:2
+g6:FrS~W:1,1,1,1,1,1,1:2 rules=77500 classes=38750 symmetries=2 cone_cuts=77499 seconds=16.99
+enum_fast.py rc=0
+graph g6:FrS~W:1,1,1,1,1,1,1:2 n 7 weights (1, 1, 1, 1, 1, 1, 1) K 2 rules 38750
+classes=38750 bisections=6148 max_depth=1 bisections_per_class={0: 32602, 1: 6148} seconds=20.17
+ALL VERIFIED
+bern_fast.py rc=0
+verified FrS~W:1,1,1,1,1,1,1:2 rules=77500 classes=38750 bisections=6148 seconds=55.45 rule_sha256=3863f496b4147c422d6dabd4c24edef5bd7db3b54926b50bc32e5518080bebda
+support FqL~w:1,1,1,1,1,1,2:2
+g6:FqL~w:1,1,1,1,1,1,2:2 rules=41726 classes=20863 symmetries=2 cone_cuts=41725 seconds=8.63
+enum_fast.py rc=0
+graph g6:FqL~w:1,1,1,1,1,1,2:2 n 7 weights (1, 1, 1, 1, 1, 1, 2) K 2 rules 20863
+classes=20863 bisections=3476 max_depth=1 bisections_per_class={0: 17387, 1: 3476} seconds=11.79
+ALL VERIFIED
+bern_fast.py rc=0
+verified FqL~w:1,1,1,1,1,1,2:2 rules=41726 classes=20863 bisections=3476 seconds=31.21 rule_sha256=506e42a1c10e8b0bb0e495fca41a1a85125ba5dac25d5d0a19da115d862fbeaf
+support FqN~w:1,1,1,1,1,2,2:2
+g6:FqN~w:1,1,1,1,1,2,2:2 rules=34360 classes=1718 symmetries=20 cone_cuts=34359 seconds=2.72
+enum_fast.py rc=0
+graph g6:FqN~w:1,1,1,1,1,2,2:2 n 7 weights (1, 1, 1, 1, 1, 2, 2) K 2 rules 1718
+classes=1718 bisections=279 max_depth=1 bisections_per_class={0: 1439, 1: 279} seconds=2.74
+ALL VERIFIED
+bern_fast.py rc=0
+verified FqN~w:1,1,1,1,1,2,2:2 rules=34360 classes=1718 bisections=279 seconds=6.84 rule_sha256=28a534c3f11f1869249f088f69665b1dedfe32ad8be35db51acf9f986fa97d60
+all 21 additional supports certified directly; 8 suffice by spanning transfer
+additional rules=797636 classes=291389 bisections=74325
+elapsed seconds=737.91 rc=0

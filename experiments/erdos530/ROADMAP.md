@@ -34,6 +34,8 @@ At common retention $q$, replacing $q(2+q^3)/3$ by $q/(2-q)$ would give $\limsup
 A replacement factor $d(q)$ with $d(q)/q\to\kappa<2/3$ as $q\downarrow0$ would give $\limsup r_N\le\sqrt\kappa$.
 For #530 it suffices to handle one maximum rule on each terminal graph, with unit and endpoint weights.
 Fixed-priority greedy rules satisfy the inequality. All rules satisfy it on perfect graphs, $C_5$, $C_7$, $C_9$, the 5-wheel $W_5$, the 7-antihole $\bar C_7$, and their closure under clique-sums and induced subgraphs, and on every h-perfect graph with at most ten vertices. $\bar C_7$ and $C_9$ were done by exact computation over all 123 060 and all 34 242 generic maximum-weight rules (t-35a3498a34, t-999d5a5e8d). The 9-antihole $\bar C_9$ is open: its rule enumeration is out of reach.
+For every graph with at most seven vertices, every independent-set rule satisfies the inequality at every retention vector **[exact computation]**. The census covers all 996 connected isomorphism classes and certifies the 21 additional weighted facet supports on their full retention boxes. [Seven-vertex theorem and replay](upper-marginal-sharp/exact7/NOTES.md)
+
 On $C_4$ every maximum rule breaks the greedy coupling. $C_{11}$ and longer odd holes are open. [Open inequality and payoff, §§2, 7, 9](upper-marginal-sharp/NOTES.md) · [Greedy proof](upper-marginal-sharp/greedy/NOTES.md) · [Exact cycle certificates](upper-marginal-sharp/cmax/NOTES.md) · [5-wheel, 7-antihole and 9-cycle certificates](upper-marginal-sharp/antihole/NOTES.md) · [Terminal weights](upper-push/NOTES.md)
 
 On $K_{3,3}$ at $0<q\le1/6$, every maximum rule has a larger sum of squared marginals than any fixed greedy order, even after averaging the squared greedy marginals over orders.
