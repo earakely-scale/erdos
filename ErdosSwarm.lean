@@ -1082,6 +1082,7 @@ import ErdosSwarm.Erdos673Average
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
+import ErdosSwarm.Erdos827
 import ErdosSwarm.Erdos83Extremal
 import ErdosSwarm.Erdos668FourPoints
 import ErdosSwarm.Erdos90Small

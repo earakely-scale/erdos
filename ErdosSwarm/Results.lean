@@ -208,6 +208,7 @@ import ErdosSwarm.Erdos673Average
 import ErdosSwarm.Erdos261
 import ErdosSwarm.Erdos261Walk.Main
 import ErdosSwarm.Erdos828
+import ErdosSwarm.Erdos827
 import ErdosSwarm.Erdos83Extremal
 import ErdosSwarm.Erdos668FourPoints
 import ErdosSwarm.Erdos889Selfridge
@@ -1727,6 +1728,13 @@ theorem erdos_602_variants_countable_index : type_of% @_root_.Erdos602.erdos_602
 /-- Erdős #828, textbook variant: `φ n ∣ n` iff `n ≤ 1` or `n = 2^a·3^b` with `a > 0`. -/
 theorem erdos_828_variants_phi_dvd_self_iff_pow2_pow3 : type_of% @Erdos828.erdos_828.variants.phi_dvd_self_iff_pow2_pow3 :=
   ErdosSwarm.Erdos828.phi_dvd_self_iff_pow2_pow3
+
+/-- Erdős #827, `variants.n_four_le` (Martínez and Roldán-Pensado, Theorem 1.2): every 9 points
+of the plane in general position contain 4 points whose four triples lie on circles of pairwise
+different radii. At each pair the equal-radius partners form a matching (no four concyclic), so
+at most `36 · 3 = 108 < 126 = C(9, 4)` of the 4-sets are bad. -/
+theorem erdos_827_variants_n_four_le : type_of% @_root_.Erdos827.erdos_827.variants.n_four_le :=
+  ErdosSwarm.Erdos827.n_four_le
 
 /-- Erdős #12, textbook example: the squares of primes `p ≡ 3 (mod 4)` form a good set (no
 `a ∣ b + c` with `a < b`, `a < c` at all, since `-1` is not a square mod `p`). -/
