@@ -28,6 +28,7 @@ import ErdosSwarm.Erdos1189Sun
 import ErdosSwarm.Erdos1189Simpson
 import ErdosSwarm.Erdos1199Hindman
 import ErdosSwarm.Erdos1209
+import ErdosSwarm.Erdos209
 import ErdosSwarm.Erdos1141Mertens
 import ErdosSwarm.Erdos91
 import ErdosSwarm.Erdos91Four
@@ -2379,6 +2380,11 @@ theorem erdos_105_variants_sub_four : type_of% @_root_.Erdos105.erdos_105.varian
 `n + 2 ^ (2 ^ n)` divides a larger term of the sequence). -/
 theorem erdos_1209_parts_iii_a : type_of% @_root_.Erdos1209.erdos_1209.parts.iii.a :=
   ErdosSwarm.Erdos1209.parts_iii_a
+
+/-- Erdős #209: four pairwise non-parallel lines, no point on four of them, and no Gallai
+triangle. Three lines pass through the origin and the fourth misses it; any three of the lines
+include two through the origin, which meet only there, on three lines. -/
+theorem erdos_209 : type_of% @_root_.Erdos209.erdos_209 := ErdosSwarm.Erdos209.erdos_209
 
 /-- Erdős #1141, `variants.mertens_third`: `1 / (3 log n) ≤ ∏_{p ≤ n} (1 - 1/p)` for `n ≥ 3`
 (a kernel walk up to `1024`, then `S n ≤ log n + log 4` and a discrete Abel induction). -/
