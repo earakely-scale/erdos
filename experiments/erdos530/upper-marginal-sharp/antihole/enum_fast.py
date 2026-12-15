@@ -55,7 +55,7 @@ def samples():
              np.floor(rng.exponential(size=(m, n)) * (1 << 16)) + 1,
              np.floor(np.exp(rng.normal(size=(args.samples - 2 * m, n)) * 2) * (1 << 12)) + 1]
     P = np.concatenate(parts).astype(np.int64)
-    assert (P >= 1).all() and P.max() < 1 << 40
+    assert (P >= 1).all() and (P < (1 << 40)).all()
     return P
 
 stats = dict(nodes=0, sample=0, cert2=0, cert3=0, lp_feasible=0, lp_farkas=0)
@@ -87,7 +87,7 @@ def cheap_cert(rows, rowset, new):
     for d in new:
         neg = tuple(-x for x in d)
         if neg in rowset: stats['cert2'] += 1; return True
-    E = np.array(rows, dtype=np.int64)
+    E = np.array(rows, dtype=np.int64).reshape(len(rows), n)
     for d in new:
         D = np.array(d, dtype=np.int64)
         F = E + D
@@ -108,7 +108,10 @@ def descend(i, rows, rowset, pts, choice, leaves, stop):
     """DFS from level i with the path's rows, the points realising them, and the choices so far."""
     stats['nodes'] += 1
     if i == stop:
-        leaves.append((list(choice), [int(x) for x in pts[0]])); return
+        # With --split 0 and no samples, unit weights witness the empty prefix.
+        point = [1] * n if i == 0 and not len(pts) else pts[0]
+        leaves.append((list(choice), [int(x) for x in point]))
+        return
     W = pts @ MAT[i].T
     top = W.max(1)
     generic = (W == top[:, None]).sum(1) == 1
