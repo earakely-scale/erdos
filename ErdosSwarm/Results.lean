@@ -11,6 +11,7 @@ import ErdosSwarm.Erdos617R2
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos316Sandor
+import ErdosSwarm.Erdos1Lb
 import ErdosSwarm.Erdos350
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1194Greedy
@@ -1224,6 +1225,12 @@ theorem erdos_999_variants_easy_direction : type_of% @_root_.Erdos999.erdos_999.
 divide the lcm of the earlier terms, and at each such `k`, `n_k ≤ 2 φ_A(k)`. -/
 theorem erdos_1000_variants_not_tendsto_zero : type_of% @_root_.Erdos1000.erdos_1000.variants.not_tendsto_zero :=
   @ErdosSwarm.Erdos1000.not_tendsto_zero
+
+/-- Erdős #1, `variants.lb` (Erdős–Moser), with `o = 0`: a sum-distinct `A ⊆ {1, …, N}` has
+`2^|A| / (4 √|A|) ≤ N`. Exact second moment: `∑_{S ⊆ A} (2 ∑ S − ∑ A)² = 2^|A| ∑ a²`, and `m`
+distinct integers have `∑ x² ≥ (m − 1) m (2m − 1) / 24`. -/
+theorem erdos_1_variants_lb : type_of% @_root_.Erdos1.erdos_1.variants.lb :=
+  ErdosSwarm.Erdos1Lb.lb
 
 /-- Erdős #982, concyclic case: distinct points on a common circle each have at least `⌊n/2⌋`
 distinct distances to the other points (two circles with distinct centres meet in at most two
