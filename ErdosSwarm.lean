@@ -852,6 +852,7 @@ import ErdosSwarm.Erdos530Gap78.GridLower
 import ErdosSwarm.Erdos530Gap78.Main89
 import ErdosSwarm.Erdos530Gap78.Main78
 import ErdosSwarm.Erdos530Limsup
+import ErdosSwarm.Erdos530CliqueStep
 import ErdosSwarm.Erdos530Marginal.BoundedDifferencesMGF
 import ErdosSwarm.Erdos530Marginal.BoundedDifferences
 import ErdosSwarm.Erdos530Marginal.Host
