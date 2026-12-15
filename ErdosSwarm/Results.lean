@@ -13,6 +13,7 @@ import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos316Sandor
 import ErdosSwarm.Erdos1Lb
 import ErdosSwarm.Erdos350
+import ErdosSwarm.Erdos357Weisenberg
 import ErdosSwarm.Erdos1203Lower
 import ErdosSwarm.Erdos1194Greedy
 import ErdosSwarm.Erdos929
@@ -1039,6 +1040,11 @@ theorem erdos_350 : type_of% @_root_.Erdos350.erdos_350 :=
 (Bernoulli) compares `A` with `{1, 2, …, 2 ^ (#A - 1)}`. -/
 theorem erdos_350_variants_strengthening : type_of% @_root_.Erdos350.erdos_350.variants.strengthening :=
   ErdosSwarm.Erdos350.erdos_350_strengthening
+
+/-- Erdős #357, Weisenberg: `f n ≥ (2 + o(1)) √n`, with `o n = −4/√n`. The top `2⌊√n⌋ − 2` integers
+of `{1, …, n}` have distinct sums over runs of consecutive terms. -/
+theorem erdos_357_variants_weisenberg : type_of% @_root_.Erdos357.erdos_357.variants.weisenberg :=
+  ErdosSwarm.Erdos357.weisenberg
 
 /-- Sidon sets of size at least `√N / 2` in `{1, …, N}` (from the #30 bound `N ≤ 2h(h + 1)`). -/
 theorem erdos_44_sidon_set_lower_bound : type_of% @_root_.Erdos44.sidon_set_lower_bound :=

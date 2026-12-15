@@ -155,6 +155,7 @@ import ErdosSwarm.Erdos697Density
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos350
+import ErdosSwarm.Erdos357Weisenberg
 import ErdosSwarm.Erdos5Telescope
 import ErdosSwarm.Statements.Erdos112
 import ErdosSwarm.Erdos252
