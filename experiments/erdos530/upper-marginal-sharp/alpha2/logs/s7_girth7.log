@@ -1,0 +1,43 @@
+C5 control: edges=[(0, 1), (1, 2), (2, 3), (4, 0), (3, 4)], vertices=[0, 1, 2, 3, 4], I=[], sum=68, splits=32, average=17/8
+C7: 720 edge orders up to rotation; all 7! singleton orders in 1512 exact profiles; all 25,401,600 labelled rules.
+  128 intersections and 2187 splits per rule; 55,553,299,200 labelled full-support rule/split pairs.
+  Including absent vertices: all 2187 patterns and 16384 splits per rule, 416,179,814,400 labelled rule/split pairs.
+  1680 projected bounds compared across all singleton profiles on the normalized edge orders.
+C7 projection cross-check: enumerating 40,320 tails and evaluating the recurrence both give 244/128.
+C7 as first non-bipartite induced support: 216 prefix orbits, 468 prefix/intersection pairs after the bipartite reduction, 21 using the projected tail; 5040 labelled edge orders.
+C7 with a leaf as first non-bipartite induced support: 7560 prefix orbits, 16224 prefix/intersection pairs after the bipartite reduction, 231 using the projected tail; 25872 labelled edge orders.
+C7 with a twin as first non-bipartite induced support: 23484 prefix orbits, 49680 prefix/intersection pairs after the bipartite reduction, 1088 using the projected tail; 245952 labelled edge orders.
+Scope example: first induced support has 13 vertices, both criteria miss; all 16,384 intersections have average at most 2 for this one rule.
+Seed 5307007; 200 sampled intersections per rule.
+C7 with a path (n=11, 1 odd cycles): 100 random rules + 1 cycle-first
+  prefix criterion 101/101 orders (18 proper supports); 20413 patterns, 1956267 splits.
+  2130 monochrome and 3866 paying families; 0 patterns checked directly outside the criterion.
+  246 comparisons to the small induced-support bound with exterior assignments fixed.
+  Proper supports: 20200 sampled patterns, 460059 splits.
+C7 with a square and a leaf (n=11, 1 odd cycles): 100 random rules + 1 cycle-first
+  prefix criterion 101/101 orders (16 proper supports); 20393 patterns, 1934551 splits.
+  2484 monochrome and 4476 paying families; 0 patterns checked directly outside the criterion.
+  140 comparisons to the small induced-support bound with exterior assignments fixed.
+  Proper supports: 20200 sampled patterns, 461024 splits.
+C7 with K2,3 at a vertex (n=11, 1 odd cycles): 100 random rules + 1 cycle-first
+  prefix criterion 101/101 orders (8 proper supports); 20389 patterns, 1926187 splits.
+  2032 monochrome and 3284 paying families; 0 patterns checked directly outside the criterion.
+  145 comparisons to the small induced-support bound with exterior assignments fixed.
+  Proper supports: 20200 sampled patterns, 468055 splits.
+C7 with two squares (n=13, 1 odd cycles): 100 random rules + 1 cycle-first
+  prefix criterion 101/101 orders (10 proper supports); 20406 patterns, 4713925 splits.
+  1460 monochrome and 2826 paying families; 0 patterns checked directly outside the criterion.
+  101 comparisons to the small induced-support bound with exterior assignments fixed.
+  Proper supports: 20200 sampled patterns, 830984 splits.
+Two overlapping seven-cycles (n=11, 2 odd cycles): 100 random rules + 1 cycle-first
+  prefix criterion 91/101 orders (21 proper supports); 20406 patterns, 1977339 splits.
+  2452 monochrome and 3506 paying families; 2018 patterns checked directly outside the criterion.
+  420 comparisons to the small induced-support bound with exterior assignments fixed.
+  Proper supports: 20200 sampled patterns, 458486 splits.
+Two seven-cycles joined by a bridge (n=14, 2 odd cycles): 100 random rules + 1 cycle-first
+  prefix criterion 19/101 orders (19 proper supports); 20418 patterns, 7719207 splits.
+  1462 monochrome and 2984 paying families; 16561 patterns checked directly outside the criterion.
+  333 comparisons to the small induced-support bound with exterior assignments fixed.
+  Proper supports: 20200 sampled patterns, 1119348 splits.
+All checks passed.
+exit_code=0
