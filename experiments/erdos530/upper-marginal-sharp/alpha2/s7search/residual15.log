@@ -1,0 +1,683 @@
+U restricts the envelope to intersections left by edge deletion and forced equality.
+C15 seed=730015 free restarts=256 fixed restarts/distance=48 stochastic moves/restart=128
+restart=1 start=uniform objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=12
+restart=2 start=C11 objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=8
+restart=3 start=uniform objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=4 start=C11 objective=multiplicity ascents=2 U=7/4 next=47/32 multiplicity=12
+restart=5 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=6 start=C11 objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=7 start=uniform objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=8 start=C11 objective=multiplicity ascents=3 U=1809/1024 next=901/512 multiplicity=1
+restart=9 start=uniform objective=runner ascents=3 U=1809/1024 next=901/512 multiplicity=1
+restart=10 start=C11 objective=runner ascents=5 U=7/4 next=1617/1024 multiplicity=18
+restart=11 start=uniform objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=8
+restart=12 start=C11 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=13 start=uniform objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=14 start=C11 objective=runner ascents=1 U=7/4 next=773/512 multiplicity=12
+restart=15 start=uniform objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=8
+restart=16 start=C11 objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=17 start=uniform objective=runner ascents=2 U=7/4 next=773/512 multiplicity=8
+restart=18 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=19 start=uniform objective=multiplicity ascents=2 U=7/4 next=373/256 multiplicity=12
+restart=20 start=C11 objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=21 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=22 start=C11 objective=runner ascents=0 U=7/4 next=373/256 multiplicity=8
+restart=23 start=uniform objective=multiplicity ascents=4 U=7/4 next=1549/1024 multiplicity=18
+restart=24 start=C11 objective=multiplicity ascents=1 U=7/4 next=773/512 multiplicity=12
+restart=25 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=26 start=C11 objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=27 start=uniform objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=8
+restart=28 start=C11 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=29 start=uniform objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=8
+restart=30 start=C11 objective=runner ascents=4 U=7/4 next=1549/1024 multiplicity=18
+restart=31 start=uniform objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=8
+restart=32 start=C11 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=8
+restart=33 start=uniform objective=runner ascents=5 U=7/4 next=1617/1024 multiplicity=18
+restart=34 start=C11 objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=35 start=uniform objective=multiplicity ascents=4 U=7/4 next=47/32 multiplicity=12
+restart=36 start=C11 objective=multiplicity ascents=0 U=7/4 next=1617/1024 multiplicity=12
+restart=37 start=uniform objective=runner ascents=4 U=1809/1024 next=901/512 multiplicity=1
+restart=38 start=C11 objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=39 start=uniform objective=multiplicity ascents=1 U=7/4 next=373/256 multiplicity=12
+restart=40 start=C11 objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=41 start=uniform objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=18
+restart=42 start=C11 objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=43 start=uniform objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=44 start=C11 objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=18
+restart=45 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=18
+restart=46 start=C11 objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=12
+restart=47 start=uniform objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=18
+restart=48 start=C11 objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=49 start=uniform objective=runner ascents=4 U=7/4 next=47/32 multiplicity=12
+restart=50 start=C11 objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=8
+restart=51 start=uniform objective=multiplicity ascents=1 U=7/4 next=373/256 multiplicity=12
+restart=52 start=C11 objective=multiplicity ascents=1 U=7/4 next=373/256 multiplicity=12
+restart=53 start=uniform objective=runner ascents=2 U=7/4 next=773/512 multiplicity=8
+restart=54 start=C11 objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=55 start=uniform objective=multiplicity ascents=0 U=7/4 next=1617/1024 multiplicity=12
+restart=56 start=C11 objective=multiplicity ascents=4 U=7/4 next=773/512 multiplicity=18
+restart=57 start=uniform objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=12
+restart=58 start=C11 objective=runner ascents=4 U=7/4 next=6027/4096 multiplicity=8
+restart=59 start=uniform objective=multiplicity ascents=3 U=7/4 next=47/32 multiplicity=12
+restart=60 start=C11 objective=multiplicity ascents=6 U=7/4 next=1617/1024 multiplicity=18
+restart=61 start=uniform objective=runner ascents=0 U=1809/1024 next=901/512 multiplicity=1
+restart=62 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=18
+restart=63 start=uniform objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=64 start=C11 objective=multiplicity ascents=1 U=7/4 next=47/32 multiplicity=12
+restart=65 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=66 start=C11 objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=12
+restart=67 start=uniform objective=multiplicity ascents=2 U=1809/1024 next=901/512 multiplicity=1
+restart=68 start=C11 objective=multiplicity ascents=3 U=7/4 next=47/32 multiplicity=12
+restart=69 start=uniform objective=runner ascents=5 U=1809/1024 next=901/512 multiplicity=1
+restart=70 start=C11 objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=71 start=uniform objective=multiplicity ascents=2 U=7/4 next=1549/1024 multiplicity=12
+restart=72 start=C11 objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=18
+restart=73 start=uniform objective=runner ascents=5 U=7/4 next=1617/1024 multiplicity=18
+restart=74 start=C11 objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=75 start=uniform objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=18
+restart=76 start=C11 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=8
+restart=77 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=78 start=C11 objective=runner ascents=4 U=1809/1024 next=901/512 multiplicity=1
+restart=79 start=uniform objective=multiplicity ascents=2 U=7/4 next=373/256 multiplicity=12
+restart=80 start=C11 objective=multiplicity ascents=3 U=1809/1024 next=901/512 multiplicity=1
+restart=81 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=18
+restart=82 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=8
+restart=83 start=uniform objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=84 start=C11 objective=multiplicity ascents=4 U=7/4 next=47/32 multiplicity=12
+restart=85 start=uniform objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=86 start=C11 objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=8
+restart=87 start=uniform objective=multiplicity ascents=1 U=7/4 next=373/256 multiplicity=18
+restart=88 start=C11 objective=multiplicity ascents=4 U=1809/1024 next=901/512 multiplicity=1
+restart=89 start=uniform objective=runner ascents=3 U=7/4 next=773/512 multiplicity=12
+restart=90 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=91 start=uniform objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=92 start=C11 objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=18
+restart=93 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=18
+restart=94 start=C11 objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=8
+restart=95 start=uniform objective=multiplicity ascents=0 U=1809/1024 next=901/512 multiplicity=1
+restart=96 start=C11 objective=multiplicity ascents=3 U=1809/1024 next=901/512 multiplicity=1
+restart=97 start=uniform objective=runner ascents=0 U=7/4 next=773/512 multiplicity=12
+restart=98 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=99 start=uniform objective=multiplicity ascents=8 U=7/4 next=1617/1024 multiplicity=12
+restart=100 start=C11 objective=multiplicity ascents=4 U=1809/1024 next=901/512 multiplicity=1
+restart=101 start=uniform objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=8
+restart=102 start=C11 objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=18
+restart=103 start=uniform objective=multiplicity ascents=6 U=7/4 next=47/32 multiplicity=12
+restart=104 start=C11 objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=105 start=uniform objective=runner ascents=1 U=7/4 next=1549/1024 multiplicity=12
+restart=106 start=C11 objective=runner ascents=6 U=1809/1024 next=901/512 multiplicity=1
+restart=107 start=uniform objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=108 start=C11 objective=multiplicity ascents=1 U=7/4 next=1617/1024 multiplicity=8
+restart=109 start=uniform objective=runner ascents=5 U=7/4 next=773/512 multiplicity=18
+restart=110 start=C11 objective=runner ascents=0 U=1809/1024 next=901/512 multiplicity=1
+restart=111 start=uniform objective=multiplicity ascents=2 U=7/4 next=1549/1024 multiplicity=12
+restart=112 start=C11 objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=113 start=uniform objective=runner ascents=3 U=7/4 next=773/512 multiplicity=18
+restart=114 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=8
+restart=115 start=uniform objective=multiplicity ascents=5 U=7/4 next=1617/1024 multiplicity=12
+restart=116 start=C11 objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=117 start=uniform objective=runner ascents=3 U=7/4 next=1549/1024 multiplicity=18
+restart=118 start=C11 objective=runner ascents=3 U=7/4 next=1549/1024 multiplicity=18
+restart=119 start=uniform objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=120 start=C11 objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=121 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=18
+restart=122 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=8
+restart=123 start=uniform objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=18
+restart=124 start=C11 objective=multiplicity ascents=3 U=7/4 next=1549/1024 multiplicity=12
+restart=125 start=uniform objective=runner ascents=2 U=7/4 next=773/512 multiplicity=8
+restart=126 start=C11 objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=8
+restart=127 start=uniform objective=multiplicity ascents=1 U=7/4 next=773/512 multiplicity=8
+restart=128 start=C11 objective=multiplicity ascents=1 U=7/4 next=373/256 multiplicity=12
+restart=129 start=uniform objective=runner ascents=2 U=7/4 next=773/512 multiplicity=18
+restart=130 start=C11 objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=8
+restart=131 start=uniform objective=multiplicity ascents=0 U=7/4 next=1617/1024 multiplicity=8
+restart=132 start=C11 objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=133 start=uniform objective=runner ascents=5 U=7/4 next=1617/1024 multiplicity=18
+restart=134 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=135 start=uniform objective=multiplicity ascents=3 U=7/4 next=773/512 multiplicity=18
+restart=136 start=C11 objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=18
+restart=137 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=18
+restart=138 start=C11 objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=139 start=uniform objective=multiplicity ascents=1 U=7/4 next=773/512 multiplicity=12
+restart=140 start=C11 objective=multiplicity ascents=2 U=7/4 next=373/256 multiplicity=18
+restart=141 start=uniform objective=runner ascents=2 U=1809/1024 next=901/512 multiplicity=1
+restart=142 start=C11 objective=runner ascents=0 U=1809/1024 next=901/512 multiplicity=1
+restart=143 start=uniform objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=8
+restart=144 start=C11 objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=145 start=uniform objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=8
+restart=146 start=C11 objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=147 start=uniform objective=multiplicity ascents=2 U=7/4 next=185/128 multiplicity=8
+restart=148 start=C11 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=149 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=150 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=18
+restart=151 start=uniform objective=multiplicity ascents=3 U=7/4 next=1549/1024 multiplicity=18
+restart=152 start=C11 objective=multiplicity ascents=1 U=7/4 next=1617/1024 multiplicity=12
+restart=153 start=uniform objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=154 start=C11 objective=runner ascents=1 U=7/4 next=773/512 multiplicity=18
+restart=155 start=uniform objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=18
+restart=156 start=C11 objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=157 start=uniform objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=158 start=C11 objective=runner ascents=0 U=1809/1024 next=901/512 multiplicity=1
+restart=159 start=uniform objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=12
+restart=160 start=C11 objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=8
+restart=161 start=uniform objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=12
+restart=162 start=C11 objective=runner ascents=2 U=7/4 next=1549/1024 multiplicity=18
+restart=163 start=uniform objective=multiplicity ascents=5 U=7/4 next=1617/1024 multiplicity=12
+restart=164 start=C11 objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=12
+restart=165 start=uniform objective=runner ascents=3 U=7/4 next=773/512 multiplicity=12
+restart=166 start=C11 objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=12
+restart=167 start=uniform objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=12
+restart=168 start=C11 objective=multiplicity ascents=1 U=7/4 next=773/512 multiplicity=12
+restart=169 start=uniform objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=170 start=C11 objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=171 start=uniform objective=multiplicity ascents=1 U=7/4 next=373/256 multiplicity=8
+restart=172 start=C11 objective=multiplicity ascents=2 U=7/4 next=373/256 multiplicity=18
+restart=173 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=8
+restart=174 start=C11 objective=runner ascents=3 U=7/4 next=773/512 multiplicity=12
+restart=175 start=uniform objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=8
+restart=176 start=C11 objective=multiplicity ascents=0 U=7/4 next=373/256 multiplicity=12
+restart=177 start=uniform objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=12
+restart=178 start=C11 objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=8
+restart=179 start=uniform objective=multiplicity ascents=2 U=13/8 next=1553/1024 multiplicity=18
+restart=180 start=C11 objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=181 start=uniform objective=runner ascents=2 U=7/4 next=773/512 multiplicity=12
+restart=182 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=183 start=uniform objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=184 start=C11 objective=multiplicity ascents=2 U=1809/1024 next=901/512 multiplicity=1
+restart=185 start=uniform objective=runner ascents=6 U=7/4 next=6043/4096 multiplicity=8
+restart=186 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=187 start=uniform objective=multiplicity ascents=3 U=7/4 next=773/512 multiplicity=12
+restart=188 start=C11 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=18
+restart=189 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=8
+restart=190 start=C11 objective=runner ascents=2 U=7/4 next=773/512 multiplicity=8
+restart=191 start=uniform objective=multiplicity ascents=5 U=7/4 next=1617/1024 multiplicity=12
+restart=192 start=C11 objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=8
+restart=193 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=194 start=C11 objective=runner ascents=2 U=7/4 next=1549/1024 multiplicity=12
+restart=195 start=uniform objective=multiplicity ascents=0 U=7/4 next=773/512 multiplicity=18
+restart=196 start=C11 objective=multiplicity ascents=3 U=7/4 next=1549/1024 multiplicity=12
+restart=197 start=uniform objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=198 start=C11 objective=runner ascents=1 U=7/4 next=373/256 multiplicity=12
+restart=199 start=uniform objective=multiplicity ascents=2 U=1809/1024 next=901/512 multiplicity=1
+restart=200 start=C11 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=201 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=202 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=203 start=uniform objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=8
+restart=204 start=C11 objective=multiplicity ascents=0 U=7/4 next=773/512 multiplicity=8
+restart=205 start=uniform objective=runner ascents=5 U=7/4 next=773/512 multiplicity=12
+restart=206 start=C11 objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=207 start=uniform objective=multiplicity ascents=1 U=7/4 next=773/512 multiplicity=8
+restart=208 start=C11 objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=12
+restart=209 start=uniform objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=12
+restart=210 start=C11 objective=runner ascents=2 U=7/4 next=773/512 multiplicity=12
+restart=211 start=uniform objective=multiplicity ascents=1 U=7/4 next=373/256 multiplicity=18
+restart=212 start=C11 objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=18
+restart=213 start=uniform objective=runner ascents=2 U=1809/1024 next=901/512 multiplicity=1
+restart=214 start=C11 objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=18
+restart=215 start=uniform objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=216 start=C11 objective=multiplicity ascents=0 U=7/4 next=373/256 multiplicity=18
+restart=217 start=uniform objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=18
+restart=218 start=C11 objective=runner ascents=2 U=7/4 next=1617/1024 multiplicity=8
+restart=219 start=uniform objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=12
+restart=220 start=C11 objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=221 start=uniform objective=runner ascents=5 U=7/4 next=1617/1024 multiplicity=18
+restart=222 start=C11 objective=runner ascents=2 U=7/4 next=773/512 multiplicity=12
+restart=223 start=uniform objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=224 start=C11 objective=multiplicity ascents=1 U=7/4 next=1617/1024 multiplicity=18
+restart=225 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=226 start=C11 objective=runner ascents=6 U=7/4 next=1617/1024 multiplicity=12
+restart=227 start=uniform objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=12
+restart=228 start=C11 objective=multiplicity ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=229 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=230 start=C11 objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=8
+restart=231 start=uniform objective=multiplicity ascents=3 U=7/4 next=1549/1024 multiplicity=12
+restart=232 start=C11 objective=multiplicity ascents=3 U=7/4 next=773/512 multiplicity=12
+restart=233 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=18
+restart=234 start=C11 objective=runner ascents=3 U=7/4 next=1617/1024 multiplicity=12
+restart=235 start=uniform objective=multiplicity ascents=2 U=7/4 next=1617/1024 multiplicity=18
+restart=236 start=C11 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=237 start=uniform objective=runner ascents=0 U=7/4 next=773/512 multiplicity=8
+restart=238 start=C11 objective=runner ascents=1 U=7/4 next=1617/1024 multiplicity=12
+restart=239 start=uniform objective=multiplicity ascents=1 U=7/4 next=1617/1024 multiplicity=8
+restart=240 start=C11 objective=multiplicity ascents=6 U=7/4 next=1617/1024 multiplicity=18
+restart=241 start=uniform objective=runner ascents=1 U=7/4 next=6027/4096 multiplicity=8
+restart=242 start=C11 objective=runner ascents=3 U=7/4 next=773/512 multiplicity=18
+restart=243 start=uniform objective=multiplicity ascents=5 U=7/4 next=1617/1024 multiplicity=12
+restart=244 start=C11 objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=245 start=uniform objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=246 start=C11 objective=runner ascents=5 U=7/4 next=773/512 multiplicity=8
+restart=247 start=uniform objective=multiplicity ascents=2 U=7/4 next=373/256 multiplicity=18
+restart=248 start=C11 objective=multiplicity ascents=1 U=7/4 next=373/256 multiplicity=18
+restart=249 start=uniform objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=250 start=C11 objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=251 start=uniform objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=252 start=C11 objective=multiplicity ascents=1 U=7/4 next=1617/1024 multiplicity=18
+restart=253 start=uniform objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=254 start=C11 objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=255 start=uniform objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=256 start=C11 objective=multiplicity ascents=0 U=7/4 next=373/256 multiplicity=8
+restart=257 start=fixed-1 objective=runner ascents=1 U=7/4 next=773/512 multiplicity=12
+restart=258 start=fixed-1 objective=runner ascents=5 U=1809/1024 next=901/512 multiplicity=1
+restart=259 start=fixed-1 objective=multiplicity ascents=2 U=7/4 next=377/256 multiplicity=12
+restart=260 start=fixed-1 objective=multiplicity ascents=0 U=7/4 next=373/256 multiplicity=8
+restart=261 start=fixed-1 objective=runner ascents=0 U=1809/1024 next=901/512 multiplicity=1
+restart=262 start=fixed-1 objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=263 start=fixed-1 objective=multiplicity ascents=1 U=7/4 next=377/256 multiplicity=18
+restart=264 start=fixed-1 objective=multiplicity ascents=2 U=7/4 next=377/256 multiplicity=12
+restart=265 start=fixed-1 objective=runner ascents=3 U=7/4 next=377/256 multiplicity=12
+restart=266 start=fixed-1 objective=runner ascents=0 U=7/4 next=773/512 multiplicity=12
+restart=267 start=fixed-1 objective=multiplicity ascents=1 U=7/4 next=773/512 multiplicity=8
+restart=268 start=fixed-1 objective=multiplicity ascents=1 U=7/4 next=373/256 multiplicity=8
+restart=269 start=fixed-1 objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=270 start=fixed-1 objective=runner ascents=2 U=7/4 next=377/256 multiplicity=12
+restart=271 start=fixed-1 objective=multiplicity ascents=4 U=7/4 next=373/256 multiplicity=18
+restart=272 start=fixed-1 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=273 start=fixed-1 objective=runner ascents=3 U=1809/1024 next=901/512 multiplicity=1
+restart=274 start=fixed-1 objective=runner ascents=4 U=7/4 next=1549/1024 multiplicity=18
+restart=275 start=fixed-1 objective=multiplicity ascents=2 U=7/4 next=373/256 multiplicity=18
+restart=276 start=fixed-1 objective=multiplicity ascents=1 U=7/4 next=377/256 multiplicity=12
+restart=277 start=fixed-1 objective=runner ascents=0 U=7/4 next=377/256 multiplicity=12
+restart=278 start=fixed-1 objective=runner ascents=1 U=7/4 next=377/256 multiplicity=12
+restart=279 start=fixed-1 objective=multiplicity ascents=7 U=1809/1024 next=901/512 multiplicity=1
+restart=280 start=fixed-1 objective=multiplicity ascents=0 U=7/4 next=1617/1024 multiplicity=12
+restart=281 start=fixed-1 objective=runner ascents=2 U=1809/1024 next=901/512 multiplicity=1
+restart=282 start=fixed-1 objective=runner ascents=0 U=7/4 next=377/256 multiplicity=12
+restart=283 start=fixed-1 objective=multiplicity ascents=4 U=7/4 next=1617/1024 multiplicity=12
+restart=284 start=fixed-1 objective=multiplicity ascents=0 U=7/4 next=377/256 multiplicity=12
+restart=285 start=fixed-1 objective=runner ascents=2 U=7/4 next=1549/1024 multiplicity=12
+restart=286 start=fixed-1 objective=runner ascents=2 U=1809/1024 next=901/512 multiplicity=1
+restart=287 start=fixed-1 objective=multiplicity ascents=2 U=7/4 next=1545/1024 multiplicity=18
+restart=288 start=fixed-1 objective=multiplicity ascents=6 U=7/4 next=3/2 multiplicity=18
+restart=289 start=fixed-1 objective=runner ascents=1 U=7/4 next=377/256 multiplicity=18
+restart=290 start=fixed-1 objective=runner ascents=4 U=7/4 next=1617/1024 multiplicity=8
+restart=291 start=fixed-1 objective=multiplicity ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=292 start=fixed-1 objective=multiplicity ascents=4 U=7/4 next=377/256 multiplicity=12
+restart=293 start=fixed-1 objective=runner ascents=0 U=7/4 next=377/256 multiplicity=12
+restart=294 start=fixed-1 objective=runner ascents=1 U=1809/1024 next=901/512 multiplicity=1
+restart=295 start=fixed-1 objective=multiplicity ascents=3 U=7/4 next=3/2 multiplicity=18
+restart=296 start=fixed-1 objective=multiplicity ascents=0 U=7/4 next=377/256 multiplicity=18
+restart=297 start=fixed-1 objective=runner ascents=1 U=7/4 next=377/256 multiplicity=12
+restart=298 start=fixed-1 objective=runner ascents=0 U=7/4 next=377/256 multiplicity=12
+restart=299 start=fixed-1 objective=multiplicity ascents=2 U=7/4 next=773/512 multiplicity=18
+restart=300 start=fixed-1 objective=multiplicity ascents=1 U=7/4 next=1617/1024 multiplicity=12
+restart=301 start=fixed-1 objective=runner ascents=2 U=7/4 next=373/256 multiplicity=8
+restart=302 start=fixed-1 objective=runner ascents=0 U=7/4 next=1617/1024 multiplicity=8
+restart=303 start=fixed-1 objective=multiplicity ascents=2 U=1809/1024 next=901/512 multiplicity=1
+restart=304 start=fixed-1 objective=multiplicity ascents=4 U=1809/1024 next=901/512 multiplicity=1
+restart=305 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=306 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=307 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=308 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=309 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=310 start=fixed-2 objective=runner ascents=1 U=1553/1024 next=773/512 multiplicity=1
+restart=311 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=312 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=313 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=314 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=315 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=316 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=317 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=318 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=319 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=320 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=321 start=fixed-2 objective=runner ascents=1 U=1553/1024 next=773/512 multiplicity=1
+restart=322 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=323 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=324 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=325 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=326 start=fixed-2 objective=runner ascents=1 U=1553/1024 next=773/512 multiplicity=1
+restart=327 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=328 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=329 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=330 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=331 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=332 start=fixed-2 objective=multiplicity ascents=1 U=1553/1024 next=773/512 multiplicity=1
+restart=333 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=334 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=335 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=336 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=337 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=338 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=339 start=fixed-2 objective=multiplicity ascents=1 U=1553/1024 next=773/512 multiplicity=1
+restart=340 start=fixed-2 objective=multiplicity ascents=1 U=1553/1024 next=773/512 multiplicity=1
+restart=341 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=342 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=343 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=344 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=345 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=346 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=347 start=fixed-2 objective=multiplicity ascents=1 U=1553/1024 next=773/512 multiplicity=1
+restart=348 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=349 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=350 start=fixed-2 objective=runner ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=351 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=352 start=fixed-2 objective=multiplicity ascents=0 U=1553/1024 next=773/512 multiplicity=1
+restart=353 start=fixed-3 objective=runner ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=354 start=fixed-3 objective=runner ascents=0 U=13/8 next=1553/1024 multiplicity=12
+restart=355 start=fixed-3 objective=multiplicity ascents=0 U=13/8 next=1553/1024 multiplicity=12
+restart=356 start=fixed-3 objective=multiplicity ascents=0 U=13/8 next=1553/1024 multiplicity=8
+restart=357 start=fixed-3 objective=runner ascents=1 U=13/8 next=1553/1024 multiplicity=8
+restart=358 start=fixed-3 objective=runner ascents=1 U=13/8 next=1553/1024 multiplicity=8
+restart=359 start=fixed-3 objective=multiplicity ascents=0 U=13/8 next=1553/1024 multiplicity=12
+restart=360 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=18
+restart=361 start=fixed-3 objective=runner ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=362 start=fixed-3 objective=runner ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=363 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=364 start=fixed-3 objective=multiplicity ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=365 start=fixed-3 objective=runner ascents=2 U=13/8 next=1553/1024 multiplicity=18
+restart=366 start=fixed-3 objective=runner ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=367 start=fixed-3 objective=multiplicity ascents=2 U=13/8 next=1553/1024 multiplicity=18
+restart=368 start=fixed-3 objective=multiplicity ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=369 start=fixed-3 objective=runner ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=370 start=fixed-3 objective=runner ascents=3 U=13/8 next=1553/1024 multiplicity=18
+restart=371 start=fixed-3 objective=multiplicity ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=372 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=373 start=fixed-3 objective=runner ascents=1 U=13/8 next=1553/1024 multiplicity=18
+restart=374 start=fixed-3 objective=runner ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=375 start=fixed-3 objective=multiplicity ascents=0 U=13/8 next=1553/1024 multiplicity=12
+restart=376 start=fixed-3 objective=multiplicity ascents=2 U=13/8 next=1553/1024 multiplicity=18
+restart=377 start=fixed-3 objective=runner ascents=0 U=13/8 next=1553/1024 multiplicity=12
+restart=378 start=fixed-3 objective=runner ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=379 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=380 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=381 start=fixed-3 objective=runner ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=382 start=fixed-3 objective=runner ascents=0 U=13/8 next=1553/1024 multiplicity=12
+restart=383 start=fixed-3 objective=multiplicity ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=384 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=18
+restart=385 start=fixed-3 objective=runner ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=386 start=fixed-3 objective=runner ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=387 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=388 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=389 start=fixed-3 objective=runner ascents=2 U=13/8 next=1553/1024 multiplicity=8
+restart=390 start=fixed-3 objective=runner ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=391 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=12
+restart=392 start=fixed-3 objective=multiplicity ascents=1 U=13/8 next=1553/1024 multiplicity=18
+restart=393 start=fixed-3 objective=runner ascents=0 U=13/8 next=1553/1024 multiplicity=12
+restart=394 start=fixed-3 objective=runner ascents=2 U=13/8 next=1553/1024 multiplicity=18
+restart=395 start=fixed-3 objective=multiplicity ascents=0 U=13/8 next=1553/1024 multiplicity=8
+restart=396 start=fixed-3 objective=multiplicity ascents=2 U=13/8 next=1553/1024 multiplicity=12
+restart=397 start=fixed-3 objective=runner ascents=2 U=13/8 next=1553/1024 multiplicity=8
+restart=398 start=fixed-3 objective=runner ascents=0 U=13/8 next=1553/1024 multiplicity=8
+restart=399 start=fixed-3 objective=multiplicity ascents=2 U=13/8 next=1553/1024 multiplicity=8
+restart=400 start=fixed-3 objective=multiplicity ascents=0 U=13/8 next=1553/1024 multiplicity=12
+restart=401 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=18
+restart=402 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=403 start=fixed-4 objective=multiplicity ascents=3 U=3/2 next=1421/1024 multiplicity=18
+restart=404 start=fixed-4 objective=multiplicity ascents=2 U=3/2 next=1421/1024 multiplicity=12
+restart=405 start=fixed-4 objective=runner ascents=2 U=3/2 next=1421/1024 multiplicity=12
+restart=406 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=407 start=fixed-4 objective=multiplicity ascents=1 U=3/2 next=1421/1024 multiplicity=12
+restart=408 start=fixed-4 objective=multiplicity ascents=1 U=3/2 next=1421/1024 multiplicity=18
+restart=409 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=18
+restart=410 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=411 start=fixed-4 objective=multiplicity ascents=2 U=3/2 next=1421/1024 multiplicity=18
+restart=412 start=fixed-4 objective=multiplicity ascents=2 U=3/2 next=1421/1024 multiplicity=8
+restart=413 start=fixed-4 objective=runner ascents=2 U=3/2 next=1421/1024 multiplicity=12
+restart=414 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=415 start=fixed-4 objective=multiplicity ascents=0 U=3/2 next=1421/1024 multiplicity=18
+restart=416 start=fixed-4 objective=multiplicity ascents=0 U=3/2 next=1421/1024 multiplicity=18
+restart=417 start=fixed-4 objective=runner ascents=3 U=3/2 next=1421/1024 multiplicity=12
+restart=418 start=fixed-4 objective=runner ascents=2 U=3/2 next=1421/1024 multiplicity=18
+restart=419 start=fixed-4 objective=multiplicity ascents=2 U=3/2 next=1421/1024 multiplicity=18
+restart=420 start=fixed-4 objective=multiplicity ascents=2 U=3/2 next=1421/1024 multiplicity=18
+restart=421 start=fixed-4 objective=runner ascents=1 U=3/2 next=1421/1024 multiplicity=18
+restart=422 start=fixed-4 objective=runner ascents=1 U=3/2 next=1421/1024 multiplicity=12
+restart=423 start=fixed-4 objective=multiplicity ascents=3 U=3/2 next=1421/1024 multiplicity=18
+restart=424 start=fixed-4 objective=multiplicity ascents=2 U=3/2 next=1421/1024 multiplicity=18
+restart=425 start=fixed-4 objective=runner ascents=1 U=3/2 next=1421/1024 multiplicity=12
+restart=426 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=427 start=fixed-4 objective=multiplicity ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=428 start=fixed-4 objective=multiplicity ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=429 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=430 start=fixed-4 objective=runner ascents=2 U=3/2 next=1421/1024 multiplicity=18
+restart=431 start=fixed-4 objective=multiplicity ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=432 start=fixed-4 objective=multiplicity ascents=1 U=3/2 next=1421/1024 multiplicity=12
+restart=433 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=434 start=fixed-4 objective=runner ascents=1 U=3/2 next=1421/1024 multiplicity=18
+restart=435 start=fixed-4 objective=multiplicity ascents=2 U=3/2 next=1421/1024 multiplicity=18
+restart=436 start=fixed-4 objective=multiplicity ascents=2 U=3/2 next=1421/1024 multiplicity=12
+restart=437 start=fixed-4 objective=runner ascents=1 U=3/2 next=1421/1024 multiplicity=18
+restart=438 start=fixed-4 objective=runner ascents=1 U=3/2 next=1421/1024 multiplicity=12
+restart=439 start=fixed-4 objective=multiplicity ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=440 start=fixed-4 objective=multiplicity ascents=1 U=3/2 next=1421/1024 multiplicity=18
+restart=441 start=fixed-4 objective=runner ascents=1 U=3/2 next=1421/1024 multiplicity=12
+restart=442 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=443 start=fixed-4 objective=multiplicity ascents=1 U=3/2 next=1421/1024 multiplicity=18
+restart=444 start=fixed-4 objective=multiplicity ascents=0 U=3/2 next=1421/1024 multiplicity=18
+restart=445 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=446 start=fixed-4 objective=runner ascents=0 U=3/2 next=1421/1024 multiplicity=12
+restart=447 start=fixed-4 objective=multiplicity ascents=0 U=3/2 next=1421/1024 multiplicity=18
+restart=448 start=fixed-4 objective=multiplicity ascents=1 U=3/2 next=1421/1024 multiplicity=18
+restart=449 start=fixed-5 objective=runner ascents=1 U=3/2 next=43/32 multiplicity=8
+restart=450 start=fixed-5 objective=runner ascents=1 U=3/2 next=5515/4096 multiplicity=8
+restart=451 start=fixed-5 objective=multiplicity ascents=0 U=3/2 next=43/32 multiplicity=12
+restart=452 start=fixed-5 objective=multiplicity ascents=2 U=3/2 next=43/32 multiplicity=12
+restart=453 start=fixed-5 objective=runner ascents=2 U=3/2 next=5531/4096 multiplicity=8
+restart=454 start=fixed-5 objective=runner ascents=5 U=3/2 next=5531/4096 multiplicity=8
+restart=455 start=fixed-5 objective=multiplicity ascents=2 U=3/2 next=5531/4096 multiplicity=8
+restart=456 start=fixed-5 objective=multiplicity ascents=4 U=3/2 next=43/32 multiplicity=12
+restart=457 start=fixed-5 objective=runner ascents=0 U=3/2 next=43/32 multiplicity=12
+restart=458 start=fixed-5 objective=runner ascents=0 U=3/2 next=5531/4096 multiplicity=8
+restart=459 start=fixed-5 objective=multiplicity ascents=4 U=3/2 next=43/32 multiplicity=12
+restart=460 start=fixed-5 objective=multiplicity ascents=2 U=3/2 next=43/32 multiplicity=12
+restart=461 start=fixed-5 objective=runner ascents=1 U=3/2 next=43/32 multiplicity=12
+restart=462 start=fixed-5 objective=runner ascents=1 U=3/2 next=5531/4096 multiplicity=8
+restart=463 start=fixed-5 objective=multiplicity ascents=2 U=3/2 next=43/32 multiplicity=12
+restart=464 start=fixed-5 objective=multiplicity ascents=0 U=3/2 next=43/32 multiplicity=12
+restart=465 start=fixed-5 objective=runner ascents=0 U=3/2 next=5531/4096 multiplicity=8
+restart=466 start=fixed-5 objective=runner ascents=2 U=3/2 next=43/32 multiplicity=12
+restart=467 start=fixed-5 objective=multiplicity ascents=3 U=3/2 next=43/32 multiplicity=12
+restart=468 start=fixed-5 objective=multiplicity ascents=1 U=3/2 next=43/32 multiplicity=12
+restart=469 start=fixed-5 objective=runner ascents=4 U=3/2 next=43/32 multiplicity=12
+restart=470 start=fixed-5 objective=runner ascents=1 U=3/2 next=5531/4096 multiplicity=8
+restart=471 start=fixed-5 objective=multiplicity ascents=3 U=3/2 next=43/32 multiplicity=12
+restart=472 start=fixed-5 objective=multiplicity ascents=2 U=3/2 next=43/32 multiplicity=12
+restart=473 start=fixed-5 objective=runner ascents=0 U=3/2 next=43/32 multiplicity=12
+restart=474 start=fixed-5 objective=runner ascents=2 U=3/2 next=43/32 multiplicity=12
+restart=475 start=fixed-5 objective=multiplicity ascents=2 U=3/2 next=43/32 multiplicity=12
+restart=476 start=fixed-5 objective=multiplicity ascents=3 U=3/2 next=43/32 multiplicity=12
+restart=477 start=fixed-5 objective=runner ascents=4 U=3/2 next=43/32 multiplicity=12
+restart=478 start=fixed-5 objective=runner ascents=2 U=3/2 next=5531/4096 multiplicity=8
+restart=479 start=fixed-5 objective=multiplicity ascents=5 U=3/2 next=5531/4096 multiplicity=8
+restart=480 start=fixed-5 objective=multiplicity ascents=2 U=3/2 next=43/32 multiplicity=12
+restart=481 start=fixed-5 objective=runner ascents=1 U=3/2 next=5531/4096 multiplicity=8
+restart=482 start=fixed-5 objective=runner ascents=2 U=3/2 next=43/32 multiplicity=12
+restart=483 start=fixed-5 objective=multiplicity ascents=3 U=3/2 next=43/32 multiplicity=12
+restart=484 start=fixed-5 objective=multiplicity ascents=1 U=3/2 next=5531/4096 multiplicity=8
+restart=485 start=fixed-5 objective=runner ascents=1 U=3/2 next=5531/4096 multiplicity=8
+restart=486 start=fixed-5 objective=runner ascents=3 U=3/2 next=5531/4096 multiplicity=8
+restart=487 start=fixed-5 objective=multiplicity ascents=1 U=3/2 next=43/32 multiplicity=12
+restart=488 start=fixed-5 objective=multiplicity ascents=2 U=3/2 next=43/32 multiplicity=8
+restart=489 start=fixed-5 objective=runner ascents=0 U=3/2 next=43/32 multiplicity=8
+restart=490 start=fixed-5 objective=runner ascents=1 U=3/2 next=5531/4096 multiplicity=8
+restart=491 start=fixed-5 objective=multiplicity ascents=5 U=3/2 next=43/32 multiplicity=12
+restart=492 start=fixed-5 objective=multiplicity ascents=1 U=3/2 next=43/32 multiplicity=12
+restart=493 start=fixed-5 objective=runner ascents=1 U=3/2 next=5531/4096 multiplicity=8
+restart=494 start=fixed-5 objective=runner ascents=1 U=3/2 next=43/32 multiplicity=8
+restart=495 start=fixed-5 objective=multiplicity ascents=3 U=3/2 next=43/32 multiplicity=12
+restart=496 start=fixed-5 objective=multiplicity ascents=1 U=3/2 next=43/32 multiplicity=12
+restart=497 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=498 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=499 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=500 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=501 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=502 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=8
+restart=503 start=fixed-6 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=8
+restart=504 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=505 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=506 start=fixed-6 objective=runner ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=507 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=508 start=fixed-6 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=509 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=510 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=8
+restart=511 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=512 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=513 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=514 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=515 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=516 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=517 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=518 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=519 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=520 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=521 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=522 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=523 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=524 start=fixed-6 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=525 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=526 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=8
+restart=527 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=528 start=fixed-6 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=8
+restart=529 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=530 start=fixed-6 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=531 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=532 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=533 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=8
+restart=534 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=8
+restart=535 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=536 start=fixed-6 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=537 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=538 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=539 start=fixed-6 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=540 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=541 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=542 start=fixed-6 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=8
+restart=543 start=fixed-6 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=8
+restart=544 start=fixed-6 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=8
+restart=545 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=18
+restart=546 start=fixed-7 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=547 start=fixed-7 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=18
+restart=548 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=549 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=18
+restart=550 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=551 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=552 start=fixed-7 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=553 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=554 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=18
+restart=555 start=fixed-7 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=18
+restart=556 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=557 start=fixed-7 objective=runner ascents=3 U=3/2 next=709/512 multiplicity=12
+restart=558 start=fixed-7 objective=runner ascents=3 U=3/2 next=709/512 multiplicity=18
+restart=559 start=fixed-7 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=560 start=fixed-7 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=561 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=562 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=563 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=564 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=565 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=566 start=fixed-7 objective=runner ascents=2 U=3/2 next=709/512 multiplicity=18
+restart=567 start=fixed-7 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=568 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=569 start=fixed-7 objective=runner ascents=2 U=3/2 next=709/512 multiplicity=18
+restart=570 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=571 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=572 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=573 start=fixed-7 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=574 start=fixed-7 objective=runner ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=575 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=576 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=577 start=fixed-7 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=578 start=fixed-7 objective=runner ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=579 start=fixed-7 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=18
+restart=580 start=fixed-7 objective=multiplicity ascents=0 U=3/2 next=709/512 multiplicity=18
+restart=581 start=fixed-7 objective=runner ascents=0 U=3/2 next=709/512 multiplicity=12
+restart=582 start=fixed-7 objective=runner ascents=2 U=3/2 next=709/512 multiplicity=18
+restart=583 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=584 start=fixed-7 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=18
+restart=585 start=fixed-7 objective=runner ascents=2 U=3/2 next=709/512 multiplicity=12
+restart=586 start=fixed-7 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=587 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=588 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=18
+restart=589 start=fixed-7 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=590 start=fixed-7 objective=runner ascents=1 U=3/2 next=709/512 multiplicity=12
+restart=591 start=fixed-7 objective=multiplicity ascents=2 U=3/2 next=709/512 multiplicity=18
+restart=592 start=fixed-7 objective=multiplicity ascents=1 U=3/2 next=709/512 multiplicity=12
+terminal local maxima (fixed distance or 0 for free, objective, U, next distinct average, multiplicity):
+  0 multiplicity 13/8 1553/1024 18 : 1
+  0 multiplicity 7/4 185/128 8 : 1
+  0 multiplicity 7/4 373/256 8 : 2
+  0 multiplicity 7/4 373/256 12 : 7
+  0 multiplicity 7/4 373/256 18 : 7
+  0 multiplicity 7/4 47/32 12 : 7
+  0 multiplicity 7/4 773/512 8 : 6
+  0 multiplicity 7/4 773/512 12 : 10
+  0 multiplicity 7/4 773/512 18 : 5
+  0 multiplicity 7/4 1549/1024 12 : 5
+  0 multiplicity 7/4 1549/1024 18 : 2
+  0 multiplicity 7/4 1617/1024 8 : 11
+  0 multiplicity 7/4 1617/1024 12 : 33
+  0 multiplicity 7/4 1617/1024 18 : 13
+  0 multiplicity 1809/1024 901/512 1 : 18
+  0 runner 7/4 373/256 8 : 1
+  0 runner 7/4 373/256 12 : 1
+  0 runner 7/4 47/32 12 : 1
+  0 runner 7/4 6027/4096 8 : 2
+  0 runner 7/4 6043/4096 8 : 1
+  0 runner 7/4 773/512 8 : 6
+  0 runner 7/4 773/512 12 : 9
+  0 runner 7/4 773/512 18 : 5
+  0 runner 7/4 1549/1024 12 : 2
+  0 runner 7/4 1549/1024 18 : 4
+  0 runner 7/4 1617/1024 8 : 17
+  0 runner 7/4 1617/1024 12 : 40
+  0 runner 7/4 1617/1024 18 : 17
+  0 runner 1809/1024 901/512 1 : 22
+  1 multiplicity 7/4 373/256 8 : 2
+  1 multiplicity 7/4 373/256 18 : 2
+  1 multiplicity 7/4 377/256 12 : 5
+  1 multiplicity 7/4 377/256 18 : 2
+  1 multiplicity 7/4 3/2 18 : 2
+  1 multiplicity 7/4 1545/1024 18 : 1
+  1 multiplicity 7/4 773/512 8 : 1
+  1 multiplicity 7/4 773/512 18 : 1
+  1 multiplicity 7/4 1617/1024 12 : 4
+  1 multiplicity 1809/1024 901/512 1 : 4
+  1 runner 7/4 373/256 8 : 1
+  1 runner 7/4 377/256 12 : 8
+  1 runner 7/4 377/256 18 : 1
+  1 runner 7/4 773/512 12 : 2
+  1 runner 7/4 1549/1024 12 : 1
+  1 runner 7/4 1549/1024 18 : 1
+  1 runner 7/4 1617/1024 8 : 2
+  1 runner 7/4 1617/1024 12 : 1
+  1 runner 1809/1024 901/512 1 : 7
+  2 multiplicity 1553/1024 773/512 1 : 24
+  2 runner 1553/1024 773/512 1 : 24
+  3 multiplicity 13/8 1553/1024 8 : 3
+  3 multiplicity 13/8 1553/1024 12 : 16
+  3 multiplicity 13/8 1553/1024 18 : 5
+  3 runner 13/8 1553/1024 8 : 5
+  3 runner 13/8 1553/1024 12 : 15
+  3 runner 13/8 1553/1024 18 : 4
+  4 multiplicity 3/2 1421/1024 8 : 1
+  4 multiplicity 3/2 1421/1024 12 : 8
+  4 multiplicity 3/2 1421/1024 18 : 15
+  4 runner 3/2 1421/1024 12 : 17
+  4 runner 3/2 1421/1024 18 : 7
+  5 multiplicity 3/2 43/32 8 : 1
+  5 multiplicity 3/2 43/32 12 : 20
+  5 multiplicity 3/2 5531/4096 8 : 3
+  5 runner 3/2 43/32 8 : 3
+  5 runner 3/2 43/32 12 : 8
+  5 runner 3/2 5515/4096 8 : 1
+  5 runner 3/2 5531/4096 8 : 12
+  6 multiplicity 3/2 709/512 8 : 16
+  6 multiplicity 3/2 709/512 12 : 8
+  6 runner 3/2 709/512 8 : 16
+  6 runner 3/2 709/512 12 : 8
+  7 multiplicity 3/2 709/512 12 : 11
+  7 multiplicity 3/2 709/512 18 : 13
+  7 runner 3/2 709/512 12 : 13
+  7 runner 3/2 709/512 18 : 11
+second-edge distance, distinct lists evaluated, largest U:
+  1 222348 1809/1024
+  2 23094 1553/1024
+  3 42476 13/8
+  4 31175 3/2
+  5 39523 3/2
+  6 26753 3/2
+  7 33642 3/2
+best U=1809/1024 edges=(0, 14, 13, 1, 12, 3, 2, 9, 6, 8, 5, 4, 10, 7, 11) I=0x1004 next=901/512 multiplicity=1
+actual |K| average=1809/1024 at that I with vertex order=(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
+distinct C15 evaluations=419011 requests=438283 C11 seed evaluations=1065
+search CPU seconds=277.106

@@ -1,0 +1,20 @@
+C5 exhaustive: 24 edge lists, all-I and off-top maxima both 9/4
+  maximum after the two pattern reductions = 9/4
+C7 exhaustive: 720 edge lists, all-I and off-top maxima both 2
+  maximum after the two pattern reductions = 63/32
+C9 exhaustive: 40320 edge lists, all-I and off-top maxima both 2
+  maximum after the two pattern reductions = 29/16
+C11 d=1: 362880 lists up to reflection, max U=229/128
+C11 d=2: 362880 lists up to reflection, max U=197/128
+C11 d=3: 362880 lists up to reflection, max U=13/8
+C11 d=4: 362880 lists up to reflection, max U=3/2
+C11 d=5: 362880 lists up to reflection, max U=3/2
+C11 residual exhaustive: 1814400 lists, max U=229/128 edges=(0, 1, 2, 10, 3, 5, 4, 6, 7, 8, 9) I=0x410 actual with increasing vertices=229/128
+C5 exact: 2880 edge/vertex lists, max=17/8 bound=9/4 edges=(0, 1, 2, 4, 3) vertices=(0, 1, 2, 3, 4) I=0x0
+C9: 128 seeded random edge/vertex lists, all 512 exact and bound sums per list; seed=530
+C9 exact raw sums (128 x 512, little-endian uint16) SHA-256=dd1148ae2a0932da9f6c4f759f5ddc1090706cc6acfed34a596a8158b023d7ed
+alpha2_check.py: all selection/pivot tables, 65536 raw sums and 128 maximizing values/masks agree
+C9: edge dominance, forced equality, omitted-pattern bound, runner-up, ties and witnesses all agree
+C13: 8 random rules, long-cycle split sums checked in Python at six masks per rule
+C15: 8 random rules, long-cycle split sums checked in Python at six masks per rule
+PASS
