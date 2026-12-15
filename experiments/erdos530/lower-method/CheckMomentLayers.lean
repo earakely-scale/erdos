@@ -21,6 +21,12 @@ example {Ω : Type*} (W : Finset Ω) (w : Ω → ℝ) (hw : ∀ ω ∈ W, 0 ≤ 
       (k * (k + 1) : ℝ) * ∑ ω ∈ W.filter (fun ω => 0 < R ω), w ω :=
   layer_expect_le W w hw R k
 
+-- The counting form for the nonempty fibres of a map on a finite set.
+example {α β : Type*} [DecidableEq β] (A : Finset α) (f : α → β) (k : ℕ) :
+    2 * k * A.card ≤ k * (k + 1) * (A.image f).card +
+      ∑ b ∈ A.image f, (A.filter fun a => f a = b).card * ((A.filter fun a => f a = b).card - 1) :=
+  two_mul_card_le_layer A f k
+
 -- 3. Each layer's squared coefficient is at most `8/27`.
 example {k μ : ℝ} (hk : 1 ≤ k) (hμ0 : 0 ≤ μ) (hμk : μ ≤ k) :
     μ * (2 * k - μ) ^ 2 / (k * (k + 1)) ^ 2 ≤ 8 / 27 :=
@@ -58,6 +64,12 @@ info: 'ErdosSwarm.Erdos530MomentLayers.two_mul_le_layer' depends on axioms: [pro
 -/
 #guard_msgs in
 #print axioms two_mul_le_layer
+
+/--
+info: 'ErdosSwarm.Erdos530MomentLayers.two_mul_card_le_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms two_mul_card_le_layer
 
 /--
 info: 'ErdosSwarm.Erdos530MomentLayers.layer_expect_le' depends on axioms: [propext, Classical.choice, Quot.sound]

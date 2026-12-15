@@ -606,6 +606,7 @@ import ErdosSwarm.Erdos530OccupancyMoments
 import ErdosSwarm.Erdos530Bonferroni
 import ErdosSwarm.Erdos530BonferroniInterval
 import ErdosSwarm.Erdos530MomentLayers
+import ErdosSwarm.Erdos530LayerFibres
 import ErdosSwarm.Erdos530SpacingObstruction
 import ErdosSwarm.Erdos530Monochromatic
 import ErdosSwarm.Erdos530Gap.DeletionKernel
