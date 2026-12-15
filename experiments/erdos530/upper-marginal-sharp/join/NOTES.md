@@ -1,0 +1,186 @@
+# (C_max) under complete joins G₁ ∨ G₂: reduction, partial results, exact checks
+
+Task t-9746dea30f. Notation as in [../NOTES.md](../NOTES.md) §0 and §5: retention π, c_v = π_v/(2−π_v), ρ_v = π_v(2−π_v), p_v = P(v ∈ f(X)), y_v = p_v²/c_v = ρ_vγ_v², and Ψ(a) = max_{x∈STAB(G)} Σ_v a_v√(c_v x_v).
+"The clique value for f" means y ∈ STAB(G). (C) is the every-rule version, (C_max) the maximum-rule version (../NOTES.md §9).
+G₁ ∨ G₂ is the complete join: vertex set V₁ ⊔ V₂, the edges of both sides, and every pair (u ∈ V₁, v ∈ V₂) as an edge.
+
+**Outcome: partial results.** The general question (does (C) or (C_max) pass from G₁ and G₂ to G₁ ∨ G₂?) stays **open**. No counterexample was found.
+- [proved] The reduction (Theorem J: STAB, facets, Ψ and a gauge criterion of the join), the join rule (Lemma R), the decoupled case (Lemma D), and a reduction of every facet with a clique on one side to G₁ ∨ K_m (Proposition K).
+- [proved] Proposition K reduces G₁ ∨ G₂ with G₂ perfect to the iterated cones G₁ ∨ K_m, and G ∨ K̄_m to the cone G ∨ K₁ (Corollary K1). For G = C₅ and K̄_m this re-derives a case already covered by antihole Corollary 4 type (iv).
+- **[exact computation] Theorem J5: every rule on C₅ ∨ K₂ has the clique value at every π ∈ [0,1]⁷** (§5a). The antihole enumerator finds 34 360 generic maximum-weight rules (1 718 up to symmetry), and every one passes the exact Bernstein check of x(C₅) + 2x(K₂) ≤ 2 on the whole box. This facet is of none of the antihole Corollary 4 types (i)–(vi).
+- **[proved from J5 and antihole Theorem W] Corollary J5′: every rule on C₅ ∨ B, for every bipartite graph B, has the clique value at every π.** This is a new infinite class (§5a). By Lemma S it adds the inequality type (vii) below to antihole Corollary 4.
+- [proved] Two limits on proof methods: the cone lemma is tight on K₂ (Proposition C for every rule, and C′ for maximum rules, which agree there), and the side values E α_a(G_i) alone cannot give the join (Example N).
+- [proved; `p3` checks it] The maximum rule (cardinality first) and the maximum-weight rule already differ on the cone P₃ (§2), so the dominant-hub calculation and Proposition C are every-rule statements. The maximum-rule cone has its own form (Proposition C′).
+- [computation] Exact facet lists for W₅, W₇, C̄₇ ∨ K₁, C₅ ∨ K₂, C₅ ∨ C₅. Exact marginals of the generic maximum rule and of the generic maximum-weight rule give no violation of any join facet: 1000 random generic a per π, 7 rational π per graph (four homogeneous including 99/100, two random, one random near 1).
+- [numerical] A float hill-climb over (a, π) on the same five joins, with the best point rechecked exactly, also finds no violation (§6).
+- The #530 constant is unchanged. The "Proved bounds" table of ../../ROADMAP.md is unchanged.
+
+Labels: **[proved]** a paper proof is in this file (or cited by lemma number); **[cited: file §]**; **[computation]** exact rational arithmetic, logs in `logs/`; **[numerical]** floating point, evidence only.
+
+Script: [join_check.py](join_check.py) (standard library only, Fractions/integers for every decision, argparse, refuses to run under `python -O`). It imports the stdlib module [../antihole/graphs.py](../antihole/graphs.py) for C₅, C₇, C̄₇ and W₆ (= W₅ here). Rerun: see §7.
+
+## 1. Stable sets and facets of a join [proved]
+
+**Lemma 0.** The stable sets of G₁ ∨ G₂ are exactly the stable sets of G₁ and the stable sets of G₂ (two vertices on different sides are adjacent).
+
+**Theorem J.** Let STAB_i = STAB(G_i), and for z ≥ 0 on V_i let g_i(z) = min{t ≥ 0 : z ∈ t·STAB_i} be the gauge of STAB_i.
+- (a) STAB(G₁ ∨ G₂) = conv(STAB₁ × {0} ∪ {0} × STAB₂) = {(t y₁, (1−t) y₂) : y_i ∈ STAB_i, t ∈ [0,1]}.
+- (b) For y ≥ 0: y ∈ STAB(G₁ ∨ G₂) ⟺ g₁(y₁) + g₂(y₂) ≤ 1. Here g_i(z) = max f·z/r over the nontrivial facets f·x ≤ r (r > 0) of STAB_i.
+- (c) The facets of STAB(G₁ ∨ G₂) are x_v ≥ 0 and, for every pair of nontrivial facets f_i·x ≤ r_i of STAB_i, the normalized sum f₁·x₁/r₁ + f₂·x₂/r₂ ≤ 1.
+- (d) Ψ_join(a) = √(Ψ₁(a|V₁)² + Ψ₂(a|V₂)²).
+
+*Proof.*
+- (a) By Lemma 0 every vertex of STAB(G₁ ∨ G₂) lies in STAB₁ × 0 or 0 × STAB₂, and both sets lie in STAB(G₁ ∨ G₂). Both contain the origin, so a convex combination λ(y₁, 0) + (1−λ)(0, y₂) is (λy₁, (1−λ)y₂).
+- (b) STAB_i is down-closed and full-dimensional. So for z ≥ 0 and t > 0, z ∈ t·STAB_i iff f·z ≤ t·r for every nontrivial facet. Every vertex lies in a maximal clique Q, whose facet x(Q) ≤ 1 gives g_i(z) ≥ max_v z_v. So g_i(z) = 0 only at z = 0 = 0·STAB_i, and the formula for g_i holds. By (a), y ∈ STAB iff some t ∈ [0,1] has g₁(y₁) ≤ t and g₂(y₂) ≤ 1 − t, that is iff g₁(y₁) + g₂(y₂) ≤ 1.
+- (c) By (b), STAB(G₁ ∨ G₂) = {y ≥ 0 : f₁·y₁/r₁ + f₂·y₂/r₂ ≤ 1 for all pairs}, since the largest pair sum is g₁ + g₂. Each pair inequality is a facet. Take n₁ affinely independent stable sets of G₁ tight on f₁, as points (x₁ⁱ, 0), and n₂ of G₂ tight on f₂, as points (0, x₂ʲ). They are tight on the pair. Suppose Σλ_i(x₁ⁱ, 0) + Σμ_j(0, x₂ʲ) = 0 with Σλ + Σμ = 0. Applying f₁ to the first block gives r₁Σλ_i = 0, and likewise Σμ_j = 0. Affine independence on each side then forces λ = μ = 0. So the n₁ + n₂ points are affinely independent.
+- (d) Σ_{V₁} a_v√(c_v t y₁ᵥ) + Σ_{V₂} a_v√(c_v(1−t)y₂ᵥ) has maximum √t Ψ₁ + √(1−t) Ψ₂ over y_i ∈ STAB_i. By Cauchy–Schwarz, the maximum over t is √(Ψ₁² + Ψ₂²), at t = Ψ₁²/(Ψ₁² + Ψ₂²). ∎
+
+So (C) or (C_max) on G₁ ∨ G₂ at π says: g₁(y₁) + g₂(y₂) ≤ 1 for every rule (or every maximum rule). The side hypotheses give only g₁(y₁) ≤ 1 and g₂(y₂) ≤ 1. Halving that sum is the whole content.
+- For (C): by Lemma 1a of [../cmax/NOTES.md](../cmax/NOTES.md), the join rule restricted to V_i is a randomized rule on G_i with the same γ_v, so (C) on G_i gives g_i(y_i) ≤ 1.
+- For (C_max) the restriction is **not** a maximum rule on G_i: when side i loses, it returns ∅ although X_i may contain a vertex. Complete it first. When side i wins, the join's set is a stable set of G_i[X_i] of size α(join[X]) ≥ α(G_i[X_i]), so it is a maximum stable set of G_i[X_i]. When side i loses, return a fixed maximum stable set of G_i[X_i] instead of ∅ (for the generic rule, f_i(X_i)). The completed rule is a maximum rule on G_i whose randomness (X_{3−i} and the join rule's own) is independent of X_i. Its marginals p̃ dominate the restricted ones, p ≤ p̃ coordinatewise (for the generic rule, Lemma R gives p_v = E[1{v ∈ f_i(X_i)} φ_i] ≤ P(v ∈ f_i(X_i)) = p̃_v). (C_max) on G_i, applied to each deterministic rule in the mixture, gives p̃²/c ∈ STAB_i by Jensen (p̃_v² ≤ E_r (p̃_v^{(r)})²) and convexity. STAB_i is down-closed, so y_i ≤ p̃²/c gives g_i(y_i) ≤ 1.
+
+[computation] `facets JOIN` checks Lemma 0 and (c) exactly. Each side list is complete by vertex enumeration (all n-subsets of the rows solved in Fractions). Every pair inequality is valid on all stable sets of the join, and has n affinely independent tight stable sets. On W₅, C₅ ∨ K₂, W₇ and C̄₇ ∨ K₁, the join list with x ≥ 0 has exactly the stable sets as vertices (924, 1716, 12 870, 12 870 systems). On C₅ ∨ C₅ (C(46,10) ≈ 4·10⁹ systems) completeness is not enumerated; it is Theorem J(c). W₅ agrees with [../antihole](../antihole/NOTES.md). The adjacency equals graphs.py `W6`. The join facets are its rows, minus the rim rank x(rim) ≤ 2, which x(rim) + 2x(hub) ≤ 2 and x(hub) ≥ 0 imply. Logs: `logs/facets_*.log`.
+
+## 2. The rule on a join [proved]
+
+**Lemma R.** Let a be generic, X = X₁ ⊔ X₂, and f_i the generic rule on G_i.
+- α(join[X]) = max(α(G₁[X₁]), α(G₂[X₂])). The maximum-cardinality stable sets of join[X] are those of the side(s) attaining it.
+- So the generic maximum rule picks f₁(X₁) if key₁(X₁) > key₂(X₂), and f₂(X₂) otherwise, with key_i = (α(G_i[X_i]), a(f_i(X_i))) in lexicographic order.
+- The generic maximum-weight rule (every-rule version, via Lemma 1e of [../antihole/NOTES.md](../antihole/NOTES.md)) does the same with key_i = α_a(G_i[X_i]).
+- The two rules differ already on a cone, since a hub of large weight loses every cardinality comparison against two side vertices (Example P₃ below).
+- Hence, for v ∈ V₁, **p_v = E[1{v ∈ f₁(X₁)} · φ₁(X₁)]** with φ₁(X₁) = P_{X₂}(key₂(X₂) < key₁(X₁)), and symmetrically on V₂. X₁ and X₂ are independent.
+
+*Proof.* Lemma 0. ∎ [computation] `rules` checks Lemma R against a definition-level brute force over all stable subsets of every X on the join graph itself (20 samples per (π, rule type), so 280 per graph).
+
+**Lemma D (decoupled case).** Suppose φ₁ ≡ s on {X₁ : f₁(X₁) ≠ ∅} and φ₂ ≡ 1 − s on {X₂ : f₂(X₂) ≠ ∅}. Suppose also that the side rules have the clique value at π. Then the join rule has it.
+*Proof.* Then p = (s p̃₁, (1−s) p̃₂) with p̃_i the side marginals, so y = (s² ỹ₁, (1−s)² ỹ₂). g_i is positively homogeneous, so g₁(y₁) + g₂(y₂) ≤ s² + (1−s)² ≤ 1. ∎
+Example (**every-rule case**: the maximum-weight rule; the same computation, though not Lemma D's hypothesis as stated): a dominant hub (cone G ∨ K₁, hub weight above α_a(G)) has φ_G ≡ 1 − π_h and φ_h ≡ 1. So g_G(y_G) + y_h = (1−π_h)² g_G(ỹ_G) + ρ_h ≤ (1−π_h)² + ρ_h = 1.
+This does **not** apply to the maximum rule (C_max), which compares cardinalities first: there the hub wins only when α(G[X]) ≤ 1.
+
+**Example P₃ (the rules differ) [proved; `p3` checks it by Lemma R and by brute force].** P₃ = K̄₂ ∨ K₁ with leaf weights 1 and 2 and hub weight 4, so the hub is dominant (4 > 3 = α_a(K̄₂)).
+- At π ≡ 1/2 the maximum rule (cardinality first) takes both leaves whenever both are present. Its marginals are (3/8, 3/8, 3/8).
+- The maximum-weight rule takes the hub whenever it is present. Its marginals are (1/4, 1/4, 1/2), as the dominant-hub calculation gives.
+- With hub retention 1 (leaves at 1/2), the expected weights are 15/4 for the maximum rule and 4 for the maximum-weight rule.
+In general φ₁ increases with key₁: the side wins when its own set is large. This correlation is what a proof must control (Proposition C and Example N show it can't be dropped).
+
+## 3. Facets with a clique on one side reduce to G₁ ∨ K_m [proved]
+
+**Proposition K.** Let f₂ = 1_Q be a clique facet x(Q) ≤ 1 of G₂, and f₁·x ≤ r₁ any nontrivial facet of G₁.
+- The join facet f₁·x₁/r₁ + x(Q) ≤ 1 has support in V₁ ∪ Q, and join[V₁ ∪ Q] = G₁ ∨ K_{|Q|}.
+- By Lemma 1a of [../cmax/NOTES.md](../cmax/NOTES.md), every rule on G₁ ∨ G₂ restricts to a randomized rule on G₁ ∨ K_{|Q|} with the same γ_v. So this facet holds for every rule on G₁ ∨ G₂ at π if it holds for every rule on G₁ ∨ K_{|Q|} at π|.
+- If f₁ is also a clique facet 1_P, the join facet is x(P ∪ Q) ≤ 1 with P ∪ Q a clique of the join. That holds for every rule at every π ([cited: ../NOTES.md §5; ../greedy/NOTES.md "Corollary for any rule"]).
+
+Consequences:
+- Two perfect sides: every join facet is a clique facet (the classical fact that joins of perfect graphs are perfect).
+- **G₂ perfect:** (C) on G₁ ∨ G₂ at every π follows from (C) on G₁ ∨ K_m at every π, for every m ≤ ω(G₂). Since G₁ ∨ K_m = (G₁ ∨ K_{m−1}) ∨ K₁, a *cone lemma* ("(C) on G at every π ⟹ (C) on G ∨ K₁ at every π", for all G) would give the join lemma whenever one side is perfect.
+  The remaining join facets, with non-clique facets on both sides (e.g. the rank facets of C₅ ∨ C₅), need the join itself.
+- (C) is used here, not (C_max): Lemma 1a turns a maximum rule into a randomized rule on the induced subgraph, which need not be maximum. Since (C) implies (C_max), the conclusions hold for (C_max) too.
+
+**Corollary K1 [proved].** If every rule on G ∨ K₁ has the clique value at every π, then so does every rule on G ∨ K̄_m (m ≥ 1 pairwise non-adjacent vertices, each joined to all of G).
+*Proof.* The nontrivial facets of K̄_m are x_v ≤ 1. So every join facet is (G facet)/r ⊕ e_v, supported on G ∨ {v} ≅ G ∨ K₁. Apply Proposition K with Q = {v}. ∎
+- For G = C₅ (from W₅, [cited: ../antihole/NOTES.md Theorem W]) this gives C₅ ∨ K̄_m. That case is **not new**: its facets are cliques and x(C₅) + 2x_h ≤ 2, which are types (v) and (iv) of antihole Corollary 4.
+- The join facets of W₇ = C₇ ∨ K₁ (x(C₇) + 3x_h ≤ 3), of C̄₇ ∨ K₁ (x(C̄₇) + 2x_h ≤ 2) and of C₅ ∨ K₂ (x(C₅) + 2x(K₂) ≤ 2) are of none of the types (i)–(vi). So an exact certificate for W₇ or C̄₇ ∨ K₁ would, with K1, give the new classes C₇ ∨ K̄_m and C̄₇ ∨ K̄_m.
+
+**Why a clique cannot be merged into one hub.** A rule on G ∨ K_m compresses to a rule on the cone G ∨ K₁ with π_h = 1 − Π(1−π_u) and p_h = p(Q). The heaviest present clique vertex plays the hub, so this is a mixture over which one is present. But Σ_{u∈Q} p_u²/c_u can exceed p(Q)²/c_h: with only u₁ ever winning, it is ρ_{u₁}θ² against π_{u₁}²θ²(2−π_h)/π_h < ρ_{u₁}θ² when π_h > π_{u₁}. So G ∨ K_m does not follow from the single-hub cone by merging. It needs the iterated cone above.
+
+## 4. The cone: an exact reformulation and its tightness [proved]
+
+**Proposition C.** On the cone G ∨ K₁ (hub h, weight t, retention π_h), let W = α_a(G_π). By Theorem J(d) and the dual form ../NOTES.md §5, (C) at (π, π_h) is equivalent to: for all a ≥ 0 and t ≥ 0,
+
+  (1 − π_h)·E W + π_h·E max(W, t) ≤ √(Ψ_G(a)² + c_h t²).
+
+*Proof.* α_a(cone[X]) = max(t·1{h ∈ X}, W) by Lemma 0, and h is independent of X ∩ V(G). ∎
+- At π_h = 1 it reads E max(W, t) ≤ √(Ψ_G(a)² + t²) for all t ≥ 0. This is a statement about G alone.
+- Proposition C is the **every-rule** case (C). It is not the maximum-rule case: the maximum rule keeps a G-set of two or more vertices even when the hub is heavier (Example P₃).
+**Proposition C′ (the maximum-rule cone) [proved].** Write m = α(G[X]) and M = α_a^max(G[X]), the largest a-weight of a maximum-cardinality stable set of G[X] (M = 0 if X ∩ V(G) = ∅). Then (C_max) for every maximum rule on G ∨ K₁ at (π, π_h) is equivalent to: for all a ≥ 0 and t ≥ 0,
+
+  E M + π_h·E[1{m ≤ 1}·(t − M)₊] ≤ √(Ψ_G(a)² + c_h t²).
+
+*Proof.* By Lemma 0 the maximum-cardinality stable sets of cone[X] are those of G[X] when m ≥ 2, those of G[X] together with {h} when m = 1 and h ∈ X, and {h} when m = 0 and h ∈ X. So the largest expected a-weight over maximum rules is E M + π_h E[1{m ≤ 1}(t − M)₊]. The dual form of ../NOTES.md §5 applied to each maximum rule, with Theorem J(d), gives the equivalence. ∎
+- On G = K₁ we have m ≤ 1, so M = W and C′ coincides with C. The tightness below holds for both.
+
+- **Tight on K₂.** Take G = K₁ (weight a, retention π) and π_h = 1. Then E max(W, t) = t + π(a − t) for t ≤ a, and (t + π(a−t))² − t² = 2tπ(a−t) + π²(a−t)². Its maximum over t is at t = a(1−π)/(2−π), where it equals πa²/(2−π) = c·a² = Ψ_G(a)². So the cone lemma has no slack at all, matching the tight clique induction of ../NOTES.md §5.
+
+**Example N (the side values alone don't suffice) [proved; `slack` checks the numbers].**
+- K₂ = K₁ ∨ K₁ at π = 1/2, a = (1, 1): U, V are independent Bernoulli(1/2). E max(U, V) = 3/4 > √((EU)² + (EV)²) = √(1/2). So no argument that uses only the numbers E α_a(G_i) ≤ Ψ_i can bound the join: it must use the slack Ψ_i − E α_a(G_i) (here √(1/3) − 1/2 per side). With Ψ, 2c = 2/3 ≥ 9/16 and K₂ is fine.
+- P₃ = K₁ ∨ K̄₂: leaves weight 1 at π = 1/2, hub weight 1/2 at π_h = 1. With A = E α_a(K̄₂) = 1 and the hub gain B = (1/4)(1/2) = 1/8, the natural sufficient condition (A + B)² ≤ A² + c_h t² fails (81/64 > 5/4). The true target holds, since P₃ is perfect: (9/8)² = 81/64 ≤ Ψ² + 1/4 = 4/3 + 1/4 = 19/12 (compared exactly in Fractions; √(19/12) ≈ 1.2583).
+
+## 5. Exact checks on the five named joins [computation]
+
+`rules JOIN` (seed 1). Each π vector has denominator 100: homogeneous 1/10, 1/2, 9/10, 99/100 (near 1), two random vectors, and one random vector in [90, 99]/100. That makes 7 per graph. Each π gets 1000 random generic integer a, drawn from three distributions (uniform up to 10⁶, log-uniform, one side scaled). a with a tie between maximal stable sets, inside a side or across sides, is redrawn and counted.
+For each a the script computes, exactly in integers over D^n:
+- p of the generic maximum rule (C_max) and of the generic maximum-weight rule (every rule, Lemma 1e);
+- y = p²/c in Fractions;
+- g₁(y₁) + g₂(y₂).
+The gauge sum equals the maximum over the explicit join facet list on 50 samples per (π, rule), which checks Theorem J(b, c). The script asserts the sum is ≤ 1.
+
+| join | n | join facets | largest Σ (maximum rules) | largest Σ (every rule) | wall |
+|---|---|---|---|---|---|
+| W₅ = C₅ ∨ K₁ | 6 | 6 | 0.999805969 | 1 − 1.0e-12 | 15 s |
+| C₅ ∨ K₂ | 7 | 6 | 0.999805969 | 1 − O(1e-12) | 19 s |
+| W₇ = C₇ ∨ K₁ | 8 | 8 | 0.999425760 | 1 − O(1e-12) | 45 s |
+| C̄₇ ∨ K₁ | 8 | 8 | 0.999802060 | 1 − O(1e-12) | 42 s |
+| C₅ ∨ C₅ | 10 | 36 | 0.999802000 | 1 − O(1e-16) | 53 s |
+
+**No violation**: every value is ≤ 1 exactly, and every log ends with rc=0 (`logs/rules_*.log`).
+- The largest maximum-rule values all come at π = 99/100, where every rule's value tends to the tight w(f(V))/w₀.
+- The every-rule values within 1e-12 of 1 come from near-priority weight vectors, which approach the clique case. That case has no slack (../NOTES.md §5).
+- W₅ agrees with ../antihole Theorem W (every rule, every π).
+- W₇, C̄₇ ∨ K₁ and C₅ ∨ K₂ have ≤ 8 vertices, so the float search over all maximum rules at homogeneous q ([cited: ../search/NOTES.md]) already covers them. C₅ ∨ C₅ (10 vertices) is outside that search.
+
+These are samples of a, not all rules. So for W₇, C̄₇ ∨ K₁ and C₅ ∨ C₅ the claim is only "no violation in 7000 + 7000 exact samples". C₅ ∨ K₂ is proved exactly in §5a.
+
+## 5a. C₅ ∨ K₂ exactly, and C₅ ∨ B for bipartite B
+
+**Theorem J5 [exact computation].** On C₅ ∨ K₂ (rim 0..4, K₂ = {5, 6}), for every π ∈ [0,1]⁷ and every generic maximum-a-weight rule, x(rim) + 2x₅ + 2x₆ ≤ 2 holds with x_v = ρ_vγ_v². Hence, by Lemma 1e of ../antihole and the clique case for the other facets (Theorem J(c): the join's nontrivial facets are this one and the five 4-cliques {i, i+1, 5, 6}), **every rule on C₅ ∨ K₂ has the clique value at every π.**
+- [join_exact.py](join_exact.py) runs ../antihole/enum_fast.py and ../antihole/bern_fast.py **unchanged**. It registers C₅ ∨ K₂ as a named graph `C5K2` (adjacency from join_check.py, 20 symmetries: rim dihedral × swap of the K₂, each asserted to be an automorphism). Every other name passes through to ../antihole/graphs.py. So the method, certificates and verdict rules are those of ../antihole/NOTES.md §2 [cited]: every leaf has an exact integer witness, every pruned branch an exact Farkas certificate, and the Bernstein coefficients are exact integers. HiGHS only steers the search.
+- `enum` (logs/enum_C5K2.log): 115 branching subsets, **34 360 rules, 1 718 up to symmetry** (34 360 = 20 × 1 718, so no rule is fixed by a nontrivial symmetry). There are 6 585 708 pruned branches with exact certificates. 536 s with 3 workers at load ~13. The list is logs/rules_exact_C5K2.json.
+- `bern` (logs/bern_C5K2.log): **ALL VERIFIED**. 1 439 classes pass with no split; 124 need 5 boxes and 155 need 7. Self-tests cross-check every 50th rule against bern_check_g.py's construction. 50 s. The inequality is invariant under the 20 symmetries, so checking class representatives suffices.
+- Negative control (logs/bern_C5K2_neg.log): with K = 19/10, every class has a corner violation, and the run ends NOT ALL VERIFIED with rc=1, as expected.
+
+**Corollary J5′ [proved from J5, antihole Theorem W and Proposition K].** Let B be any bipartite graph. Every rule on C₅ ∨ B has the clique value at every π.
+*Proof.* B is perfect, and its nontrivial facets are x(e) ≤ 1 for edges and x_v ≤ 1 for isolated vertices (its maximal cliques). By Theorem J(c), every nontrivial facet of C₅ ∨ B is one of three kinds:
+- (edge of C₅) ⊕ (clique of B): a clique facet of the join;
+- x(C₅)/2 + x(e) ≤ 1 for an edge e = uv of B: supported on C₅ ∪ {u, v}, which induces C₅ ∨ K₂ (Theorem J5);
+- x(C₅)/2 + x_v ≤ 1 for an isolated v: supported on W₅ ([cited: ../antihole/NOTES.md Theorem W]).
+
+Lemma 1a of ../cmax transfers each to C₅ ∨ B. ∎
+- With Lemma S of ../antihole (spanning subgraphs), this adds to antihole Corollary 4's list **(vii)**: x(U ∖ e) + 2x(e) ≤ 2 for every 7-set U containing an edge e = uv such that U ∖ e induces a Hamiltonian graph on 5 vertices and u, v are adjacent to all of U ∖ e.
+- The #530 constant is unchanged.
+
+## 6. Float hill-climb [numerical, best point rechecked exactly]
+
+`climb JOIN --starts 60 --iters 1500` (seed 1) maximizes the float gauge sum for the generic maximum rule over (log a, logit π). It rounds the best point to π ∈ (1/10⁶)ℤ and recomputes it exactly. Results: `logs/climb_*.log` (see the table filled in below).
+
+| join | best float value | exact value at the rounded point | margin | wall |
+|---|---|---|---|---|
+| W₅ | 0.999999999997 | 0.999999999997 | 2.8e-12 | 63 s |
+| C₅ ∨ K₂ | 0.999999999997 | 0.999999999997 | 2.8e-12 | 74 s |
+| W₇ | 0.999999999989 | 0.999999999989 | 1.1e-11 | 189 s |
+| C̄₇ ∨ K₁ | 1.000000000000 | 1 − 2.7e-15 | 2.7e-15 | 166 s |
+| C₅ ∨ C₅ | 0.999999999996 | 0.999999999996 | 3.7e-12 | 200 s |
+
+**No violation.** Every climb ends at the edge of its search box: each π_v is at the logit clip (1.2e-4 or 0.99988) or nearly so, with a few interior coordinates.
+At a 0/1 vector π the rule's set is fixed, so the value tends to w(f(V′))/w₀ ≤ 1 on the induced subgraph of the present vertices, with equality for a tight stable set. The climb is just finding such a corner.
+The climb reports only its best point, so this says nothing about interior local maxima. It is search evidence only.
+
+## 7. Rerun
+
+```
+cd experiments/erdos530/upper-marginal-sharp/join
+python3 -B join_check.py slack
+python3 -B join_check.py p3
+for j in W5 C5K2 W7 A7K1 C5C5; do python3 -B join_check.py facets $j; python3 -B join_check.py rules $j; done
+for j in W5 C5K2 W7 A7K1 C5C5; do python3 -B join_check.py climb $j --starts 60 --iters 1500; done
+# §5a (needs numpy + scipy, like ../antihole); the jobs directory is scratch and resumable
+python3 -B join_exact.py enum C5K2 logs/rules_exact_C5K2.json --workers 3 --jobs /tmp/jobs_C5K2
+python3 -B join_exact.py bern C5K2 logs/rules_exact_C5K2.json --crosscheck
+python3 -B join_exact.py bern C5K2 logs/rules_exact_C5K2.json 19/10     # negative control: expected rc=1
+```
+slack and p3: under 1 s; facets: under 1 min in total; rules: 15–55 s each; climb: 1–3.5 min each; enum 9 min, bern under 1 min each (4 cores, load ~12). Python 3.12.3. join_check.py uses the standard library only; join_exact.py needs numpy 1.26.4 and scipy 1.11.4, as ../antihole does.
+
+## 8. What remains open
+
+- The cone lemma. For every rule (C) at π_h = 1 it is E max(W, t) ≤ √(Ψ_G(a)² + t²) (Proposition C, the every-rule case). For maximum rules (C_max) it is E M + π_h E[1{m ≤ 1}(t − M)₊] ≤ √(Ψ_G(a)² + c_h t²) (Proposition C′). Both are tight on K₂, so a proof can't lose anything in the clique case.
+- The joins with non-clique facets on both sides (C₅ ∨ C₅ is the smallest).
+- An exact (all-rules) certificate for W₇ (`W8` in ../antihole/graphs.py, runnable as `join_exact.py enum W8 …`; 8 vertices, cost not measured) and C̄₇ ∨ K₁. With Corollary K1's argument, W₇ would give C₇ ∨ K̄_m, and C̄₇ ∨ K₁ would give C̄₇ ∨ K̄_m. C₅ ∨ K₃ would extend Corollary J5′ to C₅ ∨ (perfect, ω ≤ 3).

@@ -1,0 +1,7 @@
+climb A7K1: 60 starts x 1500 steps, seed 1; best float value 1.000000000000
+  best a = [64506935, 5515, 492013937, 11588024, 190811514, 15269683, 34754, 23713823]
+  best pi (rounded to 1/10^6) = [0.000123, 0.999877, 0.999846, 0.999877, 0.000123, 0.000123, 0.000123, 0.999843]
+  exact recheck at the rounded point: gauge sum = 1.000000000000, margin 1 - value = 2.674e-15 (no violation) ; 159.5s
+[climb] rc=0 : python3 -B join_check.py climb A7K1 --starts 60 --iters 1500
+wall 159.67 s
+rc=0

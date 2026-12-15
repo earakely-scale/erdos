@@ -1,0 +1,8 @@
+join C5K2 = C5 v K2
+  C5: n=5, 6 nontrivial facets valid and facet-defining; 462 systems -> 11 vertices = the 11 stable sets (complete)
+  K2: n=2, 1 nontrivial facets valid and facet-defining; 3 systems -> 3 vertices = the 3 stable sets (complete)
+  Lemma 0: the 13 stable sets of the join are those of one side (11 + 3 - 1)
+  C5K2 join list: n=7, 6 nontrivial facets valid and facet-defining; 1716 systems -> 13 vertices = the 13 stable sets (complete)
+[facets] rc=0 : python3 -B join_check.py facets C5K2
+wall 1.23 s
+rc=0

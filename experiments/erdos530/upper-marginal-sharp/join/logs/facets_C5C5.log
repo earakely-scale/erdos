@@ -1,0 +1,8 @@
+join C5C5 = C5 v C5
+  C5: n=5, 6 nontrivial facets valid and facet-defining; 462 systems -> 11 vertices = the 11 stable sets (complete)
+  C5: n=5, 6 nontrivial facets valid and facet-defining; 462 systems -> 11 vertices = the 11 stable sets (complete)
+  Lemma 0: the 21 stable sets of the join are those of one side (11 + 11 - 1)
+  C5C5 join list: n=10, 36 nontrivial facets valid and facet-defining; completeness skipped (C(46,10) = 4076350421 > limit 30000); it follows from Theorem J
+[facets] rc=0 : python3 -B join_check.py facets C5C5
+wall 0.32 s
+rc=0

@@ -1,0 +1,27 @@
+join A7K1 = A7 v K1: n = 8, 8 join facets, 1000 generic a per pi vector, 7 pi vectors, seed 1
+  pi = hom 1/10: 10/100 10/100 10/100 10/100 10/100 10/100 10/100 10/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.566851468  (margin 4.331e-01; 20 tied a redrawn) at a = [8, 11, 1440, 135179, 7236, 1177, 6, 251241]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.570014511  (margin 4.300e-01; 20 tied a redrawn) at a = [989120, 765916, 532825, 710172, 277060, 644791, 892547, 3030220]
+  pi = hom 1/2: 50/100 50/100 50/100 50/100 50/100 50/100 50/100 50/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.884216309  (margin 1.158e-01; 22 tied a redrawn) at a = [313115, 541303, 3024750, 323424, 816213, 568609, 977816, 596078]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.996093750  (margin 3.906e-03; 25 tied a redrawn) at a = [105720, 143, 5, 362, 168, 3293, 289, 337992]
+  pi = hom 9/10: 90/100 90/100 90/100 90/100 90/100 90/100 90/100 90/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.982548540  (margin 1.745e-02; 15 tied a redrawn) at a = [436798, 152, 69616, 316, 566190, 709, 136, 1716]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.999999990  (margin 1.000e-08; 25 tied a redrawn) at a = [1611, 21703, 41, 353908, 1180, 343473, 750, 188290]
+  pi = hom 99/100 (near 1): 99/100 99/100 99/100 99/100 99/100 99/100 99/100 99/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.999802060  (margin 1.979e-04; 19 tied a redrawn) at a = [7, 11, 421358, 616, 34151, 14, 432763, 6041]
+    max-weight (every rule): max over join facets of sum w y / w0 = 1.000000000  (margin 1.000e-16; 24 tied a redrawn) at a = [970, 50, 209, 776337, 285, 24532, 8, 261847]
+  pi = random #1: 18/100 73/100 98/100 9/100 33/100 16/100 64/100 98/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.994554476  (margin 5.446e-03; 12 tied a redrawn) at a = [285119, 928007, 542082, 466045, 244081, 392734, 801925, 646998]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.999999991  (margin 9.308e-09; 28 tied a redrawn) at a = [880348, 101984, 9850260, 960569, 2695490, 620659, 986675, 5150290]
+  pi = random #2: 58/100 61/100 84/100 49/100 27/100 13/100 63/100 4/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.973888963  (margin 2.611e-02; 17 tied a redrawn) at a = [317, 252489, 258, 51581, 20, 733, 24638, 3610]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.998278799  (margin 1.721e-03; 17 tied a redrawn) at a = [1220100, 810928, 8172300, 770427, 9673880, 248922, 906368, 7387760]
+  pi = random near 1: 96/100 96/100 99/100 90/100 97/100 94/100 93/100 99/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.999455395  (margin 5.446e-04; 21 tied a redrawn) at a = [402417, 1428840, 377181, 2881581, 367801, 544574, 1012908, 214341]
+    max-weight (every rule): max over join facets of sum w y / w0 = 1.000000000  (margin 1.440e-14; 25 tied a redrawn) at a = [5109, 2806, 196110, 6, 922220, 10, 14, 16438]
+  Lemma R checked against brute force on 280 samples (20 per (pi, rule)); Theorem J gauge identity on 50 samples per (pi, rule)
+  RESULT A7K1: no violation; largest value 0.999802060 (maximum rules), 1.000000000 (every rule) ; 42.6s
+[rules] rc=0 : python3 -B join_check.py rules A7K1
+wall 42.77 s
+rc=0

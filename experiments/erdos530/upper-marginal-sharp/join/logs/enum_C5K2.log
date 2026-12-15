@@ -1,0 +1,28 @@
+C5K2 branching X 115 split depth 14 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/scratch-join/jobs/C5K2
+frontier nodes (jobs) 1416 frontier stats {'nodes': 4417, 'sample': 4416, 'cert2': 0, 'cert3': 1324, 'lp_feasible': 0, 'lp_farkas': 262} 2 s
+jobs to run 1416 already done 0
+job 1 done 1 / 1416 2 s
+job 72 done 71 / 1416 10 s
+job 138 done 141 / 1416 17 s
+job 212 done 211 / 1416 27 s
+job 281 done 281 / 1416 33 s
+job 350 done 351 / 1416 42 s
+job 418 done 421 / 1416 52 s
+job 491 done 491 / 1416 59 s
+job 561 done 561 / 1416 68 s
+job 631 done 631 / 1416 78 s
+job 701 done 701 / 1416 85 s
+job 772 done 771 / 1416 95 s
+job 842 done 841 / 1416 104 s
+job 912 done 911 / 1416 113 s
+job 981 done 981 / 1416 121 s
+job 1050 done 1051 / 1416 129 s
+job 1121 done 1121 / 1416 137 s
+job 1191 done 1191 / 1416 146 s
+job 1261 done 1261 / 1416 154 s
+job 1331 done 1331 / 1416 163 s
+job 1400 done 1401 / 1416 171 s
+subtree stats (summed over jobs): {'nodes': 2617630, 'sample': 2594030, 'cert2': 6539790, 'cert3': 42096, 'lp_feasible': 22184, 'lp_farkas': 3822} pruned branches with exact certificates 6585708
+generic max-a rules 34360 up to dihedral symmetry of C5K2 1718 time 535
+wall 535.80 s
+[enum_C5K2] rc=0 : python3 -B join_exact.py enum C5K2 logs/rules_exact_C5K2.json --workers 3

@@ -1,0 +1,8 @@
+join W7 = C7 v K1
+  C7: n=7, 8 nontrivial facets valid and facet-defining; 6435 systems -> 29 vertices = the 29 stable sets (complete)
+  K1: n=1, 1 nontrivial facets valid and facet-defining; 2 systems -> 2 vertices = the 2 stable sets (complete)
+  Lemma 0: the 30 stable sets of the join are those of one side (29 + 2 - 1)
+  W7 join list: n=8, 8 nontrivial facets valid and facet-defining; 12870 systems -> 30 vertices = the 30 stable sets (complete)
+[facets] rc=0 : python3 -B join_check.py facets W7
+wall 7.22 s
+rc=0

@@ -1,0 +1,27 @@
+join C5C5 = C5 v C5: n = 10, 36 join facets, 1000 generic a per pi vector, 7 pi vectors, seed 1
+  pi = hom 1/10: 10/100 10/100 10/100 10/100 10/100 10/100 10/100 10/100 10/100 10/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.593793544  (margin 4.062e-01; 35 tied a redrawn) at a = [842297, 9, 8, 97, 68035, 1522, 2125, 651, 2056, 1324]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.602238098  (margin 3.978e-01; 45 tied a redrawn) at a = [1967970, 236437, 344925, 197953, 1508148, 802589, 673745, 885322, 948156, 448721]
+  pi = hom 1/2: 50/100 50/100 50/100 50/100 50/100 50/100 50/100 50/100 50/100 50/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.796880722  (margin 2.031e-01; 38 tied a redrawn) at a = [6, 65, 20, 244517, 110392, 155837, 2640, 11, 8782, 899]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.996093750  (margin 3.906e-03; 41 tied a redrawn) at a = [734, 146454, 202910, 135, 7195, 233429, 30077, 1023, 1622, 7]
+  pi = hom 9/10: 90/100 90/100 90/100 90/100 90/100 90/100 90/100 90/100 90/100 90/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.981981849  (margin 1.802e-02; 44 tied a redrawn) at a = [4579, 779116, 33, 15, 145, 77, 782990, 2109, 4, 13]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.999999990  (margin 1.000e-08; 48 tied a redrawn) at a = [33, 12, 9, 16777, 2347, 25378, 163, 1846, 7, 94071]
+  pi = hom 99/100 (near 1): 99/100 99/100 99/100 99/100 99/100 99/100 99/100 99/100 99/100 99/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.999802000  (margin 1.980e-04; 38 tied a redrawn) at a = [307247, 48697, 774, 25411, 62, 25, 247243, 427374, 2682, 204]
+    max-weight (every rule): max over join facets of sum w y / w0 = 1.000000000  (margin 1.000e-16; 43 tied a redrawn) at a = [88, 4180, 19961, 88, 7, 41173, 308, 4, 53, 12]
+  pi = random #1: 18/100 73/100 98/100 9/100 33/100 16/100 64/100 98/100 58/100 61/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.985185708  (margin 1.481e-02; 28 tied a redrawn) at a = [222954, 33, 194, 47, 235597, 41, 812, 64, 1811, 169928]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.999999998  (margin 1.512e-09; 41 tied a redrawn) at a = [11, 486486, 466967, 4, 131799, 5871, 144097, 203868, 13, 170899]
+  pi = random #2: 84/100 49/100 27/100 13/100 63/100 4/100 50/100 56/100 78/100 98/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.986508014  (margin 1.349e-02; 34 tied a redrawn) at a = [67839, 438361, 735219, 589913, 51802, 53234, 2446404, 1017069, 216565, 133426]
+    max-weight (every rule): max over join facets of sum w y / w0 = 0.999999932  (margin 6.785e-08; 51 tied a redrawn) at a = [116618, 672, 6, 511, 15879, 711, 112, 10461, 55650, 4026]
+  pi = random near 1: 90/100 97/100 94/100 93/100 99/100 91/100 95/100 90/100 90/100 90/100
+    maximum rule (C_max)   : max over join facets of sum w y / w0 = 0.998637946  (margin 1.362e-03; 25 tied a redrawn) at a = [42, 250447, 208556, 199, 405, 1941, 402, 407, 4, 2606]
+    max-weight (every rule): max over join facets of sum w y / w0 = 1.000000000  (margin 9.923e-12; 45 tied a redrawn) at a = [416, 44, 119, 2553, 1020, 4138, 22918, 67, 180, 33]
+  Lemma R checked against brute force on 280 samples (20 per (pi, rule)); Theorem J gauge identity on 50 samples per (pi, rule)
+  RESULT C5C5: no violation; largest value 0.999802000 (maximum rules), 1.000000000 (every rule) ; 82.0s
+[rules] rc=0 : python3 -B join_check.py rules C5C5
+wall 82.29 s
+rc=0

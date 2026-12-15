@@ -1,0 +1,7 @@
+  maximum rule (cardinality first, C_max): pi = 1/2: p = (3/8, 3/8, 3/8); pi_h = 1, leaves 1/2: E a(f(X)) = 15/4
+  maximum-weight rule (every rule): pi = 1/2: p = (1/4, 1/4, 1/2); pi_h = 1, leaves 1/2: E a(f(X)) = 4
+  so the dominant-hub calculation (phi_G = 1 - pi_h, phi_h = 1) is the every-rule (maximum-weight) case only
+  tie guard: W5 with rim weights (1, 2, 4, 8, 16), hub weight 1, pi = 1/2 has the cross-side tie {rim 0} vs {hub}; join_marginals and float_value both return None
+[p3] rc=0 : python3 -B join_check.py p3
+wall 0.13 s
+rc=0

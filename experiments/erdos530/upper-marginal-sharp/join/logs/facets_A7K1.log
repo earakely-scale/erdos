@@ -1,0 +1,8 @@
+join A7K1 = A7 v K1
+  A7: n=7, 8 nontrivial facets valid and facet-defining; 6435 systems -> 15 vertices = the 15 stable sets (complete)
+  K1: n=1, 1 nontrivial facets valid and facet-defining; 2 systems -> 2 vertices = the 2 stable sets (complete)
+  Lemma 0: the 16 stable sets of the join are those of one side (15 + 2 - 1)
+  A7K1 join list: n=8, 8 nontrivial facets valid and facet-defining; 12870 systems -> 16 vertices = the 16 stable sets (complete)
+[facets] rc=0 : python3 -B join_check.py facets A7K1
+wall 9.46 s
+rc=0

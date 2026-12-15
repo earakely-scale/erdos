@@ -1,0 +1,9 @@
+join W5 = C5 v K1
+  C5: n=5, 6 nontrivial facets valid and facet-defining; 462 systems -> 11 vertices = the 11 stable sets (complete)
+  K1: n=1, 1 nontrivial facets valid and facet-defining; 2 systems -> 2 vertices = the 2 stable sets (complete)
+  Lemma 0: the 12 stable sets of the join are those of one side (11 + 2 - 1)
+  W5 join list: n=6, 6 nontrivial facets valid and facet-defining; 924 systems -> 12 vertices = the 12 stable sets (complete)
+  W5 agrees with ../antihole/graphs.py W6: same adjacency; join facets = antihole rows minus the redundant rim rank x(rim) <= 2 (implied by x(rim) + 2 x(hub) <= 2 and x(hub) >= 0)
+[facets] rc=0 : python3 -B join_check.py facets W5
+wall 0.77 s
+rc=0

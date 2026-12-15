@@ -1,0 +1,7 @@
+climb C5C5: 60 starts x 1500 steps, seed 1; best float value 0.999999999996
+  best a = [32844, 1023, 188, 977, 4756, 18935661, 962893, 201907, 536601988, 66695894]
+  best pi (rounded to 1/10^6) = [0.000123, 0.000123, 0.000123, 0.000123, 0.000156, 0.999877, 0.999877, 0.000123, 0.999865, 0.999877]
+  exact recheck at the rounded point: gauge sum = 0.999999999996, margin 1 - value = 3.724e-12 (no violation) ; 223.1s
+[climb] rc=0 : python3 -B join_check.py climb C5C5 --starts 60 --iters 1500
+wall 223.23 s
+rc=0
