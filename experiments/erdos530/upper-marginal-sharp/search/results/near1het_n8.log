@@ -1,0 +1,36 @@
+# ./run_near1_het.sh n8 equivalent: python3 -B near1_het.py --searched 8 --alpha2 8 --dirs 50 --jobs 4 --resume --cache $TMPDIR/tf --facets results/near1het_facets.json.gz --out results
+# run 1 (timeout 2280 s, rc 124 at 2282/3207 searched graphs)
+searched n = 8: 3207 graphs, 50 random directions each (d in 1..4, r in 1..2, seed t-26364b13f4)
+  searched_n8: 250/3207 graphs, 230 s
+  searched_n8: 500/3207 graphs, 349 s
+  searched_n8: 750/3207 graphs, 596 s
+  searched_n8: 1000/3207 graphs, 783 s
+  searched_n8: 1250/3207 graphs, 1131 s
+  searched_n8: 1500/3207 graphs, 1367 s
+  searched_n8: 1750/3207 graphs, 1559 s
+  searched_n8: 2000/3207 graphs, 1728 s
+  searched_n8: 2250/3207 graphs, 1992 s
+rc 124
+# run 2 (--resume)
+searched n = 8: 3207 graphs, 50 random directions each (d in 1..4, r in 1..2, seed t-26364b13f4)
+  searched_n8: resuming, 2282 records already in results/near1het_searched_n8.jsonl
+  searched_n8: 2500/3207 graphs, 367 s
+# run 3 (--resume, rc 0)
+searched n = 8: 3207 graphs, 50 random directions each (d in 1..4, r in 1..2, seed t-26364b13f4)
+  searched_n8: resuming, 2552 records already in results/near1het_searched_n8.jsonl
+  searched_n8: 2750/3207 graphs, 208 s
+  searched_n8: 3000/3207 graphs, 407 s
+  searched_n8: wall 802.6 s for 655 new graphs
+searched_n8: 3207 graphs, 160350 directions, 900450 tight (direction, I, facet) cells; cells by max leading order over rules {'1': 297941, '2': 306365, '3': 142643, '4': 86811, '5': 44147, '6': 20515, '7': 1673, '8': 355}; graphs by max leading order {'0': 2, '2': 897, '3': 38, '4': 1090, '5': 77, '6': 981, '7': 51, '8': 71}; directions by final K {'4': 131019, '5': 19249, '6': 9247, '7': 694, '8': 141}; UNDECIDED cells 0 (cap exits 0); VIOLATIONS 0; cpu 4648.0 s (max 38.97 s per graph)
+triangle-free graphs on 2 vertices: 2 (0.0 s)
+triangle-free graphs on 3 vertices: 3 (0.0 s)
+triangle-free graphs on 4 vertices: 7 (0.0 s)
+triangle-free graphs on 5 vertices: 14 (0.0 s)
+triangle-free graphs on 6 vertices: 38 (0.2 s)
+triangle-free graphs on 7 vertices: 107 (1.0 s)
+triangle-free graphs on 8 vertices: 410 (5.5 s)
+alpha2 n = 8: 107 imperfect alpha = 2 graphs, 50 random directions each
+  alpha2_n8: wall 756.3 s for 107 new graphs
+alpha2_n8: 107 graphs, 5350 directions, 66000 tight (direction, I, facet) cells; cells by max leading order over rules {'1': 3191, '2': 15538, '3': 26138, '4': 15974, '5': 4535, '6': 624}; graphs by max leading order {'4': 30, '5': 9, '6': 68}; directions by final K {'4': 3716, '5': 1382, '6': 252}; UNDECIDED cells 0 (cap exits 0); VIOLATIONS 0; cpu 876.3 s (max 37.92 s per graph)
+done, wall 1583.4 s
+rc=0

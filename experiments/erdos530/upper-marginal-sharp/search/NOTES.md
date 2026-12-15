@@ -41,6 +41,8 @@ ratio(f, q) = max{Σ_v w_v p_v²/c : w ≥ 0, w(I) ≤ 1 for every maximal indep
   sample of them, or random labelled G(N, 1/2)), and CPU time (process_time, so load on the machine does not inflate it) of a
   random sample of the searched graphs under a per-graph CPU cap; summary line with the estimate (lower bound if capped).
 - `near1.py`: the exact near-q = 1 test ("Near q = 1" below); `results/near1_*.log` and `results/near1_*.jsonl` are its runs.
+- `near1_het.py`, `run_near1_het.sh [small|n8|all] [OUT] [JOBS]`: the heterogeneous near-π = 1 test ("Heterogeneous near
+  π = 1" below); `results/near1het_*` are its runs (`near1het_facets.json.gz` caches the STAB facets of the n = 8 graphs).
 - `exact_recheck.py OUT RESULTS...`: reruns records written before the exact near-1 values existed and adds them.
 - `selftest.py results_nN.jsonl [samples]`: samples random generic a, builds the rule "maximum cardinality, then largest a-weight"
   straight from the definition, and checks that no sample beats the recorded worst value.
@@ -305,6 +307,76 @@ regime of clique blow-ups, ../NOTES.md §3).
 Rerun: `python3 -B near1.py --c5 --witness-910`; `python3 -B near1.py --searched 6 7 8 --mode all --jobs 4 --out $TMPDIR/n1`;
 `python3 -B near1.py --alpha2 8 9 10 --mode all --jobs 4 --cache $TMPDIR/tf --out $TMPDIR/n1` (n = 10 ≈ 4.3 CPU-h).
 
+## Heterogeneous near π = 1 (t-26364b13f4)
+
+`near1_het.py` (standard library; imports `near1.py`) extends the test above from homogeneous q to the curves
+π_v = 1 − d_v ε^{r_v}, with integers d_v ≥ 1 and r_v ≥ 1 (the *direction* (d, r)). d = r = 1 is the homogeneous case.
+These directions matter because a clique blow-up with unequal sizes s_v has 1 − π_v = (1 − q)^{s_v} (../NOTES.md §3).
+
+**Setting.** Fix a deterministic maximum rule f, put I = f(V), and take a normalized nonclique STAB facet w·x ≤ 1 with
+w(I) = 1 (a tight cell). Let D(ε) = 1 − Σ_v w_v p_v²/c_v, where 1/c_v = (1 + d_vε^{r_v})/(1 − d_vε^{r_v}) = 1 + 2d_vε^{r_v} + O(ε^{2r_v}).
+The deleted set S has probability P(S) = ε^{r(S)} d^S Π_{u∉S}(1 − d_uε^{r_u}), with r(S) = Σ_{s∈S} r_s and d^S = Π_{s∈S} d_s.
+So p_v = Σ_S P(S)[v ∈ f(V−S)]. "Layer j" means the sets S with r(S) = j.
+
+**Weighted layer identity [proved].** D_j = Base_j − 2 Σ_{r(S)=j} d^S w(I ∩ f(V−S)), where Base_j depends only on
+d, r, w and on f restricted to the layers < j.
+*Proof.* A layer-j set S enters p_v as ε^j d^S [v ∈ f(V−S)]·(1 + O(ε)). In p_v²/c_v it reaches the ε^j coefficient
+only through the cross term with the S = ∅ term [v ∈ I]·(1 + O(ε)), which gives 2 d^S [v ∈ I ∩ f(V−S)]. Every other
+product containing it has order > j: its square, its products with the other sets S' ≠ ∅ (order ≥ j + 1), and the
+O(ε) corrections of P(S) and of 1/c_v. Summing w_v over v gives the displayed term. All other ε^j terms come from
+layers < j. ∎ At d = r = 1 this is near1.py's D_j = Base_j − 2 Σ_{|S|=j} w(I ∩ f(V−S)).
+The script asserts the identity at every layer on every witness rule.
+
+**What changes from the homogeneous case.**
+- The layer-j term weights each S by d^S, and r(S) ≠ |S|. So near1's counts by |S| no longer suffice: the script
+  carries a per-set contribution c_S(ε) for every S.
+- A layer-j contribution enters only at orders ≥ j. So D_m is jointly affine in the layers with 2j > m (two of them
+  multiply only at order ≥ j + j' > m), with slopes read from the fixed layers. The search fixes layer j at order
+  m = 2j by enumerating its distinct contribution vectors on supp w, or minimizes it exactly by a DP at m = K. At each
+  order it minimizes D_m separably over the pending sets: > 0 settles the branch, < 0 is a violation (rechecked by the
+  direct series at an explicit rational ε), = 0 restricts each pending set to its argmins. K starts at 4 and is raised
+  up to 8 while any cell is undecided.
+- Orders inflate: r ≡ 2 is ε → ε², so leading orders double. Cells now settle at orders up to 8.
+- The search covers every deterministic maximum rule, so it decides every maximum rule, randomized too. At fixed π the
+  p of a randomized rule is a convex combination of deterministic ones, D is concave in p, and there are finitely many
+  deterministic rules (as for near1's mode `all`).
+
+**Checks [exact computation]** (`results/near1het_small.log`, `./run_near1_het.sh small`, ~15 s):
+- C₅ regression, a = (100, 11, 102, 30, 40), d = r = 1: D coefficients ε⁰…ε⁴ are 0, 0, 2, −5, −2 by the layer series,
+  the direct series and near1's `series_D`. In 39917's normalization (w = 1, right side 2) the ε² coefficient is 4.
+- Selftest: the layer series equals the direct polynomial series through ε⁶ on 186 (graph, direction, rule, facet)
+  samples.
+- Reproduction at d = r = 1: near1's per-graph records (facets, clique_facets, I, settled, maxorder) are reproduced
+  line for line on the searched graphs, 5/5 for n = 6 and 113/113 for n = 7.
+- Every d ∈ {1,2}^V with r ≡ 1, and every r ∈ {1,2}^V with d ≡ 1, up to automorphisms (the all-ones direction is in
+  both lists):
+
+| graph | automorphisms | directions | cells (by max leading order) | undecided | violations |
+|---|---:|---:|---|---:|---:|
+| C₅ | 10 | 16 | 80 {2: 58, 3: 16, 4: 6} | 0 | 0 |
+| C₇ | 14 | 36 | 252 {1: 189, 2: 63} | 0 | 0 |
+| W₅ (`W6`) | 10 | 32 | 160 {2: 116, 3: 32, 4: 12} | 0 | 0 |
+| C̄₇ (`A7`) | 14 | 36 | 252 {2: 182, 3: 56, 4: 14} | 0 | 0 |
+
+**Runs [exact computation]** (`results/near1het_n8.log`; records `results/near1het_{searched,alpha2}_n8.jsonl`, one
+line per graph). 50 random directions per graph, d ∈ {1..4}^V and r ∈ {1,2}^V, seeded by the task id.
+
+| graphs | count | directions | tight cells (by max leading order) | directions by final K | undecided | violations | CPU |
+|---|---:|---:|---|---|---:|---:|---:|
+| searched, n = 8 | 3 207 | 160 350 | 900 450 {1: 297 941, 2: 306 365, 3: 142 643, 4: 86 811, 5: 44 147, 6: 20 515, 7: 1 673, 8: 355} | {4: 131 019, 5: 19 249, 6: 9 247, 7: 694, 8: 141} | 0 | 0 | 4 648 s |
+| imperfect α = 2, n = 8 | 107 | 5 350 | 66 000 {1: 3 191, 2: 15 538, 3: 26 138, 4: 15 974, 5: 4 535, 6: 624} | {4: 3 716, 5: 1 382, 6: 252} | 0 | 0 | 876 s |
+
+The searched run was resumed twice (the first run hit a turn timeout at 2 282 graphs; the jsonl is append-only under
+`--resume`, and each graph appears once). The final summary lines are computed from all records. No cell needed more
+than K = 8, and no cell hit the cap.
+
+**Conclusion [exact computation, sampled directions].** For every direction run above, on C₅, C₇, W₅, C̄₇, the 3 207
+searched n = 8 graphs and the 107 imperfect α = 2 graphs with n = 8, every maximum rule (randomized too) satisfies every
+nonclique STAB facet for all ε in some interval (0, ε₀(G, d, r)); clique facets hold at every π ([cited: ../NOTES.md §5]).
+Directions outside the samples (other d, r ≥ 3, irrational rates), α = 2 graphs with n ≥ 9, and a uniform ε₀ remain open.
+
+Rerun: `./run_near1_het.sh small`; `./run_near1_het.sh n8 $TMPDIR/n1h 4` (~5 500 CPU-s, resumable).
+
 ## Open directions
 
 1. **The rank facet of α = 2 graphs.** The slowest graphs (turns 3, 4 and 7) were α = 2 graphs whose only maximal facet
@@ -312,7 +384,10 @@ Rerun: `python3 -B near1.py --c5 --witness-910`; `python3 -B near1.py --searched
    the n = 9, 10 cost sharply; by the founder's note 40099 in the same thread α ≤ 2 alone cannot suffice.
 2. **Near q = 1.** The worst values at 9/10 approach 1 as n grows (0.99846, 0.999985, 0.99999985 for n = 6, 7, 8). At n = 7, 8
    they are clique facets; on nonclique facets the exact ε-expansion test finds no violation near q = 1 on every searched n ≤ 8 graph
-   and every imperfect α = 2 graph with n ≤ 10 ("Near q = 1" above). Open: heterogeneous π near 1, and a uniform ε₀.
+   and every imperfect α = 2 graph with n ≤ 10 ("Near q = 1" above). Heterogeneous π_v = 1 − d_vε^{r_v} near 1: no
+   violation on 50 sampled directions per graph on the searched n = 8 and α = 2, n = 8 graphs, and on every
+   d ∈ {1,2}^V or r ∈ {1,2}^V on C₅, C₇, W₅, C̄₇ ("Heterogeneous near π = 1" above). Open: all directions, α = 2 with
+   n ≥ 9 for heterogeneous π, and a uniform ε₀.
 3. **A certificate instead of a search.** The infeasibility pruning already rests on Farkas rows or HiGHS infeasibility; the
    bound pruning is float64 with tolerance 1e-9. Writing each pruned node's bound and each LP's dual ray in rationals would
    turn the n ≤ 8 result into a checkable certificate (larger output, slower).

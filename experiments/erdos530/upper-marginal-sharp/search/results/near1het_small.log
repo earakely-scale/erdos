@@ -1,0 +1,249 @@
+# ./run_near1_het.sh small  (2026-12-15, branch oas/t-26364b13f4)
+C5 a=[100, 11, 102, 30, 40], d = r = 1: D coefficients eps^0..4 ['0', '0', '2', '-5', '-2'] (layer series = direct series = near1.series_D); 39917 normalization eps^2 coefficient 4
+selftest: layer series = direct series through eps^6 on 186 (graph, direction, rule, facet) samples
+  n=6 adj [24, 52, 42, 37, 35, 30]: {"facets": 1, "clique_facets": 5, "I": 6, "settled": {"2": 5, "1": 1}, "maxorder": 2} = near1
+  n=6 adj [34, 17, 56, 52, 14, 13]: {"facets": 1, "clique_facets": 5, "I": 7, "settled": {"2": 7}, "maxorder": 2} = near1
+  n=6 adj [48, 40, 56, 22, 13, 7]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=6 adj [48, 48, 40, 20, 11, 7]: {"facets": 2, "clique_facets": 7, "I": 2, "settled": {"3": 4}, "maxorder": 3} = near1
+  n=6 adj [56, 52, 42, 37, 35, 31]: {"facets": 1, "clique_facets": 5, "I": 5, "settled": {"2": 5}, "maxorder": 2} = near1
+reproduce n = 6: 5/5 records equal to near1's (facets, clique_facets, I, settled, maxorder)
+  n=7 adj [6, 97, 25, 116, 108, 90, 58]: {"facets": 1, "clique_facets": 5, "I": 9, "settled": {"3": 1, "2": 8}, "maxorder": 3} = near1
+  n=7 adj [12, 112, 97, 81, 106, 86, 62]: {"facets": 1, "clique_facets": 5, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [24, 100, 82, 97, 37, 90, 46]: {"facets": 1, "clique_facets": 7, "I": 2, "settled": {"1": 2}, "maxorder": 1} = near1
+  n=7 adj [24, 112, 104, 69, 35, 86, 46]: {"facets": 2, "clique_facets": 6, "I": 1, "settled": {"3": 2}, "maxorder": 3} = near1
+  n=7 adj [24, 112, 112, 97, 7, 78, 46]: {"facets": 2, "clique_facets": 7, "I": 2, "settled": {"3": 4}, "maxorder": 3} = near1
+  n=7 adj [24, 116, 106, 101, 99, 94, 62]: {"facets": 1, "clique_facets": 5, "I": 7, "settled": {"2": 5, "1": 2}, "maxorder": 2} = near1
+  n=7 adj [32, 112, 104, 84, 74, 7, 30]: {"facets": 1, "clique_facets": 6, "I": 3, "settled": {"3": 1, "1": 2}, "maxorder": 3} = near1
+  n=7 adj [32, 112, 104, 84, 74, 71, 62]: {"facets": 1, "clique_facets": 6, "I": 3, "settled": {"3": 1, "1": 2}, "maxorder": 3} = near1
+  n=7 adj [34, 17, 104, 84, 74, 69, 60]: {"facets": 1, "clique_facets": 6, "I": 2, "settled": {"1": 2}, "maxorder": 1} = near1
+  n=7 adj [34, 81, 120, 116, 78, 77, 62]: {"facets": 1, "clique_facets": 5, "I": 8, "settled": {"2": 7, "1": 1}, "maxorder": 2} = near1
+  n=7 adj [40, 112, 88, 69, 102, 83, 62]: {"facets": 1, "clique_facets": 5, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [40, 112, 112, 81, 78, 71, 62]: {"facets": 2, "clique_facets": 7, "I": 2, "settled": {"3": 4}, "maxorder": 3} = near1
+  n=7 adj [48, 104, 88, 70, 101, 83, 62]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [48, 104, 120, 86, 77, 71, 62]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [48, 112, 104, 84, 75, 71, 62]: {"facets": 2, "clique_facets": 7, "I": 2, "settled": {"3": 4}, "maxorder": 3} = near1
+  n=7 adj [56, 100, 82, 113, 77, 75, 62]: {"facets": 2, "clique_facets": 7, "I": 8, "settled": {"3": 2, "2": 10, "1": 2}, "maxorder": 3} = near1
+  n=7 adj [64, 24, 112, 98, 38, 92, 45]: {"facets": 1, "clique_facets": 6, "I": 4, "settled": {"2": 2, "1": 2}, "maxorder": 2} = near1
+  n=7 adj [64, 36, 18, 112, 76, 74, 57]: {"facets": 1, "clique_facets": 6, "I": 5, "settled": {"2": 5}, "maxorder": 2} = near1
+  n=7 adj [64, 48, 40, 20, 74, 70, 49]: {"facets": 2, "clique_facets": 8, "I": 7, "settled": {"2": 4, "1": 8}, "maxorder": 2} = near1
+  n=7 adj [64, 48, 40, 84, 74, 70, 57]: {"facets": 1, "clique_facets": 7, "I": 6, "settled": {"2": 2, "1": 4}, "maxorder": 2} = near1
+  n=7 adj [64, 48, 104, 52, 74, 14, 21]: {"facets": 1, "clique_facets": 7, "I": 4, "settled": {"1": 4}, "maxorder": 1} = near1
+  n=7 adj [64, 48, 104, 84, 74, 70, 61]: {"facets": 1, "clique_facets": 6, "I": 5, "settled": {"2": 5}, "maxorder": 2} = near1
+  n=7 adj [64, 68, 34, 112, 104, 28, 27]: {"facets": 1, "clique_facets": 6, "I": 5, "settled": {"3": 2, "2": 2, "1": 1}, "maxorder": 3} = near1
+  n=7 adj [64, 80, 104, 52, 42, 92, 39]: {"facets": 1, "clique_facets": 6, "I": 4, "settled": {"3": 1, "1": 3}, "maxorder": 3} = near1
+  n=7 adj [64, 96, 48, 48, 76, 14, 19]: {"facets": 2, "clique_facets": 8, "I": 1, "settled": {"2": 2}, "maxorder": 2} = near1
+  n=7 adj [64, 96, 48, 112, 76, 14, 27]: {"facets": 1, "clique_facets": 7, "I": 1, "settled": {"2": 1}, "maxorder": 2} = near1
+  n=7 adj [64, 96, 80, 112, 44, 26, 15]: {"facets": 1, "clique_facets": 7, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [64, 96, 88, 52, 44, 26, 7]: {"facets": 1, "clique_facets": 6, "I": 4, "settled": {"3": 1, "1": 3}, "maxorder": 3} = near1
+  n=7 adj [64, 96, 96, 80, 40, 22, 15]: {"facets": 2, "clique_facets": 8, "I": 2, "settled": {"3": 2, "2": 2}, "maxorder": 3} = near1
+  n=7 adj [64, 112, 104, 84, 74, 70, 63]: {"facets": 1, "clique_facets": 6, "I": 5, "settled": {"2": 5}, "maxorder": 2} = near1
+  n=7 adj [66, 9, 112, 50, 108, 92, 53]: {"facets": 1, "clique_facets": 5, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [66, 33, 112, 112, 76, 14, 29]: {"facets": 2, "clique_facets": 7, "I": 3, "settled": {"1": 6}, "maxorder": 1} = near1
+  n=7 adj [66, 33, 112, 112, 108, 30, 29]: {"facets": 2, "clique_facets": 7, "I": 2, "settled": {"3": 4}, "maxorder": 3} = near1
+  n=7 adj [66, 33, 120, 116, 108, 30, 29]: {"facets": 1, "clique_facets": 5, "I": 9, "settled": {"2": 9}, "maxorder": 2} = near1
+  n=7 adj [68, 52, 11, 116, 106, 90, 57]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [68, 112, 41, 116, 106, 30, 27]: {"facets": 2, "clique_facets": 7, "I": 1, "settled": {"2": 1, "3": 1}, "maxorder": 3} = near1
+  n=7 adj [72, 40, 112, 19, 108, 86, 53]: {"facets": 1, "clique_facets": 6, "I": 2, "settled": {"3": 2}, "maxorder": 3} = near1
+  n=7 adj [80, 40, 104, 70, 97, 22, 29]: {"facets": 1, "clique_facets": 6, "I": 2, "settled": {"1": 2}, "maxorder": 1} = near1
+  n=7 adj [80, 104, 56, 38, 69, 78, 51]: {"facets": 1, "clique_facets": 5, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [80, 104, 56, 70, 37, 86, 43]: {"facets": 1, "clique_facets": 6, "I": 2, "settled": {"1": 2}, "maxorder": 1} = near1
+  n=7 adj [80, 104, 104, 22, 41, 86, 39]: {"facets": 2, "clique_facets": 8, "I": 3, "settled": {"1": 6}, "maxorder": 1} = near1
+  n=7 adj [80, 112, 104, 52, 11, 78, 39]: {"facets": 2, "clique_facets": 7, "I": 2, "settled": {"3": 4}, "maxorder": 3} = near1
+  n=7 adj [80, 112, 104, 100, 35, 30, 15]: {"facets": 1, "clique_facets": 6, "I": 2, "settled": {"3": 2}, "maxorder": 3} = near1
+  n=7 adj [82, 41, 120, 102, 101, 94, 61]: {"facets": 1, "clique_facets": 5, "I": 7, "settled": {"2": 5, "1": 2}, "maxorder": 2} = near1
+  n=7 adj [88, 52, 106, 101, 99, 94, 61]: {"facets": 1, "clique_facets": 6, "I": 7, "settled": {"3": 1, "2": 4, "1": 2}, "maxorder": 3} = near1
+  n=7 adj [88, 116, 106, 101, 99, 94, 63]: {"facets": 1, "clique_facets": 5, "I": 6, "settled": {"2": 5, "1": 1}, "maxorder": 2} = near1
+  n=7 adj [96, 12, 82, 50, 108, 89, 53]: {"facets": 1, "clique_facets": 6, "I": 2, "settled": {"1": 2}, "maxorder": 1} = near1
+  n=7 adj [96, 20, 10, 100, 98, 25, 25]: {"facets": 2, "clique_facets": 9, "I": 5, "settled": {"1": 10}, "maxorder": 1} = near1
+  n=7 adj [96, 20, 10, 100, 98, 89, 57]: {"facets": 1, "clique_facets": 6, "I": 3, "settled": {"1": 2, "3": 1}, "maxorder": 3} = near1
+  n=7 adj [96, 24, 112, 98, 70, 13, 29]: {"facets": 1, "clique_facets": 8, "I": 4, "settled": {"1": 4}, "maxorder": 1} = near1
+  n=7 adj [96, 24, 112, 98, 70, 77, 61]: {"facets": 1, "clique_facets": 6, "I": 3, "settled": {"1": 2, "3": 1}, "maxorder": 3} = near1
+  n=7 adj [96, 48, 88, 84, 14, 67, 45]: {"facets": 1, "clique_facets": 5, "I": 2, "settled": {"3": 2}, "maxorder": 3} = near1
+  n=7 adj [96, 48, 104, 84, 74, 7, 29]: {"facets": 2, "clique_facets": 7, "I": 3, "settled": {"3": 3, "1": 3}, "maxorder": 3} = near1
+  n=7 adj [96, 48, 104, 84, 74, 71, 61]: {"facets": 1, "clique_facets": 6, "I": 3, "settled": {"3": 1, "1": 2}, "maxorder": 3} = near1
+  n=7 adj [96, 68, 18, 112, 44, 25, 11]: {"facets": 1, "clique_facets": 7, "I": 4, "settled": {"1": 4}, "maxorder": 1} = near1
+  n=7 adj [96, 68, 18, 112, 44, 89, 43]: {"facets": 1, "clique_facets": 6, "I": 3, "settled": {"3": 1, "1": 2}, "maxorder": 3} = near1
+  n=7 adj [96, 68, 34, 112, 104, 29, 27]: {"facets": 2, "clique_facets": 7, "I": 4, "settled": {"3": 8}, "maxorder": 3} = near1
+  n=7 adj [96, 72, 56, 22, 108, 85, 51]: {"facets": 1, "clique_facets": 6, "I": 2, "settled": {"3": 1, "2": 1}, "maxorder": 3} = near1
+  n=7 adj [96, 72, 112, 50, 108, 29, 23]: {"facets": 2, "clique_facets": 7, "I": 3, "settled": {"3": 3, "1": 3}, "maxorder": 3} = near1
+  n=7 adj [96, 80, 24, 100, 38, 89, 43]: {"facets": 1, "clique_facets": 7, "I": 4, "settled": {"1": 4}, "maxorder": 1} = near1
+  n=7 adj [96, 80, 40, 84, 42, 21, 11]: {"facets": 3, "clique_facets": 9, "I": 5, "settled": {"2": 4, "1": 10}, "maxorder": 2} = near1
+  n=7 adj [96, 80, 48, 112, 14, 77, 43]: {"facets": 1, "clique_facets": 7, "I": 1, "settled": {"2": 1}, "maxorder": 2} = near1
+  n=7 adj [96, 80, 72, 36, 34, 25, 7]: {"facets": 2, "clique_facets": 8, "I": 6, "settled": {"2": 8, "1": 4}, "maxorder": 2} = near1
+  n=7 adj [96, 80, 72, 36, 98, 25, 23]: {"facets": 2, "clique_facets": 7, "I": 5, "settled": {"3": 2, "1": 6}, "maxorder": 3} = near1
+  n=7 adj [96, 80, 72, 52, 42, 25, 7]: {"facets": 4, "clique_facets": 7, "I": 4, "settled": {"3": 7, "1": 9}, "maxorder": 3} = near1
+  n=7 adj [96, 80, 72, 52, 42, 89, 39]: {"facets": 1, "clique_facets": 6, "I": 4, "settled": {"3": 2, "1": 2}, "maxorder": 3} = near1
+  n=7 adj [96, 80, 104, 52, 74, 13, 23]: {"facets": 1, "clique_facets": 6, "I": 2, "settled": {"1": 2}, "maxorder": 1} = near1
+  n=7 adj [96, 80, 104, 84, 42, 21, 15]: {"facets": 3, "clique_facets": 8, "I": 4, "settled": {"1": 8, "3": 2}, "maxorder": 3} = near1
+  n=7 adj [96, 80, 112, 112, 46, 29, 15]: {"facets": 1, "clique_facets": 8, "I": 1, "settled": {"2": 1}, "maxorder": 2} = near1
+  n=7 adj [96, 80, 120, 116, 46, 29, 15]: {"facets": 1, "clique_facets": 6, "I": 2, "settled": {"3": 2}, "maxorder": 3} = near1
+  n=7 adj [96, 84, 42, 116, 106, 29, 27]: {"facets": 1, "clique_facets": 7, "I": 2, "settled": {"1": 2}, "maxorder": 1} = near1
+  n=7 adj [96, 88, 56, 22, 14, 69, 35]: {"facets": 1, "clique_facets": 5, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [96, 88, 56, 70, 38, 21, 11]: {"facets": 2, "clique_facets": 6, "I": 2, "settled": {"1": 4}, "maxorder": 1} = near1
+  n=7 adj [96, 88, 88, 38, 38, 25, 7]: {"facets": 4, "clique_facets": 10, "I": 4, "settled": {"1": 16}, "maxorder": 1} = near1
+  n=7 adj [96, 96, 24, 84, 44, 19, 11]: {"facets": 2, "clique_facets": 7, "I": 3, "settled": {"1": 6}, "maxorder": 1} = near1
+  n=7 adj [96, 96, 80, 48, 76, 11, 23]: {"facets": 2, "clique_facets": 7, "I": 1, "settled": {"2": 2}, "maxorder": 2} = near1
+  n=7 adj [96, 96, 80, 80, 44, 19, 15]: {"facets": 4, "clique_facets": 9, "I": 1, "settled": {"3": 4}, "maxorder": 3} = near1
+  n=7 adj [96, 96, 80, 112, 44, 27, 15]: {"facets": 2, "clique_facets": 8, "I": 1, "settled": {"2": 2}, "maxorder": 2} = near1
+  n=7 adj [96, 96, 88, 52, 108, 27, 23]: {"facets": 2, "clique_facets": 7, "I": 3, "settled": {"3": 4, "2": 2}, "maxorder": 3} = near1
+  n=7 adj [96, 96, 88, 84, 44, 19, 15]: {"facets": 2, "clique_facets": 7, "I": 3, "settled": {"3": 6}, "maxorder": 3} = near1
+  n=7 adj [96, 96, 96, 80, 40, 23, 15]: {"facets": 3, "clique_facets": 9, "I": 2, "settled": {"2": 6}, "maxorder": 2} = near1
+  n=7 adj [96, 112, 88, 52, 14, 11, 7]: {"facets": 2, "clique_facets": 8, "I": 3, "settled": {"1": 6}, "maxorder": 1} = near1
+  n=7 adj [96, 112, 88, 116, 46, 27, 15]: {"facets": 1, "clique_facets": 7, "I": 2, "settled": {"3": 1, "2": 1}, "maxorder": 3} = near1
+  n=7 adj [96, 112, 104, 84, 42, 23, 15]: {"facets": 1, "clique_facets": 7, "I": 2, "settled": {"1": 2}, "maxorder": 1} = near1
+  n=7 adj [96, 112, 104, 84, 74, 7, 31]: {"facets": 1, "clique_facets": 7, "I": 3, "settled": {"3": 1, "1": 2}, "maxorder": 3} = near1
+  n=7 adj [96, 112, 104, 84, 74, 71, 63]: {"facets": 1, "clique_facets": 6, "I": 3, "settled": {"3": 1, "1": 2}, "maxorder": 3} = near1
+  n=7 adj [96, 120, 120, 86, 46, 23, 15]: {"facets": 2, "clique_facets": 8, "I": 1, "settled": {"2": 2}, "maxorder": 2} = near1
+  n=7 adj [98, 25, 120, 86, 46, 85, 45]: {"facets": 1, "clique_facets": 7, "I": 8, "settled": {"2": 8}, "maxorder": 2} = near1
+  n=7 adj [98, 81, 120, 116, 78, 77, 63]: {"facets": 1, "clique_facets": 5, "I": 7, "settled": {"2": 7}, "maxorder": 2} = near1
+  n=7 adj [98, 97, 88, 52, 108, 27, 23]: {"facets": 1, "clique_facets": 5, "I": 9, "settled": {"3": 4, "2": 5}, "maxorder": 3} = near1
+  n=7 adj [100, 28, 67, 114, 106, 89, 61]: {"facets": 1, "clique_facets": 5, "I": 8, "settled": {"3": 1, "2": 6, "1": 1}, "maxorder": 3} = near1
+  n=7 adj [100, 84, 11, 116, 106, 89, 59]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [104, 84, 26, 37, 102, 89, 51]: {"facets": 1, "clique_facets": 6, "I": 9, "settled": {"3": 3, "2": 6}, "maxorder": 3} = near1
+  n=7 adj [104, 84, 42, 21, 106, 85, 51]: {"facets": 1, "clique_facets": 8, "I": 2, "settled": {"1": 2}, "maxorder": 1} = near1
+  n=7 adj [104, 84, 82, 97, 38, 25, 15]: {"facets": 1, "clique_facets": 5, "I": 10, "settled": {"3": 8, "2": 2}, "maxorder": 3} = near1
+  n=7 adj [104, 84, 114, 113, 46, 29, 15]: {"facets": 1, "clique_facets": 6, "I": 8, "settled": {"3": 1, "2": 7}, "maxorder": 3} = near1
+  n=7 adj [104, 88, 56, 7, 102, 85, 51]: {"facets": 4, "clique_facets": 7, "I": 1, "settled": {"3": 3, "2": 1}, "maxorder": 3} = near1
+  n=7 adj [104, 100, 26, 21, 108, 83, 51]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [104, 100, 82, 81, 44, 19, 15]: {"facets": 2, "clique_facets": 7, "I": 2, "settled": {"1": 4}, "maxorder": 1} = near1
+  n=7 adj [112, 100, 26, 116, 77, 75, 59]: {"facets": 1, "clique_facets": 7, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [112, 104, 56, 86, 77, 71, 59]: {"facets": 1, "clique_facets": 7, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [112, 104, 88, 38, 101, 27, 23]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [112, 104, 88, 70, 37, 19, 15]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [112, 104, 88, 70, 37, 83, 47]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [112, 104, 88, 70, 101, 83, 63]: {"facets": 1, "clique_facets": 5, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [112, 104, 120, 86, 77, 71, 63]: {"facets": 1, "clique_facets": 6, "I": 1, "settled": {"3": 1}, "maxorder": 3} = near1
+  n=7 adj [112, 108, 90, 54, 77, 75, 55]: {"facets": 2, "clique_facets": 8, "I": 7, "settled": {"2": 11, "1": 2}, "maxorder": 2} = near1
+  n=7 adj [112, 112, 104, 84, 11, 7, 15]: {"facets": 2, "clique_facets": 9, "I": 3, "settled": {"1": 6}, "maxorder": 1} = near1
+  n=7 adj [112, 112, 104, 84, 11, 71, 47]: {"facets": 2, "clique_facets": 7, "I": 2, "settled": {"3": 4}, "maxorder": 3} = near1
+  n=7 adj [112, 112, 104, 84, 75, 71, 63]: {"facets": 2, "clique_facets": 7, "I": 2, "settled": {"3": 4}, "maxorder": 3} = near1
+  n=7 adj [120, 116, 106, 85, 43, 23, 15]: {"facets": 1, "clique_facets": 7, "I": 7, "settled": {"2": 7}, "maxorder": 2} = near1
+  n=7 adj [120, 116, 106, 101, 99, 31, 31]: {"facets": 2, "clique_facets": 10, "I": 6, "settled": {"2": 10, "1": 2}, "maxorder": 2} = near1
+  n=7 adj [120, 116, 106, 101, 99, 95, 63]: {"facets": 1, "clique_facets": 5, "I": 5, "settled": {"2": 5}, "maxorder": 2} = near1
+reproduce n = 7: 113/113 records equal to near1's (facets, clique_facets, I, settled, maxorder)
+C5 d=11111 r=11111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=11112 r=11111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=11122 r=11111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=11212 r=11111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=11222 r=11111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=12122 r=11111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=12222 r=11111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=22222 r=11111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=11111 r=11111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=11111 r=11112: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+C5 d=11111 r=11122: K 4 cells {"3": 1, "2": 4} maxorder 3 undecided 0 violations 0
+C5 d=11111 r=11212: K 4 cells {"3": 3, "2": 2} maxorder 3 undecided 0 violations 0
+C5 d=11111 r=11222: K 4 cells {"3": 3, "2": 2} maxorder 3 undecided 0 violations 0
+C5 d=11111 r=12122: K 4 cells {"3": 5} maxorder 3 undecided 0 violations 0
+C5 d=11111 r=12222: K 4 cells {"3": 4, "4": 1} maxorder 4 undecided 0 violations 0
+C5 d=11111 r=22222: K 4 cells {"4": 5} maxorder 4 undecided 0 violations 0
+C5: 10 automorphisms, 16 directions (orbits), cells by max leading order {"2": 58, "3": 16, "4": 6}, UNDECIDED 0, VIOLATIONS 0
+C7 d=1111111 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1111112 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1111122 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1111212 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1111222 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1112112 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1112122 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1112222 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1121122 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1121212 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1121222 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1122122 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1122222 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1212122 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1212222 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1221222 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1222222 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=2222222 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1111111 r=1111111: K 4 cells {"1": 7} maxorder 1 undecided 0 violations 0
+C7 d=1111111 r=1111112: K 4 cells {"1": 6, "2": 1} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1111122: K 4 cells {"1": 5, "2": 2} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1111212: K 4 cells {"1": 5, "2": 2} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1111222: K 4 cells {"1": 4, "2": 3} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1112112: K 4 cells {"1": 5, "2": 2} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1112122: K 4 cells {"1": 4, "2": 3} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1112222: K 4 cells {"1": 3, "2": 4} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1121122: K 4 cells {"2": 3, "1": 4} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1121212: K 4 cells {"2": 3, "1": 4} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1121222: K 4 cells {"2": 4, "1": 3} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1122122: K 4 cells {"2": 4, "1": 3} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1122222: K 4 cells {"2": 5, "1": 2} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1212122: K 4 cells {"1": 3, "2": 4} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1212222: K 4 cells {"1": 2, "2": 5} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1221222: K 4 cells {"2": 5, "1": 2} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=1222222: K 4 cells {"2": 6, "1": 1} maxorder 2 undecided 0 violations 0
+C7 d=1111111 r=2222222: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+C7: 14 automorphisms, 36 directions (orbits), cells by max leading order {"1": 189, "2": 63}, UNDECIDED 0, VIOLATIONS 0
+W6 d=111111 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111112 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111121 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111122 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111221 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111222 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=112121 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=112122 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=112221 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=112222 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=121221 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=121222 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=122221 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=122222 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=222221 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=222222 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111111 r=111111: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111111 r=111112: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111111 r=111121: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111111 r=111122: K 4 cells {"2": 5} maxorder 2 undecided 0 violations 0
+W6 d=111111 r=111221: K 4 cells {"3": 1, "2": 4} maxorder 3 undecided 0 violations 0
+W6 d=111111 r=111222: K 4 cells {"3": 1, "2": 4} maxorder 3 undecided 0 violations 0
+W6 d=111111 r=112121: K 4 cells {"3": 3, "2": 2} maxorder 3 undecided 0 violations 0
+W6 d=111111 r=112122: K 4 cells {"3": 3, "2": 2} maxorder 3 undecided 0 violations 0
+W6 d=111111 r=112221: K 4 cells {"3": 3, "2": 2} maxorder 3 undecided 0 violations 0
+W6 d=111111 r=112222: K 4 cells {"3": 3, "2": 2} maxorder 3 undecided 0 violations 0
+W6 d=111111 r=121221: K 4 cells {"3": 5} maxorder 3 undecided 0 violations 0
+W6 d=111111 r=121222: K 4 cells {"3": 5} maxorder 3 undecided 0 violations 0
+W6 d=111111 r=122221: K 4 cells {"3": 4, "4": 1} maxorder 4 undecided 0 violations 0
+W6 d=111111 r=122222: K 4 cells {"3": 4, "4": 1} maxorder 4 undecided 0 violations 0
+W6 d=111111 r=222221: K 4 cells {"4": 5} maxorder 4 undecided 0 violations 0
+W6 d=111111 r=222222: K 4 cells {"4": 5} maxorder 4 undecided 0 violations 0
+W6: 10 automorphisms, 32 directions (orbits), cells by max leading order {"2": 116, "3": 32, "4": 12}, UNDECIDED 0, VIOLATIONS 0
+A7 d=1111111 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1111112 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1111122 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1111212 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1111222 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1112112 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1112122 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1112222 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1121122 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1121212 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1121222 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1122122 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1122222 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1212122 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1212222 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1221222 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1222222 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=2222222 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1111111 r=1111111: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1111111 r=1111112: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1111111 r=1111122: K 4 cells {"2": 4, "3": 3} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1111212: K 4 cells {"2": 7} maxorder 2 undecided 0 violations 0
+A7 d=1111111 r=1111222: K 4 cells {"2": 3, "3": 4} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1112112: K 4 cells {"2": 6, "3": 1} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1112122: K 4 cells {"2": 4, "3": 3} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1112222: K 4 cells {"2": 2, "3": 4, "4": 1} maxorder 4 undecided 0 violations 0
+A7 d=1111111 r=1121122: K 4 cells {"3": 5, "2": 2} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1121212: K 4 cells {"3": 1, "2": 6} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1121222: K 4 cells {"3": 5, "2": 2} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1122122: K 4 cells {"3": 7} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1122222: K 4 cells {"3": 5, "4": 2} maxorder 4 undecided 0 violations 0
+A7 d=1111111 r=1212122: K 4 cells {"2": 4, "3": 3} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1212222: K 4 cells {"2": 2, "3": 4, "4": 1} maxorder 4 undecided 0 violations 0
+A7 d=1111111 r=1221222: K 4 cells {"3": 7} maxorder 3 undecided 0 violations 0
+A7 d=1111111 r=1222222: K 4 cells {"3": 4, "4": 3} maxorder 4 undecided 0 violations 0
+A7 d=1111111 r=2222222: K 4 cells {"4": 7} maxorder 4 undecided 0 violations 0
+A7: 14 automorphisms, 36 directions (orbits), cells by max leading order {"2": 182, "3": 56, "4": 14}, UNDECIDED 0, VIOLATIONS 0
+done, wall 10.8 s
+rc=0
