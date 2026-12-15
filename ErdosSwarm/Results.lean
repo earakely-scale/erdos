@@ -6,6 +6,7 @@ import ErdosSwarm.Erdos902Szekeres
 import ErdosSwarm.Erdos902Upper
 import ErdosSwarm.Erdos895
 import ErdosSwarm.Erdos617Three
+import ErdosSwarm.Erdos617R2
 import ErdosSwarm.Erdos1194Limsup
 import ErdosSwarm.Erdos311
 import ErdosSwarm.Erdos316Sandor
@@ -444,6 +445,12 @@ theorem erdos_895 : type_of% @_root_.Erdos895.erdos_895 :=
 CNF's LRAT refutation is replayed by the kernel through `lrat_fmla_proof` from Erdős #895. -/
 theorem erdos_617_variants_r_eq_3 : type_of% @_root_.Erdos617.erdos_617.variants.r_eq_3 :=
   ErdosSwarm.Erdos617.Three.r_eq_3
+
+/-- Erdős #617, `variants.r2` (Erdős–Gyárfás): for every prime `p`, `K_{p²}` has a `p`-colouring in
+which every `p + 1` vertices see all `p` colours, so `r² + 1` can't be lowered to `r²`. The edge
+`{u, v}` of the affine plane `(ZMod p)²` is coloured by its slope. -/
+theorem erdos_617_variants_r2 : type_of% @_root_.Erdos617.erdos_617.variants.r2 :=
+  ErdosSwarm.Erdos617.R2.r2
 
 /-- Erdős #882, `sandor`: `{2^i + m·2^m : i < m}` is a subset-sum antichain for `m ≥ 1`. If
 `s₂ = t·s₁`, comparing quotients and remainders mod `m·2^m` gives `|T₂| = t|T₁|` and

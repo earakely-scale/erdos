@@ -1084,6 +1084,7 @@ import ErdosSwarm.Erdos886
 import ErdosSwarm.Erdos886Bound
 import ErdosSwarm.Erdos895
 import ErdosSwarm.Erdos617Three
+import ErdosSwarm.Erdos617R2
 import ErdosSwarm.Erdos887Rosenfeld
 import ErdosSwarm.Erdos882Sandor
 import ErdosSwarm.Erdos882LowerBound
