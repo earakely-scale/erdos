@@ -166,6 +166,7 @@ import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1009Sauer
 import ErdosSwarm.Erdos1009Complete
 import ErdosSwarm.Erdos1009Packing
+import ErdosSwarm.Erdos1007Five
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
 import ErdosSwarm.Erdos1028Upper

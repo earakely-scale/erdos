@@ -66,6 +66,7 @@ import ErdosSwarm.Erdos1008Folkman
 import ErdosSwarm.Erdos1008Main
 import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
+import ErdosSwarm.Erdos1007Five
 import ErdosSwarm.Erdos1009Sauer
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
@@ -2263,6 +2264,13 @@ vertex has at most `2n - 7` members (each triangle off the `K₄` uses two of th
 the 4-part and the rest; at most one lies in the `K₄`). -/
 theorem erdos_1009_variants_sauer : type_of% @_root_.Erdos1009.erdos_1009.variants.sauer :=
   ErdosSwarm.Erdos1009.sauer_variant
+
+/-- Erdős #1007, `variants.dimension_five_extremal` (Chaffee–Noble): `K₆` and `K_{1,3,3}` have
+dimension `5` and `15` edges. Both embed in `ℝ⁵` with unit edges; in `ℝ^m` each forces five
+linearly independent vectors (`K₆`: Gram matrix `(I + J)/2`; `K_{1,3,3}`: two orthogonal planes of
+triple differences plus one triple vector), so `5 ≤ m`. -/
+theorem erdos_1007_variants_dimension_five_extremal : type_of% @_root_.Erdos1007.erdos_1007.variants.dimension_five_extremal :=
+  ErdosSwarm.Erdos1007.dimension_five_extremal
 
 /-- Erdős #283, Graham's theorem (`p(x) = x`): every `m ≥ 78` is a sum of distinct positive
 integers whose reciprocals sum to `1`. Base cases `78..366` by checked witness lists, then
