@@ -1,0 +1,156 @@
+C5K3 branching X 242 split depth 16 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/scratch-join/jobs/C5K3
+frontier nodes (jobs) 2040 frontier stats {'nodes': 8257, 'sample': 8256, 'cert2': 0, 'cert3': 3852, 'lp_feasible': 0, 'lp_farkas': 326} 3 s
+jobs to run 2040 already done 0
+job 1 done 1 / 2040 4 s
+=== resume 17:24:53 --workers 4
+C5K3 branching X 242 split depth 16 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/scratch-join/jobs/C5K3
+frontier nodes (jobs) 2040 frontier stats {'nodes': 8257, 'sample': 8256, 'cert2': 0, 'cert3': 3852, 'lp_feasible': 0, 'lp_farkas': 326} 2 s
+jobs to run 1939 already done 101
+job 102 done 1 / 1939 14 s
+job 199 done 97 / 1939 189 s
+job 292 done 193 / 1939 390 s
+job 390 done 289 / 1939 556 s
+job 487 done 385 / 1939 819 s
+job 573 done 481 / 1939 1069 s
+job 673 done 577 / 1939 1214 s
+job 773 done 673 / 1939 1384 s
+job 871 done 769 / 1939 1677 s
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/enum_fast.py", line 168, in run_job
+    descend(len(prefix), rows, rowset, pts, list(prefix), leaves, B)
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/enum_fast.py", line 142, in descend
+    descend(i + 1, rows + add, rowset | set(add), grp, choice, leaves, stop)
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/enum_fast.py", line 142, in descend
+    descend(i + 1, rows + add, rowset | set(add), grp, choice, leaves, stop)
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/enum_fast.py", line 142, in descend
+    descend(i + 1, rows + add, rowset | set(add), grp, choice, leaves, stop)
+  [Previous line repeated 40 more times]
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/enum_fast.py", line 137, in descend
+    a = lp_point(rows + new)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/enum_fast.py", line 88, in lp_point
+    farkas(rows); stats['lp_farkas'] += 1
+    ^^^^^^^^^^^^
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/enum_fast.py", line 78, in farkas
+    assert res.status == 0, "no Farkas certificate found"
+           ^^^^^^^^^^^^^^^
+AssertionError: no Farkas certificate found
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/join/join_exact.py", line 66, in <module>
+    main()
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/join/join_exact.py", line 62, in main
+    runpy.run_path(script, run_name='__main__')
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/enum_fast.py", line 227, in <module>
+    main()
+  File "/home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/enum_fast.py", line 194, in main
+    for cnt, (k, st) in enumerate(pool.imap_unordered(run_job, todo, chunksize=1)):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 873, in next
+    raise value
+AssertionError: no Farkas certificate found
+rc=1
+=== resume 17:57:46 --workers 4, with the presolve-off LP guard (install_lp_guard)
+C5K3 branching X 242 split depth 16 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/scratch-join/jobs/C5K3
+frontier nodes (jobs) 2040 frontier stats {'nodes': 8257, 'sample': 8256, 'cert2': 0, 'cert3': 3852, 'lp_feasible': 0, 'lp_farkas': 326} 4 s
+jobs to run 1093 already done 947
+job 949 done 1 / 1093 28 s
+job 1002 done 55 / 1093 173 s
+job 1051 done 109 / 1093 367 s
+job 1112 done 163 / 1093 568 s
+=== resume 18:08:32 --workers 4, guard with retry/rescue counters (rescues print at once; totals every 60 s)
+C5K3 branching X 242 split depth 16 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/scratch-join/jobs/C5K3
+frontier nodes (jobs) 2040 frontier stats {'nodes': 8257, 'sample': 8256, 'cert2': 0, 'cert3': 3852, 'lp_feasible': 0, 'lp_farkas': 326} 3 s
+jobs to run 900 already done 1140
+job 1143 done 1 / 900 23 s
+LP guard totals: 595 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1185 done 46 / 900 118 s
+LP guard totals: 1988 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 3472 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1222 done 91 / 900 187 s
+LP guard totals: 4959 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1276 done 136 / 900 261 s
+LP guard totals: 6436 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 7667 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1310 done 181 / 900 368 s
+rc=124
+=== resume 18:17:44 --workers 4, counting guard
+C5K3 branching X 242 split depth 16 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/scratch-join/jobs/C5K3
+frontier nodes (jobs) 2040 frontier stats {'nodes': 8257, 'sample': 8256, 'cert2': 0, 'cert3': 3852, 'lp_feasible': 0, 'lp_farkas': 326} 4 s
+jobs to run 686 already done 1354
+job 1357 done 1 / 686 11 s
+LP guard totals: 970 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1678 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1390 done 35 / 686 172 s
+LP guard totals: 2333 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1423 done 69 / 686 214 s
+LP guard totals: 3069 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1458 done 103 / 686 259 s
+LP guard totals: 4687 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1491 done 137 / 686 320 s
+LP guard totals: 6392 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 7767 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1527 done 171 / 686 423 s
+LP guard totals: 8622 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1559 done 205 / 686 486 s
+LP guard totals: 10131 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1592 done 239 / 686 543 s
+LP guard totals: 11139 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1629 done 273 / 686 644 s
+LP guard totals: 11941 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1661 done 307 / 686 684 s
+LP guard totals: 12853 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1697 done 341 / 686 762 s
+LP guard totals: 14329 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1730 done 375 / 686 802 s
+job 1764 done 409 / 686 837 s
+LP guard totals: 16079 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 16581 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 17055 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1799 done 443 / 686 967 s
+LP guard totals: 18202 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1830 done 477 / 686 1026 s
+LP guard totals: 19003 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1865 done 511 / 686 1086 s
+LP guard totals: 20206 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1900 done 545 / 686 1186 s
+LP guard totals: 21465 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1934 done 579 / 686 1233 s
+LP guard totals: 22874 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1963 done 613 / 686 1273 s
+LP guard totals: 23721 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 2003 done 647 / 686 1359 s
+LP guard totals: 24462 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 2034 done 681 / 686 1403 s
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24659 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc=124
+--- all 2040 job files written by 18:59:44 UTC; enum_fast's single-threaded end phase was then stopped by the piece's 42-min timeout (rc=124 above); the final phase ran in merge_par.py (logs/merge_C5K3.log) ---
+--- HANDOFF to the merge (criterion 2): `join_exact.py merge C5K3` (merge_par.py, 4 processes, 19:12:23-19:29:38 UTC) read frontier.json, found all 2040 job files present (it exits if any is missing), asserted each file's job id and prefix against the frontier, rechecked every leaf exactly against all its choices, and ended rc=0: logs/merge_C5K3.log has 'jobs 2040 branching X 242', 'generic max-a rules 571800 up to dihedral symmetry of C5K3 9530' and 'rc=0'. So the rc=124 above is only the killed duplicate end phase, not a failed job. ---
+[enum_C5K3] pieces of: python3 -B join_exact.py enum C5K3 <out> --workers 4 --jobs <jobs dir>   (resumable; '=== resume' lines mark each piece)

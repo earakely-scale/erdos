@@ -1,0 +1,25 @@
+# enum_jobs.py exit status (review of t-7ea1): job 939 (HiGHS false infeasible, see enum_C5K3_job939.log) + job 975, in fresh dirs with JOBDIR/frontier.json
+$ python3 -B enum_jobs.py C5K3 D 1 939 975        # no guard
+todo 2
+939 FAILED 3.8 AssertionError('no Farkas certificate found') 20:01:27
+975 done 1.5  20:01:28
+end 20:01:29
+FAILED jobs (no job file written): 1 [939]
+
+real	0m6.567s
+user	0m3.302s
+sys	0m0.217s
+rc=1
+
+$ LP_GUARD=1 python3 -B enum_jobs.py C5K3 G 1 939 975   # guard
+todo 2
+LP guard: rescue (HiGHS status 2 with presolve, optimal without): 1 rescues, 4 retries so far
+975 done 1.5  20:01:41
+end 20:01:41
+LP guard totals: 10 non-optimal HiGHS calls retried with presolve off, 1 rescues
+all 2 jobs done
+rc=0
+$ python3 -I cmp_jobs.py JOBDIR G
+jobs 2 identical leaves and stats: 2 / 2
+totals over these jobs {'nodes': 63973, 'sample': 63574, 'cert2': 186908, 'cert3': 365, 'lp_feasible': 397, 'lp_farkas': 9} rules 359
+[enum_jobs_exit] without the guard job 939 fails, job 975 still runs, no job file for 939, exit 1; with the guard both run (1 rescue), exit 0, and both job files equal the originals.

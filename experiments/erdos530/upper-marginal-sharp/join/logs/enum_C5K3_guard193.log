@@ -1,0 +1,17 @@
+todo 193
+LP guard: rescue (HiGHS status 2 with presolve, optimal without): 1 rescues, 29 retries so far
+950 done 35.8  19:40:42
+975 done 4.4  19:42:55
+1000 done 21.5  19:44:35
+LP guard: rescue (HiGHS status 2 with presolve, optimal without): 2 rescues, 1303 retries so far
+1025 done 1.7  19:48:08
+1050 done 6.9  19:49:28
+1075 done 36.1  19:51:32
+1100 done 3.2  19:54:17
+1125 done 17.7  19:55:21
+end 19:56:18
+LP guard totals: 3493 non-optimal HiGHS calls retried with presolve off, 2 rescues
+rc=0 1003s
+jobs 193 identical leaves and stats: 193 / 193
+totals over these jobs {'nodes': 10808783, 'sample': 10727115, 'cert2': 31608296, 'cert3': 85484, 'lp_feasible': 81475, 'lp_farkas': 3491} rules 60682
+[enum_C5K3_guard193] the 193 jobs that first ran under the non-counting guard (job files written 17:57:46-18:08:32 UTC: ids 943, 944 and 949-1139), rerun from scratch under the counting guard into a fresh dir: mkdir GC && cp JOBDIR/frontier.json GC/ && LP_GUARD=1 python3 -B enum_jobs.py C5K3 GC 3 943 944 $(seq 949 1139) ; python3 -I cmp_jobs.py JOBDIR GC   (19:39-19:56 UTC, load ~14; enum_jobs.py prints only every 25th job and failures). Result: 2 rescues, 3493 retries (= their lp_farkas 3491 + 2 rescues), and leaves and stats identical to the original job files for 193/193 jobs.

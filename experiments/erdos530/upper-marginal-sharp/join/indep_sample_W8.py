@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Independent sampled check of the W8 (= 7-wheel W₇) class list: build maximum-weight rules from random weight
-vectors straight from the definition (no enumerator code) and check that each one's class is in the list.
+"""Independent sampled check of an exact class list: build maximum-weight rules from random weight vectors straight
+from the definition (no enumerator code) and check that each one's class is in the list.
 
-W₇: rim 0..6 (i ~ i±1 mod 7), hub 7 adjacent to every rim vertex. For weights a > 0 in general position, f_a(X) is the
-maximum-a-weight independent subset of X. Its class is the minimum over the 14 rim symmetries (hub fixed) of the
-relabelled rule, the same canonical form as enum_fast.py / merge_par.py. Integer weights in [1, 10^9]; a draw with a
-weight tie between two maximal candidates is redrawn, so every sampled rule is generic.
-Usage: python3 indep_sample_W8.py RULES.json[.gz] [--samples 5000] [--seed 530]"""
-import argparse, gzip, json, random
+--graph W8 (default; the 7-wheel W₇): rim 0..6 (i ~ i±1 mod 7), hub 7 adjacent to every rim vertex; 14 symmetries
+  (the rim's dihedral group, hub fixed).
+--graph C5K3 (C₅ ∨ K₃): rim 0..4 (i ~ i±1 mod 5), triangle {5, 6, 7}, every rim-triangle pair an edge; 60 symmetries
+  (the rim's dihedral group × S₃ on the triangle).
+For weights a > 0 in general position, f_a(X) is the maximum-a-weight independent subset of X. Its class is the minimum
+over the symmetries of the relabelled rule, the same canonical form as enum_fast.py / merge_par.py. Integer weights in
+[1, 10^9]; a draw with a weight tie between two maximal candidates is redrawn, so every sampled rule is generic.
+Usage: python3 indep_sample_W8.py RULES.json[.gz] [--graph W8|C5K3] [--samples 5000] [--seed 530]"""
+import argparse, gzip, itertools, json, random
 if not __debug__:
     raise RuntimeError("run with assertions enabled")
 ap = argparse.ArgumentParser()
 ap.add_argument('rules')
+ap.add_argument('--graph', choices=('W8', 'C5K3'), default='W8')
 ap.add_argument('--samples', type=int, default=5000)
 ap.add_argument('--seed', type=int, default=530)
 args = ap.parse_args()
@@ -19,16 +23,33 @@ if args.samples < 1:
     ap.error('--samples must be >= 1')
 n = 8
 adj = [0] * n
-for i in range(7):
-    for j in ((i + 1) % 7, (i - 1) % 7, 7):
-        adj[i] |= 1 << j; adj[j] |= 1 << i
-indep = [S for S in range(1 << n) if all(not (adj[u] & S) for u in range(n) if S >> u & 1)]
-assert len(indep) == 30
-subs = {X: [S for S in indep if S & ~X == 0] for X in range(1 << n)}
+def edge(i, j):
+    adj[i] |= 1 << j; adj[j] |= 1 << i
 perms = []
-for r in range(7):
-    for refl in (False, True):
-        perms.append([((r - v) if refl else (v + r)) % 7 for v in range(7)] + [7])
+if args.graph == 'W8':
+    for i in range(7):
+        for j in ((i + 1) % 7, (i - 1) % 7, 7):
+            edge(i, j)
+    for r in range(7):
+        for refl in (False, True):
+            perms.append([((r - v) if refl else (v + r)) % 7 for v in range(7)] + [7])
+    n_indep, n_perms = 30, 14
+else:
+    for i in range(5):
+        edge(i, (i + 1) % 5)
+        for t in (5, 6, 7):
+            edge(i, t)
+    for t, u in ((5, 6), (5, 7), (6, 7)):
+        edge(t, u)
+    for r in range(5):
+        for refl in (False, True):
+            for tri in itertools.permutations((5, 6, 7)):
+                perms.append([((r - v) if refl else (v + r)) % 5 for v in range(5)] + list(tri))
+    n_indep, n_perms = 14, 60
+indep = [S for S in range(1 << n) if all(not (adj[u] & S) for u in range(n) if S >> u & 1)]
+assert len(indep) == n_indep
+assert len(set(map(tuple, perms))) == len(perms) == n_perms
+subs = {X: [S for S in indep if S & ~X == 0] for X in range(1 << n)}
 for p in perms:
     assert all((adj[p[i]] >> p[j] & 1) == (adj[i] >> j & 1) for i in range(n) for j in range(n))
 pmask = [[sum(1 << p[v] for v in range(n) if m >> v & 1) for m in range(1 << n)] for p in perms]

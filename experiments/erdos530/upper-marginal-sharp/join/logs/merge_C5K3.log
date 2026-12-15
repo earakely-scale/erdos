@@ -1,0 +1,41 @@
+chunk 1 / 32 leaves so far 18947 74 s
+chunk 2 / 32 leaves so far 38786 76 s
+chunk 3 / 32 leaves so far 58466 85 s
+chunk 4 / 32 leaves so far 77044 89 s
+chunk 5 / 32 leaves so far 90294 129 s
+chunk 6 / 32 leaves so far 105116 130 s
+chunk 7 / 32 leaves so far 120721 168 s
+chunk 8 / 32 leaves so far 136849 168 s
+chunk 9 / 32 leaves so far 155664 267 s
+chunk 10 / 32 leaves so far 176997 290 s
+chunk 11 / 32 leaves so far 193923 317 s
+chunk 12 / 32 leaves so far 214185 344 s
+chunk 13 / 32 leaves so far 233330 469 s
+chunk 14 / 32 leaves so far 249206 471 s
+chunk 15 / 32 leaves so far 264903 487 s
+chunk 16 / 32 leaves so far 286603 502 s
+chunk 17 / 32 leaves so far 302154 598 s
+chunk 18 / 32 leaves so far 319156 619 s
+chunk 19 / 32 leaves so far 338384 637 s
+chunk 20 / 32 leaves so far 359237 656 s
+chunk 21 / 32 leaves so far 379037 748 s
+chunk 22 / 32 leaves so far 396620 766 s
+chunk 23 / 32 leaves so far 417518 774 s
+chunk 24 / 32 leaves so far 433423 775 s
+chunk 25 / 32 leaves so far 450538 883 s
+chunk 26 / 32 leaves so far 469256 883 s
+chunk 27 / 32 leaves so far 484747 888 s
+chunk 28 / 32 leaves so far 500993 895 s
+chunk 29 / 32 leaves so far 516160 1001 s
+chunk 30 / 32 leaves so far 533249 1022 s
+chunk 31 / 32 leaves so far 552441 1025 s
+chunk 32 / 32 leaves so far 571800 1032 s
+jobs 2040 branching X 242
+subtree stats (summed over jobs): {'nodes': 104856068, 'sample': 104129001, 'cert2': 302840071, 'cert3': 959142, 'lp_feasible': 725027, 'lp_farkas': 70791} pruned branches with exact certificates 303870004
+generic max-a rules 571800 up to dihedral symmetry of C5K3 9530 time 1032
+
+real	17m15.172s
+user	22m4.230s
+sys	0m3.715s
+rc=0
+[merge_C5K3] rc=0 1032s: python3 -B join_exact.py merge C5K3 rules_exact_C5K3.json --jobs <jobs dir> --workers 4   (merge_par.py; started 19:12:23, ended 19:29:38 UTC; output gzipped to rules_exact_C5K3.json.gz, sha256 of the json a96884b781c48b1513e5345a73f9b0ea4b73b7d8d7539e8fa9c78183649dc099)

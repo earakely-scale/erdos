@@ -1,0 +1,5 @@
+rows 39 witness [3, 2, 5, 10, 6, 7, 4, 9] exact: all d.a >= 1: True min d.a = 1
+HiGHS presolve True status 2 The problem is infeasible. (HiGHS Status 8: model_status is  None
+HiGHS presolve False status 0 Optimization terminated successfully. (HiGHS Status 7: Optim [ 3.  2.  5. 10.  6.  7.  4.  9.]
+rc=0
+[enum_C5K3_job939] python3 -B -c "import json, numpy as np; from scipy.optimize import linprog; d = json.load(open(\"logs/enum_C5K3_job939.json\")); R, a = d[\"rows\"], d[\"witness\"]; v = [sum(x * y for x, y in zip(r, a)) for r in R]; print(\"rows\", len(R), \"witness\", a, \"exact: all d.a >= 1:\", all(t >= 1 for t in v), \"min d.a =\", min(v)); A = -np.array(R, dtype=float); b = -np.ones(len(R)); [print(\"HiGHS presolve\", p, \"status\", r.status, r.message[:60], r.x) for p in (True, False) for r in [linprog(np.zeros(8), A_ub=A, b_ub=b, bounds=[(1, None)] * 8, method=\"highs\", options={\"presolve\": p})]]"

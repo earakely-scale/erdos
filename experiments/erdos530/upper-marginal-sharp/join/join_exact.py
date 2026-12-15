@@ -5,12 +5,16 @@ a named graph of a stand-in `graphs` module (every other name is passed through 
   C5K2 = C5 v K2: vertices 0..4 the rim C5 (i ~ i+-1 mod 5), 5 and 6 the K2, every rim-K2 pair an edge.
          Symmetries: dihedral group of the rim x swap(5, 6) (20 elements).
          Inequality for bern_fast (the only non-clique facet, Theorem J): x(rim) + 2 x(5) + 2 x(6) <= 2.
+  C5K3 = C5 v K3: vertices 0..4 the rim C5, 5, 6 and 7 the triangle K3, every rim-triangle pair an edge.
+         Symmetries: dihedral group of the rim x S3 on {5, 6, 7} (60 elements).
+         Inequality for bern_fast (the only non-clique facet, Theorem J): x(rim) + 2 (x(5) + x(6) + x(7)) <= 2.
 
-Usage:  python3 join_exact.py enum C5K2 OUT.json [enum_fast options]
-        python3 join_exact.py bern C5K2 OUT.json [K]
+Usage:  python3 join_exact.py enum C5K2|C5K3 OUT.json [enum_fast options]
+        python3 join_exact.py merge C5K2|C5K3 OUT.json --jobs DIR [--workers 4]   (merge_par.py: enum_fast's final phase in parallel)
+        python3 join_exact.py bern C5K2|C5K3 OUT.json [K]
 The enumeration and the Bernstein check are exactly those of ../antihole/NOTES.md §2 (exact certificates; the LP only
 steers the search), so their verdicts carry over.  Needs numpy and scipy, as the antihole scripts do."""
-import os, runpy, sys, types
+import itertools, math, os, runpy, sys, types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AH = os.path.normpath(os.path.join(HERE, '..', 'antihole'))
@@ -20,36 +24,87 @@ sys.path.insert(0, HERE)
 from join_check import join_graph, side_graph  # noqa: E402
 
 
+JOINS = {'C5K2': 2, 'C5K3': 3}   # C5 v K<m>: the size m of the clique side
+
+
 def graph(name):
-    if name != 'C5K2': return AG.graph(name)
-    n1, adj1, _, _ = side_graph('C5'); n2, adj2, _, _ = side_graph('K2')
+    if name not in JOINS: return AG.graph(name)
+    m = JOINS[name]
+    n1, adj1, _, _ = side_graph('C5'); n2, adj2, _, _ = side_graph('K%d' % m)
     n, adj, indep = join_graph(n1, adj1, n2, adj2)
     alpha = max(bin(S).count('1') for S in indep)
     syms = []
     for r in range(5):
-        for sw in (False, True):
+        for sw in itertools.permutations(range(5, 5 + m)):
             for refl in (False, True):
                 rim = [((r - v) if refl else (v + r)) % 5 for v in range(5)]
-                syms.append(rim + ([6, 5] if sw else [5, 6]))
+                syms.append(rim + list(sw))
+    assert len(syms) == len(set(map(tuple, syms))) == 10 * math.factorial(m)
     for p in syms:
         assert all((adj[p[i]] >> p[j] & 1) == (adj[i] >> j & 1) for i in range(n) for j in range(n))
     return n, adj, indep, alpha, syms
 
 
 def extra_ineqs(name):
-    if name != 'C5K2': return AG.extra_ineqs(name)
-    return [([1, 1, 1, 1, 1, 2, 2], 2)]
+    if name not in JOINS: return AG.extra_ineqs(name)
+    return [([1] * 5 + [2] * JOINS[name], 2)]
+
+
+def install_lp_guard(report_every=60):
+    """HiGHS presolve can report a feasible system as infeasible: on C5K3 (job 939) {d.a >= 1, a >= 1} with 39 rows was
+    declared infeasible, while presolve off returns a = (3, 2, 5, 10, 6, 7, 4, 9), which satisfies every row exactly.
+    enum_fast.py then finds no Farkas certificate and stops (its asserts never let an LP verdict prune without an exact
+    certificate). This guard retries any non-optimal linprog call once with presolve off and keeps the retry only if it
+    is optimal (a rescue). It changes no verdict rule: an LP point is still checked exactly in integers, and a prune
+    still needs an exact Farkas certificate. A truly infeasible system stays infeasible, so earlier runs are unaffected.
+    Retries and rescues are counted in shared counters (fork workers inherit them); each rescue is printed to stderr
+    when it happens, and the totals every report_every seconds (0: never) and at the end of `enum`."""
+    import multiprocessing as mp, threading, time
+    import scipy.optimize as so
+    if getattr(so.linprog, 'guarded', False): return so.linprog
+    plain = so.linprog
+    ctx = mp.get_context('fork')
+    retries, rescues = ctx.Value('q', 0), ctx.Value('q', 0)
+
+    def linprog(*a, **kw):
+        r = plain(*a, **kw)
+        if r.status != 0:
+            opts = dict(kw.get('options') or {}); opts['presolve'] = False
+            r2 = plain(*a, **dict(kw, options=opts))
+            with retries.get_lock(): retries.value += 1
+            if r2.status == 0:
+                with rescues.get_lock(): rescues.value += 1
+                print('LP guard: rescue (HiGHS status %d with presolve, optimal without): %d rescues, %d retries so far'
+                      % (r.status, rescues.value, retries.value), file=sys.stderr, flush=True)
+                return r2
+        return r
+    linprog.guarded = True; linprog.retries = retries; linprog.rescues = rescues
+    so.linprog = linprog
+    if report_every:
+        def report():
+            while True:
+                time.sleep(report_every)
+                print(guard_totals(linprog), file=sys.stderr, flush=True)
+        threading.Thread(target=report, daemon=True).start()
+    return linprog
+
+
+def guard_totals(lp):
+    return 'LP guard totals: %d non-optimal HiGHS calls retried with presolve off, %d rescues' % (lp.retries.value, lp.rescues.value)
 
 
 def main():
     if not __debug__: raise SystemExit('run with assertions enabled (no -O)')
-    if len(sys.argv) < 4 or sys.argv[1] not in ('enum', 'bern'):
+    if len(sys.argv) < 4 or sys.argv[1] not in ('enum', 'merge', 'bern'):
         raise SystemExit(__doc__)
     mod = types.ModuleType('graphs'); mod.graph = graph; mod.extra_ineqs = extra_ineqs
     sys.modules['graphs'] = mod
-    script = os.path.join(AH, 'enum_fast.py' if sys.argv[1] == 'enum' else 'bern_fast.py')
+    guard = install_lp_guard() if sys.argv[1] == 'enum' else None
+    script = {'enum': os.path.join(AH, 'enum_fast.py'), 'merge': os.path.join(HERE, 'merge_par.py'),
+              'bern': os.path.join(AH, 'bern_fast.py')}[sys.argv[1]]
     sys.argv = [script] + sys.argv[2:]
     runpy.run_path(script, run_name='__main__')
+    if guard is not None: print(guard_totals(guard), flush=True)
 
 
 if __name__ == '__main__':

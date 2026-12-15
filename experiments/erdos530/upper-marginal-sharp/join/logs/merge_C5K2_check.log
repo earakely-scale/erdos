@@ -1,0 +1,18 @@
+chunk 1 / 8 leaves so far 4026 7 s
+chunk 2 / 8 leaves so far 8255 16 s
+chunk 3 / 8 leaves so far 12574 23 s
+chunk 4 / 8 leaves so far 16681 30 s
+chunk 5 / 8 leaves so far 21175 39 s
+chunk 6 / 8 leaves so far 25142 47 s
+chunk 7 / 8 leaves so far 29160 55 s
+chunk 8 / 8 leaves so far 34360 66 s
+jobs 1416 branching X 115
+subtree stats (summed over jobs): {'nodes': 2617630, 'sample': 2594030, 'cert2': 6539790, 'cert3': 42096, 'lp_feasible': 22184, 'lp_farkas': 3822} pruned branches with exact certificates 6585708
+generic max-a rules 34360 up to dihedral symmetry of C5K2 1718 time 66
+
+real	1m6.848s
+user	0m25.951s
+sys	0m0.309s
+rc=0
+byte-identical to logs/rules_exact_C5K2.json
+[merge_C5K2_check] python3 -B join_exact.py merge C5K2 /tmp/merge_C5K2.json --jobs <C5K2 jobs dir of logs/enum_C5K2.log> --workers 1; cmp /tmp/merge_C5K2.json logs/rules_exact_C5K2.json

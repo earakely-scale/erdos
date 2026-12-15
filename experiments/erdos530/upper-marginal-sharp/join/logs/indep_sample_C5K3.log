@@ -1,0 +1,5 @@
+class list 9530 classes
+5000 samples (seed 530, 0 redraws for ties): 2522 distinct classes, missing from the list: 0
+PASS
+$ python3 -I -S indep_sample_W8.py logs/rules_exact_C5K3.json.gz --graph C5K3 --samples 5000   (class list given uncompressed here: ~/ws/task-7ea1/rules_exact_C5K3.json)
+rc=0 57s

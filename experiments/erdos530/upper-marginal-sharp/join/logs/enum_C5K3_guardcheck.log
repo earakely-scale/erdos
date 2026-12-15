@@ -1,0 +1,16 @@
+ids = sorted(random.Random(7).sample(range(935), 10)) = 49 74 96 154 331 374 404 548 666 840
+todo 10
+end 18:05:15
+rc=0 136s
+job 49 rules 293 lp_farkas 8 lp_feasible 308 same
+job 74 rules 471 lp_farkas 14 lp_feasible 642 same
+job 96 rules 665 lp_farkas 17 lp_feasible 835 same
+job 154 rules 168 lp_farkas 14 lp_feasible 135 same
+job 331 rules 86 lp_farkas 34 lp_feasible 93 same
+job 374 rules 52 lp_farkas 23 lp_feasible 60 same
+job 404 rules 195 lp_farkas 69 lp_feasible 260 same
+job 548 rules 109 lp_farkas 65 lp_feasible 102 same
+job 666 rules 73 lp_farkas 45 lp_feasible 71 same
+job 840 rules 922 lp_farkas 110 lp_feasible 1197 same
+identical leaves and stats (guard vs. the original run without it): 10 / 10
+[enum_C5K3_guardcheck] mkdir GC && cp JOBDIR/frontier.json GC/ && LP_GUARD=1 python3 -B enum_jobs.py C5K3 GC 1 <ids>; compare GC/job_*.json with JOBDIR/job_*.json (jobs finished before the guard existed)
