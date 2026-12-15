@@ -230,6 +230,7 @@ import ErdosSwarm.Erdos287Prime
 import ErdosSwarm.Erdos290
 import ErdosSwarm.Erdos291Gcd
 import ErdosSwarm.Erdos295ExistsK
+import ErdosSwarm.Erdos302Cambie
 import ErdosSwarm.Erdos1179LowerBound
 import ErdosSwarm.Erdos1182RamseyGe
 import ErdosSwarm.Erdos650Two
@@ -1858,6 +1859,15 @@ theorem erdos_292_variants_prime_pow : type_of% @_root_.Erdos292.erdos_292.varia
 /-- Erdős #292, van Doorn: if `1 < n ∈ A` then `2 n ∈ A` (`{2} ∪ 2·S`). -/
 theorem erdos_292_variants_two_mul : type_of% @_root_.Erdos292.erdos_292.variants.two_mul :=
   fun _ hn h1 => ErdosSwarm.Erdos292.two_mul_mem hn h1
+
+/-- Erdős #302, Cambie: the odd `a ≤ N/4` together with `[N/2, N]` have no `1/a = 1/b + 1/c`, so
+`5 N ≤ 8 f N` for every `N`. -/
+theorem erdos_302_variants_lower_five_eighths : type_of% @_root_.Erdos302.erdos_302.variants.lower_five_eighths :=
+  ErdosSwarm.Erdos302.lower_five_eighths
+
+/-- Erdős #302 `parts.ii`: `f N / N ≥ 5/8` for `N ≥ 1`, so `f N / N` does not tend to `1/2`. -/
+theorem erdos_302_parts_ii : type_of% @_root_.Erdos302.erdos_302.parts.ii :=
+  ErdosSwarm.Erdos302.parts_ii
 
 /-- Erdős #640, `k = 3`: every finite graph of chromatic number at least 3 has an odd cycle whose
 vertices induce a graph of chromatic number at least 3. -/
