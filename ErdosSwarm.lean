@@ -67,6 +67,7 @@ import ErdosSwarm.Erdos830
 import ErdosSwarm.Erdos834
 import ErdosSwarm.Erdos834Transversal
 import ErdosSwarm.Erdos835SumColoring
+import ErdosSwarm.Erdos835SuccSelf
 import ErdosSwarm.Erdos835Johnson
 import ErdosSwarm.Erdos835Four
 import ErdosSwarm.Erdos835Clique
