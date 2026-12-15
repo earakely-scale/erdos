@@ -9,6 +9,7 @@ G₁ ∨ G₂ is the complete join: vertex set V₁ ⊔ V₂, the edges of both 
 - [proved] Proposition K reduces G₁ ∨ G₂ with G₂ perfect to the iterated cones G₁ ∨ K_m, and G ∨ K̄_m to the cone G ∨ K₁ (Corollary K1). For G = C₅ and K̄_m this re-derives a case already covered by antihole Corollary 4 type (iv).
 - **[exact computation] Theorem J5: every rule on C₅ ∨ K₂ has the clique value at every π ∈ [0,1]⁷** (§5a). The antihole enumerator finds 34 360 generic maximum-weight rules (1 718 up to symmetry), and every one passes the exact Bernstein check of x(C₅) + 2x(K₂) ≤ 2 on the whole box. This facet is of none of the antihole Corollary 4 types (i)–(vi).
 - **[proved from J5 and antihole Theorem W] Corollary J5′: every rule on C₅ ∨ B, for every bipartite graph B, has the clique value at every π.** This is a new infinite class (§5a). By Lemma S it adds the inequality type (vii) below to antihole Corollary 4.
+- **[exact computation] Theorem W₇ (t-35e82982e6): every rule on the 7-wheel W₇ = C₇ ∨ K₁ has the clique value at every π ∈ [0,1]⁸** (§5b). All 522 200 generic maximum-weight rules (37 300 up to symmetry) pass the exact Bernstein check of the wheel facet x(C₇) + 3x_h ≤ 3 on the whole box. With Corollary K1 this gives **every rule on C₇ ∨ K̄_m, for every m** [proved from W₇ and K1], a new infinite class.
 - [proved] Two limits on proof methods: the cone lemma is tight on K₂ (Proposition C for every rule, and C′ for maximum rules, which agree there), and the side values E α_a(G_i) alone cannot give the join (Example N).
 - [proved; `p3` checks it] The maximum rule (cardinality first) and the maximum-weight rule already differ on the cone P₃ (§2), so the dominant-hub calculation and Proposition C are every-rule statements. The maximum-rule cone has its own form (Proposition C′).
 - [computation] Exact facet lists for W₅, W₇, C̄₇ ∨ K₁, C₅ ∨ K₂, C₅ ∨ C₅. Exact marginals of the generic maximum rule and of the generic maximum-weight rule give no violation of any join facet: 1000 random generic a per π, 7 rational π per graph (four homogeneous including 99/100, two random, one random near 1).
@@ -128,7 +129,7 @@ The gauge sum equals the maximum over the explicit join facet list on 50 samples
 - W₅ agrees with ../antihole Theorem W (every rule, every π).
 - W₇, C̄₇ ∨ K₁ and C₅ ∨ K₂ have ≤ 8 vertices, so the float search over all maximum rules at homogeneous q ([cited: ../search/NOTES.md]) already covers them. C₅ ∨ C₅ (10 vertices) is outside that search.
 
-These are samples of a, not all rules. So for W₇, C̄₇ ∨ K₁ and C₅ ∨ C₅ the claim is only "no violation in 7000 + 7000 exact samples". C₅ ∨ K₂ is proved exactly in §5a.
+These are samples of a, not all rules. So for C̄₇ ∨ K₁ and C₅ ∨ C₅ the claim is only "no violation in 7000 + 7000 exact samples". C₅ ∨ K₂ is proved exactly in §5a and W₇ in §5b.
 
 ## 5a. C₅ ∨ K₂ exactly, and C₅ ∨ B for bipartite B
 
@@ -146,6 +147,22 @@ These are samples of a, not all rules. So for W₇, C̄₇ ∨ K₁ and C₅ ∨
 
 Lemma 1a of ../cmax transfers each to C₅ ∨ B. ∎
 - With Lemma S of ../antihole (spanning subgraphs), this adds to antihole Corollary 4's list **(vii)**: x(U ∖ e) + 2x(e) ≤ 2 for every 7-set U containing an edge e = uv such that U ∖ e induces a Hamiltonian graph on 5 vertices and u, v are adjacent to all of U ∖ e.
+- The #530 constant is unchanged.
+
+## 5b. W₇ = C₇ ∨ K₁ exactly, and C₇ ∨ K̄_m (t-35e82982e6)
+
+**Theorem W₇ [exact computation].** On the 7-wheel W₇ (rim C₇ on 0..6, hub 7 adjacent to the whole rim; `W8` in ../antihole/graphs.py), for every π ∈ [0,1]⁸ and every generic maximum-a-weight rule, x(rim) + 3x₇ ≤ 3 holds with x_v = ρ_vγ_v². Hence **every rule on W₇ has the clique value at every π**, by this argument:
+- Facets [computation, `stab_check.py W8`, logs/stab_W8.log]: STAB(W₇) is x ≥ 0, the seven triangles {i, i+1, 7}, the rim rank x(C₇) ≤ 3 and the wheel inequality x(rim) + 3x₇ ≤ 3. All 8-subsets of these 17 constraints were solved in Fractions (24 310 systems); the 30 vertices are exactly the 30 stable sets. This agrees with Theorem J(c) and with `facets W7` (logs/facets_W7.log). The rim rank is not a facet: its 7 tight stable sets all miss the hub. It follows from the wheel inequality and x₇ ≥ 0, so it needs no separate check.
+- Triangles: the clique case holds for every rule at every heterogeneous π [cited: ../NOTES.md §5], and it transfers to each triangle {i, i+1, 7} by restriction [cited: ../cmax/NOTES.md Lemma 1a]. (The greedy corollary assumes a common q, so it is not cited here.)
+- Wheel inequality: the Bernstein check below covers every generic maximum-a-weight rule on the whole box. Lemma 1e of ../antihole (w = (1,…,1,3), k = 3, every w_v > 0) extends it to every rule, randomized included, on (0,1]⁸, and continuity covers the boundary. This is the argument of antihole Theorem W for W₅ [cited: ../antihole/NOTES.md Theorem W].
+- The run: ../antihole/enum_fast.py and ../antihole/bern_fast.py **unchanged** on the named graph `W8` (14 symmetries: the rim's dihedral group, hub fixed). Their certificates and verdict rules are those of ../antihole/NOTES.md §2 [cited]. Every leaf has an exact integer witness, every pruned branch has an exact Farkas certificate, and the Bernstein coefficients are exact integers. HiGHS only steers the search.
+- `enum` (logs/enum_W8.log): 226 branching subsets, split depth 16, 2 792 resumable jobs. It ran in five resumed pieces over three turns at load ~12–20 with 2–3 workers: 3.1 worker-hours of jobs (sum of the per-job times; at most 149 s per job) and 466 s for merge_par.py with 4 processes. Each resume recomputes the frontier and asserts that it equals the saved frontier.json. The final phase (merge, the exact recheck of every leaf against all its choices, symmetry classes) is the same code run by [merge_par.py](merge_par.py) in 4 processes (logs/merge_W8.log; enum_fast.py would do it in one process). **522 200 rules, 37 300 up to symmetry** (522 200 = 14 × 37 300, so no rule is fixed by a nontrivial symmetry); 159 166 576 pruned subtrees inside the 2 792 jobs, plus 7 376 distinct prunes in the frontier phase (enum log "frontier stats": cert2 4 368 + cert3 2 774 + lp_farkas 234), so 159 173 952 pruned branches overall, each with an exact certificate. merge_par.py gives output byte-identical to enum_fast.py's on W6 (logs/merge_W6_check.log: 2 070 rules, 207 classes, equal to ../antihole/logs/rules_fast_W6.json). The class list is logs/rules_exact_W8.json.gz (gunzip -k before `bern`).
+- [computation] An independent sampler, [indep_sample_W8.py](indep_sample_W8.py) (standard library, rules built from the definition with no enumerator code), drew 5 000 integer weight vectors. They gave 2 862 distinct classes, all present in the list (logs/indep_sample_W8.log, 28 s).
+- `bern` (logs/bern_W8_*.log, the class list split into 4 interleaved chunks run in parallel, each with --crosscheck): **ALL VERIFIED**. 37 300 of the 37 300 classes pass with no split. Every chunk ends "ALL VERIFIED" with rc 0, and its self-tests cross-check every 50th rule against bern_check_g.py's construction and a direct exact evaluation at 2 random rational points. The inequality is invariant under the 14 symmetries, so class representatives suffice.
+- Negative control (logs/bern_W8_neg.log): with K = 29/10 on every 37th class (1 000 classes, a sample), every one of the 1 000 classes has a corner violation (a genuine violation of the weakened bound), and the run ends NOT ALL VERIFIED with rc 1 (105 s). The bound 3 is attained: at π = (1, …, 1) we have X = V, and each enumerated class picks either the hub (148 classes; e.g. the generic weights (1, 2, 4, …, 128)) or a maximal rim set of size three (37 152 classes). Both give x(rim) + 3x₇ = 3 exactly. (An arbitrary, non-maximum rule can give less there, e.g. one choosing ∅.) An exact corner witness for all 1 000 negative-control classes is π = (0, …, 0, 1): only the hub is retained, every class picks it, and x(rim) + 3x₇ = 3 > 29/10.
+
+**Corollary W₇′ [proved from Theorem W₇ and Corollary K1].** For every m ≥ 1, every rule on C₇ ∨ K̄_m (m pairwise non-adjacent hubs, each joined to the whole C₇) has the clique value at every π.
+- The join facet x(C₇) + 3x_h ≤ 3 of W₇ is of none of the antihole Corollary 4 types (i)–(vi) (§3). So W₇ and the class C₇ ∨ K̄_m are new.
 - The #530 constant is unchanged.
 
 ## 6. Float hill-climb [numerical, best point rechecked exactly]
@@ -176,11 +193,21 @@ for j in W5 C5K2 W7 A7K1 C5C5; do python3 -B join_check.py climb $j --starts 60 
 python3 -B join_exact.py enum C5K2 logs/rules_exact_C5K2.json --workers 3 --jobs /tmp/jobs_C5K2
 python3 -B join_exact.py bern C5K2 logs/rules_exact_C5K2.json --crosscheck
 python3 -B join_exact.py bern C5K2 logs/rules_exact_C5K2.json 19/10     # negative control: expected rc=1
+# §5b: W7 = `W8` (enum_fast.py and bern_fast.py unchanged; merge_par.py is the parallel final phase)
+(cd ../antihole && python3 -B stab_check.py W8)
+python3 -B join_exact.py enum W8 /tmp/rules_W8_ef.json --workers 3 --jobs /tmp/jobs_W8   # resumable; ~3 worker-h of jobs, then an ~1 h single-process final phase
+python3 -B merge_par.py W8 /tmp/rules_W8.json --jobs /tmp/jobs_W8 --workers 4      # the same final phase in parallel (stop the line above after its jobs finish)
+gunzip -c logs/rules_exact_W8.json.gz > /tmp/rules_W8.json                      # or use the committed class list
+python3 -B join_exact.py bern W8 /tmp/rules_W8.json --crosscheck                 # logs/bern_W8_*.log ran it in 4 interleaved chunks (rules[i::4])
+python3 -c "import json; r = json.load(open('/tmp/rules_W8.json')); json.dump(r[::37][:1000], open('/tmp/rules_W8_neg.json', 'w'))"
+python3 -B join_exact.py bern W8 /tmp/rules_W8_neg.json 29/10                  # negative control on every 37th class: expected rc=1
+python3 -B indep_sample_W8.py logs/rules_exact_W8.json.gz --samples 5000         # independent sampled membership check, 30 s
 ```
+W8 (§5b), at load ~12–20 on 4 cores: enum jobs about 3 worker-hours, merge_par.py 8 min with 4 processes, bern about 15 min in 4 chunks, the negative control 2 min.
 slack and p3: under 1 s; facets: under 1 min in total; rules: 15–55 s each; climb: 1–3.5 min each; enum 9 min, bern under 1 min each (4 cores, load ~12). Python 3.12.3. join_check.py uses the standard library only; join_exact.py needs numpy 1.26.4 and scipy 1.11.4, as ../antihole does.
 
 ## 8. What remains open
 
 - The cone lemma. For every rule (C) at π_h = 1 it is E max(W, t) ≤ √(Ψ_G(a)² + t²) (Proposition C, the every-rule case). For maximum rules (C_max) it is E M + π_h E[1{m ≤ 1}(t − M)₊] ≤ √(Ψ_G(a)² + c_h t²) (Proposition C′). Both are tight on K₂, so a proof can't lose anything in the clique case.
 - The joins with non-clique facets on both sides (C₅ ∨ C₅ is the smallest).
-- An exact (all-rules) certificate for W₇ (`W8` in ../antihole/graphs.py, runnable as `join_exact.py enum W8 …`; 8 vertices, cost not measured) and C̄₇ ∨ K₁. With Corollary K1's argument, W₇ would give C₇ ∨ K̄_m, and C̄₇ ∨ K₁ would give C̄₇ ∨ K̄_m. C₅ ∨ K₃ would extend Corollary J5′ to C₅ ∨ (perfect, ω ≤ 3).
+- An exact (all-rules) certificate for C̄₇ ∨ K₁; with Corollary K1 it would give C̄₇ ∨ K̄_m. (W₇ is done, §5b; its enumeration needed about 3 worker-hours of jobs, and merge_par.py makes the final phase parallel, which is what ../antihole/NOTES.md asks for before C₁₁.) C₅ ∨ K₃ would extend Corollary J5′ to C₅ ∨ (perfect, ω ≤ 3).

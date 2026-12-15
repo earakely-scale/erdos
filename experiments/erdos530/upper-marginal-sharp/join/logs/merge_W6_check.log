@@ -1,0 +1,26 @@
+# W6 check of merge_par.py: jobs from 'python3 -B ../antihole/enum_fast.py W6 $TMPDIR/rules_W6_ef.json --workers 2 --jobs $TMPDIR/jW6' (2026-12-15)
+chunk 1 / 16 leaves so far 81 0 s
+chunk 2 / 16 leaves so far 199 0 s
+chunk 3 / 16 leaves so far 293 0 s
+chunk 4 / 16 leaves so far 428 0 s
+chunk 5 / 16 leaves so far 556 0 s
+chunk 6 / 16 leaves so far 734 0 s
+chunk 7 / 16 leaves so far 865 0 s
+chunk 8 / 16 leaves so far 938 0 s
+chunk 9 / 16 leaves so far 1185 1 s
+chunk 10 / 16 leaves so far 1272 1 s
+chunk 11 / 16 leaves so far 1374 1 s
+chunk 12 / 16 leaves so far 1510 1 s
+chunk 13 / 16 leaves so far 1629 1 s
+chunk 14 / 16 leaves so far 1730 1 s
+chunk 15 / 16 leaves so far 1931 1 s
+chunk 16 / 16 leaves so far 2070 1 s
+jobs 308 branching X 52
+subtree stats (summed over jobs): {'nodes': 58780, 'sample': 58442, 'cert2': 122585, 'cert3': 1414, 'lp_feasible': 30, 'lp_farkas': 171} pruned branches with exact certificates 124170
+generic max-a rules 2070 up to dihedral symmetry of W6 207 time 1
+rc=0
+merge_par output byte-identical to enum_fast.py's own output
+equal to ../antihole/logs/rules_fast_W6.json: True
+enum_fast.py's own final lines:
+subtree stats (summed over jobs): {'nodes': 58780, 'sample': 58442, 'cert2': 122585, 'cert3': 1414, 'lp_feasible': 30, 'lp_farkas': 171} pruned branches with exact certificates 124170
+generic max-a rules 2070 up to dihedral symmetry of W6 207 time 36

@@ -1,0 +1,73 @@
+# W8 (= W7 wheel) enumeration, run in 5 resumed pieces on 2026-12-15 (04:36-06:49 UTC) by cc-slate-heron; each piece was capped by timeout (rc=124 = cap reached, the next piece resumes from the finished job files).
+# command (from ../antihole): python3 -B enum_fast.py W8 rules_W8.json --workers 3 --jobs <jobs dir>   (2 workers in the first piece, also via join_exact.py enum W8, which runs enum_fast.py unchanged)
+# the last piece finished all 2792 jobs; its single-process final phase was stopped and replaced by merge_par.py (merge_W8.log).
+W8 branching X 226 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 2792 frontier stats {'nodes': 12959, 'sample': 12841, 'cert2': 4368, 'cert3': 2774, 'lp_feasible': 117, 'lp_farkas': 234} 2 s
+jobs to run 2792 already done 0
+job 0 done 1 / 2792 2 s
+job 140 done 140 / 2792 204 s
+job 279 done 279 / 2792 637 s
+job 418 done 418 / 2792 1011 s
+rc=124
+=== resume Tue Dec 15 05:44:11 UTC 2026 (head 8c75aedc; enum_fast non-cones path unchanged) ===
+W8 branching X 226 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 2792 frontier stats {'nodes': 12959, 'sample': 12841, 'cert2': 4368, 'cert3': 2774, 'lp_feasible': 117, 'lp_farkas': 234} 2 s
+jobs to run 2353 already done 439
+job 440 done 1 / 2353 3 s
+job 558 done 118 / 2353 137 s
+job 674 done 235 / 2353 425 s
+job 792 done 352 / 2353 712 s
+job 908 done 469 / 2353 986 s
+job 1026 done 586 / 2353 1198 s
+=== resume Tue Dec 15 06:04:20 UTC 2026 ===
+W8 branching X 226 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 2792 frontier stats {'nodes': 12959, 'sample': 12841, 'cert2': 4368, 'cert3': 2774, 'lp_feasible': 117, 'lp_farkas': 234} 1 s
+jobs to run 1764 already done 1028
+job 1029 done 1 / 1764 3 s
+=== resume Tue Dec 15 06:10:26 UTC 2026 via antihole/enum_fast.py directly ===
+W8 branching X 226 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 2792 frontier stats {'nodes': 12959, 'sample': 12841, 'cert2': 4368, 'cert3': 2774, 'lp_feasible': 117, 'lp_farkas': 234} 2 s
+jobs to run 1754 already done 1038
+job 1040 done 1 / 1754 14 s
+job 1127 done 88 / 1754 85 s
+job 1214 done 175 / 1754 120 s
+job 1301 done 262 / 1754 181 s
+job 1388 done 349 / 1754 244 s
+job 1475 done 436 / 1754 315 s
+job 1562 done 523 / 1754 395 s
+job 1648 done 610 / 1754 469 s
+job 1736 done 697 / 1754 546 s
+job 1821 done 784 / 1754 616 s
+job 1910 done 871 / 1754 687 s
+job 1997 done 958 / 1754 756 s
+job 2083 done 1045 / 1754 841 s
+job 2170 done 1132 / 1754 906 s
+job 2183 done 1219 / 1754 969 s
+job 2345 done 1306 / 1754 1052 s
+rc=124
+=== resume Tue Dec 15 06:36:45 UTC 2026 (head d64dfaad, branch review-eb1d) ===
+W8 branching X 226 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 2792 frontier stats {'nodes': 12959, 'sample': 12841, 'cert2': 4368, 'cert3': 2774, 'lp_feasible': 117, 'lp_farkas': 234} 2 s
+jobs to run 381 already done 2411
+job 2413 done 1 / 381 3 s
+job 2432 done 20 / 381 32 s
+job 2451 done 39 / 381 86 s
+job 2470 done 58 / 381 128 s
+job 2489 done 77 / 381 195 s
+job 2508 done 96 / 381 231 s
+job 2527 done 115 / 381 310 s
+job 2546 done 134 / 381 342 s
+job 2565 done 153 / 381 374 s
+job 2584 done 172 / 381 454 s
+job 2603 done 191 / 381 495 s
+job 2622 done 210 / 381 541 s
+job 2641 done 229 / 381 565 s
+job 2660 done 248 / 381 592 s
+job 2679 done 267 / 381 609 s
+job 2698 done 286 / 381 636 s
+job 2717 done 305 / 381 652 s
+job 2735 done 324 / 381 691 s
+job 2755 done 343 / 381 703 s
+job 2774 done 362 / 381 719 s
+job 2783 done 381 / 381 734 s
+--- killed enum_fast end phase at Tue Dec 15 06:49:06 UTC 2026; merge done by merge_par.py ---

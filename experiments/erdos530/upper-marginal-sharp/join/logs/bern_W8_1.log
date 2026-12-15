@@ -1,0 +1,6 @@
+graph W8 n 8 weights [1, 1, 1, 1, 1, 1, 1, 3] K 3 rules 9325
+self-tests passed (every 50th rule, coefficients cross-checked against bern_check_g.py)
+rules verified with no split 9325 ; boxes per rule histogram {1: 9325}
+ALL VERIFIED
+rc=0
+[bern_W8_1] rc=0: python3 -B bern_fast.py W8 chunk_1.json --crosscheck   (run in ../antihole, 06:57-07:12 UTC 2026-12-15, the 4 chunks in parallel; chunk_1.json = rules_exact_W8[1::4])

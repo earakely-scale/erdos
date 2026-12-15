@@ -1,0 +1,9 @@
+class list 37300 classes
+5000 samples (seed 530, 0 redraws for ties): 2862 distinct classes, missing from the list: 0
+PASS
+
+real	0m28.000s
+user	0m18.406s
+sys	0m0.220s
+rc=0
+[indep_sample_W8] python3 -B indep_sample_W8.py logs/rules_exact_W8.json.gz --samples 5000

@@ -1,0 +1,41 @@
+chunk 1 / 32 leaves so far 4799 16 s
+chunk 2 / 32 leaves so far 11425 30 s
+chunk 3 / 32 leaves so far 21954 32 s
+chunk 4 / 32 leaves so far 34418 35 s
+chunk 5 / 32 leaves so far 44754 58 s
+chunk 6 / 32 leaves so far 60003 74 s
+chunk 7 / 32 leaves so far 87940 77 s
+chunk 8 / 32 leaves so far 96420 81 s
+chunk 9 / 32 leaves so far 104483 97 s
+chunk 10 / 32 leaves so far 119584 114 s
+chunk 11 / 32 leaves so far 130392 122 s
+chunk 12 / 32 leaves so far 168122 131 s
+chunk 13 / 32 leaves so far 177374 151 s
+chunk 14 / 32 leaves so far 209209 173 s
+chunk 15 / 32 leaves so far 228269 175 s
+chunk 16 / 32 leaves so far 238372 186 s
+chunk 17 / 32 leaves so far 250689 221 s
+chunk 18 / 32 leaves so far 282104 238 s
+chunk 19 / 32 leaves so far 289479 252 s
+chunk 20 / 32 leaves so far 315417 269 s
+chunk 21 / 32 leaves so far 323225 284 s
+chunk 22 / 32 leaves so far 339265 300 s
+chunk 23 / 32 leaves so far 345873 306 s
+chunk 24 / 32 leaves so far 379723 310 s
+chunk 25 / 32 leaves so far 399977 337 s
+chunk 26 / 32 leaves so far 409986 344 s
+chunk 27 / 32 leaves so far 424857 360 s
+chunk 28 / 32 leaves so far 433334 373 s
+chunk 29 / 32 leaves so far 451390 399 s
+chunk 30 / 32 leaves so far 460647 401 s
+chunk 31 / 32 leaves so far 494899 440 s
+chunk 32 / 32 leaves so far 522200 466 s
+jobs 2792 branching X 226
+subtree stats (summed over jobs): {'nodes': 55457032, 'sample': 54769631, 'cert2': 158678498, 'cert3': 400669, 'lp_feasible': 684609, 'lp_farkas': 87409} pruned branches with exact certificates 159166576
+generic max-a rules 522200 up to dihedral symmetry of W8 37300 time 466
+
+real	7m56.680s
+user	11m24.240s
+sys	0m1.621s
+rc=0
+[merge_W8] rc=0 466s: python3 -B merge_par.py W8 rules_exact_W8.json --jobs <jobs dir> --workers 4   (output gzipped to rules_exact_W8.json.gz, sha256 of the json 6f1b63d9a48289ea0758212682ed75f3629ab41c60f91790be40b43b7eca1421)
