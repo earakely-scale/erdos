@@ -1,0 +1,18 @@
+graph=H5:m8#1 orbits=2382 seed=530801
+ten uniformly sampled orbits, ten uniformly sampled classes per orbit
+orbit classes enum_cpu_s lg_cpu_s_for_ten midpoint_cpu_s_for_ten
+698 190 0.650 0.404 0.109
+951 241 0.447 0.455 0.102
+1018 175 0.311 0.367 0.099
+1304 102 0.191 0.357 0.098
+1359 52 0.107 0.384 0.102
+1390 96 0.177 0.378 0.101
+1533 75 0.129 0.480 0.107
+1567 81 0.159 0.367 0.102
+1998 117 0.232 0.365 0.098
+2225 569 1.037 0.529 0.128
+projected_classes=404464 estimated_standard_error=114635
+projected_enum_core_hours=0.228
+lg_seconds_per_class=0.040856 projected_certificate_core_hours=4.980
+midpoint_seconds_per_class=0.010470 projected_certificate_core_hours=1.246
+both checkers certified 100/100; all 6561 root coefficients matched for each class; rc=0

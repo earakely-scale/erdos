@@ -1,4 +1,4 @@
-"""Enumerate and certify every H5:m8#2 star orbit, with an atomic checkpoint per orbit."""
+"""Enumerate and certify five-vertex, eight-edge star orbits, with an atomic checkpoint per orbit."""
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -12,20 +12,36 @@ from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
 from time import process_time
+from typing import NamedTuple
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from alpha2 import girth5
 from linegraph import enum_star
 
+
+class Instance(NamedTuple):
+    name: str
+    tag: str
+    orbits: int
+    automorphisms: int
+    class_lower_bound: int
+
+
 GRAPH = "H5:m8#2"
 N_ORBITS = 996
+INSTANCES = {
+    "H5:m8#1": Instance("H5:m8#1", "m8_1", 2382, 4, 152348),
+    GRAPH: Instance(GRAPH, "m8_2", N_ORBITS, 8, 76493),
+}
+DEFAULT = INSTANCES[GRAPH]
 
 
 @cache
-def inputs():
-    graph = enum_star.StarEnumerator(GRAPH)
-    assert graph.m == 8 and len(graph.orbits) == N_ORBITS
+def inputs(instance=DEFAULT):
+    graph = enum_star.StarEnumerator(instance.name)
+    assert graph.m == 8 and len(graph.orbits) == instance.orbits
+    assert len(graph.maps) == instance.automorphisms
     assert all(len(orbit.stabilizer) == 1 for orbit in graph.orbits)
     return graph, girth5.split_patterns(graph.m)
 
@@ -56,8 +72,8 @@ class SplitAverages:
 
 
 @cache
-def split_averages():
-    _, groups = inputs()
+def split_averages(instance=DEFAULT):
+    _, groups = inputs(instance)
     return SplitAverages(groups)
 
 
@@ -93,25 +109,27 @@ def verify_witness(rule, bad, bound):
     return f"weights={rule.weights} pi={tuple(map(str, pi))} value={value} bound={bound}"
 
 
-def checkpoint(directory, orbit):
-    return directory / f"orbit-{orbit:03d}.json"
+def checkpoint(directory, orbit, instance=DEFAULT):
+    # Keep existing wheel runs resumable and separate the two graphs in a shared directory.
+    prefix = "orbit" if instance == DEFAULT else f"{instance.tag}-orbit"
+    return directory / f"{prefix}-{orbit:03d}.json"
 
 
-def read_row(directory, orbit):
-    record = json.loads(checkpoint(directory, orbit).read_bytes())
+def read_row(directory, orbit, instance=DEFAULT):
+    record = json.loads(checkpoint(directory, orbit, instance).read_bytes())
     row = record["row"]
     assert record["sha256"] == sha256(encode(row)).hexdigest()
-    assert (row["graph"], row["orbit"], row["bound"]) == (GRAPH, orbit, 2)
+    assert (row["graph"], row["orbit"], row["bound"]) == (instance.name, orbit, 2)
     assert row["classes"] == row["certified"] == len(row["keys"]) > 0
-    assert row["labelled"] == 8 * row["classes"]
+    assert row["labelled"] == instance.automorphisms * row["classes"]
     assert row["keys"] == sorted(set(row["keys"]))
     assert 0 <= row["split"] <= row["certified"] and row["cuts"] >= row["split"]
     return row
 
 
-def run_orbit(directory, orbit):
-    graph, groups = inputs()
-    averages = split_averages()
+def run_orbit(directory, orbit, instance=DEFAULT):
+    graph, groups = inputs(instance)
+    averages = split_averages(instance)
     layers = graph.orbits[orbit].layers
     _, _, choices, _ = graph._comparisons(layers)
     enum_stats, cert_stats = Counter(), girth5.Statistics()
@@ -133,51 +151,56 @@ def run_orbit(directory, orbit):
     certified, split, cuts, depth = cert_stats.counts()
     assert certified == len(set(keys)) == len(keys) == enum_stats["classes"]
     assert labelled == len(graph.maps) * certified and certified > 0
-    row = dict(graph=GRAPH, orbit=orbit, bound=2, coefficients="batched",
+    row = dict(graph=instance.name, orbit=orbit, bound=2, coefficients="batched",
                layers=layers, choices=choices,
                keys=sorted(keys), classes=len(keys), labelled=labelled, certified=certified,
                split=split, cuts=cuts, depth=depth, enum_cpu_s=round(enum_cpu, 6),
                cert_cpu_s=round(cert_cpu, 6))
     record = dict(row=row, sha256=sha256(encode(row)).hexdigest())
-    write_atomic(checkpoint(directory, orbit), encode(record))
+    write_atomic(checkpoint(directory, orbit, instance), encode(record))
     return orbit, certified
 
 
-def run(args):
+def run(args, instance=DEFAULT):
     start, stop = args.orbits
     args.directory.mkdir(parents=True, exist_ok=True)
     pending = []
     classes = completed = 0
     for orbit in range(start, stop):
-        if checkpoint(args.directory, orbit).exists():
-            classes += read_row(args.directory, orbit)["classes"]
+        if checkpoint(args.directory, orbit, instance).exists():
+            classes += read_row(args.directory, orbit, instance)["classes"]
             completed += 1
         else:
             pending.append(orbit)
-    print(f"{GRAPH} orbits=[{start},{stop}) resumed={completed} pending={len(pending)}", flush=True)
+    print(f"{instance.name} orbits=[{start},{stop}) resumed={completed} pending={len(pending)}", flush=True)
     if pending:
         with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-            jobs = [pool.submit(run_orbit, args.directory, i) for i in pending]
-            for job in as_completed(jobs):
-                _, count = job.result()
-                classes += count
-                completed += 1
-                if completed % 100 == 0:
-                    print(f"completed={completed} certified_classes={classes}", flush=True)
+            jobs = [pool.submit(run_orbit, args.directory, i, instance) for i in pending]
+            try:
+                for job in as_completed(jobs):
+                    _, count = job.result()
+                    classes += count
+                    completed += 1
+                    if completed % 100 == 0:
+                        print(f"completed={completed} certified_classes={classes}", flush=True)
+            except BaseException:
+                for job in jobs:
+                    job.cancel()
+                raise
     print(f"orbits={completed} enumerated={classes} certified={classes} rc=0")
     return 0
 
 
-def collect(args):
-    graph, _ = inputs()
+def collect(args, instance=DEFAULT):
+    graph, _ = inputs(instance)
     args.output.mkdir(parents=True, exist_ok=True)
     counters = ("classes", "labelled", "certified", "split", "cuts", "enum_cpu_s", "cert_cpu_s")
     columns = ("orbit", "verdict", *counters, "depth", "coefficients")
     totals = Counter()
-    catalog = [encode(dict(graph=GRAPH, edges=graph.edges, orbits=N_ORBITS, bound=2))]
+    catalog = [encode(dict(graph=instance.name, edges=graph.edges, orbits=instance.orbits, bound=2))]
     tsv = ["\t".join(columns)]
-    for i in range(N_ORBITS):
-        row = read_row(args.directory, i)
+    for i in range(instance.orbits):
+        row = read_row(args.directory, i, instance)
         assert tuple(row["layers"]) == graph.orbits[i].layers
         _, _, choices, _ = graph._comparisons(graph.orbits[i].layers)
         assert list(map(tuple, row["choices"])) == choices
@@ -187,13 +210,13 @@ def collect(args):
         tsv.append("\t".join(str(row[k]) for k in columns))
         catalog.append(encode([i, row["layers"], row["choices"], row["keys"]]))
         totals.update({k: row[k] for k in counters})
-    assert totals["classes"] == totals["certified"] >= 76493
-    table = args.output / "m8_2_orbits.tsv"
+    assert totals["classes"] == totals["certified"] >= instance.class_lower_bound
+    table = args.output / f"{instance.tag}_orbits.tsv"
     write_atomic(table, ("\n".join(tsv) + "\n").encode("ascii"))
     data = b"\n".join(catalog) + b"\n"
-    path = args.output / "m8_2_classes.jsonl.gz"
+    path = args.output / f"{instance.tag}_classes.jsonl.gz"
     write_atomic(path, gzip.compress(data, mtime=0))
-    print(f"{GRAPH} orbits={N_ORBITS} bound=2 classes={totals['classes']} "
+    print(f"{instance.name} orbits={instance.orbits} bound=2 classes={totals['classes']} "
           f"labelled={totals['labelled']} certified={totals['certified']}")
     print(f"classes_needing_subdivision={totals['split']} bisections={totals['cuts']} "
           f"enum_cpu_s={totals['enum_cpu_s']:.3f} cert_cpu_s={totals['cert_cpu_s']:.3f} "
@@ -203,11 +226,11 @@ def collect(args):
     return 0
 
 
-def negative(count):
-    graph, groups = inputs()
-    averages = split_averages()
+def negative(count, instance=DEFAULT):
+    graph, groups = inputs(instance)
+    averages = split_averages(instance)
     bound, tested, failures = Fraction(19, 10), 0, 0
-    rules = chain.from_iterable(graph.rules(i) for i in range(N_ORBITS))
+    rules = chain.from_iterable(graph.rules(i) for i in range(instance.orbits))
     for rule in islice(rules, count):
         tested += 1
         values = averages.values(rule.table)
@@ -226,10 +249,11 @@ def negative(count):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--graph", choices=INSTANCES, default=GRAPH)
     sub = parser.add_subparsers(dest="command", required=True)
     census = sub.add_parser("run", help="resume the requested half-open orbit range")
     census.add_argument("directory", type=Path)
-    census.add_argument("--orbits", nargs=2, type=int, default=(0, N_ORBITS), metavar=("START", "STOP"))
+    census.add_argument("--orbits", nargs=2, type=int, metavar=("START", "STOP"))
     census.add_argument("--jobs", type=int, default=1)
     pack = sub.add_parser("collect", help="verify all checkpoints and export the catalog and TSV")
     pack.add_argument("directory", type=Path)
@@ -237,15 +261,18 @@ def main():
     neg = sub.add_parser("negative", help="run the weakened bound, exit 1 on verified failures")
     neg.add_argument("--classes", type=int, default=500)
     args = parser.parse_args()
+    instance = INSTANCES[args.graph]
     if args.command == "run":
-        if not (0 <= args.orbits[0] < args.orbits[1] <= N_ORBITS and args.jobs > 0):
-            parser.error("specify a nonempty range inside [0,996) and a positive worker count")
-        return run(args)
+        if args.orbits is None:
+            args.orbits = (0, instance.orbits)
+        if not (0 <= args.orbits[0] < args.orbits[1] <= instance.orbits and args.jobs > 0):
+            parser.error(f"specify a nonempty range inside [0,{instance.orbits}) and a positive worker count")
+        return run(args, instance)
     if args.command == "collect":
-        return collect(args)
+        return collect(args, instance)
     if args.classes < 1:
         parser.error("--classes must be positive")
-    return negative(args.classes)
+    return negative(args.classes, instance)
 
 
 if __name__ == "__main__":

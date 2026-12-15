@@ -1,4 +1,4 @@
-"""Independent stdlib sampler and full-table membership check for the H5:m8#2 catalog."""
+"""Independent stdlib sampler and full-table membership check for five-vertex eight-edge catalogs."""
 import argparse
 from functools import cache
 import gzip
@@ -11,19 +11,23 @@ import random
 if not __debug__:
     raise SystemExit("run without -O so that the checks execute")
 
-# K5 with the disjoint edges 14 and 23 removed, in lg_check's edge order.
-EDGES = ((0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 4), (3, 4))
+# Missing edges of K5, number of star orbits and order of the automorphism group.
+GRAPHS = {
+    "H5:m8#1": ({(2, 4), (3, 4)}, 2382, 4),
+    "H5:m8#2": ({(1, 4), (2, 3)}, 996, 8),
+}
+EDGES = tuple(e for e in combinations(range(5), 2) if e not in GRAPHS["H5:m8#2"][0])
 SIZE = 1 << len(EDGES)
 MASKS = range(SIZE)
 
 
-def is_matching(mask):
-    ends = [v for i, e in enumerate(EDGES) if mask >> i & 1 for v in e]
+def is_matching(mask, graph_edges=EDGES):
+    ends = [v for i, e in enumerate(graph_edges) if mask >> i & 1 for v in e]
     return len(ends) == len(set(ends))
 
 
-def connected_edges(mask):
-    edges = [set(e) for i, e in enumerate(EDGES) if mask >> i & 1]
+def connected_edges(mask, graph_edges=EDGES):
+    edges = [set(e) for i, e in enumerate(graph_edges) if mask >> i & 1]
     vertices = set(edges[0])
     for _ in edges:
         for edge in edges:
@@ -38,7 +42,10 @@ class ClassList:
     def __init__(self, path):
         with gzip.open(path, "rt") as catalog:
             header = json.loads(next(catalog))
-            assert header == dict(graph="H5:m8#2", edges=list(map(list, EDGES)), orbits=996, bound=2)
+            self.graph = header["graph"]
+            missing, count, symmetries = GRAPHS[self.graph]
+            self.edges = tuple(e for e in combinations(range(5), 2) if e not in missing)
+            assert header == dict(graph=self.graph, edges=list(map(list, self.edges)), orbits=count, bound=2)
             self.rows = {}
             self.by_layers = {}
             for line in catalog:
@@ -47,22 +54,22 @@ class ClassList:
                 assert keys and 0 <= keys[0] <= keys[-1] < 1 << len(pairs)
                 self.rows[i] = tuple(layers), pairs, frozenset(keys)
                 self.by_layers[tuple(layers)] = i
-        assert len(self.rows) == len(self.by_layers) == 996
-        self.matchings = [m for m in MASKS if is_matching(m)]
+        assert len(self.rows) == len(self.by_layers) == count
+        self.matchings = [m for m in MASKS if is_matching(m, self.edges)]
         self.options = [[m for m in self.matchings if m & x == m] for x in MASKS]
-        self.pairs = [(i, j) for i, j in combinations(range(len(EDGES)), 2)
-                      if set(EDGES[i]) & set(EDGES[j])]
+        self.pairs = [(i, j) for i, j in combinations(range(len(self.edges)), 2)
+                      if set(self.edges[i]) & set(self.edges[j])]
         self.maps = []
         for perm in permutations(range(5)):
-            edges = [tuple(sorted((perm[u], perm[v]))) for u, v in EDGES]
-            if set(edges) == set(EDGES):
-                image = [1 << EDGES.index(e) for e in edges]
+            edges = [tuple(sorted((perm[u], perm[v]))) for u, v in self.edges]
+            if set(edges) == set(self.edges):
+                image = [1 << self.edges.index(e) for e in edges]
                 self.maps.append([sum(b for i, b in enumerate(image) if x >> i & 1) for x in MASKS])
-        assert len(self.maps) == 8
+        assert len(self.maps) == symmetries
 
         # All connected components that can occur in a symmetric difference.
         self.supports = sorted({m | n for m, n in combinations(self.matchings, 2)
-                                if not m & n and connected_edges(m | n)})
+                                if not m & n and connected_edges(m | n, self.edges)})
         self.supersets = [sum(1 << x for x in MASKS if x & c == c) for c in MASKS]
         # For each local winner, list the matchings it can strictly improve by replacement.
         self.improves = {(c, w): [i for i, m in enumerate(self.matchings)
@@ -77,7 +84,7 @@ class ClassList:
     def canonical(self, table):
         if len(table) != SIZE or any(m < 0 or m & ~x for x, m in enumerate(table)):
             raise ValueError("expected a winning submask for each of the 256 retained sets")
-        higher = [0] * len(EDGES)
+        higher = [0] * len(self.edges)
         for i, j in self.pairs:
             a, b = 1 << i, 1 << j
             winner = table[a | b]
@@ -112,7 +119,7 @@ class ClassList:
     def fixed_comparisons(self, orbit):
         layers, pairs, _ = self.rows[orbit]
         weights = [next(rank * SIZE + (1 << i) for rank, layer in enumerate(reversed(layers), 1)
-                        if layer >> i & 1) for i in range(len(EDGES))]
+                        if layer >> i & 1) for i in range(len(self.edges))]
         base = self.table(weights)
         undecided = {a | b for a, b in pairs}
         assert len(undecided) == len(pairs) and undecided <= set(self.supports)
@@ -183,7 +190,7 @@ def main():
     rng = random.Random(args.seed)
     seen = set()
     for j in range(args.samples):
-        weights = [SIZE * rng.randint(1, 10**6) + (1 << i) for i in range(len(EDGES))]
+        weights = [SIZE * rng.randint(1, 10**6) + (1 << i) for i in range(len(catalog.edges))]
         table = catalog.table(weights)
         seen.add(catalog.lookup(table))
         if j == 0:

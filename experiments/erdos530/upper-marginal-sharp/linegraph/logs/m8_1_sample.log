@@ -1,0 +1,3 @@
+full_catalog_round_trips=628330 full_tables_sha256=9261742f7613cbf15dc0a802024429dd7d09a07eed272bbc3f05635c28c7a9f5
+seed=530804 independent_integer_vectors=100000 distinct_classes=70281 hit_orbits=2382
+all 256 winners matched for each vector; corrupted full-set winner rejected; rc=0

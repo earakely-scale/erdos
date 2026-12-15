@@ -49,6 +49,45 @@ python3 -IB enum_star.py enumerate 'H5:m8#2' --orbits 498 499 > orbit498.jsonl
 
 **[cited: supplied Erdős #530 papers, abstracts]** Phal–Gemini prove an upper coefficient below one. Bailleul–Riblet prove the lower coefficient $1/(3\sqrt3)$. The October 2026 sidon-palomar report is the earliest proof in the supplied collection of $2/(3\sqrt3)$, also proved by Park. [Phal–Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [October report](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex) · [Park](https://doi.org/10.5281/zenodo.24528338)
 
+## The eight-edge graph H5:m8#1
+
+**[computation]** Let $H$ be $K_5$ with the incident edges $24$ and $34$ removed. The catalog edge order is $01,02,03,04,12,13,14,23$. Retain each edge $e$ independently with probability $\pi_e$. For a rule selecting a matching of the retained edges, let $\gamma_e$ be its probability of selecting $e$ when $e$ is forced present. For every $\pi\in[0,1]^8$, every generic positive maximum-weight rule on $H$ satisfies
+
+$$
+\sum_{e\in E(H)} \pi_e(2-\pi_e)\gamma_e^2 \le 2 .
+$$
+
+**[computation]** The census certified all **628,330 classes**, representing **2,513,320 labelled rules** in 2,382 star-order orbits. The orbit counts ranged from 15 to 2,824 classes. The total exceeds the constructive lower bound of 152,348 classes in task t-8400782b76, message 43711. The original Bernstein box sufficed for 445,304 classes. The other 183,026 required 209,761 midpoint bisections altogether, with maximum depth 2. [Census and certificate log](logs/m8_1.log) · [Counts, verdicts and timings per orbit](logs/m8_1_orbits.tsv)
+
+**[proved]** The four automorphisms counted here are the full automorphism group of $L(H)$. Edge $01$ is the unique line-graph vertex of degree six, and $23$ is its unique non-neighbour among the other vertices. The two remaining degree-four vertices are $04$ and $14$. The degree-five vertices $02,03,12,13$ form a square. Each of $04,14$ identifies one side, and each vertex on that side has a unique neighbour on the opposite side. The images of $04$ and of one vertex on its side therefore determine the automorphism, giving at most four choices. Swapping $0,1$ and swapping $2,3$ realize all four.
+
+**[computation]** Let $G$ be a finite graph and let $S\subseteq V(G)$ induce a copy of $H$. The displayed inequality with the sum over $E(G[S])$ holds for **every matching rule on $G$**, including every randomized maximum-matching rule. For strictly positive retentions on $H$, the support-function lemma extends the generic-weight certificates to every rule. For a fixed conditional law of the matching on each retained set, $\gamma_e$ is a polynomial in the other retentions, so continuity includes zero coordinates. Lemma L2 restricts any rule on $L(G)$ to the induced edges with the same $\gamma_e$ for each of them. On $L(H)$ itself, nonnegativity together with the star, triangle and full five-vertex inequalities describes the matching polytope. Thus (C) and (C_max) hold on $L(H)$. [Support-function Lemma 1d](../cmax/NOTES.md) · [Line-graph Lemma L2](NOTES.md)
+
+**[proved]** The two missing edges of an eight-edge simple graph on five vertices either share a vertex or form a matching. The second case is the wheel H5:m8#2. Together the two censuses prove the odd-set inequality on every line graph for every five-vertex set inducing exactly eight edges. [Wheel census](#the-eight-edge-graph-h5m82)
+
+**[proved]** Every edge of $H$ has a disjoint edge. The three remaining vertices support three possible edges, at most two of which were removed. A positive maximum-weight matching of the full graph therefore has exactly two edges and attains equality at $\pi\equiv1$. **[computation]** At the weakened bound $19/10$, all 500 control classes failed. The first recorded witness had all eight retentions equal to one and exact value 2. The control exited with status 1. [Negative-control log](logs/m8_1_negative.log)
+
+**[computation]** The pilot sampled ten star-order orbits uniformly, then ten distinct classes uniformly within each. On those 100 classes, the two accepted checkers agreed on every one of the 6,561 root coefficients and certified every class. The measured means were 40.86 ms per class for `lg_check` and 10.47 ms for the reference `girth5` coefficient and certificate loops. Before the census, this sample projected 404,464 classes (estimated standard error 114,635), 0.228 core-hours for enumeration, 4.980 for certification with `lg_check` and 1.246 for certification with `girth5`. [Pilot measurements](logs/m8_1_pilot.log)
+
+**[computation]** The exhaustive run used `StarEnumerator.rules` to enumerate the witnessed classes. For each table it summed the accepted midpoint checker's split groups with integer arrays. Each scaled sum is at most $8\cdot256$ and the first table of every orbit also matched the reference coefficient loop. All subdivisions used the checker's Python-integer arithmetic. Timing each orbit’s rule loop from its first enumeration step through its last certificate gave 1,255.41 worker-CPU seconds for enumeration and key encoding and 1,568.70 for certification, totaling **2,824.11 worker-CPU seconds**. [Enumerator](enum_star.py) · [Midpoint checker](../alpha2/girth5.py) · [Census program](m8_2.py)
+
+**[proved]** Each catalog row lists the orbit ID, successive source layers, unresolved pairs $(A_j,B_j)$ of matchings and sorted class keys. Bit $j$ selects $B_j$ when set and $A_j$ otherwise. The star order fixes the other connected comparisons. To reconstruct a table, discard a matching $M$ on retained set $X$ whenever a local winner on $C\subseteq X$ can replace $M\cap C$ with a strict improvement. Every losing matching admits such a replacement on a component of its symmetric difference with the true winner. This determines all 256 winning masks from each key. [Compressed class list](logs/m8_1_classes.jsonl.gz)
+
+**[computation]** The independent standard-library reader reconstructed all 628,330 tables and recovered their orbit IDs and keys. For a separate sample it drew each base weight uniformly from $1$ through $10^6$, multiplied it by 256 and added the edge’s distinct power of two. It maximized these generic weights over all matchings of every retained set. All 256 winners matched the corresponding catalog entry for every one of 100,000 vectors (seed 530804), spanning 70,281 distinct classes and 2,382 star orbits. The reader detected a corrupted winner on the full retained set. For the nine-edge deletion check, `ClassList(path).lookup(table)` accepts a table in the edge order above and returns its canonical orbit ID and key after comparing every winner. [Independent reader](m8_2_sample.py) · [Membership log and full-table checksum](logs/m8_1_sample.log)
+
+**[computation]** As a regression check on the shared tools, collecting the wheel’s saved checkpoints reproduced its published class archive and orbit table byte for byte. The independent reader also reproduced the wheel’s complete-table audit and 50,000-vector sample log byte for byte. [Wheel verification log](logs/m8_2_sample.log)
+
+Run the following in the `linegraph` directory. The checker writes one atomic checkpoint per orbit and validates completed checkpoints on restart. Distinct filenames let the two graphs share a checkpoint directory. The `--orbits START STOP` option selects a half-open range. Parallel progress lines follow worker completion order. The uncompressed catalog checksum and the per-orbit class and subdivision counts reproduce across runs. The CPU columns record the time of each run. The final negative-control command exits with status 1.
+
+```sh
+orbit_dir=$(mktemp -d)
+python3 -IB m8_2_pilot.py --graph 'H5:m8#1'
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB m8_2.py --graph 'H5:m8#1' run "$orbit_dir" --jobs 4
+python3 -IB m8_2.py --graph 'H5:m8#1' collect "$orbit_dir" "$orbit_dir/replay"
+python3 -ISB m8_2_sample.py "$orbit_dir/replay/m8_1_classes.jsonl.gz" --audit-catalog --samples 100000 --seed 530804
+python3 -IB m8_2.py --graph 'H5:m8#1' negative --classes 500
+```
+
 ## The eight-edge graph H5:m8#2
 
 **[computation]** This graph is the four-cycle $1,2,4,3,1$ with hub $0$, equivalently $K_5$ with the disjoint edges $14$ and $23$ removed. In catalog order its edges are $01,02,03,04,12,13,24,34$. Each has its own independent retention probability $\pi_e$. For a matching rule $f$, let $\gamma_e$ be the probability that $f$ selects $e$ when $e$ is forced present and the other edges retain their given probabilities. The full odd-set inequality is

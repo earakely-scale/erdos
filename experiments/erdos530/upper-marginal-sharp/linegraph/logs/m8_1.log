@@ -1,0 +1,33 @@
+H5:m8#1 orbits=[0,2) resumed=0 pending=2
+orbits=2 enumerated=684 certified=684 rc=0
+H5:m8#1 orbits=[0,2382) resumed=2 pending=2380
+completed=100 certified_classes=63986
+completed=200 certified_classes=111668
+completed=300 certified_classes=167889
+completed=400 certified_classes=226155
+completed=500 certified_classes=248697
+completed=600 certified_classes=269343
+completed=700 certified_classes=295617
+completed=800 certified_classes=321868
+completed=900 certified_classes=358722
+completed=1000 certified_classes=375608
+completed=1100 certified_classes=403271
+completed=1200 certified_classes=419789
+completed=1300 certified_classes=436387
+completed=1400 certified_classes=448664
+completed=1500 certified_classes=456756
+completed=1600 certified_classes=464780
+completed=1700 certified_classes=508069
+completed=1800 certified_classes=534169
+completed=1900 certified_classes=554747
+completed=2000 certified_classes=572407
+completed=2100 certified_classes=581706
+completed=2200 certified_classes=602484
+completed=2300 certified_classes=620431
+orbits=2382 enumerated=628330 certified=628330 rc=0
+H5:m8#1 orbits=[0,2382) resumed=2382 pending=0
+orbits=2382 enumerated=628330 certified=628330 rc=0
+H5:m8#1 orbits=2382 bound=2 classes=628330 labelled=2513320 certified=628330
+classes_needing_subdivision=183026 bisections=209761 enum_cpu_s=1255.410 cert_cpu_s=1568.702 total_cpu_s=2824.113
+uncompressed_class_list_sha256=dc6fe70178ebbec542a0e3e836c1df2893abe01a44ed9160454e73f0ef02c021
+all orbit checkpoints verified; rc=0
