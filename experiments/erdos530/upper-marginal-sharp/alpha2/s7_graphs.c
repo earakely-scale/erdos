@@ -13,14 +13,15 @@
 #error "This checker requires assertions"
 #endif
 
-enum { MAX_N = 9, SIZE = 1 << MAX_N, MAX_M = 16 };
+enum { MAX_N = 11, SIZE = 1 << MAX_N, MAX_M = 20 }; /* 20! < 2^64 */
 typedef uint16_t Mask;
 
 static int n, m, size, full, edge[MAX_M], adj[MAX_N];
 static int contained[SIZE], outside[SIZE], endpoints[SIZE], pc[SIZE];
 static int one_side[SIZE][SIZE];
-static Mask (*prefix_neighbors)[SIZE];
-static uint64_t factorial[MAX_M + 1], nodes, covered;
+static uint64_t factorial[MAX_M + 1], nodes;
+/* Covered edge lists can exceed 2^64 summed over patterns (n = 11, m = 19). */
+static unsigned __int128 covered;
 
 static int first_bit(int mask) { return __builtin_ctz((unsigned)mask); }
 
@@ -59,15 +60,27 @@ static void init_graph(void) {
             one_side[x][p] = pc[p & outside[x]] + inside;
         }
     }
-    prefix_neighbors = calloc((size_t)1 << m, sizeof *prefix_neighbors);
-    assert(prefix_neighbors);
-    for (int used = 1; used < (1 << m); ++used) {
-        int e = edge[first_bit(used)], previous = used & (used - 1);
-        for (int x = 0; x < size; ++x) {
-            int other = (e & x) ? e & ~x : 0;
-            prefix_neighbors[used][x] = prefix_neighbors[previous][x] | other;
-        }
+}
+
+/* Exterior vertices joined to x by an edge of the set used (computed on demand;
+   the former table indexed by every edge subset needs 2^m * 2^n entries). */
+static int prefix_neighbors(int used, int x) {
+    int other = 0;
+    for (; used; used &= used - 1) {
+        int e = edge[first_bit(used)];
+        if (e & x) other |= e & ~x;
     }
+    return other;
+}
+
+static void print_u128(unsigned __int128 value) {
+    char digits[40];
+    int k = 0;
+    do {
+        digits[k++] = (char)('0' + (int)(value % 10));
+        value /= 10;
+    } while (value);
+    while (k) putchar(digits[--k]);
 }
 
 /* x is edgeless, y has an edge, and p is either its exact pivot mask or
@@ -119,11 +132,11 @@ static void visit(int used, int depth, int next, int total, int count) {
         Split s = active[depth][i];
         int changed = 0;
         if (!s.px && (s.x & e) == e) {
-            s.px = e | prefix_neighbors[used][s.x];
+            s.px = e | prefix_neighbors(used, s.x);
             changed = 1;
         }
         if (!s.py && (s.y & e) == e) {
-            s.py = e | prefix_neighbors[used][s.y];
+            s.py = e | prefix_neighbors(used, s.y);
             changed = 1;
         }
         if (changed) {
@@ -173,14 +186,15 @@ static void survey(void) {
             total += upper;
         }
         assert(2 * pair_count == (1 << pc[d]));
-        uint64_t previous = covered;
+        unsigned __int128 previous = covered;
         visit(0, 0, top, total, pair_count);
         assert(covered - previous == factorial[m - 1]);
         ++requests;
     }
     assert(feof(stdin) && requests);
-    printf("requests=%" PRIu64 " tails=%" PRIu64 " nodes=%" PRIu64
-           " scaled=%d denom=%d I=%d order=", requests, covered, nodes,
+    printf("requests=%" PRIu64 " tails=", requests);
+    print_u128(covered);
+    printf(" nodes=%" PRIu64 " scaled=%d denom=%d I=%d order=", nodes,
            best_scaled, size, best_i);
     for (int j = 0; j < m; ++j) printf("%s%d", j ? "," : "", best_order[j]);
     printf(" cpu=%.6f\n", (double)clock() / CLOCKS_PER_SEC);
@@ -214,7 +228,7 @@ static void evaluate(void) {
                 int e = edge[order[j]];
                 if ((e & x) == e) {
                     f[x] = e;
-                    edge_pv[x] = e | prefix_neighbors[used][x];
+                    edge_pv[x] = e | prefix_neighbors(used, x);
                     break;
                 }
                 used |= 1 << order[j];
@@ -258,6 +272,5 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[1], "survey")) survey();
     else if (!strcmp(argv[1], "evaluate")) evaluate();
     else return 2;
-    free(prefix_neighbors);
     return 0;
 }

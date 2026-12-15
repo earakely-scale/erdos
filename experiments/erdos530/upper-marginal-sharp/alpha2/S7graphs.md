@@ -4,6 +4,8 @@
 
 **[Proved from the computation]** Conjecture S7 therefore holds for every graph $H$ of odd girth at least seven on at most nine vertices and for every edge-first priority rule. On the complement $G$ this gives the rank inequality $\sum_v \rho_v\gamma_v^2\le 2$ at every independent retention vector, including for randomized maximum-cardinality rules. The finite certificate concerns the rank inequality. The unrestricted odd-girth conjecture remains open.
 
+**Ten vertices:** [S7graphs10.md](S7graphs10.md) extends this search to all 136 graphs on ten vertices (max $B=2$ on each) [exact computation], with the same code raised to $n\le11$.
+
 ## Splits and the edge-order bound [proved]
 
 Order the edges of $H$, then its vertices. On $Y\subseteq V$, let $f(Y)$ be the first structure contained in $Y$, with $f(\varnothing)=\varnothing$. Put $P(Y)=\{v\mid v\in f(Y\cup\{v\})\}$. Fix disjoint sets $I,D$. For a split $S\subseteq D$, put $X=I\cup S$, $Y=I\cup(D\setminus S)$, $R=I\cup D$, and $K=P(X)\cap P(Y)\cap R$. S7 asks for $\sum_{S\subseteq D}|K|\le 2\cdot 2^{|D|}$. The definitions and the clique swap below are from task t-20fcb0df8f, §§0–2. The edge-order bound is the one used on cycles in t-920f518374, thread entry 41232.
