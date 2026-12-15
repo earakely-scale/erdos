@@ -97,6 +97,7 @@ import ErdosSwarm.Erdos767Posa
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
 import ErdosSwarm.Erdos982
+import ErdosSwarm.Erdos987Linear
 import ErdosSwarm.Erdos990Counterexample
 import ErdosSwarm.Erdos1008Forest
 import ErdosSwarm.Erdos329
@@ -1205,6 +1206,19 @@ distinct distances to the other points (two circles with distinct centres meet i
 points). -/
 theorem erdos_982_variants_concyclic : type_of% @_root_.Erdos982.erdos_982.variants.concyclic :=
   @ErdosSwarm.Erdos982.concyclic
+
+/-- Erdős #987, Clunie's linear upper bound: the van der Corput sequence in `[0, 1)` has `A_k ≤ k`
+for every `k ≥ 1` (`k = 2^v u`, `u` odd: every partial sum has norm at most `2^v`). -/
+theorem erdos_987_variants_linear_upper_bound : type_of% @_root_.Erdos987.erdos_987.variants.linear_upper_bound :=
+  ErdosSwarm.Erdos987.linear_upper_bound
+
+/-- Erdős #987: the shifted van der Corput sequence `vdc (j + 1)` in `(0, 1)` has `A_k ≤ k + 1`. -/
+theorem erdos_987_variants_linear_upper_bound_clunie : type_of% @_root_.Erdos987.erdos_987.variants.linear_upper_bound_clunie :=
+  ErdosSwarm.Erdos987.linear_upper_bound_clunie
+
+/-- Erdős #987: the shifted van der Corput sequence in `(0, 1)` has `A_k ≤ 2k`. -/
+theorem erdos_987_variants_linear_upper_bound_weak : type_of% @_root_.Erdos987.erdos_987.variants.linear_upper_bound_weak :=
+  ErdosSwarm.Erdos987.linear_upper_bound_weak
 
 /-- Erdős #1008. A spanning forest witnesses the square-root bound with constant one. -/
 theorem erdos_1008_variants_lower_bound : type_of% @_root_.Erdos1008.erdos_1008.variants.lower_bound := by

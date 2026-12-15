@@ -1236,6 +1236,7 @@ import ErdosSwarm.Erdos151Exact
 import ErdosSwarm.Erdos151Ramsey
 import ErdosSwarm.Erdos983
 import ErdosSwarm.Erdos985Small
+import ErdosSwarm.Erdos987Linear
 import ErdosSwarm.Erdos934HTwoEven
 import ErdosSwarm.Erdos934HTwoOdd
 import ErdosSwarm.Erdos934DegreeTwo
