@@ -1,0 +1,5 @@
+W5: L = 6, M = L^16 = 2821109907456, |C| = |U| = 727, F = {}, target empty (|I| = 0), core degrees [3, 3, 3, 3, 3, 5], 10 edges all rule 4 'No', 721 isolated sites: OK
+W5: L = 6, M = L^16 = 2821109907456, |C| = |U| = 727, F = {}, target helper sites (|I| = 360), core degrees [3, 3, 3, 3, 3, 5], 10 edges all rule 4 'No', 721 isolated sites: OK
+C7bar: L = 5, M = L^16 = 152587890625, |C| = |U| = 708, F = {}, target empty (|I| = 0), core degrees [4, 4, 4, 4, 4, 4, 4], 14 edges all rule 4 'No', 701 isolated sites: OK
+C7bar: L = 5, M = L^16 = 152587890625, |C| = |U| = 708, F = {}, target helper sites (|I| = 350), core degrees [4, 4, 4, 4, 4, 4, 4], 14 edges all rule 4 'No', 701 isolated sites: OK
+ALL CHECKS PASSED

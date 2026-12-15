@@ -1,0 +1,115 @@
+random 40 of [1,80] (n = 40, q = n/span = 1/2), L = 3: 7 targets, 7 distinct terminal graphs, max degree 2
+   runs with an induced copy / total induced copies: C4 0/0, C5 0/0, C6 0/0, C7 0/0, C9 0/0, claw 0/0, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {'4no': 24, '4yes-diff': 34, '4yes-sum': 5}
+random 40 of [1,80] (n = 40, q = n/span = 1/2), L = 4: 7 targets, 7 distinct terminal graphs, max degree 3
+   runs with an induced copy / total induced copies: C4 3/5, C5 2/2, C6 1/1, C7 1/1, C9 1/1, claw 4/17, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 3; with a listed obstruction (induced C5/C7/C9 or C7bar): 3; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 1; with a K4 minor (not series-parallel): 0
+   edge origins {'4no': 62, '4yes-diff': 54, '4yes-sum': 16}
+   example induced C5 (target I = [1, 4, 5, 14, 29, 45, 50, 52, 79]): 18-22:4no, 22-29:4no, 29-51:4no, 51-54:4yes via (1, 4), 54-18:4no; I ∩ hole = [29]
+   example induced C7 (target I = [11, 12, 18, 37, 40, 51, 55, 75]): 14-17:4yes via (37, 40), 17-18:4yes via (11, 12), 18-43:4no, 43-29:4no, 29-27:4no, 27-63:4no, 63-14:4yes via (37, 40); I ∩ hole = [18]
+   atom outside 𝒢: 10 vertices, 11 edges, degrees [(2, 8), (3, 2)], induced odd holes {5: 0, 7: 1, 9: 1}, C7bar 0 (target I = [11, 12, 18, 37, 40, 51, 55, 75])
+random 40 of [1,80] (n = 40, q = n/span = 1/2), L = 5: 7 targets, 6 distinct terminal graphs, max degree 4
+   runs with an induced copy / total induced copies: C4 3/9, C5 1/2, C6 0/0, C7 0/0, C9 0/0, claw 3/22, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 1; with a listed obstruction (induced C5/C7/C9 or C7bar): 1; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 1; with a K4 minor (not series-parallel): 0
+   edge origins {'3yes-diff': 47, '3yes-sum': 2, '4no': 42, '4yes-diff': 16, '4yes-sum': 8}
+   example induced C5 (target I = [1, 4, 5, 14, 29, 45, 50, 52, 79]): 74-75:3yes via 5, 75-76:3yes via 5, 76-77:3yes via 5, 77-78:3yes via 5, 78-74:3yes via 5; I ∩ hole = []
+   atom outside 𝒢: 6 vertices, 7 edges, degrees [(2, 4), (3, 2)], induced odd holes {5: 2}, C7bar 0 (target I = [1, 4, 5, 14, 29, 45, 50, 52, 79])
+random 40 of [1,80] (n = 40, q = n/span = 1/2), L = 6: 7 targets, 2 distinct terminal graphs, max degree 0
+   runs with an induced copy / total induced copies: C4 0/0, C5 0/0, C6 0/0, C7 0/0, C9 0/0, claw 0/0, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {}
+random 60 of [1,150] (n = 60, q = n/span = 2/5), L = 3: 7 targets, 7 distinct terminal graphs, max degree 2
+   runs with an induced copy / total induced copies: C4 0/0, C5 0/0, C6 0/0, C7 0/0, C9 0/0, claw 0/0, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {'4no': 29, '4yes-diff': 45, '4yes-sum': 2}
+random 60 of [1,150] (n = 60, q = n/span = 2/5), L = 4: 7 targets, 7 distinct terminal graphs, max degree 3
+   runs with an induced copy / total induced copies: C4 4/5, C5 0/0, C6 1/1, C7 0/0, C9 0/0, claw 6/23, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {'2no': 1, '4no': 58, '4yes-diff': 83, '4yes-sum': 10}
+random 60 of [1,150] (n = 60, q = n/span = 2/5), L = 5: 7 targets, 7 distinct terminal graphs, max degree 4
+   runs with an induced copy / total induced copies: C4 5/9, C5 2/2, C6 3/4, C7 1/1, C9 2/5, claw 7/65, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 5; with a listed obstruction (induced C5/C7/C9 or C7bar): 4; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 3; with a K4 minor (not series-parallel): 1
+   edge origins {'2no': 1, '3yes-diff': 26, '3yes-sum': 3, '4no': 66, '4yes-diff': 86, '4yes-sum': 18}
+   example induced C5 (target I = []): 59-65:4no, 65-81:4no, 81-82:4no, 82-73:4no, 73-59:4no; I ∩ hole = []
+   example induced C7 (target I = [4, 22, 24, 32, 33, 59, 65, 82, 89, 101, 104, 135, 148]): 22-30:4no, 30-36:4no, 36-44:4yes via (24, 32), 44-77:4no, 77-47:4yes via (59, 65), 47-55:4yes via (24, 32), 55-22:4no; I ∩ hole = [22]
+   atom outside 𝒢: 17 vertices, 18 edges, degrees [(2, 15), (3, 2)], induced odd holes {5: 0, 7: 0, 9: 0}, C7bar 0 (target I = [33, 40, 54, 58, 77, 80, 89, 104, 137, 142, 143])
+   atom outside 𝒢: 16 vertices, 19 edges, degrees [(2, 11), (3, 4), (4, 1)], induced odd holes {5: 0, 7: 1, 9: 3}, C7bar 0 (target I = [4, 22, 24, 32, 33, 59, 65, 82, 89, 101, 104, 135, 148])
+random 60 of [1,150] (n = 60, q = n/span = 2/5), L = 6: 7 targets, 7 distinct terminal graphs, max degree 5
+   runs with an induced copy / total induced copies: C4 4/56, C5 1/8, C6 1/5, C7 1/3, C9 2/5, claw 4/178, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 2; with a listed obstruction (induced C5/C7/C9 or C7bar): 2; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 2; with a K4 minor (not series-parallel): 3
+   edge origins {'2no': 1, '3yes-diff': 116, '3yes-sum': 2, '4no': 35, '4yes-diff': 26, '4yes-sum': 18}
+   example induced C5 (target I = [12, 19, 21, 24, 44, 57, 65, 81, 92, 120, 142]): 22-24:3yes via 21, 24-47:3yes via 21, 47-39:4yes via (57, 65), 39-30:3yes via 21, 30-22:4yes via (57, 65); I ∩ hole = [24]
+   example induced C7 (target I = [12, 19, 21, 24, 44, 57, 65, 81, 92, 120, 142]): 24-47:3yes via 21, 47-39:4yes via (57, 65), 39-30:3yes via 21, 30-92:4yes via (57, 65), 92-100:4yes via (57, 65), 100-98:3yes via 21, 98-24:4yes via (57, 65); I ∩ hole = [24, 92]
+   atom outside 𝒢: 15 vertices, 19 edges, degrees [(2, 8), (3, 6), (4, 1)], induced odd holes {5: 0, 7: 0, 9: 1}, C7bar 0 (target I = [22, 27, 30, 36, 49, 65, 88, 95, 119, 120, 137])
+   atom outside 𝒢: 16 vertices, 22 edges, degrees [(2, 9), (3, 2), (4, 5)], induced odd holes {5: 5, 7: 1, 9: 4}, C7bar 0 (target I = [12, 19, 21, 24, 44, 57, 65, 81, 92, 120, 142])
+random 80 of [1,240] (n = 80, q = n/span = 1/3), L = 3: 7 targets, 7 distinct terminal graphs, max degree 2
+   runs with an induced copy / total induced copies: C4 0/0, C5 0/0, C6 0/0, C7 0/0, C9 0/0, claw 0/0, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {'4no': 40, '4yes-diff': 39, '4yes-sum': 4}
+random 80 of [1,240] (n = 80, q = n/span = 1/3), L = 4: 7 targets, 7 distinct terminal graphs, max degree 3
+   runs with an induced copy / total induced copies: C4 1/1, C5 0/0, C6 0/0, C7 0/0, C9 0/0, claw 6/19, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {'2no': 1, '3yes-diff': 11, '3yes-sum': 1, '4no': 41, '4yes-diff': 80, '4yes-sum': 4}
+random 80 of [1,240] (n = 80, q = n/span = 1/3), L = 5: 7 targets, 7 distinct terminal graphs, max degree 4
+   runs with an induced copy / total induced copies: C4 3/5, C5 2/2, C6 1/1, C7 1/1, C9 0/0, claw 7/69, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 2; with a listed obstruction (induced C5/C7/C9 or C7bar): 2; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 1; with a K4 minor (not series-parallel): 2
+   edge origins {'3yes-diff': 19, '4no': 96, '4yes-diff': 82, '4yes-sum': 1}
+   example induced C5 (target I = [10, 11, 29, 72, 74, 101, 112, 125, 140, 160, 209, 217]): 75-140:4no, 140-159:4no, 159-172:4no, 172-173:4yes via (10, 11), 173-75:4no; I ∩ hole = [140]
+   example induced C7 (target I = [11, 12, 50, 59, 72, 83, 90, 140, 160, 189, 192, 194, 206]): 172-173:4yes via (11, 12), 173-197:3yes via 83, 197-230:3yes via 83, 230-231:4yes via (11, 12), 231-207:3yes via 83, 207-240:3yes via 83, 240-172:4yes via (72, 140); I ∩ hole = []
+   atom outside 𝒢: 8 vertices, 10 edges, degrees [(2, 4), (3, 4)], induced odd holes {5: 1, 7: 1}, C7bar 0 (target I = [11, 12, 50, 59, 72, 83, 90, 140, 160, 189, 192, 194, 206])
+random 80 of [1,240] (n = 80, q = n/span = 1/3), L = 6: 7 targets, 7 distinct terminal graphs, max degree 5
+   runs with an induced copy / total induced copies: C4 6/9, C5 3/7, C6 4/17, C7 4/10, C9 3/13, claw 7/123, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 4; with a listed obstruction (induced C5/C7/C9 or C7bar): 4; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 4; with a K4 minor (not series-parallel): 4
+   edge origins {'2no': 1, '3yes-diff': 83, '4no': 115, '4yes-diff': 52, '4yes-sum': 19}
+   example induced C5 (target I = [12, 24, 90, 101, 123, 125, 133, 138, 139, 197, 206, 225]): 72-82:4yes via (123, 133), 82-83:4no, 83-89:4no, 89-140:4yes via (90, 139), 140-72:4no; I ∩ hole = []
+   example induced C7 (target I = [12, 13, 29, 70, 89, 100, 124, 189, 194, 209, 215, 217, 227]): 89-106:3yes via 29, 106-132:4no, 132-148:3yes via 29, 148-125:4no, 125-138:4no, 138-112:4no, 112-89:4no; I ∩ hole = [89]
+   atom outside 𝒢: 15 vertices, 18 edges, degrees [(2, 9), (3, 6)], induced odd holes {5: 0, 7: 1, 9: 0}, C7bar 0 (target I = [12, 13, 29, 70, 89, 100, 124, 189, 194, 209, 215, 217, 227])
+   atom outside 𝒢: 13 vertices, 16 edges, degrees [(2, 7), (3, 6)], induced odd holes {5: 1, 7: 1, 9: 2}, C7bar 0 (target I = [12, 24, 90, 101, 123, 125, 133, 138, 139, 197, 206, 225])
+random 100 of [1,400] (n = 100, q = n/span = 1/4), L = 3: 7 targets, 7 distinct terminal graphs, max degree 2
+   runs with an induced copy / total induced copies: C4 1/1, C5 0/0, C6 0/0, C7 0/0, C9 0/0, claw 0/0, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {'4no': 40, '4yes-diff': 36, '4yes-sum': 3}
+random 100 of [1,400] (n = 100, q = n/span = 1/4), L = 4: 7 targets, 7 distinct terminal graphs, max degree 3
+   runs with an induced copy / total induced copies: C4 1/1, C5 0/0, C6 0/0, C7 0/0, C9 0/0, claw 6/16, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {'4no': 54, '4yes-diff': 94, '4yes-sum': 10}
+random 100 of [1,400] (n = 100, q = n/span = 1/4), L = 5: 7 targets, 7 distinct terminal graphs, max degree 4
+   runs with an induced copy / total induced copies: C4 4/14, C5 1/2, C6 1/2, C7 2/6, C9 1/1, claw 7/98, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 3; with a listed obstruction (induced C5/C7/C9 or C7bar): 2; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 3; with a K4 minor (not series-parallel): 3
+   edge origins {'2no': 1, '3yes-diff': 38, '4no': 69, '4yes-diff': 109, '4yes-sum': 2}
+   example induced C5 (target I = [12, 29, 39, 61, 67, 76, 121, 124, 128, 193, 246, 286, 312, 382, 396]): 222-244:4yes via (39, 61), 244-241:4yes via (121, 124), 241-230:4no, 230-277:4yes via (29, 76), 277-222:4yes via (12, 67); I ∩ hole = []
+   example induced C7 (target I = [12, 39, 49, 78, 102, 189, 198, 257, 271, 272, 302, 314, 321, 369, 372, 390]): 139-230:4no, 230-239:4no, 239-244:4no, 244-191:3yes via 102, 191-188:4no, 188-241:3yes via 102, 241-139:4no; I ∩ hole = []
+   atom outside 𝒢: 13 vertices, 15 edges, degrees [(2, 9), (3, 4)], induced odd holes {5: 0, 7: 0, 9: 0}, C7bar 0 (target I = [12, 21, 61, 109, 134, 166, 169, 179, 208, 210, 230, 244, 302, 339, 382])
+   atom outside 𝒢: 15 vertices, 19 edges, degrees [(2, 9), (3, 4), (4, 2)], induced odd holes {5: 0, 7: 4, 9: 0}, C7bar 0 (target I = [12, 39, 49, 78, 102, 189, 198, 257, 271, 272, 302, 314, 321, 369, 372, 390])
+random 100 of [1,400] (n = 100, q = n/span = 1/4), L = 6: 7 targets, 7 distinct terminal graphs, max degree 5
+   runs with an induced copy / total induced copies: C4 7/40, C5 5/30, C6 6/36, C7 4/61, C9 5/90, claw 7/471, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 6; with a listed obstruction (induced C5/C7/C9 or C7bar): 6; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 6; with a K4 minor (not series-parallel): 6
+   edge origins {'2no': 1, '3yes-diff': 266, '3yes-sum': 1, '4no': 110, '4yes-diff': 61, '4yes-sum': 7}
+   example induced C5 (target I = [12, 21, 61, 109, 134, 166, 169, 179, 208, 210, 230, 244, 302, 339, 382]): 168-193:3yes via 134, 193-315:3yes via 134, 315-241:3yes via 134, 241-201:3yes via 61, 201-168:4no; I ∩ hole = []
+   example induced C7 (target I = [12, 21, 61, 109, 134, 166, 169, 179, 208, 210, 230, 244, 302, 339, 382]): 124-168:4no, 168-290:3yes via 134, 290-339:3yes via 61, 339-299:3yes via 61, 299-286:4yes via (166, 179), 286-246:3yes via 61, 246-124:3yes via 134; I ∩ hole = [339]
+   atom outside 𝒢: 41 vertices, 62 edges, degrees [(2, 15), (3, 13), (4, 10), (5, 3)], induced odd holes {5: 10, 7: 11, 9: 17}, C7bar 0 (target I = [12, 21, 61, 109, 134, 166, 169, 179, 208, 210, 230, 244, 302, 339, 382])
+   atom outside 𝒢: 13 vertices, 19 edges, degrees [(2, 4), (3, 7), (4, 1), (5, 1)], induced odd holes {5: 5, 7: 0, 9: 0}, C7bar 0 (target I = [49, 67, 75, 79, 102, 121, 166, 172, 200, 241, 308, 319, 324, 341, 348, 385])
+interval [1,50] (n = 50, q = n/span = 1), L = 3: 7 targets, 7 distinct terminal graphs, max degree 2
+   runs with an induced copy / total induced copies: C4 0/0, C5 0/0, C6 0/0, C7 0/0, C9 0/0, claw 0/0, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {'4no': 22, '4yes-diff': 21}
+interval [1,50] (n = 50, q = n/span = 1), L = 4: 7 targets, 7 distinct terminal graphs, max degree 3
+   runs with an induced copy / total induced copies: C4 1/1, C5 0/0, C6 0/0, C7 0/0, C9 0/0, claw 2/3, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 0
+   edge origins {'4no': 26, '4yes-diff': 84, '4yes-sum': 2}
+interval [1,50] (n = 50, q = n/span = 1), L = 5: 7 targets, 7 distinct terminal graphs, max degree 4
+   runs with an induced copy / total induced copies: C4 2/45, C5 0/0, C6 1/11, C7 0/0, C9 0/0, claw 4/110, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 0; with a listed obstruction (induced C5/C7/C9 or C7bar): 0; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 0; with a K4 minor (not series-parallel): 2
+   edge origins {'4no': 45, '4yes-diff': 170, '4yes-sum': 6}
+interval [1,50] (n = 50, q = n/span = 1), L = 6: 7 targets, 7 distinct terminal graphs, max degree 5
+   runs with an induced copy / total induced copies: C4 5/13, C5 1/2, C6 1/4, C7 3/27, C9 1/4, claw 6/85, W5 0/0, C7bar 0/0
+   imperfect terminal graphs (any odd hole or odd antihole, exact): 3; with a listed obstruction (induced C5/C7/C9 or C7bar): 3; terminal graphs outside 𝒢 (clique-cutset atoms not perfect, C5 or C7): 3; with a K4 minor (not series-parallel): 6
+   edge origins {'3yes-diff': 23, '3yes-sum': 1, '4no': 122, '4yes-diff': 133, '4yes-sum': 6}
+   example induced C5 (target I = [4, 10, 14, 17, 33, 34, 45]): 15-28:3yes via 10, 28-30:4no, 30-34:3yes via 10, 34-38:3yes via 10, 38-15:3yes via 10; I ∩ hole = [34]
+   example induced C7 (target I = [11, 13, 14, 18, 26, 36, 47]): 17-19:4yes via (11, 13), 19-26:4no, 26-24:4yes via (11, 13), 24-20:4no, 20-18:4yes via (11, 13), 18-23:4no, 23-17:4no; I ∩ hole = [18, 26]
+   atom outside 𝒢: 15 vertices, 23 edges, degrees [(2, 6), (3, 4), (4, 3), (5, 2)], induced odd holes {5: 0, 7: 1, 9: 0}, C7bar 0 (target I = [11, 13, 14, 18, 26, 36, 47])
+   atom outside 𝒢: 8 vertices, 12 edges, degrees [(2, 2), (3, 5), (5, 1)], induced odd holes {5: 0, 7: 1}, C7bar 0 (target I = [9, 11, 32, 35, 43, 44, 49])
+TOTAL: 140 runs; runs with an induced copy: C4 50, C5 18, C6 20, C7 17, C9 15, claw 76, W5 0, C7bar 0
+TOTAL: imperfect terminal graphs (exact) 29; with a listed obstruction (C5/C7/C9/C7bar) 27; terminal graphs outside 𝒢: 24; with a K4 minor: 27
+ALL CHECKS PASSED

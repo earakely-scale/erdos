@@ -1,0 +1,4 @@
+random 60 of [1,150], L = 5, target 1 (I = [33, 40, 54, 58, 77, 80, 89, 104, 137, 142, 143]): atom outside 𝒢 with 17 vertices, shortest odd hole C11 on [35, 44, 52, 66, 81, 92, 98, 101, 115, 125, 149]
+random 100 of [1,400], L = 5, target 1 (I = [12, 21, 61, 109, 134, 166, 169, 179, 208, 210, 230, 244, 302, 339, 382]): atom outside 𝒢 with 13 vertices, shortest odd hole C11 on [179, 188, 191, 213, 222, 223, 230, 239, 261, 271, 299]
+2 imperfect runs without a listed obstruction
+ALL CHECKS PASSED

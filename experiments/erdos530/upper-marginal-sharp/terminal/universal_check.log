@@ -1,0 +1,14 @@
+Part T: 23 translates of C5 at B·(Sidon) + {0,1,3,7,12} in [1, 64844]: 1265 = C(23,2)·5 edge-free additive quadruples (|U| = 115, sqrt(M) = 254.6)
+Part R: q^2/c < 1 at q = k/100, k = 1..99, for c = q/(2-q) and c = q(2+q^3)/3 (exact)
+Part D: doubling {1,3} by t = 1 at q = 1/4: c = 1/7, R = 21/16, 7/8, 7/16, Γ = path 1-2-3-4; matching criterion t, 2t ∉ D(G) checked on 239 random cases; {1,3,8} ∪ ({1,3,8} + 20): 3 additive quadruples, edgeless terminal output for L = 3..8
+p = 101: P Sidon in [1, 20402], |P| = 101, m = sqrt(M) = 142.84; 5151 sums and 5050 positive differences all distinct, no 3-AP
+  (T1) is checked at the ambient M_amb = 6^16 = 2821109907456 (L = ceil(M_amb^(1/16)) = 6); at M = 20402 itself L = 2
+  H = C5            |H| =  5, Δ(H) = 2, α(H) = 2: 20 copies, |U| = 100, |E| = 100, α(G) = 40 = 0.2800·m, Δ(H) < L = 6, quadruples 0, ordered progressions 100 = |U| (diagonal only), V = D = 0
+  H = W5 (5-wheel)  |H| =  6, Δ(H) = 5, α(H) = 2: 16 copies, |U| = 96, |E| = 160, α(G) = 32 = 0.2240·m, Δ(H) < L = 6, quadruples 0, ordered progressions 96 = |U| (diagonal only), V = D = 0
+  H = C7bar         |H| =  7, Δ(H) = 4, α(H) = 2: 14 copies, |U| = 98, |E| = 196, α(G) = 28 = 0.1960·m, Δ(H) < L = 6, quadruples 0, ordered progressions 98 = |U| (diagonal only), V = D = 0
+  H = Petersen      |H| = 10, Δ(H) = 3, α(H) = 4: 10 copies, |U| = 100, |E| = 150, α(G) = 40 = 0.2800·m, Δ(H) < L = 6, quadruples 0, ordered progressions 100 = |U| (diagonal only), V = D = 0
+  H = claw K13      |H| =  4, Δ(H) = 3, α(H) = 3: 25 copies, |U| = 100, |E| = 75, α(G) = 75 = 0.5251·m, Δ(H) < L = 6, quadruples 0, ordered progressions 100 = |U| (diagonal only), V = D = 0
+  H = C9            |H| =  9, Δ(H) = 2, α(H) = 4: 11 copies, |U| = 99, |E| = 99, α(G) = 44 = 0.3080·m, Δ(H) < L = 6, quadruples 0, ordered progressions 99 = |U| (diagonal only), V = D = 0
+Part A: E α_a^max(G1 ⊔ G2) = E α_a^max(G1) + E α_a^max(G2) exactly in 12 random (a, π) cases
+Part O: C4 at q = 1/2, a = (4,3,1,3): best maximum rule E a(f(X)) = 4, best of the 24 lexicographic orders = 63/16
+ALL CHECKS PASSED
