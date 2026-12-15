@@ -1109,6 +1109,7 @@ import ErdosSwarm.Erdos287Prime
 import ErdosSwarm.Erdos290
 import ErdosSwarm.Erdos291Gcd
 import ErdosSwarm.Erdos295ExistsK
+import ErdosSwarm.Erdos308Small
 import ErdosSwarm.Erdos292Egyptian
 import ErdosSwarm.Erdos1171MonoK
 import ErdosSwarm.Erdos1179LowerBound
