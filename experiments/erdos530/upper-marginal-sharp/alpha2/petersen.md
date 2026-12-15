@@ -1,0 +1,67 @@
+# The rank inequality on the Petersen complement
+
+**[computation]** On the line graph of $K_5$, the rank inequality $x(V)\le 2$ holds throughout $[0,1]^{10}$ for 256 sampled generic maximum-cardinality matching rules with weight tiebreaks and 256 sampled abstract edge-first rules. Every tested rule attains 2 at full retention. Cutting the ten coordinates at $1/2$ gives one fixed grid of 1,024 boxes for both samples. The rank inequality for every maximum-cardinality rule on this graph remains open. [Certificates for individual rules](logs/petersen_sample.log)
+
+| Rule sample | Rules | Certified on the unsplit cube | Leaves per rule | Maximum tree depth | Smallest root slack coefficient |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Generic weights | 256 | 0 | 3–13 | 5 | $-1/8$ |
+| Abstract edge-first | 256 | 66 | 1–6 | 3 | $-1/8$ |
+
+## What the certificates check
+
+Label the vertices of the Petersen graph $P$ by the ten edges of $K_5$ in lexicographic order from $01$ to $34$. Adjacency in $P$ means disjointness in $K_5$, so $\overline P=L(K_5)$. A generic rule first maximizes matching cardinality on the retained edges $X$, then maximizes the sum of the edge weights $a_e$. An abstract rule orders the 15 two-edge matchings and the ten singleton matchings independently and chooses the first available matching of maximum size. The checker enumerates the maximum matchings independently from their $K_5$ endpoints. It verifies the chosen matching and its tiebreak on all 1,024 retained sets for each sampled rule. [Checker](petersen.py) · [Line-graph reduction, §1](../linegraph/NOTES.md)
+
+Write $\gamma_e$ for the probability of selecting $e$ with $e$ forced present and $\rho_e=\pi_e(2-\pi_e)$. For $S(\pi)=\sum_e\rho_e\gamma_e^2$, the checker imports the two-copy Bernstein coefficients and midpoint subdivision used in the eight- and nine-vertex experiments. The 59,049 root coefficients of $2-S$ have common denominator 1,024. After $d$ cuts the coefficients have common denominator $1{,}024\cdot4^d$. Integer comparisons therefore certify the signs exactly. De Casteljau subdivision preserves nonnegativity, so the per-rule leaves certify all their subboxes on the common grid. For each rule, the smallest slack over its whole cube is zero, attained at $\pi=\mathbf1$. This corner is one of the final Bernstein coefficients. Certifying all generic rules would extend the result to every randomized maximum-matching rule by Lemma L1 of the line-graph reduction. [Coefficient identity and subdivision](girth5.md) · [Nine-vertex extension](girth5_n9.md) · [Lemma L1](../linegraph/NOTES.md)
+
+The two families needed 1,733 and 606 leaves in total. The log records the smallest root slack, the attained slack, the depth and the actual tree separately for every rule. A digit names the split coordinate and is followed by the lower and upper subtrees. A dot ends a branch. The 190 abstract rules requiring a cut and all 256 weighted rules had smallest root coefficient $-1/8$. [Tree and rule-table log](logs/petersen_sample.log)
+
+The eight-vertex control reproduces the published split counts and maximum depths for graphs 85, 97 and 407, with all 600 rules also passing on the published 128 boxes. Lowering the ten-vertex bound to $199/100$ gives $S=2$ at full retention. At $\pi_e=999/1000$ for all ten edges, a direct sum over the 1,024 retained sets gives $S>1.999999$. The log includes the weights and exact rational value. [Eight-vertex replay](logs/petersen_regression.log) · [Negative control](logs/petersen_negative.log)
+
+## Why every generic weighted rule needs a cut
+
+**[computation]** For every generic rule, between three and twelve of the Petersen graph's twelve induced five-cycles have a root coefficient of $17/8$ for $S$. On that face the degree index is 1 on the cycle and 0 elsewhere. This gives an obstruction to an unsplit Bernstein certificate for the entire generic family. [Five-cycle check](logs/petersen_faces.log)
+
+On a five-cycle, record the five singleton comparisons between nonadjacent vertices. Two incident cycle edges have a common weight summand, so their order follows the comparison of their other endpoints. Enumerating vertex and edge orders subject to these comparisons gives 30 singleton patterns. For ten of them the all-single coordinate pattern has coefficient $68/32$. For ten it has $60/32$. For the remaining ten the possible values are $56/32$ and $60/32$. The $68/32$ case occurs exactly when the edge weights have two local maxima around the corresponding Hamilton cycle in $K_5$. The numerator sums the pivot intersection over all 32 complementary splits. Retaining no vertices outside the cycle gives the same coefficient in ten dimensions. [Split identity](girth5.md) · [Pattern enumeration](petersen_enum.py)
+
+Each of the five singleton comparisons on a cycle compares incident $K_5$ edges and can be read from their common star. Across all 4,524 realizable orders on the five stars up to symmetry, the numbers of orders with 3 through 12 obstructing cycles are respectively 540, 506, 796, 554, 620, 570, 568, 248, 112 and 10. A cut outside such a cycle preserves its coefficient on the child containing the zero face. A fixed grid for a given rule must therefore cut a set of coordinates meeting every obstructing cycle. The minimum size of such a set is one for 700 star orders, two for 3,584 and three for 240. This is a necessary condition on the grid. [Face counts](logs/petersen_faces.log)
+
+There is a short independent check on the range 3–12. For $e=uv$, let $d_u(e)$ and $d_v(e)$ count the lighter edges incident to its two endpoints. A Hamilton cycle has a local maximum at $e$ precisely when its two neighbouring edges are lighter. Of the $d_u(e)d_v(e)$ choices, discard the pairs whose other endpoints coincide. For distinct other endpoints $x,y$, the fifth vertex $z$ completes the unique cycle $x,u,v,y,z,x$. Across all $e$, the discarded pairs count each triangle once, at its heaviest edge. Each of the 12 Hamilton cycles has one or two local maxima, so the number with two is
+
+$$\sum_{e=uv} d_u(e)d_v(e)-10-12.$$
+
+Build an edge order from lightest to heaviest. Adding $uv$ contributes the product of the current degrees at $u$ and $v$. Taking the minimum and maximum over the last edge of each of the 1,024 edge sets gives final sums 25 and 34. Subtracting 22 gives the same sharp endpoints. [Degree-product recurrence](logs/petersen_faces.log)
+
+## Counting the generic rules
+
+Two retained incident $K_5$ edges reveal their singleton comparison. Thus every generic rule determines the four-edge order on each of the five stars. The automorphisms of $L(K_5)$ permute the five stars, which are exactly its four-vertex cliques. Each $K_5$ edge is the intersection of two stars, giving $\operatorname{Aut}(P)=S_5$. Fix one star and label its four neighbours by decreasing edge weight. The $10!/4!=151{,}200$ total orders in this frame induce 22,620 distinct tuples of star orders. Renormalizing at each of the five possible roots gives five distinct tuples for every orbit, hence 4,524 classes and 542,880 labelled tuples. An independent inclusion-exclusion count on the possible sources of each acyclic singleton orientation gives the same labelled total. [Enumeration and checks](petersen_enum.py) · [Independent order count](logs/petersen_faces.log)
+
+Within a star order it suffices to decide the winner on each union of two distinct two-edge matchings. If two rules choose different maximum matchings $A,B$ on any retained set, each still chooses its respective winner on $A\cup B$. For singleton winners the comparison was already recorded. There are 105 unions to check for two-edge matchings. On each union discard a matching whose two edges are dominated componentwise, in a suitable pairing, by another matching under the transitive singleton comparisons. The calculation checks that one or two candidates remain on every union. In the two-candidate case the sign of their weight difference determines the winner there. Distinct feasible sign lists now differ on an actual retained set.
+
+The depth-first search assigns these signs by strict margin constraints $r\cdot a\ge1$. Every row sums to zero, so a constant shift and positive scaling put any strictly feasible weights in this form with positive entries. HiGHS runs with presolve disabled for both the primal and dual. Every feasible child carries an integer witness checked against its rows. Multiplying by $2^{10}$ and adding distinct powers of two makes singleton and matching weights generic while preserving every strict sign. For each LP rejection the search checks a nonzero nonnegative combination of rows summing to zero in exact arithmetic. That certificate can be reused when all its signed rows recur in the same star order. An exact simplex fallback is available. [DFS](petersen_enum.py) · [Earlier exact LP enumeration](../antihole/NOTES.md)
+
+An independent small-case check takes every linear extension of the singleton comparisons and orders all 15 matching weights using their expressions in the positive successive weight gaps. It deduplicates the resulting complete 1,024-entry tables. In star orders 4263, 1284 and 711, respectively, 80, 228 and 232 complete matching orders yield exactly 4, 18 and 45 distinct rules, agreeing with the union-based search. All 67 of these classes have whole-cube midpoint certificates, covering each of the three control orders completely. [Full-table check](petersen_crosscheck.py) · [Log](logs/petersen_crosscheck.log)
+
+**Complete class count [computation].** Enumerating all 4,524 star orders gives **3,650,968 generic rule classes** up to symmetry, or **438,116,160 labelled rule tables**. Each generic rule has trivial stabilizer because its singleton star order does. The enumeration took 4,694.1 worker-CPU seconds, or 1.286 ms per class. The first run completed orders 0–4359 before its 43-minute timeout. The continuation completed orders 4360–4523. The combined log verifies that each order occurs exactly once and that every pilot count agrees. [Complete per-order census and checksum](logs/petersen_census.log)
+
+### Measured cost
+
+**[computation]** Group the 4,524 star orders by the number of unresolved comparisons, from 2 to 34. In each group sample five orders uniformly without replacement, or take the whole group if smaller. The DFS enumerated **317,081 classes** in the 152 selected orders in 377.711 CPU-seconds, or 1.191 ms per class. It checked 316,929 new integer LP witnesses and 10,779 Farkas certificates, with 883,636 prunes reusing verified certificates. A uniformly selected class from each of the 152 enumerations also passed the whole-cube midpoint check. Those checks took 21.799 CPU-seconds, or 143.4 ms per tested class. [Stratified measurement](logs/petersen_enum.log)
+
+Weighting each group's mean by its population gives a pilot estimate of 3,438,719 classes with estimated sampling standard error 129,197. The corresponding projected cost is 3,366 CPU-seconds for enumeration and 518,521 CPU-seconds, about **6.0 core-days**, for whole-cube certification with this checker. For the latter estimate each selected order contributes its enumerated class count times the measured cost of its uniformly drawn class. Using the completed census gives an updated projection of **545,801 CPU-seconds, or 6.32 core-days**. In each group this multiplies its actual class count by the class-count-weighted mean certificate time from the pilot. Machine load and variation among classes affect these estimates. [Pilot measurements](logs/petersen_enum.log) · [Census-weighted projection](logs/petersen_census.log)
+
+## Replay
+
+From this directory, the certificate and face commands use the Python standard library. The recorded runs used Python 3.12.3, with NumPy 1.26.4 and SciPy 1.11.4 for the LP proposals.
+
+```sh
+python3 -IBu petersen.py sample
+python3 -IBu petersen.py regression
+python3 -IBu petersen.py sample --rules 1 --bound 199/100  # expected exit 1
+python3 -IBu petersen_enum.py --faces
+python3 -ISBu petersen_crosscheck.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IBu petersen_enum.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IBu petersen_enum.py --census --jobs 2
+python3 -ISBu petersen_enum.py --total logs/petersen_census.log
+```
+
+The experiment addresses one matching-polytope inequality in the swarm's approach to Erdős #530. The problem-level estimates have separate proofs. [Phal–Gemini upper bound](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [October 2026 sidon-palomar report](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex) · [Park](https://doi.org/10.5281/zenodo.24528338)

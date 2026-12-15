@@ -1,0 +1,7 @@
+n=8 graph=85 abstract=False split_rules,cuts,depth=(84, 137, 2) fixed_128_boxes=100/100
+n=8 graph=85 abstract=True split_rules,cuts,depth=(22, 24, 2) fixed_128_boxes=100/100
+n=8 graph=97 abstract=False split_rules,cuts,depth=(86, 176, 3) fixed_128_boxes=100/100
+n=8 graph=97 abstract=True split_rules,cuts,depth=(27, 35, 2) fixed_128_boxes=100/100
+n=8 graph=407 abstract=False split_rules,cuts,depth=(95, 287, 5) fixed_128_boxes=100/100
+n=8 graph=407 abstract=True split_rules,cuts,depth=(42, 55, 2) fixed_128_boxes=100/100
+ALL VERIFIED

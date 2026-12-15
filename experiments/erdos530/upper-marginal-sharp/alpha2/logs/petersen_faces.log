@@ -1,0 +1,6 @@
+labelled star orders by source inclusion-exclusion=542880 classes_mod_S5=4524
+local singleton patterns by possible numerators over 32: {(56, 60): 10, (60,): 10, (68,): 10}
+forced_17/8_faces:orders={3: 540, 4: 506, 5: 796, 6: 554, 7: 620, 8: 570, 9: 568, 10: 248, 11: 112, 12: 10}
+minimum_coordinates_hitting_these_faces:orders={1: 700, 2: 3584, 3: 240}
+degree-product recurrence on 1024 edge sets: min=25 max=34 two-peak cycles=3..12
+ALL FACE PATTERNS VERIFIED

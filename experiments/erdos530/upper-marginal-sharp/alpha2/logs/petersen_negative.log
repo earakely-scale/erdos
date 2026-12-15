@@ -1,0 +1,7 @@
+Petersen adj=(896, 608, 336, 176, 524, 266, 134, 73, 37, 19) max_matchings=15 retained_sets=1024
+seed=530 distinct_rules_per_family=1 bound=199/100 fixed_midpoint_grid=1024 boxes
+family rule tree_leaves depth min_root_slack full_retention_slack grid split_tree
+VIOLATION H_adj=[896, 608, 336, 176, 524, 266, 134, 73, 37, 19] witness=[256794, 209561, 17471, 33008, 687746, 899635, 144477, 148209, 900909, 90848] pi=['1', '1', '1', '1', '1', '1', '1', '1', '1', '1'] S=2 bound=199/100
+interior pi=(999/1000)^10 S=1999999992006015997960075884129788238982029720006489536167977/1000000000000000000000000000000000000000000000000000000000000 > 199/100
+verified violation family=max_a rule=0
+negative control rc=1 (expected)
