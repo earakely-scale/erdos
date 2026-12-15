@@ -1,0 +1,21 @@
+{"adj": [8, 20, 18, 17, 14], "skip": "perfect"}
+{"adj": [16, 8, 24, 6, 5], "skip": "perfect"}
+{"adj": [16, 8, 24, 22, 13], "skip": "perfect"}
+{"adj": [16, 12, 26, 22, 13], "skip": "perfect"}
+{"adj": [16, 16, 8, 20, 11], "skip": "perfect"}
+{"adj": [16, 16, 16, 16, 15], "skip": "perfect"}
+{"adj": [16, 16, 24, 20, 15], "skip": "perfect"}
+{"adj": [16, 24, 24, 6, 7], "skip": "perfect"}
+{"adj": [16, 24, 24, 22, 15], "skip": "perfect"}
+{"adj": [16, 28, 26, 22, 15], "skip": "perfect"}
+{"adj": [24, 20, 10, 5, 3], "skip": "C5/C7 (cmax/NOTES.md Theorem 2)"}
+{"adj": [24, 20, 10, 21, 11], "skip": "perfect"}
+{"adj": [24, 20, 18, 17, 15], "skip": "perfect"}
+{"adj": [24, 20, 26, 21, 15], "skip": "perfect"}
+{"adj": [24, 24, 24, 7, 7], "skip": "perfect"}
+{"adj": [24, 24, 24, 23, 15], "skip": "perfect"}
+{"adj": [24, 28, 26, 7, 7], "skip": "perfect"}
+{"adj": [24, 28, 26, 23, 15], "skip": "perfect"}
+{"adj": [28, 28, 19, 19, 15], "skip": "perfect"}
+{"adj": [28, 28, 27, 23, 15], "skip": "perfect"}
+{"adj": [30, 29, 27, 23, 15], "skip": "perfect"}

@@ -172,6 +172,7 @@ Fix a finite graph G and π ∈ (0,1)^V, and put c_v = π_v/(2−π_v). With Ψ(
   Update (t-788385d4bd): [cmax/NOTES.md](cmax/NOTES.md) proves the clique value for every rule at every π on C₅ and C₇ (exact computation), hence on all clique-sums of perfect graphs, C₅ and C₇.
   Update (t-656776cb65): [antihole/NOTES.md](antihole/NOTES.md) proves the same for the 5-wheel (exact computation; the first case with a non-0/1 facet), adds a spanning-subgraph transfer, and so covers every h-perfect graph on at most 8 vertices and clique-sums with the 5-wheel. The #530 constant is unchanged.
   Update (t-35a3498a34): the same folder's §2 adds the 7-antihole C̄₇ (exact computation: a faster, resumable enumerator finds 123 060 generic maximum-weight rules, 8 790 up to symmetry, and every one passes the exact Bernstein check with no bisection). C̄₉ is out of reach of the enumeration (§6 there). The #530 constant is unchanged.
+  Update (t-082a71beaf): [search/NOTES.md](search/NOTES.md) searches every connected graph on ≤ 8 vertices (all maximum rules, q on an 8-point grid) and finds **no counterexample** to (C_max) [computation: float branch and bound, near-1 values rechecked exactly; smallest margin 1.54e-7 at q = 9/10]. Measured cost of the same search: n = 9 ≈ 231 CPU-h, n = 10 ≈ 51 600 CPU-h. The #530 constant is unchanged.
 
 Routes:
 
