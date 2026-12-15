@@ -128,6 +128,7 @@ import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos1085Lenz
 import ErdosSwarm.Erdos1085Grid
 import ErdosSwarm.Erdos661Lenz
+import ErdosSwarm.Erdos602Countable
 import ErdosSwarm.Erdos640Three
 import ErdosSwarm.Erdos639Small
 import ErdosSwarm.Erdos639HalfSplit
