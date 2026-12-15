@@ -19,7 +19,7 @@ No new bound on \(\ell(N)\) is proved. The results are:
   repaired hypothesis with four classes (Theorem 3″). §6 says where the argument stops.
 
 Sources: [the conditional theorem](../upper-structured-host/NOTES.md) (task t-fd787424a0,
-commit 800ed59; **not accepted on main** when this was written, so links to it dangle),
+accepted at `98e9870` after this note was written against draft `800ed59`),
 [its counterexamples and Theorem B](../upper-structured-stability/NOTES.md) (accepted),
 [the eight-block host](../upper-hosts/NOTES.md), [the interval cover](../upper-large-deficit/NOTES.md).
 
@@ -53,8 +53,8 @@ every large \(n\) some \(n\)-point subset of \(I_{2n}\) has no Sidon subset of s
 
 This is the statement at the end of Theorem B of the accepted counterexample note: the host
 excludes classes 1 and 2 by Theorems 2 and 3 of the source, class 3 by Theorem B, and the
-residual seeds by a first-moment count. The exclusion of class 1 depends on Theorem 2 of the
-source, which is not yet accepted. **(3∞)** below denotes alternative 3 with the cap
+residual seeds by a first-moment count. The paper proof of Theorem 2 used for class 1 was accepted
+at `98e9870` without Lean verification. **(3∞)** below denotes alternative 3 with the cap
 \(\sqrt L\le H_0k\) removed, any \(1\le v\le2M\), and any \(\tau\le1/300\).
 
 ## 2. The two accepted witnesses against alternative 3 (computed exactly)
