@@ -1,0 +1,10 @@
+omega_check n=5 k=2
+rules 12; R=V patterns 384; (Omega) patterns 66, of which one O-edge (Theorem P1) 24, O a matching 24
+Lemma W instances checked 152; P1 excess splits paired 4; one-O-edge patterns 120
+O-matching patterns 120 (Theorem P2 checked on 120): max mu 2, excess splits 4, with a T1 flip 4
+Theorem P3 (no four consecutive O vertices) checked on 180 patterns, 38 of them (Omega)
+(Omega) patterns by longest O-run L: L=2: 24 (max mu 2), L=3: 14 (max mu 2), L=4: 22 (max mu 17/8), L=5: 6 (max mu 17/8); L <= 3 is Theorem P3
+max mu 17/8; rules with a failure: 0; time 0.0 s
+ALL CHECKS PASSED
+$ python3 omega_check.py 5 --rules ../cmax/logs/rules5.json --weights rules5_weights.json
+rc=0

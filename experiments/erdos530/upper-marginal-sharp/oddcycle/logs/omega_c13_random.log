@@ -1,0 +1,10 @@
+omega_check n=13 k=6
+rules 30; R=V patterns 245760; (Omega) patterns 5842, of which one O-edge (Theorem P1) 211, O a matching 686
+Lemma W instances checked 10290554; P1 excess splits paired 1080; one-O-edge patterns 34710
+O-matching patterns 67080 (Theorem P2 checked on 67080): max mu 6, excess splits 9266, with a T1 flip 9266
+Theorem P3 (no four consecutive O vertices) checked on 136500 patterns, 1923 of them (Omega)
+(Omega) patterns by longest O-run L: L=2: 686 (max mu 671/128), L=3: 1237 (max mu 171/32), L=4: 1299 (max mu 343/64), L=5: 937 (max mu 1391/256), L=6: 632 (max mu 671/128), L=7: 408 (max mu 701/128), L=8: 236 (max mu 1413/256), L=9: 152 (max mu 2669/512), L=10: 93 (max mu 2767/512), L=11: 53 (max mu 5347/1024), L=12: 98 (max mu 10897/2048), L=13: 11 (max mu 11025/2048); L <= 3 is Theorem P3
+max mu 6; rules with a failure: 0; time 251.4 s
+ALL CHECKS PASSED
+$ python3 omega_check.py 13 --random 30 --seed 13 --jobs 3
+rc=0

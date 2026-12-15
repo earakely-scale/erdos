@@ -5,7 +5,7 @@ Task t-581992d587. Builds on [../NOTES.md](../NOTES.md) §1 (two-copy sets K, R)
 **Status: partial.** The statement (OC_k) below is **not proved** for any k ≥ 5. What is proved:
 - (OC_k) holds, for every k ≥ 2, at every pattern with a zero, for every rule with a dominant vertex, and at every pattern whose 1-set O has no edge (§§1–3).
 - For every k ≥ 4, (OC_{k−1}) implies (OC_k) at every pattern outside one case, **(Ω)** (§§4–5).
-So (OC_k) for all k ≥ 3, and with it the rank facet of (C_max) on every odd cycle, follows from (OC_3) (exact, C₇) and the bound μ ≤ k on case (Ω) alone. Case (Ω) is open (§6). No counterexample was found: every pattern and every split of 10 000 random rules on C₉ and on C₁₁, and all 148 C₇ classes (§7).
+So (OC_k) for all k ≥ 3, and with it the rank facet of (C_max) on every odd cycle, follows from (OC_3) (exact, C₇) and the bound μ ≤ k on case (Ω) alone. Case (Ω) is open (§6), except when O contains no four consecutive vertices, which [OMEGA.md](OMEGA.md) proves for every k ≥ 2 (t-c87780d955). No counterexample was found: every pattern and every split of 10 000 random rules on C₉ and on C₁₁, and all 148 C₇ classes (§7).
 
 Labels:
 - **[proved]**: the paper proof is in this file.
@@ -108,6 +108,8 @@ So μ(e) ≤ 1 + max μ′ ≤ 1 + (k−1) = k under (OC_{k−1}).
 **Where k ≥ 3 is used.** Only in the base of the induction. The fold lowers k by one, and (OC_2) is false, so the induction must start at the exact C₇ result and cannot be pushed down to C₅. The C₅ failures are at the all-ones pattern, which is in case (Ω) whenever the rule has no dominant vertex, and at the |D| = 1 pattern above. [computation, scratch] Every sampled weight vector realizing entry 9 (4 097 draws) or entry 11 (1 596 draws) of rules5.json has no dominant vertex and no local maximum in D, so both failing patterns are in case (Ω) for all of them.
 
 ## 6. The open case (Ω)
+
+[OMEGA.md](OMEGA.md) (t-c87780d955) proves μ(e) ≤ k at every pattern with R = V whose O contains no four consecutive vertices, for every k ≥ 2, from a flip lemma and a parity edge count. What follows concerns the rest of (Ω).
 
 Fix a strict local maximum y, so y ∈ O. Lemma F2 describes h(A) when y ∈ A, but then y ∉ B: B lives on the path C − y, whose ends are x and z, and h(B) does not fold.
 

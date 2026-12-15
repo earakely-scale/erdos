@@ -1,6 +1,7 @@
 #!/bin/sh
 # Reruns every check of NOTES.md; each log ends with its command line and exit code.
-# Python part about 36 min at load 7-11 (longer at higher load), split_full part about 12 min, on 4 cores.
+# Python part about 36 min at load 7-11 (longer at higher load), split_full part about 12 min, on 4 cores;
+# the omega_* logs (OMEGA.md) about 20 min more at load ~13.
 # With arguments, runs only the named logs (e.g. ./run_all.sh c7_rules.log full11.log).
 # Exits 1 if any child exits nonzero or two digests differ (every log is still written first).
 cd "$(dirname "$0")"
@@ -34,6 +35,16 @@ full full7.log 7 3000 7
 full full9.log 9 10000 9
 full full11.log 11 10000 11
 full full11_300.log 11 300 111
+# OMEGA.md (t-c87780d955): Lemma W, Theorems P1-P3, split by split; the negative control must fail.
+neg() { log=$1; shift; sel $log || return 0
+  python3 "$@" > logs/$log 2>&1; rc=$?; echo "\$ python3 $*" >> logs/$log; echo "rc=$rc (expected 1)" >> logs/$log
+  echo "$log rc=$rc (expected 1)"; [ $rc -eq 1 ] || fail=1; }
+run omega_c5_classes.log omega_check.py 5 --rules $C/rules5.json --weights rules5_weights.json
+run omega_c7_classes.log omega_check.py 7 --rules $C/rules7.json --weights rules7_weights.json
+neg omega_c7_negative.log omega_check.py 7 --rules $C/rules7.json --weights rules7_weights.json --negative-control
+run omega_c9_random.log omega_check.py 9 --random 1000 --seed 9 --jobs 3
+run omega_c11_random.log omega_check.py 11 --random 1000 --seed 11 --jobs 3
+run omega_c13_random.log omega_check.py 13 --random 30 --seed 13 --jobs 3
 same c7_random.log full7.log
 same c11_random_all.log full11_300.log
 if [ $fail -eq 0 ]; then echo "ALL RUNS PASSED"; else echo "SOME RUN FAILED"; exit 1; fi
