@@ -48,3 +48,42 @@ python3 -IB enum_star.py enumerate 'H5:m8#2' --orbits 498 499 > orbit498.jsonl
 ```
 
 **[cited: supplied Erdős #530 papers, abstracts]** Phal–Gemini prove an upper coefficient below one. Bailleul–Riblet prove the lower coefficient $1/(3\sqrt3)$. The October 2026 sidon-palomar report is the earliest proof in the supplied collection of $2/(3\sqrt3)$, also proved by Park. [Phal–Gemini](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [October report](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex) · [Park](https://doi.org/10.5281/zenodo.24528338)
+
+## The eight-edge graph H5:m8#2
+
+**[computation]** This graph is the four-cycle $1,2,4,3,1$ with hub $0$, equivalently $K_5$ with the disjoint edges $14$ and $23$ removed. In catalog order its edges are $01,02,03,04,12,13,24,34$. Each has its own independent retention probability $\pi_e$. For a matching rule $f$, let $\gamma_e$ be the probability that $f$ selects $e$ when $e$ is forced present and the other edges retain their given probabilities. The full odd-set inequality is
+
+$$
+\sum_{e\in E(H)}\pi_e(2-\pi_e)\gamma_e^2\le 2 .
+$$
+
+**[computation]** The full odd-set inequality holds on $[0,1]^8$ for all **356,406 generic positive maximum-weight rule classes** on the wheel. The 996 star orbits account for **2,851,248 labelled rules**, eight per class. The census exceeds the earlier constructive lower bound of 76,493 classes (t-8400782b76, message 43711). The checker certified 186,833 classes on the original box and 169,573 after subdivision, using 229,025 bisections in total and reaching depth four. [Census and certificate log](logs/m8_2.log) · [Counts, verdicts and CPU time for all 996 orbits](logs/m8_2_orbits.tsv)
+
+**[computation]** Let $G$ be any finite graph and $S$ a vertex set for which $G[S]$ is this wheel. Then the displayed sum over $E(G[S])$ is at most two for **every** rule selecting a matching of the retained edges of $G$, including every maximum-matching rule. On the wheel, the support-function argument extends the generic positive-weight certificates to arbitrary randomized rules at positive retentions. For a fixed rule each $\gamma_e$ is a polynomial in the other retentions, so continuity covers zero coordinates. Lemma L2 then restricts a rule on $L(G)$ to the induced wheel edges with the same $\gamma_e$ there. [Support-function Lemma 1d](../cmax/NOTES.md) · [Line-graph Lemma L2](NOTES.md)
+
+**[proved]** The bound is attained at $\pi\equiv1$ by every deterministic positive-weight rule on this wheel. Each edge has a disjoint edge, so positivity forces the full-set winner to have two edges. Each of those edges contributes one at this corner. At the weakened bound $19/10$, the checker found an exact violation in each of 500 distinct classes and exited with status 1 **[computation]**. [Negative-control log](logs/m8_2_negative.log)
+
+**[computation]** The timing pilot drew ten of the 996 star orbits uniformly without replacement, enumerated them and drew ten distinct classes uniformly from each. On those same 100 classes, the `lg_check.bern_coeffs` and `lg_check.certify` combination took 43.28 ms per class. The `girth5.root_values` and `girth5.certify` combination took 11.36 ms. Both certified all 100 classes, and all 6,561 corresponding root coefficients agreed after conversion between the value and its slack. The orbit sample projected 193,523 classes (with-replacement standard error estimate 25,239), 0.106 core-hours for enumeration and 2.290 or 0.601 core-hours for certification, respectively. [Pilot code](m8_2_pilot.py) · [Measured counts and times](logs/m8_2_pilot.log)
+
+**[computation]** The census passes each full table emitted by `StarEnumerator.rules` to the accepted midpoint checker in `alpha2/girth5.py`. Where the per-orbit table says `batched`, the program sums that checker's unordered split groups with integer arrays. Each scaled coefficient is at most $8\cdot256$, and the first rule of each such orbit also goes through the reference coefficient loop. The checker uses Python integers for all subsequent subdivisions. [Census program](m8_2.py) · [Midpoint checker](../alpha2/girth5.py)
+
+**[computation]** The completed orbit loops used 762.525 worker-CPU seconds for enumeration and key encoding and 1,185.735 for certification, totaling **1,948.260 seconds**. The run resumed from 39 completed orbits using the reference coefficient loop and used batched sums for the other 957. Class counts ranged from 22 to 2,226 per orbit, with median 252. Orbit 347 alone had 2,226 classes, whereas the largest pilot orbit had 288. [Per-orbit measurements](logs/m8_2_orbits.tsv) · [Compressed class list](logs/m8_2_classes.jsonl.gz)
+
+**[proved]** The eight symmetries of the wheel give the full automorphism group of its line graph. The four rim edges have line-graph degree four and induce a cycle. The four spokes have degree five, and each is determined by its pair of rim neighbours. Every automorphism is therefore determined by a symmetry of that cycle, and all eight act on the wheel.
+
+**[proved]** The class list can store local winners exactly. Each row gives the star-orbit ID, its layer masks, the list of unresolved matching pairs $(A_j,B_j)$ and the sorted class keys. Bit $j$ is one when $B_j$ wins on $A_j\cup B_j$ and zero when $A_j$ wins. All other connected alternating comparisons are fixed by the star orders. To recover the winner on a retained set $X$, discard a candidate matching $M$ whenever some local support $C\subseteq X$ permits replacing $M\cap C$ by its distinct local winner with the rest of $M$ still matched. Each replacement strictly increases weight. Conversely, for any losing $M$, a component of its symmetric difference with the true winner permits such a replacement by the alternating-component argument above. This leaves exactly one matching for every $X$. [Independent catalog reader](m8_2_sample.py)
+
+**[computation]** The standard-library reader reconstructed all 356,406 full tables and recovered the original orbit ID and key of each. In a separate membership check it scored all matchings on every retained set for 50,000 independently drawn integer weight vectors (seed 530803, with a binary perturbation to make the weights generic). The sample hit 36,806 distinct classes and all 996 star orbits. Every sampled table matched the catalog on all 256 retained sets. Changing just the full-set winner of the first sample made the membership check fail. [Verification log and full-table checksum](logs/m8_2_sample.log)
+
+For a deletion cross-check, supply the 256 winning masks in catalog edge order to `ClassList(path).lookup(table)` from `m8_2_sample.py`. It canonicalizes the table under the eight symmetries, looks up its key, reconstructs all 256 winners and returns the orbit ID and key on equality.
+
+Run the following commands from the `linegraph` directory. Reusing the checkpoint directory resumes from the completed orbits. The `--orbits START STOP` option selects a half-open range. The census used Python 3.12.3, NumPy 1.26.4 and SciPy 1.11.4. The independent sampler uses the Python standard library.
+
+```sh
+wheel_run=$(mktemp -d)
+python3 -IB m8_2_pilot.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB m8_2.py run "$wheel_run" --jobs 3
+python3 -IB m8_2.py collect "$wheel_run" "$wheel_run/replay"
+python3 -ISB m8_2_sample.py "$wheel_run/replay/m8_2_classes.jsonl.gz" --audit-catalog --samples 50000
+python3 -IB m8_2.py negative --classes 500
+```

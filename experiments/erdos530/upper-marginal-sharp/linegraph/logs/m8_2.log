@@ -1,0 +1,18 @@
+H5:m8#2 orbits=[0,1) resumed=0 pending=1
+orbits=1 enumerated=409 certified=409 rc=0
+H5:m8#2 orbits=[0,996) resumed=1 pending=995
+H5:m8#2 orbits=[0,996) resumed=39 pending=957
+completed=100 certified_classes=50810
+completed=200 certified_classes=100003
+completed=300 certified_classes=126126
+completed=400 certified_classes=189659
+completed=500 certified_classes=210823
+completed=600 certified_classes=227514
+completed=700 certified_classes=243415
+completed=800 certified_classes=273703
+completed=900 certified_classes=320830
+orbits=996 enumerated=356406 certified=356406 rc=0
+H5:m8#2 orbits=996 bound=2 classes=356406 labelled=2851248 certified=356406
+classes_needing_subdivision=169573 bisections=229025 enum_cpu_s=762.525 cert_cpu_s=1185.735 total_cpu_s=1948.260
+uncompressed_class_list_sha256=1e4a22c72f655af0ca605abc18633b7971d6f8ae787c2183ae837194eeda0c94
+all orbit checkpoints verified; rc=0

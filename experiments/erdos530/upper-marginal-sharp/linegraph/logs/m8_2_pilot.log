@@ -1,0 +1,17 @@
+seed=530802; ten uniformly drawn star orbits, ten classes sampled per orbit
+orbit classes enum_cpu_s lg_cpu_s_for_ten midpoint_cpu_s_for_ten
+170 140 0.507 0.426 0.116
+183 287 0.493 0.392 0.105
+238 288 0.505 0.381 0.102
+383 176 0.316 0.404 0.107
+428 237 0.426 0.427 0.114
+476 56 0.126 0.453 0.121
+487 90 0.185 0.478 0.122
+605 231 0.430 0.437 0.114
+743 182 0.348 0.459 0.118
+815 256 0.482 0.470 0.118
+projected_classes=193523 estimated_standard_error=25239
+projected_enum_core_hours=0.106
+lg_seconds_per_class=0.043284 projected_certificate_core_hours=2.290
+midpoint_seconds_per_class=0.011361 projected_certificate_core_hours=0.601
+both checkers certified 100/100; all 6561 root coefficients matched for each class; rc=0

@@ -1,0 +1,2 @@
+first failure: weights=(2049, 1794, 1540, 1288, 784, 544, 1088, 384) pi=('1', '1', '1', '1', '1', '1', '1', '1') value=2 bound=19/10
+bound=19/10 checked=500 directly_verified_failures=500 rc=1
