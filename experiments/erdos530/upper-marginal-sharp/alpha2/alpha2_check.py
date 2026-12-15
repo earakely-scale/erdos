@@ -251,11 +251,11 @@ def max_split(n, pv):
         while True:
             R, tot, S = I | D, 0, D
             while True:
-                tot += PC[pv[I | S] & pv[I | (D & ~S)] & R]
+                tot += (pv[I | S] & pv[I | (D & ~S)] & R).bit_count()
                 if S == 0:
                     break
                 S = (S - 1) & D
-            den = 1 << PC[D]
+            den = 1 << D.bit_count()
             if tot * bd > bt * den:
                 bt, bd, bI, bD = tot, den, I, D
             if D == 0:

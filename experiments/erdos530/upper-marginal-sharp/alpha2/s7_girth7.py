@@ -398,13 +398,18 @@ def survey(name, extra, rules, patterns, rng, support_rng):
           f"{stats['proper splits']} splits.", flush=True)
 
 
-def uncovered_order():
-    """One order on two disjoint odd cycles misses both sufficient conditions."""
+def bridge_example():
+    """The labelled bridge graph and edge priority list in S7girth7.md §4."""
     graph = cycle_edges(7) + [(u + 7, v + 7) for u, v in cycle_edges(7)] + [(0, 7)]
     adj = adjacency(14, graph)
     early = [(0, 1), (7, 8), (2, 3), (9, 10), (4, 5), (11, 12), (5, 6), (12, 13),
              (1, 2), (3, 4), (0, 6)]
-    order = early + [pair for pair in edges(adj) if pair not in early]
+    return adj, early + [pair for pair in edges(adj) if pair not in early]
+
+
+def uncovered_order():
+    """One order on two disjoint odd cycles misses both sufficient conditions."""
+    adj, order = bridge_example()
     cycles = cycle_data(adj)
     assert find_prefix(14, order, cycles) is None
     assert first_induced(order, cycles)[2].bit_count() == 13

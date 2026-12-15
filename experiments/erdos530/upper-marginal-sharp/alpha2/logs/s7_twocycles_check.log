@@ -1,0 +1,18 @@
+C5 control: edges=[(0, 1), (1, 2), (2, 3), (4, 0), (3, 4)], vertices=[0, 1, 2, 3, 4], I=[], sum=68, splits=32, average=17/8
+C5 published order: I=0x0 actual=68/32=17/8 envelope=72/32=9/4
+C13 published order: I=0x1004 actual=4096/2048=2 envelope=4096/2048=2
+B published order=(0, 8, 4, 11, 6, 13, 7, 14, 3, 5, 1, 2, 9, 10, 12), increasing vertex order
+  all supports: 4782969 patterns, 268435456 oriented splits, maximum=2, witness I=0x0 D=0x3c00
+  full support: 16384 intersections, 4782969 splits, maximum=2; off-top actual maximum=4096/4096=1 at I=0x180, F=1, F maximizers=1024
+B exhaustive: 8 automorphisms, 8 edge actions, 61440 labelled (I, first edge) pairs, 9018 orbits
+  1307674368000 labelled edge orders, 786173830041600 tails across orbits, 615817 prefix nodes, max F=2, cpu_s=1.685874
+  I=0xfff, order=(14, 9, 13, 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12), increasing vertices: actual=8/4, envelope=8/4
+B shuffled rule: Python and C agree on 16384 raw actual and envelope sums, F=3/2, runner-up, multiplicity and witness
+B as stopped J: 25 possible preceding edge sets, 200 connected-star estimates checked
+F exhaustive: 8 automorphisms, 8 edge actions, 28672 labelled (I, first edge) pairs, 4176 orbits
+  87178291200 labelled edge orders, 26004038860800 tails across orbits, 284008 prefix nodes, max F=2, cpu_s=0.517829
+  I=0x7ff, order=(13, 3, 12, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11), increasing vertices: actual=8/4, envelope=8/4
+F shuffled rule: Python and C agree on 8192 raw actual and envelope sums, F=73/64, runner-up, multiplicity and witness
+F as stopped J: 85 possible preceding edge sets, 640 connected-star estimates checked
+All checks passed.
+exit_code=0
