@@ -107,9 +107,12 @@ example {d : ℕ} (hd : 2 ≤ d) :
     _root_.Erdos944.SimpleGraph.IsErdos944 (cubeGraph 6 d) (3 ^ d + 1) 1 :=
   cubeGraph_isErdos944_one (c := 3) (by norm_num) hd
 
-/- The gluing interface. `Hyp944Copy` is `Hyp944` of t-344c9c985a token for token (that task is
-not yet accepted, so it is restated here), and the spanned-edge hypothesis is the one of its
-`indep_le_of_edges`, at `q = 2 ^ d`, `m = (B / 2) ^ d`, `r = 2 ^ (d - 1) - 1`. -/
+/- `Hyp944Copy` restates `ErdosSwarm.Erdos944.LargeK.Hyp944` from
+`ErdosSwarm/Erdos944LargeK.lean` (t-344c9c985a, accepted in `e7b95c6`) verbatim.
+Here `q = 2 ^ d`, `m = (B / 2) ^ d` and `r = 2 ^ (d - 1) - 1`. The spanned-edge bound
+below gives the hypothesis of `indep_le_of_edges` at these values of `q` and `r`.
+In `ErdosSwarm/Erdos944LargeKExport.lean`, `realizable_cube` uses `cube_hyp944_data`, and
+`hcube_of_cube` specializes it to radices 4 and 6 for `large_k_for_any_r`. -/
 
 section Gluing
 
