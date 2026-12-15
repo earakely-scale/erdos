@@ -1,0 +1,26 @@
+  VIOLATION n=5 a=[318032, 108178, 756251, 415298, 502141] t=850728 pi=[3, 52, 71, 38, 98, 8]/100: 476421762117021409221/244140625000000000000 > 19/10
+  VIOLATION n=5 a=[318032, 108178, 756251, 415298, 502141] t=850728 pi=[0, 0, 0, 0, 0, 100]/100: 2 > 19/10
+  VIOLATION n=5 a=[318032, 108178, 756251, 415298, 502141] t=850728 pi=[99, 99, 99, 99, 99, 99]/100: 990292118828599596626397/500000000000000000000000 > 19/10
+W_5 (k=2): 50 generic maximum rules x 4+ rational pi; away from the corner, largest wheel LHS - k = -3.900e-04, largest triangle value 0.999805969; the hub-only corner gives exactly k for every rule
+  patterns: 100 sampled, 4 with the hub in K at some split (Lemmas H, L hold), 32 with full rim support (Dom: mu_W <= mu_rim); full-support patterns with mu_rim > k: 4, with mu_W > k: 3
+  Corollary Z (mu_rim <= k) asserted on all 68 sampled patterns whose rim part has a zero, with or without a hub split
+  negative control on W_5: 70 violations, 50 of them at the hub-only corner (value k > k - 1/10), 20 at other pi
+  0.1 s
+W_7 (k=3): 50 generic maximum rules x 4+ rational pi; away from the corner, largest wheel LHS - k = -2.036e-02, largest triangle value 0.999425760; the hub-only corner gives exactly k for every rule
+  patterns: 100 sampled, 2 with the hub in K at some split (Lemmas H, L hold), 20 with full rim support (Dom: mu_W <= mu_rim); full-support patterns with mu_rim > k: 0, with mu_W > k: 0
+  Corollary Z (mu_rim <= k) asserted on all 80 sampled patterns whose rim part has a zero, with or without a hub split
+  negative control on W_7: 58 violations, 50 of them at the hub-only corner (value k > k - 1/10), 8 at other pi
+  0.4 s
+W_9 (k=4): 10 generic maximum rules x 4+ rational pi; away from the corner, largest wheel LHS - k = -6.045e-02, largest triangle value 0.998867064; the hub-only corner gives exactly k for every rule
+  patterns: 20 sampled, 0 with the hub in K at some split (Lemmas H, L hold), 4 with full rim support (Dom: mu_W <= mu_rim); full-support patterns with mu_rim > k: 0, with mu_W > k: 0
+  Corollary Z (mu_rim <= k) asserted on all 16 sampled patterns whose rim part has a zero, with or without a hub split
+  negative control on W_9: 11 violations, 10 of them at the hub-only corner (value k > k - 1/10), 1 at other pi
+  0.4 s
+W_11 (k=5): 10 generic maximum rules x 4+ rational pi; away from the corner, largest wheel LHS - k = -1.160e-01, largest triangle value 0.998135285; the hub-only corner gives exactly k for every rule
+  patterns: 20 sampled, 0 with the hub in K at some split (Lemmas H, L hold), 6 with full rim support (Dom: mu_W <= mu_rim); full-support patterns with mu_rim > k: 0, with mu_W > k: 0
+  Corollary Z (mu_rim <= k) asserted on all 14 sampled patterns whose rim part has a zero, with or without a hub split
+  negative control on W_11: 10 violations, 10 of them at the hub-only corner (value k > k - 1/10), 0 at other pi
+  1.6 s
+negative control: right-hand side k - 1/10; 149 violations, 120 at the hub-only corner
+[rules] rc=1 : python3 -B wheel_check.py rules --n 5 7 9 11 --rules 50 50 10 10 --patterns 2 --bern-every 0 --seed 4 --negative-control
+rc=1 (expected 1)

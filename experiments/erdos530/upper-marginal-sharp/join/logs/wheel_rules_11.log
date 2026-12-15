@@ -1,0 +1,7 @@
+W_11 (k=5): 500 generic maximum rules x 4+ rational pi; away from the corner, largest wheel LHS - k = -8.108e-02, largest triangle value 0.998137441; the hub-only corner gives exactly k for every rule
+  patterns: 10000 sampled, 349 with the hub in K at some split (Lemmas H, L hold), 2584 with full rim support (Dom: mu_W <= mu_rim); full-support patterns with mu_rim > k: 0, with mu_W > k: 0
+  Corollary Z (mu_rim <= k) asserted on all 7416 sampled patterns whose rim part has a zero, with or without a hub split
+  71.4 s
+ALL PASS
+[rules] rc=0 : python3 -B wheel_check.py rules --n 11 --rules 500 --seed 3 --bern-every 0
+rc=0

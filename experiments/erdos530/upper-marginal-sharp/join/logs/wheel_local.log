@@ -1,0 +1,19 @@
+  path forest []: 1 maximum rules, 1 down-closed hub families
+  path forest [1]: 1 maximum rules, 2 down-closed hub families
+  path forest [2]: 2 maximum rules, 5 down-closed hub families
+  path forest [1, 1]: 1 maximum rules, 4 down-closed hub families
+  path forest [3]: 4 maximum rules, 13 down-closed hub families
+  path forest [2, 1]: 4 maximum rules, 10 down-closed hub families
+  path forest [1, 1, 1]: 1 maximum rules, 8 down-closed hub families
+  path forest [4]: 96 maximum rules, 34 down-closed hub families
+  path forest [3, 1]: 16 maximum rules, 26 down-closed hub families
+  path forest [2, 2]: 256 maximum rules, 25 down-closed hub families
+  path forest [2, 1, 1]: 16 maximum rules, 20 down-closed hub families
+  path forest [1, 1, 1, 1]: 1 maximum rules, 16 down-closed hub families
+502551 (rule, hub family, pattern) cases; 964 with the hub in K at some split
+least k with mu_W <= k on those: 2  (attained at forest [1, 1], rim labels (1, 1), hub label 1: sum |K cap R| = 8 over 8 splits, hub in K at 4)
+(over all cases, including those without a hub split, which Lemma Dom and Corollary Z handle: 4)
+49.4 s
+Lemma L: PASS (every k >= 2)
+[local] rc=0 : python3 -B wheel_check.py local
+rc=0

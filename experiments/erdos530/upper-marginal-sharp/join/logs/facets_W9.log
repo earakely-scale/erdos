@@ -1,0 +1,8 @@
+join W9 = C9 v K1
+  C9: n=9, 10 nontrivial facets valid and facet-defining; 92378 systems -> 76 vertices = the 76 stable sets (complete)
+  K1: n=1, 1 nontrivial facets valid and facet-defining; 2 systems -> 2 vertices = the 2 stable sets (complete)
+  Lemma 0: the 77 stable sets of the join are those of one side (76 + 2 - 1)
+  W9 join list: n=10, 10 nontrivial facets valid and facet-defining; 184756 systems -> 77 vertices = the 77 stable sets (complete)
+[facets] rc=0 : python3 -B join_check.py facets W9 --limit 200000
+wall 249.33 s
+rc=0

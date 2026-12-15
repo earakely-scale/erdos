@@ -1,0 +1,8 @@
+W_9 (k=4): 500 generic maximum rules x 4+ rational pi; away from the corner, largest wheel LHS - k = -4.125e-02, largest triangle value 0.999070755; the hub-only corner gives exactly k for every rule
+  patterns: 10000 sampled, 444 with the hub in K at some split (Lemmas H, L hold), 2600 with full rim support (Dom: mu_W <= mu_rim); full-support patterns with mu_rim > k: 0, with mu_W > k: 0
+  Corollary Z (mu_rim <= k) asserted on all 7400 sampled patterns whose rim part has a zero, with or without a hub split
+  Bernstein identity exact on 2 rules over all 3^10 patterns; least coefficient k - mu_W = 0
+  59.1 s
+ALL PASS
+[rules] rc=0 : python3 -B wheel_check.py rules --n 9 --rules 500 --seed 2 --bern-every 250
+rc=0
