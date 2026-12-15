@@ -1,0 +1,5 @@
+A7 branching 113 max choices 7
+dist 0 samples 20000 distinct 15666 f1 12746 f2 2122 chao1 53946
+dist 1 samples 40000 distinct 25194 f1 17852 f2 4395 chao1 61450
+dist 2 samples 60000 distinct 27900 f1 18092 f2 4853 chao1 61623
+[sample_A7] rc=0: python3 -B sample_count.py A7 60000

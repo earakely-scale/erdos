@@ -1,0 +1,5 @@
+A9 branching 493 max choices 9
+dist 0 samples 20000 distinct 19988 f1 19976 f2 12 chao1 16646678
+dist 1 samples 40000 distinct 39947 f1 39894 f2 53 chao1 15054392
+dist 2 samples 60000 distinct 59429 f1 58881 f2 526 chao1 3355029
+[sample_A9] rc=0: python3 -B sample_count.py A9 60000

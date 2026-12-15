@@ -1,0 +1,5 @@
+graph A7 n 7 weights [1, 1, 1, 1, 1, 1, 1] K 2 rules 8790
+self-tests passed (every 50th rule, coefficients cross-checked against bern_check_g.py)
+rules verified with no split 8790 ; boxes per rule histogram {1: 8790}
+ALL VERIFIED
+[bfast_A7] rc=0 105s: python3 -B bern_fast.py A7 logs/rules_A7.json --crosscheck

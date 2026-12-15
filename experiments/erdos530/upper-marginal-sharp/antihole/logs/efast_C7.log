@@ -1,0 +1,29 @@
+C7 branching X 99 split depth 14 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/jobs/C7
+frontier nodes (jobs) 190 frontier stats {'nodes': 1487, 'sample': 1485, 'cert2': 1106, 'cert3': 0, 'lp_feasible': 1, 'lp_farkas': 2} 0 s
+jobs to run 190 already done 0
+job 0 done 1 / 190 0 s
+job 8 done 10 / 190 1 s
+job 16 done 19 / 190 1 s
+job 29 done 28 / 190 1 s
+job 37 done 37 / 190 2 s
+job 46 done 46 / 190 2 s
+job 53 done 55 / 190 2 s
+job 63 done 64 / 190 2 s
+job 73 done 73 / 190 3 s
+job 80 done 82 / 190 3 s
+job 91 done 91 / 190 3 s
+job 100 done 100 / 190 3 s
+job 104 done 109 / 190 3 s
+job 117 done 118 / 190 4 s
+job 126 done 127 / 190 4 s
+job 133 done 136 / 190 4 s
+job 145 done 145 / 190 4 s
+job 152 done 154 / 190 4 s
+job 164 done 163 / 190 5 s
+job 173 done 172 / 190 5 s
+job 180 done 181 / 190 5 s
+job 189 done 190 / 190 5 s
+subtree stats (summed over jobs): {'nodes': 73246, 'sample': 73007, 'cert2': 175006, 'cert3': 192, 'lp_feasible': 49, 'lp_farkas': 60} pruned branches with exact certificates 175258
+generic max-a rules 2072 up to dihedral symmetry of C7 148 time 18
+[efast_C7] rc=0 18s: python3 -B enum_fast.py C7 logs/rules_fast_C7.json --workers 3
+identical 148 148 logs/rules_fast_C7.json ../cmax/logs/rules7.json

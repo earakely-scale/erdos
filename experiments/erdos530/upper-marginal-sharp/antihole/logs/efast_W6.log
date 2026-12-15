@@ -1,0 +1,28 @@
+W6 branching X 52 split depth 12 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/erdos/experiments/erdos530/upper-marginal-sharp/antihole/jobs/W6
+frontier nodes (jobs) 308 frontier stats {'nodes': 1385, 'sample': 1384, 'cert2': 480, 'cert3': 268, 'lp_feasible': 0, 'lp_farkas': 22} 0 s
+jobs to run 308 already done 0
+job 1 done 1 / 308 0 s
+job 15 done 16 / 308 1 s
+job 29 done 31 / 308 1 s
+job 43 done 46 / 308 1 s
+job 59 done 61 / 308 2 s
+job 75 done 76 / 308 2 s
+job 91 done 91 / 308 2 s
+job 104 done 106 / 308 3 s
+job 118 done 121 / 308 3 s
+job 133 done 136 / 308 3 s
+job 151 done 151 / 308 3 s
+job 164 done 166 / 308 4 s
+job 179 done 181 / 308 4 s
+job 196 done 196 / 308 4 s
+job 209 done 211 / 308 5 s
+job 225 done 226 / 308 5 s
+job 239 done 241 / 308 5 s
+job 257 done 256 / 308 5 s
+job 272 done 271 / 308 6 s
+job 285 done 286 / 308 6 s
+job 302 done 301 / 308 7 s
+subtree stats (summed over jobs): {'nodes': 58780, 'sample': 58442, 'cert2': 122585, 'cert3': 1414, 'lp_feasible': 30, 'lp_farkas': 171} pruned branches with exact certificates 124170
+generic max-a rules 2070 up to dihedral symmetry of W6 207 time 12
+[efast_W6] rc=0 13s: python3 -B enum_fast.py W6 logs/rules_fast_W6.json --workers 3
+identical 207 207 logs/rules_fast_W6.json logs/rules_W6.json

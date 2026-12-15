@@ -1,0 +1,30 @@
+Mon Dec 14 21:59:39 UTC 2026
+A7 branching X 113 split depth 14 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/task-35a3/runs/jobs_A7
+frontier nodes (jobs) 1512 frontier stats {'nodes': 4835, 'sample': 4834, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 0, 'lp_farkas': 392} 2 s
+jobs to run 1512 already done 0
+job 2 done 1 / 1512 3 s
+job 75 done 76 / 1512 33 s
+job 151 done 151 / 1512 58 s
+job 227 done 226 / 1512 94 s
+job 300 done 301 / 1512 132 s
+job 376 done 376 / 1512 165 s
+job 452 done 451 / 1512 195 s
+job 525 done 526 / 1512 217 s
+job 601 done 601 / 1512 242 s
+job 671 done 676 / 1512 271 s
+job 749 done 751 / 1512 297 s
+job 825 done 826 / 1512 334 s
+job 899 done 901 / 1512 360 s
+job 975 done 976 / 1512 393 s
+job 1050 done 1051 / 1512 420 s
+job 1126 done 1126 / 1512 451 s
+job 1202 done 1201 / 1512 485 s
+job 1275 done 1276 / 1512 517 s
+job 1351 done 1351 / 1512 545 s
+job 1427 done 1426 / 1512 569 s
+job 1499 done 1501 / 1512 599 s
+subtree stats (summed over jobs): {'nodes': 6699054, 'sample': 6576067, 'cert2': 15857585, 'cert3': 237511, 'lp_feasible': 121475, 'lp_farkas': 19198} pruned branches with exact certificates 16114294
+generic max-a rules 123060 up to dihedral symmetry of A7 8790 time 1434
+rc=0
+Mon Dec 14 22:23:34 UTC 2026
+[enum_A7] rc=0 1434s: python3 -B enum_fast.py A7 logs/rules_A7.json --workers 3   (run 2026-12-14 21:59-22:23 UTC in the author's scratch copy, byte-identical enum_fast.py except the default --jobs dir; jobs dir given explicitly; rules file then copied here)
