@@ -1,0 +1,11 @@
+Positive-weight Farkas control passed. The corrupted certificate was rejected.
+C5 path (1,0,2) has winners {1,2} and {0} with the same star orders
+H5:m5#1 L(H)=DqK labelled=120 classes=12 certified_prunes=7 full_table_entries=32 enum_fast_table_set=equal sha256=3c9c026e0ccd0f6eda07570916f03fe6e3ed548a3c377beb7a43b7e5b9d65632
+H5:m6#1 L(H)=E}cg labelled=2184 classes=1092 certified_prunes=1256 full_table_entries=64 enum_fast_table_set=equal sha256=89c903453a6b13c8a1a3edd7a6a30f10f9434cb1b54ec7ed0a31be4cec11d7d3
+H5:m8#2 Aut=8 labelled_star_orders=7968 star_orbits=996 source_inclusion_exclusion=equal unresolved_comparisons=10..25
+  orbit=498 classes_with_checked_full_tables=388
+H5:m8#1 Aut=4 labelled_star_orders=9528 star_orbits=2382 source_inclusion_exclusion=equal unresolved_comparisons=7..26
+  orbit=1191 classes_with_checked_full_tables=309
+H5:m9#1 Aut=12 labelled_star_orders=66240 star_orbits=5520 source_inclusion_exclusion=equal unresolved_comparisons=16..38
+  orbit=2760 classes_with_checked_full_tables=1004
+rc=0
