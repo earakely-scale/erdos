@@ -64,10 +64,12 @@ import ErdosSwarm.Erdos667Endpoint
 import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos1008Folkman
 import ErdosSwarm.Erdos1008Main
+import ErdosSwarm.Erdos1000
 import ErdosSwarm.Erdos1026Upper
 import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1007Five
 import ErdosSwarm.Erdos1009Sauer
+import ErdosSwarm.Erdos1000Limsup
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
 import ErdosSwarm.Erdos1028Upper
@@ -1202,6 +1204,11 @@ approximable by reduced fractions `p/q` within `f(q)/q`, then `∑ φ(q) f(q)/q`
 theorem erdos_999_variants_easy_direction : type_of% @_root_.Erdos999.erdos_999.variants.easy_direction :=
   @ErdosSwarm.Erdos999.easy_direction
 
+/-- Erdős #1000 (Erdős 1964): `φ_A(k) / n_k` does not tend to `0`. Infinitely many `n_k` do not
+divide the lcm of the earlier terms, and at each such `k`, `n_k ≤ 2 φ_A(k)`. -/
+theorem erdos_1000_variants_not_tendsto_zero : type_of% @_root_.Erdos1000.erdos_1000.variants.not_tendsto_zero :=
+  @ErdosSwarm.Erdos1000.not_tendsto_zero
+
 /-- Erdős #982, concyclic case: distinct points on a common circle each have at least `⌊n/2⌋`
 distinct distances to the other points (two circles with distinct centres meet in at most two
 points). -/
@@ -2288,6 +2295,13 @@ vertex has at most `2n - 7` members (each triangle off the `K₄` uses two of th
 the 4-part and the rest; at most one lies in the `K₄`). -/
 theorem erdos_1009_variants_sauer : type_of% @_root_.Erdos1009.erdos_1009.variants.sauer :=
   ErdosSwarm.Erdos1009.sauer_variant
+
+/-- Erdős #1000 (Erdős 1964): if `liminf φ_A(k) / n_k = 0` then `limsup φ_A(k) / n_k = 1`. If the
+`limsup` were below `1`, every large prime dividing a late `n_k` would divide an early term, so all
+late `n_k` would have prime factors in one finite set `S`, and `φ_A(k) / n_k ≥ φ(n_k) / n_k ≥
+∏_{p ∈ S} (1 - 1/p) > 0`. -/
+theorem erdos_1000_variants_limsup_eq_one : type_of% @_root_.Erdos1000.erdos_1000.variants.limsup_eq_one :=
+  @ErdosSwarm.Erdos1000Limsup.limsup_eq_one
 
 /-- Erdős #1007, `variants.dimension_five_extremal` (Chaffee–Noble): `K₆` and `K_{1,3,3}` have
 dimension `5` and `15` edges. Both embed in `ℝ⁵` with unit edges; in `ℝ^m` each forces five

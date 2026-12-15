@@ -111,6 +111,7 @@ import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos917Dirac
 import ErdosSwarm.Erdos917Three
 import ErdosSwarm.Erdos999Easy
+import ErdosSwarm.Erdos1000
 import ErdosSwarm.Erdos982
 import ErdosSwarm.Erdos990Extremal
 import ErdosSwarm.Erdos990Counterexample
@@ -166,6 +167,7 @@ import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1009Sauer
 import ErdosSwarm.Erdos1009Complete
 import ErdosSwarm.Erdos1009Packing
+import ErdosSwarm.Erdos1000Limsup
 import ErdosSwarm.Erdos1007Five
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
