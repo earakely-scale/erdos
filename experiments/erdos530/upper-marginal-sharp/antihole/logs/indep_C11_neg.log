@@ -1,0 +1,10 @@
+listed classes 25260
+orbit sizes {size: classes} {22: 25260} rules 555720
+negative control: dropped class 9024
+batch 1 distribution 0 drawn 10000 kept (generic) 10000 missing 1
+batch 2 distribution 1 drawn 20000 kept (generic) 19555 missing 1
+batch 3 distribution 2 drawn 20445 kept (generic) 19999 missing 1
+batch 4 distribution 0 drawn 20446 kept (generic) 20000 missing 1
+samples kept 20000 of 20446 drawn; distinct rules hit 10316 classes hit 4474 of 25260
+MISSING: 1 sampled rules are not in the list; the first comes from a = [14052184, 4389124, 1833842, 5007851, 6942641, 13660441, 7571056, 1542094, 5618405, 10068016, 13643052]
+[indep_C11_neg] rc=1 173s: python3 -B cycle_sample_check.py logs/rules_C11.json.gz 20000 --n 11 --negative

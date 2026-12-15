@@ -1,0 +1,11 @@
+C11 branching X 100 split depth 22 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/task-f349/jobs/C11conn
+frontier nodes (jobs) 16236 frontier stats {'nodes': 88803, 'sample': 83110, 'cert2': 56330, 'cert3': 0, 'lp_feasible': 5692, 'lp_farkas': 2} 38 s
+jobs to run 16236 already done 0
+job 0 done 1 / 16236 39 s
+job 813 done 812 / 16236 601 s
+job 1623 done 1623 / 16236 1276 s
+job 2435 done 2434 / 16236 1663 s
+job 3246 done 3245 / 16236 1865 s
+job 4057 done 4056 / 16236 2103 s
+job 4868 done 4867 / 16236 2369 s
+exit rc=124

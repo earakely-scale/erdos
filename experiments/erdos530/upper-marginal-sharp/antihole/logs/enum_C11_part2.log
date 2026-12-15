@@ -1,0 +1,61 @@
+C11 branching X 100 split depth 22 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/task-f349/jobs/C11conn
+frontier nodes (jobs) 16236 frontier stats {'nodes': 88803, 'sample': 83110, 'cert2': 56330, 'cert3': 0, 'lp_feasible': 5692, 'lp_farkas': 2} 23 s
+jobs to run 10927 already done 5309
+job 5312 done 1 / 10927 23 s
+job 5857 done 547 / 10927 202 s
+job 6403 done 1093 / 10927 411 s
+job 6950 done 1639 / 10927 503 s
+job 7496 done 2185 / 10927 596 s
+job 8042 done 2731 / 10927 711 s
+job 8588 done 3277 / 10927 827 s
+job 9134 done 3823 / 10927 938 s
+job 9677 done 4369 / 10927 1029 s
+job 10226 done 4915 / 10927 1140 s
+job 10772 done 5461 / 10927 1234 s
+job 11316 done 6007 / 10927 1335 s
+job 11863 done 6553 / 10927 1440 s
+job 12407 done 7099 / 10927 1525 s
+job 12951 done 7645 / 10927 1637 s
+job 13502 done 8191 / 10927 1752 s
+job 14047 done 8737 / 10927 1835 s
+job 14594 done 9283 / 10927 1920 s
+job 15140 done 9829 / 10927 2051 s
+job 15673 done 10375 / 10927 2172 s
+job 16232 done 10921 / 10927 2299 s
+merge chunk 1 / 32 leaves so far 10262 2309 s
+merge chunk 2 / 32 leaves so far 23385 2312 s
+merge chunk 3 / 32 leaves so far 34160 2319 s
+merge chunk 4 / 32 leaves so far 56233 2319 s
+merge chunk 5 / 32 leaves so far 79543 2321 s
+merge chunk 6 / 32 leaves so far 98967 2329 s
+merge chunk 7 / 32 leaves so far 108971 2330 s
+merge chunk 8 / 32 leaves so far 122823 2332 s
+merge chunk 9 / 32 leaves so far 148455 2341 s
+merge chunk 10 / 32 leaves so far 159393 2341 s
+merge chunk 11 / 32 leaves so far 183489 2350 s
+merge chunk 12 / 32 leaves so far 193351 2351 s
+merge chunk 13 / 32 leaves so far 221217 2357 s
+merge chunk 14 / 32 leaves so far 243927 2361 s
+merge chunk 15 / 32 leaves so far 255719 2361 s
+merge chunk 16 / 32 leaves so far 265167 2366 s
+merge chunk 17 / 32 leaves so far 289552 2372 s
+merge chunk 18 / 32 leaves so far 300377 2372 s
+merge chunk 19 / 32 leaves so far 321373 2380 s
+merge chunk 20 / 32 leaves so far 332437 2382 s
+merge chunk 21 / 32 leaves so far 357780 2387 s
+merge chunk 22 / 32 leaves so far 377388 2389 s
+merge chunk 23 / 32 leaves so far 388685 2391 s
+merge chunk 24 / 32 leaves so far 399403 2397 s
+merge chunk 25 / 32 leaves so far 411257 2401 s
+merge chunk 26 / 32 leaves so far 436860 2403 s
+merge chunk 27 / 32 leaves so far 458773 2406 s
+merge chunk 28 / 32 leaves so far 468565 2409 s
+merge chunk 29 / 32 leaves so far 479870 2415 s
+merge chunk 30 / 32 leaves so far 504702 2416 s
+merge chunk 31 / 32 leaves so far 528734 2419 s
+merge chunk 32 / 32 leaves so far 555720 2424 s
+subtree stats (summed over jobs): {'nodes': 20109764, 'sample': 19260182, 'cert2': 198126824, 'cert3': 30218, 'lp_feasible': 833346, 'lp_farkas': 9162} pruned branches with exact certificates 198166204
+branching X 1849 connected branching X (levels) 100
+orbit sizes {size: classes} {22: 25260} sum 555720
+generic max-a rules 555720 up to dihedral symmetry of C11 25260 time 2424
+rc=0

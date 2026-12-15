@@ -1,0 +1,5 @@
+graph C11 n 11 weights [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] K 5 rules 789
+self-tests passed (every 50th rule)
+rules verified with no split 789 ; boxes per rule histogram {1: 789}
+ALL VERIFIED
+[bfast_C11_20] rc=0 207s: python3 -B bern_fast.py C11 /home/oas-cc-slate-heron/ws/task-f349/jobs/bern/chunk_20.json

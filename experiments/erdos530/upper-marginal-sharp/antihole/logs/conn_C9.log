@@ -1,0 +1,62 @@
+C9 branching X 64 split depth 18 samples 60000 jobs dir /home/oas-cc-slate-heron/ws/task-f349/jobs/C9conn
+frontier nodes (jobs) 2784 frontier stats {'nodes': 14577, 'sample': 14415, 'cert2': 9008, 'cert3': 0, 'lp_feasible': 161, 'lp_farkas': 2} 1 s
+jobs to run 2784 already done 0
+job 0 done 1 / 2784 1 s
+job 142 done 140 / 2784 4 s
+job 278 done 279 / 2784 8 s
+job 418 done 418 / 2784 11 s
+job 558 done 557 / 2784 15 s
+job 693 done 696 / 2784 18 s
+job 837 done 835 / 2784 21 s
+job 975 done 974 / 2784 23 s
+job 1112 done 1113 / 2784 27 s
+job 1253 done 1252 / 2784 30 s
+job 1377 done 1391 / 2784 34 s
+job 1521 done 1530 / 2784 38 s
+job 1667 done 1669 / 2784 41 s
+job 1807 done 1808 / 2784 45 s
+job 1948 done 1947 / 2784 49 s
+job 2086 done 2086 / 2784 55 s
+job 2226 done 2225 / 2784 62 s
+job 2351 done 2364 / 2784 70 s
+job 2491 done 2503 / 2784 76 s
+job 2641 done 2642 / 2784 85 s
+job 2773 done 2781 / 2784 91 s
+merge chunk 1 / 32 leaves so far 680 92 s
+merge chunk 2 / 32 leaves so far 1531 92 s
+merge chunk 3 / 32 leaves so far 2104 92 s
+merge chunk 4 / 32 leaves so far 3475 92 s
+merge chunk 5 / 32 leaves so far 4051 92 s
+merge chunk 6 / 32 leaves so far 5895 92 s
+merge chunk 7 / 32 leaves so far 7292 92 s
+merge chunk 8 / 32 leaves so far 8172 93 s
+merge chunk 9 / 32 leaves so far 9557 93 s
+merge chunk 10 / 32 leaves so far 10199 93 s
+merge chunk 11 / 32 leaves so far 11574 93 s
+merge chunk 12 / 32 leaves so far 12324 93 s
+merge chunk 13 / 32 leaves so far 12980 93 s
+merge chunk 14 / 32 leaves so far 14405 93 s
+merge chunk 15 / 32 leaves so far 15847 93 s
+merge chunk 16 / 32 leaves so far 16918 94 s
+merge chunk 17 / 32 leaves so far 17776 94 s
+merge chunk 18 / 32 leaves so far 18500 94 s
+merge chunk 19 / 32 leaves so far 20025 94 s
+merge chunk 20 / 32 leaves so far 20832 94 s
+merge chunk 21 / 32 leaves so far 21301 94 s
+merge chunk 22 / 32 leaves so far 22587 94 s
+merge chunk 23 / 32 leaves so far 24042 94 s
+merge chunk 24 / 32 leaves so far 24715 94 s
+merge chunk 25 / 32 leaves so far 25994 95 s
+merge chunk 26 / 32 leaves so far 26766 95 s
+merge chunk 27 / 32 leaves so far 28401 95 s
+merge chunk 28 / 32 leaves so far 29211 95 s
+merge chunk 29 / 32 leaves so far 30590 95 s
+merge chunk 30 / 32 leaves so far 31789 95 s
+merge chunk 31 / 32 leaves so far 32593 95 s
+merge chunk 32 / 32 leaves so far 34242 96 s
+subtree stats (summed over jobs): {'nodes': 837278, 'sample': 803490, 'cert2': 4781348, 'cert3': 2350, 'lp_feasible': 31004, 'lp_farkas': 746} pruned branches with exact certificates 4784444
+branching X 436 connected branching X (levels) 64
+orbit sizes {size: classes} {6: 1, 18: 1902} sum 34242
+generic max-a rules 34242 up to dihedral symmetry of C9 1903 time 96
+[conn_C9] rc=0 98s: python3 -B enum_conn.py C9 /home/oas-cc-slate-heron/ws/task-f349/jobs/conn_C9.json --workers 4 --jobs /home/oas-cc-slate-heron/ws/task-f349/jobs/C9conn
+[conn_C9] output is byte-identical to logs/rules_C9.json: 9fa3239c11e4a757e1dbfdf520c3c0f49e208784685fe6c2b1d0eb0f8163d26f 4463400 bytes logs/rules_C9.json

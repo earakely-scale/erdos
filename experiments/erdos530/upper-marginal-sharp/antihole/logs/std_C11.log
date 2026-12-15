@@ -1,0 +1,26 @@
+listed classes 25260 orbit sizes {size: classes} {22: 25260} rules 555720
+batch 1 distribution 0 drawn 10000 kept (generic) 10000 missing 0
+batch 2 distribution 1 drawn 20000 kept (generic) 19593 missing 0
+batch 3 distribution 2 drawn 30000 kept (generic) 29573 missing 0
+batch 4 distribution 0 drawn 40000 kept (generic) 39573 missing 0
+batch 5 distribution 1 drawn 50000 kept (generic) 49189 missing 0
+batch 6 distribution 2 drawn 60000 kept (generic) 59163 missing 0
+batch 7 distribution 0 drawn 70000 kept (generic) 69163 missing 0
+batch 8 distribution 1 drawn 80000 kept (generic) 78741 missing 0
+batch 9 distribution 2 drawn 90000 kept (generic) 88709 missing 0
+batch 10 distribution 0 drawn 100000 kept (generic) 98709 missing 0
+batch 11 distribution 1 drawn 110000 kept (generic) 108335 missing 0
+batch 12 distribution 2 drawn 120000 kept (generic) 118307 missing 0
+batch 13 distribution 0 drawn 130000 kept (generic) 128307 missing 0
+batch 14 distribution 1 drawn 140000 kept (generic) 137910 missing 0
+batch 15 distribution 2 drawn 150000 kept (generic) 147885 missing 0
+batch 16 distribution 0 drawn 160000 kept (generic) 157885 missing 0
+batch 17 distribution 1 drawn 170000 kept (generic) 167463 missing 0
+batch 18 distribution 2 drawn 180000 kept (generic) 177445 missing 0
+batch 19 distribution 0 drawn 190000 kept (generic) 187445 missing 0
+batch 20 distribution 1 drawn 200000 kept (generic) 197036 missing 0
+batch 21 distribution 2 drawn 202964 kept (generic) 199996 missing 0
+batch 22 distribution 0 drawn 202968 kept (generic) 200000 missing 0
+samples kept 200000 of 202968 drawn; distinct rules hit 66128 classes hit 13449 of 25260
+ALL SAMPLED RULES IN THE LIST
+[std_C11] rc=0 31s: python3 -B -I -S cycle_sample_std.py logs/rules_C11.json.gz 200000 --n 11
