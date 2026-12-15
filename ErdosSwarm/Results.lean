@@ -117,6 +117,7 @@ import ErdosSwarm.Erdos39LogLiminf
 import ErdosSwarm.Erdos1084Line
 import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos1085Lenz
+import ErdosSwarm.Erdos1082
 import ErdosSwarm.Erdos661Lenz
 import ErdosSwarm.Erdos602Countable
 import ErdosSwarm.Erdos349Binary
@@ -1699,6 +1700,12 @@ theorem erdos_1084_variants_easy_upper_d2 : type_of% @_root_.Erdos1084.erdos_108
 `((p - 1)n² - r(p - r))/(2p)` such pairs, where `r = n % p`. -/
 theorem erdos_1085_variants_lower_d4_lenz : type_of% @_root_.Erdos1085.erdos_1085.variants.lower_d4_lenz :=
   fun {_} hd => ErdosSwarm.Erdos1085.lower_d4_lenz hd
+
+/-- Erdős #1082 (ii) (Harborth): eight points of the plane, no three on a line, each with only
+three distinct distances to the others, so no point has `⌊8/2⌋ = 4`. The points are the square
+`(±2, 0), (0, ±2)` and the turned square `(±(1 + √3), ±(1 + √3))`; all checks reduce to integer
+tables over `ℤ[√3]`. -/
+theorem erdos_1082_parts_ii : type_of% @_root_.Erdos1082.erdos_1082.parts.ii := ErdosSwarm.Erdos1082.erdos_1082_parts_ii
 
 /-- Erdős #661, `variants.lenz`: in `ℝ⁴` there are disjoint `n`-point sets `A`, `B` with every
 cross distance equal to `1` (Lenz's two orthogonal circles of radius `1/√2`). -/
