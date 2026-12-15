@@ -1095,6 +1095,7 @@ import ErdosSwarm.Erdos889Selfridge
 import ErdosSwarm.Erdos886
 import ErdosSwarm.Erdos886Bound
 import ErdosSwarm.Erdos895
+import ErdosSwarm.Erdos898
 import ErdosSwarm.Erdos617Three
 import ErdosSwarm.Erdos617R2
 import ErdosSwarm.Erdos887Rosenfeld

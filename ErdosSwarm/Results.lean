@@ -5,6 +5,7 @@ import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos902Szekeres
 import ErdosSwarm.Erdos902Upper
 import ErdosSwarm.Erdos895
+import ErdosSwarm.Erdos898
 import ErdosSwarm.Erdos617Three
 import ErdosSwarm.Erdos617R2
 import ErdosSwarm.Erdos1194Limsup
@@ -448,6 +449,11 @@ theorem erdos_895_variants_eighteen : type_of% @_root_.Erdos895.erdos_895.varian
 /-- Erdős #895, FC's `erdos_895`: the eventual form of `variants.eighteen`. -/
 theorem erdos_895 : type_of% @_root_.Erdos895.erdos_895 :=
   ErdosSwarm.Erdos895.erdos_895
+
+/-- Erdős #898, FC's `erdos_898` (the Erdős–Mordell inequality): for `P` inside a triangle `ABC`
+with feet `L`, `M`, `N` on `CA`, `BC`, `AB`, `PA + PB + PC ≥ 2 (PM + PN + PL)`. Proved in
+coordinates: Lagrange's identity for the feet, Cauchy–Schwarz at each vertex, then `t + 1/t ≥ 2`. -/
+theorem erdos_898 : type_of% @_root_.Erdos898.erdos_898 := ErdosSwarm.Erdos898.erdos_898
 
 /-- Erdős #617, `variants.r_eq_3` (Erdős–Gyárfás): every `3`-colouring of the edges of `K₁₀` has
 `4` vertices on which some colour is missing. After sorting the star of one vertex by colour, the
