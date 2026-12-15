@@ -261,6 +261,7 @@ import ErdosSwarm.Erdos652Elekes
 import ErdosSwarm.Erdos652Product
 import ErdosSwarm.Erdos961SylvesterSchur
 import ErdosSwarm.Erdos699SylvesterSchur
+import ErdosSwarm.Erdos697Density
 import ErdosSwarm.Erdos942Limsup
 import ErdosSwarm.Erdos459Smooth
 import ErdosSwarm.Erdos453Pomerance
@@ -2372,6 +2373,11 @@ theorem erdos_683_variant_sylvester_schur : type_of% @_root_.Erdos683.erdos_683.
 /-- Erdős #699, `sylvester_schur`: for `1 ≤ i ≤ n / 2` a prime `p > i` divides `C(n, i)`. -/
 theorem erdos_699_sylvester_schur : type_of% @_root_.Erdos699.sylvester_schur :=
   ErdosSwarm.Erdos699.sylvester_schur
+
+/-- Erdős #697, `density_exists`: the set of `n` divisible by some `d ≡ 1 (mod m)` with
+`1 < d < exp (m ^ α)` has a natural density. It is periodic modulo `⌈exp (m ^ α)⌉₊ !`. -/
+theorem erdos_697_density_exists : type_of% @_root_.Erdos697.density_exists :=
+  ErdosSwarm.Erdos697.density_exists
 
 /-- Erdős #400, `variants.upper_bound`: `g_k(n) ≪ log n`, from `g_k(n) ≤ k (⌊log₂ n⌋ + 1)`. -/
 theorem erdos_400_variants_upper_bound : type_of% @_root_.Erdos400.erdos_400.variants.upper_bound :=
