@@ -1,0 +1,14 @@
+python3 -ISB girth5_n9.py sample --graphs 12 --rules 1
+n=9 triangle_free=1897 nonbipartite=778 odd_girth={5: 756, 7: 21, 9: 1} selected=756
+mode=sample graphs=1 seed=530 rules_per_family=1 bound=2 midpoint_axes=[1, 2, 3, 4, 5, 6, 7, 8] boxes=256 jobs=1
+{"graph":12,"H":"H???GSK","edges":5,"cycles":1,"common_vertices":5,"max_a":{"rules":1,"split":1,"cuts":1,"depth":1,"max_root":"17/8","grid_fail":0},"edge_first":{"rules":1,"split":1,"cuts":1,"depth":1,"max_root":"17/8","grid_fail":0},"sha256":"0e731cb58e92851de90f2c6ed89def99b68c623d387937828c9e283210c55e32","cpu_s":0.604}
+max_a {'rules': 1, 'split': 1, 'cuts': 1, 'grid_fail': 0} max_depth=1
+edge_first {'rules': 1, 'split': 1, 'cuts': 1, 'grid_fail': 0} max_depth=1
+graphs_verified=1 graph_cpu_s=0.604 wall_s=130.166
+ALL VERIFIED
+rc=0
+
+Comparison of girth5_n9.check_graph with the committed graph-12 rows at seed 530
+graph 12, 20 rules per family: all non-timing fields match logs/girth5_n9_pilot.log; sha256=05b74a80002258ea42e3ecf719f9822b39ee9693efdb49950e31e579d79a777e
+graph 12, 50 rules per family: all non-timing fields match logs/girth5_n9_sample.log; sha256=0ec6b0a1502060f1ed08e31d0e0d785aeedd2ca7f3326110c981e69ed7710060
+rc=0

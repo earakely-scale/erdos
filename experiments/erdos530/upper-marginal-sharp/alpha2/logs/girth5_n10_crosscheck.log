@@ -1,0 +1,83 @@
+Census and selection-table identity
+Python 3.12.3, GCC 13.3.0, C11 -O3. The final main run used four workers.
+The canonical extension and an independent enumerator produced the same 12,172 graph6 lines.
+graph6 sha256=9517a32c508503ebf152523e0e6f54d65774db25d1784e711ed58af84674673a
+Complete rule-table manifest: 9d14bdffa7614c2e75a5a6dca2aa03f6c02dcfb425ec18cce28a559f0c1e6862
+graphs 6557 rule tables 104912 selection entries 107429888
+CPU-s 70.487460585
+
+Cold main run, reference rows and omission counts
+48 C pilot rows matched Python in every non-timing field (1,920 rules).
+The final all-rule oriented-split replay matched every non-timing field of the first complete C run on 6,557 graphs.
+Full log matches its SQLite checkpoint, including timings. The final and Python databases both passed integrity_check.
+All 628 Python main rows (10,048 rules) matched the C rows in every non-timing field.
+All 6,557 graph IDs, graph6 strings and per-graph digests of the 104,912 selection tables match the independent manifest, sha256=9d14bdffa7614c2e75a5a6dca2aa03f6c02dcfb425ec18cce28a559f0c1e6862.
+max_a rules=52456 root_pass=6701 split=45755 cuts=112222 depth=7 peak=17/8 repairs=0
+  failed omissions per rule={0: 51455, 1: 937, 2: 64}, failures by omitted axis=[4, 19, 47, 69, 86, 111, 118, 183, 201, 227], CPU/rule=0.012414, CPU/rule excluding first-rule cross-checks=0.007512
+edge_first rules=52456 root_pass=35455 split=17001 cuts=23102 depth=5 peak=17/8 repairs=0
+  failed omissions per rule={0: 52449, 1: 7}, failures by omitted axis=[0, 0, 1, 2, 1, 1, 0, 0, 1, 1], CPU/rule=0.010450, CPU/rule excluding first-rule cross-checks=0.005564
+  first abstract omission graph=4049 H=I??GbMI\G rules={'7': 512}
+Total graph CPU-s=1201.888
+ALL VERIFIED
+
+Standalone direct interpolation of the five-graph witness log
+omitted=0 graph=12103 family=max_a rule=7 interpolated_slack=-1/512
+omitted=1 graph=2730 family=max_a rule=3 interpolated_slack=-1/1024
+omitted=2 graph=2730 family=max_a rule=7 interpolated_slack=-1/512
+omitted=3 graph=2730 family=max_a rule=3 interpolated_slack=-1/1024
+omitted=4 graph=9208 family=max_a rule=4 interpolated_slack=-1/512
+omitted=5 graph=2728 family=max_a rule=7 interpolated_slack=-1/1024
+omitted=6 graph=12021 family=max_a rule=0 interpolated_slack=-1/1024
+omitted=7 graph=2728 family=max_a rule=5 interpolated_slack=-1/512
+omitted=8 graph=2730 family=max_a rule=5 interpolated_slack=-1/512
+omitted=9 graph=2728 family=max_a rule=5 interpolated_slack=-1/512
+All ten midpoint obstructions verified by direct interpolation.
+rc=0
+
+Standalone direct interpolation of the full survey's first witness for each axis
+omitted=0 graph=12068 family=max_a rule=5 interpolated_slack=-1/512
+omitted=1 graph=1876 family=max_a rule=7 interpolated_slack=-1/512
+omitted=2 graph=1996 family=max_a rule=3 interpolated_slack=-1/512
+omitted=3 graph=593 family=max_a rule=3 interpolated_slack=-1/512
+omitted=4 graph=392 family=max_a rule=7 interpolated_slack=-1/512
+omitted=5 graph=663 family=max_a rule=5 interpolated_slack=-1/512
+omitted=6 graph=584 family=max_a rule=1 interpolated_slack=-1/512
+omitted=7 graph=685 family=max_a rule=7 interpolated_slack=-1/512
+omitted=8 graph=561 family=max_a rule=3 interpolated_slack=-1/1024
+omitted=9 graph=543 family=max_a rule=3 interpolated_slack=-1/1024
+All ten midpoint obstructions verified by direct interpolation.
+rc=0
+
+An abstract edge-first rule checked on all ten omissions, with direct interpolation
+omitted=9 graph=4049 H=I??GbMI\G family=edge_first rule=7 witness=([(5, 9), (3, 6), (2, 9), (5, 7), (3, 9), (0, 8), (8, 9), (6, 8), (4, 5), (1, 9), (2, 7), (4, 8), (1, 7), (6, 7)], [2, 1, 9, 8, 4, 3, 6, 5, 7, 0]) path=((1, 1), (2, 0), (5, 0), (8, 0), (7, 0), (6, 0)) index=29334 slack=-1/512
+direct_interpolated_slack=-1/512
+Full grid passed, with nine of ten one-axis omissions also passing.
+ALL VERIFIED
+rc=0
+
+Targeted integer-kernel controls with GCC undefined-behavior sanitization
+All 32 root tensors (1,889,568 entries), full trees' cut counts, axis usage, parent counts, depths, peaks and omission masks matched Python.
+Ten univariate squares recovered their unique required axis.
+A quarter-point square triggered exact unrestricted repair at 1/4.
+VIOLATION H_adj=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] witness=() pi=['1', '1', '1', '1', '1', '1', '1', '1', '1', '1'] S=10 bound=2
+Full-grid failure at bound 2 replayed the exact all-ones violation S=10.
+ALL VERIFIED
+rc=0
+
+Nine-vertex regression against the published rows
+n=9 graph 12, 20 per family, all non-timing fields agree with logs/girth5_n9_pilot.log, sha256=05b74a80002258ea42e3ecf719f9822b39ee9693efdb49950e31e579d79a777e
+n=9 graph 12, 50 per family, all non-timing fields agree with logs/girth5_n9_sample.log, sha256=0ec6b0a1502060f1ed08e31d0e0d785aeedd2ca7f3326110c981e69ed7710060
+rc=0
+
+Ten-vertex negative control using the compiled coefficient loops
+n=10 triangle_free=12172 nonbipartite=6693 odd_girth={5: 6557, 7: 133, 9: 3} selected=6557 sha256=9517a32c508503ebf152523e0e6f54d65774db25d1784e711ed58af84674673a
+population_by_edges={"5": 1, "6": 2, "7": 8, "8": 25, "9": 86, "10": 245, "11": 561, "12": 973, "13": 1306, "14": 1306, "15": 1013, "16": 592, "17": 285, "18": 106, "19": 36, "20": 9, "21": 3}
+mode=sample graphs=1 seed=530 rules_per_family=1 bound=199/100 midpoint_axes=all boxes=1024 jobs=1
+cached=0 to_compute=1
+new_rows_backend=C
+VIOLATION H_adj=[0, 0, 0, 0, 0, 768, 640, 320, 160, 96] witness=[105480, 757713, 311903, 91190, 653388, 536174, 232374, 735888, 997972, 270084] pi=['1', '1', '1', '1', '1', '1', '1', '1', '1', '1'] S=2 bound=199/100
+interior pi=(999/1000)^10 S=1999996006007960041007961031982994013995998003997999999999999/1000000000000000000000000000000000000000000000000000000000000 > 199/100
+VIOLATION VERIFIED graph=12 H=I????CD@_ family=max_a rule=0
+rc=1
+
+All positive checks passed. The 199/100 control returned its expected violation.
