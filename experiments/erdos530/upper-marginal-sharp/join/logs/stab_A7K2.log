@@ -1,0 +1,25 @@
+python3 -B join_exact.py stab A7K1
+A7K1: alpha 2, 7 maximal cliques of sizes [4]; 24310 systems, 16 vertices, all 0/1 stable sets: STAB(A7K1) = nonnegativity + clique + [([1, 1, 1, 1, 1, 1, 1, 0], 2), ([1, 1, 1, 1, 1, 1, 1, 2], 2)]
+
+A7K1 regression
+A7K1 against 05c9a6a: identical adjacency masks, ordered stable sets, independence number,
+all 14 permutations in the same order, and both extra inequalities.
+The new stab A7K1 result matches the accepted logs/stab_A7K1.log.
+
+python3 -B join_exact.py stab A7K2
+A7K2: alpha 2, 7 maximal cliques of sizes [5]; 48620 systems, 17 vertices, all 0/1 stable sets: STAB(A7K2) = nonnegativity + clique + [([1, 1, 1, 1, 1, 1, 1, 0, 0], 2), ([1, 1, 1, 1, 1, 1, 1, 2, 2], 2)]
+
+python3 -B join_check.py facets A7K2
+join A7K2 = A7 v K2
+  A7: n=7, 8 nontrivial facets valid and facet-defining; 6435 systems -> 15 vertices = the 15 stable sets (complete)
+  K2: n=2, 1 nontrivial facets valid and facet-defining; 3 systems -> 3 vertices = the 3 stable sets (complete)
+  Lemma 0: the 17 stable sets of the join are those of one side (15 + 3 - 1)
+  A7K2 join list: n=9, 8 nontrivial facets valid and facet-defining; 24310 systems -> 17 vertices = the 17 stable sets (complete)
+[facets] rc=0 : python3 -B join_check.py facets A7K2
+
+Independent checks against the cycle's missing edges and strict weight orders
+A7K1: 8 vertices, 21 edges, 16 stable sets, alpha 2, 14 distinct adjacency-preserving permutations (complete group).
+A7K1: seven maximal cliques of size 4, join facet ([1, 1, 1, 1, 1, 1, 1, 2], 2), join_check and join_exact agree.
+A7K2: 9 vertices, 29 edges, 17 stable sets, alpha 2, 28 distinct adjacency-preserving permutations (complete group).
+A7K2: seven maximal cliques of size 5, join facet ([1, 1, 1, 1, 1, 1, 1, 2, 2], 2), join_check and join_exact agree.
+A7K2: all 9! strict rankings give exactly the 8496 distinct depth-18 prefixes, in the enumerator's job order. All frontier integer witnesses checked.

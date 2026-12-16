@@ -214,6 +214,43 @@ Lemma 1a of ../cmax transfers each to C₅ ∨ P. ∎
 - The join facet x(C̄₇) + 2x_h ≤ 2 is of none of the antihole Corollary 4 types (i)–(vi) (§3). So C̄₇ ∨ K₁ and the class C̄₇ ∨ K̄_m are new.
 - The #530 constant is unchanged.
 
+### 5d.1. C̄₇ ∨ K₂ facets and enumeration pilot (t-606d821b02)
+
+**[computation]** In `A7K2`, vertices 7 and 8 are adjacent to each other and to all seven rim vertices. The only missing edges are the seven consecutive rim pairs. The graph has 17 stable sets, comprising the empty set, nine singletons and the seven missing edges. Its 28 automorphisms are the dihedral symmetries of the rim and the two permutations of the hubs. Both graph registrations agree on the adjacency and stable sets. The single-hub regression reproduced the accepted `A7K1` polytope and the same 14 symmetries in the same order. [Graph and facet checks](logs/stab_A7K2.log)
+
+**[computation]** The facets of STAB(C̄₇ ∨ K₂) are the nine nonnegativity inequalities, the seven clique inequalities on `{i, i+2, i+4, 7, 8}` for rim indices modulo 7, and
+
+$$
+ x(\overline{C_7}) + 2(x_7+x_8) \le 2.
+$$
+
+Here $x(\overline{C_7})=\sum_{i=0}^6 x_i$. The rational vertex check solved all $\binom{18}{9}=48{,}620$ systems including the redundant rim-rank row. The join-facet check omitted that row, verified affine rank for all eight nontrivial facets, and recovered the same 17 vertices from $\binom{17}{9}=24{,}310$ systems. [Exact outputs](logs/stab_A7K2.log)
+
+**[proved]** Each coordinate facet contains the origin and the eight unit vectors on its hyperplane. The rim-rank inequality follows from the displayed facet and nonnegativity of the hubs. A proof of the displayed inequality for every rule on this join would give the clique value for every rule on C̄₇ ∨ B for every bipartite B. Each maximal clique of a nonempty B has size 1 or 2, so Proposition K in §3 reduces the corresponding facet to §5d or to this join. For empty B the conclusion is antihole Theorem A. [Antihole Theorem A](../antihole/NOTES.md)
+
+**[computation]** The enumerator branches on 495 subsets. At its default split depth of 18, the first 18 decisions compare pairs of adjacent vertices. Restricting all 9! strict weight rankings to those comparisons reproduced the entire list of 8,496 job prefixes in order. Each integer frontier witness satisfies its 18 comparisons strictly. [Frontier check](logs/stab_A7K2.log)
+
+**[computation]** A uniform sample of 20 jobs without replacement (`random.Random(530)`) took 7,335.0 worker-seconds and produced 93,749 distinct labelled rules. Each integer witness was checked against every competing maximal stable set on all 495 branching subsets. Four workers ran with the LP guard and single-thread BLAS. The times below are elapsed seconds within each job, through enumeration and before writing its JSON. [Sample log and witness digests](logs/enum_A7K2_pilot.log)
+
+| Job | Worker-s | Leaves | Job | Worker-s | Leaves |
+|---:|---:|---:|---:|---:|---:|
+| 352 | 1,596.5 | 17,610 | 3674 | 86.8 | 1,300 |
+| 406 | 769.3 | 7,232 | 4663 | 97.5 | 1,962 |
+| 550 | 140.9 | 1,097 | 4787 | 145.9 | 3,377 |
+| 684 | 341.2 | 2,980 | 5387 | 62.5 | 1,345 |
+| 917 | 288.1 | 2,388 | 5554 | 34.4 | 931 |
+| 1490 | 749.6 | 7,175 | 5641 | 43.3 | 1,289 |
+| 1731 | 109.2 | 1,073 | 6379 | 241.7 | 5,091 |
+| 2167 | 979.2 | 11,960 | 6444 | 308.9 | 7,861 |
+| 2771 | 780.3 | 10,646 | 8019 | 157.0 | 2,961 |
+| 2806 | 329.7 | 4,162 | 8293 | 73.0 | 1,309 |
+
+**[computation]** Mean 366.75 seconds per job, sample standard deviation 407.12. The projected enumeration cost is **865.5 ± 214.6 worker-hours**. The error is one sampling standard error, `8496 × SD × sqrt((1 − 20/8496)/20) / 3600`. The projection uses the observed load and covers enumeration. Frontier generation, JSON writes, symmetry reduction and Bernstein verification need additional time. The projection exceeds the 20-worker-hour cutoff. The every-rule inequality on C̄₇ ∨ K₂ remains open.
+
+**[computation]** The four-worker pilot took 32m33s of wall time and 2,478.76 process CPU-seconds. Fresh runs of jobs 550, 1731 and 3674 on two workers reproduced all 3,470 leaves, integer witnesses and search statistics. Their summed worker time fell from 336.9s to 126.4s. The §7 integer check independently reproduced all 20 witness counts and digests. At the sample mean, the 472 proposed ranges of 18 consecutive job IDs average 1.83 worker-hours each. The sample file sizes project to 57.5 GiB of uncompressed job JSON across the full run. [Pilot and replay](logs/enum_A7K2_pilot.log)
+
+**[proved]** Each labelled rule has a unique depth-18 prefix, so disjoint ranges covering job IDs 0 through 8,495 partition the labelled enumeration. A symmetry may send a rule into another range. The global symmetry-class count therefore comes from the union of the ranges' canonical representatives.
+
 ## 6. Float hill-climb [numerical, best point rechecked exactly]
 
 `climb JOIN --starts 60 --iters 1500` (seed 1) maximizes the float gauge sum for the generic maximum rule over (log a, logit π). It rounds the best point to π ∈ (1/10⁶)ℤ and recomputes it exactly. Results: `logs/climb_*.log` (see the table filled in below).
@@ -277,6 +314,74 @@ W8 (§5b), at load ~12–20 on 4 cores: enum jobs about 3 worker-hours, merge_pa
 A7K1 (§5d), at load ~9–20 on 4 cores: enum jobs 18.0 worker-hours (3 workers, 16 pieces), merge_par.py 20 min with 4 processes, bern about 80 min of wall time in 32 chunks, 4 at a time (8 waves), the negative control (544 classes) 31 s, the sampler 38 s, the guard check 3 min.
 C5K3 (§5c), at load ~12–17 on 4 cores: enum jobs 4.88 worker-hours, merge_par.py 17 min with 4 processes, bern 7 min in 4 chunks, the negative control (953 classes) 1 min, the sampler 1 min.
 slack and p3: under 1 s; facets: under 1 min in total; rules: 15–55 s each; climb: 1–3.5 min each; enum 9 min, bern under 1 min each (4 cores, load ~12). Python 3.12.3. join_check.py uses the standard library only; join_exact.py needs numpy 1.26.4 and scipy 1.11.4, as ../antihole does.
+
+### A7K2 pilot (§5d.1)
+
+Run these commands in the `join/` directory. The first four checks cover the single-hub control, the new facet system and both registered groups.
+
+```sh
+python3 -B join_exact.py stab A7K1
+python3 -B join_exact.py stab A7K2
+python3 -B join_check.py facets A7K2
+python3 -B -c 'from join_exact import graph; print([(g, len(graph(g)[4])) for g in ("A7K1", "A7K2")])'
+run_dir=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LP_GUARD=1
+python3 -IB - "$run_dir" <<'PY'
+import json, pathlib, subprocess, sys
+directory = pathlib.Path(sys.argv[1])
+command = [sys.executable, "-Bu", "join_exact.py", "enum", "A7K2",
+           str(directory / "rules.json"), "--workers", "1", "--jobs", str(directory)]
+with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as proc:
+    try:
+        for line in proc.stdout:
+            print(line, end="")
+            if line.startswith("frontier nodes (jobs)"):
+                break
+        else:
+            raise RuntimeError("enumerator exited before saving the frontier")
+    finally:
+        proc.terminate()
+assert len(json.loads((directory / "frontier.json").read_text())) == 8496
+PY
+ids=$(python3 -I -c 'import random; print(*random.Random(530).sample(range(8496), 20))')
+# For a short replay in a fresh directory, set ids="550 1731 3674" here.
+python3 -B enum_jobs.py A7K2 "$run_dir" 4 $ids
+python3 -IB - "$run_dir" $ids <<'PY'
+import hashlib, json, math, pathlib, statistics, sys
+directory = pathlib.Path(sys.argv[1])
+frontier = json.loads((directory / "frontier.json").read_text())
+stable = sorted([0, *(1 << v for v in range(9)),
+                 *((1 << i) | (1 << ((i + 1) % 7)) for i in range(7))])
+branch = []
+for subset in sorted(range(512), key=lambda s: (s.bit_count(), s)):
+    contained = [s for s in stable if s & subset == s]
+    maximal = [s for s in contained if not any(t != s and t & s == s for t in contained)]
+    if len(maximal) > 1:
+        branch.append(maximal)
+assert len(branch) == 495
+times = []
+for job in sorted(map(int, sys.argv[2:])):
+    row = json.loads((directory / f"job_{job:05}.json").read_text())
+    assert row["job"] == job and row["prefix"] == frontier[job][0]
+    leaves = row["leaves"]
+    assert len({bytes(choices) for choices, _ in leaves}) == len(leaves)
+    for choices, weights in leaves:
+        assert len(weights) == 9 and all(type(w) is int and w > 0 for w in weights)
+        assert len(choices) == 495 and choices[:18] == row["prefix"]
+        value = {s: sum(w for v, w in enumerate(weights) if s >> v & 1) for s in stable}
+        for c, candidates in zip(choices, branch):
+            assert 0 <= c < len(candidates)
+            winner = candidates[c]
+            assert all(value[winner] > value[t] for t in candidates if t != winner)
+    digest = hashlib.sha256(json.dumps(leaves, separators=(",", ":")).encode()).hexdigest()
+    print(job, row["seconds"], len(leaves), digest)
+    times.append(row["seconds"])
+if len(times) == 20:
+    se = statistics.stdev(times) * math.sqrt((1 - 20 / 8496) / 20)
+    print("worker-hours, one sampling SE:", *(round(x * 8496 / 3600, 2)
+          for x in (statistics.mean(times), se)))
+PY
+```
 
 ## 8. What remains open
 

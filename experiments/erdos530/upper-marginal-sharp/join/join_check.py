@@ -18,7 +18,7 @@ Subcommands (see NOTES.md in this folder):
                     maximum-weight rule (dominant hub) p = (1/4, 1/4, 1/2); at hub retention 1 their expected weights
                     are 15/4 and 4.  Both by Lemma R and by brute force.  Also checks that the exact and the float
                     evaluators both reject a positive cross-side tie (W5, rim weights 1, 2, 4, 8, 16, hub weight 1).
-JOIN is one of W5 (= C5 v K1), W7 (= C7 v K1), W9 (= C9 v K1; facets only, wheels.md), A7K1 (= complement of C7, v K1), C5K2 (= C5 v K2), C5K3 (= C5 v K3), C5C5 (= C5 v C5).
+JOIN is one of W5 (= C5 v K1), W7 (= C7 v K1), W9 (= C9 v K1; facets only, wheels.md), A7K1 or A7K2 (= complement of C7, v K1 or K2), C5K2 (= C5 v K2), C5K3 (= C5 v K3), C5C5 (= C5 v C5).
 """
 import argparse, itertools, os, random, sys, time
 from fractions import Fraction as Fr
@@ -27,7 +27,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'antihole'))
 import graphs as AG  # ../antihole/graphs.py: adjacency bitmasks of C<n>, A<n>, W<n> (standard library only)
 
-JOINS = {'W5': ('C5', 'K1'), 'W7': ('C7', 'K1'), 'W9': ('C9', 'K1'), 'A7K1': ('A7', 'K1'), 'C5K2': ('C5', 'K2'), 'C5K3': ('C5', 'K3'), 'C5C5': ('C5', 'C5')}
+JOINS = {'W5': ('C5', 'K1'), 'W7': ('C7', 'K1'), 'W9': ('C9', 'K1'),
+         'A7K1': ('A7', 'K1'), 'A7K2': ('A7', 'K2'),
+         'C5K2': ('C5', 'K2'), 'C5K3': ('C5', 'K3'), 'C5C5': ('C5', 'C5')}
 
 
 # ---------------------------------------------------------------- graphs and polytopes

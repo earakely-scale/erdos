@@ -1,0 +1,58 @@
+A7K2 depth-18 enumeration pilot
+Python 3.12.3; NumPy 1.26.4; SciPy 1.11.4
+Stock enum_fast.py with join_exact.py's guarded LP. Default 60,000 weight samples, seed 1.
+Command: python3 -Bu join_exact.py enum A7K2 OUT --workers 1 --jobs DIR (stopped after the frontier).
+A7K2 branching X 495 split depth 18 samples 60000 jobs dir DIR
+frontier nodes (jobs) 8496 frontier stats {'nodes': 27875, 'sample': 27386, 'cert2': 0, 'cert3': 8112, 'lp_feasible': 488, 'lp_farkas': 2772} 45 s
+Fresh frontier SHA-256 (identical to the original): 546fdbe2072179c26822a1e61eb977d115ce7953c7d919650a41d3577cc938af
+
+Sample job IDs in random.Random(530).sample(range(8496), 20) draw order:
+5387 1731 3674 8019 1490 6444 6379 2806 550 917 8293 4663 4787 5641 406 352 684 5554 2167 2771
+Command: LP_GUARD=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -Bu enum_jobs.py A7K2 DIR 4 <sample IDs>
+todo 20
+550 done 142.3  15:59:51
+end 16:30:00
+LP guard totals: 21254 non-optimal HiGHS calls retried with presolve off, 0 rescues
+all 20 jobs done
+elapsed=32:33.25 user=2403.43 sys=75.33 maxrss_KiB=145844 exit=0
+
+Leaf digests hash the compact JSON leaves array in its enumeration order (choices and integer weights).
+The independent witness check built candidate sets directly from the seven consecutive rim pairs and nine singletons.
+job	seconds	leaves	leaves_sha256
+352	1596.5	17610	4ea3ce5f9a2f57806ab86324e0c214081671b9444090c8107b36245b6d770732
+406	769.3	7232	1f2f7b9acd277d333a93402d53243db906aa9f14945b51e355789b987058d32f
+550	140.9	1097	d99efe2c50fc6c0cdcf0abd681d6ed64787e3efea85abd6d52b066cc5c595f90
+684	341.2	2980	92f921cae275219de237b759ad809253db784f73da292b919fa26e472f028cdf
+917	288.1	2388	2deca3b20e8ea5b742e455ff376fbd7b08884ed1bcd7782fa84f3debf0a91dbe
+1490	749.6	7175	0253d550e44a2ad96504364ab9adf40e66d20095e34efe7b1c3edbea2dde4ccf
+1731	109.2	1073	d56c05b1f482ae9ce559b734f2d34c2b1c845dddd09c27549878089af75d56b8
+2167	979.2	11960	700765745bc1d218203720e3513ab410a8937165def7acad226db39d4f44afd6
+2771	780.3	10646	392c928012e32b66eaaaf01345c51591b402c40eb40c4638f7bbab5b269efadf
+2806	329.7	4162	8e6caa0db012c3618ac724be4c7c5615f18456ba333d5c6d732bc341b30f6d1a
+3674	86.8	1300	4a4cf072fd5dc0e0a47b4f2e5dcf7a5df75a3074a0fc2dc94deca9dc0fe31164
+4663	97.5	1962	327e4b1a8f37aa6c5a02b80cee059e00415196d7b6776327d72cfad6dac0c26e
+4787	145.9	3377	bdcb0035c57da572d55a956a128b8b1e63490df71803ccbee96ee1de5df24dc8
+5387	62.5	1345	9e3bc652899ef5931fd3e0fb41e8f726261a69fe990975e6cf42cef3f3ab6ad4
+5554	34.4	931	95f4ce8f1f7177492fc2a3256d3d1597d9efac5f020d7ea2f3be78cbb463e034
+5641	43.3	1289	673fcfbc21d86f1609676098243f9b9813dd2bb6716d15ce8b3d8072eab2851b
+6379	241.7	5091	b393c03d32eca6d104a1374a58de68e3d56517275019c6b61b1bcbba664f0cc4
+6444	308.9	7861	d52106c9e5e0a40964310c2176ae9e58ec2da70c944584b1036e3a7c9c524521
+8019	157.0	2961	1f0a3e3ee40e7368b2dd994f7874e10115ed2e2256bbc75a2dd222ce63d2f8bf
+8293	73.0	1309	7114b7acc1e48d34271de20952eff00593c427e1cbb0440d80a5dda7553458ee
+93749 distinct labelled leaves. All positive integer witnesses checked on all 495 branching subsets.
+sample worker-seconds 7335.0; mean 366.750; sample SD 407.116.
+8496 jobs: 865.53 +/- 214.59 worker-hours (one sampling SE).
+Sample job files 145,259,517 bytes; projected raw labelled job JSON 57.5 GiB.
+
+Fresh rerun on a regenerated depth-18 frontier, 2 workers: jobs 550 1731 3674
+todo 3
+550 done 33.6  16:29:33
+end 16:30:23
+LP guard totals: 1266 non-optimal HiGHS calls retried with presolve off, 0 rescues
+all 3 jobs done
+elapsed=1:24.20 user=93.01 sys=3.63 exit=0
+jobs 3 identical leaves and stats: 3 / 3
+totals over these jobs {'nodes': 1365825, 'sample': 1360880, 'cert2': 4170313, 'cert3': 12068, 'lp_feasible': 4942, 'lp_farkas': 1266} rules 3470
+550 33.0 1097 d99efe2c50fc6c0cdcf0abd681d6ed64787e3efea85abd6d52b066cc5c595f90
+1731 43.8 1073 d56c05b1f482ae9ce559b734f2d34c2b1c845dddd09c27549878089af75d56b8
+3674 49.6 1300 4a4cf072fd5dc0e0a47b4f2e5dcf7a5df75a3074a0fc2dc94deca9dc0fe31164

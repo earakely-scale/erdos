@@ -13,11 +13,13 @@ by registering the join as a named graph of a stand-in `graphs` module (every ot
          every antihole-hub pair an edge.  Symmetries: dihedral group of the antihole, hub fixed (14 elements).
          extra_ineqs (for stab_check, as for the wheels W<n>): the antihole rank x(0..6) <= 2 and, last (the one
          bern_fast checks; the only non-clique facet, Theorem J), the join facet x(0..6) + 2 x(7) <= 2.
+  A7K2 = complement of C7, v K2: adjacent hubs 7 and 8. Its 28 symmetries also permit swapping the hubs.
+         The join facet is x(0..6) + 2 (x(7) + x(8)) <= 2.
 
-Usage:  python3 join_exact.py enum C5K2|C5K3|A7K1 OUT.json [enum_fast options]
+Usage:  python3 join_exact.py enum C5K2|C5K3|A7K1|A7K2 OUT.json [enum_fast options]
         python3 join_exact.py merge C5K2|C5K3|A7K1 OUT.json --jobs DIR [--workers 4]   (merge_par.py: enum_fast's final phase in parallel)
-        python3 join_exact.py bern C5K2|C5K3|A7K1 OUT.json [K]
-        python3 join_exact.py stab A7K1              (../antihole/stab_check.py, unchanged)
+        python3 join_exact.py bern C5K2|C5K3|A7K1|A7K2 OUT.json [K]
+        python3 join_exact.py stab A7K1|A7K2         (../antihole/stab_check.py, unchanged)
 The enumeration and the Bernstein check are exactly those of ../antihole/NOTES.md §2 (exact certificates; the LP only
 steers the search), so their verdicts carry over.  Needs numpy and scipy, as the antihole scripts do."""
 import itertools, math, os, runpy, sys, types
@@ -35,6 +37,7 @@ JOINS = {'C5K2': 2, 'C5K3': 3}   # C5 v K<m>: the size m of the clique side
 
 def graph(name):
     if name == 'A7K1': return graph_A7K1()
+    if name == 'A7K2': return graph_antihole_clique(2)
     if name not in JOINS: return AG.graph(name)
     m = JOINS[name]
     n1, adj1, _, _ = side_graph('C5'); n2, adj2, _, _ = side_graph('K%d' % m)
@@ -53,15 +56,20 @@ def graph(name):
 
 
 def graph_A7K1():
-    n1, adj1, _, _ = side_graph('A7'); n2, adj2, _, _ = side_graph('K1')
+    return graph_antihole_clique(1)
+
+
+def graph_antihole_clique(m):
+    n1, adj1, _, _ = side_graph('A7'); n2, adj2, _, _ = side_graph('K%d' % m)
     n, adj, indep = join_graph(n1, adj1, n2, adj2)
     alpha = max(bin(S).count('1') for S in indep)
-    # the adjacency is the stated one, and the 14 symmetries fix the hub 7
-    assert n == 8 and all((adj[i] >> j & 1) == (i != j and (i == 7 or j == 7 or (i - j) % 7 not in (1, 6)))
-                          for i in range(n) for j in range(n))
-    assert len(indep) == 16 and alpha == 2
-    syms = [[((r - v) if refl else (v + r)) % 7 for v in range(7)] + [7] for r in range(7) for refl in (False, True)]
-    assert len({tuple(p) for p in syms}) == 14
+    assert n == 7 + m
+    assert all((adj[i] >> j & 1) == (i != j and (i >= 7 or j >= 7 or (i - j) % 7 not in (1, 6)))
+               for i in range(n) for j in range(n))
+    assert len(indep) == 15 + m and alpha == 2
+    syms = [[((r - v) if refl else (v + r)) % 7 for v in range(7)] + list(hubs)
+            for r in range(7) for refl in (False, True) for hubs in itertools.permutations(range(7, n))]
+    assert len(syms) == len(set(map(tuple, syms))) == 14 * math.factorial(m)
     for p in syms:
         assert all((adj[p[i]] >> p[j] & 1) == (adj[i] >> j & 1) for i in range(n) for j in range(n))
     return n, adj, indep, alpha, syms
@@ -69,6 +77,7 @@ def graph_A7K1():
 
 def extra_ineqs(name):
     if name == 'A7K1': return [([1] * 7 + [0], 2), ([1] * 7 + [2], 2)]
+    if name == 'A7K2': return [([1] * 7 + [0, 0], 2), ([1] * 7 + [2, 2], 2)]
     if name not in JOINS: return AG.extra_ineqs(name)
     return [([1] * 5 + [2] * JOINS[name], 2)]
 
