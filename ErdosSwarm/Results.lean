@@ -177,6 +177,7 @@ import ErdosSwarm.Erdos794
 import ErdosSwarm.Erdos792AlonKleitman
 import ErdosSwarm.Erdos384Strict
 import ErdosSwarm.Erdos392
+import ErdosSwarm.Erdos394Lower
 import ErdosSwarm.Erdos397
 import ErdosSwarm.Erdos712Limit
 import ErdosSwarm.Erdos712Turan
@@ -1308,6 +1309,13 @@ one. Pairing neighbouring factors gives `2 A(n) ≤ A_low(n) + 1`, and `n! ≤ n
 `n ^ n / n! ≤ e ^ n` gives `A(n) ≥ n / 2 − n / (2 log n)`. -/
 theorem erdos_392_variants_implication : type_of% @_root_.Erdos392.erdos_392.variants.implication :=
   ErdosSwarm.Erdos392.implication
+
+/-- Erdős #394, `variants.lower_bound` (research solved): `x² / log x = O(∑_{n ≤ x} t₂(n))`. A prime
+`p` dividing `m(m+1)` divides `m` or `m + 1`, so `t₂(p) ≥ p − 1`. The primes in `(⌊x/4⌋, x]` carry
+`θ(x) − θ(x/4) ≥ (log 2 / 4) x` eventually (Mathlib's `Chebyshev.theta_ge` and
+`Chebyshev.theta_le_log4_mul_x`), which gives the constant `32 / log 2`. -/
+theorem erdos_394_variants_lower_bound : type_of% @_root_.Erdos394.erdos_394.variants.lower_bound :=
+  ErdosSwarm.Erdos394.lower_bound
 
 /-- Erdős #397 (Somani): infinitely many disjoint `M, N` with `∏_M C(2i, i) = ∏_N C(2j, j)`,
 namely `M = {a, 2a+2, c}`, `N = {a+1, 2a, c+1}` with `c = 8a² + 8a + 1`, `a ≥ 2`. -/
