@@ -122,6 +122,7 @@ import ErdosSwarm.Erdos39LogLiminf
 import ErdosSwarm.Erdos1084Line
 import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos1085Lenz
+import ErdosSwarm.Erdos1087Upper
 import ErdosSwarm.Erdos1082
 import ErdosSwarm.Erdos661Lenz
 import ErdosSwarm.Erdos602Countable
@@ -1773,6 +1774,12 @@ theorem erdos_1084_variants_easy_upper_d2 : type_of% @_root_.Erdos1084.erdos_108
 `((p - 1)n² - r(p - r))/(2p)` such pairs, where `r = n % p`. -/
 theorem erdos_1085_variants_lower_d4_lenz : type_of% @_root_.Erdos1085.erdos_1085.variants.lower_d4_lenz :=
   fun {_} hd => ErdosSwarm.Erdos1085.lower_d4_lenz hd
+
+/-- Erdős #1087 (Erdős–Purdy): `f(n) ≪ n^{7/2}`. A degenerate four-set is an isosceles triple plus a
+point, or two disjoint pairs at equal distances; Kővári–Sós–Turán double counting with "two
+circles meet in at most two points" bounds both kinds, giving `f(n)² ≤ 16 n⁷`. -/
+theorem erdos_1087_variants_upper : type_of% @_root_.Erdos1087.erdos_1087.variants.upper :=
+  ErdosSwarm.Erdos1087.erdos_1087_upper
 
 /-- Erdős #1082 (ii) (Harborth): eight points of the plane, no three on a line, each with only
 three distinct distances to the others, so no point has `⌊8/2⌋ = 4`. The points are the square
