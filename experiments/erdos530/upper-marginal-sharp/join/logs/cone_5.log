@@ -1,0 +1,7 @@
+weights=[486850, 341915, 87249, 239551, 586191, 1] pattern=[1, 1, 1, 1, 1, 0] mean=17/8 slack=-1/8
+rim=5 draws=1 distinct generic maximum rules=1 seed=530
+patterns=729 ordered splits=4096
+patterns with a hub split=2 maximal cone cliques per rule=5
+First rule matches direct winners, all independently enumerated coefficients, and rational point evaluation.
+split counts sha256=c81101d287e900ae644d20a61bbb0790e2f7f7119036f94f85f148c1bd5b4859
+negative coefficients=6 minimum=-1/8 rc=1

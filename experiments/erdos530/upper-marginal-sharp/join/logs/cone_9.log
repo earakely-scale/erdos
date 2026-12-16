@@ -1,0 +1,6 @@
+rim=9 draws=512 distinct generic maximum rules=511 seed=530
+patterns=30174039 ordered splits=535822336
+patterns with a hub split=556068 maximal cone cliques per rule=12
+First rule matches direct winners, all independently enumerated coefficients, and rational point evaluation.
+split counts sha256=5bdb3e2a93e4ca8c352ae4383bc16db2080ae485913d7544d644d174b6163d0f
+negative coefficients=0 minimum=0 rc=0
