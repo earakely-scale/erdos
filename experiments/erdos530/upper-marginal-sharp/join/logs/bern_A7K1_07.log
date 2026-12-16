@@ -1,0 +1,6 @@
+[bern_A7K1_07] rc=0: python3 -B join_exact.py bern A7K1 chunk_07.json --crosscheck   (run in join/, 00:45-00:53 UTC 2026-12-16, 4 chunks at a time; chunk_07.json = rules_exact_A7K1[7::32])
+graph A7K1 n 8 weights [1, 1, 1, 1, 1, 1, 1, 2] K 2 rules 5093
+self-tests passed (every 50th rule, coefficients cross-checked against bern_check_g.py)
+rules verified with no split 5093 ; boxes per rule histogram {1: 5093}
+ALL VERIFIED
+rc=0

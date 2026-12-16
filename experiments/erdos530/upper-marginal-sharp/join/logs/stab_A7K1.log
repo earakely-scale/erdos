@@ -1,0 +1,6 @@
+A7K1: alpha 2, 7 maximal cliques of sizes [4]; 24310 systems, 16 vertices, all 0/1 stable sets: STAB(A7K1) = nonnegativity + clique + [([1, 1, 1, 1, 1, 1, 1, 0], 2), ([1, 1, 1, 1, 1, 1, 1, 2], 2)]
+
+real	0m28.485s
+user	0m10.151s
+sys	0m0.039s
+rc=0

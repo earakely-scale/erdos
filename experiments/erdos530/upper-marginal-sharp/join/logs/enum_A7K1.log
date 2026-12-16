@@ -1,0 +1,390 @@
+# A7K1 (= C̄₇ ∨ K₁) enumeration by founder for t-5a2679931d, run in 16 resumed pieces, 2026-12-15 ~17:48 UTC to 2026-12-16 00:16 UTC, at load ~9–20 on 4 cores; each piece was capped by timeout (rc=124 = cap reached, the next piece resumes from the finished job files; job files are written atomically).
+# command (from join/): python3 -B join_exact.py enum A7K1 rules_exact_A7K1.json --workers 3 --jobs <jobs dir>   (join_exact.py runs ../antihole/enum_fast.py unchanged)
+# pieces 1–8 (jobs finished before 2026-12-15 20:40, 2114 of 4848) ran with the join_exact.py of 593ab286 (no LP guard); piece 8 was stopped by hand to switch.
+# pieces 9–16 ran with the guarded join_exact.py of this commit (t-7ea1858bb7's install_lp_guard: a non-optimal HiGHS answer is retried once with presolve off; verdicts are still exact-checked).
+#   guard totals over pieces 9–16 (last line of each piece): 270,220 retries, 0 rescues. Each piece prints running totals with its progress lines.
+# the last piece finished all 4848 jobs; its single-process final phase was cut off by the cap, and merge_par.py ran it instead (merge_A7K1.log).
+# measure-first (after piece 1 was stopped, before piece 2): 48 random jobs via enum_fast's own run_job (seed 530): 16.5±2.4 worker-s/job, 469±72 leaves/job.
+=== piece 1: enum_A7K1.log
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 15 s
+jobs to run 4848 already done 0
+job 2 done 1 / 4848 26 s
+=== piece 2: enum_A7K1_run2.log
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 11 s
+jobs to run 4768 already done 80
+job 32 done 1 / 4768 35 s
+job 279 done 239 / 4768 1052 s
+job 520 done 477 / 4768 1879 s
+
+real	38m0.025s
+user	0m4.808s
+sys	0m0.253s
+rc=124
+=== piece 3: enum_A7K1_run3.log
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 6 s
+jobs to run 4203 already done 645
+job 608 done 1 / 4203 18 s
+
+real	7m0.012s
+user	0m4.380s
+sys	0m0.231s
+rc=124
+=== piece 4: enum_A7K1_run4.log
+Tue Dec 15 18:45:48 UTC 2026
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 4 s
+jobs to run 4094 already done 754
+job 718 done 1 / 4094 14 s
+job 923 done 205 / 4094 731 s
+job 1130 done 409 / 4094 1534 s
+rc=124
+Tue Dec 15 19:33:48 UTC 2026
+=== piece 5: enum_A7K1_run5.log
+Tue Dec 15 19:34:00 UTC 2026
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 11 s
+jobs to run 3532 already done 1316
+job 1286 done 1 / 3532 16 s
+rc=124
+Tue Dec 15 19:39:00 UTC 2026
+=== piece 6: enum_A7K1_run6.log
+Tue Dec 15 19:39:27 UTC 2026
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 9 s
+jobs to run 3494 already done 1354
+job 1324 done 1 / 3494 28 s
+job 1499 done 175 / 3494 1104 s
+job 1674 done 349 / 3494 1618 s
+job 1850 done 523 / 3494 2285 s
+rc=124
+Tue Dec 15 20:28:27 UTC 2026
+=== piece 7: enum_A7K1_run7.log
+Tue Dec 15 20:28:32 UTC 2026
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 12 s
+jobs to run 2857 already done 1991
+job 1969 done 1 / 2857 35 s
+rc=124
+Tue Dec 15 20:34:32 UTC 2026
+=== piece 8: enum_A7K1_run8.log
+run8 start Tue Dec 15 20:34:59 UTC 2026
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 12 s
+jobs to run 2791 already done 2057
+job 2032 done 1 / 2791 39 s
+rc=stopped (TaskStop, switching to guarded join_exact) Tue Dec 15 20:40:39 UTC 2026
+=== piece 9: enum_A7K1_run9.log
+run9 start Tue Dec 15 20:40:53 UTC 2026 (join_exact.py = t-7ea1858bb7's version + A7K1, sha256 177f0fb2..., counting LP guard on)
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 16 s
+jobs to run 2734 already done 2114
+job 2093 done 1 / 2734 34 s
+LP guard totals: 2449 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 2996 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 3912 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 5520 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 7220 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 7959 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 9264 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 10501 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 11583 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 12406 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 13279 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 14279 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 14785 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 2230 done 137 / 2734 807 s
+LP guard totals: 15283 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 16510 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 17633 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 19184 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 21718 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 23906 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 25074 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 26211 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 26927 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 28027 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 28784 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 2366 done 273 / 2734 1469 s
+LP guard totals: 29508 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 29986 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 30692 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 31367 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 32140 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 32728 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 33590 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 34383 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 35283 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 36262 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 37327 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 38311 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 38998 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 40154 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 40977 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 42111 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 43746 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 2505 done 409 / 2734 2509 s
+LP guard totals: 45046 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc=124
+Tue Dec 15 21:23:53 UTC 2026
+=== piece 10: enum_A7K1_run10.log
+run10 start Tue Dec 15 21:24:09 UTC 2026 (guarded join_exact.py sha256 177f0fb2...)
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 16 s
+jobs to run 2317 already done 2531
+job 2515 done 1 / 2317 35 s
+LP guard totals: 2290 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 3831 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4669 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 5897 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 6863 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc=124
+Tue Dec 15 21:30:09 UTC 2026
+=== piece 11: enum_A7K1_run11.log
+run11 start Tue Dec 15 21:37:22 UTC 2026 (guarded join_exact.py sha256 177f0fb2...)
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 13 s
+jobs to run 2274 already done 2574
+job 2559 done 1 / 2274 47 s
+LP guard totals: 2427 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 3596 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 5192 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 7213 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 8710 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 9993 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 11418 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 12979 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 14666 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 2671 done 114 / 2274 551 s
+LP guard totals: 16055 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 17882 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 20921 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 24595 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 27326 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 2787 done 227 / 2274 845 s
+LP guard totals: 29075 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 30466 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 31624 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 32417 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 33407 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 2897 done 340 / 2274 1176 s
+LP guard totals: 35151 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 36137 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 36926 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 37742 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 38561 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 39263 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 39693 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 40274 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 40759 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3015 done 453 / 2274 1721 s
+LP guard totals: 42195 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 43460 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 44566 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 45354 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 46905 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 47740 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 49622 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3128 done 566 / 2274 2144 s
+LP guard totals: 51846 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 53085 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 54693 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 56214 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 57519 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 58218 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 59760 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc=124
+Tue Dec 15 22:20:25 UTC 2026
+=== piece 12: enum_A7K1_run12.log
+run12 start Tue Dec 15 22:20:36 UTC 2026 (guarded join_exact.py sha256 177f0fb2...)
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 7 s
+jobs to run 1605 already done 3243
+job 3235 done 1 / 1605 10 s
+LP guard totals: 2323 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 3982 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 5020 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 6450 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc=124
+Tue Dec 15 22:25:39 UTC 2026
+=== piece 13: enum_A7K1_run13.log
+run13 start Tue Dec 15 22:26:18 UTC 2026
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 15 s
+jobs to run 1531 already done 3317
+job 3309 done 1 / 1531 48 s
+LP guard totals: 2737 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4989 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 5698 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 6306 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3384 done 77 / 1531 253 s
+LP guard totals: 7093 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 8376 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 10090 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 11444 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 14018 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3461 done 153 / 1531 543 s
+LP guard totals: 15059 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 16314 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 19599 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 21488 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 23048 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3536 done 229 / 1531 863 s
+LP guard totals: 24496 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 25446 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 26274 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 27901 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 29471 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 31046 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 32295 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3613 done 305 / 1531 1261 s
+LP guard totals: 34811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 36943 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 38242 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 39759 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 40601 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 41693 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 42623 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3690 done 381 / 1531 1728 s
+LP guard totals: 43299 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 43861 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 44836 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 45099 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 46072 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 46704 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 47212 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 47512 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 47999 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 48852 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 49578 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 50036 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 50444 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3767 done 457 / 1531 2464 s
+LP guard totals: 51209 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 52796 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 53916 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 54810 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 55749 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 56670 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3845 done 533 / 1531 2853 s
+LP guard totals: 58339 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 60099 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc=124
+Tue Dec 15 23:16:18 UTC 2026
+=== piece 14: enum_A7K1_run14.log
+run14 start Tue Dec 15 23:16:32 UTC 2026
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 6 s
+jobs to run 965 already done 3883
+job 3877 done 1 / 965 11 s
+LP guard totals: 2339 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 3631 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4424 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3926 done 49 / 965 200 s
+LP guard totals: 5993 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc=124
+Tue Dec 15 23:21:32 UTC 2026
+=== piece 15: enum_A7K1_run15.log
+run15 start Tue Dec 15 23:22:06 UTC 2026
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 8 s
+jobs to run 888 already done 3960
+job 3956 done 1 / 888 16 s
+LP guard totals: 2288 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 3495 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 5474 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 7154 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 7713 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 3999 done 45 / 888 328 s
+LP guard totals: 8384 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 9092 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 10127 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 11560 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 12972 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4044 done 89 / 888 650 s
+LP guard totals: 15606 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 17071 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 17793 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4087 done 133 / 888 812 s
+LP guard totals: 18889 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 21008 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4134 done 177 / 888 903 s
+LP guard totals: 22684 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 23369 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4178 done 221 / 888 1056 s
+LP guard totals: 25132 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 26997 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 28297 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 29635 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4223 done 265 / 888 1278 s
+LP guard totals: 31923 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 34334 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4261 done 309 / 888 1407 s
+LP guard totals: 35668 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 37981 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 39310 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4306 done 353 / 888 1606 s
+LP guard totals: 40974 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 41953 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 44416 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4355 done 397 / 888 1746 s
+LP guard totals: 46716 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4393 done 441 / 888 1855 s
+LP guard totals: 48970 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 50272 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4442 done 485 / 888 1949 s
+LP guard totals: 50986 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4487 done 529 / 888 2037 s
+LP guard totals: 52587 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 53889 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 55048 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 57122 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4529 done 573 / 888 2223 s
+LP guard totals: 60144 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 61843 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 64002 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4576 done 617 / 888 2416 s
+LP guard totals: 65588 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 67344 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 68868 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4621 done 661 / 888 2626 s
+LP guard totals: 70511 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 72480 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 73595 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4662 done 705 / 888 2789 s
+LP guard totals: 74674 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc 124
+=== piece 16: enum_A7K1_run16.log
+run16 start Wed Dec 16 00:10:34 UTC 2026
+A7K1 branching X 240 split depth 16 samples 60000 jobs dir <jobs dir>
+frontier nodes (jobs) 4848 frontier stats {'nodes': 12707, 'sample': 12557, 'cert2': 0, 'cert3': 1420, 'lp_feasible': 149, 'lp_farkas': 1592} 4 s
+jobs to run 143 already done 4705
+job 4707 done 1 / 143 5 s
+job 4711 done 8 / 143 20 s
+job 4717 done 15 / 143 34 s
+job 4726 done 22 / 143 52 s
+LP guard totals: 3620 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4734 done 29 / 143 64 s
+job 4740 done 36 / 143 76 s
+job 4741 done 43 / 143 89 s
+job 4753 done 50 / 143 104 s
+job 4763 done 57 / 143 119 s
+LP guard totals: 5645 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4770 done 64 / 143 129 s
+job 4776 done 71 / 143 142 s
+job 4784 done 78 / 143 154 s
+job 4791 done 85 / 143 166 s
+job 4798 done 92 / 143 178 s
+LP guard totals: 7226 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4805 done 99 / 143 194 s
+job 4812 done 106 / 143 214 s
+job 4818 done 113 / 143 233 s
+LP guard totals: 9443 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 4826 done 120 / 143 255 s
+job 4833 done 127 / 143 267 s
+job 4840 done 134 / 143 288 s
+job 4846 done 141 / 143 298 s
+LP guard totals: 11335 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc 124

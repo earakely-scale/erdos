@@ -1,0 +1,8 @@
+class list 162954 classes
+5000 samples (seed 530, 0 redraws for ties): 4589 distinct classes, missing from the list: 0
+PASS
+
+real	0m37.552s
+user	0m18.001s
+sys	0m0.861s
+rc=0

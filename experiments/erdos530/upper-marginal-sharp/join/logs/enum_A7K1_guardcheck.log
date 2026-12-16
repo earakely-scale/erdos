@@ -1,0 +1,9 @@
+ids = sorted(random.Random(7).sample(<the 2114 job files written before the guarded run9, 20:40:53 UTC>, 10)) = 197 237 296 385 617 879 1326 1497 1617 2078
+todo 10
+end 00:44:47
+LP guard totals: 1126 non-optimal HiGHS calls retried with presolve off, 0 rescues
+all 10 jobs done
+rc=0 157s
+jobs 10 identical leaves and stats: 10 / 10
+totals over these jobs {'nodes': 724503, 'sample': 718467, 'cert2': 1951486, 'cert3': 10184, 'lp_feasible': 6026, 'lp_farkas': 1126} rules 4440
+cmp rc=0

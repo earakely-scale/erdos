@@ -6,16 +6,18 @@ from the definition (no enumerator code) and check that each one's class is in t
   (the rim's dihedral group, hub fixed).
 --graph C5K3 (C₅ ∨ K₃): rim 0..4 (i ~ i±1 mod 5), triangle {5, 6, 7}, every rim-triangle pair an edge; 60 symmetries
   (the rim's dihedral group × S₃ on the triangle).
+--graph A7K1 (C̄₇ ∨ K₁): antihole 0..6 (i ~ j iff |i − j| mod 7 ∉ {1, 6}), hub 7 adjacent to every antihole vertex;
+  14 symmetries (the dihedral group of 0..6, hub fixed).
 For weights a > 0 in general position, f_a(X) is the maximum-a-weight independent subset of X. Its class is the minimum
 over the symmetries of the relabelled rule, the same canonical form as enum_fast.py / merge_par.py. Integer weights in
 [1, 10^9]; a draw with a weight tie between two maximal candidates is redrawn, so every sampled rule is generic.
-Usage: python3 indep_sample_W8.py RULES.json[.gz] [--graph W8|C5K3] [--samples 5000] [--seed 530]"""
+Usage: python3 indep_sample_W8.py RULES.json[.gz] [--graph W8|C5K3|A7K1] [--samples 5000] [--seed 530]"""
 import argparse, gzip, itertools, json, random
 if not __debug__:
     raise RuntimeError("run with assertions enabled")
 ap = argparse.ArgumentParser()
 ap.add_argument('rules')
-ap.add_argument('--graph', choices=('W8', 'C5K3'), default='W8')
+ap.add_argument('--graph', choices=('W8', 'C5K3', 'A7K1'), default='W8')
 ap.add_argument('--samples', type=int, default=5000)
 ap.add_argument('--seed', type=int, default=530)
 args = ap.parse_args()
@@ -34,6 +36,16 @@ if args.graph == 'W8':
         for refl in (False, True):
             perms.append([((r - v) if refl else (v + r)) % 7 for v in range(7)] + [7])
     n_indep, n_perms = 30, 14
+elif args.graph == 'A7K1':
+    for i in range(7):
+        for j in range(i + 1, 7):
+            if (i - j) % 7 not in (1, 6):
+                edge(i, j)
+        edge(i, 7)
+    for r in range(7):
+        for refl in (False, True):
+            perms.append([((r - v) if refl else (v + r)) % 7 for v in range(7)] + [7])
+    n_indep, n_perms = 16, 14
 else:
     for i in range(5):
         edge(i, (i + 1) % 5)
