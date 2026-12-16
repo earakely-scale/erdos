@@ -1103,6 +1103,7 @@ import ErdosSwarm.Erdos413
 import ErdosSwarm.Erdos414Small
 import ErdosSwarm.Erdos423
 import ErdosSwarm.Erdos889Selfridge
+import ErdosSwarm.Erdos888Primes
 import ErdosSwarm.Erdos886
 import ErdosSwarm.Erdos886Bound
 import ErdosSwarm.Erdos895

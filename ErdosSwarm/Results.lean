@@ -217,6 +217,7 @@ import ErdosSwarm.Erdos827
 import ErdosSwarm.Erdos83Extremal
 import ErdosSwarm.Erdos668FourPoints
 import ErdosSwarm.Erdos889Selfridge
+import ErdosSwarm.Erdos888Primes
 import ErdosSwarm.Erdos886
 import ErdosSwarm.Erdos886Bound
 import ErdosSwarm.Erdos887Rosenfeld
@@ -429,6 +430,13 @@ odd prime factor, and since `2 ^ m + 1 = 3 ^ c` forces `m ∈ {1, 3}`, only the 
 remain. -/
 theorem erdos_889_variants_v0_gt_1 : type_of% @_root_.Erdos889.erdos_889.variants.v0_gt_1 :=
   @ErdosSwarm.Erdos889.v0_gt_1
+
+/-- Erdős #888, `variants.primes` (research solved): `n / log n = O(findGreatest (p n) n)`. If primes
+`a ≤ b ≤ c ≤ d` have `abcd` a square, then `a ∣ bcd` forces `a = b` and `d ∣ abc` forces `c = d`,
+so `ad = bc`. Hence the primes in `(0, n]` are admissible, the largest size is at least `π n`, and
+Chebyshev's bound (`Chebyshev.pi_ge`) gives the constant `2 / log 2`. -/
+theorem erdos_888_variants_primes : type_of% @_root_.Erdos888.erdos_888.variants.primes :=
+  ErdosSwarm.Erdos888.primes
 
 /-- Erdős #886, `variants.rosenfeld_infinite` (Erdős–Rosenfeld): infinitely many `n` have at least
 four divisors in `(n^(1/2), n^(1/2) + 16 n^(1/4))`. For `n = m (m+1) ⋯ (m+7)`, `m ≥ 2`, with
