@@ -1,0 +1,19 @@
+Previous driver vs replay, two threshold rows, 0 diff lines
+Committed threshold transcript vs replay, CPU excluded, 0 diff lines
+Previous driver vs replay, 17-edge exact row, 0 diff lines
+Committed exact row and witness vs replay, 0 diff lines
+DLo threshold 71/32, replay without --split, 0 diff lines
+DLo threshold 9/4, replay without --split, 0 diff lines
+F@Ue? threshold 255/128, replay without --split, 0 diff lines
+F@Ue? threshold 2, replay without --split, 0 diff lines
+Incomplete partitions, one missing exact slice recomputed, 0 diff lines
+Mixed cache, replay without --split or a binary, 0 diff lines
+DLo exact max 72/32 requests 6 tails 144 verified witnesses 3
+DLo T71 max 72/32 requests 6 tails 144 verified witnesses 1
+DLo T72 max <= 72/32 requests 6 tails 144 verified witnesses 0
+F@Ue? exact max 256/128 requests 20 tails 14400 verified witnesses 3
+F@Ue? T255 max 256/128 requests 20 tails 14400 verified witnesses 2
+F@Ue? T256 max <= 256/128 requests 20 tails 14400 verified witnesses 0
+Mixed cache, 1 whole chunk + 3 sub-runs, 4 lines before and after replay, 2/2 exact chunks
+19-edge rows from 523 accepted sub-results, 0 diff lines
+rc=0

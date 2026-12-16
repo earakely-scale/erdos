@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import random
+import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -131,6 +132,19 @@ def chunks_for(m):
     return 1 if m <= 14 else 1 << (m - 14)
 
 
+def check_run(result, requests, n, m, threshold):
+    assert int(result["requests"]) == requests
+    assert int(result["tails"]) == requests * math.factorial(m - 1)
+    assert int(result["denom"]) == 1 << n
+    if threshold is None:
+        assert "threshold" not in result and "scaled" in result
+    else:
+        assert result["threshold"] == str(threshold) and result["above"] in ("0", "1")
+        assert ("scaled" in result) == (result["above"] == "1")
+        if result["above"] == "1":
+            assert int(result["scaled"]) > threshold
+
+
 def run_chunk(binary, adj, reps, cache, key, threshold=None):
     """threshold: None for the exact maximum, else T in scaled units (B * 2^n)."""
     if cache is not None and key in cache:
@@ -141,12 +155,7 @@ def run_chunk(binary, adj, reps, cache, key, threshold=None):
     else:
         output = run(binary, "threshold", adj, data, (threshold,))
     result = dict(field.split("=") for field in output.split())
-    if threshold is not None:
-        assert result["threshold"] == str(threshold) and result["above"] in "01"
-        assert ("scaled" in result) == (result["above"] == "1")
-    assert int(result["requests"]) == len(reps)
-    m = len(edges(adj))
-    assert int(result["tails"]) == len(reps) * math.factorial(m - 1)
+    check_run(result, len(reps), len(adj), len(edges(adj)), threshold)
     return result
 
 
@@ -207,8 +216,10 @@ def threshold_row(n, adj, m, aut, edge_action, reps, keys, cache, bound):
 
 
 def combine(results):
-    """Patterns are split into chunks; the maximum is the largest chunk maximum."""
-    best = max(results, key=lambda r: Fraction(int(r["scaled"]), int(r["denom"])))
+    """Keep the largest witnessed value, or above=0 if every run reports it."""
+    witnessed = (r for r in results if "scaled" in r)
+    best = max(witnessed, key=lambda r: Fraction(int(r["scaled"]), int(r["denom"])),
+               default=results[0])
     total = dict(best)
     for field in ("requests", "tails", "nodes"):
         total[field] = str(sum(int(r[field]) for r in results))
@@ -216,16 +227,51 @@ def combine(results):
     return total
 
 
+def cached_splits(cache):
+    """Index sub-runs by whole-chunk key and stride, including any threshold in the key."""
+    layouts = {}
+    for key in cache:
+        match = re.fullmatch(r"(\S+ [0-9]+/[0-9]+) ([0-9]+)/([0-9]+)( T[0-9]+)?", key)
+        if match:
+            chunk, index, size, suffix = match.groups()
+            i, s = int(index), int(size)
+            assert s >= 2 and 0 <= i < s
+            layouts.setdefault(chunk + (suffix or ""), {}).setdefault(s, set()).add(i)
+    return layouts
+
+
+def plan_subruns(key, part, layouts, requested):
+    """Reuse a complete partition if one exists, else take the requested stride."""
+    for size, indices in sorted(layouts.items()):
+        if indices == set(range(min(size, len(part)))):
+            break
+    else:
+        size = requested
+    if size is None:
+        return []
+    graph, chunk, *suffix = key.split()
+    return [(part[i::size], " ".join((graph, chunk, f"{i}/{size}", *suffix)))
+            for i in range(min(size, len(part)))]
+
+
 def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
-           recheck=0, seed=530, only_graphs=None, only_chunks=None, threshold=None):
+           recheck=0, seed=530, only_graphs=None, only_chunks=None, threshold=None,
+           split=None):
     """threshold: None for exact runs, else a bound B (Fraction); its runs use
     cache keys ending in " T<scaled>", so they never mix with exact runs."""
+    if split is not None and split < 2:
+        raise ValueError("split must be at least 2")
     cache = {}
     if cache_path and cache_path.exists():
         for line in cache_path.read_text().splitlines():
             record = json.loads(line)
             cache[record["key"]] = record["result"]
+    layouts = cached_splits(cache)
+    exact_split_graphs = {key.split()[0] for key in layouts
+                          if len(key.split()) == 2 and key not in cache}
+    subruns = {}
     work = []
+    pending = []
     skipped = {}
     not_run = []
     for n, group in graphs.items():
@@ -233,34 +279,46 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
             continue
         for adj in group:
             m = len(edges(adj))
-            if only_graphs is not None and graph6(adj) not in only_graphs:
+            g6 = graph6(adj)
+            if only_graphs is not None and g6 not in only_graphs:
                 continue
-            if max_m is not None and m > max_m:
+            over_limit = max_m is not None and m > max_m
+            if over_limit:
                 skipped[n, m] = skipped.get((n, m), 0) + 1
-                not_run.append((n, m, graph6(adj)))
-                continue
+                not_run.append((n, m, g6))
+                # The not-run listing counts each complete exact partition as one chunk.
+                if g6 not in exact_split_graphs:
+                    continue
             reps, aut, edge_action = pattern_orbits(adj)
             k = min(chunks_for(m), len(reps))
-            keys = [f"{graph6(adj)} {j}/{k}" for j in range(k)]
-            if threshold is not None:
-                keys = [f"{key} T{threshold_scaled(threshold, n)}" for key in keys]
-            work.append((n, adj, m, reps, aut, edge_action, keys,
-                         [reps[j::k] for j in range(k)]))
-    # Cheapest edge counts first, so that whole edge counts finish early.
-    pending = [(adj, part, key) for _, adj, _, _, _, _, keys, parts in
-               sorted(work, key=lambda w: w[2])
-               for part, key in zip(parts, keys) if key not in cache
-               and (only_chunks is None
-                    or int(key.split()[1].split("/")[0]) in only_chunks)]
+            t = (threshold_scaled(threshold, n)
+                 if threshold is not None and not over_limit else None)
+            suffix = "" if t is None else f" T{t}"
+            keys = [f"{g6} {j}/{k}{suffix}" for j in range(k)]
+            parts = [reps[j::k] for j in range(k)]
+            for j, (key, part) in enumerate(zip(keys, parts)):
+                if key in cache:
+                    continue
+                selected = not over_limit and (only_chunks is None or j in only_chunks)
+                runs = plan_subruns(key, part, layouts.get(key, {}),
+                                    split if selected else None)
+                if runs:
+                    subruns[key] = runs
+                for patterns, run_key in runs or [(part, key)]:
+                    if run_key in cache:
+                        check_run(cache[run_key], len(patterns), n, m, t)
+                    elif selected:
+                        pending.append((m, adj, patterns, run_key, t))
+            if not over_limit:
+                work.append((n, adj, m, reps, aut, edge_action, keys, parts))
     if pending:
+        # Cheapest edge counts first, so that whole edge counts finish early.
+        pending.sort(key=lambda item: item[0])
         out = open(cache_path, "a") if cache_path else None
 
         def task(item):
-            adj, part, key = item
-            if threshold is None:
-                return key, run_chunk(binary, adj, part, None, key)
-            return key, run_chunk(binary, adj, part, None, key,
-                                  threshold_scaled(threshold, len(adj)))
+            _, adj, part, key, t = item
+            return key, run_chunk(binary, adj, part, None, key, t)
 
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             # Record each run as soon as it finishes, so that an interrupted
@@ -273,6 +331,9 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
                     out.flush()
         if out:
             out.close()
+    # Only actual C runs go to disk. A complete partition supplies its parent in memory.
+    for key, runs in subruns.items():
+        cache[key] = combine([cache[subkey] for _, subkey in runs])
     print("n graph6 edges aut raw_lists edge_order_orbits pattern_orbits"
           " certified_tails prefix_nodes max_B cpu_s", flush=True)
     exceed = []
@@ -362,18 +423,20 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
                   flush=True)
     assert not exceed, exceed
     if recheck:
-        rerun_from_scratch(binary, work, cache, recheck, seed, jobs)
+        rerun_from_scratch(binary, work, cache, recheck, seed, jobs, subruns)
 
 
-def rerun_from_scratch(binary, work, cache, count, seed, jobs):
+def rerun_from_scratch(binary, work, cache, count, seed, jobs, subruns=None):
     """Rerun randomly chosen graphs of the largest n without the cache."""
     top = max(w[0] for w in work)
     pool = [w for w in work if w[0] == top and all(key in cache for key in w[6])]
     chosen = random.Random(seed).sample(pool, min(count, len(pool)))
     print(f"rerun from scratch: {len(chosen)} random graphs with n={top},"
           f" seed {seed}", flush=True)
-    items = [(adj, part, key) for _, adj, _, _, _, _, keys, parts in chosen
-             for part, key in zip(parts, keys)]
+    subruns = subruns or {}
+    items = [(adj, patterns, run_key) for _, adj, _, _, _, _, keys, parts in chosen
+             for part, key in zip(parts, keys)
+             for patterns, run_key in subruns.get(key, [(part, key)])]
 
     def task(item):
         adj, part, key = item
@@ -382,13 +445,15 @@ def rerun_from_scratch(binary, work, cache, count, seed, jobs):
     with ThreadPoolExecutor(max_workers=jobs) as pool_:
         fresh = dict(pool_.map(task, items))
     for n, adj, m, reps, aut, edge_action, keys, parts in chosen:
-        for key in keys:
+        run_keys = [run_key for part, key in zip(parts, keys)
+                    for _, run_key in subruns.get(key, [(part, key)])]
+        for key in run_keys:
             old = {f: v for f, v in cache[key].items() if f != "cpu"}
             new = {f: v for f, v in fresh[key].items() if f != "cpu"}
             assert old == new, (key, old, new)
-        result = combine([fresh[key] for key in keys])
+        result = combine([fresh[key] for key in run_keys])
         maximum = max(2, Fraction(int(result["scaled"]), int(result["denom"])))
-        print("  rerun", n, graph6(adj), m, len(keys), "runs", result["tails"],
+        print("  rerun", n, graph6(adj), m, len(run_keys), "runs", result["tails"],
               result["nodes"], maximum, result["cpu"], "= cached", flush=True)
 
 
@@ -590,6 +655,9 @@ def main():
     parser.add_argument("--chunks", type=int, nargs="+", metavar="J",
                         help="start only runs with these chunk indices j (cost"
                              " measurement); incomplete graphs print as PARTIAL")
+    parser.add_argument("--split", type=int, metavar="S",
+                        help="survey each pending chunk in separately cached strides"
+                             " i::S (S >= 2)")
     parser.add_argument("--jobs", type=int, default=1, help="parallel C runs")
     parser.add_argument("--threshold", type=Fraction, metavar="B",
                         help="decide max B <= B instead of computing the maximum"
@@ -605,6 +673,8 @@ def main():
     args = parser.parse_args()
     if min(args.rules, args.jobs, args.per_n, args.samples) < 1:
         parser.error("--rules, --jobs, --per-n and --samples must be positive")
+    if args.split is not None and (args.mode != "survey" or args.split < 2):
+        parser.error("--split requires survey mode and S >= 2")
     if args.threshold is not None and (args.mode != "survey" or args.recheck
                                        or args.threshold < 0):
         parser.error("--threshold B >= 0 works with survey only, without --recheck")
@@ -617,7 +687,7 @@ def main():
                args.max_m, args.recheck, args.seed,
                set(args.graphs) if args.graphs else None,
                set(args.chunks) if args.chunks is not None else None,
-               args.threshold)
+               args.threshold, args.split)
     else:
         crosscheck(args.binary.resolve(), graphs, args)
     print("rc=0", flush=True)
