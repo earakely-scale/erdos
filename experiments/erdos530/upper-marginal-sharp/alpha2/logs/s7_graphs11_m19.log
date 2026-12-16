@@ -1,0 +1,41 @@
+== n = 11, m = 19, part D (t-f2fc0f8ef3): survey of 2 graphs at --threshold 2, replayed from
+== cat logs/s7_graphs11.jsonl logs/s7_graphs11_m19.jsonl (no C run started; cache lines 2211 before and after)
+$ python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 19 --graphs 'Jk???{]J`[?' 'JW??ww[O{w?' --threshold 2 --jobs 4 --cache replay.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+11 Jk???{]J`[? 19 48 121645100408832000 2534272925184000 708 4532880583655424000 6731866509 <=2 4787.084866
+  max B <= 2 [threshold 2]: no run found a tail with B > 2
+11 JW??ww[O{w? 19 72 121645100408832000 1689515283456000 604 3867033718259712000 8687850911 <=2 6985.096763
+  max B <= 2 [threshold 2]: no run found a tail with B > 2
+graphs surveyed by n: {11: 2}
+rc=0
+
+== sub-run check: python3 -I check_m19.py . logs/s7_graphs11_m19.jsonl --prefix logs/s7_graphs11_m19.jsonl
+prefix check OK: 50 lines, tails 6402373705728000 = 18!, nodes 547,897,053 (sum 547,897,134 - 49 - 2x16), cpu 1,302.3
+Jk???{]J`[?: n=11 m=19 aut=48 edge_order_orbits=2534272925184000 pattern_orbits=708; chunks 32 as 256 sub-runs (S: {8: 32}); requests 708 tails 4532880583655424000 (= patterns x 18!: True); prefix nodes 6,731,866,509; cpu 4,787.1; all runs above=0 at T=4096/2048, so max B <= 2
+JW??ww[O{w?: n=11 m=19 aut=72 edge_order_orbits=1689515283456000 pattern_orbits=604; chunks 32 as 267 sub-runs (S: {8: 31, 19: 1}); requests 604 tails 3867033718259712000 (= patterns x 18!: True); prefix nodes 8,687,850,911; cpu 6,985.1; all runs above=0 at T=4096/2048, so max B <= 2
+total cpu 11,772.2
+m19 check: OK
+
+== mixed prefix relation test: python3 -I prefix_mixed_test.py s7-graphs "25 15 7 16" "25 15 0 3 12"
+pattern (25,15) split [7, 16]: 50 lines, tails 6402373705728000, sum nodes 67,717, derived 67,636, whole 67,636: OK
+pattern (25,15) split [0, 3, 12]: 66 lines, tails 6402373705728000, sum nodes 67,749, derived 67,636, whole 67,636: OK
+mixed relation: OK
+
+== fresh check (crit 3): whole chunks on empty caches, then compared with the summed chunk lines
+$ python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 19 --graphs 'Jk???{]J`[?' --chunks 10 --threshold 2 --jobs 1 --cache fresh1.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 Jk???{]J`[? 19: 1/32 threshold runs (B <= 2?), cpu_s 17.5, prefix_nodes 62681702, above: none so far
+graphs surveyed by n: {11: 1}
+rc=0
+{"key": "Jk???{]J`[? 10/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "62681702", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "17.465331"}}
+$ python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 19 --graphs 'JW??ww[O{w?' --chunks 5 --threshold 2 --jobs 1 --cache fresh2.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 JW??ww[O{w? 19: 1/32 threshold runs (B <= 2?), cpu_s 44.4, prefix_nodes 104512574, above: none so far
+graphs surveyed by n: {11: 1}
+rc=0
+{"key": "JW??ww[O{w? 5/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "104512574", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "44.394575"}}
+fresh Jk???{]J`[? 10/32 T4096: fields ['above', 'denom', 'nodes', 'requests', 'tails', 'threshold'] equal to the summed chunk line: True; cpu fresh 17.5 vs sub-run sum 17.8
+fresh JW??ww[O{w? 5/32 T4096: fields ['above', 'denom', 'nodes', 'requests', 'tails', 'threshold'] equal to the summed chunk line: True; cpu fresh 44.4 vs sub-run sum 44.8

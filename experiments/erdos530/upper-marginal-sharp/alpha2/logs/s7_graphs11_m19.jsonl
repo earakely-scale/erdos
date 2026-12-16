@@ -1,0 +1,637 @@
+{"key": "Jk???{]J`[? 0/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "391", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002180"}}
+{"key": "Jk???{]J`[? 0/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "454", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001133"}}
+{"key": "Jk???{]J`[? 0/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1854625", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.233756"}}
+{"key": "Jk???{]J`[? 0/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "373479", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.545808"}}
+{"key": "Jk???{]J`[? 0/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "19191949", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.808082"}}
+{"key": "JW??ww[O{w? 0/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "604518", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.265260"}}
+{"key": "JW??ww[O{w? 0/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16537961", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.975360"}}
+{"key": "Jk???{]J`[? 0/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "23464828", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "15.757653"}}
+{"key": "JW??ww[O{w? 0/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "99733", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.030150"}}
+{"key": "JW??ww[O{w? 0/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "55193508", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "12.738435"}}
+{"key": "JW??ww[O{w? 0/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "19169161", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.672208"}}
+{"key": "JW??ww[O{w? 0/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "217", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001069"}}
+{"key": "JW??ww[O{w? 0/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "134", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000903"}}
+{"key": "Jk???{]J`[? 1/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "43646", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.012905"}}
+{"key": "Jk???{]J`[? 1/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2369517", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "5.045162"}}
+{"key": "Jk???{]J`[? 0/32 T4096 sub 6/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "127521420", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "46.206886"}}
+{"key": "Jk???{]J`[? 1/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "656", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001558"}}
+{"key": "Jk???{]J`[? 1/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "37282", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.006663"}}
+{"key": "Jk???{]J`[? 1/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "20441788", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "10.616282"}}
+{"key": "Jk???{]J`[? 1/32 T4096 sub 6/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "48087276", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "18.593314"}}
+{"key": "Jk???{]J`[? 0/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "144966873", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "66.569210"}}
+{"key": "JW??ww[O{w? 1/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "606678", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.278916"}}
+{"key": "Jk???{]J`[? 1/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "19366863", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.777218"}}
+{"key": "JW??ww[O{w? 1/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16511350", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.262160"}}
+{"key": "JW??ww[O{w? 1/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "18831362", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.855909"}}
+{"key": "JW??ww[O{w? 0/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "144944501", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "67.768373"}}
+{"key": "JW??ww[O{w? 1/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16510146", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.362443"}}
+{"key": "JW??ww[O{w? 1/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "266", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001152"}}
+{"key": "JW??ww[O{w? 1/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "219", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001045"}}
+{"key": "Jk???{]J`[? 2/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "233533", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.669969"}}
+{"key": "JW??ww[O{w? 1/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "39863646", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "10.468783"}}
+{"key": "Jk???{]J`[? 2/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "61623", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.054595"}}
+{"key": "Jk???{]J`[? 2/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "525353", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.073807"}}
+{"key": "Jk???{]J`[? 2/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "38183", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.008186"}}
+{"key": "Jk???{]J`[? 2/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74876722", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "20.994870"}}
+{"key": "Jk???{]J`[? 2/32 T4096 sub 6/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "967788", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.247632"}}
+{"key": "Jk???{]J`[? 1/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "144966118", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "66.423267"}}
+{"key": "Jk???{]J`[? 2/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "30462949", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.968701"}}
+{"key": "JW??ww[O{w? 1/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "145243266", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "66.821406"}}
+{"key": "Jk???{]J`[? 3/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4873", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.009410"}}
+{"key": "Jk???{]J`[? 3/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "425232", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.279050"}}
+{"key": "Jk???{]J`[? 3/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "252156", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.045102"}}
+{"key": "Jk???{]J`[? 3/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "509899", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.481606"}}
+{"key": "Jk???{]J`[? 3/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74853532", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "21.057944"}}
+{"key": "Jk???{]J`[? 3/32 T4096 sub 6/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "24844936", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.095561"}}
+{"key": "Jk???{]J`[? 3/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "30865977", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.298909"}}
+{"key": "Jk???{]J`[? 2/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "286639091", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "411.586418"}}
+{"key": "JW??ww[O{w? 3/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "28497632", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "14.673431"}}
+{"key": "JW??ww[O{w? 3/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "294802", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.214646"}}
+{"key": "JW??ww[O{w? 3/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16508088", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.207891"}}
+{"key": "JW??ww[O{w? 3/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "23227776", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.405398"}}
+{"key": "JW??ww[O{w? 3/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "10679016", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.445496"}}
+{"key": "JW??ww[O{w? 3/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16734", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.004214"}}
+{"key": "JW??ww[O{w? 3/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "196", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001046"}}
+{"key": "Jk???{]J`[? 4/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "13176077", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.419927"}}
+{"key": "Jk???{]J`[? 4/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2182276", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.518321"}}
+{"key": "Jk???{]J`[? 4/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "215505", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.113951"}}
+{"key": "Jk???{]J`[? 4/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4454402", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.274786"}}
+{"key": "Jk???{]J`[? 4/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "62202783", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "55.980584"}}
+{"key": "Jk???{]J`[? 4/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74853594", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "21.244308"}}
+{"key": "Jk???{]J`[? 4/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "19377694", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.840147"}}
+{"key": "Jk???{]J`[? 4/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "2858629", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.313550"}}
+{"key": "JW??ww[O{w? 4/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "801", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003008"}}
+{"key": "Jk???{]J`[? 3/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "216474248", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "494.663754"}}
+{"key": "JW??ww[O{w? 3/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "132527635", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "404.015011"}}
+{"key": "JW??ww[O{w? 4/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16507257", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.235025"}}
+{"key": "JW??ww[O{w? 4/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "55", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001042"}}
+{"key": "JW??ww[O{w? 4/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "145370", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.028494"}}
+{"key": "JW??ww[O{w? 4/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "31420", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.007641"}}
+{"key": "JW??ww[O{w? 4/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "257", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001151"}}
+{"key": "Jk???{]J`[? 5/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "41360", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.113509"}}
+{"key": "Jk???{]J`[? 5/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "25106603", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "18.257856"}}
+{"key": "Jk???{]J`[? 5/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2970475", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.179333"}}
+{"key": "Jk???{]J`[? 5/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "525259", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.042309"}}
+{"key": "Jk???{]J`[? 5/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74853512", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "20.992148"}}
+{"key": "Jk???{]J`[? 5/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "13241", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.007392"}}
+{"key": "Jk???{]J`[? 5/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "13814857", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.506458"}}
+{"key": "JW??ww[O{w? 5/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "671675", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.008229"}}
+{"key": "JW??ww[O{w? 5/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "75478172", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "32.290717"}}
+{"key": "JW??ww[O{w? 5/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "17489958", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "10.563836"}}
+{"key": "JW??ww[O{w? 5/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "95536", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.015933"}}
+{"key": "JW??ww[O{w? 5/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "234", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001259"}}
+{"key": "JW??ww[O{w? 5/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "10746222", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.872659"}}
+{"key": "JW??ww[O{w? 5/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "30502", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.004976"}}
+{"key": "JW??ww[O{w? 5/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "275", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001165"}}
+{"key": "Jk???{]J`[? 6/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "8581377", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.423442"}}
+{"key": "JW??ww[O{w? 4/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "183297610", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "93.813565"}}
+{"key": "Jk???{]J`[? 6/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2135474", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.885352"}}
+{"key": "Jk???{]J`[? 6/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "254668", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.027848"}}
+{"key": "Jk???{]J`[? 6/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "471151", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.204712"}}
+{"key": "Jk???{]J`[? 6/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "30454394", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "28.384409"}}
+{"key": "Jk???{]J`[? 6/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "1597012", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.462386"}}
+{"key": "Jk???{]J`[? 6/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "239", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001302"}}
+{"key": "Jk???{]J`[? 6/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74622510", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "11.960262"}}
+{"key": "JW??ww[O{w? 6/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4828977", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.340753"}}
+{"key": "JW??ww[O{w? 6/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "10027120", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "18.498419"}}
+{"key": "JW??ww[O{w? 6/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "18829063", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.798327"}}
+{"key": "JW??ww[O{w? 6/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "55", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001065"}}
+{"key": "JW??ww[O{w? 6/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "76527151", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "21.844744"}}
+{"key": "JW??ww[O{w? 6/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "4849770", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.514070"}}
+{"key": "JW??ww[O{w? 6/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "4284", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001515"}}
+{"key": "JW??ww[O{w? 6/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "213", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000930"}}
+{"key": "Jk???{]J`[? 7/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4875921", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.599187"}}
+{"key": "Jk???{]J`[? 7/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "30085612", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "31.872445"}}
+{"key": "Jk???{]J`[? 7/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "300331", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.109599"}}
+{"key": "Jk???{]J`[? 7/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "3440924", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.970132"}}
+{"key": "Jk???{]J`[? 7/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "47014947", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "22.983560"}}
+{"key": "Jk???{]J`[? 7/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74622528", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "11.917997"}}
+{"key": "Jk???{]J`[? 7/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "72637775", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "15.629104"}}
+{"key": "Jk???{]J`[? 7/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "5566", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.006421"}}
+{"key": "Jk???{]J`[? 5/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "243487733", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "188.817392"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 16/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "321", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001153"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 8/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "53", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001113"}}
+{"key": "JW??ww[O{w? 4/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "247097176", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "197.374230"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 9/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "36", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001037"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 17/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "16507170", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.810836"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 2/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "67636", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.043113"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 3/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "273", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001145"}}
+{"key": "JW??ww[O{w? 7/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "57915746", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "105.696302"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 4/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "55107846", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "8.090907"}}
+{"key": "JW??ww[O{w? 7/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "21883358", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.220032"}}
+{"key": "JW??ww[O{w? 7/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "317", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001403"}}
+{"key": "JW??ww[O{w? 7/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "123286", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.013640"}}
+{"key": "JW??ww[O{w? 7/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "1213", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001398"}}
+{"key": "JW??ww[O{w? 7/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "292", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001077"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 5/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "12611768", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.737977"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 6/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "77521", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.016322"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 7/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "36", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001018"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 10/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "186", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001121"}}
+{"key": "Jk???{]J`[? 8/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "976236", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.275969"}}
+{"key": "JW??ww[O{w? 7/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "76390948", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "21.452645"}}
+{"key": "Jk???{]J`[? 8/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "177510", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.080408"}}
+{"key": "Jk???{]J`[? 8/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "851", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001475"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 11/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "21885857", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "5.623093"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 12/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "19", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001049"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 13/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "19", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000956"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 14/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "36", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000940"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 15/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "737", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001167"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 18/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "147", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000890"}}
+{"key": "JW??ww[O{w? 7/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "86366188", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "42.452973"}}
+{"key": "Jk???{]J`[? 8/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "56", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001037"}}
+{"key": "Jk???{]J`[? 8/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16549149", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "7.703094"}}
+{"key": "Jk???{]J`[? 8/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "1631850", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.402839"}}
+{"key": "JW??ww[O{w? 8/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1115292", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.445475"}}
+{"key": "JW??ww[O{w? 8/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "3369600", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.198258"}}
+{"key": "Jk???{]J`[? 8/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "33337723", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "7.625500"}}
+{"key": "JW??ww[O{w? 8/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16507809", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.352034"}}
+{"key": "JW??ww[O{w? 8/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16849841", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "5.937052"}}
+{"key": "JW??ww[O{w? 8/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "37296", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.010186"}}
+{"key": "JW??ww[O{w? 8/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "129353", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.026647"}}
+{"key": "JW??ww[O{w? 8/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "292", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000971"}}
+{"key": "Jk???{]J`[? 9/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "134407", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.188254"}}
+{"key": "Jk???{]J`[? 9/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "5592129", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.483570"}}
+{"key": "Jk???{]J`[? 9/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "419", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001199"}}
+{"key": "Jk???{]J`[? 9/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1531669", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.382867"}}
+{"key": "Jk???{]J`[? 9/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16525", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.011000"}}
+{"key": "Jk???{]J`[? 9/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "481", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001816"}}
+{"key": "Jk???{]J`[? 9/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "969416", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.155878"}}
+{"key": "Jk???{]J`[? 9/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "94266130", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "32.380251"}}
+{"key": "JW??ww[O{w? 9/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2693663", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.001455"}}
+{"key": "JW??ww[O{w? 9/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "102365", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.120245"}}
+{"key": "JW??ww[O{w? 8/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "116024190", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "40.429438"}}
+{"key": "JW??ww[O{w? 9/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16508061", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.321657"}}
+{"key": "Jk???{]J`[? 8/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "138662649", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "58.693990"}}
+{"key": "JW??ww[O{w? 9/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "37347", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.010111"}}
+{"key": "JW??ww[O{w? 9/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "36540", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.008369"}}
+{"key": "JW??ww[O{w? 9/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "178", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001015"}}
+{"key": "Jk???{]J`[? 10/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "115725", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.177527"}}
+{"key": "Jk???{]J`[? 10/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1029", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002228"}}
+{"key": "Jk???{]J`[? 10/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "485", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001355"}}
+{"key": "Jk???{]J`[? 10/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "3049663", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.795373"}}
+{"key": "Jk???{]J`[? 10/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "265311", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.159065"}}
+{"key": "Jk???{]J`[? 10/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "191", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001391"}}
+{"key": "Jk???{]J`[? 10/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "24744437", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.573935"}}
+{"key": "JW??ww[O{w? 9/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "50453781", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "18.072647"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 1/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "99316439", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "95.315040"}}
+{"key": "Jk???{]J`[? 10/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "34504861", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "13.062977"}}
+{"key": "JW??ww[O{w? 31/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1510", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002515"}}
+{"key": "JW??ww[O{w? 10/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "8261571", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "7.802995"}}
+{"key": "JW??ww[O{w? 31/32 T4096 sub 2/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16507443", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.230178"}}
+{"key": "JW??ww[O{w? 10/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "22908236", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "12.955970"}}
+{"key": "JW??ww[O{w? 10/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "910", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001534"}}
+{"key": "JW??ww[O{w? 10/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "3201856", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.397886"}}
+{"key": "JW??ww[O{w? 10/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "89", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001059"}}
+{"key": "JW??ww[O{w? 10/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "11474", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002440"}}
+{"key": "JW??ww[O{w? 10/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "72", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001160"}}
+{"key": "Jk???{]J`[? 11/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4321126", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.031988"}}
+{"key": "Jk???{]J`[? 11/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "12881", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.011651"}}
+{"key": "Jk???{]J`[? 11/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16575900", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.212319"}}
+{"key": "Jk???{]J`[? 11/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1502134", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.197898"}}
+{"key": "JW??ww[O{w? 31/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "143531914", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "32.109161"}}
+{"key": "Jk???{]J`[? 11/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "24010450", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "13.265752"}}
+{"key": "Jk???{]J`[? 11/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "64489", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.109413"}}
+{"key": "JW??ww[O{w? 9/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "138749151", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "67.564660"}}
+{"key": "Jk???{]J`[? 11/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "455640", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.063184"}}
+{"key": "JW??ww[O{w? 11/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "180482", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.312892"}}
+{"key": "JW??ww[O{w? 31/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "30789435", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.367124"}}
+{"key": "JW??ww[O{w? 31/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "46245", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.018078"}}
+{"key": "JW??ww[O{w? 31/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "530", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000962"}}
+{"key": "JW??ww[O{w? 31/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "187627", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.180202"}}
+{"key": "Jk???{]J`[? 31/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "266", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001173"}}
+{"key": "Jk???{]J`[? 31/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "61295", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.102829"}}
+{"key": "Jk???{]J`[? 31/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16507639", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.361072"}}
+{"key": "Jk???{]J`[? 11/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "35663087", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.872486"}}
+{"key": "JW??ww[O{w? 11/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "15537119", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "14.443293"}}
+{"key": "JW??ww[O{w? 11/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "437", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001277"}}
+{"key": "JW??ww[O{w? 11/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "443", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001469"}}
+{"key": "JW??ww[O{w? 11/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "270", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001067"}}
+{"key": "JW??ww[O{w? 11/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "71124", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.008735"}}
+{"key": "JW??ww[O{w? 11/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "672", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002961"}}
+{"key": "Jk???{]J`[? 12/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "10649710", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.581182"}}
+{"key": "Jk???{]J`[? 12/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "890065", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.089828"}}
+{"key": "Jk???{]J`[? 31/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "30001970", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "20.128449"}}
+{"key": "Jk???{]J`[? 31/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "23568", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005193"}}
+{"key": "Jk???{]J`[? 12/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16578655", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.538781"}}
+{"key": "Jk???{]J`[? 12/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "3020257", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.435448"}}
+{"key": "JW??ww[O{w? 31/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "54951386", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "64.350953"}}
+{"key": "Jk???{]J`[? 31/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4171807", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.561003"}}
+{"key": "Jk???{]J`[? 31/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "6452084", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.792115"}}
+{"key": "Jk???{]J`[? 31/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16510249", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.225908"}}
+{"key": "JW??ww[O{w? 11/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "91540669", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "24.310360"}}
+{"key": "JW??ww[O{w? 30/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "25168467", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "11.390670"}}
+{"key": "JW??ww[O{w? 30/32 T4096 sub 2/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16507189", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.281544"}}
+{"key": "JW??ww[O{w? 30/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "2609551", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.284155"}}
+{"key": "Jk???{]J`[? 12/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "13127205", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.308137"}}
+{"key": "Jk???{]J`[? 12/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "8425", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005098"}}
+{"key": "Jk???{]J`[? 12/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "1787550", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.246215"}}
+{"key": "JW??ww[O{w? 12/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1310944", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.897774"}}
+{"key": "JW??ww[O{w? 30/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "18353337", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "20.308227"}}
+{"key": "JW??ww[O{w? 30/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "178827", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.062351"}}
+{"key": "JW??ww[O{w? 30/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "403", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001253"}}
+{"key": "JW??ww[O{w? 30/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "679738", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.569301"}}
+{"key": "Jk???{]J`[? 30/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "604522", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.264279"}}
+{"key": "Jk???{]J`[? 30/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "3282", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003221"}}
+{"key": "Jk???{]J`[? 30/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16507419", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.258969"}}
+{"key": "Jk???{]J`[? 30/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "3039543", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.275791"}}
+{"key": "JW??ww[O{w? 30/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "108560245", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "12.135851"}}
+{"key": "Jk???{]J`[? 30/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "497283", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.424472"}}
+{"key": "Jk???{]J`[? 30/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "25100677", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "8.675723"}}
+{"key": "Jk???{]J`[? 30/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "3655", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001976"}}
+{"key": "Jk???{]J`[? 30/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "33596703", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "8.454675"}}
+{"key": "JW??ww[O{w? 10/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "115531237", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "126.526372"}}
+{"key": "JW??ww[O{w? 12/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74862681", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "20.824187"}}
+{"key": "JW??ww[O{w? 12/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "343", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001229"}}
+{"key": "JW??ww[O{w? 12/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "543", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001389"}}
+{"key": "JW??ww[O{w? 12/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "171043", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.038547"}}
+{"key": "JW??ww[O{w? 12/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16731", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002858"}}
+{"key": "JW??ww[O{w? 12/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "276", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001773"}}
+{"key": "Jk???{]J`[? 13/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "26470", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.080002"}}
+{"key": "Jk???{]J`[? 12/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "189217602", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "88.049765"}}
+{"key": "Jk???{]J`[? 13/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "14918", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.012613"}}
+{"key": "Jk???{]J`[? 13/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1389", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.004954"}}
+{"key": "Jk???{]J`[? 13/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "41648", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.014764"}}
+{"key": "Jk???{]J`[? 13/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "13891531", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "15.353991"}}
+{"key": "Jk???{]J`[? 13/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "97839", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.045509"}}
+{"key": "Jk???{]J`[? 13/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "134544", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.028530"}}
+{"key": "JW??ww[O{w? 13/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2209274", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.871822"}}
+{"key": "JW??ww[O{w? 13/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "21153", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.019246"}}
+{"key": "JW??ww[O{w? 13/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "35310", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.028217"}}
+{"key": "JW??ww[O{w? 13/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "1851905", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.426665"}}
+{"key": "JW??ww[O{w? 12/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "73030685", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "85.774164"}}
+{"key": "JW??ww[O{w? 13/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "491484", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.086763"}}
+{"key": "JW??ww[O{w? 13/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "17304", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002818"}}
+{"key": "JW??ww[O{w? 13/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "109215685", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "24.101674"}}
+{"key": "Jk???{]J`[? 14/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1562168", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.740106"}}
+{"key": "Jk???{]J`[? 14/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "3308241", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.004705"}}
+{"key": "Jk???{]J`[? 14/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16724963", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.675636"}}
+{"key": "Jk???{]J`[? 14/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "474", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002139"}}
+{"key": "JW??ww[O{w? 29/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "92569537", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "100.816661"}}
+{"key": "Jk???{]J`[? 14/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "22375517", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.751236"}}
+{"key": "JW??ww[O{w? 29/32 T4096 sub 2/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "42471954", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "10.173036"}}
+{"key": "JW??ww[O{w? 29/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "82935192", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "35.762383"}}
+{"key": "JW??ww[O{w? 29/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "236958", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.025944"}}
+{"key": "JW??ww[O{w? 29/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "4440", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002060"}}
+{"key": "JW??ww[O{w? 29/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "784", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001311"}}
+{"key": "JW??ww[O{w? 29/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "47791", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.032678"}}
+{"key": "Jk???{]J`[? 29/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "27462074", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "19.226047"}}
+{"key": "Jk???{]J`[? 29/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "63536", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.018162"}}
+{"key": "Jk???{]J`[? 29/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16507274", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.243930"}}
+{"key": "Jk???{]J`[? 29/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1842331", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.389503"}}
+{"key": "Jk???{]J`[? 29/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "86106840", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "28.119953"}}
+{"key": "Jk???{]J`[? 29/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "885", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002625"}}
+{"key": "Jk???{]J`[? 29/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "20403078", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "5.347839"}}
+{"key": "Jk???{]J`[? 29/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "13264218", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.436349"}}
+{"key": "JW??ww[O{w? 29/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "242632861", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "209.698825"}}
+{"key": "JW??ww[O{w? 28/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16566419", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.888105"}}
+{"key": "JW??ww[O{w? 13/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "61642197", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "138.584682"}}
+{"key": "Jk???{]J`[? 14/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16750045", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.829351"}}
+{"key": "JW??ww[O{w? 28/32 T4096 sub 2/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "26455181", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.597097"}}
+{"key": "Jk???{]J`[? 14/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16770937", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.726939"}}
+{"key": "JW??ww[O{w? 14/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "110002", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.076621"}}
+{"key": "Jk???{]J`[? 14/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "145575289", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "119.875110"}}
+{"key": "JW??ww[O{w? 28/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "32833654", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "17.366023"}}
+{"key": "JW??ww[O{w? 28/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "19237497", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.834961"}}
+{"key": "JW??ww[O{w? 28/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "89", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000954"}}
+{"key": "JW??ww[O{w? 28/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "121", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000902"}}
+{"key": "JW??ww[O{w? 14/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "23440314", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "15.960259"}}
+{"key": "JW??ww[O{w? 14/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "6442939", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.494763"}}
+{"key": "JW??ww[O{w? 14/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "30808531", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "5.695014"}}
+{"key": "JW??ww[O{w? 14/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "36982", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005112"}}
+{"key": "JW??ww[O{w? 14/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "23855", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002453"}}
+{"key": "Jk???{]J`[? 13/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "268890134", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "198.353197"}}
+{"key": "JW??ww[O{w? 28/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "27461815", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "19.572463"}}
+{"key": "JW??ww[O{w? 14/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "953897", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.461661"}}
+{"key": "Jk???{]J`[? 15/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4396611", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.244083"}}
+{"key": "Jk???{]J`[? 15/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "17082899", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.252963"}}
+{"key": "Jk???{]J`[? 15/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "110270", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.221316"}}
+{"key": "JW??ww[O{w? 14/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "140046867", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "39.226840"}}
+{"key": "Jk???{]J`[? 15/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2464", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003619"}}
+{"key": "Jk???{]J`[? 28/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "27462074", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "19.733456"}}
+{"key": "Jk???{]J`[? 28/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "94531", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.050713"}}
+{"key": "Jk???{]J`[? 28/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16536929", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.034422"}}
+{"key": "Jk???{]J`[? 15/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "38774551", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "17.600812"}}
+{"key": "Jk???{]J`[? 15/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "19741303", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.330243"}}
+{"key": "JW??ww[O{w? 15/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "206274", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.230617"}}
+{"key": "JW??ww[O{w? 15/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "384992", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.299396"}}
+{"key": "Jk???{]J`[? 15/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "137932089", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "35.091275"}}
+{"key": "JW??ww[O{w? 15/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "433", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001135"}}
+{"key": "JW??ww[O{w? 15/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "2795764", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.659243"}}
+{"key": "JW??ww[O{w? 15/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "71653", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.011403"}}
+{"key": "JW??ww[O{w? 15/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "14731", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002018"}}
+{"key": "JW??ww[O{w? 15/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "2770", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005509"}}
+{"key": "JW??ww[O{w? 15/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "26298504", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "8.421446"}}
+{"key": "Jk???{]J`[? 16/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "11355154", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.275266"}}
+{"key": "Jk???{]J`[? 16/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "250864", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.060894"}}
+{"key": "Jk???{]J`[? 16/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "5204128", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.174741"}}
+{"key": "Jk???{]J`[? 16/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "23277", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.004400"}}
+{"key": "Jk???{]J`[? 16/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "123226", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.097404"}}
+{"key": "Jk???{]J`[? 16/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "14248443", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.772299"}}
+{"key": "Jk???{]J`[? 16/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "2127933", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.320261"}}
+{"key": "JW??ww[O{w? 16/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "807925", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.000237"}}
+{"key": "JW??ww[O{w? 16/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "30000681", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "20.310937"}}
+{"key": "JW??ww[O{w? 28/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "242301269", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "103.910977"}}
+{"key": "Jk???{]J`[? 28/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "312756", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.135517"}}
+{"key": "Jk???{]J`[? 28/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "49796548", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "12.875613"}}
+{"key": "Jk???{]J`[? 16/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "73475022", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "33.576538"}}
+{"key": "JW??ww[O{w? 16/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "440", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001239"}}
+{"key": "JW??ww[O{w? 16/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74888691", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "12.346138"}}
+{"key": "JW??ww[O{w? 16/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "44501", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.007468"}}
+{"key": "JW??ww[O{w? 16/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "117", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000917"}}
+{"key": "Jk???{]J`[? 28/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16536779", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.960598"}}
+{"key": "JW??ww[O{w? 16/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16536695", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.040460"}}
+{"key": "Jk???{]J`[? 17/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "974221", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.230112"}}
+{"key": "Jk???{]J`[? 17/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2836677", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.375390"}}
+{"key": "Jk???{]J`[? 17/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1395", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001639"}}
+{"key": "Jk???{]J`[? 15/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "61584701", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "119.118409"}}
+{"key": "Jk???{]J`[? 17/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "210", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001344"}}
+{"key": "Jk???{]J`[? 17/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "11689035", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.023240"}}
+{"key": "Jk???{]J`[? 17/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "169008", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.074320"}}
+{"key": "Jk???{]J`[? 17/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "258982", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.069015"}}
+{"key": "JW??ww[O{w? 17/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1404162", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.813730"}}
+{"key": "JW??ww[O{w? 17/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2406367", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.918776"}}
+{"key": "JW??ww[O{w? 17/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74629302", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "11.907411"}}
+{"key": "JW??ww[O{w? 17/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "1125", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002646"}}
+{"key": "JW??ww[O{w? 17/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16536912", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.993812"}}
+{"key": "JW??ww[O{w? 17/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "123141", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.026924"}}
+{"key": "JW??ww[O{w? 17/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "134", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001088"}}
+{"key": "JW??ww[O{w? 16/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "46931751", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "60.384007"}}
+{"key": "Jk???{]J`[? 18/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2656", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003011"}}
+{"key": "Jk???{]J`[? 18/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "533564", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.074067"}}
+{"key": "Jk???{]J`[? 18/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "9294", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.017902"}}
+{"key": "Jk???{]J`[? 18/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "37424240", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "40.204578"}}
+{"key": "Jk???{]J`[? 18/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16801684", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.050256"}}
+{"key": "Jk???{]J`[? 18/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "485321", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.047480"}}
+{"key": "Jk???{]J`[? 19/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "10593067", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.415399"}}
+{"key": "Jk???{]J`[? 19/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "20062", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.020391"}}
+{"key": "Jk???{]J`[? 19/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "316466", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.103490"}}
+{"key": "Jk???{]J`[? 19/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "43594", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.012566"}}
+{"key": "Jk???{]J`[? 18/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "126600528", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "50.171878"}}
+{"key": "Jk???{]J`[? 19/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "99053038", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "43.702746"}}
+{"key": "Jk???{]J`[? 19/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "38730358", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.838715"}}
+{"key": "Jk???{]J`[? 19/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "66283724", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "12.741814"}}
+{"key": "Jk???{]J`[? 20/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "109003", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.019408"}}
+{"key": "Jk???{]J`[? 20/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "3924438", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.720593"}}
+{"key": "Jk???{]J`[? 20/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4688", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003491"}}
+{"key": "Jk???{]J`[? 20/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "70789", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.112895"}}
+{"key": "Jk???{]J`[? 20/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "17765287", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "22.115713"}}
+{"key": "Jk???{]J`[? 20/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "7915", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.007053"}}
+{"key": "Jk???{]J`[? 20/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "68332264", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "17.115719"}}
+{"key": "Jk???{]J`[? 20/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "24604611", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "5.289970"}}
+{"key": "Jk???{]J`[? 21/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4400791", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.553390"}}
+{"key": "Jk???{]J`[? 21/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "261406", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.229060"}}
+{"key": "Jk???{]J`[? 21/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "189936", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.033136"}}
+{"key": "Jk???{]J`[? 21/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "494557", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.396793"}}
+{"key": "Jk???{]J`[? 21/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2154", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003168"}}
+{"key": "Jk???{]J`[? 21/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "7710192", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.403626"}}
+{"key": "Jk???{]J`[? 21/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "19356678", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.994657"}}
+{"key": "Jk???{]J`[? 21/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "110403", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.021451"}}
+{"key": "Jk???{]J`[? 22/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "11223047", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.819146"}}
+{"key": "Jk???{]J`[? 22/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4363426", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.308918"}}
+{"key": "Jk???{]J`[? 22/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "112540", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.043855"}}
+{"key": "Jk???{]J`[? 19/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "180426386", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "180.844413"}}
+{"key": "Jk???{]J`[? 22/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "11078", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.012459"}}
+{"key": "Jk???{]J`[? 22/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "9320986", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.606330"}}
+{"key": "Jk???{]J`[? 22/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "60972061", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "70.578174"}}
+{"key": "Jk???{]J`[? 22/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "46833", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.012183"}}
+{"key": "Jk???{]J`[? 23/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "236854", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.167994"}}
+{"key": "Jk???{]J`[? 22/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "23247429", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.327456"}}
+{"key": "Jk???{]J`[? 23/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "104695", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.055407"}}
+{"key": "Jk???{]J`[? 23/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "3990179", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.363114"}}
+{"key": "Jk???{]J`[? 23/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "53964283", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "59.712159"}}
+{"key": "Jk???{]J`[? 18/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "155323860", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "300.954389"}}
+{"key": "Jk???{]J`[? 23/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "138293107", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "80.014985"}}
+{"key": "Jk???{]J`[? 23/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "10749936", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.479986"}}
+{"key": "Jk???{]J`[? 24/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "151500", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.137434"}}
+{"key": "Jk???{]J`[? 24/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "238486", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.106588"}}
+{"key": "Jk???{]J`[? 24/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "95258", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.051574"}}
+{"key": "Jk???{]J`[? 24/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "18084", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.022188"}}
+{"key": "Jk???{]J`[? 23/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "49145212", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "13.139187"}}
+{"key": "Jk???{]J`[? 24/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "17754357", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "12.058166"}}
+{"key": "Jk???{]J`[? 24/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "19160448", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.727565"}}
+{"key": "Jk???{]J`[? 24/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "12574255", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.724100"}}
+{"key": "Jk???{]J`[? 25/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "681545", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.569108"}}
+{"key": "Jk???{]J`[? 25/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1695", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002424"}}
+{"key": "Jk???{]J`[? 25/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "64127", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.019945"}}
+{"key": "Jk???{]J`[? 25/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "965960", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.397890"}}
+{"key": "Jk???{]J`[? 25/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "371556", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.314693"}}
+{"key": "Jk???{]J`[? 25/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "5315431", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.337962"}}
+{"key": "Jk???{]J`[? 25/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "39734910", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "5.968164"}}
+{"key": "Jk???{]J`[? 25/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "36967", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003635"}}
+{"key": "Jk???{]J`[? 26/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2870", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005335"}}
+{"key": "Jk???{]J`[? 26/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "210873", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.169083"}}
+{"key": "Jk???{]J`[? 26/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "63538", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.019061"}}
+{"key": "Jk???{]J`[? 26/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "4651160", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.632874"}}
+{"key": "Jk???{]J`[? 23/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "154063950", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "63.777832"}}
+{"key": "Jk???{]J`[? 26/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "9434435", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.815086"}}
+{"key": "Jk???{]J`[? 24/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "99500737", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "43.761425"}}
+{"key": "Jk???{]J`[? 26/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "187", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001133"}}
+{"key": "Jk???{]J`[? 26/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "49089469", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.462421"}}
+{"key": "Jk???{]J`[? 27/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "94638", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.047530"}}
+{"key": "Jk???{]J`[? 27/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1041", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001575"}}
+{"key": "Jk???{]J`[? 26/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "86367935", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "50.797986"}}
+{"key": "Jk???{]J`[? 27/32 T4096 sub 4/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "25347693", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "16.357129"}}
+{"key": "Jk???{]J`[? 27/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "46932282", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "60.871068"}}
+{"key": "Jk???{]J`[? 27/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "608", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001458"}}
+{"key": "Jk???{]J`[? 27/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "24779", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.011226"}}
+{"key": "Jk???{]J`[? 27/32 T4096 sub 5/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "80299979", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "18.079020"}}
+{"key": "Jk???{]J`[? 28/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "58046380", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "10.690679"}}
+{"key": "Jk???{]J`[? 27/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "112987181", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "119.858566"}}
+{"key": "JW??ww[O{w? 18/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "5750221", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.578233"}}
+{"key": "Jk???{]J`[? 28/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "65436165", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "74.602427"}}
+{"key": "JW??ww[O{w? 18/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "77084", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.038720"}}
+{"key": "JW??ww[O{w? 17/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "46931817", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "61.535654"}}
+{"key": "JW??ww[O{w? 18/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16607939", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "3.809951"}}
+{"key": "JW??ww[O{w? 18/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "406641", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.067169"}}
+{"key": "JW??ww[O{w? 18/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "2", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001078"}}
+{"key": "JW??ww[O{w? 18/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "34995", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.004777"}}
+{"key": "JW??ww[O{w? 18/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "27003750", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "16.833306"}}
+{"key": "JW??ww[O{w? 19/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "2268219", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.417628"}}
+{"key": "JW??ww[O{w? 19/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "9546", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.006115"}}
+{"key": "JW??ww[O{w? 19/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "134171272", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "104.900940"}}
+{"key": "JW??ww[O{w? 19/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "18708234", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.108166"}}
+{"key": "JW??ww[O{w? 19/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "36978", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005920"}}
+{"key": "JW??ww[O{w? 19/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "89", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001028"}}
+{"key": "JW??ww[O{w? 19/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "434", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001621"}}
+{"key": "JW??ww[O{w? 20/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "95766", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.050494"}}
+{"key": "JW??ww[O{w? 19/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "215154723", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "165.019649"}}
+{"key": "JW??ww[O{w? 20/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "75801", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.038525"}}
+{"key": "JW??ww[O{w? 20/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "1851691", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.253066"}}
+{"key": "JW??ww[O{w? 20/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16900683", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.240508"}}
+{"key": "JW??ww[O{w? 20/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "37136", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005969"}}
+{"key": "JW??ww[O{w? 20/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "424", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001175"}}
+{"key": "JW??ww[O{w? 20/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "643992", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.993251"}}
+{"key": "Jk???{]J`[? 17/32 T4096 sub 3/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "397999258", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "687.907142"}}
+{"key": "JW??ww[O{w? 21/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "25087038", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "8.438628"}}
+{"key": "JW??ww[O{w? 20/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "155763689", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "80.209504"}}
+{"key": "JW??ww[O{w? 21/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "6442092", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.895647"}}
+{"key": "JW??ww[O{w? 21/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "10703376", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.429272"}}
+{"key": "JW??ww[O{w? 21/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "44835", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.004750"}}
+{"key": "JW??ww[O{w? 21/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "55", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000809"}}
+{"key": "JW??ww[O{w? 21/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "134830", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.246116"}}
+{"key": "JW??ww[O{w? 21/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "26496417", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "12.090099"}}
+{"key": "JW??ww[O{w? 22/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "329848", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.142994"}}
+{"key": "JW??ww[O{w? 22/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "74771841", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "21.411556"}}
+{"key": "JW??ww[O{w? 22/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "43336444", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "19.114689"}}
+{"key": "JW??ww[O{w? 22/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "20789449", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.865259"}}
+{"key": "JW??ww[O{w? 22/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "123475", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.015138"}}
+{"key": "JW??ww[O{w? 22/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "89", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000929"}}
+{"key": "JW??ww[O{w? 22/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "27461894", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "19.807773"}}
+{"key": "JW??ww[O{w? 21/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "144994739", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "67.817477"}}
+{"key": "JW??ww[O{w? 23/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "86141431", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "26.198234"}}
+{"key": "JW??ww[O{w? 23/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "58077", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.024693"}}
+{"key": "JW??ww[O{w? 23/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "75651437", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "35.982503"}}
+{"key": "JW??ww[O{w? 23/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16630241", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.262345"}}
+{"key": "JW??ww[O{w? 23/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "406622", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.039606"}}
+{"key": "JW??ww[O{w? 23/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "390", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001094"}}
+{"key": "JW??ww[O{w? 23/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "27461973", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "19.367885"}}
+{"key": "JW??ww[O{w? 23/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "85448625", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "33.433292"}}
+{"key": "JW??ww[O{w? 24/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "270", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001134"}}
+{"key": "JW??ww[O{w? 24/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "33299415", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "7.622719"}}
+{"key": "JW??ww[O{w? 24/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "77719952", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "35.994494"}}
+{"key": "JW??ww[O{w? 24/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "10253", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.006160"}}
+{"key": "JW??ww[O{w? 24/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "37057", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003690"}}
+{"key": "JW??ww[O{w? 24/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "55", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001097"}}
+{"key": "JW??ww[O{w? 24/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "166267", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.165344"}}
+{"key": "JW??ww[O{w? 22/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "253565466", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "101.646274"}}
+{"key": "JW??ww[O{w? 25/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "38113", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.011612"}}
+{"key": "JW??ww[O{w? 25/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16641783", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.112218"}}
+{"key": "JW??ww[O{w? 25/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "56985264", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "14.454569"}}
+{"key": "JW??ww[O{w? 25/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "16919893", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "4.208498"}}
+{"key": "JW??ww[O{w? 25/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "36965", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003642"}}
+{"key": "JW??ww[O{w? 25/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "55", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.000792"}}
+{"key": "JW??ww[O{w? 25/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "43083502", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "54.852715"}}
+{"key": "JW??ww[O{w? 27/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "1150", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.002779"}}
+{"key": "JW??ww[O{w? 27/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "37805", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.011552"}}
+{"key": "JW??ww[O{w? 27/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "936181", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.321472"}}
+{"key": "JW??ww[O{w? 25/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "222905404", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "220.438613"}}
+{"key": "JW??ww[O{w? 26/32 T4096 sub 1/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "36952", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.006118"}}
+{"key": "JW??ww[O{w? 26/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16587", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.004698"}}
+{"key": "JW??ww[O{w? 27/32 T4096 sub 2/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "16684723", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "2.094594"}}
+{"key": "JW??ww[O{w? 27/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "184", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001052"}}
+{"key": "JW??ww[O{w? 27/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "275", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001167"}}
+{"key": "JW??ww[O{w? 26/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "29687308", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.714120"}}
+{"key": "JW??ww[O{w? 27/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "51740937", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.468372"}}
+{"key": "JW??ww[O{w? 27/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "27461815", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "19.843179"}}
+{"key": "JW??ww[O{w? 26/32 T4096 sub 4/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "95393064", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "18.775827"}}
+{"key": "JW??ww[O{w? 26/32 T4096 sub 5/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "166", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001258"}}
+{"key": "JW??ww[O{w? 26/32 T4096 sub 6/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "72", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001052"}}
+{"key": "JW??ww[O{w? 26/32 T4096 sub 7/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "738434", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1.076547"}}
+{"key": "JW??ww[O{w? 18/32 T4096 sub 3/8", "result": {"requests": "2", "tails": "12804747411456000", "nodes": "492523202", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "375.712032"}}
+{"key": "JW??ww[O{w? 26/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "210020309", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "380.619073"}}
+{"key": "JW??ww[O{w? 24/32 T4096 sub 0/8", "result": {"requests": "3", "tails": "19207121117184000", "nodes": "692914651", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "976.517610"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19", "result": {"requests": "1", "tails": "6402373705728000", "nodes": "547897053", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1302.283967"}, "via": "50 prefix-mode lines (S7prefix.md): r=1 for e1 not in {4,7,16}, r=2 for e1 in {7,16}"}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 0", "result": {"requests": "1", "tails": "355687428096000", "nodes": "99", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001649"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 1", "result": {"requests": "1", "tails": "355687428096000", "nodes": "485", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003694"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 2", "result": {"requests": "1", "tails": "355687428096000", "nodes": "99", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001582"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 3", "result": {"requests": "1", "tails": "355687428096000", "nodes": "485", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.003751"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 5", "result": {"requests": "1", "tails": "355687428096000", "nodes": "34432409", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "105.173402"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 6", "result": {"requests": "1", "tails": "355687428096000", "nodes": "34432409", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "105.276151"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 8", "result": {"requests": "1", "tails": "355687428096000", "nodes": "34432409", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "105.092382"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 9", "result": {"requests": "1", "tails": "355687428096000", "nodes": "1935207", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.423948"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 10", "result": {"requests": "1", "tails": "355687428096000", "nodes": "1935207", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.445693"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 11", "result": {"requests": "1", "tails": "355687428096000", "nodes": "3261457", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.281508"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 12", "result": {"requests": "1", "tails": "355687428096000", "nodes": "34432409", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "105.245475"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 13", "result": {"requests": "1", "tails": "355687428096000", "nodes": "1935207", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.446645"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 14", "result": {"requests": "1", "tails": "355687428096000", "nodes": "1935207", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "6.433063"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 15", "result": {"requests": "1", "tails": "355687428096000", "nodes": "3261457", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.291020"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 17", "result": {"requests": "1", "tails": "355687428096000", "nodes": "3261457", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.256632"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 18", "result": {"requests": "1", "tails": "355687428096000", "nodes": "3261457", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.277656"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 0", "result": {"requests": "1", "tails": "20922789888000", "nodes": "92", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001610"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 1", "result": {"requests": "1", "tails": "20922789888000", "nodes": "15445899", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "31.364627"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 2", "result": {"requests": "1", "tails": "20922789888000", "nodes": "49", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001226"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 3", "result": {"requests": "1", "tails": "20922789888000", "nodes": "92", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001650"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 5", "result": {"requests": "1", "tails": "20922789888000", "nodes": "22567394", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "47.339379"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 6", "result": {"requests": "1", "tails": "20922789888000", "nodes": "22567394", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "47.231221"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 8", "result": {"requests": "1", "tails": "20922789888000", "nodes": "8879343", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "24.432817"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 9", "result": {"requests": "1", "tails": "20922789888000", "nodes": "1129", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.006898"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 10", "result": {"requests": "1", "tails": "20922789888000", "nodes": "1129", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.007414"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 11", "result": {"requests": "1", "tails": "20922789888000", "nodes": "3503327", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.739912"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 12", "result": {"requests": "1", "tails": "20922789888000", "nodes": "8879343", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "24.431189"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 13", "result": {"requests": "1", "tails": "20922789888000", "nodes": "1129", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.007242"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 14", "result": {"requests": "1", "tails": "20922789888000", "nodes": "1129", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.007084"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 15", "result": {"requests": "1", "tails": "20922789888000", "nodes": "3503327", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.893825"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 16", "result": {"requests": "1", "tails": "20922789888000", "nodes": "109337397", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "213.922092"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 17", "result": {"requests": "1", "tails": "20922789888000", "nodes": "832", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005216"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 7 18", "result": {"requests": "1", "tails": "20922789888000", "nodes": "832", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005034"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 0", "result": {"requests": "1", "tails": "20922789888000", "nodes": "49", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001246"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 1", "result": {"requests": "1", "tails": "20922789888000", "nodes": "92", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001511"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 2", "result": {"requests": "1", "tails": "20922789888000", "nodes": "92", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.001519"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 3", "result": {"requests": "1", "tails": "20922789888000", "nodes": "15445899", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "32.399455"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 5", "result": {"requests": "1", "tails": "20922789888000", "nodes": "8879343", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "24.749349"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 6", "result": {"requests": "1", "tails": "20922789888000", "nodes": "8879343", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "24.921269"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 7", "result": {"requests": "1", "tails": "20922789888000", "nodes": "109337397", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "213.344673"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 8", "result": {"requests": "1", "tails": "20922789888000", "nodes": "22567394", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "47.499741"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 9", "result": {"requests": "1", "tails": "20922789888000", "nodes": "1129", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.006560"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 10", "result": {"requests": "1", "tails": "20922789888000", "nodes": "1129", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.006479"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 11", "result": {"requests": "1", "tails": "20922789888000", "nodes": "832", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005111"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 12", "result": {"requests": "1", "tails": "20922789888000", "nodes": "22567394", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "47.572591"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 13", "result": {"requests": "1", "tails": "20922789888000", "nodes": "1129", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005981"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 14", "result": {"requests": "1", "tails": "20922789888000", "nodes": "1129", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.006638"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 15", "result": {"requests": "1", "tails": "20922789888000", "nodes": "832", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "0.005026"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 17", "result": {"requests": "1", "tails": "20922789888000", "nodes": "3503327", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.903644"}}
+{"key": "JW??ww[O{w? 2/32 T4096 sub 0/19 prefix 0 4 16 18", "result": {"requests": "1", "tails": "20922789888000", "nodes": "3503327", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.800487"}}
+{"key": "Jk???{]J`[? 0/32 T4096", "result": {"requests": "23", "tails": "147254595231744000", "nodes": "317374019", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "132.124708"}}
+{"key": "Jk???{]J`[? 1/32 T4096", "result": {"requests": "23", "tails": "147254595231744000", "nodes": "235313146", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "103.476369"}}
+{"key": "Jk???{]J`[? 2/32 T4096", "result": {"requests": "23", "tails": "147254595231744000", "nodes": "393805242", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "437.604178"}}
+{"key": "Jk???{]J`[? 3/32 T4096", "result": {"requests": "23", "tails": "147254595231744000", "nodes": "348230853", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "526.931336"}}
+{"key": "Jk???{]J`[? 4/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "179320960", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "88.705574"}}
+{"key": "Jk???{]J`[? 5/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "360813040", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "230.916397"}}
+{"key": "Jk???{]J`[? 6/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "118116825", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "46.349713"}}
+{"key": "Jk???{]J`[? 7/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "232983604", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "90.088445"}}
+{"key": "Jk???{]J`[? 8/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "191336024", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "76.784312"}}
+{"key": "Jk???{]J`[? 9/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "102511176", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "36.604835"}}
+{"key": "Jk???{]J`[? 10/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "62681702", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "17.773851"}}
+{"key": "Jk???{]J`[? 11/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "82605707", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "30.764691"}}
+{"key": "Jk???{]J`[? 12/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "235279469", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "105.254454"}}
+{"key": "Jk???{]J`[? 13/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "283098473", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "213.893560"}}
+{"key": "Jk???{]J`[? 14/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "223067634", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "144.605222"}}
+{"key": "Jk???{]J`[? 15/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "279624888", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "180.862720"}}
+{"key": "Jk???{]J`[? 16/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "106808047", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "49.281803"}}
+{"key": "Jk???{]J`[? 17/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "413928786", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "694.682202"}}
+{"key": "Jk???{]J`[? 18/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "337181147", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "395.523561"}}
+{"key": "Jk???{]J`[? 19/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "395466695", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "248.679534"}}
+{"key": "Jk???{]J`[? 20/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "114818995", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "47.384842"}}
+{"key": "Jk???{]J`[? 21/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "32526117", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "7.635281"}}
+{"key": "Jk???{]J`[? 22/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "109297400", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "83.708521"}}
+{"key": "Jk???{]J`[? 23/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "410548216", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "219.710664"}}
+{"key": "Jk???{]J`[? 24/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "149493125", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "60.589040"}}
+{"key": "Jk???{]J`[? 25/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "47172191", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.613821"}}
+{"key": "Jk???{]J`[? 26/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "149820467", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "60.902979"}}
+{"key": "Jk???{]J`[? 27/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "265688201", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "215.227572"}}
+{"key": "Jk???{]J`[? 28/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "234222162", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "126.083425"}}
+{"key": "Jk???{]J`[? 29/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "165650236", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "57.784408"}}
+{"key": "Jk???{]J`[? 30/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "79353084", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "20.359106"}}
+{"key": "Jk???{]J`[? 31/32 T4096", "result": {"requests": "22", "tails": "140852221526016000", "nodes": "73728878", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "27.177742"}}
+{"key": "JW??ww[O{w? 0/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "236549733", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "86.451758"}}
+{"key": "JW??ww[O{w? 1/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "237566933", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "86.051814"}}
+{"key": "JW??ww[O{w? 2/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "753473153", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1416.932844"}}
+{"key": "JW??ww[O{w? 3/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "211751879", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "425.967133"}}
+{"key": "JW??ww[O{w? 4/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "447079946", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "293.464156"}}
+{"key": "JW??ww[O{w? 5/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "104512574", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "44.758774"}}
+{"key": "JW??ww[O{w? 6/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "115066633", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "45.999823"}}
+{"key": "JW??ww[O{w? 7/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "242681348", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "172.839470"}}
+{"key": "JW??ww[O{w? 8/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "154033673", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "52.400061"}}
+{"key": "JW??ww[O{w? 9/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "208581086", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "90.100159"}}
+{"key": "JW??ww[O{w? 10/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "149915445", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "148.689416"}}
+{"key": "JW??ww[O{w? 11/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "107331216", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "39.082054"}}
+{"key": "JW??ww[O{w? 12/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "149393246", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "109.541921"}}
+{"key": "JW??ww[O{w? 13/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "175484312", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "167.121887"}}
+{"key": "JW??ww[O{w? 14/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "201863387", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "64.922723"}}
+{"key": "JW??ww[O{w? 15/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "29775121", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "9.630767"}}
+{"key": "JW??ww[O{w? 16/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "169210801", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "98.091403"}}
+{"key": "JW??ww[O{w? 17/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "142032960", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "79.200041"}}
+{"key": "JW??ww[O{w? 18/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "542403834", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "399.045266"}}
+{"key": "JW??ww[O{w? 19/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "370349495", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "275.461067"}}
+{"key": "JW??ww[O{w? 20/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "175369182", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "85.792492"}}
+{"key": "JW??ww[O{w? 21/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "213903382", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "90.922798"}}
+{"key": "JW??ww[O{w? 22/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "420378506", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "165.004612"}}
+{"key": "JW??ww[O{w? 23/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "291798796", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "117.309652"}}
+{"key": "JW??ww[O{w? 24/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "804147920", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "1020.312248"}}
+{"key": "JW??ww[O{w? 25/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "356610979", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "298.082659"}}
+{"key": "JW??ww[O{w? 26/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "335892892", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "407.198693"}}
+{"key": "JW??ww[O{w? 27/32 T4096", "result": {"requests": "19", "tails": "121645100408832000", "nodes": "96863070", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "31.744167"}}
+{"key": "JW??ww[O{w? 28/32 T4096", "result": {"requests": "18", "tails": "115242726703104000", "nodes": "364856045", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "157.171482"}}
+{"key": "JW??ww[O{w? 29/32 T4096", "result": {"requests": "18", "tails": "115242726703104000", "nodes": "460899517", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "356.512898"}}
+{"key": "JW??ww[O{w? 30/32 T4096", "result": {"requests": "18", "tails": "115242726703104000", "nodes": "172057757", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "47.033352"}}
+{"key": "JW??ww[O{w? 31/32 T4096", "result": {"requests": "18", "tails": "115242726703104000", "nodes": "246016090", "threshold": "4096", "above": "0", "denom": "2048", "cpu": "102.259173"}}
