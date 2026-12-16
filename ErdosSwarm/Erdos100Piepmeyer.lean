@@ -155,6 +155,18 @@ theorem piepmeyer : type_of% @_root_.Erdos100.erdos_100_piepmeyer := by
       rcases dist_mem j i with h | h | h | h | h <;> rw [h] <;> linarith
     linarith
 
+/-- A necessary condition on any cutoff for the strong form of #100. Suppose every separated set
+of `n ≥ N` points has diameter at least `n − 1`. Then `10 ≤ N`: for `N ≤ 9`, the nine points of
+`piepmeyer` would need diameter at least `8`, but their diameter is below `5`. -/
+theorem ten_le_strong_cutoff {N : ℕ}
+    (h : ∀ n ≥ N, ∀ A : Finset ℝ², A.card = n → _root_.Erdos100.DistancesSeparated A →
+      (n : ℝ) - 1 ≤ Metric.diam (A : Set ℝ²)) : 10 ≤ N := by
+  by_contra hN
+  obtain ⟨A, hcard, hsep, hdiam⟩ := piepmeyer
+  have h9 := h 9 (by omega) A hcard hsep
+  norm_num at h9
+  linarith
+
 end
 
 end ErdosSwarm.Erdos100Piepmeyer
