@@ -2,7 +2,7 @@
 
 **[Proved on paper]** If a finite graph has exactly one odd cycle and its length is at least seven, S7 holds for every edge-first priority rule, on every support. The graph can have arbitrarily many vertices and even cycles. Consequently the rank facet $x(V)\le2$ holds on its complement for every randomized maximum-cardinality rule at arbitrary independent retentions.
 
-**[Proved from exact computation]** Fix a support and its edge order in a graph of odd girth at least seven. Read edges until the **induced graph on their endpoints** first becomes non-bipartite. If this induced graph has at most nine vertices, S7 holds on the support for every choice of the remaining priorities. Sections 3 and 3b cover the cases containing a seven-cycle, including all 18 nine-vertex stopping graphs. The result applies inside graphs of unbounded order. [Odd-girth-nine case](S7girth11.md)
+**[Proved from exact computation]** Fix a support and its edge order in a graph of odd girth at least seven. Read edges until the **induced graph on their endpoints** first becomes non-bipartite. If this induced graph has at most ten vertices, S7 holds on the support for every choice of the remaining priorities. Sections 3–3c cover the cases containing a seven-cycle, including all 18 nine-vertex and all 112 ten-vertex stopping types. The result applies inside graphs of unbounded order. [Odd-girth-nine case](S7girth11.md)
 
 ## 1. A paper criterion using the first completed odd cycle
 
@@ -143,9 +143,166 @@ python3 -IB s7_prefix9.py check
 /usr/bin/time -f 'exit_code=%x' python3 -IB s7_girth7.py
 ~~~
 
+## 3c. Ten-vertex stopping graphs containing a seven-cycle
+
+**[Exact computation]** All **112** stopping types pass. The test covers **26,420,311,140** prefix orbits and **54,228,121,140** prefix/intersection pairs. The coarse table in §3 proves the bound for all but **49,319,556** pairs. For each of these the exact projected-tail recurrence gives a numerator at most $2\cdot 2^{10-|i|}$. [Exhaustive results](logs/s7_prefix10_all.log)
+
+**[Proved from exact computation]** Fix the exterior assignments and any continuation of the edge and vertex priorities. If the first non-bipartite induced endpoint graph $J$ has ten vertices and contains a seven-cycle in a graph of odd girth at least seven, the conditional split average of $|K|$ is at most two. Section 3 handles intersections meeting the preceding endpoint set $W_0$. For every other intersection the computation tests its restriction $i\subseteq V(J)\setminus W_0$. This proves S7 for these patterns inside graphs of arbitrary order.
+
+**[Exact computation]** Of the 136 ten-vertex non-bipartite graphs in the odd-girth-at-least-seven census, 133 have a seven-cycle. Counting the earlier edge sets and stopping edges by the formula in §3b gives a positive number of prefixes for 112 graphs. A second enumeration fixes a labelled chordless $C_7$. Each of the three outside vertices may have any cycle neighbourhood whose members avoid distances one and three. There are 15 choices per vertex and eight choices for the edges among them. The checker covers all $15^3\cdot8=27{,}000$ labelled attachments, discards shorter odd cycles and applies the bipartite, isolate-free endpoint criterion of §3b. Both enumerations give the same 112 type keys and the same automorphism order for each. [Census and graph6 identifiers](logs/s7_prefix10_census.log) · [Two enumerations](s7_prefix10.py)
+
+**[Proved]** The type key $(a,b,c,t)$ is minimized over every seven-cycle, its 14 rooted orientations and the six orders of the other vertices. The first three entries are the cycle-neighbourhood bitmasks of the ordered outside vertices $A,B,C$. Bits 0, 1 and 2 of $t$ record the edges $AB,AC,BC$ in that order. If $J$ has $c_7$ seven-cycles and gives $d$ distinct labelled attachments to the fixed cycle, then $|\mathrm{Aut}(J)|=84c_7/d$. Indeed, the $84c_7$ labellings giving a marked cycle fall into equal fibres of size $|\mathrm{Aut}(J)|$ over these attachments.
+
+**[Computation]** The packed checker of §3b sampled 500 uniform prefix orbits with replacement per type, using seed $5{,}301{,}000+j$ for type $j$. All 116,522 intersection numerators in the pilot passed after 98 refinements. Scaling each type's process time by its orbit count projected **282.495 CPU-hours** for the direct enumeration. The type-by-type projections determined the order of the exhaustive search. [Packed pilot](logs/s7_prefix10_pilot.log)
+
+**[Proved]** Let $F$ be a proper prefix, $U$ its endpoints and $T_F(i)$ the sum of the three-row table of §3 on all ten vertices. Every $i\subseteq V(J)\setminus W_0$ at a descendant stop is disjoint from $U$. Every active winner and all of its pivots lie in $U$, so each table entry depends only on the complementary assignments on $U$. Each such assignment occurs $2^{10-|U|-|i|}$ times. Hence $T_F(i)=T_F(\varnothing)/2^{|i|}$.
+
+**[Proved]** A table entry can only decrease when an edge is appended. The winner and pivots of an active copy are fixed. If neither copy was active, its old allowance of four bounds every new row. In particular, a common pivot of two active copies belongs to at least one of their winning edges because the copies cover the vertex set. If only $x$ was active and $y$ becomes active, common pivots outside $y$ belong to $w(x)\setminus y$. Those in $Q=P_0(x)\cap y$ belong to the new winner of $y$, which meets $Q$ twice only if $J[Q]$ contains an edge. This is precisely the old mixed-row bound. Thus $T_F(\varnothing)\le 2\cdot2^{10}$ certifies every continuation under that node by the coarse table alone.
+
+**[Exact computation]** The incremental checker visits canonical next edges under the automorphisms fixing each earlier edge. At a node passing the preceding test it adds the counts of all its completions. These counts depend only on the used edge set, which determines the endpoint set and the stabilizer. At a stopping edge it counts one prefix, $2^{|V(J)\setminus W_0|}$ intersections and the orbit size times the factorial of the number of unlisted edges in labelled full orders. The resulting three totals agree with the independent §3b formula on each of the 112 graphs. The complete search visited 686,784,266 tree branches in 855.242 CPU-seconds.
+
+For a copy $x$ newly activated by edge $e$, its pivots are the endpoints of $e$ together with each vertex outside $x$ joined to $x$ by an earlier edge. The checker updates only the splits with a newly active copy, counting both orientations once each. For every terminal numerator over the threshold it also recomputes the full coarse sum from the winner tables, then solves the minimum-loss recurrence of §3b. The **refined** column thus counts exactly the terminal pairs whose own coarse numerator exceeds the threshold. The CPU column measures the incremental enumeration for each graph, including construction of its tree of edge sets. [Incremental checker](s7_prefix10.cpp) · [All 112 results](logs/s7_prefix10_all.log)
+
+<details>
+<summary>Counts and CPU time for each ten-vertex stopping type</summary>
+
+| Type | $(a,b,c,t)$ | Automorphisms | Labelled orders | Prefix orbits | Pairs | Refined | CPU s |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | (0, 0, 0, 3) | 28 | 161,280 | 3,900 | 8,280 | 0 | 0.001 |
+| 2 | (0, 0, 1, 1) | 4 | 157,104 | 49,188 | 104,592 | 0 | 0.008 |
+| 3 | (1, 1, 1, 0) | 12 | 1,101,600 | 61,410 | 128,520 | 744 | 0.025 |
+| 4 | (0, 0, 5, 1) | 8 | 1,579,680 | 170,148 | 357,192 | 0 | 0.014 |
+| 5 | (0, 0, 1, 6) | 4 | 1,560,960 | 213,360 | 447,180 | 0 | 0.015 |
+| 6 | (1, 2, 4, 0) | 2 | 1,003,680 | 268,080 | 584,160 | 1,126 | 0.044 |
+| 7 | (1, 2, 16, 0) | 2 | 1,008,000 | 274,560 | 590,400 | 30 | 0.025 |
+| 8 | (1, 4, 16, 0) | 2 | 1,020,960 | 283,620 | 597,840 | 0 | 0.025 |
+| 9 | (1, 1, 2, 0) | 2 | 1,029,600 | 316,620 | 669,600 | 1,677 | 0.060 |
+| 10 | (1, 1, 8, 0) | 2 | 1,044,000 | 323,580 | 677,520 | 38 | 0.032 |
+| 11 | (1, 1, 4, 0) | 2 | 1,049,760 | 324,780 | 678,240 | 1,896 | 0.066 |
+| 12 | (0, 1, 1, 1) | 2 | 1,545,120 | 417,648 | 875,712 | 64 | 0.033 |
+| 13 | (0, 0, 1, 3) | 2 | 2,004,480 | 475,908 | 998,952 | 0 | 0.019 |
+| 14 | (1, 2, 8, 0) | 1 | 1,010,880 | 551,880 | 1,181,760 | 36 | 0.048 |
+| 15 | (0, 1, 2, 1) | 1 | 1,509,120 | 739,896 | 1,564,944 | 60 | 0.048 |
+| 16 | (0, 1, 8, 1) | 1 | 1,516,320 | 752,976 | 1,579,104 | 0 | 0.036 |
+| 17 | (0, 1, 4, 1) | 1 | 1,519,200 | 755,256 | 1,580,304 | 0 | 0.041 |
+| 18 | (1, 8, 80, 0) | 4 | 10,105,920 | 841,860 | 1,821,480 | 60 | 0.040 |
+| 19 | (1, 2, 40, 0) | 4 | 10,200,960 | 879,420 | 1,861,200 | 12 | 0.035 |
+| 20 | (1, 4, 16, 2) | 4 | 11,819,520 | 941,418 | 1,945,872 | 0 | 0.023 |
+| 21 | (0, 1, 8, 3) | 4 | 12,723,840 | 950,736 | 1,975,464 | 0 | 0.016 |
+| 22 | (1, 1, 10, 0) | 4 | 10,549,440 | 1,113,120 | 2,316,480 | 2,749 | 0.095 |
+| 23 | (1, 1, 20, 0) | 4 | 10,771,200 | 1,149,780 | 2,360,760 | 1,538 | 0.066 |
+| 24 | (1, 8, 80, 1) | 8 | 104,198,400 | 1,201,248 | 2,575,332 | 60 | 0.031 |
+| 25 | (1, 10, 80, 0) | 8 | 94,435,200 | 1,207,860 | 2,806,800 | 966 | 0.058 |
+| 26 | (1, 4, 5, 0) | 4 | 11,018,880 | 1,334,100 | 2,778,960 | 18,201 | 0.379 |
+| 27 | (1, 1, 5, 0) | 4 | 11,404,800 | 1,373,640 | 2,860,800 | 20,448 | 0.434 |
+| 28 | (0, 0, 5, 6) | 4 | 13,464,000 | 1,440,480 | 3,000,600 | 9,242 | 0.199 |
+| 29 | (0, 1, 66, 2) | 4 | 15,174,720 | 1,464,798 | 3,043,512 | 572 | 0.090 |
+| 30 | (1, 2, 20, 0) | 2 | 10,090,080 | 1,676,760 | 3,642,240 | 2,341 | 0.103 |
+| 31 | (1, 4, 40, 0) | 2 | 10,274,400 | 1,767,480 | 3,724,800 | 36 | 0.066 |
+| 32 | (1, 2, 16, 2) | 2 | 11,577,600 | 1,792,176 | 3,801,384 | 60 | 0.046 |
+| 33 | (1, 2, 10, 0) | 2 | 10,406,880 | 2,170,680 | 4,593,840 | 7,208 | 0.232 |
+| 34 | (1, 5, 8, 0) | 2 | 10,533,600 | 2,181,360 | 4,609,200 | 106 | 0.126 |
+| 35 | (1, 5, 16, 0) | 2 | 10,644,480 | 2,250,960 | 4,683,120 | 448 | 0.116 |
+| 36 | (1, 4, 20, 0) | 2 | 10,702,080 | 2,252,640 | 4,684,800 | 6,220 | 0.195 |
+| 37 | (1, 1, 8, 2) | 2 | 12,147,840 | 2,334,636 | 4,857,744 | 128 | 0.068 |
+| 38 | (0, 1, 1, 3) | 4 | 26,542,080 | 2,405,208 | 5,020,512 | 64 | 0.052 |
+| 39 | (0, 1, 10, 1) | 2 | 16,466,400 | 2,606,076 | 5,426,424 | 60 | 0.071 |
+| 40 | (0, 1, 20, 1) | 2 | 16,577,280 | 2,675,676 | 5,507,544 | 0 | 0.053 |
+| 41 | (0, 1, 5, 1) | 2 | 16,894,080 | 3,091,236 | 6,443,304 | 396 | 0.127 |
+| 42 | (0, 0, 5, 3) | 2 | 18,856,800 | 3,221,256 | 6,715,584 | 164 | 0.106 |
+| 43 | (1, 2, 16, 1) | 2 | 19,054,080 | 3,314,328 | 6,921,552 | 82 | 0.064 |
+| 44 | (5, 20, 33, 0) | 16 | 789,765,120 | 3,402,060 | 7,295,100 | 11,443 | 0.323 |
+| 45 | (0, 1, 4, 3) | 2 | 21,242,880 | 3,479,736 | 7,268,544 | 0 | 0.052 |
+| 46 | (1, 5, 33, 0) | 8 | 114,635,520 | 4,414,110 | 9,137,040 | 49,410 | 0.908 |
+| 47 | (0, 1, 10, 2) | 1 | 12,669,120 | 4,615,296 | 9,730,704 | 7,899 | 0.321 |
+| 48 | (0, 1, 20, 2) | 1 | 12,751,200 | 4,754,256 | 9,879,504 | 494 | 0.167 |
+| 49 | (0, 1, 8, 5) | 1 | 13,979,520 | 4,923,432 | 10,244,928 | 96 | 0.115 |
+| 50 | (1, 10, 40, 0) | 4 | 101,779,200 | 5,533,140 | 11,680,080 | 430 | 0.169 |
+| 51 | (0, 1, 5, 2) | 1 | 13,004,640 | 5,583,696 | 11,633,904 | 26,215 | 0.664 |
+| 52 | (1, 5, 16, 2) | 4 | 113,944,320 | 5,743,116 | 11,732,544 | 396 | 0.092 |
+| 53 | (1, 5, 80, 0) | 4 | 101,969,280 | 5,757,000 | 11,847,840 | 10,507 | 0.283 |
+| 54 | (1, 5, 40, 0) | 4 | 104,181,120 | 5,811,600 | 11,928,000 | 2,473 | 0.162 |
+| 55 | (1, 2, 4, 1) | 1 | 19,019,520 | 6,498,336 | 13,695,264 | 4,955 | 0.254 |
+| 56 | (1, 2, 8, 1) | 1 | 19,082,880 | 6,653,256 | 13,856,304 | 134 | 0.137 |
+| 57 | (1, 1, 2, 2) | 1 | 19,212,480 | 7,543,896 | 15,746,064 | 12,419 | 0.428 |
+| 58 | (0, 1, 2, 5) | 1 | 21,363,840 | 7,834,056 | 16,335,504 | 348 | 0.227 |
+| 59 | (1, 10, 10, 0) | 6 | 157,455,360 | 7,976,040 | 16,747,200 | 15,476 | 0.561 |
+| 60 | (1, 20, 20, 0) | 6 | 160,773,120 | 8,265,960 | 17,078,400 | 13,674 | 0.451 |
+| 61 | (1, 5, 20, 0) | 4 | 109,313,280 | 8,434,500 | 17,434,320 | 42,911 | 0.911 |
+| 62 | (1, 5, 5, 0) | 6 | 168,756,480 | 10,185,240 | 21,106,560 | 182,782 | 3.434 |
+| 63 | (1, 2, 40, 1) | 4 | 225,452,160 | 11,484,948 | 23,382,192 | 45 | 0.083 |
+| 64 | (0, 5, 40, 1) | 2 | 135,025,920 | 12,801,096 | 26,236,224 | 6,045 | 0.296 |
+| 65 | (0, 5, 5, 1) | 4 | 196,940,160 | 15,505,248 | 32,134,272 | 67,969 | 1.468 |
+| 66 | (5, 5, 5, 0) | 48 | 2,805,857,280 | 15,615,930 | 32,263,080 | 307,780 | 5.496 |
+| 67 | (0, 1, 66, 5) | 4 | 245,410,560 | 16,722,198 | 34,657,632 | 1,052 | 0.477 |
+| 68 | (0, 5, 20, 1) | 2 | 139,052,160 | 18,039,456 | 37,290,864 | 33,605 | 0.918 |
+| 69 | (1, 4, 40, 4) | 2 | 161,049,600 | 19,537,716 | 40,175,904 | 1,438 | 0.307 |
+| 70 | (5, 5, 40, 0) | 12 | 1,699,868,160 | 21,592,980 | 43,926,360 | 21,156 | 0.568 |
+| 71 | (1, 2, 20, 1) | 2 | 224,346,240 | 22,098,816 | 45,788,544 | 4,029 | 0.274 |
+| 72 | (1, 10, 80, 1) | 4 | 1,622,937,600 | 25,632,756 | 54,049,824 | 11,762 | 0.478 |
+| 73 | (1, 4, 10, 4) | 2 | 211,593,600 | 26,386,596 | 55,252,824 | 25,720 | 0.944 |
+| 74 | (1, 1, 8, 6) | 2 | 206,236,800 | 26,754,492 | 55,360,728 | 620 | 0.346 |
+| 75 | (1, 8, 20, 4) | 2 | 212,181,120 | 27,144,996 | 56,097,144 | 1,706 | 0.414 |
+| 76 | (1, 2, 10, 1) | 2 | 227,007,360 | 27,838,536 | 57,745,344 | 21,287 | 0.767 |
+| 77 | (1, 2, 8, 3) | 2 | 229,582,080 | 27,950,232 | 57,900,048 | 482 | 0.279 |
+| 78 | (1, 2, 5, 4) | 2 | 213,805,440 | 32,100,996 | 66,598,824 | 105,518 | 2.346 |
+| 79 | (0, 1, 66, 6) | 2 | 228,839,040 | 33,152,736 | 68,686,704 | 90,594 | 2.289 |
+| 80 | (5, 5, 20, 0) | 12 | 1,846,782,720 | 34,288,380 | 70,532,520 | 304,773 | 5.048 |
+| 81 | (1, 2, 4, 5) | 2 | 291,496,320 | 36,218,676 | 75,241,344 | 4,117 | 0.559 |
+| 82 | (1, 2, 20, 4) | 1 | 158,906,880 | 37,302,672 | 78,495,408 | 19,840 | 0.947 |
+| 83 | (0, 1, 20, 3) | 1 | 172,419,840 | 39,287,280 | 81,221,280 | 822 | 0.384 |
+| 84 | (1, 1, 2, 6) | 2 | 321,511,680 | 43,215,996 | 89,744,424 | 30,995 | 1.258 |
+| 85 | (1, 1, 10, 2) | 1 | 163,745,280 | 48,995,592 | 101,503,008 | 106,617 | 2.718 |
+| 86 | (0, 1, 10, 6) | 1 | 177,672,960 | 50,973,672 | 105,576,768 | 178,194 | 3.762 |
+| 87 | (0, 1, 10, 5) | 1 | 195,488,640 | 51,573,408 | 106,704,672 | 14,314 | 1.436 |
+| 88 | (1, 20, 40, 4) | 8 | 2,460,326,400 | 55,278,378 | 113,045,592 | 4,504 | 0.651 |
+| 89 | (0, 1, 5, 3) | 1 | 265,870,080 | 69,929,448 | 145,113,552 | 84,349 | 2.332 |
+| 90 | (5, 10, 80, 1) | 16 | 28,102,394,880 | 74,554,998 | 154,119,552 | 27,219 | 0.980 |
+| 91 | (1, 20, 66, 2) | 4 | 2,553,258,240 | 77,414,436 | 157,477,824 | 17,185 | 0.753 |
+| 92 | (1, 1, 66, 6) | 8 | 3,981,519,360 | 101,315,508 | 209,307,672 | 266,631 | 5.596 |
+| 93 | (1, 10, 20, 4) | 4 | 2,440,108,800 | 105,832,956 | 220,942,224 | 52,065 | 2.092 |
+| 94 | (1, 10, 66, 2) | 4 | 2,582,012,160 | 110,697,216 | 227,761,824 | 134,561 | 3.015 |
+| 95 | (1, 8, 20, 5) | 4 | 2,578,763,520 | 110,710,332 | 227,745,828 | 2,758 | 0.930 |
+| 96 | (1, 5, 80, 2) | 2 | 1,713,692,160 | 128,474,352 | 261,261,888 | 124,292 | 2.930 |
+| 97 | (1, 5, 10, 4) | 4 | 2,483,239,680 | 139,950,576 | 288,699,984 | 355,174 | 7.945 |
+| 98 | (0, 5, 5, 3) | 4 | 3,583,906,560 | 191,698,656 | 396,147,264 | 580,635 | 11.018 |
+| 99 | (0, 5, 20, 3) | 2 | 2,441,836,800 | 219,819,408 | 452,319,792 | 336,540 | 6.550 |
+| 100 | (1, 2, 20, 5) | 2 | 2,634,024,960 | 221,491,788 | 455,936,112 | 25,500 | 2.163 |
+| 101 | (0, 5, 10, 5) | 2 | 2,728,252,800 | 290,970,852 | 599,486,208 | 765,948 | 16.905 |
+| 102 | (1, 1, 10, 6) | 2 | 2,900,171,520 | 300,782,172 | 620,488,008 | 750,754 | 14.793 |
+| 103 | (1, 5, 8, 6) | 2 | 3,107,324,160 | 303,486,588 | 625,421,232 | 207,856 | 6.308 |
+| 104 | (5, 10, 33, 1) | 8 | 28,989,273,600 | 389,958,756 | 789,072,444 | 377,780 | 7.724 |
+| 105 | (1, 2, 5, 5) | 2 | 3,994,289,280 | 397,012,452 | 820,493,808 | 428,499 | 11.585 |
+| 106 | (1, 2, 10, 3) | 1 | 3,318,278,400 | 627,871,200 | 1,295,290,560 | 865,400 | 19.740 |
+| 107 | (1, 66, 66, 3) | 12 | 59,475,306,240 | 786,969,618 | 1,621,930,152 | 1,551,039 | 32.397 |
+| 108 | (1, 5, 66, 6) | 4 | 52,026,347,520 | 1,912,723,032 | 3,931,726,008 | 4,523,634 | 85.982 |
+| 109 | (1, 10, 20, 5) | 2 | 40,685,137,920 | 2,689,090,020 | 5,511,198,240 | 2,922,118 | 57.733 |
+| 110 | (1, 5, 10, 6) | 2 | 48,518,749,440 | 3,700,095,384 | 7,605,534,216 | 7,301,098 | 141.034 |
+| 111 | (5, 10, 20, 5) | 16 | 692,868,556,800 | 4,406,883,726 | 9,002,154,624 | 7,164,145 | 120.071 |
+| 112 | (5, 5, 10, 6) | 12 | 828,592,934,400 | 8,114,053,416 | 16,641,899,184 | 18,630,498 | 247.063 |
+| **Total** | | | **1,839,950,140,464** | **26,420,311,140** | **54,228,121,140** | **49,319,556** | **855.242** |
+
+</details>
+
+**[Computation]** Direct enumeration with the original packed checker exhausted the 30 cheapest pilot types and reproduced every integer count, including 34,513 pairs requiring the recurrence. The packed and scalar implementations also agreed on 3,726 numerators from 1,792 sampled ten-vertex prefixes. The incremental and packed implementations agreed on 116,522 terminal numerators, all 98 corresponding exact refinements and 116,522 proper-prefix numerators. The incremental search reproduced all 18 accepted nine-vertex rows. Running the original nine-vertex checker on types 1–3 again reproduced 0, 387 and 463 refinements. On the five-cycle control the refined upper bound is $70/32$ and a direct split sum gives $68/32$. [Thirty direct enumerations](logs/s7_prefix10_unpruned.log) · [Scalar controls](logs/s7_prefix10_controls.log) · [Incremental comparisons and five-cycle control](logs/s7_prefix10_compare.log) · [Nine-vertex regression](logs/s7_prefix10_regression9.log)
+
+Run these commands in this directory. The two workers process independent graphs in increasing order of their pilot projections.
+
+~~~sh
+work=$(mktemp -d)
+c++ -std=c++17 -O3 -Wall -Wextra -Werror s7_prefix10.cpp -o "$work/s7-prefix10"
+python3 -IB s7_prefix10.py census
+python3 -IB s7_prefix10.py pilot --samples 500
+python3 -IB s7_prefix10.py controls --samples 16
+python3 -IB s7_prefix10.py compare --samples 500 --binary "$work/s7-prefix10"
+python3 -IB s7_prefix10.py check --jobs 2 --binary "$work/s7-prefix10" --pilot-order logs/s7_prefix10_pilot.log
+python3 -IB s7_prefix10.py check --types 1 2 3 4 10 5 8 12 7 11 13 14 9 6 17 16 15 18 19 20 21 23 24 22 25 29 27 30 31 32
+python3 -IB s7_prefix9.py check --types 1 2 3
+~~~
+
 ## 4. Scope and checks
 
-**[Cited: S7girth11.md §4]** For a given pattern, the odd-girth-nine proof applies whenever the first non-bipartite induced endpoint graph $J$ has odd girth at least nine, even if the full graph has a seven-cycle. Together with §§3–3b, this leaves only patterns in which $J$ contains a seven-cycle and has at least ten vertices. The paper criterion (1) covers some of these as well. [Odd-girth-nine proof](S7girth11.md)
+**[Cited: S7girth11.md §4]** For a given pattern, the odd-girth-nine proof applies whenever the first non-bipartite induced endpoint graph $J$ has odd girth at least nine, even if the full graph has a seven-cycle. Together with §§3–3c, this leaves only patterns in which $J$ contains a seven-cycle and has at least eleven vertices. The paper criterion (1) covers some of these as well. [Odd-girth-nine proof](S7girth11.md)
 
 **[Proved]** The two stopping rules can both leave a case open. Join two vertex-disjoint seven-cycles $0,\ldots,6$ and $7,\ldots,13$ by the edge $\{0,7\}$. Begin the priority list with
 

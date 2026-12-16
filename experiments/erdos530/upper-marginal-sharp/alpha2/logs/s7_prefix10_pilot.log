@@ -1,0 +1,226 @@
+  1 I??GhOoo? attachments=(0, 0, 0, 3) edges=9 aut=28 labelled=161280 orbits=3900 pairs=8280
+   sampled=500 refined=0 failed=0 CPU_s=0.0247 projected_s=0.193
+  2 IG??GSSe? attachments=(0, 0, 1, 1) edges=9 aut=4 labelled=157104 orbits=49188 pairs=104592
+   sampled=500 refined=0 failed=0 CPU_s=0.0247 projected_s=2.431
+  3 I???GSS}? attachments=(1, 1, 1, 0) edges=10 aut=12 labelled=1101600 orbits=61410 pairs=128520
+   sampled=500 refined=5 failed=0 CPU_s=0.0459 projected_s=5.642
+  4 I_??GSsM? attachments=(0, 0, 5, 1) edges=10 aut=8 labelled=1579680 orbits=170148 pairs=357192
+   sampled=500 refined=0 failed=0 CPU_s=0.0256 projected_s=8.728
+  5 I??GhOooG attachments=(0, 0, 1, 6) edges=10 aut=4 labelled=1560960 orbits=213360 pairs=447180
+   sampled=500 refined=0 failed=0 CPU_s=0.0249 projected_s=10.607
+  6 I??Gh@HcO attachments=(1, 2, 4, 0) edges=10 aut=2 labelled=1003680 orbits=268080 pairs=584160
+   sampled=500 refined=3 failed=0 CPU_s=0.0361 projected_s=19.380
+  7 I??G`DDe? attachments=(1, 2, 16, 0) edges=10 aut=2 labelled=1008000 orbits=274560 pairs=590400
+   sampled=500 refined=0 failed=0 CPU_s=0.0261 projected_s=14.312
+  8 I???HTSe? attachments=(1, 4, 16, 0) edges=10 aut=2 labelled=1020960 orbits=283620 pairs=597840
+   sampled=500 refined=0 failed=0 CPU_s=0.0236 projected_s=13.367
+  9 I???WggsG attachments=(1, 1, 2, 0) edges=10 aut=2 labelled=1029600 orbits=316620 pairs=669600
+   sampled=500 refined=3 failed=0 CPU_s=0.0291 projected_s=18.406
+ 10 I???Ogeu? attachments=(1, 1, 8, 0) edges=10 aut=2 labelled=1044000 orbits=323580 pairs=677520
+   sampled=500 refined=0 failed=0 CPU_s=0.0153 projected_s=9.909
+ 11 I???GSsu? attachments=(1, 1, 4, 0) edges=10 aut=2 labelled=1049760 orbits=324780 pairs=678240
+   sampled=500 refined=3 failed=0 CPU_s=0.0224 projected_s=14.521
+ 12 I??GhP?kG attachments=(0, 1, 1, 1) edges=10 aut=2 labelled=1545120 orbits=417648 pairs=875712
+   sampled=500 refined=0 failed=0 CPU_s=0.0161 projected_s=13.441
+ 13 I??GhR?[? attachments=(0, 0, 1, 3) edges=10 aut=2 labelled=2004480 orbits=475908 pairs=998952
+   sampled=500 refined=0 failed=0 CPU_s=0.0156 projected_s=14.867
+ 14 I???XHPe? attachments=(1, 2, 8, 0) edges=10 aut=1 labelled=1010880 orbits=551880 pairs=1181760
+   sampled=500 refined=0 failed=0 CPU_s=0.0160 projected_s=17.606
+ 15 I??XQ?PgG attachments=(0, 1, 2, 1) edges=10 aut=1 labelled=1509120 orbits=739896 pairs=1564944
+   sampled=500 refined=0 failed=0 CPU_s=0.0158 projected_s=23.367
+ 16 I??Ha?Ti? attachments=(0, 1, 8, 1) edges=10 aut=1 labelled=1516320 orbits=752976 pairs=1579104
+   sampled=500 refined=0 failed=0 CPU_s=0.0155 projected_s=23.275
+ 17 I??Gi?hk? attachments=(0, 1, 4, 1) edges=10 aut=1 labelled=1519200 orbits=755256 pairs=1580304
+   sampled=500 refined=0 failed=0 CPU_s=0.0154 projected_s=23.216
+ 18 I??H``Da_ attachments=(1, 8, 80, 0) edges=11 aut=4 labelled=10105920 orbits=841860 pairs=1821480
+   sampled=500 refined=0 failed=0 CPU_s=0.0163 projected_s=27.519
+ 19 I???xXOgG attachments=(1, 2, 40, 0) edges=11 aut=4 labelled=10200960 orbits=879420 pairs=1861200
+   sampled=500 refined=0 failed=0 CPU_s=0.0162 projected_s=28.514
+ 20 I??G`LWw? attachments=(1, 4, 16, 2) edges=11 aut=4 labelled=11819520 orbits=941418 pairs=1945872
+   sampled=500 refined=0 failed=0 CPU_s=0.0160 projected_s=30.067
+ 21 I??He@Si? attachments=(0, 1, 8, 3) edges=11 aut=4 labelled=12723840 orbits=950736 pairs=1975464
+   sampled=500 refined=0 failed=0 CPU_s=0.0164 projected_s=31.122
+ 22 I???X_sqO attachments=(1, 1, 10, 0) edges=11 aut=4 labelled=10549440 orbits=1113120 pairs=2316480
+   sampled=500 refined=1 failed=0 CPU_s=0.0184 projected_s=40.936
+ 23 I???Gswx? attachments=(1, 1, 20, 0) edges=11 aut=4 labelled=10771200 orbits=1149780 pairs=2360760
+   sampled=500 refined=0 failed=0 CPU_s=0.0160 projected_s=36.822
+ 24 I?C_Xb@o_ attachments=(1, 8, 80, 1) edges=12 aut=8 labelled=104198400 orbits=1201248 pairs=2575332
+   sampled=500 refined=0 failed=0 CPU_s=0.0170 projected_s=40.861
+ 25 I??Z?p``_ attachments=(1, 10, 80, 0) edges=12 aut=8 labelled=94435200 orbits=1207860 pairs=2806800
+   sampled=500 refined=0 failed=0 CPU_s=0.0176 projected_s=42.623
+ 26 I???GTsm? attachments=(1, 4, 5, 0) edges=11 aut=4 labelled=11018880 orbits=1334100 pairs=2778960
+   sampled=500 refined=11 failed=0 CPU_s=0.0341 projected_s=90.903
+ 27 I???GSs}? attachments=(1, 1, 5, 0) edges=11 aut=4 labelled=11404800 orbits=1373640 pairs=2860800
+   sampled=500 refined=2 failed=0 CPU_s=0.0198 projected_s=54.337
+ 28 I??GhOooW attachments=(0, 0, 5, 6) edges=11 aut=4 labelled=13464000 orbits=1440480 pairs=3000600
+   sampled=500 refined=6 failed=0 CPU_s=0.0277 projected_s=79.880
+ 29 I?Cg`@B_o attachments=(0, 1, 66, 2) edges=11 aut=4 labelled=15174720 orbits=1464798 pairs=3043512
+   sampled=500 refined=0 failed=0 CPU_s=0.0159 projected_s=46.526
+ 30 I??H`hAaG attachments=(1, 2, 20, 0) edges=11 aut=2 labelled=10090080 orbits=1676760 pairs=3642240
+   sampled=500 refined=0 failed=0 CPU_s=0.0164 projected_s=54.874
+ 31 I???Wxak? attachments=(1, 4, 40, 0) edges=11 aut=2 labelled=10274400 orbits=1767480 pairs=3724800
+   sampled=500 refined=0 failed=0 CPU_s=0.0157 projected_s=55.412
+ 32 I?OP?KwoO attachments=(1, 2, 16, 2) edges=11 aut=2 labelled=11577600 orbits=1792176 pairs=3801384
+   sampled=500 refined=0 failed=0 CPU_s=0.0164 projected_s=58.796
+ 33 I???XhGkG attachments=(1, 2, 10, 0) edges=11 aut=2 labelled=10406880 orbits=2170680 pairs=4593840
+   sampled=500 refined=0 failed=0 CPU_s=0.0160 projected_s=69.312
+ 34 I???X`Dm? attachments=(1, 5, 8, 0) edges=11 aut=2 labelled=10533600 orbits=2181360 pairs=4609200
+   sampled=500 refined=0 failed=0 CPU_s=0.0164 projected_s=71.519
+ 35 I???HpIl? attachments=(1, 5, 16, 0) edges=11 aut=2 labelled=10644480 orbits=2250960 pairs=4683120
+   sampled=500 refined=0 failed=0 CPU_s=0.0157 projected_s=70.775
+ 36 I???Gtcm? attachments=(1, 4, 20, 0) edges=11 aut=2 labelled=10702080 orbits=2252640 pairs=4684800
+   sampled=500 refined=1 failed=0 CPU_s=0.0180 projected_s=81.041
+ 37 I??PAOM{? attachments=(1, 1, 8, 2) edges=11 aut=2 labelled=12147840 orbits=2334636 pairs=4857744
+   sampled=500 refined=0 failed=0 CPU_s=0.0161 projected_s=75.360
+ 38 I??GhR?{? attachments=(0, 1, 1, 3) edges=11 aut=4 labelled=26542080 orbits=2405208 pairs=5020512
+   sampled=500 refined=0 failed=0 CPU_s=0.0159 projected_s=76.468
+ 39 I??[?T`[? attachments=(0, 1, 10, 1) edges=11 aut=2 labelled=16466400 orbits=2606076 pairs=5426424
+   sampled=500 refined=0 failed=0 CPU_s=0.0161 projected_s=83.767
+ 40 I??K?lg[? attachments=(0, 1, 20, 1) edges=11 aut=2 labelled=16577280 orbits=2675676 pairs=5507544
+   sampled=500 refined=0 failed=0 CPU_s=0.0157 projected_s=84.081
+ 41 I??Gk@g[O attachments=(0, 1, 5, 1) edges=11 aut=2 labelled=16894080 orbits=3091236 pairs=6443304
+   sampled=500 refined=0 failed=0 CPU_s=0.0162 projected_s=100.194
+ 42 I?Ck?DPWO attachments=(0, 0, 5, 3) edges=11 aut=2 labelled=18856800 orbits=3221256 pairs=6715584
+   sampled=500 refined=0 failed=0 CPU_s=0.0163 projected_s=104.770
+ 43 I?Ca?STw? attachments=(1, 2, 16, 1) edges=11 aut=2 labelled=19054080 orbits=3314328 pairs=6921552
+   sampled=500 refined=0 failed=0 CPU_s=0.0164 projected_s=108.973
+ 44 I???XfK{? attachments=(5, 20, 33, 0) edges=13 aut=16 labelled=789765120 orbits=3402060 pairs=7295100
+   sampled=500 refined=3 failed=0 CPU_s=0.0238 projected_s=161.961
+ 45 I??GjAgs? attachments=(0, 1, 4, 3) edges=11 aut=2 labelled=21242880 orbits=3479736 pairs=7268544
+   sampled=500 refined=0 failed=0 CPU_s=0.0164 projected_s=114.370
+ 46 I???Gtc}? attachments=(1, 5, 33, 0) edges=12 aut=8 labelled=114635520 orbits=4414110 pairs=9137040
+   sampled=500 refined=3 failed=0 CPU_s=0.0213 projected_s=187.709
+ 47 I??X@PBc_ attachments=(0, 1, 10, 2) edges=11 aut=1 labelled=12669120 orbits=4615296 pairs=9730704
+   sampled=500 refined=2 failed=0 CPU_s=0.0209 projected_s=192.834
+ 48 I??Gh`Bi? attachments=(0, 1, 20, 2) edges=11 aut=1 labelled=12751200 orbits=4754256 pairs=9879504
+   sampled=500 refined=0 failed=0 CPU_s=0.0163 projected_s=154.645
+ 49 I??H_hgoO attachments=(0, 1, 8, 5) edges=11 aut=1 labelled=13979520 orbits=4923432 pairs=10244928
+   sampled=500 refined=0 failed=0 CPU_s=0.0161 projected_s=158.636
+ 50 I???rIE]? attachments=(1, 10, 40, 0) edges=12 aut=4 labelled=101779200 orbits=5533140 pairs=11680080
+   sampled=500 refined=0 failed=0 CPU_s=0.0164 projected_s=181.598
+ 51 I??GhP@kG attachments=(0, 1, 5, 2) edges=11 aut=1 labelled=13004640 orbits=5583696 pairs=11633904
+   sampled=500 refined=1 failed=0 CPU_s=0.0182 projected_s=202.870
+ 52 I??G`N_u? attachments=(1, 5, 16, 2) edges=12 aut=4 labelled=113944320 orbits=5743116 pairs=11732544
+   sampled=500 refined=0 failed=0 CPU_s=0.0155 projected_s=178.409
+ 53 I???Wxow_ attachments=(1, 5, 80, 0) edges=12 aut=4 labelled=101969280 orbits=5757000 pairs=11847840
+   sampled=500 refined=1 failed=0 CPU_s=0.0177 projected_s=204.254
+ 54 I???XdK{? attachments=(1, 5, 40, 0) edges=12 aut=4 labelled=104181120 orbits=5811600 pairs=11928000
+   sampled=500 refined=1 failed=0 CPU_s=0.0194 projected_s=225.697
+ 55 I?CaGOpoO attachments=(1, 2, 4, 1) edges=11 aut=1 labelled=19019520 orbits=6498336 pairs=13695264
+   sampled=500 refined=0 failed=0 CPU_s=0.0164 projected_s=212.780
+ 56 I??H_hHw? attachments=(1, 2, 8, 1) edges=11 aut=1 labelled=19082880 orbits=6653256 pairs=13856304
+   sampled=500 refined=0 failed=0 CPU_s=0.0164 projected_s=217.758
+ 57 I?G?iGWwG attachments=(1, 1, 2, 2) edges=11 aut=1 labelled=19212480 orbits=7543896 pairs=15746064
+   sampled=500 refined=0 failed=0 CPU_s=0.0160 projected_s=240.851
+ 58 I??XO``oO attachments=(0, 1, 2, 5) edges=11 aut=1 labelled=21363840 orbits=7834056 pairs=16335504
+   sampled=500 refined=0 failed=0 CPU_s=0.0157 projected_s=246.596
+ 59 I???[Hp]? attachments=(1, 10, 10, 0) edges=12 aut=6 labelled=157455360 orbits=7976040 pairs=16747200
+   sampled=500 refined=0 failed=0 CPU_s=0.0163 projected_s=260.018
+ 60 I???KTs]? attachments=(1, 20, 20, 0) edges=12 aut=6 labelled=160773120 orbits=8265960 pairs=17078400
+   sampled=500 refined=2 failed=0 CPU_s=0.0206 projected_s=340.471
+ 61 I???Gtwx? attachments=(1, 5, 20, 0) edges=12 aut=4 labelled=109313280 orbits=8434500 pairs=17434320
+   sampled=500 refined=4 failed=0 CPU_s=0.0247 projected_s=417.342
+ 62 I???GTs}? attachments=(1, 5, 5, 0) edges=12 aut=6 labelled=168756480 orbits=10185240 pairs=21106560
+   sampled=500 refined=9 failed=0 CPU_s=0.0330 projected_s=673.120
+ 63 I??GhVOw? attachments=(1, 2, 40, 1) edges=12 aut=4 labelled=225452160 orbits=11484948 pairs=23382192
+   sampled=500 refined=0 failed=0 CPU_s=0.0168 projected_s=387.019
+ 64 I??GrHo`_ attachments=(0, 5, 40, 1) edges=12 aut=2 labelled=135025920 orbits=12801096 pairs=26236224
+   sampled=500 refined=1 failed=0 CPU_s=0.0186 projected_s=477.477
+ 65 I??Gk@h[O attachments=(0, 5, 5, 1) edges=12 aut=4 labelled=196940160 orbits=15505248 pairs=32134272
+   sampled=500 refined=0 failed=0 CPU_s=0.0170 projected_s=525.686
+ 66 I???GVs}? attachments=(5, 5, 5, 0) edges=13 aut=48 labelled=2805857280 orbits=15615930 pairs=32263080
+   sampled=500 refined=13 failed=0 CPU_s=0.0439 projected_s=1371.637
+ 67 I@S?@LE`_ attachments=(0, 1, 66, 5) edges=12 aut=4 labelled=245410560 orbits=16722198 pairs=34657632
+   sampled=500 refined=0 failed=0 CPU_s=0.0174 projected_s=583.026
+ 68 I??GjQA[G attachments=(0, 5, 20, 1) edges=12 aut=2 labelled=139052160 orbits=18039456 pairs=37290864
+   sampled=500 refined=0 failed=0 CPU_s=0.0175 projected_s=630.217
+ 69 I??GhTSw? attachments=(1, 4, 40, 4) edges=12 aut=2 labelled=161049600 orbits=19537716 pairs=40175904
+   sampled=500 refined=0 failed=0 CPU_s=0.0169 projected_s=661.948
+ 70 I???Wza{? attachments=(5, 5, 40, 0) edges=13 aut=12 labelled=1699868160 orbits=21592980 pairs=43926360
+   sampled=500 refined=1 failed=0 CPU_s=0.0200 projected_s=864.232
+ 71 I?GOGvAw? attachments=(1, 2, 20, 1) edges=12 aut=2 labelled=224346240 orbits=22098816 pairs=45788544
+   sampled=500 refined=0 failed=0 CPU_s=0.0175 projected_s=771.963
+ 72 I?C_hVCq? attachments=(1, 10, 80, 1) edges=13 aut=4 labelled=1622937600 orbits=25632756 pairs=54049824
+   sampled=500 refined=0 failed=0 CPU_s=0.0180 projected_s=921.143
+ 73 I?K?aLEh? attachments=(1, 4, 10, 4) edges=12 aut=2 labelled=211593600 orbits=26386596 pairs=55252824
+   sampled=500 refined=0 failed=0 CPU_s=0.0172 projected_s=908.096
+ 74 I??POZ@{? attachments=(1, 1, 8, 6) edges=12 aut=2 labelled=206236800 orbits=26754492 pairs=55360728
+   sampled=500 refined=0 failed=0 CPU_s=0.0178 projected_s=952.680
+ 75 I?CHHHBs? attachments=(1, 8, 20, 4) edges=12 aut=2 labelled=212181120 orbits=27144996 pairs=56097144
+   sampled=500 refined=0 failed=0 CPU_s=0.0174 projected_s=946.393
+ 76 I??_oZOwO attachments=(1, 2, 10, 1) edges=12 aut=2 labelled=227007360 orbits=27838536 pairs=57745344
+   sampled=500 refined=1 failed=0 CPU_s=0.0189 projected_s=1050.774
+ 77 I??WREas? attachments=(1, 2, 8, 3) edges=12 aut=2 labelled=229582080 orbits=27950232 pairs=57900048
+   sampled=500 refined=0 failed=0 CPU_s=0.0172 projected_s=961.830
+ 78 I?CiA?Rgo attachments=(1, 2, 5, 4) edges=12 aut=2 labelled=213805440 orbits=32100996 pairs=66598824
+   sampled=500 refined=1 failed=0 CPU_s=0.0192 projected_s=1233.968
+ 79 I?Cg`@Boo attachments=(0, 1, 66, 6) edges=12 aut=2 labelled=228839040 orbits=33152736 pairs=68686704
+   sampled=500 refined=1 failed=0 CPU_s=0.0192 projected_s=1272.961
+ 80 I???Gvc}? attachments=(5, 5, 20, 0) edges=13 aut=12 labelled=1846782720 orbits=34288380 pairs=70532520
+   sampled=500 refined=6 failed=0 CPU_s=0.0290 projected_s=1988.617
+ 81 I?CgAeao_ attachments=(1, 2, 4, 5) edges=12 aut=2 labelled=291496320 orbits=36218676 pairs=75241344
+   sampled=500 refined=0 failed=0 CPU_s=0.0172 projected_s=1244.068
+ 82 I?C`ALId? attachments=(1, 2, 20, 4) edges=12 aut=1 labelled=158906880 orbits=37302672 pairs=78495408
+   sampled=500 refined=1 failed=0 CPU_s=0.0189 projected_s=1409.981
+ 83 I?C_IVAk? attachments=(0, 1, 20, 3) edges=12 aut=1 labelled=172419840 orbits=39287280 pairs=81221280
+   sampled=500 refined=0 failed=0 CPU_s=0.0173 projected_s=1357.411
+ 84 I??XOb@wO attachments=(1, 1, 2, 6) edges=12 aut=2 labelled=321511680 orbits=43215996 pairs=89744424
+   sampled=500 refined=0 failed=0 CPU_s=0.0166 projected_s=1434.335
+ 85 I??XAChs_ attachments=(1, 1, 10, 2) edges=12 aut=1 labelled=163745280 orbits=48995592 pairs=101503008
+   sampled=500 refined=1 failed=0 CPU_s=0.0190 projected_s=1857.700
+ 86 I??X@PQoo attachments=(0, 1, 10, 6) edges=12 aut=1 labelled=177672960 orbits=50973672 pairs=105576768
+   sampled=500 refined=0 failed=0 CPU_s=0.0166 projected_s=1687.487
+ 87 I?K?aLc`_ attachments=(0, 1, 10, 5) edges=12 aut=1 labelled=195488640 orbits=51573408 pairs=106704672
+   sampled=500 refined=0 failed=0 CPU_s=0.0166 projected_s=1713.185
+ 88 I??WpLWw? attachments=(1, 20, 40, 4) edges=13 aut=8 labelled=2460326400 orbits=55278378 pairs=113045592
+   sampled=500 refined=0 failed=0 CPU_s=0.0175 projected_s=1937.160
+ 89 I?GQGQPwO attachments=(0, 1, 5, 3) edges=12 aut=1 labelled=265870080 orbits=69929448 pairs=145113552
+   sampled=500 refined=1 failed=0 CPU_s=0.0190 projected_s=2661.313
+ 90 I?CPXZOw? attachments=(5, 10, 80, 1) edges=14 aut=16 labelled=28102394880 orbits=74554998 pairs=154119552
+   sampled=500 refined=0 failed=0 CPU_s=0.0180 projected_s=2687.713
+ 91 I??_wzGw? attachments=(1, 20, 66, 2) edges=13 aut=4 labelled=2553258240 orbits=77414436 pairs=157477824
+   sampled=500 refined=0 failed=0 CPU_s=0.0170 projected_s=2635.418
+ 92 I?Cg`BBoo attachments=(1, 1, 66, 6) edges=13 aut=8 labelled=3981519360 orbits=101315508 pairs=209307672
+   sampled=500 refined=0 failed=0 CPU_s=0.0172 projected_s=3495.155
+ 93 IG??wwks? attachments=(1, 10, 20, 4) edges=13 aut=4 labelled=2440108800 orbits=105832956 pairs=220942224
+   sampled=500 refined=0 failed=0 CPU_s=0.0177 projected_s=3751.983
+ 94 I?C`?^Op_ attachments=(1, 10, 66, 2) edges=13 aut=4 labelled=2582012160 orbits=110697216 pairs=227761824
+   sampled=500 refined=0 failed=0 CPU_s=0.0176 projected_s=3902.388
+ 95 I@??yYKw? attachments=(1, 8, 20, 5) edges=13 aut=4 labelled=2578763520 orbits=110710332 pairs=227745828
+   sampled=500 refined=0 failed=0 CPU_s=0.0174 projected_s=3853.996
+ 96 I??HGvOx? attachments=(1, 5, 80, 2) edges=13 aut=2 labelled=1713692160 orbits=128474352 pairs=261261888
+   sampled=500 refined=0 failed=0 CPU_s=0.0172 projected_s=4416.688
+ 97 IB??WWbr? attachments=(1, 5, 10, 4) edges=13 aut=4 labelled=2483239680 orbits=139950576 pairs=288699984
+   sampled=500 refined=1 failed=0 CPU_s=0.0198 projected_s=5552.289
+ 98 I?CiAARgo attachments=(0, 5, 5, 3) edges=13 aut=4 labelled=3583906560 orbits=191698656 pairs=396147264
+   sampled=500 refined=0 failed=0 CPU_s=0.0179 projected_s=6847.460
+ 99 I?C`AUSp_ attachments=(0, 5, 20, 3) edges=13 aut=2 labelled=2441836800 orbits=219819408 pairs=452319792
+   sampled=500 refined=0 failed=0 CPU_s=0.0178 projected_s=7838.754
+100 I@?A[XSi? attachments=(1, 2, 20, 5) edges=13 aut=2 labelled=2634024960 orbits=221491788 pairs=455936112
+   sampled=500 refined=0 failed=0 CPU_s=0.0176 projected_s=7811.544
+101 IB??XDKbO attachments=(0, 5, 10, 5) edges=13 aut=2 labelled=2728252800 orbits=290970852 pairs=599486208
+   sampled=500 refined=0 failed=0 CPU_s=0.0173 projected_s=10049.083
+102 I??X@RBs_ attachments=(1, 1, 10, 6) edges=13 aut=2 labelled=2900171520 orbits=300782172 pairs=620488008
+   sampled=500 refined=1 failed=0 CPU_s=0.0197 projected_s=11866.468
+103 I?K?aMEx? attachments=(1, 5, 8, 6) edges=13 aut=2 labelled=3107324160 orbits=303486588 pairs=625421232
+   sampled=500 refined=0 failed=0 CPU_s=0.0178 projected_s=10779.113
+104 I??WpN_u? attachments=(5, 10, 33, 1) edges=14 aut=8 labelled=28989273600 orbits=389958756 pairs=789072444
+   sampled=500 refined=1 failed=0 CPU_s=0.0199 projected_s=15549.026
+105 I@S?@MEp_ attachments=(1, 2, 5, 5) edges=13 aut=2 labelled=3994289280 orbits=397012452 pairs=820493808
+   sampled=500 refined=1 failed=0 CPU_s=0.0190 projected_s=15054.329
+106 I?K?aMcp_ attachments=(1, 2, 10, 3) edges=13 aut=1 labelled=3318278400 orbits=627871200 pairs=1295290560
+   sampled=500 refined=4 failed=0 CPU_s=0.0238 projected_s=29842.365
+107 IL???\Mb_ attachments=(1, 66, 66, 3) edges=14 aut=12 labelled=59475306240 orbits=786969618 pairs=1621930152
+   sampled=500 refined=1 failed=0 CPU_s=0.0200 projected_s=31447.679
+108 IB?@AYMb_ attachments=(1, 5, 66, 6) edges=14 aut=4 labelled=52026347520 orbits=1912723032 pairs=3931726008
+   sampled=500 refined=0 failed=0 CPU_s=0.0178 projected_s=68132.901
+109 IG??xZOf? attachments=(1, 10, 20, 5) edges=14 aut=2 labelled=40685137920 orbits=2689090020 pairs=5511198240
+   sampled=500 refined=0 failed=0 CPU_s=0.0177 projected_s=94983.909
+110 IB??XELr? attachments=(1, 5, 10, 6) edges=14 aut=2 labelled=48518749440 orbits=3700095384 pairs=7605534216
+   sampled=500 refined=0 failed=0 CPU_s=0.0186 projected_s=137512.469
+111 I_?A\_{N? attachments=(5, 10, 20, 5) edges=15 aut=16 labelled=692868556800 orbits=4406883726 pairs=9002154624
+   sampled=500 refined=0 failed=0 CPU_s=0.0185 projected_s=162879.366
+112 IW?A?{]f? attachments=(5, 5, 10, 6) edges=15 aut=12 labelled=828592934400 orbits=8114053416 pairs=16641899184
+   sampled=500 refined=1 failed=0 CPU_s=0.0208 projected_s=337827.446
+Total projected CPU hours: 282.495.
+exit_code=0

@@ -1,0 +1,6 @@
+C5 gives refined 70/32 and direct 68/32. With vertex 4 shared both give 34/16.
+The complete C5 control reproduces all 7 candidates, with 6 direct continuations above two.
+18 complete rows match s7_prefix9_all.log, including 140682 terminal refinements.
+30 complete rows match s7_prefix10_unpruned.log, including 34513 terminal refinements.
+Agreement on 56000 sampled prefixes, 116522 terminal numerators, 98 exact projected-tail values and 116522 proper-prefix numerators.
+exit_code=0

@@ -1,0 +1,116 @@
+Among 136 non-bipartite graphs of odd girth >= 7, 133 have odd girth 7 and 112 qualify as stopping graphs.
+The marked C7 recount covers 27000 labelled attachments after the distance filter. All 112 unmarked types and automorphism orders agree.
+  1 I??GhOoo? attachments=(0, 0, 0, 3) edges=9 aut=28 labelled=161280 orbits=3900 pairs=8280
+  2 IG??GSSe? attachments=(0, 0, 1, 1) edges=9 aut=4 labelled=157104 orbits=49188 pairs=104592
+  3 I???GSS}? attachments=(1, 1, 1, 0) edges=10 aut=12 labelled=1101600 orbits=61410 pairs=128520
+  4 I_??GSsM? attachments=(0, 0, 5, 1) edges=10 aut=8 labelled=1579680 orbits=170148 pairs=357192
+  5 I??GhOooG attachments=(0, 0, 1, 6) edges=10 aut=4 labelled=1560960 orbits=213360 pairs=447180
+  6 I??Gh@HcO attachments=(1, 2, 4, 0) edges=10 aut=2 labelled=1003680 orbits=268080 pairs=584160
+  7 I??G`DDe? attachments=(1, 2, 16, 0) edges=10 aut=2 labelled=1008000 orbits=274560 pairs=590400
+  8 I???HTSe? attachments=(1, 4, 16, 0) edges=10 aut=2 labelled=1020960 orbits=283620 pairs=597840
+  9 I???WggsG attachments=(1, 1, 2, 0) edges=10 aut=2 labelled=1029600 orbits=316620 pairs=669600
+ 10 I???Ogeu? attachments=(1, 1, 8, 0) edges=10 aut=2 labelled=1044000 orbits=323580 pairs=677520
+ 11 I???GSsu? attachments=(1, 1, 4, 0) edges=10 aut=2 labelled=1049760 orbits=324780 pairs=678240
+ 12 I??GhP?kG attachments=(0, 1, 1, 1) edges=10 aut=2 labelled=1545120 orbits=417648 pairs=875712
+ 13 I??GhR?[? attachments=(0, 0, 1, 3) edges=10 aut=2 labelled=2004480 orbits=475908 pairs=998952
+ 14 I???XHPe? attachments=(1, 2, 8, 0) edges=10 aut=1 labelled=1010880 orbits=551880 pairs=1181760
+ 15 I??XQ?PgG attachments=(0, 1, 2, 1) edges=10 aut=1 labelled=1509120 orbits=739896 pairs=1564944
+ 16 I??Ha?Ti? attachments=(0, 1, 8, 1) edges=10 aut=1 labelled=1516320 orbits=752976 pairs=1579104
+ 17 I??Gi?hk? attachments=(0, 1, 4, 1) edges=10 aut=1 labelled=1519200 orbits=755256 pairs=1580304
+ 18 I??H``Da_ attachments=(1, 8, 80, 0) edges=11 aut=4 labelled=10105920 orbits=841860 pairs=1821480
+ 19 I???xXOgG attachments=(1, 2, 40, 0) edges=11 aut=4 labelled=10200960 orbits=879420 pairs=1861200
+ 20 I??G`LWw? attachments=(1, 4, 16, 2) edges=11 aut=4 labelled=11819520 orbits=941418 pairs=1945872
+ 21 I??He@Si? attachments=(0, 1, 8, 3) edges=11 aut=4 labelled=12723840 orbits=950736 pairs=1975464
+ 22 I???X_sqO attachments=(1, 1, 10, 0) edges=11 aut=4 labelled=10549440 orbits=1113120 pairs=2316480
+ 23 I???Gswx? attachments=(1, 1, 20, 0) edges=11 aut=4 labelled=10771200 orbits=1149780 pairs=2360760
+ 24 I?C_Xb@o_ attachments=(1, 8, 80, 1) edges=12 aut=8 labelled=104198400 orbits=1201248 pairs=2575332
+ 25 I??Z?p``_ attachments=(1, 10, 80, 0) edges=12 aut=8 labelled=94435200 orbits=1207860 pairs=2806800
+ 26 I???GTsm? attachments=(1, 4, 5, 0) edges=11 aut=4 labelled=11018880 orbits=1334100 pairs=2778960
+ 27 I???GSs}? attachments=(1, 1, 5, 0) edges=11 aut=4 labelled=11404800 orbits=1373640 pairs=2860800
+ 28 I??GhOooW attachments=(0, 0, 5, 6) edges=11 aut=4 labelled=13464000 orbits=1440480 pairs=3000600
+ 29 I?Cg`@B_o attachments=(0, 1, 66, 2) edges=11 aut=4 labelled=15174720 orbits=1464798 pairs=3043512
+ 30 I??H`hAaG attachments=(1, 2, 20, 0) edges=11 aut=2 labelled=10090080 orbits=1676760 pairs=3642240
+ 31 I???Wxak? attachments=(1, 4, 40, 0) edges=11 aut=2 labelled=10274400 orbits=1767480 pairs=3724800
+ 32 I?OP?KwoO attachments=(1, 2, 16, 2) edges=11 aut=2 labelled=11577600 orbits=1792176 pairs=3801384
+ 33 I???XhGkG attachments=(1, 2, 10, 0) edges=11 aut=2 labelled=10406880 orbits=2170680 pairs=4593840
+ 34 I???X`Dm? attachments=(1, 5, 8, 0) edges=11 aut=2 labelled=10533600 orbits=2181360 pairs=4609200
+ 35 I???HpIl? attachments=(1, 5, 16, 0) edges=11 aut=2 labelled=10644480 orbits=2250960 pairs=4683120
+ 36 I???Gtcm? attachments=(1, 4, 20, 0) edges=11 aut=2 labelled=10702080 orbits=2252640 pairs=4684800
+ 37 I??PAOM{? attachments=(1, 1, 8, 2) edges=11 aut=2 labelled=12147840 orbits=2334636 pairs=4857744
+ 38 I??GhR?{? attachments=(0, 1, 1, 3) edges=11 aut=4 labelled=26542080 orbits=2405208 pairs=5020512
+ 39 I??[?T`[? attachments=(0, 1, 10, 1) edges=11 aut=2 labelled=16466400 orbits=2606076 pairs=5426424
+ 40 I??K?lg[? attachments=(0, 1, 20, 1) edges=11 aut=2 labelled=16577280 orbits=2675676 pairs=5507544
+ 41 I??Gk@g[O attachments=(0, 1, 5, 1) edges=11 aut=2 labelled=16894080 orbits=3091236 pairs=6443304
+ 42 I?Ck?DPWO attachments=(0, 0, 5, 3) edges=11 aut=2 labelled=18856800 orbits=3221256 pairs=6715584
+ 43 I?Ca?STw? attachments=(1, 2, 16, 1) edges=11 aut=2 labelled=19054080 orbits=3314328 pairs=6921552
+ 44 I???XfK{? attachments=(5, 20, 33, 0) edges=13 aut=16 labelled=789765120 orbits=3402060 pairs=7295100
+ 45 I??GjAgs? attachments=(0, 1, 4, 3) edges=11 aut=2 labelled=21242880 orbits=3479736 pairs=7268544
+ 46 I???Gtc}? attachments=(1, 5, 33, 0) edges=12 aut=8 labelled=114635520 orbits=4414110 pairs=9137040
+ 47 I??X@PBc_ attachments=(0, 1, 10, 2) edges=11 aut=1 labelled=12669120 orbits=4615296 pairs=9730704
+ 48 I??Gh`Bi? attachments=(0, 1, 20, 2) edges=11 aut=1 labelled=12751200 orbits=4754256 pairs=9879504
+ 49 I??H_hgoO attachments=(0, 1, 8, 5) edges=11 aut=1 labelled=13979520 orbits=4923432 pairs=10244928
+ 50 I???rIE]? attachments=(1, 10, 40, 0) edges=12 aut=4 labelled=101779200 orbits=5533140 pairs=11680080
+ 51 I??GhP@kG attachments=(0, 1, 5, 2) edges=11 aut=1 labelled=13004640 orbits=5583696 pairs=11633904
+ 52 I??G`N_u? attachments=(1, 5, 16, 2) edges=12 aut=4 labelled=113944320 orbits=5743116 pairs=11732544
+ 53 I???Wxow_ attachments=(1, 5, 80, 0) edges=12 aut=4 labelled=101969280 orbits=5757000 pairs=11847840
+ 54 I???XdK{? attachments=(1, 5, 40, 0) edges=12 aut=4 labelled=104181120 orbits=5811600 pairs=11928000
+ 55 I?CaGOpoO attachments=(1, 2, 4, 1) edges=11 aut=1 labelled=19019520 orbits=6498336 pairs=13695264
+ 56 I??H_hHw? attachments=(1, 2, 8, 1) edges=11 aut=1 labelled=19082880 orbits=6653256 pairs=13856304
+ 57 I?G?iGWwG attachments=(1, 1, 2, 2) edges=11 aut=1 labelled=19212480 orbits=7543896 pairs=15746064
+ 58 I??XO``oO attachments=(0, 1, 2, 5) edges=11 aut=1 labelled=21363840 orbits=7834056 pairs=16335504
+ 59 I???[Hp]? attachments=(1, 10, 10, 0) edges=12 aut=6 labelled=157455360 orbits=7976040 pairs=16747200
+ 60 I???KTs]? attachments=(1, 20, 20, 0) edges=12 aut=6 labelled=160773120 orbits=8265960 pairs=17078400
+ 61 I???Gtwx? attachments=(1, 5, 20, 0) edges=12 aut=4 labelled=109313280 orbits=8434500 pairs=17434320
+ 62 I???GTs}? attachments=(1, 5, 5, 0) edges=12 aut=6 labelled=168756480 orbits=10185240 pairs=21106560
+ 63 I??GhVOw? attachments=(1, 2, 40, 1) edges=12 aut=4 labelled=225452160 orbits=11484948 pairs=23382192
+ 64 I??GrHo`_ attachments=(0, 5, 40, 1) edges=12 aut=2 labelled=135025920 orbits=12801096 pairs=26236224
+ 65 I??Gk@h[O attachments=(0, 5, 5, 1) edges=12 aut=4 labelled=196940160 orbits=15505248 pairs=32134272
+ 66 I???GVs}? attachments=(5, 5, 5, 0) edges=13 aut=48 labelled=2805857280 orbits=15615930 pairs=32263080
+ 67 I@S?@LE`_ attachments=(0, 1, 66, 5) edges=12 aut=4 labelled=245410560 orbits=16722198 pairs=34657632
+ 68 I??GjQA[G attachments=(0, 5, 20, 1) edges=12 aut=2 labelled=139052160 orbits=18039456 pairs=37290864
+ 69 I??GhTSw? attachments=(1, 4, 40, 4) edges=12 aut=2 labelled=161049600 orbits=19537716 pairs=40175904
+ 70 I???Wza{? attachments=(5, 5, 40, 0) edges=13 aut=12 labelled=1699868160 orbits=21592980 pairs=43926360
+ 71 I?GOGvAw? attachments=(1, 2, 20, 1) edges=12 aut=2 labelled=224346240 orbits=22098816 pairs=45788544
+ 72 I?C_hVCq? attachments=(1, 10, 80, 1) edges=13 aut=4 labelled=1622937600 orbits=25632756 pairs=54049824
+ 73 I?K?aLEh? attachments=(1, 4, 10, 4) edges=12 aut=2 labelled=211593600 orbits=26386596 pairs=55252824
+ 74 I??POZ@{? attachments=(1, 1, 8, 6) edges=12 aut=2 labelled=206236800 orbits=26754492 pairs=55360728
+ 75 I?CHHHBs? attachments=(1, 8, 20, 4) edges=12 aut=2 labelled=212181120 orbits=27144996 pairs=56097144
+ 76 I??_oZOwO attachments=(1, 2, 10, 1) edges=12 aut=2 labelled=227007360 orbits=27838536 pairs=57745344
+ 77 I??WREas? attachments=(1, 2, 8, 3) edges=12 aut=2 labelled=229582080 orbits=27950232 pairs=57900048
+ 78 I?CiA?Rgo attachments=(1, 2, 5, 4) edges=12 aut=2 labelled=213805440 orbits=32100996 pairs=66598824
+ 79 I?Cg`@Boo attachments=(0, 1, 66, 6) edges=12 aut=2 labelled=228839040 orbits=33152736 pairs=68686704
+ 80 I???Gvc}? attachments=(5, 5, 20, 0) edges=13 aut=12 labelled=1846782720 orbits=34288380 pairs=70532520
+ 81 I?CgAeao_ attachments=(1, 2, 4, 5) edges=12 aut=2 labelled=291496320 orbits=36218676 pairs=75241344
+ 82 I?C`ALId? attachments=(1, 2, 20, 4) edges=12 aut=1 labelled=158906880 orbits=37302672 pairs=78495408
+ 83 I?C_IVAk? attachments=(0, 1, 20, 3) edges=12 aut=1 labelled=172419840 orbits=39287280 pairs=81221280
+ 84 I??XOb@wO attachments=(1, 1, 2, 6) edges=12 aut=2 labelled=321511680 orbits=43215996 pairs=89744424
+ 85 I??XAChs_ attachments=(1, 1, 10, 2) edges=12 aut=1 labelled=163745280 orbits=48995592 pairs=101503008
+ 86 I??X@PQoo attachments=(0, 1, 10, 6) edges=12 aut=1 labelled=177672960 orbits=50973672 pairs=105576768
+ 87 I?K?aLc`_ attachments=(0, 1, 10, 5) edges=12 aut=1 labelled=195488640 orbits=51573408 pairs=106704672
+ 88 I??WpLWw? attachments=(1, 20, 40, 4) edges=13 aut=8 labelled=2460326400 orbits=55278378 pairs=113045592
+ 89 I?GQGQPwO attachments=(0, 1, 5, 3) edges=12 aut=1 labelled=265870080 orbits=69929448 pairs=145113552
+ 90 I?CPXZOw? attachments=(5, 10, 80, 1) edges=14 aut=16 labelled=28102394880 orbits=74554998 pairs=154119552
+ 91 I??_wzGw? attachments=(1, 20, 66, 2) edges=13 aut=4 labelled=2553258240 orbits=77414436 pairs=157477824
+ 92 I?Cg`BBoo attachments=(1, 1, 66, 6) edges=13 aut=8 labelled=3981519360 orbits=101315508 pairs=209307672
+ 93 IG??wwks? attachments=(1, 10, 20, 4) edges=13 aut=4 labelled=2440108800 orbits=105832956 pairs=220942224
+ 94 I?C`?^Op_ attachments=(1, 10, 66, 2) edges=13 aut=4 labelled=2582012160 orbits=110697216 pairs=227761824
+ 95 I@??yYKw? attachments=(1, 8, 20, 5) edges=13 aut=4 labelled=2578763520 orbits=110710332 pairs=227745828
+ 96 I??HGvOx? attachments=(1, 5, 80, 2) edges=13 aut=2 labelled=1713692160 orbits=128474352 pairs=261261888
+ 97 IB??WWbr? attachments=(1, 5, 10, 4) edges=13 aut=4 labelled=2483239680 orbits=139950576 pairs=288699984
+ 98 I?CiAARgo attachments=(0, 5, 5, 3) edges=13 aut=4 labelled=3583906560 orbits=191698656 pairs=396147264
+ 99 I?C`AUSp_ attachments=(0, 5, 20, 3) edges=13 aut=2 labelled=2441836800 orbits=219819408 pairs=452319792
+100 I@?A[XSi? attachments=(1, 2, 20, 5) edges=13 aut=2 labelled=2634024960 orbits=221491788 pairs=455936112
+101 IB??XDKbO attachments=(0, 5, 10, 5) edges=13 aut=2 labelled=2728252800 orbits=290970852 pairs=599486208
+102 I??X@RBs_ attachments=(1, 1, 10, 6) edges=13 aut=2 labelled=2900171520 orbits=300782172 pairs=620488008
+103 I?K?aMEx? attachments=(1, 5, 8, 6) edges=13 aut=2 labelled=3107324160 orbits=303486588 pairs=625421232
+104 I??WpN_u? attachments=(5, 10, 33, 1) edges=14 aut=8 labelled=28989273600 orbits=389958756 pairs=789072444
+105 I@S?@MEp_ attachments=(1, 2, 5, 5) edges=13 aut=2 labelled=3994289280 orbits=397012452 pairs=820493808
+106 I?K?aMcp_ attachments=(1, 2, 10, 3) edges=13 aut=1 labelled=3318278400 orbits=627871200 pairs=1295290560
+107 IL???\Mb_ attachments=(1, 66, 66, 3) edges=14 aut=12 labelled=59475306240 orbits=786969618 pairs=1621930152
+108 IB?@AYMb_ attachments=(1, 5, 66, 6) edges=14 aut=4 labelled=52026347520 orbits=1912723032 pairs=3931726008
+109 IG??xZOf? attachments=(1, 10, 20, 5) edges=14 aut=2 labelled=40685137920 orbits=2689090020 pairs=5511198240
+110 IB??XELr? attachments=(1, 5, 10, 6) edges=14 aut=2 labelled=48518749440 orbits=3700095384 pairs=7605534216
+111 I_?A\_{N? attachments=(5, 10, 20, 5) edges=15 aut=16 labelled=692868556800 orbits=4406883726 pairs=9002154624
+112 IW?A?{]f? attachments=(5, 5, 10, 6) edges=15 aut=12 labelled=828592934400 orbits=8114053416 pairs=16641899184
+Totals: labelled=1839950140464 orbits=26420311140 pairs=54228121140
+exit_code=0

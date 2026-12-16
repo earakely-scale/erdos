@@ -1,0 +1,90 @@
+  1 I??GhOoo? attachments=(0, 0, 0, 3) edges=9 aut=28 labelled=161280 orbits=3900 pairs=8280
+   exhausted=3900 refined=0 failed=0 direct_violations=0 CPU_s=0.178 ms/orbit=0.0455
+exit_code=0
+  2 IG??GSSe? attachments=(0, 0, 1, 1) edges=9 aut=4 labelled=157104 orbits=49188 pairs=104592
+   exhausted=49188 refined=0 failed=0 direct_violations=0 CPU_s=2.236 ms/orbit=0.0454
+exit_code=0
+  3 I???GSS}? attachments=(1, 1, 1, 0) edges=10 aut=12 labelled=1101600 orbits=61410 pairs=128520
+   exhausted=61410 refined=744 failed=0 direct_violations=0 CPU_s=5.371 ms/orbit=0.0875
+exit_code=0
+  4 I_??GSsM? attachments=(0, 0, 5, 1) edges=10 aut=8 labelled=1579680 orbits=170148 pairs=357192
+   exhausted=170148 refined=0 failed=0 direct_violations=0 CPU_s=7.731 ms/orbit=0.0454
+exit_code=0
+ 10 I???Ogeu? attachments=(1, 1, 8, 0) edges=10 aut=2 labelled=1044000 orbits=323580 pairs=677520
+   exhausted=323580 refined=38 failed=0 direct_violations=0 CPU_s=15.427 ms/orbit=0.0477
+exit_code=0
+  5 I??GhOooG attachments=(0, 0, 1, 6) edges=10 aut=4 labelled=1560960 orbits=213360 pairs=447180
+   exhausted=213360 refined=0 failed=0 direct_violations=0 CPU_s=10.024 ms/orbit=0.0470
+exit_code=0
+  8 I???HTSe? attachments=(1, 4, 16, 0) edges=10 aut=2 labelled=1020960 orbits=283620 pairs=597840
+   exhausted=283620 refined=0 failed=0 direct_violations=0 CPU_s=13.450 ms/orbit=0.0474
+exit_code=0
+ 12 I??GhP?kG attachments=(0, 1, 1, 1) edges=10 aut=2 labelled=1545120 orbits=417648 pairs=875712
+   exhausted=417648 refined=64 failed=0 direct_violations=0 CPU_s=19.933 ms/orbit=0.0477
+exit_code=0
+  7 I??G`DDe? attachments=(1, 2, 16, 0) edges=10 aut=2 labelled=1008000 orbits=274560 pairs=590400
+   exhausted=274560 refined=30 failed=0 direct_violations=0 CPU_s=13.096 ms/orbit=0.0477
+exit_code=0
+ 11 I???GSsu? attachments=(1, 1, 4, 0) edges=10 aut=2 labelled=1049760 orbits=324780 pairs=678240
+   exhausted=324780 refined=1896 failed=0 direct_violations=0 CPU_s=21.603 ms/orbit=0.0665
+exit_code=0
+ 13 I??GhR?[? attachments=(0, 0, 1, 3) edges=10 aut=2 labelled=2004480 orbits=475908 pairs=998952
+   exhausted=475908 refined=0 failed=0 direct_violations=0 CPU_s=22.132 ms/orbit=0.0465
+exit_code=0
+ 14 I???XHPe? attachments=(1, 2, 8, 0) edges=10 aut=1 labelled=1010880 orbits=551880 pairs=1181760
+   exhausted=551880 refined=36 failed=0 direct_violations=0 CPU_s=26.528 ms/orbit=0.0481
+exit_code=0
+  9 I???WggsG attachments=(1, 1, 2, 0) edges=10 aut=2 labelled=1029600 orbits=316620 pairs=669600
+   exhausted=316620 refined=1677 failed=0 direct_violations=0 CPU_s=20.702 ms/orbit=0.0654
+exit_code=0
+  6 I??Gh@HcO attachments=(1, 2, 4, 0) edges=10 aut=2 labelled=1003680 orbits=268080 pairs=584160
+   exhausted=268080 refined=1126 failed=0 direct_violations=0 CPU_s=16.696 ms/orbit=0.0623
+exit_code=0
+ 17 I??Gi?hk? attachments=(0, 1, 4, 1) edges=10 aut=1 labelled=1519200 orbits=755256 pairs=1580304
+   exhausted=755256 refined=0 failed=0 direct_violations=0 CPU_s=35.976 ms/orbit=0.0476
+exit_code=0
+ 16 I??Ha?Ti? attachments=(0, 1, 8, 1) edges=10 aut=1 labelled=1516320 orbits=752976 pairs=1579104
+   exhausted=752976 refined=0 failed=0 direct_violations=0 CPU_s=35.612 ms/orbit=0.0473
+exit_code=0
+ 15 I??XQ?PgG attachments=(0, 1, 2, 1) edges=10 aut=1 labelled=1509120 orbits=739896 pairs=1564944
+   exhausted=739896 refined=60 failed=0 direct_violations=0 CPU_s=35.350 ms/orbit=0.0478
+exit_code=0
+ 18 I??H``Da_ attachments=(1, 8, 80, 0) edges=11 aut=4 labelled=10105920 orbits=841860 pairs=1821480
+   exhausted=841860 refined=60 failed=0 direct_violations=0 CPU_s=41.932 ms/orbit=0.0498
+exit_code=0
+ 19 I???xXOgG attachments=(1, 2, 40, 0) edges=11 aut=4 labelled=10200960 orbits=879420 pairs=1861200
+   exhausted=879420 refined=12 failed=0 direct_violations=0 CPU_s=42.855 ms/orbit=0.0487
+exit_code=0
+ 20 I??G`LWw? attachments=(1, 4, 16, 2) edges=11 aut=4 labelled=11819520 orbits=941418 pairs=1945872
+   exhausted=941418 refined=0 failed=0 direct_violations=0 CPU_s=45.401 ms/orbit=0.0482
+exit_code=0
+ 21 I??He@Si? attachments=(0, 1, 8, 3) edges=11 aut=4 labelled=12723840 orbits=950736 pairs=1975464
+   exhausted=950736 refined=0 failed=0 direct_violations=0 CPU_s=45.683 ms/orbit=0.0480
+exit_code=0
+ 23 I???Gswx? attachments=(1, 1, 20, 0) edges=11 aut=4 labelled=10771200 orbits=1149780 pairs=2360760
+   exhausted=1149780 refined=1538 failed=0 direct_violations=0 CPU_s=61.826 ms/orbit=0.0538
+exit_code=0
+ 24 I?C_Xb@o_ attachments=(1, 8, 80, 1) edges=12 aut=8 labelled=104198400 orbits=1201248 pairs=2575332
+   exhausted=1201248 refined=60 failed=0 direct_violations=0 CPU_s=60.307 ms/orbit=0.0502
+exit_code=0
+ 22 I???X_sqO attachments=(1, 1, 10, 0) edges=11 aut=4 labelled=10549440 orbits=1113120 pairs=2316480
+   exhausted=1113120 refined=2749 failed=0 direct_violations=0 CPU_s=62.797 ms/orbit=0.0564
+exit_code=0
+ 25 I??Z?p``_ attachments=(1, 10, 80, 0) edges=12 aut=8 labelled=94435200 orbits=1207860 pairs=2806800
+   exhausted=1207860 refined=966 failed=0 direct_violations=0 CPU_s=66.466 ms/orbit=0.0550
+exit_code=0
+ 29 I?Cg`@B_o attachments=(0, 1, 66, 2) edges=11 aut=4 labelled=15174720 orbits=1464798 pairs=3043512
+   exhausted=1464798 refined=572 failed=0 direct_violations=0 CPU_s=72.379 ms/orbit=0.0494
+exit_code=0
+ 27 I???GSs}? attachments=(1, 1, 5, 0) edges=11 aut=4 labelled=11404800 orbits=1373640 pairs=2860800
+   exhausted=1373640 refined=20448 failed=0 direct_violations=0 CPU_s=133.825 ms/orbit=0.0974
+exit_code=0
+ 30 I??H`hAaG attachments=(1, 2, 20, 0) edges=11 aut=2 labelled=10090080 orbits=1676760 pairs=3642240
+   exhausted=1676760 refined=2341 failed=0 direct_violations=0 CPU_s=89.612 ms/orbit=0.0534
+exit_code=0
+ 31 I???Wxak? attachments=(1, 4, 40, 0) edges=11 aut=2 labelled=10274400 orbits=1767480 pairs=3724800
+   exhausted=1767480 refined=36 failed=0 direct_violations=0 CPU_s=86.844 ms/orbit=0.0491
+exit_code=0
+ 32 I?OP?KwoO attachments=(1, 2, 16, 2) edges=11 aut=2 labelled=11577600 orbits=1792176 pairs=3801384
+   exhausted=1792176 refined=60 failed=0 direct_violations=0 CPU_s=89.031 ms/orbit=0.0497
+exit_code=0
