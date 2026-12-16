@@ -129,7 +129,7 @@ python3 -IB m8_2.py negative --classes 500
 
 ## The nine-edge graph H5:m9#1 = K₅ − e: a 300-orbit pilot
 
-**[computation]** H5:m9#1 is $K_5$ without the edge $34$; in catalog order its edges are $01,02,03,04,12,13,14,23,24$. Its 5,520 star-order orbits (table above) are too many for one task, so this section reports a **pilot**: 300 orbits drawn uniformly without replacement by `random.Random(530).sample(range(5520), 300)`. **It does not claim that every rule on this graph is covered**: the other 5,220 orbits were not run. [Pilot runner](pilot_m9.py) · [Replay script](run_pilot_m9.sh)
+**[computation]** H5:m9#1 is $K_5$ without the edge $34$; in catalog order its edges are $01,02,03,04,12,13,14,23,24$. The pilot drew 300 of its 5,520 star-order orbits uniformly without replacement using `random.Random(530).sample(range(5520), 300)`. The four later runs cover the other 5,220 orbits. [Pilot runner](pilot_m9.py) · [Replay script](run_pilot_m9.sh) · [Full census](#k5-minus-edge-full-run)
 
 **[computation]** All 913,293 classes in the 300 sampled orbits passed. They represent 10,959,516 labelled rules, twelve per class, so no pilot class is fixed by a non-trivial automorphism. Each class was certified on the whole box $[0,1]^9$ for the full odd-set inequality with $S=V(H)$, $\sum_{e}\pi_e(2-\pi_e)\gamma_e^2\le2$ over all nine edges. Orbits had 152–30,116 classes (median 2,070, mean 3,044). The bisection used 865,699 cuts in total and reached depth 4. No class failed, so the per-orbit table lists no witnesses of failure. [Per-orbit classes, verdicts, cuts, CPU and table digests](logs/m9_1_pilot_orbits.tsv) · [Run log](logs/m9_1_pilot.log)
 
@@ -179,4 +179,76 @@ WORKERS=4 ./run_pilot_m9.sh deletion "$pilot_dir"
 ./run_pilot_m9.sh negative "$pilot_dir"
 OPENBLAS_NUM_THREADS=1 WORKERS=4 ./run_pilot_m9.sh pilot "$pilot_dir"
 python3 -B pilot_m9.py run "$pilot_dir/one" --ids 2693 2652 4969   # any explicit orbit list
+```
+
+<a id="k5-minus-edge-full-run"></a>
+
+## K₅ − e: the full run
+
+**[computation]** All **15,594,103** generic positive maximum-weight matching rule classes on $K_5-e$ satisfy
+$$
+\sum_{e\in E(K_5-e)}\pi_e(2-\pi_e)\gamma_e^2\le 2
+\qquad(\pi\in[0,1]^9).
+$$
+The seed-530 pilot covers 300 star-order orbits. The four further runs cover the remaining IDs by residue modulo four. Together they contain every ID from 0 through 5,519 exactly once. Every orbit has as many certificates as classes and zero failures. Their labelled multiplicities sum to 187,129,236. [Merge checker](merge_m9.py) · [Merge and control log](logs/m9_1_merge.log)
+
+**[computation]** The CPU columns give worker-seconds from the accepted orbit tables and deletion logs. Each nine-edge class has six deletions of type H5:m8#1 and three of type H5:m8#2. The last two columns count restrictions with multiplicity.
+
+| Run | Orbits | Classes certified | Enumeration CPU | Certificate CPU | Deletion CPU | H5:m8#1 restrictions | H5:m8#2 restrictions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Pilot](logs/m9_1_pilot_orbits.tsv) | 300 | 913,293 | 2,209.423 | 3,567.759 | 1,272.3 | 5,479,758 | 2,739,879 |
+| [Residue 0](logs/m9_1_full_0_orbits.tsv) | 1,309 | 3,717,603 | 8,861.655 | 10,305.529 | 5,478.2 | 22,305,618 | 11,152,809 |
+| [Residue 1](logs/m9_1_full_1_orbits.tsv) | 1,307 | 3,617,726 | 8,548.559 | 10,186.942 | 5,204.9 | 21,706,356 | 10,853,178 |
+| [Residue 2](logs/m9_1_full_2_orbits.tsv) | 1,300 | 3,644,161 | 8,282.509 | 9,809.155 | 5,258.0 | 21,864,966 | 10,932,483 |
+| [Residue 3](logs/m9_1_full_3_orbits.tsv) | 1,304 | 3,701,320 | 9,156.598 | 10,716.714 | 5,451.4 | 22,207,920 | 11,103,960 |
+| **Total** | **5,520** | **15,594,103** | **37,058.744** | **44,586.099** | **22,664.8** | **93,564,618** | **46,782,309** |
+
+**[computation]** The 140,346,927 restrictions all matched their target catalog, with zero misses and zero pending checks. The union of the five hit files equals both catalogs key for key, covering **628,330 of 628,330** classes of H5:m8#1 and **356,406 of 356,406** classes of H5:m8#2. The fresh pilot deletion check reconstructed all 913,293 tables, matched every certified orbit digest and produced 347,139 distinct hits in the first catalog and 219,407 in the second. [Pilot hit archive](logs/m9_1_pilot_hits.tsv.gz) · [H5:m8#1 catalog](logs/m8_1_classes.jsonl.gz) · [H5:m8#2 catalog](logs/m8_2_classes.jsonl.gz)
+
+**[computation]** A fresh run of the 300 pilot orbits with their original checkers reproduced all 913,293 classes. Every non-timing TSV field matched, including the cut histograms and table digests. Both the integer-witness archive and the sorted pilot hit archive reproduced byte for byte. [Replay transcript](logs/m9_1_merge.log)
+
+**[computation]** Omitting any one hit file leaves both catalogs complete. Even before adding the pilot, every key occurs in at least two distinct residue parts. Omitting both residues 0 and 2 leaves **1,744 missing H5:m8#1 keys** and still covers every H5:m8#2 key. The first missing class is orbit 453, key 2261. This control exits with status 1. A separate input check rejects an empty residue-0 hit file because its deletion log records 590,761 and 340,672 distinct hits. [Control log and checksum of the full missing-key list](logs/m9_1_merge.log)
+
+**[proved]** Each eight-edge class extends to a nine-edge rule. Take a representative whose eight positive weights have distinct subset sums, as in the integer-witness construction above. Give the new edge a weight greater than their sum. The two families of subset sums, with and without the new edge, are disjoint and internally distinct. On each retained subset of the old edges the original matching still maximizes the extended weights. Passing to a different representative of the nine-edge class merely relabels the deleted edge and its restriction. Looking up all nine deletions therefore reaches both complete catalogs if the census is exhaustive. [Deletion maps and lookup](deletion_m9.py)
+
+**[computation]** Every five-vertex odd-set inequality with $H[S]\ne K_5$ holds for every matching rule on every line graph $L(H)$, including randomized rules. For nine induced edges, $H[S]$ is $K_5-e$. The support-function lemma extends its certified inequality to every rule at positive retentions. For a fixed rule, each $\gamma_e$ is a polynomial in the other retentions, so the inequality also holds on the boundary. Lemma L2 preserves these marginals on restriction to the induced edges. The two eight-edge cases are covered above. When $H[S]$ has at most seven edges, its line graph has at most seven vertices and the seven-vertex theorem applies. [Support-function Lemma 1d](../cmax/NOTES.md) · [Locality Lemma L2](NOTES.md) · [Seven-vertex theorem](../exact7/NOTES.md)
+
+### Reproducing the merge
+
+Run the standard-library merge from the `linegraph` directory. The control command writes the target graph, orbit ID and class key of each missing class to a tab-separated file and exits with status 1.
+
+```sh
+python3 -ISB merge_m9.py merge
+work=$(mktemp -d)
+python3 -ISB merge_m9.py merge --omit-hits 0 2 --list-missing "$work/missing.tsv"
+```
+
+**[computation]** The three-orbit replay below reproduced 1,840 certified classes. All of its 1,898 distinct H5:m8#1 hits and 1,003 distinct H5:m8#2 hits occur in the pilot archive. The enumeration uses NumPy and SciPy.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+python3 -B pilot_m9.py run "$work/sample" --ids 2201 2643 2221 --workers 2
+python3 -B pilot_m9.py export "$work/sample" "$work/sample.tsv" "$work/sample.jsonl.gz"
+python3 -B deletion_m9.py check "$work/sample" "$work/sample-del" --workers 2
+python3 -ISB merge_m9.py pilot "$work/sample.tsv" "$work/sample" "$work/sample-del"
+```
+
+For the full pilot replay, use the checker recorded in each orbit's TSV row. The original run used `girth5` for 32 orbits and `np_certify` for 268. The second enumeration command resumes from the first group's checkpoints. The deletion inputs can be unpacked from either copy of the reproduced witness archive.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+ids=$(awk '$2 == "girth5" {print $1}' logs/m9_1_pilot_orbits.tsv)
+python3 -B pilot_m9.py run "$work/girth5" --ids $ids --impl girth5 --workers 2
+mkdir "$work/pilot"
+ln "$work"/girth5/orbit_*.json "$work/pilot/"
+python3 -B pilot_m9.py run "$work/pilot" --seed 530 --count 300 --workers 2
+python3 -B pilot_m9.py export "$work/pilot" "$work/pilot.tsv" "$work/m9_1_pilot_witnesses.jsonl.gz"
+cmp "$work/m9_1_pilot_witnesses.jsonl.gz" logs/m9_1_pilot_witnesses.jsonl.gz
+python3 -B pilot_m9.py unpack "$work/m9_1_pilot_witnesses.jsonl.gz" "$work/unpacked"
+python3 -B deletion_m9.py check "$work/unpacked" "$work/del" --workers 2
+python3 -ISB merge_m9.py pilot "$work/pilot.tsv" "$work/unpacked" "$work/del" \
+    --write-hits "$work/m9_1_pilot_hits.tsv.gz"
+cmp "$work/m9_1_pilot_hits.tsv.gz" logs/m9_1_pilot_hits.tsv.gz
 ```

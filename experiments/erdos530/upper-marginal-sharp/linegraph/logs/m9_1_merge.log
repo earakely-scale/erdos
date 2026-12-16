@@ -1,0 +1,117 @@
+$ python3 -ISB merge_m9.py merge
+part orbits classes labelled certified failed enum_cpu_s cert_cpu_s deletion_cpu_s restrictions_m8#1 restrictions_m8#2
+pilot 300 913293 10959516 913293 0 2209.423 3567.759 1272.3 5479758 2739879
+0 1309 3717603 44611236 3717603 0 8861.655 10305.529 5478.2 22305618 11152809
+1 1307 3617726 43412712 3617726 0 8548.559 10186.942 5204.9 21706356 10853178
+2 1300 3644161 43729932 3644161 0 8282.509 9809.155 5258.0 21864966 10932483
+3 1304 3701320 44415840 3701320 0 9156.598 10716.714 5451.4 22207920 11103960
+TOTAL 5520 15594103 187129236 15594103 0 37058.744 44586.099 22664.8 93564618 46782309
+orbit_ids=0..5519 missing=0 repeated=0 run_log_rows=5520
+all five deletion summaries match both catalog SHA-256 digests
+hits files omitted: none
+hit_file distinct_m8#1 distinct_m8#2
+pilot 347139 219407
+0 590761 340672
+1 586927 341234
+2 588625 345806
+3 588406 338388
+H5:m8#1 catalog=628330 hit=628330 missing=0
+H5:m8#1 minimum_residue_files_per_key=2 keys_in_exactly_two_residue_files=9664
+H5:m8#2 catalog=356406 hit=356406 missing=0
+H5:m8#2 minimum_residue_files_per_key=2 keys_in_exactly_two_residue_files=610
+single file omitted   missing_m8#1 missing_m8#2
+pilot 0 0
+0 0 0
+1 0 0
+2 0 0
+3 0 0
+coverage: PASS
+rc=0 (expected 0)
+
+$ python3 -ISB merge_m9.py merge --omit-hits 0 2 --list-missing WORK/missing-0-2.tsv
+part orbits classes labelled certified failed enum_cpu_s cert_cpu_s deletion_cpu_s restrictions_m8#1 restrictions_m8#2
+pilot 300 913293 10959516 913293 0 2209.423 3567.759 1272.3 5479758 2739879
+0 1309 3717603 44611236 3717603 0 8861.655 10305.529 5478.2 22305618 11152809
+1 1307 3617726 43412712 3617726 0 8548.559 10186.942 5204.9 21706356 10853178
+2 1300 3644161 43729932 3644161 0 8282.509 9809.155 5258.0 21864966 10932483
+3 1304 3701320 44415840 3701320 0 9156.598 10716.714 5451.4 22207920 11103960
+TOTAL 5520 15594103 187129236 15594103 0 37058.744 44586.099 22664.8 93564618 46782309
+orbit_ids=0..5519 missing=0 repeated=0 run_log_rows=5520
+all five deletion summaries match both catalog SHA-256 digests
+hits files omitted: 0, 2
+hit_file distinct_m8#1 distinct_m8#2
+pilot 347139 219407
+1 586927 341234
+3 588406 338388
+H5:m8#1 catalog=628330 hit=626586 missing=1744
+H5:m8#2 catalog=356406 hit=356406 missing=0
+missing class: H5:m8#1 453 2261
+missing class: H5:m8#1 453 2293
+missing class: H5:m8#1 453 2295
+missing class: H5:m8#1 453 2301
+missing class: H5:m8#1 453 2303
+coverage: FAIL
+rc=1 (expected 1)
+
+missing list: 1744 triples, SHA-256=d45d3b3561e207748769f3c5d30bced575c27ae3a185b852df1615fffe07b638
+
+Single-part integrity control: the residue-0 hits file is an empty gzip in a scratch copy.
+$ python3 -ISB merge_m9.py --logs SCRATCH merge
+invalid census input: m9_1_full_0: deletion log reports (590761, 340672) distinct hits, file contains (0, 0)
+part orbits classes labelled certified failed enum_cpu_s cert_cpu_s deletion_cpu_s restrictions_m8#1 restrictions_m8#2
+pilot 300 913293 10959516 913293 0 2209.423 3567.759 1272.3 5479758 2739879
+0 1309 3717603 44611236 3717603 0 8861.655 10305.529 5478.2 22305618 11152809
+rc=2 (expected 2)
+
+$ python3 -ISB merge_m9.py pilot WORK/sample.tsv WORK/sample WORK/sample-del  # 2201, 2643, 2221
+pilot replay: orbits=3 classes=1840 all TSV columns match except measured CPU times
+verified deletion inputs, zero misses and pending; distinct hits: H5:m8#1=1898 H5:m8#2=1003
+pilot hits: subset of archive
+rc=0 (expected 0)
+
+pilot_m9.py run WORK/girth5 with the 32 IDs using --impl girth5
+verdict: 32/32 orbits finished, 0 with a failing class (0 failing classes)
+rc=0
+
+pilot_m9.py run WORK/run --seed 530 --count 300 --workers 2 (32 reference checkpoints reused)
+H5:m9#1 orbits=5520 sample seed=530 count=300 todo=268 bound=2 workers=2
+first bounded invocation rc=124 with 265 saved orbits
+H5:m9#1 orbits=5520 sample seed=530 count=300 todo=35 bound=2 workers=2
+verdict: 300/300 orbits finished, 0 with a failing class (0 failing classes)
+rc=0
+
+$ python3 -B pilot_m9.py export WORK/run WORK/pilot.tsv WORK/m9_1_pilot_witnesses.jsonl.gz
+exported 300 orbits, 913293 classes
+rc=0
+
+Replayed checker counts: girth5=32 np_certify=268
+Fresh worker CPU seconds: enumeration=2005.308 certification=3109.141
+
+$ cmp WORK/m9_1_pilot_witnesses.jsonl.gz logs/m9_1_pilot_witnesses.jsonl.gz
+rc=0
+SHA-256 m9_1_pilot_witnesses.jsonl.gz 2c7962e7eb47222286bedb807a9437e89466f806d854935a76994b171da557dd
+
+$ python3 -B deletion_m9.py check WORK/unpacked WORK/deletions --workers 1
+TOTAL orbits=300 classes=913293 tables_sha256_ok=True misses=0 cpu=1235.0
+TOTAL H5:m8#1: restrictions_checked=5479758 pending=0 distinct_classes_hit=347139
+TOTAL H5:m8#2: restrictions_checked=2739879 pending=0 distinct_classes_hit=219407
+rc=0
+
+$ python3 -ISB WORK/hits.py WORK/deletions logs/m9_1_pilot_hits.tsv.gz  # four parts' writer
+566546 distinct H5:m8 classes hit
+rc=0
+
+$ python3 -ISB merge_m9.py pilot WORK/pilot.tsv WORK/unpacked WORK/deletions
+pilot replay: orbits=300 classes=913293 all TSV columns match except measured CPU times
+verified deletion inputs, zero misses and pending; distinct hits: H5:m8#1=347139 H5:m8#2=219407
+pilot hits: equal to archive
+rc=0
+
+$ python3 -ISB merge_m9.py pilot WORK/pilot.tsv WORK/unpacked WORK/deletions --write-hits WORK/m9_1_pilot_hits.tsv.gz
+pilot replay: orbits=300 classes=913293 all TSV columns match except measured CPU times
+verified deletion inputs, zero misses and pending; distinct hits: H5:m8#1=347139 H5:m8#2=219407
+rc=0
+
+$ cmp WORK/m9_1_pilot_hits.tsv.gz logs/m9_1_pilot_hits.tsv.gz
+rc=0
+SHA-256 m9_1_pilot_hits.tsv.gz f0bbe38b347417ad3b0804922a01c286e0d3f95f988fe2e96ed5d59c4d38a8df
