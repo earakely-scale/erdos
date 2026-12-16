@@ -181,6 +181,7 @@ import ErdosSwarm.Erdos394Lower
 import ErdosSwarm.Erdos397
 import ErdosSwarm.Erdos712Limit
 import ErdosSwarm.Erdos712Turan
+import ErdosSwarm.Erdos395One
 import FormalConjectures.ErdosProblems.«707»
 import ErdosSwarm.Erdos91Three
 import ErdosSwarm.Erdos91Five
@@ -1329,6 +1330,12 @@ theorem erdos_394_variants_lower_bound : type_of% @_root_.Erdos394.erdos_394.var
 namely `M = {a, 2a+2, c}`, `N = {a+1, 2a, c+1}` with `c = 8a² + 8a + 1`, `a ≥ 2`. -/
 theorem erdos_397 : type_of% @_root_.Erdos397.erdos_397 :=
   ErdosSwarm.Erdos397.erdos_397
+
+/-- Erdős #395, `variants.one` (research solved, Carnielli–Carolino): Erdős's original question
+with radius `1` in place of `√2` has a negative answer. For `n = 2` and `z = (1, i)` every signed
+sum `±1 ± i` has norm `√2 > 1`, so no sign pattern counts and `c / 2 ≤ 0` contradicts `c > 0`. -/
+theorem erdos_395_variants_one : type_of% @_root_.Erdos395.erdos_395.variants.one :=
+  ErdosSwarm.Erdos395.one
 
 theorem erdos_5_westzynthius : type_of% @Erdos5.erdos_5.variants.westzynthius := by
   obtain ⟨n, hn, hgap⟩ := Filter.extraction_forall_of_frequently

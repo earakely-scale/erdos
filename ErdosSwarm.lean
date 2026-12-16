@@ -1168,6 +1168,7 @@ import ErdosSwarm.Erdos392
 import ErdosSwarm.Erdos394Lower
 import ErdosSwarm.Erdos388Small
 import ErdosSwarm.Erdos396Small
+import ErdosSwarm.Erdos395One
 import ErdosSwarm.Erdos397
 import ErdosSwarm.Erdos389Small
 import ErdosSwarm.Erdos382Small
