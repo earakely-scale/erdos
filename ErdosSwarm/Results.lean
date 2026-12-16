@@ -85,6 +85,7 @@ import ErdosSwarm.Erdos1028Main
 import ErdosSwarm.Erdos18Factorial
 import ErdosSwarm.Erdos1113Sierpinski
 import ErdosSwarm.Erdos682Dickson
+import ErdosSwarm.Erdos684Lower
 import ErdosSwarm.Erdos670
 import ErdosSwarm.Erdos1070
 import ErdosSwarm.Erdos1066Pollack
@@ -857,6 +858,11 @@ theorem erdos_667_variants_endpoint : type_of% @_root_.Erdos667.erdos_667.varian
 they are consecutive primes and every number between them has least prime factor `< 18`. -/
 theorem erdos_682_variants_dickson_counterexample : type_of% @_root_.Erdos682.erdos_682.variants.dickson_counterexample :=
   ErdosSwarm.Erdos682.dickson_counterexample
+
+/-- Erdős #684, lower bound: for arbitrarily large `n > 1`, every `k ≤ (log n)/8` has
+`C(n, k)` prime to every prime `≤ k` (`n = lcm(1, …, K) · K# - 1`, Lucas and Chebyshev). -/
+theorem erdos_684_lower_bound : type_of% @_root_.Erdos684.erdos_684.lower_bound :=
+  ErdosSwarm.Erdos684.lower_bound
 
 /-- Erdős #670, the trivial lower bound: `n ≠ 2` points in `ℝ^d` with separated distances have
 diameter at least `C(n, 2)`. -/
