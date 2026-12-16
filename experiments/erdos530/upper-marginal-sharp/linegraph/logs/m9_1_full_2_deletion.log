@@ -1,0 +1,4 @@
+deletion check: 1300 orbit files, 0 to do (0 saved results with other inputs rechecked), catalogs={'H5:m8#1': '/home/oas-cx-north-wren/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/logs/m8_1_classes.jsonl.gz', 'H5:m8#2': '/home/oas-cx-north-wren/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/logs/m8_2_classes.jsonl.gz'}, catalog sha256={'H5:m8#1': '73a0498f253e0437fcc3b0f6be6627ba47ce0d282965c7b917ece56dcd585e23', 'H5:m8#2': 'ce363a43bfa16eaa3d9c022fefbbd28a8464ceb98e622fb9b89c8fa4460a728b'}
+TOTAL orbits=1300 classes=3644161 tables_sha256_ok=True misses=0 cpu=5258.0
+TOTAL H5:m8#1: restrictions_checked=21864966 pending=0 distinct_classes_hit=588625
+TOTAL H5:m8#2: restrictions_checked=10932483 pending=0 distinct_classes_hit=345806
