@@ -312,6 +312,7 @@ import ErdosSwarm.Erdos370
 import ErdosSwarm.Erdos379
 import ErdosSwarm.Erdos727
 import ErdosSwarm.Erdos270Linear
+import ErdosSwarm.Erdos270EveryValue
 import ErdosSwarm.Erdos270Rational
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
@@ -2304,6 +2305,12 @@ A levelled greedy with a tie rule picks `f m ≥ K + 1` so that the remainder st
 `(0, t m K / K)`; the levels `K` are unbounded and the series is `31/10`. -/
 theorem erdos_270 : type_of% @_root_.Erdos270.erdos_270 :=
   ErdosSwarm.Erdos270Rational.rational
+
+/-- Erdős #270, `variants.every_value` (Crmarić–Kovač): every `α > 0` is the sum for some
+`f → ∞`. A prefix (`f = L` up to `3`, then harmonic terms `f = 1`) lands within `1/(N+2)`
+below `α`, a tie broken by `L ↦ L + 1`; the levelled greedy from `N + 1` covers the rest. -/
+theorem erdos_270_variants_every_value : type_of% @_root_.Erdos270.erdos_270.variants.every_value :=
+  ErdosSwarm.Erdos270EveryValue.every_value
 
 /-- Erdős #318, `variants.contain_single_even` (Erdős, via Sattler): an infinite `A` with exactly
 one positive even element `e` fails `P₁`. Take `f = 1` at `e` and `-1` elsewhere: a sum avoiding
