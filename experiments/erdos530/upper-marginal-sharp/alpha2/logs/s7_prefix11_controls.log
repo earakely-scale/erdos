@@ -1,0 +1,19 @@
+C5 refined=70/32 direct=68/32
+C5 first early exit verified candidate type=C5 graph6=Dhc prefix=(0, 1, 2, 3) shared=8 bound=34/16 direct=34/16
+C5 memo early exit verified candidate type=C5 graph6=Dhc prefix=(0, 1, 2, 3) shared=8 bound=34/16 direct=34/16
+C5 projected early exit verified candidate type=C5 graph6=Dhc prefix=(0, 1, 2, 3) shared=8 bound=34/16 direct=34/16
+Dhc all 7 candidate records match, proper_nodes=0
+Fhc?G all 0 candidate records match, proper_nodes=4
+Fhe?G all 9 candidate records match, proper_nodes=148
+type 5 proper coarse=1064/512 projected=962/512, terminal coarse=2102/1024 refined=1912/1024
+10 complete rows match s7_prefix10_all.log, including 2772 terminal refinements.
+I??GhOoo? counts 161280 3900 8280 0 0 304 0.000816 memo_s=0.002159 pilot_s=0.000958682 se_s=2.09704e-05
+IG??GSSe? counts 157104 49188 104592 0 0 5140 0.00557 memo_s=0.006979 pilot_s=0.00742924 se_s=0.000419082
+I???GSS}? counts 1101600 61410 128520 744 0 13334 0.016122 memo_s=0.017512 pilot_s=0.0126734 se_s=0.00177641
+I_??GSsM? counts 1579680 170148 357192 0 0 10979 0.008782 memo_s=0.010319 pilot_s=0.0140287 se_s=0.00236886
+I???Ogeu? counts 1044000 323580 677520 38 0 28647 0.01898 memo_s=0.020428 pilot_s=0.0272861 se_s=0.0029248
+I??GhOooG counts 1560960 213360 447180 0 0 11746 0.009601 memo_s=0.011249 pilot_s=0.0146019 se_s=0.00187452
+I???HTSe? counts 1020960 283620 597840 0 0 21335 0.015408 memo_s=0.017021 pilot_s=0.032291 se_s=0.00554108
+I??GhP?kG counts 1545120 417648 875712 64 0 27634 0.019484 memo_s=0.02105 pilot_s=0.0336323 se_s=0.0048025
+I??G`DDe? counts 1008000 274560 590400 30 0 19618 0.016474 memo_s=0.017348 pilot_s=0.0308377 se_s=0.00586527
+I???GSsu? counts 1049760 324780 678240 1896 0 39353 0.043762 memo_s=0.044267 pilot_s=0.0638151 se_s=0.0150358
