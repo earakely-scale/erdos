@@ -1,0 +1,14 @@
+graph C5K2 n 7 weights [1, 1, 1, 1, 1, 2, 2] K 2 rules 1718
+self-tests passed (every 50th rule, coefficients cross-checked against bern_check_g.py)
+rules verified with no split 1439 ; boxes per rule histogram {1: 1439, 5: 124, 7: 155}
+ALL VERIFIED
+rc=0 full_stdout_sha256=a399b58088581d80e25a1880c9095e44f89ad37f9dfda8c31ebfcb2489aaec90
+Full stdout matches logs/bern_C5K2.log up to its timing trailer.
+
+graph C5K3 n 8 weights [1, 1, 1, 1, 1, 2, 2, 2] K 2 rules 9530
+self-tests passed (every 50th rule, coefficients cross-checked against bern_check_g.py)
+rules verified with no split 7995 ; boxes per rule histogram {1: 7995, 5: 649, 7: 886}
+ALL VERIFIED
+rc=0 full_stdout_sha256=317075c60d8fd398f7cca9065fd6ab4a99e602f0083c3b7d75b560321980ddb8
+All 9530 per-rule box counts and depths match logs/bern_C5K3_{0,1,2,3}.log
+after interleaving the four archived lists.

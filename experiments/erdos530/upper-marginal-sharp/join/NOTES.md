@@ -251,6 +251,72 @@ Here $x(\overline{C_7})=\sum_{i=0}^6 x_i$. The rational vertex check solved all 
 
 **[proved]** Each labelled rule has a unique depth-18 prefix, so disjoint ranges covering job IDs 0 through 8,495 partition the labelled enumeration. A symmetry may send a rule into another range. The global symmetry-class count therefore comes from the union of the ranges' canonical representatives.
 
+## 5e. C₅ ∨ K₄ enumeration pilot
+
+**[computation]** The five rim vertices are numbered 0–4 and the four clique
+vertices 5–8. The graph check verifies that all 240 elements of the rim
+dihedral group times the clique permutation group preserve adjacency.
+The exact facet check solved all 5,005 choices of nine tight constraints.
+Its 15 vertices are the empty set, the nine singletons and the five nonadjacent
+rim pairs. [Facet log](logs/stab_C5K4.log)
+
+**[proved]** By Theorem J(c), each rim edge together with K₄ gives a
+six-vertex clique facet. Pairing the C₅ rank facet with the K₄ clique facet
+gives the only non-clique facet, $x(C_5)+2x(K_4)\le 2$. As in §5c, the
+remaining every-rule test is whether the marginal vector satisfies this
+inequality for every generic maximum-weight rule and every retention vector
+in $[0,1]^9$. Verifying it would extend Corollary J5″ to every perfect
+$P$ with $\omega(P)\le 4$ by the same clique restriction.
+
+**[computation]** The 497 branching subsets give 6,120 jobs at the default
+split depth of 18. These first 18 choices compare the weights at the two ends
+of an edge. Listing the comparison outcomes over all $9!$ vertex orders
+independently reproduced the entire set of job prefixes. We sampled 20 job
+IDs uniformly without replacement using `random.Random(530)` and ran them
+with two workers and the §5c LP guard.
+The leaf counts are labelled rules. For each of the 52,510 leaves, its positive
+integer weight vector selects the recorded unique winner on every branching
+subset. The log gives each job's SHA-256 over its concatenated choice vectors
+in DFS order. A fresh replay of jobs 458, 1837 and 3222 reproduced their 502,
+32 and 2,726 leaves, including the witnesses and search statistics.
+[Pilot log](logs/enum_C5K4_pilot.log)
+
+| Job | Leaves | Worker seconds | Job | Leaves | Worker seconds |
+|---:|---:|---:|---:|---:|---:|
+| 275 | 1,464 | 39.0 | 4009 | 1,008 | 28.1 |
+| 458 | 502 | 14.7 | 4146 | 5,752 | 160.2 |
+| 745 | 505 | 13.2 | 4520 | 1,629 | 45.8 |
+| 865 | 790 | 20.6 | 4565 | 11,728 | 335.1 |
+| 1403 | 7,835 | 216.3 | 4570 | 11,809 | 333.8 |
+| 1837 | 32 | 0.9 | 4969 | 654 | 17.0 |
+| 2331 | 137 | 3.8 | 5202 | 280 | 7.3 |
+| 2693 | 1,177 | 30.5 | 5766 | 392 | 11.0 |
+| 3189 | 198 | 5.5 | 6077 | 3,412 | 69.0 |
+| 3222 | 2,726 | 72.4 | 6114 | 480 | 15.3 |
+
+**[computation]** The sample took 1,439.5 worker-seconds. The projected time
+for all enumeration jobs is **122.4 ± 39.8 worker-hours** (one standard error).
+For $N=6120$ jobs and $n=20$ sampled times, the mean was $\bar t=71.975$ s
+and the sample standard deviation was $s=104.995$ s. The estimate is
+$N\bar t/3600$ with standard error $Ns\sqrt{(1-n/N)/n}/3600$.
+The job timer covers sample generation, prefix replay and tree search.
+Frontier construction, JSON output, the merge and Bernstein verification
+have separate costs.
+
+**[computation]** The estimate exceeds the 15-worker-hour cutoff. The
+proposed split is 102 resumable job ranges $[60j,60(j+1))$, $0\le j<102$,
+averaging 72 worker-minutes per range. The later merge must handle the
+singleton mask 256 for vertex 8 and take the union of the ranges' canonical
+rule lists. The current parallel merge uses one-byte masks. The connected-set
+enumerator has a two-byte encoding. The every-rule inequality on C₅ ∨ K₄
+remains open. [Parallel merge](merge_par.py) · [Two-byte encoding](../antihole/enum_conn.py)
+
+**[computation]** The Bernstein regression runs with `--crosscheck` verified
+all 1,718 classes on C₅ ∨ K₂ and all 9,530 on C₅ ∨ K₃. The first run
+reproduced the archived output. In the second, every class had the same box
+count and subdivision depth as in the four archived interleaved runs.
+[Regression log](logs/bern_C5K4_registration.log)
+
 ## 6. Float hill-climb [numerical, best point rechecked exactly]
 
 `climb JOIN --starts 60 --iters 1500` (seed 1) maximizes the float gauge sum for the generic maximum rule over (log a, logit π). It rounds the best point to π ∈ (1/10⁶)ℤ and recomputes it exactly. Results: `logs/climb_*.log` (see the table filled in below).
@@ -310,6 +376,103 @@ python3 -B indep_sample_W8.py logs/rules_exact_A7K1.json.gz --graph A7K1 --sampl
 mkdir /tmp/gc && cp /tmp/jobs_A7K1/frontier.json /tmp/gc/ && (cd /tmp/gc && LP_GUARD=1 python3 -B $OLDPWD/enum_jobs.py A7K1 . 1 197 237 296 385 617 879 1326 1497 1617 2078)
 python3 -B cmp_jobs.py /tmp/jobs_A7K1 /tmp/gc                                     # guard check: 10 of 10 identical
 ```
+
+For the §5e pilot, run the following in the same join directory. It writes a fresh
+depth-18 frontier, stops the single enumeration worker when the frontier is ready,
+and runs the 20 sampled jobs. It checks each witness directly using the 15
+stable sets. Set `C5K4_JOBS='458 1837 3222'` for the three-job replay.
+Set `C5K4_DIR` to an existing pilot directory to reuse its finished jobs.
+
+```sh
+c5k4_dir=${C5K4_DIR:-$(mktemp -d)}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LP_GUARD=1
+python3 -B join_exact.py stab C5K4
+python3 -B - "$c5k4_dir" ${C5K4_JOBS:-} <<'PY'
+import hashlib
+import itertools
+import json
+import math
+import random
+import statistics
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+work = Path(sys.argv[1]).resolve()
+cmd = [sys.executable, "-Bu", "join_exact.py", "enum", "C5K4",
+       str(work / "rules.json"), "--jobs", str(work), "--workers", "1"]
+with subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True) as proc:
+    for line in proc.stdout:
+        print(line, end="", flush=True)
+        if line.startswith("jobs to run "):
+            proc.terminate()
+            break
+    else:
+        raise RuntimeError("enumerator stopped before reporting the frontier")
+
+frontier = json.loads((work / "frontier.json").read_text())
+N = len(frontier)
+# Pairs in mask order. Each edge branches on its two singleton choices.
+edges = [(u, v) for v in range(9) for u in range(v) if v >= 5 or v - u in (1, 4)]
+first_edges = edges[:18]
+prefixes = {tuple(w[v] > w[u] for u, v in first_edges)
+            for w in itertools.permutations(range(9))}
+assert len(prefixes) == N == 6120 and prefixes == {tuple(ch) for ch, _ in frontier}
+sample = sorted(random.Random(530).sample(range(N), 20))
+ids = sorted(map(int, sys.argv[2:])) or sample
+assert len(ids) == len(set(ids)) and set(ids) <= set(sample)
+subprocess.run([sys.executable, "-Bu", "enum_jobs.py", "C5K4", str(work), "2",
+                *map(str, ids)], check=True)
+
+# The empty set, nine singletons and five nonadjacent rim pairs, in mask order.
+stable = sorted([0] + [1 << v for v in range(9)] +
+                [(1 << v) | (1 << ((v + 2) % 5)) for v in range(5)])
+bits = np.array([[(s >> v) & 1 for v in range(9)] for s in stable], dtype=np.int64)
+branches = []
+for subset in sorted(range(512), key=lambda x: (x.bit_count(), x)):
+    allowed = [s for s in stable if s & subset == s]
+    maximal = [stable.index(s) for s in allowed
+               if not any(s != t and s & t == s for t in allowed)]
+    if len(maximal) > 1:
+        branches.append(maximal)
+assert len(branches) == 497
+
+times = []
+for i in ids:
+    job = json.loads((work / f"job_{i:05d}.json").read_text())
+    assert job["job"] == i and job["prefix"] == frontier[i][0]
+    choices, weights = zip(*job["leaves"])
+    rows = [bytes(row) for row in choices]
+    assert len(set(rows)) == len(rows)
+    recorded = np.asarray(choices)
+    assert recorded.shape == (len(rows), len(branches))
+    assert (recorded[:, :18] == job["prefix"]).all()
+    a = np.asarray(weights)
+    assert a.dtype.kind in "iu" and a.min() >= 1 and a.max() <= (2**63 - 1) // 9
+    scores = a.astype(np.int64) @ bits.T
+    for b, maximal in enumerate(branches):
+        values = scores[:, maximal]
+        winners = values == values.max(axis=1, keepdims=True)
+        assert (winners.sum(axis=1) == 1).all()
+        assert (values.argmax(axis=1) == recorded[:, b]).all()
+    print(i, len(rows), job["seconds"], hashlib.sha256(b"".join(rows)).hexdigest())
+    times.append(job["seconds"])
+if ids == sample:
+    se = N * statistics.stdev(times) * math.sqrt((1 - len(ids) / N) / len(ids))
+    print("projected worker-hours", N * statistics.mean(times) / 3600, "SE", se / 3600)
+PY
+```
+
+The §5e registration regressions use the two full class lists.
+
+```sh
+python3 -B join_exact.py bern C5K2 logs/rules_exact_C5K2.json --crosscheck
+gzip -dc logs/rules_exact_C5K3.json.gz > "$c5k4_dir/rules_C5K3.json"
+python3 -B join_exact.py bern C5K3 "$c5k4_dir/rules_C5K3.json" --crosscheck
+```
+
 W8 (§5b), at load ~12–20 on 4 cores: enum jobs about 3 worker-hours, merge_par.py 8 min with 4 processes, bern about 15 min in 4 chunks, the negative control 2 min.
 A7K1 (§5d), at load ~9–20 on 4 cores: enum jobs 18.0 worker-hours (3 workers, 16 pieces), merge_par.py 20 min with 4 processes, bern about 80 min of wall time in 32 chunks, 4 at a time (8 waves), the negative control (544 classes) 31 s, the sampler 38 s, the guard check 3 min.
 C5K3 (§5c), at load ~12–17 on 4 cores: enum jobs 4.88 worker-hours, merge_par.py 17 min with 4 processes, bern 7 min in 4 chunks, the negative control (953 classes) 1 min, the sampler 1 min.

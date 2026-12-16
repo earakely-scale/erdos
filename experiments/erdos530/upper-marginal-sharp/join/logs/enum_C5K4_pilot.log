@@ -1,0 +1,36 @@
+graph=C5K4 branch=497 depth=18 DFS_samples=60000 DFS_seed=1
+jobs=6120 sample=20 sample_seed=530 workers=2 LP_GUARD=1
+Python=3.12.3 numpy=1.26.4 scipy=1.11.4 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+frontier_sha256=e8064990d1e5d4192237e26ef1361a712d04ca5144a5044bd9a1c7ce1937c187
+job leaves worker_seconds choices_sha256
+275 1464 39.0 496d8c3031b9a7709befa796faac63b2acbee3a435f70fe6975dd3c337df241d
+458 502 14.7 e35608fe5e3a14df42e6d16f5a3685d7bcb7f01923dbb3c9bfd6059407ab621a
+745 505 13.2 50592f5a09493afe69933787c0ede9b1150b19d53f0daa635bf7b7784046beca
+865 790 20.6 04bd165b42b923f9e7026f0a34b2c296d5580e85c637d1c73cb795748143eb95
+1403 7835 216.3 c9bee5260f0095c3b260b59672d5acc8123488beca3e7c9bcfba0d45c554fb86
+1837 32 0.9 9ce7d7cfcdfdac7992c6afc1c79b13231821a14eeade029db3b7ab48ac06d9c9
+2331 137 3.8 cd733547a2e9ffbb0d987f1f4be1a373399dc2ba5aea60a399490ee078a7ce59
+2693 1177 30.5 9de7ae17d01b69508bfeb69c727e00ad1bdd83032c74c32a25e1639cbd8410d6
+3189 198 5.5 d07f154cb5eaf1f917fa7af2314c1668e9b4695c8e33efcf13a77b035d29f8ea
+3222 2726 72.4 3ba3038ccec540c6658df58894932bbef0b53f49de158d366888d1744e06d222
+4009 1008 28.1 20efe4e0bacaf28788134e84c38c7c94ddebaa1336549efacb59c5463c7d2012
+4146 5752 160.2 b0d0f88f3442f60f8f356a8c2aa6cbf38ed651c05c979773f98e032c5d892296
+4520 1629 45.8 09a6ddf3285c6cbe03c48762df047745bdf5758cc733294ccba666d2e012cd27
+4565 11728 335.1 c6982fc70fdaae364376a1254f135bb46b64064e2601bf92bbe513f23dc4ec86
+4570 11809 333.8 1b66502c45957432f0f8e06fd87cf38339e6f15ab9a988cb51014983bf74d0d8
+4969 654 17.0 49b17c42808ad7fd0d15697d417b02f9d8086bfa29ddb45dbdda206b51bc66fc
+5202 280 7.3 76dfb1ab614fa654b9c845b52ba14459524737e48b64672139d3703b2f31d4f4
+5766 392 11.0 45a052f3bf15c6b569317895d0b69e2e0e7e52db3484a11c4a38b02c477f1ee9
+6077 3412 69.0 f8ae80e800695a0d2dce5cb317d5c6c1856fd90ba34b66b64e153a746c71ec71
+6114 480 15.3 c21dedea1f7e0cba255fefac248cab1e468f3b1a0b94e0820895b45be94a1a2b
+sample_leaves=52510 worker_seconds=1439.5 mean_s=71.975 sample_sd_s=104.995
+estimated_enumeration_worker_hours=122.358 standard_error_hours=39.847
+Every sampled leaf has a distinct choice vector in its job and a positive integer
+witness with the declared unique winner on all 497 branching subsets.
+LP guard totals: 5441 non-optimal HiGHS calls retried with presolve off, 0 rescues
+all 20 jobs done
+elapsed_s=748.83 user_cpu_s=1395.82 system_cpu_s=45.21
+All 9! = 362880 vertex orders induce exactly the 6120 saved prefixes on the first 18 edges.
+Fresh replay: the depth-18 frontier is byte-identical.
+Jobs 458, 1837, 3222: every prefix, leaf, integer witness, DFS statistic
+and choice-vector SHA-256 matched (3260 leaves).

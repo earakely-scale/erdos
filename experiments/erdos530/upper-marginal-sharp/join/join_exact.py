@@ -9,6 +9,8 @@ by registering the join as a named graph of a stand-in `graphs` module (every ot
   C5K3 = C5 v K3: vertices 0..4 the rim C5, 5, 6 and 7 the triangle K3, every rim-triangle pair an edge.
          Symmetries: dihedral group of the rim x S3 on {5, 6, 7} (60 elements).
          Inequality for bern_fast (the only non-clique facet, Theorem J): x(rim) + 2 (x(5) + x(6) + x(7)) <= 2.
+  C5K4 = C5 v K4: vertices 0..4 the rim C5, 5..8 the clique. The 240 symmetries preserve the join facet
+         x(rim) + 2 x(K4) <= 2.
   A7K1 = complement of C7, v K1: vertices 0..6 the antihole (i ~ j iff |i - j| mod 7 not in {1, 6}), 7 the hub,
          every antihole-hub pair an edge.  Symmetries: dihedral group of the antihole, hub fixed (14 elements).
          extra_ineqs (for stab_check, as for the wheels W<n>): the antihole rank x(0..6) <= 2 and, last (the one
@@ -16,10 +18,10 @@ by registering the join as a named graph of a stand-in `graphs` module (every ot
   A7K2 = complement of C7, v K2: adjacent hubs 7 and 8. Its 28 symmetries also permit swapping the hubs.
          The join facet is x(0..6) + 2 (x(7) + x(8)) <= 2.
 
-Usage:  python3 join_exact.py enum C5K2|C5K3|A7K1|A7K2 OUT.json [enum_fast options]
+Usage:  python3 join_exact.py enum C5K2|C5K3|C5K4|A7K1|A7K2 OUT.json [enum_fast options]
         python3 join_exact.py merge C5K2|C5K3|A7K1 OUT.json --jobs DIR [--workers 4]   (merge_par.py: enum_fast's final phase in parallel)
-        python3 join_exact.py bern C5K2|C5K3|A7K1|A7K2 OUT.json [K]
-        python3 join_exact.py stab A7K1|A7K2         (../antihole/stab_check.py, unchanged)
+        python3 join_exact.py bern C5K2|C5K3|C5K4|A7K1|A7K2 OUT.json [K]
+        python3 join_exact.py stab C5K4|A7K1|A7K2     (../antihole/stab_check.py, unchanged)
 The enumeration and the Bernstein check are exactly those of ../antihole/NOTES.md §2 (exact certificates; the LP only
 steers the search), so their verdicts carry over.  Needs numpy and scipy, as the antihole scripts do."""
 import itertools, math, os, runpy, sys, types
@@ -32,7 +34,7 @@ sys.path.insert(0, HERE)
 from join_check import join_graph, side_graph  # noqa: E402
 
 
-JOINS = {'C5K2': 2, 'C5K3': 3}   # C5 v K<m>: the size m of the clique side
+JOINS = {'C5K2': 2, 'C5K3': 3, 'C5K4': 4}   # C5 v K<m>: the size m of the clique side
 
 
 def graph(name):
