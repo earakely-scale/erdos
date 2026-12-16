@@ -97,6 +97,7 @@ import ErdosSwarm.Erdos1074Init
 import ErdosSwarm.Erdos821Pillai
 import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
+import ErdosSwarm.Erdos110DeBruijnErdos
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos508Four
 import ErdosSwarm.Erdos232Hexagonal
@@ -976,6 +977,11 @@ theorem erdos_1063_variants_cambie_upper_bound : type_of% @_root_.Erdos1063.erdo
 `τ⊥(n) = k`, e.g. `n = p₁ ⋯ p_k` with each `pᵢ` above the product of the smaller ones. -/
 theorem erdos_1100_variants_eq_omega : type_of% @_root_.Erdos1100.erdos_1100.variants.eq_omega :=
   ErdosSwarm.Erdos1100.eq_omega
+
+/-- de Bruijn–Erdős: a graph with infinite chromatic number has, for every `n ≥ 1`, a finite
+subgraph with chromatic number exactly `n`, a solved variant of Erdős #110. -/
+theorem erdos_110_variants_de_bruijn_erdos : type_of% @_root_.Erdos110.erdos_110.variants.de_bruijn_erdos :=
+  ErdosSwarm.Erdos110DeBruijnErdos.de_bruijn_erdos
 
 /-- Erdős #508, Isbell's bound: the plane is 7-colourable, `χ(ℝ²) ≤ 7` (explicit brick colouring
 with squares of side `7/10`, row `j` shifted by `2.45·j` squares, colour = column mod 7). -/
