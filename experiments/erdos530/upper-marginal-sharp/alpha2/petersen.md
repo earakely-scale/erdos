@@ -80,6 +80,58 @@ Both timers started with the same rule table and included root construction and 
 
 One production part covers star-order IDs $[0,4524)$. For runs of about 43 CPU-minutes each, use consecutive endpoints 0, 213, 494, 897, 1310, 1853, 2584, 3335 and 4524. These boundaries use each order's class count, its group's two estimated costs per class and its recorded enumeration time. [Per-order census](logs/petersen_census.log) · [Group costs](logs/petersen_fast_projection.log)
 
+### Full census [computation]
+
+**[computation]** `petersen_fast.py orders` certified all **3,650,968 generic rule classes** in the 4,524 star orders of the accepted census. For each class it checked $2-S\ge0$ on the whole cube $[0,1]^{10}$. Every class passed by square subtraction: none passed at the root unaided, and none needed midpoint or adaptive subdivision. No violation or failed assertion occurred. The run took 33,480.8 process-CPU seconds (23,453.5 s certifying, 4,746.4 s DFS, 5,280.8 s for rule tables) on 4 shared cores at host load ~10–17, i.e. 9.17 ms per class. The projection above assumed 5.65 ms. [Full log](logs/petersen_full.log) · [Per-order census](logs/petersen_census.log)
+
+**Claim.** Every relabelling by $\operatorname{Aut}(L(K_5))=S_5$ permutes the ten coordinates of the cube and preserves $S$. So all **438,116,160 labelled generic rules** satisfy $x(V)\le2$ on $[0,1]^{10}$: these are the maximum-cardinality matching rules with a generic weight tiebreak. Lemma L1 of the line-graph reduction (the odd set $V(K_5)$, $b=2$) extends this to **every maximum-cardinality matching rule on $L(K_5)$, randomized included**, at every $\pi\in(0,1]^{10}$. For a fixed rule $S$ is a polynomial in $\pi$, so the bound holds on all of $[0,1]^{10}$. This settles, for maximum-cardinality rules, the question left open in the first paragraph of this note. [Lemma L1](../linegraph/NOTES.md)
+
+**Still open.** Rules that are not maximum-cardinality, e.g. positive maximum-weight rules on $K_5$, are not covered. Lemma L2 transfers an odd-set inequality from $L(H[S])$ to a larger $L(H)$ only when it holds for every rule on $L(H[S])$, since restriction does not preserve maximality. So this census does not give the $|S|=5$ inequality for maximum rules when $H[S]=K_5$ sits inside a larger $H$. That needs the census of every rule, or every positive maximum-weight rule, on $L(K_5)$. [Lemma L2](../linegraph/NOTES.md)
+
+**Run.** The eight ranges below ran as four parallel workers, each doing two ranges in sequence: (0–213, 213–494), (494–897, 897–1310), (1310–1853, 1853–2584), (2584–3335, 3335–4524). Each turn stopped them under `timeout` (`## rc=124`). The next turn resumed each range at its first missing order under a new `## run first stop`. The log lists the ranges in order. Within each range it gives the first run and then its resumes. It holds 32 `## run` blocks: the 8 first runs and 24 resumes, with 8 `## rc=0` and 24 `## rc=124`.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for r in "0 213" "213 494" "494 897" "897 1310" "1310 1853" "1853 2584" "2584 3335" "3335 4524"; do
+  echo "## run $r"; python3 -IBu petersen_fast.py orders $r; echo "## rc=$?"
+done >> logs/petersen_full.log
+```
+
+**Log check.** Run this from this directory. It asserts the following. There is exactly one `order=i` line for each $i\in[0,4524)$. Each line's `k` and `classes` equal that order's row of the census, and its four method counts sum to its classes. The classes total 3,650,968. Every `## rc=` is 0 or is followed by the resume of the same range. Every other line is a `## run` marker, a `CERTIFIED orders=…` trailer or a comment, so a `VIOLATION` line or a traceback fails the check.
+
+```sh
+python3 -I - <<'EOF'
+import re
+census = {int(l.split()[0]): tuple(map(int, l.split()[1:3]))
+          for l in open('logs/petersen_census.log') if l[:1].isdigit()}
+ORDER = re.compile(r'order=(\d+) k=(\d+) classes=(\d+) root=(\d+) squares=(\d+) midpoints=(\d+) adaptive=(\d+) ')
+seen, total, run, pending = set(), [0] * 5, None, None
+for line in open('logs/petersen_full.log').read().splitlines():
+    if line.startswith('## run '):
+        a, b = map(int, line.split()[2:])
+        assert run is None and pending in (None, (a, b)), line  # a nonzero rc is followed by its resume
+        run, nxt, pending = (a, b), a, None
+    elif line.startswith('## rc='):
+        assert run is not None and (line == '## rc=0') == (nxt == run[1]), line
+        pending, run = (None if line == '## rc=0' else (nxt, run[1])), None
+    elif line.startswith('order='):
+        m = ORDER.match(line)
+        i, k, c, *methods = map(int, m.groups())
+        assert run is not None and i == nxt and i not in seen and (k, c) == census[i], line
+        assert sum(methods) == c, line
+        seen.add(i); nxt = i + 1
+        total = [t + x for t, x in zip(total, [c] + methods)]
+    else:  # anything else, e.g. a VIOLATION line or a traceback, fails here
+        assert line.startswith(('CERTIFIED orders=', '# ')) or not line.strip(), line
+assert run is None and pending is None and seen == set(range(4524)) and total[0] == 3650968
+print('OK classes=%d root=%d squares=%d midpoints=%d adaptive=%d' % tuple(total))
+EOF
+```
+
+Expected output: `OK classes=3650968 root=0 squares=3650968 midpoints=0 adaptive=0`.
+
+**Replay.** `python3 -IBu petersen_fast.py orders i i+1` recomputes one order. Apart from the CPU fields, its `order=` line must equal the log's: `k`, `classes`, the four method counts and the SHA-256 of the order's rule tables. Order 0 is the largest, with 13,993 classes, and takes about 2 CPU-minutes.
+
 ## Replay
 
 From this directory, the certificate and face commands use the Python standard library. The recorded runs used Python 3.12.3, with NumPy 1.26.4 and SciPy 1.11.4 for the LP proposals.
