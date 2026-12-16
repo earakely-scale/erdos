@@ -32,6 +32,25 @@ theorem phiSeq_le (n : ℕ → ℕ) (k : ℕ) : phiSeq n k ≤ n k := by
   unfold phiSeq
   exact (Finset.card_filter_le _ _).trans (by simp)
 
+/-- At the first term, `phiSeq` counts every numerator from `1` to `n 0`. -/
+theorem phiSeq_zero (n : ℕ → ℕ) : phiSeq n 0 = n 0 := by
+  simp [phiSeq]
+
+/-- The average of the first `N` ratios is nonnegative. -/
+theorem phiAvg_nonneg (n : ℕ → ℕ) (N : ℕ) : 0 ≤ phiAvg n N := by
+  unfold phiAvg
+  positivity
+
+/-- The average of the first `N` ratios is at most one. -/
+theorem phiAvg_le_one (n : ℕ → ℕ) (N : ℕ) : phiAvg n N ≤ 1 := by
+  unfold phiAvg
+  refine div_le_one_of_le₀ ?_ (Nat.cast_nonneg _)
+  calc
+    _ ≤ ∑ _k ∈ Finset.range N, (1 : ℝ) :=
+      Finset.sum_le_sum fun k _ =>
+        div_le_one_of_le₀ (by exact_mod_cast phiSeq_le n k) (Nat.cast_nonneg _)
+    _ = N := by simp
+
 /-- If a prime `p` divides `n k` and no earlier term, then `n k - n k / p ≤ phiSeq n k`. -/
 theorem sub_div_le_phiSeq (n : ℕ → ℕ) {k p : ℕ} (hp : p.Prime) (hpk : p ∣ n k)
     (hnew : ∀ j < k, ¬ p ∣ n j) : n k - n k / p ≤ phiSeq n k := by
