@@ -1172,6 +1172,7 @@ import ErdosSwarm.Erdos1119Wetzel
 import ErdosSwarm.Erdos629NTwo
 import ErdosSwarm.Erdos629PropertyB
 import ErdosSwarm.Erdos629ErtLower
+import ErdosSwarm.Erdos629K33Gap
 import ErdosSwarm.Erdos794
 import ErdosSwarm.Erdos794FranklFurediCount
 import ErdosSwarm.Erdos794FranklFuredi
