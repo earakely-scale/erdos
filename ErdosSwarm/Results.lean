@@ -180,6 +180,7 @@ import ErdosSwarm.Erdos707Hall
 import ErdosSwarm.Erdos794
 import ErdosSwarm.Erdos395Sharp
 import ErdosSwarm.Erdos792AlonKleitman
+import ErdosSwarm.Erdos798Lower
 import ErdosSwarm.Erdos384Strict
 import ErdosSwarm.Erdos392
 import ErdosSwarm.Erdos394Lower
@@ -1335,6 +1336,11 @@ theorem erdos_767_variants_posa : type_of% @_root_.Erdos767.erdos_767.variants.p
 `28 = 3³ + 1` edges and neither `4` vertices spanning `3` edges nor `5` spanning `7`. -/
 theorem erdos_794 : type_of% @_root_.Erdos794.erdos_794 :=
   ErdosSwarm.Erdos794.erdos_794
+
+/-- Erdős #798, Erdős–Purdy: `n^{2/3} = O(t(n))`, where `t(n)` is the least number of points of
+`[1, n]²` whose spanned lines cover `[1, n]²` (in fact `n^{2/3} ≤ 6 t(n)` for `n ≥ 2`). -/
+theorem erdos_798_variants_lower_bound : type_of% @_root_.Erdos798.erdos_798.variants.lower_bound :=
+  ErdosSwarm.Erdos798Lower.lower_bound
 
 /-- Erdős #395, `variants.sharp` (research solved): the `1 / n` rate is best possible. With
 `z = 1` on the first `⌊n/2⌋` coordinates and `i` on the rest, `|A + B i| ≤ √2` forces both
