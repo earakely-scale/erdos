@@ -1,0 +1,40 @@
+$ WORKERS=4 ./run_pilot_m9.sh deletion DIR
+delete edge 0 (0, 1) -> H5:m8#2 edge map (0, 4, 5, 3, 6, 7, 1, 2)
+delete edge 1 (0, 2) -> H5:m8#2 edge map (0, 4, 5, 3, 1, 2, 6, 7)
+delete edge 2 (0, 3) -> H5:m8#1 edge map (1, 4, 7, 0, 3, 2, 6, 5)
+delete edge 3 (0, 4) -> H5:m8#1 edge map (1, 4, 7, 0, 2, 3, 5, 6)
+delete edge 4 (1, 2) -> H5:m8#2 edge map (0, 3, 1, 2, 4, 5, 6, 7)
+delete edge 5 (1, 3) -> H5:m8#1 edge map (1, 0, 3, 2, 4, 7, 6, 5)
+delete edge 6 (1, 4) -> H5:m8#1 edge map (1, 0, 2, 3, 4, 7, 5, 6)
+delete edge 7 (2, 3) -> H5:m8#1 edge map (0, 1, 3, 2, 4, 6, 5, 7)
+delete edge 8 (2, 4) -> H5:m8#1 edge map (0, 1, 2, 3, 4, 5, 6, 7)
+targets: {'H5:m8#1': 6, 'H5:m8#2': 3}
+maps rc=0
+unpacked 300 orbit files into DIR/unpacked
+unpack rc=0
+deletion check: 300 orbit files, 300 to do (0 saved results with other inputs rechecked), catalogs={'H5:m8#1': './logs/m8_1_classes.jsonl.gz', 'H5:m8#2': './logs/m8_2_classes.jsonl.gz'}, catalog sha256={'H5:m8#1': '73a0498f253e0437fcc3b0f6be6627ba47ce0d282965c7b917ece56dcd585e23', 'H5:m8#2': 'ce363a43bfa16eaa3d9c022fefbbd28a8464ceb98e622fb9b89c8fa4460a728b'}
+TOTAL orbits=300 classes=913293 tables_sha256_ok=True misses=0 cpu=1272.3
+TOTAL H5:m8#1: restrictions_checked=5479758 pending=0 distinct_classes_hit=347139
+TOTAL H5:m8#2: restrictions_checked=2739879 pending=0 distinct_classes_hit=219407
+check rc=0
+corrupted catalog DIR/m8_2_corrupt.jsonl.gz: removed class key 15661 of m8#2 orbit 607, hit by the first class of orbit 2693 (weights [513, 2562, 4612, 4104, 1040, 1568, 3648, 2176, 3328]) restricted to deletion of edge 0
+corrupt rc=0
+deletion check: 1 orbit files, 1 to do (0 saved results with other inputs rechecked), catalogs={'H5:m8#1': './logs/m8_1_classes.jsonl.gz', 'H5:m8#2': 'DIR/m8_2_corrupt.jsonl.gz'}, catalog sha256={'H5:m8#1': '73a0498f253e0437fcc3b0f6be6627ba47ce0d282965c7b917ece56dcd585e23', 'H5:m8#2': '37700fa7227b5ead4519ff810fb1472a0ec0198591bff76c82032d4d365f8ef6'}
+orbit=2693 classes=302 misses=5 distinct={'0:H5:m8#2': 74, '1:H5:m8#2': 27, '2:H5:m8#1': 35, '3:H5:m8#1': 16, '4:H5:m8#2': 103, '5:H5:m8#1': 66, '6:H5:m8#1': 44, '7:H5:m8#1': 69, '8:H5:m8#1': 105} cpu=0.469 [1/1]
+TOTAL orbits=1 classes=302 tables_sha256_ok=True misses=5 cpu=0.5
+TOTAL H5:m8#1: restrictions_checked=1812 pending=0 distinct_classes_hit=335
+TOTAL H5:m8#2: restrictions_checked=906 pending=0 distinct_classes_hit=204
+MISS 2693 {"deleted_edge": 0, "error": "full table absent from catalog", "target": "H5:m8#2", "weights": [513, 2562, 4612, 4104, 1040, 1568, 3648, 2176, 3328]}
+MISS 2693 {"deleted_edge": 0, "error": "full table absent from catalog", "target": "H5:m8#2", "weights": [32769, 98306, 196612, 180232, 49168, 65568, 163904, 82048, 114944]}
+MISS 2693 {"deleted_edge": 0, "error": "full table absent from catalog", "target": "H5:m8#2", "weights": [49153, 131074, 245764, 229384, 65552, 98336, 213056, 114816, 196864]}
+MISS 2693 {"deleted_edge": 0, "error": "full table absent from catalog", "target": "H5:m8#2", "weights": [32769, 163842, 278532, 262152, 49168, 81952, 196672, 114816, 180480]}
+MISS 2693 {"deleted_edge": 0, "error": "full table absent from catalog", "target": "H5:m8#2", "weights": [16385, 131074, 245764, 229384, 32784, 65568, 180288, 98432, 147712]}
+negative control (expected 1) rc=1
+deletion check: 1 orbit files, 1 to do (1 saved results with other inputs rechecked), catalogs={'H5:m8#1': './logs/m8_1_classes.jsonl.gz', 'H5:m8#2': './logs/m8_2_classes.jsonl.gz'}, catalog sha256={'H5:m8#1': '73a0498f253e0437fcc3b0f6be6627ba47ce0d282965c7b917ece56dcd585e23', 'H5:m8#2': 'ce363a43bfa16eaa3d9c022fefbbd28a8464ceb98e622fb9b89c8fa4460a728b'}
+orbit=2693 classes=302 misses=0 distinct={'0:H5:m8#2': 75, '1:H5:m8#2': 27, '2:H5:m8#1': 35, '3:H5:m8#1': 16, '4:H5:m8#2': 103, '5:H5:m8#1': 66, '6:H5:m8#1': 44, '7:H5:m8#1': 69, '8:H5:m8#1': 105} cpu=0.448 [1/1]
+TOTAL orbits=1 classes=302 tables_sha256_ok=True misses=0 cpu=0.4
+TOTAL H5:m8#1: restrictions_checked=1812 pending=0 distinct_classes_hit=335
+TOTAL H5:m8#2: restrictions_checked=906 pending=0 distinct_classes_hit=205
+same directory, accepted catalog (expected 0) rc=0
+stage deletion: all exit statuses as expected
+exit rc=0

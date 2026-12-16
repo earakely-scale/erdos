@@ -1,0 +1,17 @@
+$ ./run_pilot_m9.sh negative DIR
+H5:m9#1 orbits=5520 sample seed=None count=1 todo=1 bound=19/10 workers=1
+orbit=2693 classes=302 labelled=3624 failed=302 cuts={} enum_cpu=0.863 cert_cpu=8.162 [1/1] 22:53:25
+run end: 1 orbits written, 1 with a failing class
+verdict: 1/1 orbits finished, 1 with a failing class (302 failing classes): orbits [2693]
+run (expected 1) rc=1
+H5:m9#1 orbits=5520 sample seed=None count=1 todo=0 bound=19/10 workers=1
+run end: 0 orbits written, 0 with a failing class
+verdict: 1/1 orbits finished, 1 with a failing class (302 failing classes): orbits [2693]
+restart (expected 1) rc=1
+bound 19/10: 302 of 302 classes fail; first witnesses:
+  {"weights": [513, 2562, 4612, 4104, 1040, 1568, 3648, 2176, 3328], "pi": ["1", "1", "1", "1", "1", "1", "1", "1", "1"], "value": "2"}
+  {"weights": [65537, 180226, 311300, 294920, 81936, 114720, 262208, 131200, 213248], "pi": ["1", "1", "1", "1", "1", "1", "1", "1", "1"], "value": "2"}
+  {"weights": [32769, 114690, 212996, 196616, 49168, 81952, 147520, 98432, 131328], "pi": ["1", "1", "1", "1", "1", "1", "1", "1", "1"], "value": "2"}
+every class fails rc=0
+stage negative: all exit statuses as expected
+exit rc=0

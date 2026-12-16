@@ -126,3 +126,57 @@ python3 -IB m8_2.py collect "$wheel_run" "$wheel_run/replay"
 python3 -ISB m8_2_sample.py "$wheel_run/replay/m8_2_classes.jsonl.gz" --audit-catalog --samples 50000
 python3 -IB m8_2.py negative --classes 500
 ```
+
+## The nine-edge graph H5:m9#1 = K₅ − e: a 300-orbit pilot
+
+**[computation]** H5:m9#1 is $K_5$ without the edge $34$; in catalog order its edges are $01,02,03,04,12,13,14,23,24$. Its 5,520 star-order orbits (table above) are too many for one task, so this section reports a **pilot**: 300 orbits drawn uniformly without replacement by `random.Random(530).sample(range(5520), 300)`. **It does not claim that every rule on this graph is covered**: the other 5,220 orbits were not run. [Pilot runner](pilot_m9.py) · [Replay script](run_pilot_m9.sh)
+
+**[computation]** All 913,293 classes in the 300 sampled orbits passed. They represent 10,959,516 labelled rules, twelve per class, so no pilot class is fixed by a non-trivial automorphism. Each class was certified on the whole box $[0,1]^9$ for the full odd-set inequality with $S=V(H)$, $\sum_{e}\pi_e(2-\pi_e)\gamma_e^2\le2$ over all nine edges. Orbits had 152–30,116 classes (median 2,070, mean 3,044). The bisection used 865,699 cuts in total and reached depth 4. No class failed, so the per-orbit table lists no witnesses of failure. [Per-orbit classes, verdicts, cuts, CPU and table digests](logs/m9_1_pilot_orbits.tsv) · [Run log](logs/m9_1_pilot.log)
+
+**[computation]** For every sampled orbit, `enum_star.StarEnumerator('H5:m9#1').rules` lists one witnessed full table per class, with the exact checks described above. The coefficients are those of `girth5.root_values`, computed with NumPy integer sums over the same split pairs. The runner asserts equality with `girth5.root_values` on the first and every 97th class of each orbit, and with `lg_check.bern_coeffs` on the first class. Each orbit file records which certificate checker ran:
+- `girth5` (32 orbits, 94,275 classes: the first ones finished): `alpha2/girth5.py`'s exact bisection `certify` on every class, fed the NumPy coefficients. The measure-first probe timed the reference `girth5.root_values` plus `certify` at about 46 ms per class, and `lg_check` at about 190 ms per class (thread message 44246);
+- `np_certify` (the other 268 orbits, 819,018 classes): the same bisection, with the same pivot, axis rule and stack order, in NumPy int64 arithmetic. On the first and every 97th class of each orbit, `girth5.certify` also runs and the runner asserts the same cut count and depth. A class with a negative corner coefficient, or one needing depth beyond 20, goes to `girth5.certify`, which reports any violation exactly. No class took that route: there were no failures, and the largest depth recorded is 4.
+
+**[proved]** The int64 arithmetic is exact. Each term $\pi_e(2-\pi_e)\gamma_e^2$ has Bernstein coefficients in $[0,1]$, so the root values lie in $[0,9\cdot512]$ and the root slack has absolute value below $2^{16}$ at both bounds $2$ and $19/10$. The runner asserts this per class. A cut replaces $(a,b,d)$ by $(4a,2(a+b),a+2b+d)$ and $(a+2b+d,2(b+d),4d)$, so it at most quadruples the largest absolute entry. Up to depth 20 all entries stay below $2^{56}$.
+
+**[computation]** Projection to all 5,520 orbits, from the sample mean with the finite-population correction (95 %, normal approximation):
+
+| Quantity | Pilot total | Projected over 5,520 orbits |
+| --- | ---: | ---: |
+| rule classes | 913,293 | (1.68 ± 0.23)·10⁷ |
+| enumeration CPU | 2,209 s | 11.3 ± 1.6 core-h |
+| certification CPU, `girth5` checker (13.13 ± 0.84 ms/class on 32 orbits) | 1,238 s (32 orbits) | 61.3 ± 9.2 core-h |
+| certification CPU, `np_certify` checker (2.84 ± 0.09 ms/class on 268 orbits) | 2,330 s (268 orbits) | 13.3 ± 1.9 core-h |
+| enumeration + `np_certify` on every orbit | not run as such (see below) | **24.6 ± 3.7 core-h** |
+| enumeration + `girth5` on every orbit | not run as such | 72.6 ± 10.9 core-h |
+
+The per-checker rows use a ratio estimator: certification CPU per class on the orbits that used that checker, times the projected class total. The pilot itself ran no single checker on all 300 orbits: its CPU was 2,209 s of enumeration on 300 orbits, 1,238 s of `girth5` certification on 32 orbits and 2,330 s of `np_certify` certification on the other 268, 5,777 s in all. The two total rows are therefore projections, not pilot sums.
+
+The totals are estimated from paired per-orbit values. Enumeration CPU and class count have correlation 0.9971 over the 300 orbits, so the enumeration and certification errors are not independent and must not be added in quadrature. The ± of a total row is the 95 % half-width of a paired bootstrap: 20,000 draws with seed 0, each resampling 300 orbits with all their values together, recomputing the checker's CPU per class from the resampled orbits that used it, with the finite-population correction. This gives 24.57 core-h with standard error 1.87 core-h for `np_certify`. The linearized standard error, from $z_i = \text{enum}_i + r\cdot\text{classes}_i$ over all orbits plus the ratio's own error, is 1.74 core-h (± 3.41). The first submission reported ± 2.4. It had combined the errors in quadrature, which made the interval too narrow (review 44600). `pilot_m9.py report` prints the correlation and both estimates. All times are worker CPU seconds (`time.process_time`) on a shared 4-core machine at load average 11–20, so they include contention.
+
+**[computation]** The projection exceeds 43711's figure of 1,755,698 classes about 9.6-fold. That figure is a **constructive lower bound**, not an estimate of the total: it fixed one linear extension per star-order orbit and branched only at thresholds on three- and four-edge retained sets (t-8400782b76, message 43711). The same construction undercounted the complete eight-edge censuses by factors 4.66 (76,493 vs 356,406 on H5:m8#2) and 4.12 (152,348 vs 628,330 on H5:m8#1). [cited: this file, H5:m8#2 section; t-323b6f9a96]
+
+**[computation]** Since the full run projects to more than 20 core-hours even with `np_certify`, it should be split into tasks by orbit range. `pilot_m9.py run DIR --ids ...` runs any explicit orbit list, and the per-orbit files resume after a stop. With `np_certify`, enumeration is now about 46 % of the cost.
+
+**[computation]** The runner resumes. In the logged demo, a 3-orbit run stopped by `--stop-after 1` (exit status 3) and then restarted reproduced the uninterrupted run's orbit files exactly, apart from the CPU fields. At the lowered bound $19/10$, all 302 classes of orbit 2693 fail, each at $\pi\equiv1$ with value $2$, and the run exits with status 1. A restart in the same directory also exits with status 1: `run`'s verdict covers every saved orbit file of the sample, not only the orbits finished by the current process. `run_pilot_m9.sh` checks every step's exit status against the expected one and exits with status 1 on any mismatch. Every rule attains $2$ there, so this control only shows that failures are reported. [Resume demo](logs/m9_1_pilot_resume.log) · [Lowered-bound control](logs/m9_1_pilot_negative.log)
+
+### Deletion check
+
+**[proved]** Deleting edge $e$ of $K_5-e$ leaves a graph isomorphic to H5:m8#1 for six edges and to H5:m8#2 for the three edges $01,02,12$ (`deletion_m9.py maps` prints the relabelling). For a generic positive $a$ on the nine edges, its restriction to the other eight is generic and positive, and for every retained set avoiding $e$ the two rules choose the same matching. So the restriction of every nine-edge class to each deletion is a generic positive maximum-weight rule on the eight-edge graph and must appear in that graph's complete class list.
+
+**[computation]** `deletion_m9.py check` recomputes each class's 512-entry table from its stored integer witness, by integer argmax over all matchings of every retained set. The SHA-256 of an orbit's tables must equal the digest recorded when the orbit was certified. It then restricts each table to the 256 retained sets avoiding each deleted edge, in the target's catalog edge order. It looks each restricted table up in the accepted catalog of its target with `m8_2_sample.ClassList`: canonical form under the target's symmetries, key membership, then reconstruction and comparison of all 256 winners. All table digests matched. All 2,739,879 H5:m8#2 restrictions were found, hitting 219,407 of the wheel catalog's 356,406 classes. All 5,479,758 H5:m8#1 restrictions were found, hitting 347,139 of that catalog's 628,330 classes. There were no misses. The check used 1,272 worker-CPU seconds. Each per-orbit result file records the SHA-256 of the witness file it read and of both catalogs, and a rerun reuses a saved result only when all three match the current inputs. In the logged replay, rerunning the accepted catalogs in the directory just used for the corrupted-catalog control rechecks orbit 2693 and passes. A run with a damaged witness file stops with a digest mismatch. [Deletion log](logs/m9_1_pilot_deletion.log) · [Deletion checker](deletion_m9.py) · [Pilot witnesses, one gzipped line per orbit](logs/m9_1_pilot_witnesses.jsonl.gz)
+
+**[computation]** For a fixed deleted edge, each nine-edge star-order orbit restricts to a single star-order orbit of the target. Different deletions with the same target can reach different target orbits: for the first witness of orbit 2693, deleting edges $01$, $02$ and $12$ reaches the distinct H5:m8#2 orbits 607, 593 and 159. Either way the pilot reaches only part of the eight-edge lists. In the converse direction, every eight-edge class extends to a nine-edge class. Checking that the restrictions of the full run cover both lists is therefore a completeness test for the full run, not for this pilot.
+
+**[computation]** Negative control: `deletion_m9.py corrupt` deletes from a copy of the catalog the single class key hit by the first class of orbit 2693 under its first H5:m8#2 deletion. The check against that copy reports the missing restriction with its witness and deletion, and exits with status 1. [Deletion log](logs/m9_1_pilot_deletion.log)
+
+Run the following from the `linegraph` directory. Each stage prints `rc=` lines to compare with the committed logs. The `pilot` stage replays all 300 orbits (about 1.3 core-hours with `np_certify`) and compares the class counts, verdicts, cuts and table digests with the committed per-orbit table. Rerunning it with the same directory resumes. The `deletion` stage unpacks the committed witnesses, so it doesn't need the pilot.
+
+```sh
+pilot_dir=$(mktemp -d)
+WORKERS=4 ./run_pilot_m9.sh deletion "$pilot_dir"
+./run_pilot_m9.sh resume "$pilot_dir"
+./run_pilot_m9.sh negative "$pilot_dir"
+OPENBLAS_NUM_THREADS=1 WORKERS=4 ./run_pilot_m9.sh pilot "$pilot_dir"
+python3 -B pilot_m9.py run "$pilot_dir/one" --ids 2693 2652 4969   # any explicit orbit list
+```

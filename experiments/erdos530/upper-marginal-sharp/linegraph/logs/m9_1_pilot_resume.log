@@ -1,0 +1,31 @@
+$ ./run_pilot_m9.sh resume DIR
+$ pilot_m9.py run A --ids 2693 2652 4969 --workers 1
+H5:m9#1 orbits=5520 sample seed=None count=3 todo=3 bound=2 workers=1
+orbit=2693 classes=302 labelled=3624 failed=0 cuts={0: 208, 1: 94} enum_cpu=0.848 cert_cpu=1.051 [1/3] 22:53:38
+orbit=2652 classes=697 labelled=8364 failed=0 cuts={0: 440, 1: 205, 2: 52} enum_cpu=1.52 cert_cpu=2.209 [2/3] 22:53:50
+orbit=4969 classes=724 labelled=8688 failed=0 cuts={0: 221, 1: 255, 2: 119, 3: 123, 4: 6} enum_cpu=1.702 cert_cpu=2.425 [3/3] 22:54:04
+run end: 3 orbits written, 0 with a failing class
+verdict: 3/3 orbits finished, 0 with a failing class (0 failing classes)
+run A rc=0
+$ pilot_m9.py run B --ids 2693 2652 4969 --workers 1 --stop-after 1
+H5:m9#1 orbits=5520 sample seed=None count=3 todo=3 bound=2 workers=1
+orbit=2693 classes=302 labelled=3624 failed=0 cuts={0: 208, 1: 94} enum_cpu=0.847 cert_cpu=1.039 [1/3] 22:54:12
+stopped after 1 orbits (--stop-after)
+run end: 1 orbits written, 0 with a failing class
+verdict: 1/3 orbits finished, 0 with a failing class (0 failing classes)
+run B (stopped) rc=3
+files in B after the stop: orbit_2693.json sample.json 
+$ pilot_m9.py run B --ids 2693 2652 4969 --workers 1   # resume
+H5:m9#1 orbits=5520 sample seed=None count=3 todo=2 bound=2 workers=1
+orbit=2652 classes=697 labelled=8364 failed=0 cuts={0: 440, 1: 205, 2: 52} enum_cpu=1.665 cert_cpu=2.24 [1/2] 22:54:27
+orbit=4969 classes=724 labelled=8688 failed=0 cuts={0: 221, 1: 255, 2: 119, 3: 123, 4: 6} enum_cpu=1.836 cert_cpu=2.464 [2/2] 22:54:41
+run end: 2 orbits written, 0 with a failing class
+verdict: 3/3 orbits finished, 0 with a failing class (0 failing classes)
+run B (resumed) rc=0
+orbit_2652.json identical (CPU fields excluded)
+orbit_2693.json identical (CPU fields excluded)
+orbit_4969.json identical (CPU fields excluded)
+resume demo: 3 / 3 orbit files identical; sample.json identical
+compare rc=0
+stage resume: all exit statuses as expected
+exit rc=0
