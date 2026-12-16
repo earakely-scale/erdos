@@ -121,6 +121,9 @@ typedef struct {
 static Split active[MAX_M + 1][SIZE / 2];
 static int intersection, pair_count, best_scaled, best_i;
 static int order[MAX_M], best_order[MAX_M];
+/* "prefix T r" mode (S7prefix.md): a pattern line fixes order[0..r] =
+   prefix_edge[0..r], so it covers exactly (m-1-r)! tails. prefix_r = 0 otherwise. */
+static int prefix_r, prefix_edge[MAX_M];
 
 static void visit(int used, int depth, int next, int total, int count) {
     ++nodes;
@@ -155,11 +158,23 @@ static void visit(int used, int depth, int next, int total, int count) {
             best_scaled = total * (size / pair_count);
             best_i = intersection;
             memcpy(best_order, order, (depth + 1) * sizeof *order);
-            int tail = depth + 1;
+            int tail = depth + 1, placed = after;
+            /* prefix mode: complete within the line's own orders */
+            for (int d = depth + 1; d <= prefix_r; ++d) {
+                best_order[tail++] = prefix_edge[d];
+                placed |= 1 << prefix_edge[d];
+            }
             for (int j = 0; j < m; ++j)
-                if (!(after & (1 << j))) best_order[tail++] = j;
+                if (!(placed & (1 << j))) best_order[tail++] = j;
+            assert(tail == m);
         }
-        covered += factorial[m - depth - 1];
+        /* A stop above depth r on the prefix path covers only its line's tails. */
+        covered += factorial[m - 1 - (depth < prefix_r ? prefix_r : depth)];
+        return;
+    }
+    if (depth < prefix_r) { /* on the prefix path: descend only into e_{depth+1} */
+        assert(!(after & (1 << prefix_edge[depth + 1])));
+        visit(after, depth + 1, prefix_edge[depth + 1], total, pending);
         return;
     }
     for (int rest = ((1 << m) - 1) ^ after; rest; rest &= rest - 1)
@@ -177,6 +192,16 @@ static void survey(int threshold) {
     while (scanf("%d %d", &intersection, &top) == 2) {
         assert(0 <= intersection && intersection <= full && 0 <= top && top < m);
         assert(!(intersection & edge[top]));
+        if (prefix_r) { /* the line goes on with e_1 .. e_r, all distinct */
+            int seen = 1 << top;
+            prefix_edge[0] = top;
+            for (int k = 1; k <= prefix_r; ++k) {
+                assert(scanf("%d", &prefix_edge[k]) == 1);
+                assert(0 <= prefix_edge[k] && prefix_edge[k] < m);
+                assert(!(seen & (1 << prefix_edge[k])));
+                seen |= 1 << prefix_edge[k];
+            }
+        }
         int d = full ^ intersection, anchor = d & -d, total = 0;
         pair_count = 0;
         /* Exchange X and Y to put anchor in X. */
@@ -191,7 +216,7 @@ static void survey(int threshold) {
         assert(2 * pair_count == (1 << pc[d]));
         unsigned __int128 previous = covered;
         visit(0, 0, top, total, pair_count);
-        assert(covered - previous == factorial[m - 1]);
+        assert(covered - previous == factorial[m - 1 - prefix_r]);
         ++requests;
     }
     assert(feof(stdin) && requests);
@@ -326,20 +351,32 @@ static void evaluate(void) {
 
 int main(int argc, char **argv) {
     assert(argc >= 4);
-    /* "threshold T" takes the place of "survey"; T is in scaled units (B * 2^n). */
-    int threshold = -1, base = 2;
-    if (!strcmp(argv[1], "threshold")) {
+    /* "threshold T" takes the place of "survey"; T is in scaled units (B * 2^n).
+       "prefix T r" is threshold T with every pattern line fixing the first r + 1 edges. */
+    int threshold = -1, base = 2, r = 0;
+    int is_prefix = !strcmp(argv[1], "prefix");
+    if (!strcmp(argv[1], "threshold") || is_prefix) {
         char *end;
         long t = strtol(argv[2], &end, 10);
         assert(*argv[2] && !*end && 0 <= t && t < (1L << 24));
         threshold = (int)t;
         base = 3;
     }
+    if (is_prefix) {
+        assert(argc >= 5);
+        char *end;
+        long v = strtol(argv[3], &end, 10);
+        assert(*argv[3] && !*end && 1 <= v && v < MAX_M);
+        r = (int)v;
+        base = 4;
+    }
     assert(argc >= base + 1);
     n = atoi(argv[base]);
     assert(n >= 3 && n <= MAX_N && argc == base + 1 + n);
     for (int i = 0; i < n; ++i) adj[i] = atoi(argv[base + 1 + i]);
     init_graph();
+    assert(r <= m - 1);
+    prefix_r = r;
     if (!strcmp(argv[1], "survey")) survey(-1);
     else if (threshold >= 0) survey(threshold);
     else if (!strcmp(argv[1], "evaluate")) evaluate();

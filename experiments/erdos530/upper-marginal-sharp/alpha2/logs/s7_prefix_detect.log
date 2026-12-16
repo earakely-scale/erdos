@@ -1,0 +1,7 @@
+DLo n=5 m=5: max B = 9/4; pattern I=0 e0=0, 4 r=1 lines; T=max-1: above=1 on lines e1 in [1, 4], witnesses verified (survey check + evaluate, order starts with the line prefix); T=max: all above=0. PASS
+F@Ue? n=7 m=7: max B = 2; pattern I=6 e0=6, 6 r=1 lines; T=max-1: above=1 on lines e1 in [2, 4], witnesses verified (survey check + evaluate, order starts with the line prefix); T=max: all above=0. PASS
+H??HmRo n=9 m=11: max B = 2; pattern I=20 e0=10, 10 r=1 lines; T=max-1: above=1 on lines e1 in [4, 6, 8], witnesses verified (survey check + evaluate, order starts with the line prefix); T=max: all above=0. PASS
+J???W_`PSp? n=11 m=12: max B = 2; pattern I=5 e0=11, 11 r=1 lines; T=max-1: above=1 on lines e1 in [0, 2, 3, 4, 6, 9], witnesses verified (survey check + evaluate, order starts with the line prefix); T=max: all above=0. PASS
+J??W?QQWrE? n=11 m=14: max B = 2; pattern I=18 e0=12, 13 r=1 lines; T=max-1: above=1 on lines e1 in [1, 3, 4, 8, 10, 11, 13], witnesses verified (survey check + evaluate, order starts with the line prefix); T=max: all above=0. PASS
+J???Wwkof_? n=11 m=15: max B = 2; pattern I=19 e0=14, 14 r=1 lines; T=max-1: above=1 on lines e1 in [0, 2, 8, 11], witnesses verified (survey check + evaluate, order starts with the line prefix); T=max: all above=0. PASS
+detect: 6 graphs, maxima ['2', '9/4']. PASS

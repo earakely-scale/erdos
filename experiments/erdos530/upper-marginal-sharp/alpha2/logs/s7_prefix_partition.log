@@ -1,0 +1,8 @@
+partition: 533 C runs on 4 patterns, 4 at a time
+JW??ww[O{w? I=10 e0=8 m=19 T=4096: whole nodes=99316439 cpu=95.7; r=1: 18 lines, all above=0, tails=6402373705728000 = (m-1)!, nodes=99316456 = whole + 17 (R=[1]): True; max line nodes=31753460 cpu=96.4
+JW??ww[O{w? I=79 e0=9 m=19 T=4096: whole nodes=55107846 cpu=8.2; r=1: 18 lines, all above=0, tails=6402373705728000 = (m-1)!, nodes=55107863 = whole + 17 (R=[1]): True; max line nodes=13673516 cpu=8.3
+JW??ww[O{w? I=25 e0=15 m=19 T=4096: whole nodes=67636 cpu=0.0; r=1: 18 lines, all above=0, tails=6402373705728000 = (m-1)!, nodes=67653 = whole + 17 (R=[1]): True; max line nodes=21186 cpu=0.1
+JW??ww[O{w? I=25 e0=15 m=19 T=4096: whole nodes=67636 cpu=0.0; r=2: 306 lines, all above=0, tails=6402373705728000 = (m-1)!, nodes=68229 = whole + 593 (R=[1, 18]): True; max line nodes=17891 cpu=0.3
+J??W?QQWrE? I=0 e0=0 m=14 T=4096: whole nodes=14 cpu=0.0; r=1: 13 lines, all above=0, tails=6227020800 = (m-1)!, nodes=26 = whole + 12 (R=[1]): True; max line nodes=2 cpu=0.0
+J??W?QQWrE? I=0 e0=0 m=14 T=4096: whole nodes=14 cpu=0.0; r=2: 156 lines, all above=0, tails=6227020800 = (m-1)!, nodes=312 = whole + 298 (R=[1, 13]): True; max line nodes=2 cpu=0.1
+partition: 4 patterns, r=1 all and r=2 for 2. PASS
