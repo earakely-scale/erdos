@@ -1,0 +1,5 @@
+validate: 72 runs, fastrefine == refine_sim on every one (F order, U, E, origins)
+
+real	0m3.462s
+user	0m1.004s
+sys	0m0.010s
