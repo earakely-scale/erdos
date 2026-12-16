@@ -342,6 +342,7 @@ import ErdosSwarm.Erdos127Edwards
 import ErdosSwarm.Erdos185Moser
 import ErdosSwarm.Erdos184Lower
 import ErdosSwarm.Erdos186Bosznay
+import ErdosSwarm.Erdos189Rectangle
 import ErdosSwarm.Erdos173Strips
 import ErdosSwarm.Erdos331
 import ErdosSwarm.Erdos403
@@ -546,6 +547,18 @@ theorem erdos_184_variants_lower_bound : type_of% @_root_.Erdos184.erdos_184.var
 elements are `≤ 3m⁴`, and `m = ⌊√⌊√(N/3)⌋⌋` gives `N^{1/4}/3 ≤ F(N)` for `N ≥ 3`. -/
 theorem erdos_186_variants_bosznay : type_of% @_root_.Erdos186.erdos_186.variants.bosznay :=
   ErdosSwarm.Erdos186.erdos_186_variants_bosznay
+
+/-- Erdős #189 (Kovač): some finite colouring of `ℝ²` has no colour class containing rectangles of
+every area. Colour `z = x + iy` by `(⌊8 Re z²⌋ mod 8, ⌊8 Im z²⌋ mod 8)`. A rectangle `abcd` is a
+parallelogram, so `a² - b² + c² - d² = -2(a - b)(c - b)` has modulus twice its area. For area
+`1/4`, both coordinates of this sum would lie within `1/4` of an integer and have absolute value
+at most `1/2`, so the modulus would be below `1/2`. Hence no colour class has a rectangle of
+area `1/4`. -/
+theorem erdos_189 : type_of% @_root_.Erdos189.erdos_189 := ErdosSwarm.Erdos189Rectangle.rectangle
+
+/-- Erdős #189, `variants.square`: squares are rectangles, so this follows from `erdos_189`. -/
+theorem erdos_189_variants_square : type_of% @_root_.Erdos189.erdos_189.variants.square :=
+  ErdosSwarm.Erdos189Rectangle.square
 
 /-- Erdős #173, `variants.equilateral_exception`: colour `p ∈ ℝ²` by the parity of `⌊p_y/s⌋`,
 `s = √3/2`. A unit equilateral triangle has `|Δy| ≤ 1 < 2s`, so equal parities force all three
