@@ -98,6 +98,7 @@ import ErdosSwarm.Erdos1074Init
 import ErdosSwarm.Erdos821Pillai
 import ErdosSwarm.Erdos1063
 import ErdosSwarm.Erdos1100EqOmega
+import ErdosSwarm.Erdos1102PropertyP
 import ErdosSwarm.Erdos110DeBruijnErdos
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos508Four
@@ -987,6 +988,12 @@ theorem erdos_1063_variants_cambie_upper_bound : type_of% @_root_.Erdos1063.erdo
 `τ⊥(n) = k`, e.g. `n = p₁ ⋯ p_k` with each `pᵢ` above the product of the smaller ones. -/
 theorem erdos_1100_variants_eq_omega : type_of% @_root_.Erdos1100.erdos_1100.variants.eq_omega :=
   ErdosSwarm.Erdos1100.eq_omega
+
+/-- Erdős #1102: for every `f → ∞` with `f j ≠ 0` there is a strictly increasing `A` with
+property P (each `n ≥ 1` makes `n + a` squarefree for only finitely many `a ∈ A`) and
+`A j / j ≤ f j` for all `j`. -/
+theorem erdos_1102_exists_sequence_with_P : type_of% @_root_.Erdos1102.erdos_1102.exists_sequence_with_P :=
+  ErdosSwarm.Erdos1102.exists_sequence_with_P
 
 /-- de Bruijn–Erdős: a graph with infinite chromatic number has, for every `n ≥ 1`, a finite
 subgraph with chromatic number exactly `n`, a solved variant of Erdős #110. -/
