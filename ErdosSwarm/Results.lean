@@ -312,6 +312,7 @@ import ErdosSwarm.Erdos370
 import ErdosSwarm.Erdos379
 import ErdosSwarm.Erdos727
 import ErdosSwarm.Erdos270Linear
+import ErdosSwarm.Erdos270Rational
 import ErdosSwarm.Erdos318SingleEven
 import ErdosSwarm.Erdos1048Best
 import ErdosSwarm.Erdos1033ThreeHalves
@@ -2297,6 +2298,12 @@ Its `N`-th denominator `P N` is a multiple of all earlier ones, and `P N` times 
 `(0, 1/(2N+3)]`, which no rational `a/b` allows once `N = b`. -/
 theorem erdos_270_variants_linear : type_of% @_root_.Erdos270.erdos_270.variants.linear :=
   ErdosSwarm.Erdos270.linear
+
+/-- Erdős #270 (Crmarić–Kovač): some `f → ∞` makes `∑_{m ≥ 1} 1/((m+1)⋯(m+f m))` rational.
+A levelled greedy with a tie rule picks `f m ≥ K + 1` so that the remainder stays in
+`(0, t m K / K)`; the levels `K` are unbounded and the series is `31/10`. -/
+theorem erdos_270 : type_of% @_root_.Erdos270.erdos_270 :=
+  ErdosSwarm.Erdos270Rational.rational
 
 /-- Erdős #318, `variants.contain_single_even` (Erdős, via Sattler): an infinite `A` with exactly
 one positive even element `e` fails `P₁`. Take `f = 1` at `e` and `-1` elsewhere: a sum avoiding

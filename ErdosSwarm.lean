@@ -1272,6 +1272,7 @@ import ErdosSwarm.Erdos677Small
 import ErdosSwarm.Erdos379
 import ErdosSwarm.Erdos727
 import ErdosSwarm.Erdos270Linear
+import ErdosSwarm.Erdos270Rational
 import ErdosSwarm.Erdos267RatioTwo
 import ErdosSwarm.Erdos267Eventually
 import ErdosSwarm.Erdos1048Best
