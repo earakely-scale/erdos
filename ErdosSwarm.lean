@@ -76,6 +76,7 @@ import ErdosSwarm.Erdos835Bounds
 import ErdosSwarm.Erdos762
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos849Small
+import ErdosSwarm.Erdos849Pascal3003
 import ErdosSwarm.Erdos692CambieThree
 import ErdosSwarm.Erdos692PartsI
 import ErdosSwarm.Erdos694Small
