@@ -1,5 +1,6 @@
 import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos770Odd
+import ErdosSwarm.Erdos775MoonMoser
 import ErdosSwarm.Erdos780Sharp
 import ErdosSwarm.Erdos902Lower
 import ErdosSwarm.Erdos902Szekeres
@@ -359,6 +360,13 @@ theorem erdos_770_Nat_Prime_h_eq_add_one : type_of% @Erdos770.Nat.Prime.h_eq_add
 /-- For odd `n`, the values of `h n` are unbounded (a prime `q ≡ -1 (mod 8 · m!)` and `n = q / 2`). -/
 theorem erdos_770_variants_odd_h_unbounded : type_of% @Erdos770.erdos_770.variants.odd_h_unbounded :=
   ErdosSwarm.Erdos770.odd_h_unbounded
+
+/-- Erdős #775, `variants.moon_moser` (research solved, Moon–Moser): a graph on `n` vertices has
+at most `n - log₂ n + 3` distinct maximal-clique sizes. A maximal clique is determined by its part
+outside a maximum clique `Q`, so there are at most `2 ^ (n - |Q|)` of them, and their sizes lie in
+`[0, |Q|]`. -/
+theorem erdos_775_variants_moon_moser : type_of% @_root_.Erdos775.erdos_775.variants.moon_moser :=
+  ErdosSwarm.Erdos775.moon_moser
 
 /-- Erdős #780, textbook: the bound `kr + (t - 1)(k - 1)` is sharp. On `kr - 1 + (t - 1)(k - 1)`
 points, colour an `r`-set by the block of its largest point (one block of `kr - 1` points, then
