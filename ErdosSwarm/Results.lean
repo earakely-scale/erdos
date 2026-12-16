@@ -251,6 +251,7 @@ import ErdosSwarm.Erdos657Straus
 import ErdosSwarm.Erdos674Ko
 import ErdosSwarm.Erdos678Pairs
 import ErdosSwarm.Erdos1182Chvatal
+import ErdosSwarm.Erdos1184Upper
 import ErdosSwarm.Erdos1187PrimeStep
 import ErdosSwarm.Erdos1190LtOne
 import ErdosSwarm.Erdos1193SumRep
@@ -1835,6 +1836,12 @@ theorem erdos_1182_variants_chvatal : type_of% @_root_.Erdos1182.erdos_1182.vari
 with at most `n - 1` edges is a tree, hence `3`-good by Chvátal's theorem. -/
 theorem erdos_1182_variants_F_ge_pred : type_of% @_root_.Erdos1182.erdos_1182.variants.F_ge_pred :=
   @ErdosSwarm.Erdos1182.F_ge_pred
+
+/-- Erdős #1184, research solved (Erdős [Er76e, Theorem 3]): for `k ≥ 2` and `n ≤ k^α - k`,
+`f(n,k) < k(α - 1) + k / log k`. The primes `P(n+i) > k` are distinct and divide `C(n+k,k)`,
+so `(k+1)^f ≤ C(n+k,k) ≤ (n+k)^k / k! ≤ k^{αk} e^k / k^k`. -/
+theorem erdos_1184_variants_upper : type_of% @_root_.Erdos1184.erdos_1184.variants.upper :=
+  ErdosSwarm.Erdos1184.upper
 
 /-- Colouring the integers modulo four rules out monochromatic three-term progressions
 with prime step. -/

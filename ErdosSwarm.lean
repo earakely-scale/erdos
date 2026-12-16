@@ -1145,6 +1145,7 @@ import ErdosSwarm.Erdos678Pairs
 import ErdosSwarm.Erdos1182Chvatal
 import ErdosSwarm.Erdos1182SmallValues
 import ErdosSwarm.Erdos1184UpperTwo
+import ErdosSwarm.Erdos1184Upper
 import ErdosSwarm.Erdos1187PrimeStep
 import ErdosSwarm.Erdos1190LtOne
 import ErdosSwarm.Erdos1193SumRep
