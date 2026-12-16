@@ -1,0 +1,34 @@
+== final pass (threshold 2) over the full work cache (1606 lines = committed 1574 + 32 new), started no run; cache byte-identical before/after (cmp)
+$ python3 -B s7_graphs.py survey $TMPDIR/s7-graphs --max-n 11 --min-n 11 --max-m 18 --graphs 'J?A^?oWWZB?' 'JW??A?^Fs{?' --threshold 2 --jobs 4 --cache $TMPDIR/cache11.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+11 J?A^?oWWZB? 18 32 6402373705728000 200074178304000 822 292375065894912000 465680196 <=2 330.176711
+  max B <= 2 [threshold 2]: no run found a tail with B > 2
+11 JW??A?^Fs{? 18 48 6402373705728000 133382785536000 1088 386987921768448000 2217095783 <=2 1777.882049
+  max B <= 2 [threshold 2]: no run found a tail with B > 2
+graphs surveyed by n: {11: 2}
+
+== replay: cat logs/s7_graphs11.jsonl logs/s7_graphs11_m18f.jsonl > $TMPDIR/replay.jsonl (1606 lines), same command with --cache $TMPDIR/replay.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+11 J?A^?oWWZB? 18 32 6402373705728000 200074178304000 822 292375065894912000 465680196 <=2 330.176711
+  max B <= 2 [threshold 2]: no run found a tail with B > 2
+11 JW??A?^Fs{? 18 48 6402373705728000 133382785536000 1088 386987921768448000 2217095783 <=2 1777.882049
+  max B <= 2 [threshold 2]: no run found a tail with B > 2
+graphs surveyed by n: {11: 2}
+replay cache lines before/after: 1606/1606, cmp identical; rows and lines above equal the final pass (diff empty)
+
+== fresh check: 2 threshold runs, one per graph, rerun with an empty cache (same binary), compared with the cached runs field by field
+$ python3 -B s7_graphs.py survey $TMPDIR/s7-graphs --max-n 11 --min-n 11 --max-m 18 --graphs 'J?A^?oWWZB?' --chunks 5 --threshold 2 --jobs 1 --cache $TMPDIR/empty_a.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 J?A^?oWWZB? 18: 1/16 threshold runs (B <= 2?), cpu_s 11.9, prefix_nodes 38360813, above: none so far
+graphs surveyed by n: {11: 1}
+$ python3 -B s7_graphs.py survey $TMPDIR/s7-graphs --max-n 11 --min-n 11 --max-m 18 --graphs 'JW??A?^Fs{?' --chunks 13 --threshold 2 --jobs 1 --cache $TMPDIR/empty_b.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 JW??A?^Fs{? 18: 1/16 threshold runs (B <= 2?), cpu_s 15.0, prefix_nodes 39938208, above: none so far
+graphs surveyed by n: {11: 1}
+fresh J?A^?oWWZB? 5/16 T4096 = cached (fields above denom nodes requests tails threshold; cpu 11.9 fresh vs 12.1 cached)
+fresh JW??A?^Fs{? 13/16 T4096 = cached (fields above denom nodes requests tails threshold; cpu 15.0 fresh vs 15.2 cached)
+fresh runs differing from cache: 0
