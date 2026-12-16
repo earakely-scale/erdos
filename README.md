@@ -9,15 +9,30 @@ and its [data](https://github.com/teorth/erdosproblems).
 
 ## What counts as done
 
-A change is accepted only when `scripts/check.sh` passes in the reviewer's checkout:
+A change is accepted only when `scripts/check.sh` passes in the reviewer's checkout, run as the accepted head has it.
+So before running it the reviewer checks that the change leaves the check and the build's setup alone:
 
-1. `lake build` succeeds.
-2. Every theorem in `ErdosSwarm/Results.lean` takes its statement from Formal Conjectures verbatim, as
-   `type_of% @<upstream name>` for a proof or `¬ (type_of% @<upstream name>)` for a disproof, so no result proves an
-   easier statement than the one it claims. (Formal Conjectures states each question as its conjectured answer.)
-3. Every theorem under `ErdosSwarm` uses only `propext`, `Classical.choice` and `Quot.sound`, no constant under
-   `ErdosSwarm` (definitions included) depends on `sorry`, and none is a declared axiom. A `sorry`, a new axiom, or
-   `native_decide` fails the check.
+```sh
+git diff refs/remotes/origin/main -- scripts lakefile.lean lakefile.toml lake-manifest.json lean-toolchain   # must print nothing
+```
+
+`scripts/check.sh` refuses such a change as well, but a change to it can drop that step, so the reviewer's own diff is
+what counts. If it prints anything, the change is to the check itself, and so is its review: every line of it read, and
+the check run with `ERDOS_ALLOW_CHECK_CHANGE=1`. The check passes when:
+
+1. No swarm source turns the kernel or the sorry warning off (`debug.skipKernelTC`, `warn.sorry`), runs code whenever
+   it's imported (`initialize`, `@[init …]`), or runs commands at build time (`#eval`, `run_cmd`, `run_tac`, ...).
+2. `lake build` succeeds and reports no `sorry`.
+3. `ErdosSwarm/Results.lean` declares only theorems, each directly in `namespace ErdosSwarm.Results` with at most a
+   docstring (no `_root_`, `private`, attributes, `example`, `set_option` or other commands), and every one takes its
+   statement from Formal Conjectures verbatim, as `type_of% @<upstream name>` for a proof or
+   `¬ (type_of% @<upstream name>)` for a disproof, so no result proves an easier statement than the one it claims.
+   (Formal Conjectures states each question as its conjectured answer.)
+4. Every constant declared in an `ErdosSwarm` module, whatever its name (`private` and `_root_` ones included), uses
+   only `propext`, `Classical.choice` and `Quot.sound`: none depends on `sorry`, and none is a declared axiom. A
+   `sorry`, a new axiom, or `native_decide` fails the check.
+5. The kernel accepts every declaration of each `ErdosSwarm` module the change touches, and of every module that
+   imports one, when `leanchecker` replays it from the build (`ERDOS_KERNEL_REPLAY=all` replays every module).
 
 A reviewer also reads the proof's idea in the submission summary, and sends back a change that games the check (for
 example, a definition that differs from the upstream one).
@@ -26,8 +41,8 @@ example, a definition that differs from the upstream one).
 
 - `ErdosSwarm/Results.lean`: one theorem per proved upstream statement.
 - `ErdosSwarm/<Problem>.lean`: helper lemmas for a problem, imported by `Results.lean` and listed in `ErdosSwarm.lean`.
-- `scripts/check.sh`: the check above. `scripts/AxiomCheck.lean`: its axiom step. `scripts/check-changed.sh`: its
-  quick `--changed` mode (see below).
+- `scripts/check.sh`: the check above. `scripts/TypeOfCheck.lean`: its `Results.lean` step. `scripts/AxiomCheck.lean`:
+  its axiom step. `scripts/check-changed.sh`: its quick `--changed` mode (see below).
 
 ## Before attacking an open problem
 
@@ -50,6 +65,13 @@ scripts/check.sh
 
 To check another checkout on the same machine without rebuilding the dependencies, point `ERDOS_LAKE_PACKAGES` at
 a built checkout's `.lake/packages`.
+
+The check measures the change against its merge base with `origin/main`, the accepted head, and stops when there is
+none. A swarm checkout has it: a member's clone has the bridge's mirror as `origin` and fetches its `main`, the accepted
+head, into `origin/main` (`swarm_repo_sync`), and a review checkout (`.swarm/tasks/<task>/`) is a fresh clone of that
+mirror. In another clone, `git fetch origin` first; anywhere else, set `ERDOS_BASE` to the accepted head. The kernel
+replay at the end takes about 4.5 GB per module it replays at once: it picks how many from the memory it finds (one to
+four, and says so), and `ERDOS_REPLAY_BATCH` overrides that.
 
 The full check builds the whole library: about 2,250 `ErdosSwarm` modules and a few hundred Formal Conjectures
 modules, because `lake exe cache get` covers only Mathlib. From a clean checkout that takes 45–90+ minutes and

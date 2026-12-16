@@ -1,7 +1,17 @@
 import Lean
 
 /-!
-Fails unless every `type_of% @X` in `ErdosSwarm/Results.lean` takes the type of an upstream constant.
+Fails unless `ErdosSwarm/Results.lean` states each result as an upstream statement, and declares nothing else:
+
+* After its imports, the file is its module docstring, `namespace ErdosSwarm.Results`, then only `theorem` (or `lemma`)
+  declarations, then `end ErdosSwarm.Results`. A declaration may carry a docstring but no other modifier (no attribute,
+  `private`, `protected`, `noncomputable`, `unsafe` or `partial`), and its name may not start with `_root_`. Any other
+  command (`example`, `def`, `axiom`, `#eval`, `run_cmd`, `set_option`, `open`, another `namespace`, `… in`, …) is
+  refused: it could declare a result outside `ErdosSwarm.Results`, run code, or change how the file is checked.
+* Every constant the file declares is named under `ErdosSwarm.Results`.
+* Each theorem's statement is one `type_of% @X`, or `¬ (type_of% @X)`, and its type in the environment is `X`'s type
+  (or its negation), so a notation or macro can't make the statement something else.
+* Every `type_of% @X` takes the type of an upstream constant:
 
 Inside `namespace ErdosSwarm.Results`, Lean resolves a bare `X` to `ErdosSwarm.Results.X` or `ErdosSwarm.X` when one
 of those exists. `type_of%` then takes the type of the swarm's own lemma, not the Formal Conjectures statement, and the
@@ -19,7 +29,7 @@ Run from the repository root: `lake env lean --run scripts/TypeOfCheck.lean`. (`
 header registers new environment extensions, which the enclosing elaborator of an `#eval` must not see.)
 -/
 
-open Lean Elab
+open Lean Elab Meta
 
 namespace TypeOfCheck
 
@@ -47,6 +57,25 @@ def isSwarm (env : Environment) (n : Name) : Bool :=
     | some i => (env.header.moduleNames[i.toNat]?.map (·.getRoot == `ErdosSwarm)).getD true
     | none => true
 
+/-- The namespace every result is declared in. -/
+def resultsNs : Name := `ErdosSwarm.Results
+
+/-- For a `theorem` or `lemma` command with no modifier but a docstring, its declared name (relative to the current
+namespace) and its signature; `none` for any other command. -/
+def bareTheorem? (cmd : Syntax) : Option (Syntax × Syntax) :=
+  -- `lemma` is Mathlib's macro for `theorem`, with the same shape: modifiers, then `lemma declId declSig declVal`.
+  let decl? := if cmd.getKind == ``Lean.Parser.Command.declaration && cmd[1].getKind == ``Lean.Parser.Command.theorem
+    then some cmd[1] else if cmd.getKind == `lemma then some cmd[1] else none
+  decl?.bind fun decl =>
+    if cmd[0].getArgs.toList.drop 1 |>.all (·.isNone) then some (decl[1][0], decl[2]) else none
+
+/-- The type of `x`, or its negation, is `t` (up to universe levels and reducible unfolding). -/
+def statesUpstream (t : Expr) (x : ConstantInfo) : MetaM Bool := do
+  let xt ← x.levelParams.mapM fun _ => mkFreshLevelMVar
+  let xn ← x.levelParams.mapM fun _ => mkFreshLevelMVar
+  withReducible do
+    isDefEq t (x.instantiateTypeLevelParams xt) <||> isDefEq t (mkNot (x.instantiateTypeLevelParams xn))
+
 /-- Importing the header runs the imported modules' initializers, which must be enabled first. -/
 unsafe def run (file : System.FilePath) (mainModule : Name) : IO Unit := do
   enableInitializersExecution
@@ -63,9 +92,36 @@ unsafe def run (file : System.FilePath) (mainModule : Name) : IO Unit := do
   if msgs.hasErrors then
     let errs ← (msgs.toList.filter (·.severity == .error)).mapM (·.toString)
     fail errs
+  let lineOf := fun (stx : Syntax) => (inputCtx.fileMap.toPosition (stx.getPos?.getD 0)).line
+  let mut errors : Array String := #[]
+  -- The file's shape: module docstrings, `namespace ErdosSwarm.Results`, bare theorems, `end ErdosSwarm.Results`.
+  let mut phase := 0  -- 0 before the namespace, 1 inside it, 2 after it
+  let mut theorems : Array (Syntax × Name × Syntax) := #[]  -- (command, declared name, signature)
+  for cmd in s.commands do
+    let k := cmd.getKind
+    if k == ``Lean.Parser.Command.moduleDoc || k == ``Lean.Parser.Command.eoi then continue
+    if phase == 0 && k == ``Lean.Parser.Command.namespace && cmd[1].getId == resultsNs then
+      phase := 1
+    else if phase == 1 && k == ``Lean.Parser.Command.end && cmd[1][0].getId == resultsNs then
+      phase := 2
+    else if let (1, some (id, sig)) := (phase, bareTheorem? cmd) then
+      if id.getId.getRoot == `_root_ then
+        errors := errors.push s!"{file}:{lineOf cmd}: `{id.getId}` is declared outside `{resultsNs}`"
+      else
+        theorems := theorems.push (cmd, resultsNs ++ id.getId, sig)
+    else
+      let shown := ((cmd.reprint.getD "").trimAscii.toString.splitOn "\n").headD ""
+      errors := errors.push s!"{file}:{lineOf cmd}: only bare theorems inside `namespace {resultsNs}` are allowed, \
+        not `{shown}`"
+  unless phase == 2 do
+    errors := errors.push s!"{file}: the results must sit between `namespace {resultsNs}` and `end {resultsNs}`"
+  -- Whatever the commands look like, everything the file declares must be under `ErdosSwarm.Results`.
+  for (n, _) in env.constants.map₂.toList do
+    unless resultsNs.isPrefixOf n do
+      errors := errors.push s!"{file}: declares `{n}`, outside `{resultsNs}`"
   let consts := constTerms s.commandState.infoState.trees
   let nodes := s.commands.flatMap typeOfNodes
-  let mut errors : Array String := #[]
+  let mut upstream : Array (String.Pos.Raw × Name) := #[]  -- each well-formed `type_of% @X`, by position, and `X`
   for node in nodes do
     let pos := node.getPos?.getD 0
     let line := (inputCtx.fileMap.toPosition pos).line
@@ -83,12 +139,31 @@ unsafe def run (file : System.FilePath) (mainModule : Name) : IO Unit := do
       if isSwarm env n then
         errors := errors.push
           s!"{file}:{line}: `type_of% {written}` resolves to the swarm constant `{n}`, not an upstream statement"
+      else
+        upstream := upstream.push (pos, n)
     | ns => errors := errors.push s!"{file}:{line}: `type_of% {written}` elaborates to several constants {ns}"
   if nodes.isEmpty then
     errors := errors.push s!"{file}: no `type_of%` found"
+  -- Each theorem's type in the environment is its one `type_of% @X` (or its negation).
+  let coreCtx : Core.Context := { fileName := file.toString, fileMap := inputCtx.fileMap, maxHeartbeats := 0 }
+  for (cmd, name, sig) in theorems do
+    let line := lineOf cmd
+    match (typeOfNodes sig).toList with
+    | [node] =>
+      let some (_, x) := upstream.find? (·.1 == node.getPos?.getD 0) | continue  -- already reported above
+      let some (.thmInfo t) := env.find? name
+        | errors := errors.push s!"{file}:{line}: `{name}` is not a theorem in the environment"; continue
+      let some xi := env.find? x | continue
+      let (ok, _, _) ← (statesUpstream t.type xi).toIO coreCtx { env }
+      unless ok do
+        errors := errors.push s!"{file}:{line}: `{name}`'s type is not `{x}`'s statement or its negation"
+    | _ =>
+      errors := errors.push
+        s!"{file}:{line}: `{name}` must state exactly one `type_of% @<upstream name>` (or its negation)"
   unless errors.isEmpty do
     fail errors.toList
-  IO.println s!"all {nodes.size} type_of% names in {file} resolve to upstream constants"
+  IO.println s!"all {nodes.size} type_of% names in {file} resolve to upstream constants, and its {theorems.size} \
+    theorems state them"
 
 end TypeOfCheck
 
