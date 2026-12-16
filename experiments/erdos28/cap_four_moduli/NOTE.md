@@ -13,9 +13,10 @@ Call D ⊆ {0, …, q−1} **good for q** when
   have (d + e) mod q = r. A diagonal pair (d, d) counts once, and an
   off-diagonal pair {d, e} counts twice.
 
-These are the hypotheses `hD`, `hcover`, `hcap` (with C = 4) of
-`feasible_digitBlock`, as posted for t-239b30e858 in note 27258. That module is
-not accepted yet.
+The digit bound, (cover) and (cap) give the hypotheses `hD`, `hcover` and `hcap`
+of `feasible_digitBlock` from commit `b39b9863`. With `C = 4`, the theorem gives
+`Feasible 0 (4 ^ k) (q ^ k - 1)` for every positive `q` with a good digit set
+and every `k : ℕ`. [Lean source](../../../ErdosSwarm/Erdos28DigitWindows.lean)
 
 **Result.** A modulus q > 0 has a good digit set iff 1 ≤ q ≤ 15 or q = 19.
 q = 19 has exactly one good set, {0, 1, 3, 4, 8, 10, 14}.
