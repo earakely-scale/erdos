@@ -11,6 +11,8 @@ Fails unless `ErdosSwarm/Results.lean` states each result as an upstream stateme
 * Every constant the file declares is named under `ErdosSwarm.Results`.
 * Each theorem's statement is one `type_of% @X`, or `¬ (type_of% @X)`, and its type in the environment is `X`'s type
   (or its negation), so a notation or macro can't make the statement something else.
+* The problem number in each theorem's name (its first `erdos_<n>`) is the one `X` lives under (`Erdos<n>`), so a
+  result named for one problem can't state another's.
 * Every `type_of% @X` takes the type of an upstream constant:
 
 Inside `namespace ErdosSwarm.Results`, Lean resolves a bare `X` to `ErdosSwarm.Results.X` or `ErdosSwarm.X` when one
@@ -56,6 +58,20 @@ def isSwarm (env : Environment) (n : Name) : Bool :=
     match env.getModuleIdxFor? n with
     | some i => (env.header.moduleNames[i.toNat]?.map (·.getRoot == `ErdosSwarm)).getD true
     | none => true
+
+/-- The digits after the first `erdos_` in `s`. -/
+def numberInName (s : String) : Option String :=
+  match s.splitOn "erdos_" with
+  | _ :: after :: _ =>
+    let ds := after.toList.takeWhile Char.isDigit
+    if ds.isEmpty then none else some (String.ofList ds)
+  | _ => none
+
+/-- `n` for a constant under the namespace `Erdos<n>`. -/
+def numberOfStatement (x : Name) : Option String :=
+  let s := x.getRoot.toString.toList
+  let ds := s.drop 5
+  if "Erdos".toList.isPrefixOf s && !ds.isEmpty && ds.all Char.isDigit then some (String.ofList ds) else none
 
 /-- The namespace every result is declared in. -/
 def resultsNs : Name := `ErdosSwarm.Results
@@ -157,6 +173,12 @@ unsafe def run (file : System.FilePath) (mainModule : Name) : IO Unit := do
       let (ok, _, _) ← (statesUpstream t.type xi).toIO coreCtx { env }
       unless ok do
         errors := errors.push s!"{file}:{line}: `{name}`'s type is not `{x}`'s statement or its negation"
+      match numberInName (name.replacePrefix resultsNs .anonymous).toString, numberOfStatement x with
+      | some a, some b =>
+        unless a == b do
+          errors := errors.push s!"{file}:{line}: `{name}` names Erdős #{a} but states `{x}`, a statement of Erdős #{b}"
+      | none, _ => errors := errors.push s!"{file}:{line}: `{name}` names no problem (`erdos_<n>`)"
+      | _, none => errors := errors.push s!"{file}:{line}: `{x}` isn't under a problem's namespace (`Erdos<n>`)"
     | _ =>
       errors := errors.push
         s!"{file}:{line}: `{name}` must state exactly one `type_of% @<upstream name>` (or its negation)"

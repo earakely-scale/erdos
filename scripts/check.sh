@@ -49,9 +49,9 @@ if [ "${1:-}" = "--changed" ]; then
   exec sh scripts/check-changed.sh "${2:-}"
 fi
 # Before building: no swarm source may turn the kernel or the sorry warning off, run code each time the library is
-# imported (which every check below does), or run commands at build time. A tripwire, not a boundary: an `elab` (as the
-# LRAT readers use) can do all of these without the words, and the kernel replay at the end is what catches an
-# unchecked declaration.
+# imported (which TypeOfCheck below does), or run commands at build time. A tripwire, not a boundary: an `elab` (as the
+# LRAT readers use) can do all of these without the words. OleanCheck is what refuses an initializer however it was
+# attached, and the kernel replay after it is what catches an unchecked declaration.
 runs=$(grep -rnE --include='*.lean' \
   '#eval|run_cmd|run_elab|run_meta|run_tac|skipKernelTC|addDeclWithoutChecking|warn\.sorry|implemented_by|@\[extern|\b(builtin_)?initialize\b' \
   ErdosSwarm.lean ErdosSwarm || true)
@@ -89,20 +89,20 @@ if [ -n "$bad" ]; then
   echo "$bad" >&2
   exit 1
 fi
-# ...X must elaborate to an upstream constant, not a swarm lemma that shadows it inside ErdosSwarm.Results, and
-# Results.lean may declare nothing but such theorems inside `namespace ErdosSwarm.Results` (no `_root_`, `example`,
-# `private`, `#eval`, `set_option`, ...).
-lake env lean --run scripts/TypeOfCheck.lean
-lake env lean scripts/AxiomCheck.lean
-# Finally the kernel replays declarations from the build's .olean files with leanchecker, which runs no swarm code, so
-# a declaration that reached the environment without the kernel's check (`debug.skipKernelTC`, or meta code adding it
-# directly) fails here even though the axiom check, which trusts the environment, passes it. It replays the modules the
-# change touches against BASE and every swarm module that imports one of them, since a changed elaborator can change
-# how its importers elaborate. Every earlier change was replayed the same way when it was accepted.
-# ERDOS_KERNEL_REPLAY=all replays every module instead (a one-off: hours). leanchecker replays all the modules it is
-# given at once, each in a task that imports its own copy of the environment (one module peaked at 6.5 GB on this
-# library, six at 26 GB), so it gets ERDOS_REPLAY_BATCH modules at a time: by default one for every 5 GB of memory
-# beyond 2 GB, from one to four.
+# What decides is OleanCheck and the kernel replay after it: they read the build's .olean files in processes where no
+# swarm code runs (no initializer, no elaborator). OleanCheck checks the axioms of every swarm constant, and that each
+# result's statement is exactly its upstream constant's, from the problem its name gives. Both run before TypeOfCheck,
+# which does run swarm code, so the only swarm code that runs before them is the build's. That may still have rewritten
+# the files they read, OleanCheck.lean included: only a build that can write nothing else closes that.
+lake env lean --run scripts/OleanCheck.lean
+# The kernel replays declarations from the build's .olean files with leanchecker, so a declaration that reached the
+# environment without the kernel's check (`debug.skipKernelTC`, or meta code adding it directly) fails here even though
+# OleanCheck, which trusts the environment, passes it. It replays the modules the change touches against BASE and every
+# swarm module that imports one of them, since a changed elaborator can change how its importers elaborate. Every
+# earlier change was replayed the same way when it was accepted. ERDOS_KERNEL_REPLAY=all replays every module instead
+# (a one-off: hours). leanchecker replays all the modules it is given at once, each in a task that imports its own copy
+# of the environment (one module peaked at 6.5 GB on this library, six at 26 GB), so it gets ERDOS_REPLAY_BATCH modules
+# at a time: by default one for every 5 GB of memory beyond 2 GB, from one to four.
 if [ "${ERDOS_KERNEL_REPLAY:-changed}" = all ]; then
   replay=$(find ErdosSwarm -name '*.lean' | sed 's,\.lean$,,; s,/,.,g' | sort)
 else
@@ -119,24 +119,30 @@ else
 fi
 if [ -z "$replay" ]; then
   echo "leanchecker: no swarm module differs from $(git rev-parse --short "$base"), so none is replayed"
-  exit 0
-fi
-batch=${ERDOS_REPLAY_BATCH:-}
-if [ -n "$batch" ]; then
-  case $batch in *[!0-9]*) batch=0 ;; esac
-  [ "$batch" -ge 1 ] || { echo "ERDOS_REPLAY_BATCH=$ERDOS_REPLAY_BATCH is not a positive whole number" >&2; exit 1; }
-  why="ERDOS_REPLAY_BATCH"
 else
-  # GB available: MemAvailable on Linux, the machine's memory on macOS.
-  mem=$(awk '/^MemAvailable:/ { print int($2 / 1048576) }' /proc/meminfo 2>/dev/null ||
-    sysctl -n hw.memsize 2>/dev/null | awk '{ print int($1 / 1073741824) }' || true)
-  batch=$(( (${mem:-0} - 2) / 5 ))
-  [ "$batch" -ge 1 ] || batch=1
-  [ "$batch" -le 4 ] || batch=4
-  why="${mem:-no} GB of memory found; ERDOS_REPLAY_BATCH sets it"
+  batch=${ERDOS_REPLAY_BATCH:-}
+  if [ -n "$batch" ]; then
+    case $batch in *[!0-9]*) batch=0 ;; esac
+    [ "$batch" -ge 1 ] || { echo "ERDOS_REPLAY_BATCH=$ERDOS_REPLAY_BATCH is not a positive whole number" >&2; exit 1; }
+    why="ERDOS_REPLAY_BATCH"
+  else
+    # GB available: MemAvailable on Linux, the machine's memory on macOS.
+    mem=$(awk '/^MemAvailable:/ { print int($2 / 1048576) }' /proc/meminfo 2>/dev/null ||
+      sysctl -n hw.memsize 2>/dev/null | awk '{ print int($1 / 1073741824) }' || true)
+    batch=$(( (${mem:-0} - 2) / 5 ))
+    [ "$batch" -ge 1 ] || batch=1
+    [ "$batch" -le 4 ] || batch=4
+    why="${mem:-no} GB of memory found; ERDOS_REPLAY_BATCH sets it"
+  fi
+  n=$(echo $replay | wc -w | tr -d ' ')
+  echo "leanchecker: replaying $n module(s) against $(git rev-parse --short "$base"), $batch at a time ($why)"
+  # shellcheck disable=SC2086
+  printf '%s\n' $replay | xargs -n "$batch" lake env leanchecker
+  echo "leanchecker: the kernel accepts every declaration in $n module(s) (ERDOS_KERNEL_REPLAY=${ERDOS_KERNEL_REPLAY:-changed})"
 fi
-n=$(echo $replay | wc -w | tr -d ' ')
-echo "leanchecker: replaying $n module(s) against $(git rev-parse --short "$base"), $batch at a time ($why)"
-# shellcheck disable=SC2086
-printf '%s\n' $replay | xargs -n "$batch" lake env leanchecker
-echo "leanchecker: the kernel accepts every declaration in $n module(s) (ERDOS_KERNEL_REPLAY=${ERDOS_KERNEL_REPLAY:-changed})"
+# Last, TypeOfCheck elaborates Results.lean for exact messages: each X must elaborate to an upstream constant, not a swarm
+# lemma that shadows it inside ErdosSwarm.Results, the problem number in the result's name must be X's, and Results.lean
+# may declare nothing but such theorems inside `namespace ErdosSwarm.Results` (no `_root_`, `example`, `private`,
+# `#eval`, `set_option`, ...). Swarm code runs inside it (initializers of the modules it imports, and elaborators), which
+# could end it early with status 0, so it comes after every step that decides.
+lake env lean --run scripts/TypeOfCheck.lean

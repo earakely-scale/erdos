@@ -27,10 +27,17 @@ the check run with `ERDOS_ALLOW_CHECK_CHANGE=1`. The check passes when:
    docstring (no `_root_`, `private`, attributes, `example`, `set_option` or other commands), and every one takes its
    statement from Formal Conjectures verbatim, as `type_of% @<upstream name>` for a proof or
    `¬ (type_of% @<upstream name>)` for a disproof, so no result proves an easier statement than the one it claims.
-   (Formal Conjectures states each question as its conjectured answer.)
+   (Formal Conjectures states each question as its conjectured answer.) The problem number in a result's name, its
+   first `erdos_<n>`, is the problem its statement belongs to (`Erdos<n>.…`), so a result named for one problem can't
+   state another's.
 4. Every constant declared in an `ErdosSwarm` module, whatever its name (`private` and `_root_` ones included), uses
    only `propext`, `Classical.choice` and `Quot.sound`: none depends on `sorry`, and none is a declared axiom. A
-   `sorry`, a new axiom, or `native_decide` fails the check.
+   `sorry`, a new axiom, or `native_decide` fails the check. None is an initializer (however the `init` attribute got
+   there), and no theorem depends on `implemented_by` or `extern` code (an elaborator, which only the build runs, may
+   use it). This step and step 3's statements are checked from the build's `.olean` files in a process where no swarm
+   code runs, neither an initializer nor an elaborator, so a change can't stop them early with a passing exit code.
+   They and step 5 run before anything else that runs swarm code, so only the build's swarm code runs before them, and
+   that can still rewrite files they read: only a build that can write nothing else would close that.
 5. The kernel accepts every declaration of each `ErdosSwarm` module the change touches, and of every module that
    imports one, when `leanchecker` replays it from the build (`ERDOS_KERNEL_REPLAY=all` replays every module).
 
@@ -41,8 +48,10 @@ example, a definition that differs from the upstream one).
 
 - `ErdosSwarm/Results.lean`: one theorem per proved upstream statement.
 - `ErdosSwarm/<Problem>.lean`: helper lemmas for a problem, imported by `Results.lean` and listed in `ErdosSwarm.lean`.
-- `scripts/check.sh`: the check above. `scripts/TypeOfCheck.lean`: its `Results.lean` step. `scripts/AxiomCheck.lean`:
-  its axiom step. `scripts/check-changed.sh`: its quick `--changed` mode (see below).
+- `scripts/check.sh`: the check above. `scripts/OleanCheck.lean`: steps 3 and 4, where no swarm code runs.
+  `scripts/TypeOfCheck.lean`: step 3 again for exact messages, run last since it elaborates `Results.lean`, so swarm
+  code runs inside it.
+  `scripts/check-changed.sh`: its quick `--changed` mode (see below), with `scripts/AxiomCheck.lean` as its axiom step.
 
 ## Before attacking an open problem
 
@@ -97,7 +106,9 @@ need (`scripts/check-changed.sh`):
    plus the added `Results` theorems.
 
 Fixtures that `import ErdosSwarm` need the whole library, so it lists them without running them. Passing it is not
-acceptance: the reviewer still runs the full `scripts/check.sh`, which `--changed` leaves unchanged.
+acceptance: the reviewer still runs the full `scripts/check.sh`, which `--changed` leaves unchanged. Its steps 4 and 5
+elaborate the swarm's sources, so swarm code runs inside them; only the full check's `scripts/OleanCheck.lean` runs
+where none does.
 
 Measured 2026-12-13 on a clean checkout of the Erdős #668 change (commit `5252939`: one new module, its root import,
 two `Results` theorems and a fixture), with only Mathlib's prebuilt files present, on a 4-core Linux host:
