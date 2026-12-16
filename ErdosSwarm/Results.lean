@@ -81,6 +81,7 @@ import ErdosSwarm.Erdos1028Upper
 import ErdosSwarm.Erdos1022
 import ErdosSwarm.Erdos1022Lovasz
 import ErdosSwarm.Erdos1114Rolle
+import ErdosSwarm.Erdos1122Monotone
 import ErdosSwarm.Erdos1028Spencer
 import ErdosSwarm.Erdos1028Main
 import ErdosSwarm.Erdos18Factorial
@@ -868,6 +869,13 @@ theorem erdos_18_upper_bound : type_of% @_root_.Erdos18.erdos_18_upper_bound := 
 other zeros. -/
 theorem erdos_1114_variants_rolle : type_of% @_root_.Erdos1114.erdos_1114.variants.rolle :=
   @ErdosSwarm.Erdos1114.rolle
+
+/-- Erdős #1122, `variants.monotone` (Erdős 1946): an additive `f` with `f(n) ≤ f(n + 1)` is
+`c log n`. Sandwiching `p^(k+1)(pt + 1)` between `p^k(p²t + p ∓ 1)` and telescoping over `t`
+against the growth bound `f(n) = O(log n)` gives `f(p^k) = k f(p)`; comparing `q^k` with powers of
+`p` gives `f(p)/log p = f(q)/log q`. -/
+theorem erdos_1122_variants_monotone : type_of% @_root_.Erdos1122.erdos_1122.variants.monotone :=
+  fun _ hf hmono => ErdosSwarm.Erdos1122.monotone_eq_log hf hmono
 
 /-- Erdős #1113 (Sierpiński 1960): there are infinitely many Sierpiński numbers. Every
 `78557 + 2·3·5·7·13·19·37·73·j` is one, by Selfridge's covering set `{3, 5, 7, 13, 19, 37, 73}`. -/

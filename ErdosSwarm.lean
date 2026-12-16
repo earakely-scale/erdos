@@ -188,6 +188,7 @@ import ErdosSwarm.Erdos1028Upper
 import ErdosSwarm.Erdos1022
 import ErdosSwarm.Erdos1022Lovasz
 import ErdosSwarm.Erdos1114Rolle
+import ErdosSwarm.Erdos1122Monotone
 import ErdosSwarm.Erdos1028Spencer
 import ErdosSwarm.Erdos1028Main
 import ErdosSwarm.Erdos18Factorial
