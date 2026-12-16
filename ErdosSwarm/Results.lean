@@ -339,6 +339,7 @@ import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos127Edwards
 import ErdosSwarm.Erdos185Moser
+import ErdosSwarm.Erdos184Lower
 import ErdosSwarm.Erdos186Bosznay
 import ErdosSwarm.Erdos173Strips
 import ErdosSwarm.Erdos331
@@ -530,6 +531,13 @@ exactly `m` coordinates `≠ 1` lie on a sphere about `(1,…,1)`, so no three a
 Chebyshev for `∑ᵢ g(xᵢ)` with `g = (1,-2,1)` half of `{0,1,2}ⁿ` lies in `≤ 4⌊√n⌋ + 3` such
 level sets, so `3ⁿ ≤ 2(4⌊√n⌋ + 3)·f₃(n)`. -/
 theorem erdos_185_variants_moser : type_of% @_root_.Erdos185.erdos_185.variants.moser := ErdosSwarm.Erdos185.erdos_185_variants_moser
+
+/-- Erdős #184, `variants.lower_bound`: every decomposition of `K₃,ₙ₋₃` into cycles and edges has
+at least `(1 + c) n` members, here with `c = 1/4` for `n ≥ 48`. Each right vertex has odd degree
+`3`, so it lies on a single-edge member, giving `≥ n - 3` of them; a cycle member has degree `≤ 2`
+at each of the `3` left vertices, so it has `≤ 6` edges, and the `3 (n - 3)` edges need the rest. -/
+theorem erdos_184_variants_lower_bound : type_of% @_root_.Erdos184.erdos_184.variants.lower_bound :=
+  ErdosSwarm.Erdos184Lower.lower_bound
 
 /-- Erdős #186, `variants.bosznay` (Bosznay): `N^{1/4} ≪ F(N)`. For `B = m³ + 1` the set
 `{i² + B·i : 1 ≤ i ≤ m}` is non-averaging: `∑_{t∈T} a_t = |T|·a_i` gives `E + B·D = 0` with
