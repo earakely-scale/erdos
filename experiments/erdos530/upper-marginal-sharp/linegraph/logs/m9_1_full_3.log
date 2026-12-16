@@ -1,0 +1,1328 @@
+H5:m9#1 orbits=5520 sample seed=None count=1304 todo=1304 bound=2 workers=4
+orbit=11 classes=1439 labelled=17268 failed=0 cuts={0: 650, 1: 789} enum_cpu=3.453 cert_cpu=4.563 [1/1304] 08:02:48
+orbit=7 classes=2249 labelled=26988 failed=0 cuts={0: 1206, 1: 1043} enum_cpu=5.368 cert_cpu=6.879 [2/1304] 08:02:57
+orbit=15 classes=2647 labelled=31764 failed=0 cuts={0: 1499, 1: 826, 2: 207, 3: 115} enum_cpu=6.367 cert_cpu=8.222 [3/1304] 08:03:02
+orbit=19 classes=1795 labelled=21540 failed=0 cuts={0: 852, 1: 943} enum_cpu=4.183 cert_cpu=5.754 [4/1304] 08:03:08
+orbit=23 classes=2428 labelled=29136 failed=0 cuts={0: 1886, 1: 542} enum_cpu=5.732 cert_cpu=7.16 [5/1304] 08:03:23
+orbit=31 classes=1470 labelled=17640 failed=0 cuts={0: 943, 1: 356, 2: 171} enum_cpu=3.385 cert_cpu=4.551 [6/1304] 08:03:24
+orbit=27 classes=2759 labelled=33108 failed=0 cuts={0: 1436, 1: 1323} enum_cpu=6.252 cert_cpu=8.432 [7/1304] 08:03:32
+orbit=3 classes=6173 labelled=74076 failed=0 cuts={0: 1818, 1: 2223, 2: 1348, 3: 784} enum_cpu=14.481 cert_cpu=20.185 [8/1304] 08:03:44
+orbit=47 classes=729 labelled=8748 failed=0 cuts={0: 533, 1: 196} enum_cpu=1.727 cert_cpu=1.705 [9/1304] 08:03:50
+orbit=39 classes=2542 labelled=30504 failed=0 cuts={0: 2034, 1: 323, 2: 102, 3: 83} enum_cpu=5.818 cert_cpu=7.621 [10/1304] 08:03:53
+orbit=35 classes=4031 labelled=48372 failed=0 cuts={0: 1712, 1: 1924, 2: 76, 3: 208, 4: 111} enum_cpu=9.189 cert_cpu=12.564 [11/1304] 08:04:08
+orbit=51 classes=2244 labelled=26928 failed=0 cuts={0: 1013, 1: 577, 2: 272, 3: 230, 4: 152} enum_cpu=5.175 cert_cpu=5.678 [12/1304] 08:04:10
+orbit=43 classes=3453 labelled=41436 failed=0 cuts={0: 1374, 1: 1192, 2: 557, 3: 140, 4: 190} enum_cpu=7.847 cert_cpu=11.076 [13/1304] 08:04:13
+orbit=63 classes=2044 labelled=24528 failed=0 cuts={0: 1430, 1: 614} enum_cpu=4.784 cert_cpu=4.694 [14/1304] 08:04:29
+orbit=67 classes=2330 labelled=27960 failed=0 cuts={0: 1370, 1: 960} enum_cpu=5.445 cert_cpu=5.407 [15/1304] 08:04:34
+orbit=55 classes=3502 labelled=42024 failed=0 cuts={0: 1289, 1: 1245, 2: 557, 3: 279, 4: 132} enum_cpu=8.294 cert_cpu=11.416 [16/1304] 08:04:36
+orbit=75 classes=1486 labelled=17832 failed=0 cuts={0: 1057, 1: 384, 2: 45} enum_cpu=3.842 cert_cpu=3.765 [17/1304] 08:04:56
+orbit=83 classes=664 labelled=7968 failed=0 cuts={0: 608, 1: 56} enum_cpu=1.751 cert_cpu=1.556 [18/1304] 08:05:05
+orbit=79 classes=2362 labelled=28344 failed=0 cuts={0: 1502, 1: 642, 3: 181, 4: 37} enum_cpu=5.734 cert_cpu=7.29 [19/1304] 08:05:09
+orbit=87 classes=686 labelled=8232 failed=0 cuts={0: 422, 1: 236, 2: 28} enum_cpu=1.648 cert_cpu=1.719 [20/1304] 08:05:09
+stopped after 20 orbits (--stop-after)
+run end: 20 orbits written, 0 with a failing class
+verdict: 20/1304 orbits finished, 0 with a failing class (0 failing classes)
+rc=3
+H5:m9#1 orbits=5520 sample seed=None count=1304 todo=1284 bound=2 workers=4
+orbit=91 classes=1459 labelled=17508 failed=0 cuts={0: 937, 1: 414, 3: 108} enum_cpu=3.292 cert_cpu=4.608 [1/1284] 08:05:33
+orbit=95 classes=2728 labelled=32736 failed=0 cuts={0: 2014, 1: 649, 2: 65} enum_cpu=6.209 cert_cpu=8.379 [2/1284] 08:05:53
+orbit=99 classes=1476 labelled=17712 failed=0 cuts={0: 1137, 1: 267, 2: 48, 3: 24} enum_cpu=3.344 cert_cpu=4.711 [3/1284] 08:05:59
+orbit=71 classes=4666 labelled=55992 failed=0 cuts={0: 2883, 1: 1499, 3: 284} enum_cpu=10.498 cert_cpu=15.145 [4/1284] 08:06:40
+orbit=107 classes=6232 labelled=74784 failed=0 cuts={0: 4430, 1: 1802} enum_cpu=15.339 cert_cpu=19.009 [5/1284] 08:08:09
+orbit=111 classes=6486 labelled=77832 failed=0 cuts={0: 4332, 1: 1687, 3: 467} enum_cpu=16.362 cert_cpu=19.798 [6/1284] 08:09:06
+orbit=119 classes=3784 labelled=45408 failed=0 cuts={0: 2864, 1: 920} enum_cpu=9.591 cert_cpu=8.626 [7/1284] 08:09:25
+orbit=59 classes=12364 labelled=148368 failed=0 cuts={0: 7388, 1: 3274, 2: 948, 3: 202, 4: 226, 5: 326} enum_cpu=29.618 cert_cpu=39.134 [8/1284] 08:09:31
+orbit=127 classes=2235 labelled=26820 failed=0 cuts={0: 1037, 1: 918, 2: 280} enum_cpu=5.387 cert_cpu=5.367 [9/1284] 08:10:03
+orbit=123 classes=3402 labelled=40824 failed=0 cuts={0: 1486, 1: 1096, 3: 492, 4: 88, 5: 240} enum_cpu=8.414 cert_cpu=8.697 [10/1284] 08:10:08
+orbit=103 classes=13106 labelled=157272 failed=0 cuts={0: 6422, 1: 3990, 2: 2146, 3: 9, 4: 172, 5: 367} enum_cpu=32.878 cert_cpu=41.813 [11/1284] 08:10:44
+orbit=139 classes=2270 labelled=27240 failed=0 cuts={0: 1557, 1: 587, 3: 93, 4: 33} enum_cpu=5.558 cert_cpu=5.257 [12/1284] 08:10:50
+orbit=131 classes=6404 labelled=76848 failed=0 cuts={0: 4230, 1: 1358, 2: 816} enum_cpu=15.508 cert_cpu=14.736 [13/1284] 08:11:20
+orbit=147 classes=2701 labelled=32412 failed=0 cuts={0: 2178, 1: 396, 2: 63, 3: 36, 4: 28} enum_cpu=6.569 cert_cpu=6.015 [14/1284] 08:11:34
+orbit=159 classes=1534 labelled=18408 failed=0 cuts={0: 763, 1: 684, 3: 87} enum_cpu=3.678 cert_cpu=3.621 [15/1284] 08:11:57
+orbit=163 classes=2992 labelled=35904 failed=0 cuts={0: 1788, 1: 1052, 2: 100, 3: 52} enum_cpu=7.255 cert_cpu=7.049 [16/1284] 08:12:48
+orbit=151 classes=10602 labelled=127224 failed=0 cuts={0: 7427, 1: 2142, 2: 672, 3: 265, 4: 96} enum_cpu=25.339 cert_cpu=31.435 [17/1284] 08:14:23
+orbit=143 classes=12993 labelled=155916 failed=0 cuts={0: 5710, 1: 4933, 2: 1720, 3: 111, 4: 519} enum_cpu=31.206 cert_cpu=40.441 [18/1284] 08:14:31
+orbit=135 classes=17997 labelled=215964 failed=0 cuts={0: 8076, 1: 6523, 2: 1015, 3: 1350, 5: 338, 6: 513, 7: 182} enum_cpu=43.076 cert_cpu=56.374 [19/1284] 08:15:00
+orbit=167 classes=11853 labelled=142236 failed=0 cuts={0: 6565, 1: 3586, 3: 1289, 6: 179, 7: 234} enum_cpu=29.201 cert_cpu=35.72 [20/1284] 08:15:22
+orbit=171 classes=9919 labelled=119028 failed=0 cuts={0: 7652, 1: 1666, 2: 171, 3: 430} enum_cpu=21.662 cert_cpu=29.08 [21/1284] 08:16:13
+orbit=183 classes=6779 labelled=81348 failed=0 cuts={0: 3012, 1: 2481, 2: 1286} enum_cpu=16.63 cert_cpu=21.956 [22/1284] 08:17:18
+orbit=179 classes=11291 labelled=135492 failed=0 cuts={0: 7649, 1: 2458, 2: 574, 3: 336, 4: 148, 5: 126} enum_cpu=25.816 cert_cpu=34.512 [23/1284] 08:17:42
+orbit=175 classes=18118 labelled=217416 failed=0 cuts={0: 7518, 1: 5533, 2: 2877, 3: 661, 4: 754, 5: 323, 6: 97, 7: 355} enum_cpu=40.779 cert_cpu=59.343 [24/1284] 08:18:31
+orbit=187 classes=11509 labelled=138108 failed=0 cuts={0: 5079, 1: 5232, 2: 908, 3: 290} enum_cpu=28.814 cert_cpu=36.591 [25/1284] 08:19:05
+orbit=191 classes=8917 labelled=107004 failed=0 cuts={0: 3834, 1: 4430, 2: 653} enum_cpu=21.473 cert_cpu=27.919 [26/1284] 08:19:17
+orbit=211 classes=19119 labelled=229428 failed=0 cuts={0: 9304, 1: 8064, 2: 1751} enum_cpu=45.031 cert_cpu=59.7 [27/1284] 08:23:28
+orbit=195 classes=27638 labelled=331656 failed=0 cuts={0: 8922, 1: 12624, 2: 2996, 3: 1433, 4: 976, 6: 422, 7: 265} enum_cpu=65.819 cert_cpu=91.842 [28/1284] 08:24:14
+orbit=223 classes=2827 labelled=33924 failed=0 cuts={0: 1489, 1: 814, 2: 174, 3: 350} enum_cpu=6.909 cert_cpu=6.831 [29/1284] 08:24:59
+orbit=227 classes=1365 labelled=16380 failed=0 cuts={0: 1011, 1: 318, 2: 27, 3: 9} enum_cpu=3.276 cert_cpu=3.225 [30/1284] 08:25:21
+orbit=215 classes=24469 labelled=293628 failed=0 cuts={0: 9255, 1: 10296, 2: 1852, 3: 2564, 4: 502} enum_cpu=58.349 cert_cpu=79.474 [31/1284] 08:25:28
+orbit=235 classes=1273 labelled=15276 failed=0 cuts={0: 418, 1: 582, 2: 88, 3: 185} enum_cpu=3.015 cert_cpu=3.09 [32/1284] 08:25:46
+orbit=231 classes=1495 labelled=17940 failed=0 cuts={0: 1019, 1: 342, 2: 27, 3: 107} enum_cpu=3.496 cert_cpu=3.633 [33/1284] 08:25:48
+orbit=199 classes=29787 labelled=357444 failed=0 cuts={0: 12445, 1: 8868, 2: 3701, 3: 1138, 4: 1404, 5: 1414, 6: 817} enum_cpu=71.223 cert_cpu=98.759 [34/1284] 08:26:04
+orbit=247 classes=893 labelled=10716 failed=0 cuts={0: 738, 1: 128, 2: 11, 3: 4, 4: 12} enum_cpu=2.071 cert_cpu=2.104 [35/1284] 08:26:16
+orbit=251 classes=626 labelled=7512 failed=0 cuts={0: 208, 1: 336, 2: 21, 3: 29, 4: 8, 5: 24} enum_cpu=1.573 cert_cpu=1.642 [36/1284] 08:26:27
+orbit=243 classes=3638 labelled=43656 failed=0 cuts={0: 2159, 1: 928, 2: 402, 3: 149} enum_cpu=8.385 cert_cpu=8.53 [37/1284] 08:26:43
+orbit=259 classes=585 labelled=7020 failed=0 cuts={0: 297, 1: 269, 3: 19} enum_cpu=1.509 cert_cpu=1.555 [38/1284] 08:26:53
+orbit=255 classes=2922 labelled=35064 failed=0 cuts={0: 1162, 1: 1384, 2: 235, 3: 72, 4: 40, 5: 29} enum_cpu=7.171 cert_cpu=7.324 [39/1284] 08:27:11
+orbit=239 classes=9292 labelled=111504 failed=0 cuts={0: 6268, 1: 2212, 2: 538, 3: 274} enum_cpu=22.323 cert_cpu=28.078 [40/1284] 08:28:17
+orbit=267 classes=5584 labelled=67008 failed=0 cuts={0: 3012, 1: 1918, 2: 519, 3: 6, 4: 67, 5: 62} enum_cpu=14.473 cert_cpu=12.725 [41/1284] 08:28:18
+orbit=279 classes=799 labelled=9588 failed=0 cuts={0: 322, 1: 241, 2: 236} enum_cpu=1.921 cert_cpu=2.062 [42/1284] 08:28:28
+orbit=283 classes=436 labelled=5232 failed=0 cuts={0: 264, 1: 152, 2: 12, 3: 2, 4: 6} enum_cpu=1.06 cert_cpu=1.151 [43/1284] 08:28:33
+orbit=263 classes=8809 labelled=105708 failed=0 cuts={0: 3414, 1: 3767, 3: 1241, 6: 66, 7: 321} enum_cpu=21.936 cert_cpu=21.544 [44/1284] 08:28:38
+orbit=291 classes=4308 labelled=51696 failed=0 cuts={0: 2424, 1: 1254, 2: 75, 3: 555} enum_cpu=10.153 cert_cpu=10.182 [45/1284] 08:29:30
+orbit=295 classes=1444 labelled=17328 failed=0 cuts={0: 526, 1: 376, 2: 100, 3: 143, 4: 95, 5: 108, 6: 18, 7: 78} enum_cpu=3.511 cert_cpu=4.157 [46/1284] 08:29:51
+orbit=287 classes=6273 labelled=75276 failed=0 cuts={0: 2688, 1: 2384, 3: 793, 4: 112, 5: 296} enum_cpu=14.665 cert_cpu=15.559 [47/1284] 08:29:51
+orbit=307 classes=489 labelled=5868 failed=0 cuts={0: 333, 1: 126, 3: 30} enum_cpu=1.287 cert_cpu=1.339 [48/1284] 08:29:59
+orbit=303 classes=1176 labelled=14112 failed=0 cuts={0: 528, 1: 403, 2: 81, 3: 93, 5: 71} enum_cpu=3.173 cert_cpu=3.1 [49/1284] 08:30:09
+orbit=311 classes=1249 labelled=14988 failed=0 cuts={0: 525, 1: 645, 2: 52, 3: 27} enum_cpu=3.19 cert_cpu=3.008 [50/1284] 08:30:17
+orbit=319 classes=1720 labelled=20640 failed=0 cuts={0: 541, 1: 690, 2: 106, 3: 253, 4: 101, 5: 29} enum_cpu=4.066 cert_cpu=4.539 [51/1284] 08:30:38
+orbit=323 classes=2203 labelled=26436 failed=0 cuts={0: 780, 1: 968, 2: 192, 3: 263} enum_cpu=5.225 cert_cpu=5.595 [52/1284] 08:31:07
+orbit=219 classes=27564 labelled=330768 failed=0 cuts={0: 10595, 1: 11076, 2: 1184, 3: 3141, 4: 364, 5: 1204} enum_cpu=66.926 cert_cpu=90.408 [53/1284] 08:31:09
+orbit=315 classes=5504 labelled=66048 failed=0 cuts={0: 2373, 1: 2684, 2: 167, 3: 280} enum_cpu=13.36 cert_cpu=13.06 [54/1284] 08:31:21
+orbit=271 classes=15478 labelled=185736 failed=0 cuts={0: 5991, 1: 7310, 2: 1032, 3: 637, 4: 361, 5: 147} enum_cpu=37.514 cert_cpu=49.532 [55/1284] 08:31:59
+orbit=331 classes=5345 labelled=64140 failed=0 cuts={0: 1961, 1: 2280, 2: 426, 3: 678} enum_cpu=12.78 cert_cpu=13.399 [56/1284] 08:32:09
+orbit=335 classes=6037 labelled=72444 failed=0 cuts={0: 1992, 1: 1970, 2: 425, 3: 1180, 4: 48, 5: 422} enum_cpu=14.347 cert_cpu=16.06 [57/1284] 08:32:26
+orbit=343 classes=4321 labelled=51852 failed=0 cuts={0: 1677, 1: 1825, 2: 346, 3: 473} enum_cpu=10.368 cert_cpu=10.498 [58/1284] 08:32:51
+orbit=339 classes=7817 labelled=93804 failed=0 cuts={0: 1347, 1: 2547, 2: 309, 3: 2240, 4: 372, 5: 174, 6: 268, 7: 560} enum_cpu=18.209 cert_cpu=22.033 [59/1284] 08:32:59
+orbit=347 classes=5843 labelled=70116 failed=0 cuts={0: 1852, 1: 2730, 2: 306, 3: 838, 4: 117} enum_cpu=14.134 cert_cpu=14.632 [60/1284] 08:33:18
+orbit=363 classes=5854 labelled=70248 failed=0 cuts={0: 1197, 1: 4327, 2: 330} enum_cpu=13.538 cert_cpu=14.04 [61/1284] 08:34:30
+orbit=367 classes=558 labelled=6696 failed=0 cuts={0: 404, 1: 126, 3: 28} enum_cpu=1.493 cert_cpu=1.411 [62/1284] 08:34:39
+orbit=359 classes=8940 labelled=107280 failed=0 cuts={0: 2709, 1: 4391, 2: 1428, 3: 412} enum_cpu=20.596 cert_cpu=21.374 [63/1284] 08:34:44
+orbit=351 classes=13277 labelled=159324 failed=0 cuts={0: 2019, 1: 6444, 2: 1690, 3: 1468, 4: 694, 5: 90, 6: 312, 7: 344, 8: 216} enum_cpu=31.49 cert_cpu=35.505 [64/1284] 08:35:11
+orbit=355 classes=11373 labelled=136476 failed=0 cuts={0: 1810, 1: 4857, 2: 1494, 3: 2097, 4: 443, 5: 672} enum_cpu=26.89 cert_cpu=30.034 [65/1284] 08:35:13
+orbit=375 classes=3295 labelled=39540 failed=0 cuts={0: 1417, 1: 1417, 2: 249, 3: 212} enum_cpu=7.843 cert_cpu=7.913 [66/1284] 08:35:20
+orbit=387 classes=991 labelled=11892 failed=0 cuts={0: 615, 1: 376} enum_cpu=2.407 cert_cpu=2.486 [67/1284] 08:35:22
+orbit=399 classes=676 labelled=8112 failed=0 cuts={0: 360, 1: 316} enum_cpu=1.696 cert_cpu=1.706 [68/1284] 08:35:29
+orbit=395 classes=1530 labelled=18360 failed=0 cuts={0: 529, 1: 613, 2: 253, 3: 135} enum_cpu=3.605 cert_cpu=4.061 [69/1284] 08:35:35
+orbit=403 classes=1194 labelled=14328 failed=0 cuts={0: 729, 1: 465} enum_cpu=3.115 cert_cpu=2.923 [70/1284] 08:35:43
+orbit=391 classes=3117 labelled=37404 failed=0 cuts={0: 801, 1: 2316} enum_cpu=7.687 cert_cpu=7.627 [71/1284] 08:35:49
+orbit=371 classes=6208 labelled=74496 failed=0 cuts={0: 2599, 1: 2993, 2: 267, 3: 349} enum_cpu=15.082 cert_cpu=15.147 [72/1284] 08:35:51
+orbit=419 classes=3092 labelled=37104 failed=0 cuts={0: 2338, 1: 651, 2: 103} enum_cpu=7.09 cert_cpu=6.956 [73/1284] 08:36:19
+orbit=411 classes=5335 labelled=64020 failed=0 cuts={0: 3003, 1: 1221, 2: 1111} enum_cpu=12.469 cert_cpu=12.51 [74/1284] 08:36:33
+orbit=423 classes=2943 labelled=35316 failed=0 cuts={0: 2155, 1: 700, 2: 88} enum_cpu=6.913 cert_cpu=6.778 [75/1284] 08:36:48
+orbit=407 classes=7523 labelled=90276 failed=0 cuts={0: 4608, 1: 1704, 2: 723, 3: 488} enum_cpu=17.578 cert_cpu=18.079 [76/1284] 08:36:55
+orbit=415 classes=8183 labelled=98196 failed=0 cuts={0: 2203, 1: 2826, 2: 1431, 3: 1019, 4: 482, 5: 222} enum_cpu=19.433 cert_cpu=21.76 [77/1284] 08:37:23
+orbit=427 classes=4455 labelled=53460 failed=0 cuts={0: 1247, 1: 2247, 2: 532, 3: 318, 4: 111} enum_cpu=10.895 cert_cpu=11.763 [78/1284] 08:37:32
+orbit=431 classes=6534 labelled=78408 failed=0 cuts={0: 1195, 1: 4011, 2: 187, 3: 603, 4: 271, 5: 267} enum_cpu=15.39 cert_cpu=17.549 [79/1284] 08:38:15
+orbit=435 classes=5780 labelled=69360 failed=0 cuts={0: 1898, 1: 2181, 2: 756, 3: 945} enum_cpu=14.364 cert_cpu=15.499 [80/1284] 08:38:19
+orbit=451 classes=2460 labelled=29520 failed=0 cuts={0: 558, 1: 1774, 2: 93, 3: 35} enum_cpu=5.535 cert_cpu=6.091 [81/1284] 08:38:43
+orbit=455 classes=1182 labelled=14184 failed=0 cuts={0: 1026, 1: 128, 2: 28} enum_cpu=2.761 cert_cpu=2.754 [82/1284] 08:38:58
+orbit=459 classes=906 labelled=10872 failed=0 cuts={0: 840, 1: 66} enum_cpu=2.168 cert_cpu=2.131 [83/1284] 08:39:08
+orbit=463 classes=2397 labelled=28764 failed=0 cuts={0: 1478, 1: 403, 2: 278, 3: 137, 4: 101} enum_cpu=5.488 cert_cpu=5.853 [84/1284] 08:39:35
+orbit=467 classes=800 labelled=9600 failed=0 cuts={0: 451, 1: 307, 3: 36, 4: 6} enum_cpu=1.97 cert_cpu=2.089 [85/1284] 08:39:45
+orbit=471 classes=1066 labelled=12792 failed=0 cuts={0: 339, 1: 572, 2: 117, 3: 13, 4: 25} enum_cpu=2.505 cert_cpu=2.705 [86/1284] 08:39:58
+orbit=439 classes=9803 labelled=117636 failed=0 cuts={0: 2405, 1: 3951, 2: 3447} enum_cpu=24.853 cert_cpu=32.551 [87/1284] 08:40:10
+orbit=443 classes=12053 labelled=144636 failed=0 cuts={0: 3541, 1: 4775, 2: 2926, 3: 89, 4: 722} enum_cpu=29.811 cert_cpu=30.176 [88/1284] 08:40:16
+orbit=475 classes=2101 labelled=25212 failed=0 cuts={0: 1060, 1: 541, 2: 349, 3: 61, 4: 90} enum_cpu=4.973 cert_cpu=5.168 [89/1284] 08:40:23
+orbit=491 classes=609 labelled=7308 failed=0 cuts={0: 552, 1: 57} enum_cpu=1.475 cert_cpu=1.545 [90/1284] 08:40:31
+orbit=495 classes=1904 labelled=22848 failed=0 cuts={0: 779, 1: 878, 2: 184, 3: 63} enum_cpu=4.477 cert_cpu=4.672 [91/1284] 08:40:57
+orbit=483 classes=3897 labelled=46764 failed=0 cuts={0: 2798, 1: 1099} enum_cpu=9.159 cert_cpu=8.748 [92/1284] 08:41:05
+orbit=479 classes=5045 labelled=60540 failed=0 cuts={0: 3030, 1: 1427, 2: 143, 3: 445} enum_cpu=12.283 cert_cpu=11.434 [93/1284] 08:41:08
+orbit=447 classes=13671 labelled=164052 failed=0 cuts={0: 3057, 1: 5544, 2: 1986, 3: 1439, 4: 639, 6: 881, 7: 125} enum_cpu=33.057 cert_cpu=36.548 [94/1284] 08:41:16
+orbit=503 classes=1554 labelled=18648 failed=0 cuts={0: 693, 1: 533, 2: 236, 3: 92} enum_cpu=3.828 cert_cpu=3.811 [95/1284] 08:41:20
+orbit=511 classes=639 labelled=7668 failed=0 cuts={0: 162, 1: 290, 3: 152, 6: 35} enum_cpu=1.612 cert_cpu=1.782 [96/1284] 08:41:25
+orbit=499 classes=2341 labelled=28092 failed=0 cuts={0: 962, 1: 790, 2: 296, 3: 200, 4: 93} enum_cpu=5.832 cert_cpu=6.018 [97/1284] 08:41:30
+orbit=515 classes=1747 labelled=20964 failed=0 cuts={0: 869, 1: 685, 2: 18, 3: 175} enum_cpu=4.037 cert_cpu=4.404 [98/1284] 08:41:36
+orbit=507 classes=3750 labelled=45000 failed=0 cuts={0: 564, 1: 1928, 2: 148, 3: 486, 4: 419, 5: 205} enum_cpu=8.922 cert_cpu=10.186 [99/1284] 08:41:58
+orbit=519 classes=3493 labelled=41916 failed=0 cuts={0: 1049, 1: 2015, 2: 323, 3: 106} enum_cpu=7.995 cert_cpu=8.644 [100/1284] 08:42:08
+orbit=523 classes=3694 labelled=44328 failed=0 cuts={0: 1127, 1: 1799, 2: 392, 3: 376} enum_cpu=8.695 cert_cpu=9.208 [101/1284] 08:42:14
+orbit=539 classes=1959 labelled=23508 failed=0 cuts={0: 552, 1: 785, 2: 240, 3: 382} enum_cpu=4.675 cert_cpu=5.038 [102/1284] 08:42:35
+orbit=543 classes=1554 labelled=18648 failed=0 cuts={0: 880, 1: 674} enum_cpu=3.692 cert_cpu=3.869 [103/1284] 08:42:53
+orbit=547 classes=605 labelled=7260 failed=0 cuts={0: 390, 1: 215} enum_cpu=1.645 cert_cpu=1.617 [104/1284] 08:43:02
+orbit=551 classes=804 labelled=9648 failed=0 cuts={0: 397, 1: 278, 2: 104, 3: 25} enum_cpu=2.129 cert_cpu=2.115 [105/1284] 08:43:13
+orbit=527 classes=9083 labelled=108996 failed=0 cuts={0: 2907, 1: 3274, 2: 2902} enum_cpu=21.044 cert_cpu=22.895 [106/1284] 08:43:14
+orbit=555 classes=813 labelled=9756 failed=0 cuts={0: 309, 1: 504} enum_cpu=2.16 cert_cpu=2.109 [107/1284] 08:43:22
+orbit=531 classes=8459 labelled=101508 failed=0 cuts={0: 2141, 1: 3573, 2: 1636, 3: 163, 4: 946} enum_cpu=19.863 cert_cpu=22.513 [108/1284] 08:43:33
+orbit=563 classes=1776 labelled=21312 failed=0 cuts={0: 722, 1: 1054} enum_cpu=4.47 cert_cpu=4.373 [109/1284] 08:43:37
+orbit=567 classes=1812 labelled=21744 failed=0 cuts={0: 351, 1: 1243, 2: 218} enum_cpu=4.664 cert_cpu=4.513 [110/1284] 08:43:40
+orbit=579 classes=1620 labelled=19440 failed=0 cuts={0: 1210, 1: 410} enum_cpu=3.778 cert_cpu=3.724 [111/1284] 08:44:01
+orbit=575 classes=2274 labelled=27288 failed=0 cuts={0: 407, 1: 1615, 2: 252} enum_cpu=5.307 cert_cpu=5.654 [112/1284] 08:44:05
+orbit=571 classes=3321 labelled=39852 failed=0 cuts={0: 973, 1: 989, 2: 887, 3: 405, 4: 67} enum_cpu=7.831 cert_cpu=8.711 [113/1284] 08:44:16
+orbit=535 classes=9762 labelled=117144 failed=0 cuts={0: 1881, 1: 4182, 2: 1397, 3: 1068, 4: 541, 6: 456, 7: 237} enum_cpu=23.281 cert_cpu=26.872 [114/1284] 08:44:17
+orbit=583 classes=1231 labelled=14772 failed=0 cuts={0: 784, 1: 447} enum_cpu=3.124 cert_cpu=2.975 [115/1284] 08:44:18
+orbit=587 classes=992 labelled=11904 failed=0 cuts={0: 730, 1: 262} enum_cpu=2.322 cert_cpu=2.326 [116/1284] 08:44:19
+orbit=591 classes=915 labelled=10980 failed=0 cuts={0: 638, 1: 277} enum_cpu=2.194 cert_cpu=2.223 [117/1284] 08:44:30
+orbit=595 classes=1191 labelled=14292 failed=0 cuts={0: 647, 1: 487, 2: 57} enum_cpu=2.784 cert_cpu=2.901 [118/1284] 08:44:32
+orbit=603 classes=1213 labelled=14556 failed=0 cuts={0: 937, 1: 276} enum_cpu=2.822 cert_cpu=2.882 [119/1284] 08:44:37
+orbit=599 classes=1417 labelled=17004 failed=0 cuts={0: 662, 1: 491, 2: 264} enum_cpu=3.195 cert_cpu=3.48 [120/1284] 08:44:38
+orbit=619 classes=782 labelled=9384 failed=0 cuts={0: 670, 1: 112} enum_cpu=1.882 cert_cpu=1.918 [121/1284] 08:44:48
+orbit=607 classes=4441 labelled=53292 failed=0 cuts={0: 2321, 1: 983, 2: 766, 4: 371} enum_cpu=10.458 cert_cpu=11.036 [122/1284] 08:45:23
+orbit=627 classes=1584 labelled=19008 failed=0 cuts={0: 392, 1: 547, 2: 382, 3: 128, 4: 80, 5: 55} enum_cpu=3.816 cert_cpu=4.286 [123/1284] 08:45:43
+orbit=631 classes=579 labelled=6948 failed=0 cuts={0: 201, 1: 378} enum_cpu=1.5 cert_cpu=1.507 [124/1284] 08:45:51
+orbit=623 classes=5619 labelled=67428 failed=0 cuts={0: 2574, 1: 3045} enum_cpu=13.477 cert_cpu=13.315 [125/1284] 08:45:56
+orbit=643 classes=856 labelled=10272 failed=0 cuts={0: 132, 1: 433, 2: 3, 3: 240, 4: 48} enum_cpu=2.059 cert_cpu=2.31 [126/1284] 08:46:07
+orbit=647 classes=254 labelled=3048 failed=0 cuts={0: 69, 1: 143, 2: 24, 3: 18} enum_cpu=0.644 cert_cpu=0.775 [127/1284] 08:46:11
+orbit=639 classes=1664 labelled=19968 failed=0 cuts={0: 163, 1: 520, 2: 420, 3: 214, 4: 177, 5: 134, 6: 36} enum_cpu=4.003 cert_cpu=4.941 [128/1284] 08:46:14
+orbit=611 classes=8427 labelled=101124 failed=0 cuts={0: 3772, 1: 4655} enum_cpu=20.165 cert_cpu=19.624 [129/1284] 08:46:15
+orbit=659 classes=277 labelled=3324 failed=0 cuts={0: 109, 1: 102, 2: 66} enum_cpu=0.683 cert_cpu=0.792 [130/1284] 08:46:18
+orbit=615 classes=8402 labelled=100824 failed=0 cuts={0: 3884, 1: 3099, 3: 1419} enum_cpu=20.303 cert_cpu=20.267 [131/1284] 08:46:23
+orbit=655 classes=603 labelled=7236 failed=0 cuts={0: 220, 1: 212, 2: 24, 3: 87, 4: 60} enum_cpu=1.422 cert_cpu=1.721 [132/1284] 08:46:24
+orbit=663 classes=1213 labelled=14556 failed=0 cuts={0: 245, 1: 726, 2: 9, 3: 145, 4: 88} enum_cpu=2.75 cert_cpu=3.206 [133/1284] 08:46:33
+orbit=651 classes=2543 labelled=30516 failed=0 cuts={0: 627, 1: 1230, 2: 480, 3: 206} enum_cpu=6.076 cert_cpu=6.502 [134/1284] 08:46:45
+orbit=675 classes=1143 labelled=13716 failed=0 cuts={0: 971, 1: 172} enum_cpu=2.767 cert_cpu=2.66 [135/1284] 08:46:47
+orbit=671 classes=2015 labelled=24180 failed=0 cuts={0: 1321, 1: 358, 2: 336} enum_cpu=4.882 cert_cpu=4.795 [136/1284] 08:46:50
+orbit=679 classes=709 labelled=8508 failed=0 cuts={0: 412, 1: 260, 2: 37} enum_cpu=1.706 cert_cpu=1.826 [137/1284] 08:46:55
+orbit=687 classes=1201 labelled=14412 failed=0 cuts={0: 591, 1: 610} enum_cpu=2.88 cert_cpu=2.985 [138/1284] 08:47:03
+orbit=667 classes=4370 labelled=52440 failed=0 cuts={0: 2355, 1: 1402, 2: 252, 3: 114, 4: 247} enum_cpu=10.42 cert_cpu=10.483 [139/1284] 08:47:10
+orbit=691 classes=1372 labelled=16464 failed=0 cuts={0: 374, 1: 505, 2: 246, 3: 187, 4: 60} enum_cpu=3.284 cert_cpu=3.672 [140/1284] 08:47:14
+orbit=699 classes=1122 labelled=13464 failed=0 cuts={0: 767, 1: 355} enum_cpu=2.71 cert_cpu=2.738 [141/1284] 08:47:23
+orbit=683 classes=2896 labelled=34752 failed=0 cuts={0: 1692, 1: 867, 2: 337} enum_cpu=6.855 cert_cpu=6.582 [142/1284] 08:47:23
+orbit=695 classes=3184 labelled=38208 failed=0 cuts={0: 2393, 1: 791} enum_cpu=7.712 cert_cpu=7.065 [143/1284] 08:47:36
+orbit=711 classes=1769 labelled=21228 failed=0 cuts={0: 1158, 1: 611} enum_cpu=3.948 cert_cpu=4.2 [144/1284] 08:47:43
+orbit=715 classes=986 labelled=11832 failed=0 cuts={0: 723, 1: 263} enum_cpu=2.37 cert_cpu=2.382 [145/1284] 08:47:48
+orbit=707 classes=2686 labelled=32232 failed=0 cuts={0: 302, 1: 2035, 2: 62, 3: 277, 5: 10} enum_cpu=5.968 cert_cpu=6.724 [146/1284] 08:47:49
+orbit=703 classes=3145 labelled=37740 failed=0 cuts={0: 259, 1: 2034, 2: 24, 3: 718, 4: 8, 5: 91, 6: 11} enum_cpu=7.429 cert_cpu=8.476 [147/1284] 08:47:55
+orbit=727 classes=885 labelled=10620 failed=0 cuts={0: 635, 1: 250} enum_cpu=2.31 cert_cpu=2.338 [148/1284] 08:48:04
+orbit=719 classes=1454 labelled=17448 failed=0 cuts={0: 888, 1: 566} enum_cpu=3.455 cert_cpu=3.68 [149/1284] 08:48:06
+orbit=731 classes=1848 labelled=22176 failed=0 cuts={0: 1130, 1: 496, 2: 222} enum_cpu=4.611 cert_cpu=4.747 [150/1284] 08:48:25
+orbit=723 classes=3239 labelled=38868 failed=0 cuts={0: 2082, 1: 721, 2: 303, 3: 133} enum_cpu=8.261 cert_cpu=7.837 [151/1284] 08:48:39
+orbit=739 classes=2205 labelled=26460 failed=0 cuts={0: 563, 1: 871, 2: 346, 3: 325, 4: 100} enum_cpu=5.447 cert_cpu=6.039 [152/1284] 08:48:40
+orbit=743 classes=930 labelled=11160 failed=0 cuts={0: 544, 1: 345, 3: 41} enum_cpu=2.394 cert_cpu=2.257 [153/1284] 08:48:40
+orbit=747 classes=584 labelled=7008 failed=0 cuts={0: 391, 1: 158, 2: 35} enum_cpu=1.352 cert_cpu=1.539 [154/1284] 08:48:47
+orbit=755 classes=996 labelled=11952 failed=0 cuts={0: 996} enum_cpu=2.41 cert_cpu=2.227 [155/1284] 08:48:50
+orbit=735 classes=4387 labelled=52644 failed=0 cuts={0: 2545, 1: 1842} enum_cpu=10.823 cert_cpu=10.198 [156/1284] 08:48:56
+orbit=767 classes=720 labelled=8640 failed=0 cuts={0: 720} enum_cpu=1.666 cert_cpu=1.709 [157/1284] 08:48:58
+orbit=771 classes=434 labelled=5208 failed=0 cuts={0: 434} enum_cpu=1.045 cert_cpu=1.098 [158/1284] 08:49:01
+orbit=759 classes=1714 labelled=20568 failed=0 cuts={0: 1714} enum_cpu=4.197 cert_cpu=3.792 [159/1284] 08:49:01
+orbit=763 classes=1394 labelled=16728 failed=0 cuts={0: 647, 1: 394, 2: 353} enum_cpu=3.306 cert_cpu=3.519 [160/1284] 08:49:03
+orbit=779 classes=515 labelled=6180 failed=0 cuts={0: 205, 1: 310} enum_cpu=1.195 cert_cpu=1.411 [161/1284] 08:49:07
+orbit=775 classes=925 labelled=11100 failed=0 cuts={0: 360, 1: 344, 2: 150, 3: 71} enum_cpu=2.113 cert_cpu=2.489 [162/1284] 08:49:10
+orbit=783 classes=1784 labelled=21408 failed=0 cuts={0: 359, 1: 794, 2: 52, 3: 579} enum_cpu=4.195 cert_cpu=4.873 [163/1284] 08:49:22
+orbit=787 classes=1946 labelled=23352 failed=0 cuts={0: 590, 1: 960, 3: 396} enum_cpu=4.419 cert_cpu=5.07 [164/1284] 08:49:25
+orbit=791 classes=1796 labelled=21552 failed=0 cuts={0: 574, 1: 853, 3: 369} enum_cpu=4.12 cert_cpu=4.633 [165/1284] 08:49:28
+orbit=803 classes=818 labelled=9816 failed=0 cuts={0: 577, 1: 241} enum_cpu=1.899 cert_cpu=1.989 [166/1284] 08:49:33
+orbit=807 classes=1784 labelled=21408 failed=0 cuts={0: 695, 1: 764, 2: 325} enum_cpu=3.942 cert_cpu=4.464 [167/1284] 08:49:45
+orbit=799 classes=2805 labelled=33660 failed=0 cuts={0: 1462, 1: 1343} enum_cpu=6.411 cert_cpu=6.65 [168/1284] 08:49:49
+orbit=795 classes=5613 labelled=67356 failed=0 cuts={0: 2142, 1: 2509, 2: 962} enum_cpu=12.918 cert_cpu=13.442 [169/1284] 08:50:06
+orbit=811 classes=4653 labelled=55836 failed=0 cuts={0: 3344, 1: 1309} enum_cpu=11.016 cert_cpu=10.72 [170/1284] 08:50:17
+orbit=815 classes=3600 labelled=43200 failed=0 cuts={0: 1456, 1: 1691, 3: 453} enum_cpu=8.54 cert_cpu=8.942 [171/1284] 08:50:21
+orbit=823 classes=3500 labelled=42000 failed=0 cuts={0: 2291, 1: 803, 2: 406} enum_cpu=8.247 cert_cpu=8.113 [172/1284] 08:50:39
+orbit=819 classes=6216 labelled=74592 failed=0 cuts={0: 4303, 1: 1252, 2: 413, 3: 248} enum_cpu=14.582 cert_cpu=14.526 [173/1284] 08:50:49
+orbit=827 classes=4139 labelled=49668 failed=0 cuts={0: 2377, 1: 1006, 2: 615, 3: 141} enum_cpu=9.984 cert_cpu=9.89 [174/1284] 08:50:58
+orbit=839 classes=1374 labelled=16488 failed=0 cuts={0: 486, 1: 888} enum_cpu=3.202 cert_cpu=3.404 [175/1284] 08:51:02
+orbit=843 classes=756 labelled=9072 failed=0 cuts={0: 268, 1: 284, 2: 204} enum_cpu=1.865 cert_cpu=2.038 [176/1284] 08:51:06
+orbit=831 classes=5017 labelled=60204 failed=0 cuts={0: 2481, 1: 1520, 3: 1016} enum_cpu=11.701 cert_cpu=12.39 [177/1284] 08:51:10
+rc=124 Wed Dec 16 08:51:20 UTC 2026
+H5:m9#1 orbits=5520 sample seed=None count=1304 todo=1107 bound=2 workers=4
+orbit=847 classes=3180 labelled=38160 failed=0 cuts={0: 1808, 1: 1372} enum_cpu=7.82 cert_cpu=9.923 [1/1107] 08:52:56
+orbit=855 classes=7022 labelled=84264 failed=0 cuts={0: 1652, 1: 2582, 2: 1855, 3: 600, 4: 333} enum_cpu=16.625 cert_cpu=23.965 [2/1107] 08:54:04
+orbit=859 classes=8370 labelled=100440 failed=0 cuts={0: 1675, 1: 5799, 2: 477, 3: 124, 4: 230, 6: 65} enum_cpu=20.153 cert_cpu=28.143 [3/1107] 08:54:25
+orbit=835 classes=9263 labelled=111156 failed=0 cuts={0: 6854, 1: 1512, 2: 897} enum_cpu=22.4 cert_cpu=28.287 [4/1107] 08:54:31
+orbit=871 classes=1978 labelled=23736 failed=0 cuts={0: 1222, 1: 756} enum_cpu=4.882 cert_cpu=4.828 [5/1107] 08:54:33
+orbit=879 classes=3915 labelled=46980 failed=0 cuts={0: 1734, 1: 1417, 2: 764} enum_cpu=8.979 cert_cpu=9.603 [6/1107] 08:55:15
+orbit=875 classes=6433 labelled=77196 failed=0 cuts={0: 2449, 1: 2725, 3: 1259} enum_cpu=15.158 cert_cpu=16.188 [7/1107] 08:55:47
+orbit=867 classes=11285 labelled=135420 failed=0 cuts={0: 5234, 1: 3400, 2: 1629, 3: 113, 4: 909} enum_cpu=28.063 cert_cpu=36.955 [8/1107] 08:56:02
+orbit=891 classes=2620 labelled=31440 failed=0 cuts={0: 1291, 1: 1329} enum_cpu=6.255 cert_cpu=6.457 [9/1107] 08:56:21
+orbit=883 classes=6933 labelled=83196 failed=0 cuts={0: 1320, 1: 3018, 2: 1788, 3: 807} enum_cpu=16.34 cert_cpu=23.789 [10/1107] 08:56:24
+orbit=895 classes=2689 labelled=32268 failed=0 cuts={0: 1167, 1: 1522} enum_cpu=6.506 cert_cpu=6.463 [11/1107] 08:56:32
+orbit=899 classes=1360 labelled=16320 failed=0 cuts={0: 703, 1: 657} enum_cpu=3.281 cert_cpu=3.523 [12/1107] 08:56:40
+orbit=907 classes=2865 labelled=34380 failed=0 cuts={0: 2162, 1: 703} enum_cpu=6.985 cert_cpu=6.782 [13/1107] 08:57:10
+orbit=911 classes=4157 labelled=49884 failed=0 cuts={0: 2808, 1: 1349} enum_cpu=10.194 cert_cpu=9.484 [14/1107] 08:57:30
+orbit=887 classes=8767 labelled=105204 failed=0 cuts={0: 1603, 1: 3122, 2: 3119, 3: 923} enum_cpu=20.705 cert_cpu=30.31 [15/1107] 08:57:33
+orbit=915 classes=2837 labelled=34044 failed=0 cuts={0: 1875, 1: 650, 2: 312} enum_cpu=6.866 cert_cpu=6.677 [16/1107] 08:57:51
+orbit=923 classes=2224 labelled=26688 failed=0 cuts={0: 1168, 1: 1056} enum_cpu=5.358 cert_cpu=5.291 [17/1107] 08:58:05
+orbit=903 classes=7401 labelled=88812 failed=0 cuts={0: 2842, 1: 4559} enum_cpu=18.658 cert_cpu=23.44 [18/1107] 08:58:39
+orbit=935 classes=2337 labelled=28044 failed=0 cuts={0: 598, 1: 1329, 2: 410} enum_cpu=5.504 cert_cpu=5.905 [19/1107] 08:59:17
+orbit=927 classes=5210 labelled=62520 failed=0 cuts={0: 1062, 1: 2096, 2: 1105, 3: 830, 4: 117} enum_cpu=12.279 cert_cpu=13.969 [20/1107] 08:59:18
+orbit=939 classes=1581 labelled=18972 failed=0 cuts={0: 652, 1: 740, 3: 189} enum_cpu=4.027 cert_cpu=3.932 [21/1107] 08:59:45
+orbit=919 classes=6611 labelled=79332 failed=0 cuts={0: 2450, 1: 4161} enum_cpu=16.038 cert_cpu=21.333 [22/1107] 08:59:48
+orbit=931 classes=6062 labelled=72744 failed=0 cuts={0: 1013, 1: 3233, 2: 178, 3: 1638} enum_cpu=14.496 cert_cpu=16.193 [23/1107] 08:59:51
+orbit=959 classes=655 labelled=7860 failed=0 cuts={0: 356, 1: 264, 3: 30, 4: 5} enum_cpu=1.555 cert_cpu=1.762 [24/1107] 09:00:04
+orbit=947 classes=2610 labelled=31320 failed=0 cuts={0: 811, 1: 1656, 2: 105, 3: 38} enum_cpu=6.513 cert_cpu=6.486 [25/1107] 09:00:07
+orbit=951 classes=1407 labelled=16884 failed=0 cuts={0: 1197, 1: 172, 2: 38} enum_cpu=3.393 cert_cpu=3.499 [26/1107] 09:00:11
+orbit=963 classes=947 labelled=11364 failed=0 cuts={0: 192, 1: 599, 2: 118, 3: 13, 4: 25} enum_cpu=2.416 cert_cpu=2.476 [27/1107] 09:00:20
+orbit=971 classes=551 labelled=6612 failed=0 cuts={0: 284, 1: 180, 2: 87} enum_cpu=1.378 cert_cpu=1.544 [28/1107] 09:00:23
+orbit=967 classes=961 labelled=11532 failed=0 cuts={0: 527, 1: 369, 3: 51, 4: 14} enum_cpu=2.537 cert_cpu=2.561 [29/1107] 09:00:29
+orbit=979 classes=1412 labelled=16944 failed=0 cuts={0: 682, 1: 345, 2: 148, 3: 237} enum_cpu=3.669 cert_cpu=3.7 [30/1107] 09:00:57
+orbit=983 classes=2026 labelled=24312 failed=0 cuts={0: 697, 1: 1131, 2: 157, 3: 41} enum_cpu=5.229 cert_cpu=5.234 [31/1107] 09:01:21
+orbit=987 classes=1625 labelled=19500 failed=0 cuts={0: 1036, 1: 280, 2: 78, 3: 201, 4: 30} enum_cpu=4.327 cert_cpu=4.036 [32/1107] 09:01:35
+orbit=955 classes=5065 labelled=60780 failed=0 cuts={0: 2984, 1: 1477, 2: 145, 3: 459} enum_cpu=13.436 cert_cpu=12.165 [33/1107] 09:01:39
+orbit=991 classes=1423 labelled=17076 failed=0 cuts={0: 707, 1: 381, 2: 37, 3: 234, 4: 64} enum_cpu=3.539 cert_cpu=3.587 [34/1107] 09:01:42
+orbit=999 classes=274 labelled=3288 failed=0 cuts={0: 176, 1: 98} enum_cpu=0.665 cert_cpu=0.773 [35/1107] 09:01:43
+orbit=975 classes=3689 labelled=44268 failed=0 cuts={0: 2698, 1: 751, 2: 240} enum_cpu=9.877 cert_cpu=8.576 [36/1107] 09:01:45
+orbit=1007 classes=636 labelled=7632 failed=0 cuts={0: 212, 1: 286, 2: 138} enum_cpu=1.518 cert_cpu=1.651 [37/1107] 09:01:53
+orbit=995 classes=1264 labelled=15168 failed=0 cuts={0: 1072, 1: 192} enum_cpu=3.154 cert_cpu=2.862 [38/1107] 09:01:54
+orbit=1011 classes=597 labelled=7164 failed=0 cuts={0: 355, 1: 187, 2: 55} enum_cpu=1.411 cert_cpu=1.545 [39/1107] 09:01:54
+orbit=1019 classes=743 labelled=8916 failed=0 cuts={0: 202, 1: 176, 2: 146, 3: 123, 4: 96} enum_cpu=1.674 cert_cpu=2.223 [40/1107] 09:02:06
+orbit=1015 classes=932 labelled=11184 failed=0 cuts={0: 190, 1: 408, 2: 334} enum_cpu=2.152 cert_cpu=2.577 [41/1107] 09:02:07
+orbit=1003 classes=1575 labelled=18900 failed=0 cuts={0: 388, 1: 553, 2: 30, 3: 304, 4: 232, 5: 68} enum_cpu=3.647 cert_cpu=4.567 [42/1107] 09:02:10
+orbit=1027 classes=1054 labelled=12648 failed=0 cuts={0: 934, 1: 120} enum_cpu=2.502 cert_cpu=2.46 [43/1107] 09:02:20
+orbit=1035 classes=864 labelled=10368 failed=0 cuts={0: 669, 1: 123, 2: 45, 3: 27} enum_cpu=2.037 cert_cpu=2.116 [44/1107] 09:02:22
+orbit=1023 classes=2353 labelled=28236 failed=0 cuts={0: 1617, 1: 736} enum_cpu=5.743 cert_cpu=5.625 [45/1107] 09:02:27
+orbit=1039 classes=670 labelled=8040 failed=0 cuts={0: 326, 1: 214, 2: 63, 3: 35, 5: 32} enum_cpu=1.577 cert_cpu=1.756 [46/1107] 09:02:28
+orbit=1047 classes=302 labelled=3624 failed=0 cuts={0: 140, 1: 57, 2: 13, 3: 57, 4: 13, 5: 22} enum_cpu=0.789 cert_cpu=0.99 [47/1107] 09:02:32
+orbit=1051 classes=321 labelled=3852 failed=0 cuts={0: 208, 1: 72, 2: 20, 3: 12, 4: 9} enum_cpu=0.847 cert_cpu=0.933 [48/1107] 09:02:33
+orbit=1043 classes=1169 labelled=14028 failed=0 cuts={0: 789, 1: 356, 2: 24} enum_cpu=2.886 cert_cpu=2.852 [49/1107] 09:02:35
+orbit=1031 classes=2547 labelled=30564 failed=0 cuts={0: 1520, 1: 790, 2: 237} enum_cpu=6.089 cert_cpu=6.157 [50/1107] 09:02:42
+orbit=1063 classes=1066 labelled=12792 failed=0 cuts={0: 289, 1: 283, 2: 141, 3: 104, 4: 81, 5: 64, 6: 84, 7: 20} enum_cpu=2.396 cert_cpu=3.087 [51/1107] 09:02:43
+orbit=1059 classes=1223 labelled=14676 failed=0 cuts={0: 512, 1: 469, 2: 123, 3: 114, 4: 5} enum_cpu=2.86 cert_cpu=3.109 [52/1107] 09:02:50
+orbit=1067 classes=576 labelled=6912 failed=0 cuts={0: 289, 1: 251, 2: 33, 3: 3} enum_cpu=1.547 cert_cpu=1.498 [53/1107] 09:02:50
+orbit=1055 classes=1469 labelled=17628 failed=0 cuts={0: 1028, 1: 221, 2: 47, 3: 158, 4: 15} enum_cpu=3.485 cert_cpu=3.686 [54/1107] 09:02:52
+orbit=1087 classes=719 labelled=8628 failed=0 cuts={0: 169, 1: 550} enum_cpu=1.676 cert_cpu=2.0 [55/1107] 09:03:02
+orbit=1079 classes=2191 labelled=26292 failed=0 cuts={0: 512, 1: 778, 2: 84, 3: 606, 4: 103, 5: 108} enum_cpu=5.087 cert_cpu=6.087 [56/1107] 09:03:23
+orbit=1075 classes=2487 labelled=29844 failed=0 cuts={0: 616, 1: 633, 2: 220, 3: 559, 4: 235, 5: 224} enum_cpu=5.763 cert_cpu=6.889 [57/1107] 09:03:27
+orbit=1071 classes=2887 labelled=34644 failed=0 cuts={0: 534, 1: 791, 2: 51, 3: 777, 4: 442, 5: 292} enum_cpu=6.851 cert_cpu=8.377 [58/1107] 09:03:28
+orbit=1103 classes=729 labelled=8748 failed=0 cuts={0: 294, 1: 256, 2: 30, 3: 149} enum_cpu=1.699 cert_cpu=1.957 [59/1107] 09:03:40
+orbit=1091 classes=5139 labelled=61668 failed=0 cuts={0: 1295, 1: 1809, 2: 578, 3: 971, 4: 203, 5: 283} enum_cpu=12.237 cert_cpu=13.755 [60/1107] 09:04:18
+orbit=1095 classes=3805 labelled=45660 failed=0 cuts={0: 835, 1: 1164, 2: 358, 3: 552, 4: 334, 5: 231, 6: 74, 7: 257} enum_cpu=8.903 cert_cpu=10.989 [61/1107] 09:04:25
+orbit=1099 classes=3739 labelled=44868 failed=0 cuts={0: 893, 1: 1394, 2: 141, 3: 735, 4: 576} enum_cpu=8.886 cert_cpu=10.08 [62/1107] 09:04:26
+orbit=1107 classes=3201 labelled=38412 failed=0 cuts={0: 592, 1: 1540, 2: 320, 3: 749} enum_cpu=7.751 cert_cpu=8.314 [63/1107] 09:04:27
+orbit=1123 classes=661 labelled=7932 failed=0 cuts={0: 409, 1: 159, 2: 93} enum_cpu=1.431 cert_cpu=1.704 [64/1107] 09:04:34
+orbit=1127 classes=355 labelled=4260 failed=0 cuts={0: 184, 1: 122, 2: 49} enum_cpu=0.845 cert_cpu=1.015 [65/1107] 09:04:39
+orbit=1115 classes=2500 labelled=30000 failed=0 cuts={0: 1866, 1: 508, 2: 126} enum_cpu=5.66 cert_cpu=5.898 [66/1107] 09:04:58
+orbit=1131 classes=1769 labelled=21228 failed=0 cuts={0: 544, 1: 769, 2: 58, 3: 183, 4: 215} enum_cpu=4.231 cert_cpu=4.836 [67/1107] 09:05:04
+orbit=1111 classes=5753 labelled=69036 failed=0 cuts={0: 1690, 1: 2313, 2: 826, 3: 924} enum_cpu=13.49 cert_cpu=14.463 [68/1107] 09:05:23
+orbit=1135 classes=2612 labelled=31344 failed=0 cuts={0: 1435, 1: 805, 2: 372} enum_cpu=6.498 cert_cpu=6.126 [69/1107] 09:05:24
+orbit=1139 classes=4666 labelled=55992 failed=0 cuts={0: 2025, 1: 1850, 2: 791} enum_cpu=10.808 cert_cpu=11.327 [70/1107] 09:05:42
+orbit=1143 classes=4082 labelled=48984 failed=0 cuts={0: 1823, 1: 1437, 2: 780, 3: 42} enum_cpu=9.332 cert_cpu=9.46 [71/1107] 09:05:52
+orbit=1119 classes=7626 labelled=91512 failed=0 cuts={0: 1493, 1: 3816, 2: 2317} enum_cpu=17.874 cert_cpu=24.701 [72/1107] 09:05:52
+orbit=1159 classes=3410 labelled=40920 failed=0 cuts={0: 1450, 1: 1204, 2: 756} enum_cpu=8.068 cert_cpu=8.262 [73/1107] 09:06:16
+orbit=1151 classes=6133 labelled=73596 failed=0 cuts={0: 1717, 1: 2517, 2: 1139, 3: 544, 4: 216} enum_cpu=14.157 cert_cpu=15.341 [74/1107] 09:06:24
+orbit=1163 classes=3959 labelled=47508 failed=0 cuts={0: 1288, 1: 2026, 2: 645} enum_cpu=8.911 cert_cpu=9.193 [75/1107] 09:06:40
+orbit=1167 classes=5052 labelled=60624 failed=0 cuts={0: 1862, 1: 2477, 2: 713} enum_cpu=11.39 cert_cpu=11.866 [76/1107] 09:06:59
+orbit=1155 classes=8447 labelled=101364 failed=0 cuts={0: 1555, 1: 4074, 2: 328, 3: 1485, 4: 473, 5: 522, 6: 10} enum_cpu=19.075 cert_cpu=28.468 [77/1107] 09:07:10
+orbit=1147 classes=12208 labelled=146496 failed=0 cuts={0: 4375, 1: 4986, 2: 2290, 3: 89, 4: 468} enum_cpu=28.537 cert_cpu=38.062 [78/1107] 09:07:12
+orbit=1179 classes=2739 labelled=32868 failed=0 cuts={0: 1157, 1: 1357, 2: 161, 3: 64} enum_cpu=5.947 cert_cpu=6.391 [79/1107] 09:07:24
+orbit=1183 classes=2196 labelled=26352 failed=0 cuts={0: 504, 1: 1162, 2: 530} enum_cpu=4.927 cert_cpu=5.376 [80/1107] 09:07:29
+orbit=1187 classes=2691 labelled=32292 failed=0 cuts={0: 1162, 1: 1529} enum_cpu=6.328 cert_cpu=5.945 [81/1107] 09:07:35
+orbit=1175 classes=7642 labelled=91704 failed=0 cuts={0: 2124, 1: 2543, 2: 2000, 3: 340, 4: 635} enum_cpu=17.254 cert_cpu=24.764 [82/1107] 09:07:56
+orbit=1199 classes=2802 labelled=33624 failed=0 cuts={0: 701, 1: 2101} enum_cpu=6.026 cert_cpu=6.598 [83/1107] 09:07:57
+orbit=1191 classes=4019 labelled=48228 failed=0 cuts={0: 377, 1: 1391, 2: 301, 3: 840, 4: 658, 5: 452} enum_cpu=8.944 cert_cpu=11.357 [84/1107] 09:08:00
+orbit=1195 classes=9642 labelled=115704 failed=0 cuts={0: 4609, 1: 5033} enum_cpu=21.382 cert_cpu=29.583 [85/1107] 09:08:48
+orbit=1207 classes=9418 labelled=113016 failed=0 cuts={0: 3211, 1: 4010, 2: 708, 3: 1489} enum_cpu=20.963 cert_cpu=30.214 [86/1107] 09:09:02
+orbit=1215 classes=5244 labelled=62928 failed=0 cuts={0: 695, 1: 2505, 2: 1529, 3: 515} enum_cpu=11.626 cert_cpu=12.945 [87/1107] 09:09:16
+orbit=1227 classes=3219 labelled=38628 failed=0 cuts={0: 728, 1: 1262, 2: 621, 3: 155, 4: 453} enum_cpu=7.428 cert_cpu=8.227 [88/1107] 09:09:34
+orbit=1231 classes=3228 labelled=38736 failed=0 cuts={0: 954, 1: 2274} enum_cpu=7.112 cert_cpu=7.486 [89/1107] 09:09:53
+orbit=1203 classes=19532 labelled=234384 failed=0 cuts={0: 8453, 1: 6838, 2: 2884, 3: 1357} enum_cpu=43.592 cert_cpu=59.838 [90/1107] 09:10:09
+orbit=1211 classes=18398 labelled=220776 failed=0 cuts={0: 5042, 1: 6537, 2: 3386, 3: 2284, 4: 1149} enum_cpu=40.783 cert_cpu=59.064 [91/1107] 09:10:10
+orbit=1223 classes=11062 labelled=132744 failed=0 cuts={0: 1201, 1: 3690, 2: 4375, 3: 999, 4: 797} enum_cpu=24.36 cert_cpu=37.288 [92/1107] 09:10:20
+orbit=1239 classes=2439 labelled=29268 failed=0 cuts={0: 1250, 1: 1087, 2: 102} enum_cpu=5.403 cert_cpu=6.025 [93/1107] 09:10:27
+orbit=1247 classes=6889 labelled=82668 failed=0 cuts={0: 1899, 1: 2575, 2: 1426, 3: 989} enum_cpu=17.223 cert_cpu=17.715 [94/1107] 09:11:58
+orbit=1255 classes=903 labelled=10836 failed=0 cuts={0: 228, 1: 659, 2: 16} enum_cpu=2.379 cert_cpu=2.414 [95/1107] 09:12:12
+orbit=1243 classes=10457 labelled=125484 failed=0 cuts={0: 3308, 1: 6006, 2: 1143} enum_cpu=24.756 cert_cpu=25.457 [96/1107] 09:12:13
+orbit=1235 classes=11160 labelled=133920 failed=0 cuts={0: 2821, 1: 4660, 2: 2691, 3: 988} enum_cpu=25.048 cert_cpu=37.715 [97/1107] 09:12:27
+orbit=1259 classes=1554 labelled=18648 failed=0 cuts={0: 292, 1: 416, 2: 185, 3: 431, 4: 230} enum_cpu=3.644 cert_cpu=4.478 [98/1107] 09:12:35
+orbit=1271 classes=5145 labelled=61740 failed=0 cuts={0: 1174, 1: 2103, 2: 1654, 3: 214} enum_cpu=11.566 cert_cpu=13.011 [99/1107] 09:13:43
+orbit=1263 classes=8127 labelled=97524 failed=0 cuts={0: 2910, 1: 4045, 2: 1172} enum_cpu=19.125 cert_cpu=19.459 [100/1107] 09:14:08
+orbit=1267 classes=7294 labelled=87528 failed=0 cuts={0: 3185, 1: 3672, 2: 437} enum_cpu=16.744 cert_cpu=23.075 [101/1107] 09:14:23
+orbit=1275 classes=4691 labelled=56292 failed=0 cuts={0: 1289, 1: 1514, 2: 264, 3: 1444, 4: 180} enum_cpu=11.465 cert_cpu=12.809 [102/1107] 09:14:52
+orbit=1279 classes=7959 labelled=95508 failed=0 cuts={0: 1272, 1: 2918, 2: 2410, 3: 406, 4: 890, 5: 63} enum_cpu=19.345 cert_cpu=21.222 [103/1107] 09:16:06
+orbit=1283 classes=7021 labelled=84252 failed=0 cuts={0: 1266, 1: 2033, 2: 1783, 3: 417, 4: 777, 5: 596, 6: 149} enum_cpu=16.755 cert_cpu=25.53 [104/1107] 09:16:51
+orbit=1251 classes=21630 labelled=259560 failed=0 cuts={0: 5138, 1: 8677, 2: 5128, 3: 1699, 4: 436, 5: 416, 6: 136} enum_cpu=53.361 cert_cpu=72.639 [105/1107] 09:16:55
+orbit=1291 classes=2827 labelled=33924 failed=0 cuts={0: 579, 1: 1623, 2: 196, 3: 124, 4: 30, 5: 275} enum_cpu=6.92 cert_cpu=7.556 [106/1107] 09:16:59
+orbit=1295 classes=1072 labelled=12864 failed=0 cuts={0: 325, 1: 337, 2: 127, 3: 212, 4: 30, 5: 41} enum_cpu=2.851 cert_cpu=3.096 [107/1107] 09:17:13
+orbit=1299 classes=2201 labelled=26412 failed=0 cuts={0: 304, 1: 852, 2: 377, 3: 668} enum_cpu=5.4 cert_cpu=6.087 [108/1107] 09:17:38
+orbit=1307 classes=4963 labelled=59556 failed=0 cuts={0: 1197, 1: 2017, 2: 167, 3: 678, 4: 144, 5: 760} enum_cpu=11.837 cert_cpu=13.793 [109/1107] 09:18:47
+orbit=1287 classes=11193 labelled=134316 failed=0 cuts={0: 1525, 1: 4259, 2: 2868, 3: 938, 4: 1603} enum_cpu=27.421 cert_cpu=39.589 [110/1107] 09:18:53
+orbit=1319 classes=7493 labelled=89916 failed=0 cuts={0: 948, 1: 2183, 2: 1184, 3: 2311, 5: 867} enum_cpu=17.221 cert_cpu=21.234 [111/1107] 09:20:58
+orbit=1323 classes=2553 labelled=30636 failed=0 cuts={0: 505, 1: 2048} enum_cpu=6.166 cert_cpu=6.22 [112/1107] 09:21:37
+orbit=1311 classes=12645 labelled=151740 failed=0 cuts={0: 1292, 1: 3944, 2: 1542, 3: 3068, 4: 2423, 5: 376} enum_cpu=29.593 cert_cpu=46.079 [113/1107] 09:21:59
+orbit=1303 classes=15687 labelled=188244 failed=0 cuts={0: 1738, 1: 5003, 2: 2060, 3: 4882, 4: 727, 5: 1181, 6: 96} enum_cpu=37.483 cert_cpu=56.313 [114/1107] 09:22:23
+orbit=1327 classes=6924 labelled=83088 failed=0 cuts={0: 3814, 1: 2026, 2: 213, 3: 801, 4: 70} enum_cpu=16.471 cert_cpu=16.847 [115/1107] 09:23:21
+orbit=1335 classes=5118 labelled=61416 failed=0 cuts={0: 1186, 1: 2595, 2: 60, 3: 929, 4: 225, 5: 123} enum_cpu=11.966 cert_cpu=13.21 [116/1107] 09:23:37
+orbit=1315 classes=15736 labelled=188832 failed=0 cuts={0: 1505, 1: 4303, 2: 1338, 3: 3520, 4: 1112, 5: 2552, 6: 1406} enum_cpu=37.597 cert_cpu=59.794 [117/1107] 09:24:06
+orbit=1347 classes=4292 labelled=51504 failed=0 cuts={0: 578, 1: 2305, 2: 454, 3: 543, 4: 412} enum_cpu=10.719 cert_cpu=11.792 [118/1107] 09:25:19
+orbit=1339 classes=8201 labelled=98412 failed=0 cuts={0: 2266, 1: 4031, 2: 116, 3: 1180, 4: 254, 5: 354} enum_cpu=18.993 cert_cpu=21.844 [119/1107] 09:25:19
+orbit=1351 classes=795 labelled=9540 failed=0 cuts={0: 358, 1: 437} enum_cpu=1.918 cert_cpu=2.053 [120/1107] 09:25:29
+orbit=1359 classes=699 labelled=8388 failed=0 cuts={0: 310, 1: 267, 2: 89, 3: 33} enum_cpu=1.721 cert_cpu=1.834 [121/1107] 09:25:39
+orbit=1355 classes=2055 labelled=24660 failed=0 cuts={0: 790, 1: 747, 2: 518} enum_cpu=5.051 cert_cpu=5.135 [122/1107] 09:25:48
+orbit=1343 classes=8840 labelled=106080 failed=0 cuts={0: 1912, 1: 5628, 2: 1300} enum_cpu=21.47 cert_cpu=22.363 [123/1107] 09:25:49
+orbit=1363 classes=1957 labelled=23484 failed=0 cuts={0: 274, 1: 832, 2: 851} enum_cpu=4.677 cert_cpu=5.213 [124/1107] 09:26:04
+orbit=1367 classes=1424 labelled=17088 failed=0 cuts={0: 316, 1: 506, 2: 395, 3: 207} enum_cpu=3.334 cert_cpu=3.898 [125/1107] 09:26:07
+orbit=1331 classes=15821 labelled=189852 failed=0 cuts={0: 5203, 1: 4136, 2: 4276, 3: 1826, 4: 380} enum_cpu=37.628 cert_cpu=54.1 [126/1107] 09:26:36
+orbit=1375 classes=3194 labelled=38328 failed=0 cuts={0: 487, 1: 1017, 2: 638, 3: 354, 4: 698} enum_cpu=7.411 cert_cpu=8.808 [127/1107] 09:26:40
+orbit=1371 classes=8643 labelled=103716 failed=0 cuts={0: 1065, 1: 2520, 2: 3054, 3: 2004} enum_cpu=20.373 cert_cpu=24.073 [128/1107] 09:27:43
+orbit=1383 classes=7748 labelled=92976 failed=0 cuts={0: 2319, 1: 5429} enum_cpu=19.605 cert_cpu=18.467 [129/1107] 09:28:10
+orbit=1387 classes=6802 labelled=81624 failed=0 cuts={0: 1864, 1: 2995, 2: 874, 3: 1069} enum_cpu=16.696 cert_cpu=17.591 [130/1107] 09:28:13
+orbit=1379 classes=8261 labelled=99132 failed=0 cuts={0: 732, 1: 2482, 2: 1127, 3: 1072, 4: 2848} enum_cpu=19.292 cert_cpu=32.233 [131/1107] 09:28:29
+orbit=1399 classes=1828 labelled=21936 failed=0 cuts={0: 718, 1: 453, 2: 147, 3: 246, 4: 143, 5: 121} enum_cpu=4.298 cert_cpu=4.937 [132/1107] 09:28:38
+orbit=1391 classes=4760 labelled=57120 failed=0 cuts={0: 1385, 1: 2020, 2: 569, 3: 786} enum_cpu=12.131 cert_cpu=12.695 [133/1107] 09:29:00
+orbit=1395 classes=4054 labelled=48648 failed=0 cuts={0: 1132, 1: 1357, 2: 684, 3: 684, 4: 64, 5: 133} enum_cpu=9.906 cert_cpu=11.034 [134/1107] 09:29:16
+orbit=1411 classes=4347 labelled=52164 failed=0 cuts={0: 1340, 1: 1468, 2: 848, 3: 497, 4: 114, 5: 80} enum_cpu=10.664 cert_cpu=11.346 [135/1107] 09:29:53
+orbit=1407 classes=6784 labelled=81408 failed=0 cuts={0: 1840, 1: 3291, 2: 1189, 3: 191, 4: 273} enum_cpu=16.426 cert_cpu=17.482 [136/1107] 09:30:27
+orbit=1423 classes=4178 labelled=50136 failed=0 cuts={0: 642, 1: 1328, 2: 2028, 3: 180} enum_cpu=10.797 cert_cpu=11.468 [137/1107] 09:30:43
+orbit=1431 classes=1298 labelled=15576 failed=0 cuts={0: 711, 1: 343, 2: 244} enum_cpu=3.523 cert_cpu=3.357 [138/1107] 09:30:52
+orbit=1419 classes=6296 labelled=75552 failed=0 cuts={0: 1140, 1: 2018, 2: 2045, 3: 1093} enum_cpu=16.437 cert_cpu=17.004 [139/1107] 09:30:59
+orbit=1439 classes=533 labelled=6396 failed=0 cuts={0: 353, 1: 180} enum_cpu=1.398 cert_cpu=1.43 [140/1107] 09:31:02
+orbit=1427 classes=3783 labelled=45396 failed=0 cuts={0: 811, 1: 1220, 2: 1564, 3: 188} enum_cpu=10.133 cert_cpu=10.101 [141/1107] 09:31:02
+orbit=1443 classes=579 labelled=6948 failed=0 cuts={0: 441, 1: 123, 2: 15} enum_cpu=1.807 cert_cpu=1.542 [142/1107] 09:31:10
+orbit=1435 classes=1560 labelled=18720 failed=0 cuts={0: 848, 1: 712} enum_cpu=4.225 cert_cpu=3.947 [143/1107] 09:31:10
+orbit=1447 classes=462 labelled=5544 failed=0 cuts={0: 256, 1: 206} enum_cpu=1.381 cert_cpu=1.289 [144/1107] 09:31:11
+orbit=1451 classes=993 labelled=11916 failed=0 cuts={0: 415, 1: 578} enum_cpu=2.76 cert_cpu=2.64 [145/1107] 09:31:19
+orbit=1455 classes=1371 labelled=16452 failed=0 cuts={0: 549, 1: 822} enum_cpu=3.409 cert_cpu=3.481 [146/1107] 09:31:29
+orbit=1463 classes=1638 labelled=19656 failed=0 cuts={0: 801, 1: 641, 2: 50, 3: 146} enum_cpu=4.251 cert_cpu=4.08 [147/1107] 09:31:36
+orbit=1459 classes=2185 labelled=26220 failed=0 cuts={0: 1616, 1: 399, 2: 170} enum_cpu=5.507 cert_cpu=5.165 [148/1107] 09:31:42
+orbit=1471 classes=1981 labelled=23772 failed=0 cuts={0: 1365, 1: 452, 2: 108, 3: 56} enum_cpu=4.925 cert_cpu=4.746 [149/1107] 09:32:01
+orbit=1479 classes=2973 labelled=35676 failed=0 cuts={0: 1268, 1: 1078, 2: 354, 3: 165, 4: 92, 5: 16} enum_cpu=7.231 cert_cpu=7.632 [150/1107] 09:32:30
+orbit=1467 classes=5022 labelled=60264 failed=0 cuts={0: 2377, 1: 1880, 2: 259, 3: 133, 4: 302, 5: 71} enum_cpu=12.407 cert_cpu=12.656 [151/1107] 09:32:37
+orbit=1491 classes=1615 labelled=19380 failed=0 cuts={0: 1139, 1: 326, 2: 150} enum_cpu=4.233 cert_cpu=3.879 [152/1107] 09:33:03
+orbit=1475 classes=6085 labelled=73020 failed=0 cuts={0: 3235, 1: 2131, 2: 231, 3: 294, 4: 194} enum_cpu=14.914 cert_cpu=14.804 [153/1107] 09:33:13
+orbit=1483 classes=4833 labelled=57996 failed=0 cuts={0: 1924, 1: 2208, 2: 252, 3: 299, 4: 150} enum_cpu=12.149 cert_cpu=11.847 [154/1107] 09:33:15
+orbit=1487 classes=3303 labelled=39636 failed=0 cuts={0: 1895, 1: 999, 2: 409} enum_cpu=8.644 cert_cpu=7.882 [155/1107] 09:33:22
+orbit=1503 classes=1199 labelled=14388 failed=0 cuts={0: 680, 1: 464, 2: 35, 4: 20} enum_cpu=2.798 cert_cpu=2.907 [156/1107] 09:33:33
+orbit=1499 classes=1361 labelled=16332 failed=0 cuts={0: 1175, 1: 123, 2: 63} enum_cpu=3.128 cert_cpu=3.172 [157/1107] 09:33:34
+orbit=1507 classes=779 labelled=9348 failed=0 cuts={0: 501, 1: 278} enum_cpu=1.945 cert_cpu=1.91 [158/1107] 09:33:35
+orbit=1495 classes=1931 labelled=23172 failed=0 cuts={0: 900, 1: 817, 2: 214} enum_cpu=5.01 cert_cpu=4.755 [159/1107] 09:33:38
+orbit=1515 classes=883 labelled=10596 failed=0 cuts={0: 586, 1: 185, 3: 112} enum_cpu=2.308 cert_cpu=2.299 [160/1107] 09:33:53
+orbit=1511 classes=1037 labelled=12444 failed=0 cuts={0: 706, 1: 181, 2: 150} enum_cpu=2.614 cert_cpu=2.608 [161/1107] 09:33:54
+orbit=1523 classes=1194 labelled=14328 failed=0 cuts={0: 874, 1: 237, 2: 60, 3: 23} enum_cpu=3.068 cert_cpu=3.056 [162/1107] 09:33:59
+orbit=1519 classes=1282 labelled=15384 failed=0 cuts={0: 1132, 1: 97, 2: 53} enum_cpu=3.303 cert_cpu=3.116 [163/1107] 09:34:00
+orbit=1539 classes=828 labelled=9936 failed=0 cuts={0: 711, 1: 117} enum_cpu=2.188 cert_cpu=2.033 [164/1107] 09:34:15
+orbit=1527 classes=4139 labelled=49668 failed=0 cuts={0: 2551, 1: 1053, 2: 157, 3: 117, 4: 176, 5: 85} enum_cpu=11.355 cert_cpu=10.745 [165/1107] 09:35:08
+orbit=1535 classes=4222 labelled=50664 failed=0 cuts={0: 2185, 1: 1406, 3: 631} enum_cpu=11.583 cert_cpu=10.946 [166/1107] 09:35:15
+orbit=1531 classes=4752 labelled=57024 failed=0 cuts={0: 2278, 1: 2474} enum_cpu=12.786 cert_cpu=12.008 [167/1107] 09:35:18
+orbit=1547 classes=694 labelled=8328 failed=0 cuts={0: 190, 1: 504} enum_cpu=2.021 cert_cpu=1.914 [168/1107] 09:35:21
+orbit=1563 classes=344 labelled=4128 failed=0 cuts={0: 69, 1: 162, 2: 19, 3: 35, 4: 27, 5: 32} enum_cpu=0.931 cert_cpu=1.151 [169/1107] 09:35:27
+orbit=1543 classes=4204 labelled=50448 failed=0 cuts={0: 1463, 1: 2741} enum_cpu=11.314 cert_cpu=10.748 [170/1107] 09:35:27
+orbit=1555 classes=2191 labelled=26292 failed=0 cuts={0: 1164, 1: 581, 2: 190, 3: 158, 4: 96, 5: 2} enum_cpu=5.619 cert_cpu=5.597 [171/1107] 09:35:51
+orbit=1571 classes=1633 labelled=19596 failed=0 cuts={0: 168, 1: 481, 2: 30, 3: 463, 4: 421, 5: 70} enum_cpu=4.084 cert_cpu=5.088 [172/1107] 09:35:52
+orbit=1551 classes=2464 labelled=29568 failed=0 cuts={0: 932, 1: 1021, 2: 38, 3: 245, 4: 112, 5: 116} enum_cpu=6.374 cert_cpu=6.666 [173/1107] 09:35:54
+orbit=1567 classes=2257 labelled=27084 failed=0 cuts={0: 535, 1: 851, 2: 534, 3: 337} enum_cpu=6.028 cert_cpu=6.215 [174/1107] 09:36:03
+orbit=1583 classes=717 labelled=8604 failed=0 cuts={0: 249, 1: 263, 2: 205} enum_cpu=2.014 cert_cpu=2.009 [175/1107] 09:36:04
+orbit=1595 classes=393 labelled=4716 failed=0 cuts={0: 247, 1: 146} enum_cpu=1.014 cert_cpu=1.102 [176/1107] 09:36:09
+orbit=1579 classes=1129 labelled=13548 failed=0 cuts={0: 397, 1: 386, 2: 346} enum_cpu=3.076 cert_cpu=3.051 [177/1107] 09:36:10
+orbit=1603 classes=737 labelled=8844 failed=0 cuts={0: 277, 1: 208, 2: 252} enum_cpu=1.783 cert_cpu=2.021 [178/1107] 09:36:20
+orbit=1587 classes=1995 labelled=23940 failed=0 cuts={0: 1259, 1: 353, 2: 219, 3: 42, 4: 108, 5: 14} enum_cpu=5.268 cert_cpu=5.055 [179/1107] 09:36:23
+orbit=1611 classes=630 labelled=7560 failed=0 cuts={0: 331, 1: 299} enum_cpu=1.647 cert_cpu=1.601 [180/1107] 09:36:30
+orbit=1591 classes=2362 labelled=28344 failed=0 cuts={0: 717, 1: 1645} enum_cpu=5.947 cert_cpu=5.813 [181/1107] 09:36:33
+orbit=1615 classes=492 labelled=5904 failed=0 cuts={0: 431, 1: 49, 2: 12} enum_cpu=1.433 cert_cpu=1.292 [182/1107] 09:36:37
+orbit=1607 classes=1170 labelled=14040 failed=0 cuts={0: 712, 1: 458} enum_cpu=3.093 cert_cpu=3.018 [183/1107] 09:36:40
+orbit=1623 classes=755 labelled=9060 failed=0 cuts={0: 341, 1: 348, 3: 57, 4: 9} enum_cpu=2.008 cert_cpu=2.056 [184/1107] 09:36:51
+orbit=1599 classes=3177 labelled=38124 failed=0 cuts={0: 736, 1: 2441} enum_cpu=7.825 cert_cpu=8.1 [185/1107] 09:36:55
+orbit=1619 classes=1469 labelled=17628 failed=0 cuts={0: 740, 1: 554, 2: 175} enum_cpu=3.998 cert_cpu=3.747 [186/1107] 09:36:57
+orbit=1639 classes=282 labelled=3384 failed=0 cuts={0: 272, 1: 10} enum_cpu=0.767 cert_cpu=0.798 [187/1107] 09:37:02
+orbit=1631 classes=786 labelled=9432 failed=0 cuts={0: 750, 1: 36} enum_cpu=2.146 cert_cpu=2.058 [188/1107] 09:37:07
+orbit=1627 classes=1278 labelled=15336 failed=0 cuts={0: 1103, 1: 175} enum_cpu=3.474 cert_cpu=3.455 [189/1107] 09:37:07
+orbit=1643 classes=397 labelled=4764 failed=0 cuts={0: 388, 1: 9} enum_cpu=1.137 cert_cpu=1.096 [190/1107] 09:37:10
+orbit=1635 classes=1039 labelled=12468 failed=0 cuts={0: 967, 1: 72} enum_cpu=2.772 cert_cpu=2.501 [191/1107] 09:37:12
+orbit=1647 classes=532 labelled=6384 failed=0 cuts={0: 401, 1: 122, 2: 9} enum_cpu=1.529 cert_cpu=1.386 [192/1107] 09:37:15
+orbit=1655 classes=755 labelled=9060 failed=0 cuts={0: 710, 1: 45} enum_cpu=1.924 cert_cpu=1.864 [193/1107] 09:37:22
+orbit=1675 classes=859 labelled=10308 failed=0 cuts={0: 544, 1: 211, 2: 68, 3: 15, 4: 21} enum_cpu=2.189 cert_cpu=2.252 [194/1107] 09:37:36
+orbit=1659 classes=1725 labelled=20700 failed=0 cuts={0: 783, 1: 692, 2: 250} enum_cpu=4.457 cert_cpu=4.377 [195/1107] 09:37:39
+orbit=1679 classes=674 labelled=8088 failed=0 cuts={0: 292, 1: 352, 2: 25, 3: 5} enum_cpu=1.735 cert_cpu=1.799 [196/1107] 09:37:46
+orbit=1683 classes=979 labelled=11748 failed=0 cuts={0: 403, 1: 245, 2: 251, 3: 80} enum_cpu=2.459 cert_cpu=2.706 [197/1107] 09:37:55
+orbit=1651 classes=2983 labelled=35796 failed=0 cuts={0: 2379, 1: 604} enum_cpu=7.903 cert_cpu=6.941 [198/1107] 09:37:58
+orbit=1691 classes=171 labelled=2052 failed=0 cuts={0: 84, 1: 84, 3: 3} enum_cpu=0.463 cert_cpu=0.572 [199/1107] 09:37:59
+orbit=1695 classes=153 labelled=1836 failed=0 cuts={0: 78, 1: 70, 3: 5} enum_cpu=0.418 cert_cpu=0.545 [200/1107] 09:38:01
+orbit=1699 classes=608 labelled=7296 failed=0 cuts={0: 326, 1: 260, 3: 22} enum_cpu=1.505 cert_cpu=1.633 [201/1107] 09:38:09
+orbit=1687 classes=1584 labelled=19008 failed=0 cuts={0: 713, 1: 406, 2: 429, 3: 20, 4: 16} enum_cpu=4.079 cert_cpu=4.126 [202/1107] 09:38:12
+orbit=1711 classes=990 labelled=11880 failed=0 cuts={0: 189, 1: 371, 2: 430} enum_cpu=2.359 cert_cpu=2.741 [203/1107] 09:38:23
+orbit=1703 classes=1862 labelled=22344 failed=0 cuts={0: 700, 1: 984, 2: 85, 3: 93} enum_cpu=4.364 cert_cpu=4.703 [204/1107] 09:38:26
+orbit=1715 classes=1332 labelled=15984 failed=0 cuts={0: 123, 1: 545, 3: 545, 4: 71, 5: 48} enum_cpu=3.143 cert_cpu=3.911 [205/1107] 09:38:32
+orbit=1719 classes=542 labelled=6504 failed=0 cuts={0: 334, 1: 170, 2: 38} enum_cpu=1.551 cert_cpu=1.426 [206/1107] 09:38:32
+orbit=1667 classes=4801 labelled=57612 failed=0 cuts={0: 1987, 1: 2262, 3: 552} enum_cpu=12.426 cert_cpu=11.805 [207/1107] 09:38:33
+orbit=1723 classes=2758 labelled=33096 failed=0 cuts={0: 2357, 1: 217, 2: 184} enum_cpu=6.797 cert_cpu=6.506 [208/1107] 09:39:08
+orbit=1743 classes=765 labelled=9180 failed=0 cuts={0: 271, 1: 296, 2: 198} enum_cpu=1.99 cert_cpu=2.089 [209/1107] 09:39:19
+orbit=1735 classes=3284 labelled=39408 failed=0 cuts={0: 1458, 1: 1166, 2: 432, 3: 144, 4: 72, 5: 12} enum_cpu=8.017 cert_cpu=8.345 [210/1107] 09:39:20
+orbit=1727 classes=3909 labelled=46908 failed=0 cuts={0: 3371, 1: 284, 2: 254} enum_cpu=9.527 cert_cpu=9.097 [211/1107] 09:39:24
+orbit=1747 classes=1418 labelled=17016 failed=0 cuts={0: 814, 1: 604} enum_cpu=3.556 cert_cpu=3.551 [212/1107] 09:39:40
+orbit=1751 classes=1563 labelled=18756 failed=0 cuts={0: 364, 1: 653, 2: 56, 3: 235, 4: 146, 5: 109} enum_cpu=3.666 cert_cpu=4.446 [213/1107] 09:39:43
+orbit=1759 classes=1147 labelled=13764 failed=0 cuts={0: 647, 1: 500} enum_cpu=2.716 cert_cpu=2.916 [214/1107] 09:39:59
+orbit=1755 classes=3588 labelled=43056 failed=0 cuts={0: 2966, 1: 622} enum_cpu=8.832 cert_cpu=8.907 [215/1107] 09:40:30
+orbit=1775 classes=781 labelled=9372 failed=0 cuts={0: 266, 1: 351, 2: 99, 3: 18, 4: 47} enum_cpu=2.236 cert_cpu=2.199 [216/1107] 09:40:48
+orbit=1779 classes=626 labelled=7512 failed=0 cuts={0: 462, 1: 164} enum_cpu=1.595 cert_cpu=1.576 [217/1107] 09:40:58
+orbit=1783 classes=2606 labelled=31272 failed=0 cuts={0: 1410, 1: 592, 2: 239, 3: 365} enum_cpu=7.015 cert_cpu=6.891 [218/1107] 09:41:42
+orbit=1787 classes=401 labelled=4812 failed=0 cuts={0: 304, 1: 59, 2: 38} enum_cpu=1.22 cert_cpu=1.123 [219/1107] 09:41:50
+orbit=1731 classes=10734 labelled=128808 failed=0 cuts={0: 5071, 1: 3676, 2: 1987} enum_cpu=27.09 cert_cpu=36.827 [220/1107] 09:42:13
+orbit=1791 classes=1853 labelled=22236 failed=0 cuts={0: 1094, 1: 450, 2: 309} enum_cpu=5.595 cert_cpu=4.713 [221/1107] 09:42:27
+orbit=1795 classes=2281 labelled=27372 failed=0 cuts={0: 1194, 1: 790, 2: 55, 3: 242} enum_cpu=6.321 cert_cpu=5.657 [222/1107] 09:42:54
+orbit=1771 classes=8841 labelled=106092 failed=0 cuts={0: 3219, 1: 3604, 2: 900, 3: 777, 4: 341} enum_cpu=24.689 cert_cpu=23.188 [223/1107] 09:42:59
+orbit=1803 classes=457 labelled=5484 failed=0 cuts={0: 232, 1: 184, 2: 41} enum_cpu=1.259 cert_cpu=1.23 [224/1107] 09:43:02
+orbit=1767 classes=9450 labelled=113400 failed=0 cuts={0: 4034, 1: 3847, 2: 449, 3: 1120} enum_cpu=25.903 cert_cpu=32.069 [225/1107] 09:43:15
+orbit=1807 classes=840 labelled=10080 failed=0 cuts={0: 188, 1: 232, 2: 172, 3: 36, 4: 212} enum_cpu=2.113 cert_cpu=2.517 [226/1107] 09:43:16
+orbit=1819 classes=3024 labelled=36288 failed=0 cuts={0: 1430, 1: 1112, 2: 289, 3: 188, 4: 5} enum_cpu=7.422 cert_cpu=7.139 [227/1107] 09:43:51
+orbit=1815 classes=4343 labelled=52116 failed=0 cuts={0: 2854, 1: 953, 2: 536} enum_cpu=10.949 cert_cpu=10.372 [228/1107] 09:44:22
+orbit=1811 classes=5174 labelled=62088 failed=0 cuts={0: 1701, 1: 1865, 2: 1608} enum_cpu=13.072 cert_cpu=13.199 [229/1107] 09:44:25
+orbit=1823 classes=2622 labelled=31464 failed=0 cuts={0: 1417, 1: 597, 2: 210, 3: 136, 4: 262} enum_cpu=6.553 cert_cpu=6.689 [230/1107] 09:44:29
+orbit=1835 classes=259 labelled=3108 failed=0 cuts={0: 86, 1: 91, 2: 21, 3: 58, 5: 3} enum_cpu=0.728 cert_cpu=0.781 [231/1107] 09:44:35
+orbit=1831 classes=876 labelled=10512 failed=0 cuts={0: 383, 1: 441, 3: 24, 4: 23, 5: 5} enum_cpu=2.36 cert_cpu=2.281 [232/1107] 09:44:40
+rc=124 Wed Dec 16 09:44:59 UTC 2026
+pass4 start Wed Dec 16 09:45:55 UTC 2026
+H5:m9#1 orbits=5520 sample seed=None count=1304 todo=875 bound=2 workers=4
+orbit=1847 classes=1630 labelled=19560 failed=0 cuts={0: 419, 1: 852, 2: 118, 3: 103, 4: 103, 5: 35} enum_cpu=4.19 cert_cpu=5.685 [1/875] 09:46:30
+orbit=1827 classes=4573 labelled=54876 failed=0 cuts={0: 1030, 1: 1806, 2: 1035, 3: 88, 4: 614} enum_cpu=11.343 cert_cpu=16.095 [2/875] 09:47:28
+orbit=1851 classes=3534 labelled=42408 failed=0 cuts={0: 631, 1: 1162, 2: 180, 3: 1063, 4: 126, 5: 372} enum_cpu=8.916 cert_cpu=13.12 [3/875] 09:47:39
+orbit=1843 classes=4917 labelled=59004 failed=0 cuts={0: 1376, 1: 1937, 2: 122, 3: 1039, 4: 176, 5: 267} enum_cpu=12.447 cert_cpu=17.239 [4/875] 09:47:40
+orbit=1867 classes=1086 labelled=13032 failed=0 cuts={0: 268, 1: 479, 2: 165, 3: 174} enum_cpu=2.556 cert_cpu=2.967 [5/875] 09:47:59
+orbit=1859 classes=2250 labelled=27000 failed=0 cuts={0: 511, 1: 966, 2: 192, 3: 551, 5: 30} enum_cpu=5.528 cert_cpu=8.021 [6/875] 09:48:30
+orbit=1855 classes=4771 labelled=57252 failed=0 cuts={0: 1104, 1: 1918, 2: 225, 3: 1037, 4: 55, 5: 347, 6: 85} enum_cpu=12.027 cert_cpu=17.146 [7/875] 09:49:12
+orbit=1871 classes=3856 labelled=46272 failed=0 cuts={0: 829, 1: 1811, 2: 836, 3: 380} enum_cpu=9.945 cert_cpu=13.472 [8/875] 09:49:23
+orbit=1879 classes=1127 labelled=13524 failed=0 cuts={0: 481, 1: 492, 2: 145, 3: 9} enum_cpu=3.036 cert_cpu=2.976 [9/875] 09:49:33
+orbit=1799 classes=10291 labelled=123492 failed=0 cuts={0: 3451, 1: 3410, 2: 1808, 3: 849, 4: 452, 5: 91, 6: 230} enum_cpu=26.42 cert_cpu=35.673 [10/875] 09:49:36
+orbit=1887 classes=1429 labelled=17148 failed=0 cuts={0: 255, 1: 347, 2: 393, 3: 272, 4: 162} enum_cpu=3.849 cert_cpu=4.147 [11/875] 09:50:00
+orbit=1895 classes=387 labelled=4644 failed=0 cuts={0: 136, 1: 124, 2: 122, 4: 5} enum_cpu=1.087 cert_cpu=1.146 [12/875] 09:50:08
+orbit=1899 classes=2483 labelled=29796 failed=0 cuts={0: 347, 1: 677, 2: 672, 3: 250, 4: 495, 5: 30, 6: 12} enum_cpu=6.126 cert_cpu=7.085 [13/875] 09:50:56
+orbit=1875 classes=6559 labelled=78708 failed=0 cuts={0: 1674, 1: 2684, 2: 987, 3: 662, 4: 175, 6: 341, 7: 36} enum_cpu=17.239 cert_cpu=23.415 [14/875] 09:51:02
+orbit=1891 classes=5638 labelled=67656 failed=0 cuts={0: 736, 1: 1553, 2: 1881, 3: 424, 4: 619, 5: 401, 6: 24} enum_cpu=14.412 cert_cpu=16.223 [15/875] 09:51:31
+orbit=1911 classes=865 labelled=10380 failed=0 cuts={0: 825, 1: 40} enum_cpu=2.322 cert_cpu=2.054 [16/875] 09:51:47
+orbit=1883 classes=6885 labelled=82620 failed=0 cuts={0: 2753, 1: 2622, 2: 1093, 3: 89, 4: 328} enum_cpu=17.833 cert_cpu=23.189 [17/875] 09:51:51
+orbit=1915 classes=448 labelled=5376 failed=0 cuts={0: 229, 1: 213, 2: 6} enum_cpu=1.197 cert_cpu=1.2 [18/875] 09:51:56
+orbit=1907 classes=3257 labelled=39084 failed=0 cuts={0: 2504, 1: 514, 2: 239} enum_cpu=8.597 cert_cpu=7.646 [19/875] 09:51:59
+orbit=1903 classes=3947 labelled=47364 failed=0 cuts={0: 2242, 1: 1332, 2: 108, 3: 107, 4: 158} enum_cpu=10.56 cert_cpu=9.706 [20/875] 09:52:09
+orbit=1923 classes=916 labelled=10992 failed=0 cuts={0: 720, 1: 196} enum_cpu=2.374 cert_cpu=2.294 [21/875] 09:52:11
+orbit=1927 classes=760 labelled=9120 failed=0 cuts={0: 343, 1: 288, 2: 63, 3: 48, 4: 18} enum_cpu=1.939 cert_cpu=2.076 [22/875] 09:52:12
+orbit=1935 classes=694 labelled=8328 failed=0 cuts={0: 591, 1: 103} enum_cpu=1.658 cert_cpu=1.71 [23/875] 09:52:21
+orbit=1919 classes=2321 labelled=27852 failed=0 cuts={0: 1514, 1: 691, 2: 116} enum_cpu=6.048 cert_cpu=5.486 [24/875] 09:52:28
+orbit=1931 classes=1696 labelled=20352 failed=0 cuts={0: 1570, 1: 126} enum_cpu=4.205 cert_cpu=3.891 [25/875] 09:52:35
+orbit=1939 classes=2129 labelled=25548 failed=0 cuts={0: 341, 1: 1315, 2: 32, 3: 403, 4: 17, 5: 21} enum_cpu=5.205 cert_cpu=5.715 [26/875] 09:52:48
+orbit=1943 classes=1554 labelled=18648 failed=0 cuts={0: 295, 1: 1152, 2: 23, 3: 84} enum_cpu=3.794 cert_cpu=4.113 [27/875] 09:52:48
+orbit=1951 classes=718 labelled=8616 failed=0 cuts={0: 646, 1: 72} enum_cpu=1.847 cert_cpu=1.804 [28/875] 09:52:49
+orbit=1963 classes=385 labelled=4620 failed=0 cuts={0: 346, 1: 39} enum_cpu=0.974 cert_cpu=1.023 [29/875] 09:52:55
+orbit=1947 classes=2139 labelled=25668 failed=0 cuts={0: 1743, 1: 396} enum_cpu=5.453 cert_cpu=5.016 [30/875] 09:53:02
+orbit=1967 classes=845 labelled=10140 failed=0 cuts={0: 430, 1: 370, 2: 45} enum_cpu=2.193 cert_cpu=2.193 [31/875] 09:53:05
+orbit=1979 classes=297 labelled=3564 failed=0 cuts={0: 209, 1: 85, 3: 3} enum_cpu=0.767 cert_cpu=0.88 [32/875] 09:53:10
+orbit=1983 classes=371 labelled=4452 failed=0 cuts={0: 210, 1: 152, 2: 9} enum_cpu=0.98 cert_cpu=1.036 [33/875] 09:53:18
+orbit=1959 classes=2166 labelled=25992 failed=0 cuts={0: 1015, 1: 756, 2: 347, 3: 48} enum_cpu=5.477 cert_cpu=5.485 [34/875] 09:53:25
+orbit=1975 classes=1288 labelled=15456 failed=0 cuts={0: 323, 1: 510, 2: 240, 3: 176, 4: 39} enum_cpu=3.425 cert_cpu=3.545 [35/875] 09:53:27
+orbit=1971 classes=2420 labelled=29040 failed=0 cuts={0: 1930, 1: 490} enum_cpu=6.351 cert_cpu=5.642 [36/875] 09:53:38
+orbit=1991 classes=839 labelled=10068 failed=0 cuts={0: 839} enum_cpu=2.14 cert_cpu=1.983 [37/875] 09:53:39
+orbit=1987 classes=1380 labelled=16560 failed=0 cuts={0: 1380} enum_cpu=3.654 cert_cpu=3.2 [38/875] 09:53:41
+orbit=1995 classes=1199 labelled=14388 failed=0 cuts={0: 1199} enum_cpu=3.185 cert_cpu=2.832 [39/875] 09:53:47
+orbit=2007 classes=501 labelled=6012 failed=0 cuts={0: 501} enum_cpu=1.307 cert_cpu=1.288 [40/875] 09:53:49
+orbit=2003 classes=1042 labelled=12504 failed=0 cuts={0: 1042} enum_cpu=2.64 cert_cpu=2.475 [41/875] 09:53:56
+orbit=2015 classes=733 labelled=8796 failed=0 cuts={0: 371, 1: 362} enum_cpu=1.91 cert_cpu=1.946 [42/875] 09:54:02
+orbit=2011 classes=834 labelled=10008 failed=0 cuts={0: 349, 1: 380, 2: 66, 3: 39} enum_cpu=2.158 cert_cpu=2.236 [43/875] 09:54:03
+orbit=1999 classes=1737 labelled=20844 failed=0 cuts={0: 1149, 1: 298, 2: 290} enum_cpu=4.418 cert_cpu=4.361 [44/875] 09:54:06
+orbit=2019 classes=1880 labelled=22560 failed=0 cuts={0: 411, 1: 790, 2: 28, 3: 651} enum_cpu=4.927 cert_cpu=5.26 [45/875] 09:54:29
+orbit=2027 classes=1879 labelled=22548 failed=0 cuts={0: 841, 1: 777, 3: 261} enum_cpu=4.708 cert_cpu=4.829 [46/875] 09:54:35
+orbit=2023 classes=2036 labelled=24432 failed=0 cuts={0: 623, 1: 1026, 3: 387} enum_cpu=5.155 cert_cpu=5.315 [47/875] 09:54:38
+orbit=2039 classes=667 labelled=8004 failed=0 cuts={0: 547, 1: 120} enum_cpu=1.606 cert_cpu=1.65 [48/875] 09:54:46
+orbit=2043 classes=1205 labelled=14460 failed=0 cuts={0: 550, 1: 413, 2: 242} enum_cpu=3.02 cert_cpu=3.141 [49/875] 09:54:59
+orbit=2031 classes=3547 labelled=42564 failed=0 cuts={0: 2099, 1: 933, 2: 515} enum_cpu=9.168 cert_cpu=8.771 [50/875] 09:55:06
+orbit=2047 classes=1554 labelled=18648 failed=0 cuts={0: 1179, 1: 375} enum_cpu=4.133 cert_cpu=3.819 [51/875] 09:55:11
+orbit=2035 classes=3342 labelled=40104 failed=0 cuts={0: 2062, 1: 1280} enum_cpu=8.354 cert_cpu=7.969 [52/875] 09:55:19
+orbit=2051 classes=2352 labelled=28224 failed=0 cuts={0: 1402, 1: 729, 3: 221} enum_cpu=6.363 cert_cpu=6.008 [53/875] 09:55:40
+orbit=2059 classes=2728 labelled=32736 failed=0 cuts={0: 1962, 1: 638, 2: 128} enum_cpu=7.226 cert_cpu=6.208 [54/875] 09:55:51
+orbit=2055 classes=3145 labelled=37740 failed=0 cuts={0: 1769, 1: 1109, 2: 199, 3: 68} enum_cpu=8.574 cert_cpu=7.553 [55/875] 09:55:59
+orbit=2075 classes=1534 labelled=18408 failed=0 cuts={0: 590, 1: 944} enum_cpu=4.057 cert_cpu=3.758 [56/875] 09:56:27
+orbit=2067 classes=3255 labelled=39060 failed=0 cuts={0: 1892, 1: 1026, 3: 337} enum_cpu=8.609 cert_cpu=7.901 [57/875] 09:56:38
+orbit=2063 classes=4598 labelled=55176 failed=0 cuts={0: 3414, 1: 824, 2: 315, 3: 45} enum_cpu=11.914 cert_cpu=14.614 [58/875] 09:56:47
+orbit=2071 classes=3229 labelled=38748 failed=0 cuts={0: 2486, 1: 597, 2: 146} enum_cpu=8.534 cert_cpu=10.246 [59/875] 09:56:57
+orbit=2079 classes=1611 labelled=19332 failed=0 cuts={0: 724, 1: 649, 2: 238} enum_cpu=4.209 cert_cpu=4.175 [60/875] 09:57:00
+orbit=2083 classes=3697 labelled=44364 failed=0 cuts={0: 2134, 1: 1563} enum_cpu=10.092 cert_cpu=8.891 [61/875] 09:57:50
+orbit=2087 classes=3458 labelled=41496 failed=0 cuts={0: 1596, 1: 1862} enum_cpu=9.658 cert_cpu=8.553 [62/875] 09:57:54
+orbit=2099 classes=5954 labelled=71448 failed=0 cuts={0: 1264, 1: 3032, 2: 1132, 4: 211, 5: 315} enum_cpu=15.911 cert_cpu=15.646 [63/875] 09:58:36
+orbit=2095 classes=4921 labelled=59052 failed=0 cuts={0: 1722, 1: 2709, 2: 385, 4: 105} enum_cpu=13.539 cert_cpu=16.247 [64/875] 09:58:38
+orbit=2107 classes=3859 labelled=46308 failed=0 cuts={0: 2154, 1: 1705} enum_cpu=10.308 cert_cpu=8.846 [65/875] 09:58:45
+orbit=2115 classes=1343 labelled=16116 failed=0 cuts={0: 729, 1: 444, 2: 170} enum_cpu=3.194 cert_cpu=3.241 [66/875] 09:58:53
+orbit=2103 classes=5392 labelled=64704 failed=0 cuts={0: 2457, 1: 1790, 2: 692, 3: 92, 4: 361} enum_cpu=13.928 cert_cpu=17.514 [67/875] 09:59:11
+orbit=2111 classes=5473 labelled=65676 failed=0 cuts={0: 2077, 1: 2368, 3: 1028} enum_cpu=12.882 cert_cpu=13.231 [68/875] 09:59:27
+orbit=2127 classes=1469 labelled=17628 failed=0 cuts={0: 689, 1: 780} enum_cpu=3.719 cert_cpu=3.435 [69/875] 09:59:28
+orbit=2135 classes=728 labelled=8736 failed=0 cuts={0: 344, 1: 384} enum_cpu=1.749 cert_cpu=1.813 [70/875] 09:59:37
+orbit=2123 classes=3865 labelled=46380 failed=0 cuts={0: 821, 1: 1352, 2: 1336, 3: 356} enum_cpu=8.695 cert_cpu=13.063 [71/875] 09:59:43
+orbit=2131 classes=1456 labelled=17472 failed=0 cuts={0: 646, 1: 810} enum_cpu=3.635 cert_cpu=3.717 [72/875] 09:59:52
+orbit=2119 classes=5464 labelled=65568 failed=0 cuts={0: 1988, 1: 2209, 2: 730, 3: 537} enum_cpu=12.344 cert_cpu=18.132 [73/875] 10:00:10
+orbit=2143 classes=2894 labelled=34728 failed=0 cuts={0: 2059, 1: 835} enum_cpu=7.542 cert_cpu=6.818 [74/875] 10:00:38
+orbit=2147 classes=3661 labelled=43932 failed=0 cuts={0: 2341, 1: 1320} enum_cpu=9.163 cert_cpu=8.531 [75/875] 10:00:55
+orbit=2151 classes=4041 labelled=48492 failed=0 cuts={0: 3015, 1: 646, 2: 380} enum_cpu=9.729 cert_cpu=9.566 [76/875] 10:01:19
+orbit=2163 classes=3406 labelled=40872 failed=0 cuts={0: 1033, 1: 1002, 2: 1145, 3: 226} enum_cpu=8.612 cert_cpu=8.975 [77/875] 10:01:56
+orbit=2139 classes=6932 labelled=83184 failed=0 cuts={0: 2340, 1: 4592} enum_cpu=17.987 cert_cpu=22.945 [78/875] 10:02:18
+orbit=2175 classes=704 labelled=8448 failed=0 cuts={0: 390, 1: 144, 2: 60, 3: 73, 4: 5, 5: 32} enum_cpu=2.025 cert_cpu=1.985 [79/875] 10:02:34
+orbit=2171 classes=2143 labelled=25716 failed=0 cuts={0: 540, 1: 1229, 2: 374} enum_cpu=5.541 cert_cpu=5.654 [80/875] 10:02:37
+orbit=2183 classes=357 labelled=4284 failed=0 cuts={0: 191, 1: 166} enum_cpu=0.93 cert_cpu=1.001 [81/875] 10:02:42
+orbit=2187 classes=241 labelled=2892 failed=0 cuts={0: 135, 1: 88, 3: 18} enum_cpu=0.634 cert_cpu=0.756 [82/875] 10:02:46
+orbit=2155 classes=6476 labelled=77712 failed=0 cuts={0: 1983, 1: 4493} enum_cpu=16.653 cert_cpu=21.268 [83/875] 10:02:57
+orbit=2191 classes=650 labelled=7800 failed=0 cuts={0: 172, 1: 317, 2: 161} enum_cpu=1.744 cert_cpu=1.811 [84/875] 10:02:58
+orbit=2167 classes=4913 labelled=58956 failed=0 cuts={0: 1197, 1: 2443, 2: 63, 3: 1210} enum_cpu=12.487 cert_cpu=17.11 [85/875] 10:03:04
+orbit=2195 classes=588 labelled=7056 failed=0 cuts={0: 164, 1: 264, 2: 89, 3: 53, 4: 9, 5: 9} enum_cpu=1.59 cert_cpu=1.746 [86/875] 10:03:08
+orbit=2179 classes=1872 labelled=22464 failed=0 cuts={0: 372, 1: 697, 2: 803} enum_cpu=5.015 cert_cpu=5.105 [87/875] 10:03:09
+orbit=2203 classes=492 labelled=5904 failed=0 cuts={0: 360, 1: 132} enum_cpu=1.329 cert_cpu=1.31 [88/875] 10:03:12
+orbit=2199 classes=1661 labelled=19932 failed=0 cuts={0: 1171, 1: 270, 2: 95, 3: 65, 4: 60} enum_cpu=4.44 cert_cpu=4.232 [89/875] 10:03:28
+orbit=2211 classes=1221 labelled=14652 failed=0 cuts={0: 543, 1: 292, 2: 171, 3: 155, 4: 60} enum_cpu=3.072 cert_cpu=3.321 [90/875] 10:03:31
+orbit=2231 classes=1135 labelled=13620 failed=0 cuts={0: 588, 1: 284, 2: 55, 3: 208} enum_cpu=3.023 cert_cpu=2.964 [91/875] 10:03:51
+orbit=2223 classes=2310 labelled=27720 failed=0 cuts={0: 984, 1: 580, 2: 276, 3: 470} enum_cpu=5.8 cert_cpu=6.027 [92/875] 10:03:51
+orbit=2239 classes=217 labelled=2604 failed=0 cuts={0: 171, 1: 46} enum_cpu=0.638 cert_cpu=0.667 [93/875] 10:03:55
+orbit=2207 classes=3189 labelled=38268 failed=0 cuts={0: 1567, 1: 895, 2: 241, 3: 122, 4: 308, 5: 56} enum_cpu=8.15 cert_cpu=8.055 [94/875] 10:03:58
+orbit=2243 classes=571 labelled=6852 failed=0 cuts={0: 253, 1: 249, 2: 69} enum_cpu=1.562 cert_cpu=1.525 [95/875] 10:04:05
+orbit=2247 classes=555 labelled=6660 failed=0 cuts={0: 241, 1: 160, 2: 57, 3: 97} enum_cpu=1.525 cert_cpu=1.537 [96/875] 10:04:07
+orbit=2251 classes=302 labelled=3624 failed=0 cuts={0: 225, 1: 62, 2: 11, 3: 4} enum_cpu=0.847 cert_cpu=0.851 [97/875] 10:04:10
+orbit=2235 classes=1279 labelled=15348 failed=0 cuts={0: 302, 1: 439, 2: 289, 3: 23, 4: 226} enum_cpu=3.408 cert_cpu=3.649 [98/875] 10:04:12
+orbit=2255 classes=482 labelled=5784 failed=0 cuts={0: 240, 1: 100, 2: 128, 3: 14} enum_cpu=1.285 cert_cpu=1.374 [99/875] 10:04:17
+orbit=2227 classes=2692 labelled=32304 failed=0 cuts={0: 445, 1: 1054, 2: 552, 3: 63, 4: 578} enum_cpu=7.272 cert_cpu=7.687 [100/875] 10:04:23
+orbit=2267 classes=1553 labelled=18636 failed=0 cuts={0: 1147, 1: 406} enum_cpu=3.961 cert_cpu=3.777 [101/875] 10:04:46
+orbit=2271 classes=2760 labelled=33120 failed=0 cuts={0: 1607, 1: 945, 2: 102, 3: 106} enum_cpu=7.117 cert_cpu=6.888 [102/875] 10:05:14
+orbit=2263 classes=3746 labelled=44952 failed=0 cuts={0: 2479, 1: 992, 2: 28, 3: 247} enum_cpu=9.546 cert_cpu=9.189 [103/875] 10:05:16
+orbit=2287 classes=500 labelled=6000 failed=0 cuts={0: 180, 1: 142, 2: 58, 3: 40, 4: 54, 5: 26} enum_cpu=1.31 cert_cpu=1.555 [104/875] 10:05:26
+orbit=2275 classes=2768 labelled=33216 failed=0 cuts={0: 1494, 1: 934, 2: 89, 3: 251} enum_cpu=7.499 cert_cpu=6.786 [105/875] 10:05:32
+orbit=2279 classes=1927 labelled=23124 failed=0 cuts={0: 1170, 1: 620, 2: 89, 3: 48} enum_cpu=5.07 cert_cpu=4.709 [106/875] 10:05:47
+orbit=2299 classes=984 labelled=11808 failed=0 cuts={0: 403, 1: 269, 2: 119, 3: 71, 4: 96, 5: 26} enum_cpu=2.504 cert_cpu=2.707 [107/875] 10:05:48
+orbit=2295 classes=1453 labelled=17436 failed=0 cuts={0: 682, 1: 324, 2: 171, 3: 170, 4: 106} enum_cpu=3.694 cert_cpu=3.814 [108/875] 10:05:50
+orbit=2311 classes=749 labelled=8988 failed=0 cuts={0: 244, 1: 384, 2: 69, 3: 52} enum_cpu=1.962 cert_cpu=2.07 [109/875] 10:06:02
+orbit=2303 classes=1041 labelled=12492 failed=0 cuts={0: 257, 1: 219, 2: 166, 3: 195, 4: 82, 5: 41, 6: 35, 7: 37, 8: 9} enum_cpu=2.654 cert_cpu=3.182 [110/875] 10:06:03
+orbit=2259 classes=5795 labelled=69540 failed=0 cuts={0: 2657, 1: 3138} enum_cpu=15.167 cert_cpu=19.288 [111/875] 10:06:15
+orbit=2315 classes=963 labelled=11556 failed=0 cuts={0: 218, 1: 470, 2: 266, 3: 9} enum_cpu=2.628 cert_cpu=2.672 [112/875] 10:06:23
+orbit=2319 classes=1072 labelled=12864 failed=0 cuts={0: 180, 1: 892} enum_cpu=2.965 cert_cpu=2.903 [113/875] 10:06:28
+orbit=2307 classes=2081 labelled=24972 failed=0 cuts={0: 390, 1: 899, 2: 599, 3: 193} enum_cpu=5.533 cert_cpu=5.781 [114/875] 10:06:32
+orbit=2339 classes=2089 labelled=25068 failed=0 cuts={0: 772, 1: 883, 2: 434} enum_cpu=5.344 cert_cpu=5.53 [115/875] 10:07:19
+orbit=2327 classes=2752 labelled=33024 failed=0 cuts={0: 1317, 1: 849, 2: 175, 3: 176, 4: 162, 5: 73} enum_cpu=7.574 cert_cpu=7.294 [116/875] 10:07:29
+orbit=2323 classes=3831 labelled=45972 failed=0 cuts={0: 1980, 1: 1124, 2: 241, 3: 122, 4: 308, 5: 56} enum_cpu=10.188 cert_cpu=9.887 [117/875] 10:07:45
+orbit=2347 classes=2028 labelled=24336 failed=0 cuts={0: 1305, 1: 446, 2: 122, 3: 77, 4: 78} enum_cpu=5.351 cert_cpu=5.141 [118/875] 10:08:15
+orbit=2335 classes=5211 labelled=62532 failed=0 cuts={0: 602, 1: 2187, 2: 929, 3: 1493} enum_cpu=14.07 cert_cpu=14.541 [119/875] 10:08:37
+orbit=2355 classes=1719 labelled=20628 failed=0 cuts={0: 864, 1: 679, 2: 176} enum_cpu=4.698 cert_cpu=4.234 [120/875] 10:08:53
+orbit=2351 classes=2870 labelled=34440 failed=0 cuts={0: 495, 1: 711, 2: 389, 3: 289, 4: 986} enum_cpu=7.875 cert_cpu=8.461 [121/875] 10:08:57
+orbit=2359 classes=810 labelled=9720 failed=0 cuts={0: 200, 1: 346, 2: 264} enum_cpu=2.148 cert_cpu=2.27 [122/875] 10:08:57
+orbit=2363 classes=825 labelled=9900 failed=0 cuts={0: 329, 1: 308, 2: 188} enum_cpu=2.212 cert_cpu=2.284 [123/875] 10:09:13
+orbit=2375 classes=674 labelled=8088 failed=0 cuts={0: 333, 1: 341} enum_cpu=1.857 cert_cpu=1.742 [124/875] 10:09:30
+orbit=2371 classes=1573 labelled=18876 failed=0 cuts={0: 824, 1: 749} enum_cpu=4.197 cert_cpu=3.923 [125/875] 10:09:31
+orbit=2343 classes=5153 labelled=61836 failed=0 cuts={0: 826, 1: 2830, 2: 1497} enum_cpu=14.041 cert_cpu=18.16 [126/875] 10:09:46
+orbit=2367 classes=2709 labelled=32508 failed=0 cuts={0: 1712, 1: 570, 2: 298, 4: 129} enum_cpu=7.134 cert_cpu=6.622 [127/875] 10:09:56
+orbit=2383 classes=1231 labelled=14772 failed=0 cuts={0: 435, 1: 458, 2: 338} enum_cpu=3.194 cert_cpu=3.281 [128/875] 10:09:57
+orbit=2387 classes=1082 labelled=12984 failed=0 cuts={0: 843, 1: 239} enum_cpu=2.976 cert_cpu=2.793 [129/875] 10:10:12
+orbit=2391 classes=901 labelled=10812 failed=0 cuts={0: 533, 1: 368} enum_cpu=2.563 cert_cpu=2.319 [130/875] 10:10:18
+orbit=2395 classes=1223 labelled=14676 failed=0 cuts={0: 355, 1: 540, 2: 328} enum_cpu=3.369 cert_cpu=3.28 [131/875] 10:10:26
+orbit=2379 classes=2603 labelled=31236 failed=0 cuts={0: 890, 1: 1713} enum_cpu=7.003 cert_cpu=6.612 [132/875] 10:10:32
+orbit=2411 classes=437 labelled=5244 failed=0 cuts={0: 127, 1: 302, 2: 8} enum_cpu=1.209 cert_cpu=1.228 [133/875] 10:10:42
+orbit=2403 classes=1148 labelled=13776 failed=0 cuts={0: 230, 1: 796, 2: 96, 3: 26} enum_cpu=3.07 cert_cpu=3.12 [134/875] 10:10:44
+orbit=2399 classes=2353 labelled=28236 failed=0 cuts={0: 1046, 1: 834, 2: 473} enum_cpu=6.261 cert_cpu=6.102 [135/875] 10:11:03
+orbit=2415 classes=840 labelled=10080 failed=0 cuts={0: 277, 1: 548, 2: 15} enum_cpu=2.247 cert_cpu=2.283 [136/875] 10:11:03
+orbit=2407 classes=2139 labelled=25668 failed=0 cuts={0: 933, 1: 1084, 2: 57, 3: 65} enum_cpu=5.822 cert_cpu=5.574 [137/875] 10:11:17
+orbit=2427 classes=2140 labelled=25680 failed=0 cuts={0: 281, 1: 941, 2: 878, 3: 40} enum_cpu=5.668 cert_cpu=5.86 [138/875] 10:11:48
+orbit=2419 classes=3841 labelled=46092 failed=0 cuts={0: 2079, 1: 1401, 2: 361} enum_cpu=10.463 cert_cpu=9.42 [139/875] 10:12:08
+orbit=2431 classes=2604 labelled=31248 failed=0 cuts={0: 1005, 1: 957, 2: 586, 3: 12, 4: 44} enum_cpu=6.787 cert_cpu=6.746 [140/875] 10:12:12
+orbit=2439 classes=520 labelled=6240 failed=0 cuts={0: 204, 1: 284, 2: 32} enum_cpu=1.362 cert_cpu=1.429 [141/875] 10:12:20
+orbit=2435 classes=2020 labelled=24240 failed=0 cuts={0: 374, 1: 891, 2: 702, 3: 53} enum_cpu=5.227 cert_cpu=5.421 [142/875] 10:12:35
+orbit=2423 classes=3607 labelled=43284 failed=0 cuts={0: 492, 1: 1565, 2: 1303, 3: 80, 4: 167} enum_cpu=9.524 cert_cpu=12.666 [143/875] 10:12:35
+orbit=2443 classes=1250 labelled=15000 failed=0 cuts={0: 310, 1: 747, 2: 154, 3: 39} enum_cpu=3.281 cert_cpu=3.339 [144/875] 10:12:41
+orbit=2451 classes=351 labelled=4212 failed=0 cuts={0: 296, 1: 55} enum_cpu=0.984 cert_cpu=0.961 [145/875] 10:12:43
+orbit=2447 classes=1533 labelled=18396 failed=0 cuts={0: 411, 1: 467, 2: 605, 3: 50} enum_cpu=3.989 cert_cpu=4.159 [146/875] 10:12:54
+orbit=2459 classes=596 labelled=7152 failed=0 cuts={0: 482, 1: 114} enum_cpu=1.593 cert_cpu=1.527 [147/875] 10:12:55
+orbit=2455 classes=1083 labelled=12996 failed=0 cuts={0: 634, 1: 449} enum_cpu=2.976 cert_cpu=2.712 [148/875] 10:12:59
+orbit=2463 classes=986 labelled=11832 failed=0 cuts={0: 796, 1: 190} enum_cpu=2.787 cert_cpu=2.481 [149/875] 10:13:04
+orbit=2475 classes=600 labelled=7200 failed=0 cuts={0: 518, 1: 82} enum_cpu=1.605 cert_cpu=1.553 [150/875] 10:13:12
+orbit=2471 classes=1229 labelled=14748 failed=0 cuts={0: 900, 1: 215, 2: 114} enum_cpu=3.331 cert_cpu=2.983 [151/875] 10:13:20
+orbit=2467 classes=1248 labelled=14976 failed=0 cuts={0: 1020, 1: 178, 2: 50} enum_cpu=3.341 cert_cpu=2.964 [152/875] 10:13:21
+orbit=2479 classes=1484 labelled=17808 failed=0 cuts={0: 617, 1: 770, 2: 97} enum_cpu=4.099 cert_cpu=3.826 [153/875] 10:13:39
+orbit=2483 classes=1092 labelled=13104 failed=0 cuts={0: 720, 1: 372} enum_cpu=3.021 cert_cpu=2.771 [154/875] 10:13:40
+orbit=2499 classes=361 labelled=4332 failed=0 cuts={0: 79, 1: 274, 2: 8} enum_cpu=0.941 cert_cpu=1.082 [155/875] 10:13:48
+orbit=2487 classes=1229 labelled=14748 failed=0 cuts={0: 1098, 1: 131} enum_cpu=3.385 cert_cpu=2.933 [156/875] 10:13:49
+orbit=2507 classes=674 labelled=8088 failed=0 cuts={0: 166, 1: 493, 2: 15} enum_cpu=1.675 cert_cpu=1.854 [157/875] 10:14:05
+orbit=2503 classes=870 labelled=10440 failed=0 cuts={0: 146, 1: 419, 2: 257, 3: 43, 4: 5} enum_cpu=2.233 cert_cpu=2.511 [158/875] 10:14:11
+orbit=2511 classes=300 labelled=3600 failed=0 cuts={0: 286, 1: 14} enum_cpu=0.79 cert_cpu=0.862 [159/875] 10:14:11
+orbit=2519 classes=555 labelled=6660 failed=0 cuts={0: 521, 1: 34} enum_cpu=1.421 cert_cpu=1.398 [160/875] 10:14:22
+orbit=2515 classes=950 labelled=11400 failed=0 cuts={0: 849, 1: 101} enum_cpu=2.534 cert_cpu=2.323 [161/875] 10:14:33
+orbit=2523 classes=1038 labelled=12456 failed=0 cuts={0: 949, 1: 89} enum_cpu=2.789 cert_cpu=2.515 [162/875] 10:14:47
+orbit=2527 classes=681 labelled=8172 failed=0 cuts={0: 470, 1: 200, 2: 11} enum_cpu=1.799 cert_cpu=1.824 [163/875] 10:14:48
+orbit=2491 classes=3947 labelled=47364 failed=0 cuts={0: 2163, 1: 1784} enum_cpu=10.544 cert_cpu=9.582 [164/875] 10:14:53
+orbit=2535 classes=701 labelled=8412 failed=0 cuts={0: 668, 1: 33} enum_cpu=1.853 cert_cpu=1.79 [165/875] 10:15:03
+orbit=2531 classes=1311 labelled=15732 failed=0 cuts={0: 766, 1: 467, 2: 78} enum_cpu=3.52 cert_cpu=3.318 [166/875] 10:15:13
+orbit=2539 classes=1832 labelled=21984 failed=0 cuts={0: 766, 1: 675, 2: 306, 4: 85} enum_cpu=5.145 cert_cpu=4.794 [167/875] 10:15:37
+orbit=2543 classes=1793 labelled=21516 failed=0 cuts={0: 1395, 1: 398} enum_cpu=4.897 cert_cpu=4.336 [168/875] 10:15:40
+orbit=2551 classes=567 labelled=6804 failed=0 cuts={0: 540, 1: 27} enum_cpu=1.561 cert_cpu=1.466 [169/875] 10:15:52
+orbit=2495 classes=5321 labelled=63852 failed=0 cuts={0: 3068, 1: 1641, 3: 612} enum_cpu=14.181 cert_cpu=17.907 [170/875] 10:16:05
+orbit=2559 classes=1866 labelled=22392 failed=0 cuts={0: 703, 1: 783, 2: 275, 3: 78, 4: 27} enum_cpu=5.065 cert_cpu=4.941 [171/875] 10:16:34
+orbit=2547 classes=4147 labelled=49764 failed=0 cuts={0: 2804, 1: 1045, 3: 298} enum_cpu=11.213 cert_cpu=10.184 [172/875] 10:16:44
+orbit=2571 classes=435 labelled=5220 failed=0 cuts={0: 91, 1: 220, 2: 112, 3: 3, 4: 9} enum_cpu=1.11 cert_cpu=1.296 [173/875] 10:16:52
+orbit=2567 classes=938 labelled=11256 failed=0 cuts={0: 556, 1: 298, 2: 45, 3: 39} enum_cpu=2.546 cert_cpu=2.462 [174/875] 10:16:55
+orbit=2563 classes=2097 labelled=25164 failed=0 cuts={0: 735, 1: 637, 2: 301, 3: 424} enum_cpu=5.899 cert_cpu=5.756 [175/875] 10:16:59
+orbit=2583 classes=398 labelled=4776 failed=0 cuts={0: 242, 1: 135, 2: 6, 3: 15} enum_cpu=1.032 cert_cpu=1.18 [176/875] 10:17:07
+orbit=2579 classes=753 labelled=9036 failed=0 cuts={0: 179, 1: 418, 2: 156} enum_cpu=1.997 cert_cpu=2.12 [177/875] 10:17:15
+orbit=2575 classes=1051 labelled=12612 failed=0 cuts={0: 168, 1: 365, 2: 121, 3: 224, 4: 132, 5: 41} enum_cpu=2.781 cert_cpu=3.175 [178/875] 10:17:17
+orbit=2587 classes=656 labelled=7872 failed=0 cuts={0: 399, 1: 257} enum_cpu=1.821 cert_cpu=1.711 [179/875] 10:17:21
+orbit=2591 classes=620 labelled=7440 failed=0 cuts={0: 360, 1: 218, 2: 5, 3: 37} enum_cpu=1.682 cert_cpu=1.677 [180/875] 10:17:30
+orbit=2555 classes=4249 labelled=50988 failed=0 cuts={0: 3208, 1: 1041} enum_cpu=11.564 cert_cpu=13.547 [181/875] 10:17:34
+orbit=2599 classes=548 labelled=6576 failed=0 cuts={0: 409, 1: 101, 2: 27, 3: 6, 4: 5} enum_cpu=1.529 cert_cpu=1.474 [182/875] 10:17:35
+orbit=2619 classes=212 labelled=2544 failed=0 cuts={0: 73, 1: 80, 2: 30, 3: 16, 4: 3, 5: 4, 6: 4, 7: 2} enum_cpu=0.575 cert_cpu=0.745 [183/875] 10:17:40
+orbit=2611 classes=580 labelled=6960 failed=0 cuts={0: 125, 1: 253, 2: 130, 3: 54, 4: 8, 5: 10} enum_cpu=1.423 cert_cpu=1.67 [184/875] 10:17:45
+orbit=2627 classes=367 labelled=4404 failed=0 cuts={0: 230, 1: 103, 2: 34} enum_cpu=0.974 cert_cpu=1.018 [185/875] 10:17:53
+orbit=2595 classes=1880 labelled=22560 failed=0 cuts={0: 1049, 1: 831} enum_cpu=5.119 cert_cpu=4.643 [186/875] 10:18:02
+orbit=2631 classes=543 labelled=6516 failed=0 cuts={0: 173, 1: 253, 2: 3, 3: 81, 4: 21, 5: 12} enum_cpu=1.445 cert_cpu=1.591 [187/875] 10:18:07
+orbit=2623 classes=1120 labelled=13440 failed=0 cuts={0: 270, 1: 440, 2: 177, 3: 138, 4: 47, 5: 17, 6: 19, 7: 12} enum_cpu=2.95 cert_cpu=3.361 [188/875] 10:18:08
+orbit=2647 classes=418 labelled=5016 failed=0 cuts={0: 206, 1: 134, 2: 49, 3: 13, 4: 16} enum_cpu=1.068 cert_cpu=1.21 [189/875] 10:18:19
+orbit=2603 classes=2630 labelled=31560 failed=0 cuts={0: 1380, 1: 901, 2: 273, 3: 56, 4: 20} enum_cpu=6.771 cert_cpu=6.574 [190/875] 10:18:28
+orbit=2651 classes=514 labelled=6168 failed=0 cuts={0: 284, 1: 146, 2: 72, 3: 12} enum_cpu=1.361 cert_cpu=1.396 [191/875] 10:18:29
+orbit=2639 classes=1195 labelled=14340 failed=0 cuts={0: 183, 1: 669, 2: 255, 3: 72, 4: 16} enum_cpu=3.102 cert_cpu=3.307 [192/875] 10:18:37
+orbit=2635 classes=1719 labelled=20628 failed=0 cuts={0: 706, 1: 678, 2: 69, 3: 188, 4: 37, 5: 41} enum_cpu=4.422 cert_cpu=4.484 [193/875] 10:18:42
+orbit=2659 classes=856 labelled=10272 failed=0 cuts={0: 587, 1: 160, 2: 54, 3: 18, 4: 37} enum_cpu=2.267 cert_cpu=2.18 [194/875] 10:18:47
+orbit=2655 classes=1124 labelled=13488 failed=0 cuts={0: 666, 1: 388, 2: 41, 3: 13, 4: 16} enum_cpu=2.939 cert_cpu=2.838 [195/875] 10:18:50
+orbit=2663 classes=738 labelled=8856 failed=0 cuts={0: 484, 1: 170, 2: 72, 3: 12} enum_cpu=1.986 cert_cpu=1.909 [196/875] 10:18:56
+orbit=2675 classes=212 labelled=2544 failed=0 cuts={0: 140, 1: 48, 2: 10, 3: 2, 4: 12} enum_cpu=0.581 cert_cpu=0.687 [197/875] 10:18:56
+orbit=2667 classes=682 labelled=8184 failed=0 cuts={0: 429, 1: 163, 2: 90} enum_cpu=1.882 cert_cpu=1.834 [198/875] 10:19:00
+orbit=2691 classes=223 labelled=2676 failed=0 cuts={0: 173, 1: 50} enum_cpu=0.659 cert_cpu=0.698 [199/875] 10:19:05
+orbit=2671 classes=923 labelled=11076 failed=0 cuts={0: 611, 1: 172, 2: 68, 3: 27, 4: 45} enum_cpu=2.505 cert_cpu=2.492 [200/875] 10:19:09
+orbit=2683 classes=533 labelled=6396 failed=0 cuts={0: 435, 1: 98} enum_cpu=1.537 cert_cpu=1.463 [201/875] 10:19:10
+orbit=2679 classes=677 labelled=8124 failed=0 cuts={0: 389, 1: 149, 2: 72, 3: 24, 4: 43} enum_cpu=1.883 cert_cpu=1.873 [202/875] 10:19:11
+orbit=2711 classes=319 labelled=3828 failed=0 cuts={0: 123, 1: 135, 3: 61} enum_cpu=0.873 cert_cpu=0.98 [203/875] 10:19:15
+orbit=2703 classes=225 labelled=2700 failed=0 cuts={0: 174, 1: 42, 2: 9} enum_cpu=0.604 cert_cpu=0.7 [204/875] 10:19:17
+orbit=2715 classes=242 labelled=2904 failed=0 cuts={0: 152, 1: 72, 3: 18} enum_cpu=0.664 cert_cpu=0.744 [205/875] 10:19:21
+orbit=2719 classes=238 labelled=2856 failed=0 cuts={0: 142, 1: 70, 3: 26} enum_cpu=0.68 cert_cpu=0.736 [206/875] 10:19:23
+orbit=2699 classes=646 labelled=7752 failed=0 cuts={0: 591, 1: 55} enum_cpu=1.724 cert_cpu=1.615 [207/875] 10:19:24
+orbit=2695 classes=1219 labelled=14628 failed=0 cuts={0: 852, 1: 367} enum_cpu=3.26 cert_cpu=3.026 [208/875] 10:19:33
+orbit=2723 classes=501 labelled=6012 failed=0 cuts={0: 175, 1: 224, 2: 54, 3: 48} enum_cpu=1.356 cert_cpu=1.473 [209/875] 10:19:35
+orbit=2731 classes=884 labelled=10608 failed=0 cuts={0: 339, 1: 390, 3: 155} enum_cpu=2.39 cert_cpu=2.439 [210/875] 10:19:46
+orbit=2727 classes=1350 labelled=16200 failed=0 cuts={0: 813, 1: 537} enum_cpu=3.507 cert_cpu=3.337 [211/875] 10:19:53
+orbit=2735 classes=1296 labelled=15552 failed=0 cuts={0: 793, 1: 503} enum_cpu=3.35 cert_cpu=3.272 [212/875] 10:20:02
+orbit=2755 classes=484 labelled=5808 failed=0 cuts={0: 262, 1: 150, 2: 72} enum_cpu=1.401 cert_cpu=1.337 [213/875] 10:20:14
+orbit=2739 classes=1969 labelled=23628 failed=0 cuts={0: 904, 1: 827, 3: 238} enum_cpu=5.038 cert_cpu=5.222 [214/875] 10:20:19
+orbit=2743 classes=1836 labelled=22032 failed=0 cuts={0: 701, 1: 612, 2: 523} enum_cpu=4.924 cert_cpu=4.864 [215/875] 10:20:28
+orbit=2759 classes=956 labelled=11472 failed=0 cuts={0: 427, 1: 300, 2: 195, 3: 34} enum_cpu=2.556 cert_cpu=2.587 [216/875] 10:20:37
+orbit=2747 classes=2241 labelled=26892 failed=0 cuts={0: 1131, 1: 900, 2: 210} enum_cpu=6.091 cert_cpu=5.68 [217/875] 10:20:45
+orbit=2767 classes=1183 labelled=14196 failed=0 cuts={0: 756, 1: 427} enum_cpu=3.216 cert_cpu=2.98 [218/875] 10:20:56
+orbit=2763 classes=2132 labelled=25584 failed=0 cuts={0: 840, 1: 823, 2: 401, 3: 53, 4: 15} enum_cpu=5.621 cert_cpu=5.614 [219/875] 10:21:10
+orbit=2771 classes=2222 labelled=26664 failed=0 cuts={0: 1209, 1: 615, 2: 183, 3: 155, 4: 60} enum_cpu=5.959 cert_cpu=5.667 [220/875] 10:21:29
+orbit=2775 classes=2091 labelled=25092 failed=0 cuts={0: 287, 1: 843, 2: 709, 3: 210, 4: 20, 5: 22} enum_cpu=5.524 cert_cpu=5.861 [221/875] 10:21:33
+orbit=2779 classes=3094 labelled=37128 failed=0 cuts={0: 1426, 1: 1391, 2: 200, 3: 37, 4: 40} enum_cpu=8.27 cert_cpu=7.757 [222/875] 10:22:06
+orbit=2783 classes=2645 labelled=31740 failed=0 cuts={0: 1368, 1: 939, 2: 338} enum_cpu=6.854 cert_cpu=6.576 [223/875] 10:22:08
+orbit=2791 classes=2228 labelled=26736 failed=0 cuts={0: 1240, 1: 870, 2: 118} enum_cpu=5.818 cert_cpu=5.526 [224/875] 10:22:22
+orbit=2803 classes=427 labelled=5124 failed=0 cuts={0: 303, 1: 109, 3: 15} enum_cpu=1.144 cert_cpu=1.158 [225/875] 10:22:29
+orbit=2799 classes=1178 labelled=14136 failed=0 cuts={0: 1009, 1: 132, 2: 20, 3: 17} enum_cpu=2.991 cert_cpu=2.841 [226/875] 10:22:30
+orbit=2787 classes=4008 labelled=48096 failed=0 cuts={0: 2169, 1: 1696, 2: 143} enum_cpu=10.462 cert_cpu=9.625 [227/875] 10:22:51
+orbit=2815 classes=845 labelled=10140 failed=0 cuts={0: 703, 1: 142} enum_cpu=2.226 cert_cpu=2.127 [228/875] 10:23:10
+orbit=2811 classes=2511 labelled=30132 failed=0 cuts={0: 1243, 1: 1060, 2: 140, 3: 33, 4: 35} enum_cpu=6.393 cert_cpu=6.248 [229/875] 10:23:24
+orbit=2819 classes=863 labelled=10356 failed=0 cuts={0: 699, 1: 113, 2: 51} enum_cpu=2.352 cert_cpu=2.159 [230/875] 10:23:32
+orbit=2807 classes=3525 labelled=42300 failed=0 cuts={0: 2114, 1: 1074, 2: 245, 3: 92} enum_cpu=9.159 cert_cpu=8.523 [231/875] 10:23:42
+orbit=2795 classes=4201 labelled=50412 failed=0 cuts={0: 1911, 1: 1559, 2: 414, 3: 317} enum_cpu=11.068 cert_cpu=14.086 [232/875] 10:23:56
+orbit=2835 classes=1047 labelled=12564 failed=0 cuts={0: 594, 1: 453} enum_cpu=2.766 cert_cpu=2.725 [233/875] 10:24:08
+orbit=2839 classes=960 labelled=11520 failed=0 cuts={0: 490, 1: 311, 2: 159} enum_cpu=2.638 cert_cpu=2.516 [234/875] 10:24:18
+orbit=2823 classes=2615 labelled=31380 failed=0 cuts={0: 1370, 1: 1041, 2: 136, 3: 68} enum_cpu=6.979 cert_cpu=6.532 [235/875] 10:24:23
+orbit=2843 classes=2132 labelled=25584 failed=0 cuts={0: 1692, 1: 440} enum_cpu=5.719 cert_cpu=5.072 [236/875] 10:24:53
+orbit=2847 classes=1991 labelled=23892 failed=0 cuts={0: 1294, 1: 697} enum_cpu=5.256 cert_cpu=4.855 [237/875] 10:24:59
+orbit=2831 classes=4251 labelled=51012 failed=0 cuts={0: 3471, 1: 472, 2: 275, 3: 33} enum_cpu=11.436 cert_cpu=10.098 [238/875] 10:25:10
+orbit=2851 classes=2451 labelled=29412 failed=0 cuts={0: 748, 1: 1518, 2: 134, 4: 51} enum_cpu=6.447 cert_cpu=6.329 [239/875] 10:25:13
+orbit=2863 classes=1082 labelled=12984 failed=0 cuts={0: 862, 1: 220} enum_cpu=2.89 cert_cpu=2.707 [240/875] 10:25:22
+orbit=2879 classes=368 labelled=4416 failed=0 cuts={0: 223, 1: 145} enum_cpu=1.016 cert_cpu=1.042 [241/875] 10:25:31
+orbit=2871 classes=1202 labelled=14424 failed=0 cuts={0: 640, 1: 562} enum_cpu=3.118 cert_cpu=3.075 [242/875] 10:25:38
+orbit=2867 classes=1399 labelled=16788 failed=0 cuts={0: 817, 1: 419, 2: 163} enum_cpu=3.618 cert_cpu=3.568 [243/875] 10:25:40
+orbit=2887 classes=646 labelled=7752 failed=0 cuts={0: 174, 1: 445, 2: 21, 3: 6} enum_cpu=1.788 cert_cpu=1.779 [244/875] 10:25:45
+orbit=2859 classes=2548 labelled=30576 failed=0 cuts={0: 1667, 1: 532, 2: 233, 3: 116} enum_cpu=6.69 cert_cpu=6.344 [245/875] 10:25:50
+orbit=2891 classes=608 labelled=7296 failed=0 cuts={0: 252, 1: 268, 2: 88} enum_cpu=1.624 cert_cpu=1.717 [246/875] 10:25:51
+orbit=2907 classes=392 labelled=4704 failed=0 cuts={0: 374, 1: 18} enum_cpu=1.055 cert_cpu=1.09 [247/875] 10:26:00
+orbit=2911 classes=223 labelled=2676 failed=0 cuts={0: 152, 1: 68, 2: 3} enum_cpu=0.635 cert_cpu=0.719 [248/875] 10:26:06
+orbit=2895 classes=1351 labelled=16212 failed=0 cuts={0: 526, 1: 712, 2: 113} enum_cpu=3.529 cert_cpu=3.587 [249/875] 10:26:08
+orbit=2899 classes=2217 labelled=26604 failed=0 cuts={0: 1640, 1: 433, 2: 75, 3: 69} enum_cpu=5.822 cert_cpu=5.357 [250/875] 10:26:32
+orbit=2919 classes=1482 labelled=17784 failed=0 cuts={0: 1133, 1: 349} enum_cpu=3.943 cert_cpu=3.506 [251/875] 10:26:35
+orbit=2903 classes=3047 labelled=36564 failed=0 cuts={0: 2595, 1: 282, 2: 170} enum_cpu=8.107 cert_cpu=7.179 [252/875] 10:26:55
+orbit=2923 classes=1127 labelled=13524 failed=0 cuts={0: 512, 1: 371, 2: 108, 3: 99, 4: 37} enum_cpu=2.995 cert_cpu=2.961 [253/875] 10:26:57
+orbit=2915 classes=2558 labelled=30696 failed=0 cuts={0: 2057, 1: 384, 2: 117} enum_cpu=6.841 cert_cpu=6.087 [254/875] 10:27:04
+orbit=2931 classes=711 labelled=8532 failed=0 cuts={0: 591, 1: 120} enum_cpu=1.909 cert_cpu=1.812 [255/875] 10:27:09
+orbit=2927 classes=1843 labelled=22116 failed=0 cuts={0: 1683, 1: 160} enum_cpu=4.962 cert_cpu=4.412 [256/875] 10:27:15
+orbit=2943 classes=1069 labelled=12828 failed=0 cuts={0: 726, 1: 233, 2: 110} enum_cpu=2.795 cert_cpu=2.676 [257/875] 10:27:34
+orbit=2939 classes=1330 labelled=15960 failed=0 cuts={0: 356, 1: 880, 2: 8, 3: 86} enum_cpu=3.531 cert_cpu=3.462 [258/875] 10:27:36
+orbit=2935 classes=2078 labelled=24936 failed=0 cuts={0: 337, 1: 1518, 2: 17, 3: 176, 4: 15, 5: 15} enum_cpu=5.387 cert_cpu=5.547 [259/875] 10:27:40
+orbit=2959 classes=313 labelled=3756 failed=0 cuts={0: 287, 1: 26} enum_cpu=0.824 cert_cpu=0.876 [260/875] 10:27:47
+orbit=2955 classes=1066 labelled=12792 failed=0 cuts={0: 898, 1: 168} enum_cpu=2.774 cert_cpu=2.61 [261/875] 10:27:57
+orbit=2963 classes=533 labelled=6396 failed=0 cuts={0: 440, 1: 93} enum_cpu=1.423 cert_cpu=1.409 [262/875] 10:28:00
+orbit=2971 classes=529 labelled=6348 failed=0 cuts={0: 473, 1: 56} enum_cpu=1.532 cert_cpu=1.401 [263/875] 10:28:14
+orbit=2967 classes=1230 labelled=14760 failed=0 cuts={0: 579, 1: 458, 2: 165, 3: 28} enum_cpu=3.113 cert_cpu=3.244 [264/875] 10:28:19
+orbit=2975 classes=731 labelled=8772 failed=0 cuts={0: 386, 1: 308, 2: 37} enum_cpu=2.064 cert_cpu=1.957 [265/875] 10:28:27
+orbit=2951 classes=3044 labelled=36528 failed=0 cuts={0: 816, 1: 1187, 2: 774, 3: 267} enum_cpu=7.82 cert_cpu=8.182 [266/875] 10:28:33
+orbit=2987 classes=378 labelled=4536 failed=0 cuts={0: 179, 1: 193, 3: 6} enum_cpu=1.063 cert_cpu=1.062 [267/875] 10:28:42
+orbit=2983 classes=878 labelled=10536 failed=0 cuts={0: 267, 1: 299, 2: 242, 3: 40, 4: 30} enum_cpu=2.357 cert_cpu=2.463 [268/875] 10:28:42
+orbit=2991 classes=343 labelled=4116 failed=0 cuts={0: 96, 1: 235, 2: 12} enum_cpu=0.976 cert_cpu=1.038 [269/875] 10:28:51
+orbit=2995 classes=1314 labelled=15768 failed=0 cuts={0: 898, 1: 299, 3: 117} enum_cpu=3.541 cert_cpu=3.418 [270/875] 10:29:06
+orbit=2979 classes=2195 labelled=26340 failed=0 cuts={0: 1768, 1: 427} enum_cpu=6.051 cert_cpu=5.39 [271/875] 10:29:07
+orbit=2947 classes=5832 labelled=69984 failed=0 cuts={0: 1717, 1: 2314, 2: 1069, 3: 732} enum_cpu=15.155 cert_cpu=15.581 [272/875] 10:29:14
+orbit=3007 classes=998 labelled=11976 failed=0 cuts={0: 818, 1: 130, 2: 25, 3: 25} enum_cpu=2.711 cert_cpu=2.513 [273/875] 10:29:24
+orbit=3019 classes=501 labelled=6012 failed=0 cuts={0: 436, 1: 43, 2: 22} enum_cpu=1.421 cert_cpu=1.359 [274/875] 10:29:27
+orbit=3023 classes=210 labelled=2520 failed=0 cuts={0: 201, 1: 9} enum_cpu=0.642 cert_cpu=0.637 [275/875] 10:29:28
+orbit=2999 classes=1853 labelled=22236 failed=0 cuts={0: 1576, 1: 198, 2: 79} enum_cpu=5.05 cert_cpu=4.532 [276/875] 10:29:28
+orbit=3027 classes=208 labelled=2496 failed=0 cuts={0: 140, 1: 64, 2: 4} enum_cpu=0.625 cert_cpu=0.67 [277/875] 10:29:32
+orbit=3035 classes=966 labelled=11592 failed=0 cuts={0: 797, 1: 109, 2: 30, 3: 30} enum_cpu=2.594 cert_cpu=2.387 [278/875] 10:29:45
+orbit=3039 classes=730 labelled=8760 failed=0 cuts={0: 477, 1: 133, 2: 102, 3: 18} enum_cpu=2.005 cert_cpu=1.88 [279/875] 10:29:49
+orbit=3011 classes=2046 labelled=24552 failed=0 cuts={0: 1793, 1: 146, 2: 107} enum_cpu=5.644 cert_cpu=4.888 [280/875] 10:29:49
+orbit=3043 classes=499 labelled=5988 failed=0 cuts={0: 233, 1: 146, 2: 120} enum_cpu=1.378 cert_cpu=1.42 [281/875] 10:29:57
+orbit=3055 classes=2034 labelled=24408 failed=0 cuts={0: 811, 1: 713, 2: 225, 3: 140, 4: 145} enum_cpu=5.294 cert_cpu=5.481 [282/875] 10:30:39
+orbit=3059 classes=1377 labelled=16524 failed=0 cuts={0: 831, 1: 300, 2: 186, 3: 60} enum_cpu=3.58 cert_cpu=3.566 [283/875] 10:31:02
+orbit=3031 classes=4142 labelled=49704 failed=0 cuts={0: 3168, 1: 749, 2: 225} enum_cpu=10.872 cert_cpu=13.143 [284/875] 10:31:09
+orbit=3047 classes=4264 labelled=51168 failed=0 cuts={0: 3292, 1: 618, 2: 354} enum_cpu=11.042 cert_cpu=10.139 [285/875] 10:31:09
+orbit=3067 classes=138 labelled=1656 failed=0 cuts={0: 126, 1: 12} enum_cpu=0.412 cert_cpu=0.484 [286/875] 10:31:13
+orbit=3071 classes=260 labelled=3120 failed=0 cuts={0: 206, 1: 36, 2: 18} enum_cpu=0.747 cert_cpu=0.778 [287/875] 10:31:16
+orbit=3075 classes=168 labelled=2016 failed=0 cuts={0: 111, 1: 48, 2: 9} enum_cpu=0.506 cert_cpu=0.542 [288/875] 10:31:18
+orbit=3063 classes=807 labelled=9684 failed=0 cuts={0: 391, 1: 318, 2: 64, 3: 2, 4: 32} enum_cpu=2.287 cert_cpu=2.177 [289/875] 10:31:19
+orbit=3087 classes=186 labelled=2232 failed=0 cuts={0: 165, 1: 13, 2: 7, 3: 1} enum_cpu=0.578 cert_cpu=0.562 [290/875] 10:31:24
+orbit=3051 classes=3948 labelled=47376 failed=0 cuts={0: 2883, 1: 818, 2: 247} enum_cpu=10.425 cert_cpu=12.494 [291/875] 10:31:24
+orbit=3083 classes=568 labelled=6816 failed=0 cuts={0: 456, 1: 84, 2: 28} enum_cpu=1.583 cert_cpu=1.44 [292/875] 10:31:28
+orbit=3079 classes=768 labelled=9216 failed=0 cuts={0: 402, 1: 270, 2: 76, 3: 20} enum_cpu=2.144 cert_cpu=1.997 [293/875] 10:31:33
+orbit=3103 classes=1115 labelled=13380 failed=0 cuts={0: 475, 1: 404, 2: 96, 3: 140} enum_cpu=2.969 cert_cpu=3.01 [294/875] 10:32:00
+orbit=3091 classes=1327 labelled=15924 failed=0 cuts={0: 809, 1: 264, 2: 194, 3: 60} enum_cpu=3.665 cert_cpu=3.464 [295/875] 10:32:01
+orbit=3107 classes=352 labelled=4224 failed=0 cuts={0: 191, 1: 161} enum_cpu=1.047 cert_cpu=1.102 [296/875] 10:32:10
+orbit=3099 classes=2419 labelled=29028 failed=0 cuts={0: 1624, 1: 795} enum_cpu=6.303 cert_cpu=5.917 [297/875] 10:32:19
+orbit=3115 classes=332 labelled=3984 failed=0 cuts={0: 77, 1: 153, 2: 102} enum_cpu=0.944 cert_cpu=1.051 [298/875] 10:32:20
+orbit=3095 classes=2488 labelled=29856 failed=0 cuts={0: 643, 1: 630, 2: 751, 3: 255, 4: 24, 5: 185} enum_cpu=6.771 cert_cpu=7.073 [299/875] 10:32:26
+orbit=3119 classes=609 labelled=7308 failed=0 cuts={0: 91, 1: 212, 2: 123, 3: 141, 4: 42} enum_cpu=1.647 cert_cpu=1.91 [300/875] 10:32:30
+orbit=3123 classes=581 labelled=6972 failed=0 cuts={0: 286, 1: 190, 3: 105} enum_cpu=1.597 cert_cpu=1.66 [301/875] 10:32:36
+orbit=3111 classes=2869 labelled=34428 failed=0 cuts={0: 2456, 1: 413} enum_cpu=7.629 cert_cpu=6.884 [302/875] 10:32:59
+orbit=3127 classes=1892 labelled=22704 failed=0 cuts={0: 1393, 1: 499} enum_cpu=5.072 cert_cpu=4.697 [303/875] 10:33:08
+orbit=3135 classes=2136 labelled=25632 failed=0 cuts={0: 1491, 1: 645} enum_cpu=5.786 cert_cpu=5.222 [304/875] 10:33:25
+orbit=3131 classes=2430 labelled=29160 failed=0 cuts={0: 1007, 1: 800, 2: 623} enum_cpu=6.639 cert_cpu=6.375 [305/875] 10:33:28
+orbit=3155 classes=1990 labelled=23880 failed=0 cuts={0: 622, 1: 713, 2: 304, 3: 36, 4: 315} enum_cpu=5.314 cert_cpu=5.684 [306/875] 10:34:23
+orbit=3143 classes=3056 labelled=36672 failed=0 cuts={0: 1409, 1: 1347, 2: 123, 3: 177} enum_cpu=8.215 cert_cpu=7.93 [307/875] 10:34:24
+orbit=3147 classes=2368 labelled=28416 failed=0 cuts={0: 1210, 1: 612, 2: 156, 3: 390} enum_cpu=6.434 cert_cpu=6.343 [308/875] 10:34:24
+orbit=3159 classes=377 labelled=4524 failed=0 cuts={0: 249, 1: 110, 3: 18} enum_cpu=1.096 cert_cpu=1.077 [309/875] 10:34:34
+orbit=3171 classes=98 labelled=1176 failed=0 cuts={0: 61, 1: 32, 3: 5} enum_cpu=0.351 cert_cpu=0.435 [310/875] 10:34:38
+orbit=3139 classes=3979 labelled=47748 failed=0 cuts={0: 3400, 1: 579} enum_cpu=10.96 cert_cpu=9.666 [311/875] 10:34:39
+orbit=3167 classes=961 labelled=11532 failed=0 cuts={0: 396, 1: 362, 2: 67, 3: 104, 4: 32} enum_cpu=2.758 cert_cpu=2.637 [312/875] 10:34:52
+orbit=3179 classes=643 labelled=7716 failed=0 cuts={0: 195, 1: 252, 2: 125, 3: 39, 4: 18, 5: 8, 6: 6} enum_cpu=1.67 cert_cpu=1.873 [313/875] 10:34:55
+orbit=3163 classes=1434 labelled=17208 failed=0 cuts={0: 293, 1: 878, 2: 17, 3: 212, 4: 17, 5: 17} enum_cpu=4.122 cert_cpu=4.117 [314/875] 10:35:06
+orbit=3175 classes=1164 labelled=13968 failed=0 cuts={0: 152, 1: 557, 2: 11, 3: 338, 4: 22, 5: 84} enum_cpu=3.393 cert_cpu=3.578 [315/875] 10:35:13
+orbit=3183 classes=956 labelled=11472 failed=0 cuts={0: 273, 1: 262, 2: 158, 3: 164, 4: 74, 5: 17, 6: 8} enum_cpu=2.821 cert_cpu=2.849 [316/875] 10:35:22
+orbit=3199 classes=446 labelled=5352 failed=0 cuts={0: 160, 1: 162, 2: 100, 4: 12, 5: 12} enum_cpu=1.251 cert_cpu=1.41 [317/875] 10:35:35
+orbit=3191 classes=1070 labelled=12840 failed=0 cuts={0: 366, 1: 642, 2: 16, 3: 18, 4: 28} enum_cpu=2.959 cert_cpu=3.011 [318/875] 10:35:38
+orbit=3187 classes=1731 labelled=20772 failed=0 cuts={0: 497, 1: 840, 2: 191, 3: 203} enum_cpu=4.878 cert_cpu=4.663 [319/875] 10:35:43
+orbit=3211 classes=640 labelled=7680 failed=0 cuts={0: 520, 1: 120} enum_cpu=1.752 cert_cpu=1.808 [320/875] 10:36:05
+orbit=3207 classes=1120 labelled=13440 failed=0 cuts={0: 194, 1: 503, 2: 384, 3: 39} enum_cpu=3.193 cert_cpu=3.253 [321/875] 10:36:08
+orbit=3203 classes=1087 labelled=13044 failed=0 cuts={0: 663, 1: 310, 2: 114} enum_cpu=3.031 cert_cpu=3.008 [322/875] 10:36:10
+orbit=3195 classes=1839 labelled=22068 failed=0 cuts={0: 382, 1: 798, 2: 190, 3: 182, 4: 287} enum_cpu=5.252 cert_cpu=5.495 [323/875] 10:36:11
+orbit=3215 classes=316 labelled=3792 failed=0 cuts={0: 220, 1: 72, 2: 12, 3: 12} enum_cpu=1.043 cert_cpu=0.964 [324/875] 10:36:16
+orbit=3223 classes=464 labelled=5568 failed=0 cuts={0: 186, 1: 205, 2: 60, 3: 1, 4: 12} enum_cpu=1.296 cert_cpu=1.374 [325/875] 10:36:23
+orbit=3231 classes=327 labelled=3924 failed=0 cuts={0: 252, 1: 51, 2: 20, 3: 4} enum_cpu=0.902 cert_cpu=0.982 [326/875] 10:36:24
+orbit=3227 classes=428 labelled=5136 failed=0 cuts={0: 286, 1: 119, 2: 4, 3: 19} enum_cpu=1.407 cert_cpu=1.247 [327/875] 10:36:26
+orbit=3219 classes=1035 labelled=12420 failed=0 cuts={0: 765, 1: 270} enum_cpu=2.785 cert_cpu=2.714 [328/875] 10:36:35
+orbit=3235 classes=658 labelled=7896 failed=0 cuts={0: 538, 1: 120} enum_cpu=1.846 cert_cpu=1.712 [329/875] 10:36:40
+orbit=3243 classes=660 labelled=7920 failed=0 cuts={0: 256, 1: 242, 2: 135, 3: 27} enum_cpu=1.927 cert_cpu=1.86 [330/875] 10:36:43
+orbit=3247 classes=528 labelled=6336 failed=0 cuts={0: 348, 1: 100, 2: 80} enum_cpu=1.473 cert_cpu=1.483 [331/875] 10:36:50
+orbit=3239 classes=1443 labelled=17316 failed=0 cuts={0: 1065, 1: 378} enum_cpu=4.073 cert_cpu=3.655 [332/875] 10:37:04
+orbit=3251 classes=864 labelled=10368 failed=0 cuts={0: 447, 1: 219, 2: 198} enum_cpu=2.47 cert_cpu=2.395 [333/875] 10:37:05
+orbit=3255 classes=1083 labelled=12996 failed=0 cuts={0: 824, 1: 199, 2: 60} enum_cpu=3.004 cert_cpu=2.905 [334/875] 10:37:11
+orbit=3267 classes=610 labelled=7320 failed=0 cuts={0: 426, 1: 110, 2: 43, 3: 8, 4: 23} enum_cpu=1.685 cert_cpu=1.67 [335/875] 10:37:19
+orbit=3259 classes=983 labelled=11796 failed=0 cuts={0: 495, 1: 312, 2: 149, 3: 27} enum_cpu=2.895 cert_cpu=2.72 [336/875] 10:37:19
+orbit=3263 classes=817 labelled=9804 failed=0 cuts={0: 556, 1: 159, 2: 60, 3: 11, 4: 31} enum_cpu=2.3 cert_cpu=2.165 [337/875] 10:37:25
+orbit=3275 classes=285 labelled=3420 failed=0 cuts={0: 165, 1: 82, 2: 22, 4: 16} enum_cpu=0.822 cert_cpu=0.844 [338/875] 10:37:27
+orbit=3287 classes=299 labelled=3588 failed=0 cuts={0: 269, 1: 30} enum_cpu=0.834 cert_cpu=0.88 [339/875] 10:37:34
+orbit=3271 classes=1241 labelled=14892 failed=0 cuts={0: 786, 1: 257, 2: 198} enum_cpu=3.363 cert_cpu=3.307 [340/875] 10:37:42
+orbit=3279 classes=1319 labelled=15828 failed=0 cuts={0: 639, 1: 374, 2: 306} enum_cpu=3.626 cert_cpu=3.534 [341/875] 10:37:52
+orbit=3283 classes=966 labelled=11592 failed=0 cuts={0: 460, 1: 417, 2: 59, 3: 2, 4: 28} enum_cpu=2.749 cert_cpu=2.581 [342/875] 10:37:52
+orbit=3291 classes=788 labelled=9456 failed=0 cuts={0: 423, 1: 235, 2: 100, 3: 30} enum_cpu=2.292 cert_cpu=2.177 [343/875] 10:37:52
+orbit=3303 classes=147 labelled=1764 failed=0 cuts={0: 120, 1: 23, 3: 4} enum_cpu=0.456 cert_cpu=0.536 [344/875] 10:37:57
+orbit=3295 classes=1204 labelled=14448 failed=0 cuts={0: 273, 1: 454, 2: 317, 3: 127, 4: 3, 5: 30} enum_cpu=3.484 cert_cpu=3.494 [345/875] 10:38:15
+orbit=3299 classes=847 labelled=10164 failed=0 cuts={0: 436, 1: 251, 2: 130, 3: 3, 4: 27} enum_cpu=2.51 cert_cpu=2.274 [346/875] 10:38:16
+orbit=3307 classes=894 labelled=10728 failed=0 cuts={0: 697, 1: 145, 2: 8, 3: 44} enum_cpu=2.615 cert_cpu=2.291 [347/875] 10:38:17
+orbit=3311 classes=965 labelled=11580 failed=0 cuts={0: 689, 1: 188, 2: 9, 3: 79} enum_cpu=2.824 cert_cpu=2.447 [348/875] 10:38:24
+orbit=3315 classes=573 labelled=6876 failed=0 cuts={0: 498, 1: 59, 2: 16} enum_cpu=1.544 cert_cpu=1.473 [349/875] 10:38:30
+orbit=3319 classes=646 labelled=7752 failed=0 cuts={0: 495, 1: 116, 2: 35} enum_cpu=1.726 cert_cpu=1.661 [350/875] 10:38:36
+orbit=3323 classes=1433 labelled=17196 failed=0 cuts={0: 1012, 1: 244, 2: 117, 3: 60} enum_cpu=3.801 cert_cpu=3.633 [351/875] 10:38:56
+orbit=3327 classes=1567 labelled=18804 failed=0 cuts={0: 1194, 1: 293, 2: 80} enum_cpu=4.025 cert_cpu=3.906 [352/875] 10:39:02
+orbit=3335 classes=1523 labelled=18276 failed=0 cuts={0: 996, 1: 329, 2: 198} enum_cpu=4.183 cert_cpu=3.827 [353/875] 10:39:17
+orbit=3331 classes=1772 labelled=21264 failed=0 cuts={0: 773, 1: 564, 2: 259, 3: 20, 4: 156} enum_cpu=5.002 cert_cpu=4.898 [354/875] 10:39:19
+orbit=3343 classes=916 labelled=10992 failed=0 cuts={0: 186, 1: 418, 2: 142, 3: 88, 4: 49, 5: 14, 6: 14, 7: 5} enum_cpu=2.599 cert_cpu=2.723 [355/875] 10:39:27
+orbit=3347 classes=467 labelled=5604 failed=0 cuts={0: 111, 1: 219, 2: 51, 3: 86} enum_cpu=1.385 cert_cpu=1.4 [356/875] 10:39:29
+orbit=3339 classes=1446 labelled=17352 failed=0 cuts={0: 413, 1: 582, 2: 184, 3: 140, 4: 119, 5: 8} enum_cpu=4.012 cert_cpu=3.906 [357/875] 10:39:31
+orbit=3351 classes=541 labelled=6492 failed=0 cuts={0: 240, 1: 206, 2: 35, 3: 28, 4: 21, 5: 8, 6: 3} enum_cpu=1.516 cert_cpu=1.524 [358/875] 10:39:33
+orbit=3355 classes=759 labelled=9108 failed=0 cuts={0: 237, 1: 336, 2: 22, 3: 99, 4: 57, 5: 8} enum_cpu=2.033 cert_cpu=2.214 [359/875] 10:39:46
+orbit=3367 classes=743 labelled=8916 failed=0 cuts={0: 356, 1: 209, 2: 86, 3: 38, 4: 33, 5: 16, 6: 5} enum_cpu=1.988 cert_cpu=2.09 [360/875] 10:39:49
+orbit=3371 classes=264 labelled=3168 failed=0 cuts={0: 147, 1: 70, 2: 22, 3: 11, 4: 9, 5: 4, 6: 1} enum_cpu=0.766 cert_cpu=0.83 [361/875] 10:39:53
+orbit=3359 classes=1097 labelled=13164 failed=0 cuts={0: 366, 1: 546, 2: 67, 3: 118} enum_cpu=2.954 cert_cpu=3.028 [362/875] 10:39:54
+orbit=3375 classes=666 labelled=7992 failed=0 cuts={0: 218, 1: 244, 2: 99, 3: 51, 4: 37, 5: 14, 6: 3} enum_cpu=1.919 cert_cpu=2.055 [363/875] 10:40:05
+orbit=3383 classes=785 labelled=9420 failed=0 cuts={0: 369, 1: 282, 2: 48, 3: 86} enum_cpu=2.252 cert_cpu=2.207 [364/875] 10:40:13
+orbit=3363 classes=1942 labelled=23304 failed=0 cuts={0: 407, 1: 1036, 2: 201, 3: 298} enum_cpu=5.26 cert_cpu=5.447 [365/875] 10:40:16
+orbit=3387 classes=791 labelled=9492 failed=0 cuts={0: 318, 1: 289, 2: 71, 3: 113} enum_cpu=2.175 cert_cpu=2.245 [366/875] 10:40:22
+orbit=3379 classes=1335 labelled=16020 failed=0 cuts={0: 236, 1: 402, 2: 268, 3: 183, 4: 232, 5: 14} enum_cpu=3.683 cert_cpu=3.945 [367/875] 10:40:25
+orbit=3395 classes=614 labelled=7368 failed=0 cuts={0: 614} enum_cpu=1.666 cert_cpu=1.565 [368/875] 10:40:30
+orbit=3391 classes=1366 labelled=16392 failed=0 cuts={0: 1366} enum_cpu=3.674 cert_cpu=3.253 [369/875] 10:40:45
+rc=124 Wed Dec 16 10:40:55 UTC 2026
+## pass5 start Wed Dec 16 10:41:51 UTC 2026
+H5:m9#1 orbits=5520 sample seed=None count=1304 todo=506 bound=2 workers=4
+orbit=3407 classes=1515 labelled=18180 failed=0 cuts={0: 434, 1: 1081} enum_cpu=4.015 cert_cpu=5.156 [1/506] 10:42:35
+orbit=3411 classes=1584 labelled=19008 failed=0 cuts={0: 758, 1: 459, 2: 367} enum_cpu=4.198 cert_cpu=5.387 [2/506] 10:42:40
+orbit=3403 classes=1661 labelled=19932 failed=0 cuts={0: 845, 1: 475, 2: 341} enum_cpu=4.452 cert_cpu=5.555 [3/506] 10:42:43
+orbit=3415 classes=426 labelled=5112 failed=0 cuts={0: 310, 1: 116} enum_cpu=1.233 cert_cpu=1.171 [4/506] 10:42:49
+orbit=3427 classes=342 labelled=4104 failed=0 cuts={0: 342} enum_cpu=0.91 cert_cpu=0.913 [5/506] 10:42:59
+orbit=3399 classes=2650 labelled=31800 failed=0 cuts={0: 2650} enum_cpu=7.308 cert_cpu=8.163 [6/506] 10:43:15
+orbit=3423 classes=1084 labelled=13008 failed=0 cuts={0: 469, 1: 438, 2: 66, 3: 111} enum_cpu=2.8 cert_cpu=3.77 [7/506] 10:43:18
+orbit=3419 classes=1460 labelled=17520 failed=0 cuts={0: 1460} enum_cpu=3.804 cert_cpu=4.571 [8/506] 10:43:23
+orbit=3439 classes=605 labelled=7260 failed=0 cuts={0: 211, 1: 394} enum_cpu=1.554 cert_cpu=1.656 [9/506] 10:43:30
+orbit=3431 classes=1194 labelled=14328 failed=0 cuts={0: 1194} enum_cpu=3.276 cert_cpu=3.662 [10/506] 10:43:32
+orbit=3443 classes=386 labelled=4632 failed=0 cuts={0: 202, 1: 184} enum_cpu=1.035 cert_cpu=1.073 [11/506] 10:43:35
+orbit=3447 classes=580 labelled=6960 failed=0 cuts={0: 309, 1: 145, 2: 126} enum_cpu=1.471 cert_cpu=1.568 [12/506] 10:43:45
+orbit=3463 classes=826 labelled=9912 failed=0 cuts={0: 826} enum_cpu=2.1 cert_cpu=2.0 [13/506] 10:44:07
+orbit=3451 classes=1361 labelled=16332 failed=0 cuts={0: 963, 1: 398} enum_cpu=3.502 cert_cpu=4.453 [14/506] 10:44:15
+orbit=3459 classes=1227 labelled=14724 failed=0 cuts={0: 560, 1: 667} enum_cpu=3.196 cert_cpu=4.162 [15/506] 10:44:17
+orbit=3435 classes=2089 labelled=25068 failed=0 cuts={0: 949, 1: 1140} enum_cpu=5.371 cert_cpu=6.892 [16/506] 10:44:20
+orbit=3479 classes=374 labelled=4488 failed=0 cuts={0: 374} enum_cpu=0.933 cert_cpu=1.0 [17/506] 10:44:28
+orbit=3471 classes=1014 labelled=12168 failed=0 cuts={0: 1014} enum_cpu=2.61 cert_cpu=3.32 [18/506] 10:44:44
+orbit=3483 classes=866 labelled=10392 failed=0 cuts={0: 514, 1: 352} enum_cpu=2.225 cert_cpu=2.21 [19/506] 10:44:49
+orbit=3475 classes=1097 labelled=13164 failed=0 cuts={0: 309, 1: 788} enum_cpu=2.846 cert_cpu=3.817 [20/506] 10:44:51
+orbit=3491 classes=242 labelled=2904 failed=0 cuts={0: 223, 1: 19} enum_cpu=0.645 cert_cpu=0.73 [21/506] 10:44:56
+orbit=3495 classes=576 labelled=6912 failed=0 cuts={0: 316, 1: 260} enum_cpu=1.495 cert_cpu=1.575 [22/506] 10:45:07
+orbit=3503 classes=240 labelled=2880 failed=0 cuts={0: 78, 1: 162} enum_cpu=0.678 cert_cpu=0.752 [23/506] 10:45:14
+orbit=3487 classes=1067 labelled=12804 failed=0 cuts={0: 673, 1: 292, 2: 39, 3: 63} enum_cpu=2.765 cert_cpu=3.533 [24/506] 10:45:18
+orbit=3467 classes=2428 labelled=29136 failed=0 cuts={0: 2428} enum_cpu=6.345 cert_cpu=7.479 [25/506] 10:45:20
+orbit=3511 classes=272 labelled=3264 failed=0 cuts={0: 176, 1: 96} enum_cpu=0.734 cert_cpu=0.8 [26/506] 10:45:26
+orbit=3507 classes=456 labelled=5472 failed=0 cuts={0: 116, 1: 184, 2: 108, 3: 48} enum_cpu=1.221 cert_cpu=1.351 [27/506] 10:45:29
+orbit=3523 classes=302 labelled=3624 failed=0 cuts={0: 130, 1: 172} enum_cpu=0.857 cert_cpu=0.959 [28/506] 10:45:36
+orbit=3499 classes=1416 labelled=16992 failed=0 cuts={0: 941, 1: 475} enum_cpu=3.85 cert_cpu=3.565 [29/506] 10:45:37
+orbit=3527 classes=307 labelled=3684 failed=0 cuts={0: 138, 1: 169} enum_cpu=0.888 cert_cpu=0.936 [30/506] 10:45:38
+orbit=3539 classes=578 labelled=6936 failed=0 cuts={0: 92, 1: 260, 3: 226} enum_cpu=1.539 cert_cpu=1.771 [31/506] 10:45:57
+orbit=3531 classes=714 labelled=8568 failed=0 cuts={0: 189, 1: 525} enum_cpu=1.95 cert_cpu=1.98 [32/506] 10:45:57
+orbit=3551 classes=408 labelled=4896 failed=0 cuts={0: 223, 1: 185} enum_cpu=1.191 cert_cpu=1.199 [33/506] 10:46:09
+orbit=3535 classes=1152 labelled=13824 failed=0 cuts={0: 345, 1: 550, 2: 18, 3: 239} enum_cpu=3.096 cert_cpu=3.251 [34/506] 10:46:10
+orbit=3547 classes=676 labelled=8112 failed=0 cuts={0: 193, 1: 326, 3: 157} enum_cpu=2.001 cert_cpu=1.981 [35/506] 10:46:15
+orbit=3555 classes=225 labelled=2700 failed=0 cuts={0: 123, 1: 102} enum_cpu=0.621 cert_cpu=0.718 [36/506] 10:46:16
+orbit=3515 classes=1958 labelled=23496 failed=0 cuts={0: 767, 1: 819, 2: 228, 3: 144} enum_cpu=5.232 cert_cpu=6.805 [37/506] 10:46:20
+orbit=3559 classes=681 labelled=8172 failed=0 cuts={0: 269, 1: 412} enum_cpu=1.797 cert_cpu=1.87 [38/506] 10:46:29
+orbit=3571 classes=648 labelled=7776 failed=0 cuts={0: 183, 1: 234, 2: 33, 3: 198} enum_cpu=1.757 cert_cpu=1.911 [39/506] 10:46:34
+orbit=3579 classes=983 labelled=11796 failed=0 cuts={0: 267, 1: 495, 3: 221} enum_cpu=2.551 cert_cpu=2.716 [40/506] 10:46:46
+orbit=3563 classes=1105 labelled=13260 failed=0 cuts={0: 224, 1: 534, 3: 347} enum_cpu=2.898 cert_cpu=4.058 [41/506] 10:46:47
+orbit=3587 classes=1216 labelled=14592 failed=0 cuts={0: 1216} enum_cpu=3.255 cert_cpu=3.863 [42/506] 10:47:11
+orbit=3583 classes=2430 labelled=29160 failed=0 cuts={0: 2430} enum_cpu=6.594 cert_cpu=7.422 [43/506] 10:47:45
+orbit=3591 classes=2041 labelled=24492 failed=0 cuts={0: 2041} enum_cpu=5.587 cert_cpu=6.191 [44/506] 10:47:51
+orbit=3595 classes=2179 labelled=26148 failed=0 cuts={0: 1174, 1: 606, 2: 399} enum_cpu=5.774 cert_cpu=7.236 [45/506] 10:47:57
+orbit=3603 classes=1430 labelled=17160 failed=0 cuts={0: 723, 1: 707} enum_cpu=4.086 cert_cpu=3.708 [46/506] 10:48:21
+orbit=3599 classes=2395 labelled=28740 failed=0 cuts={0: 1522, 1: 873} enum_cpu=6.695 cert_cpu=7.883 [47/506] 10:48:27
+orbit=3611 classes=1303 labelled=15636 failed=0 cuts={0: 1303} enum_cpu=3.716 cert_cpu=4.034 [48/506] 10:48:34
+orbit=3615 classes=1270 labelled=15240 failed=0 cuts={0: 1270} enum_cpu=3.431 cert_cpu=3.048 [49/506] 10:48:49
+orbit=3623 classes=1208 labelled=14496 failed=0 cuts={0: 438, 1: 770} enum_cpu=3.303 cert_cpu=4.153 [50/506] 10:49:04
+orbit=3607 classes=2940 labelled=35280 failed=0 cuts={0: 1856, 1: 714, 2: 370} enum_cpu=8.162 cert_cpu=9.796 [51/506] 10:49:09
+orbit=3619 classes=1588 labelled=19056 failed=0 cuts={0: 1588} enum_cpu=4.436 cert_cpu=5.195 [52/506] 10:49:11
+orbit=3635 classes=705 labelled=8460 failed=0 cuts={0: 582, 1: 123} enum_cpu=1.896 cert_cpu=1.904 [53/506] 10:49:26
+orbit=3639 classes=1566 labelled=18792 failed=0 cuts={0: 606, 1: 651, 2: 309} enum_cpu=4.282 cert_cpu=5.53 [54/506] 10:49:51
+orbit=3631 classes=2178 labelled=26136 failed=0 cuts={0: 1388, 1: 790} enum_cpu=5.705 cert_cpu=7.035 [55/506] 10:49:56
+orbit=3643 classes=2146 labelled=25752 failed=0 cuts={0: 1930, 1: 216} enum_cpu=5.952 cert_cpu=6.653 [56/506] 10:50:22
+orbit=3647 classes=1417 labelled=17004 failed=0 cuts={0: 625, 1: 792} enum_cpu=4.034 cert_cpu=4.835 [57/506] 10:50:34
+orbit=3627 classes=4618 labelled=55416 failed=0 cuts={0: 2016, 1: 1856, 2: 746} enum_cpu=12.507 cert_cpu=15.483 [58/506] 10:50:54
+orbit=3663 classes=1587 labelled=19044 failed=0 cuts={0: 468, 1: 605, 2: 99, 3: 415} enum_cpu=4.311 cert_cpu=4.253 [59/506] 10:51:29
+orbit=3671 classes=482 labelled=5784 failed=0 cuts={0: 276, 1: 206} enum_cpu=1.3 cert_cpu=1.271 [60/506] 10:51:40
+orbit=3651 classes=4595 labelled=55140 failed=0 cuts={0: 896, 1: 2089, 2: 101, 3: 1509} enum_cpu=12.27 cert_cpu=16.347 [61/506] 10:51:48
+orbit=3655 classes=3953 labelled=47436 failed=0 cuts={0: 1298, 1: 1939, 3: 716} enum_cpu=10.185 cert_cpu=13.382 [62/506] 10:51:56
+orbit=3659 classes=3788 labelled=45456 failed=0 cuts={0: 1471, 1: 1745, 3: 572} enum_cpu=9.923 cert_cpu=12.931 [63/506] 10:52:05
+orbit=3691 classes=1211 labelled=14532 failed=0 cuts={0: 359, 1: 416, 2: 436} enum_cpu=3.324 cert_cpu=3.16 [64/506] 10:52:29
+orbit=3687 classes=3284 labelled=39408 failed=0 cuts={0: 1366, 1: 1126, 2: 222, 3: 570} enum_cpu=8.069 cert_cpu=8.501 [65/506] 10:52:45
+orbit=3683 classes=3535 labelled=42420 failed=0 cuts={0: 1504, 1: 1352, 2: 679} enum_cpu=9.225 cert_cpu=8.702 [66/506] 10:52:47
+orbit=3699 classes=670 labelled=8040 failed=0 cuts={0: 279, 1: 251, 2: 140} enum_cpu=1.803 cert_cpu=1.838 [67/506] 10:52:58
+orbit=3703 classes=723 labelled=8676 failed=0 cuts={0: 536, 1: 187} enum_cpu=1.996 cert_cpu=1.862 [68/506] 10:53:00
+orbit=3711 classes=125 labelled=1500 failed=0 cuts={0: 102, 1: 23} enum_cpu=0.386 cert_cpu=0.473 [69/506] 10:53:04
+orbit=3707 classes=749 labelled=8988 failed=0 cuts={0: 302, 1: 287, 2: 160} enum_cpu=2.158 cert_cpu=2.054 [70/506] 10:53:11
+orbit=3715 classes=747 labelled=8964 failed=0 cuts={0: 480, 1: 267} enum_cpu=2.048 cert_cpu=1.989 [71/506] 10:53:19
+orbit=3695 classes=2359 labelled=28308 failed=0 cuts={0: 918, 1: 901, 2: 471, 3: 69} enum_cpu=6.204 cert_cpu=8.233 [72/506] 10:53:19
+orbit=3723 classes=574 labelled=6888 failed=0 cuts={0: 279, 1: 172, 2: 112, 3: 11} enum_cpu=1.649 cert_cpu=1.548 [73/506] 10:53:33
+orbit=3679 classes=4725 labelled=56700 failed=0 cuts={0: 1357, 1: 1935, 2: 1213, 3: 220} enum_cpu=12.711 cert_cpu=16.458 [74/506] 10:53:34
+orbit=3727 classes=619 labelled=7428 failed=0 cuts={0: 172, 1: 262, 2: 175, 3: 10} enum_cpu=1.765 cert_cpu=1.732 [75/506] 10:53:34
+orbit=3731 classes=206 labelled=2472 failed=0 cuts={0: 123, 1: 53, 2: 28, 3: 2} enum_cpu=0.586 cert_cpu=0.719 [76/506] 10:53:38
+orbit=3719 classes=1713 labelled=20556 failed=0 cuts={0: 606, 1: 665, 2: 442} enum_cpu=4.858 cert_cpu=4.647 [77/506] 10:53:50
+orbit=3739 classes=695 labelled=8340 failed=0 cuts={0: 611, 1: 84} enum_cpu=2.121 cert_cpu=1.82 [78/506] 10:53:52
+orbit=3743 classes=1096 labelled=13152 failed=0 cuts={0: 928, 1: 102, 2: 66} enum_cpu=3.2 cert_cpu=2.865 [79/506] 10:54:04
+orbit=3735 classes=1743 labelled=20916 failed=0 cuts={0: 483, 1: 732, 2: 126, 3: 402} enum_cpu=5.097 cert_cpu=4.797 [80/506] 10:54:22
+orbit=3747 classes=1588 labelled=19056 failed=0 cuts={0: 934, 1: 579, 2: 51, 3: 24} enum_cpu=4.448 cert_cpu=3.971 [81/506] 10:54:26
+orbit=3759 classes=613 labelled=7356 failed=0 cuts={0: 471, 1: 95, 3: 47} enum_cpu=1.703 cert_cpu=1.62 [82/506] 10:54:38
+orbit=3751 classes=2318 labelled=27816 failed=0 cuts={0: 1991, 1: 230, 2: 97} enum_cpu=6.474 cert_cpu=7.378 [83/506] 10:54:55
+orbit=3763 classes=1074 labelled=12888 failed=0 cuts={0: 967, 1: 74, 2: 33} enum_cpu=2.904 cert_cpu=2.686 [84/506] 10:54:57
+orbit=3771 classes=558 labelled=6696 failed=0 cuts={0: 226, 1: 332} enum_cpu=1.519 cert_cpu=1.595 [85/506] 10:55:08
+orbit=3775 classes=968 labelled=11616 failed=0 cuts={0: 496, 1: 442, 2: 30} enum_cpu=2.556 cert_cpu=2.526 [86/506] 10:55:20
+orbit=3779 classes=540 labelled=6480 failed=0 cuts={0: 191, 1: 333, 2: 16} enum_cpu=1.66 cert_cpu=1.526 [87/506] 10:55:28
+orbit=3767 classes=3164 labelled=37968 failed=0 cuts={0: 911, 1: 1166, 2: 567, 3: 298, 4: 190, 5: 32} enum_cpu=8.798 cert_cpu=11.596 [88/506] 10:56:26
+orbit=3787 classes=2613 labelled=31356 failed=0 cuts={0: 1055, 1: 1474, 2: 84} enum_cpu=7.174 cert_cpu=8.767 [89/506] 10:56:45
+orbit=3791 classes=1465 labelled=17580 failed=0 cuts={0: 606, 1: 814, 2: 45} enum_cpu=3.932 cert_cpu=5.236 [90/506] 10:57:06
+orbit=3795 classes=1151 labelled=13812 failed=0 cuts={0: 898, 1: 153, 2: 50, 3: 44, 4: 6} enum_cpu=3.379 cert_cpu=2.911 [91/506] 10:57:17
+orbit=3783 classes=3848 labelled=46176 failed=0 cuts={0: 1664, 1: 1146, 2: 656, 3: 355, 4: 27} enum_cpu=10.67 cert_cpu=13.305 [92/506] 10:57:27
+orbit=3799 classes=1144 labelled=13728 failed=0 cuts={0: 718, 1: 195, 2: 161, 3: 70} enum_cpu=3.201 cert_cpu=2.958 [93/506] 10:57:39
+orbit=3803 classes=841 labelled=10092 failed=0 cuts={0: 309, 1: 282, 2: 184, 3: 66} enum_cpu=2.335 cert_cpu=2.405 [94/506] 10:57:40
+orbit=3755 classes=8103 labelled=97236 failed=0 cuts={0: 6177, 1: 1187, 2: 558, 3: 181} enum_cpu=22.639 cert_cpu=26.082 [95/506] 10:58:19
+orbit=3815 classes=2391 labelled=28692 failed=0 cuts={0: 1469, 1: 631, 2: 171, 3: 12, 4: 108} enum_cpu=6.703 cert_cpu=8.143 [96/506] 10:59:02
+orbit=3819 classes=1756 labelled=21072 failed=0 cuts={0: 1085, 1: 336, 2: 239, 3: 96} enum_cpu=4.734 cert_cpu=4.562 [97/506] 10:59:07
+orbit=3811 classes=5308 labelled=63696 failed=0 cuts={0: 4149, 1: 834, 2: 325} enum_cpu=14.578 cert_cpu=16.718 [98/506] 10:59:59
+orbit=3823 classes=2619 labelled=31428 failed=0 cuts={0: 1422, 1: 638, 2: 239, 3: 293, 4: 27} enum_cpu=7.097 cert_cpu=8.61 [99/506] 11:00:04
+orbit=3831 classes=1356 labelled=16272 failed=0 cuts={0: 864, 1: 268, 2: 150, 4: 37, 5: 37} enum_cpu=3.474 cert_cpu=3.414 [100/506] 11:00:27
+orbit=3807 classes=6987 labelled=83844 failed=0 cuts={0: 5088, 1: 1162, 2: 601, 3: 136} enum_cpu=19.405 cert_cpu=22.136 [101/506] 11:00:36
+orbit=3827 classes=4281 labelled=51372 failed=0 cuts={0: 1103, 1: 1124, 2: 822, 3: 684, 4: 249, 5: 241, 6: 58} enum_cpu=11.584 cert_cpu=12.384 [102/506] 11:00:41
+orbit=3839 classes=704 labelled=8448 failed=0 cuts={0: 283, 1: 207, 2: 24, 3: 176, 5: 14} enum_cpu=2.073 cert_cpu=2.122 [103/506] 11:00:45
+orbit=3843 classes=1028 labelled=12336 failed=0 cuts={0: 499, 1: 357, 2: 155, 4: 17} enum_cpu=2.718 cert_cpu=2.714 [104/506] 11:00:59
+orbit=3835 classes=2623 labelled=31476 failed=0 cuts={0: 2161, 1: 325, 2: 137} enum_cpu=6.963 cert_cpu=8.527 [105/506] 11:01:11
+orbit=3847 classes=4258 labelled=51096 failed=0 cuts={0: 3303, 1: 651, 2: 121, 3: 143, 4: 40} enum_cpu=10.587 cert_cpu=9.997 [106/506] 11:01:50
+orbit=3855 classes=3119 labelled=37428 failed=0 cuts={0: 634, 1: 934, 2: 755, 3: 368, 4: 248, 5: 98, 6: 63, 7: 19} enum_cpu=8.1 cert_cpu=8.711 [107/506] 11:02:00
+orbit=3851 classes=3428 labelled=41136 failed=0 cuts={0: 1786, 1: 1278, 2: 192, 3: 100, 4: 72} enum_cpu=8.84 cert_cpu=11.382 [108/506] 11:02:14
+orbit=3859 classes=2721 labelled=32652 failed=0 cuts={0: 1653, 1: 1068} enum_cpu=7.32 cert_cpu=8.816 [109/506] 11:02:16
+orbit=3867 classes=893 labelled=10716 failed=0 cuts={0: 285, 1: 608} enum_cpu=2.398 cert_cpu=2.396 [110/506] 11:02:23
+orbit=3863 classes=1974 labelled=23688 failed=0 cuts={0: 259, 1: 806, 2: 732, 3: 66, 4: 111} enum_cpu=5.159 cert_cpu=5.488 [111/506] 11:02:39
+orbit=3879 classes=656 labelled=7872 failed=0 cuts={0: 136, 1: 290, 2: 230} enum_cpu=1.731 cert_cpu=1.837 [112/506] 11:02:40
+orbit=3875 classes=1623 labelled=19476 failed=0 cuts={0: 210, 1: 645, 2: 497, 3: 271} enum_cpu=4.296 cert_cpu=4.583 [113/506] 11:03:00
+orbit=3883 classes=881 labelled=10572 failed=0 cuts={0: 162, 1: 404, 2: 104, 3: 121, 4: 90} enum_cpu=2.285 cert_cpu=2.538 [114/506] 11:03:00
+orbit=3871 classes=2577 labelled=30924 failed=0 cuts={0: 1352, 1: 1225} enum_cpu=6.641 cert_cpu=6.43 [115/506] 11:03:19
+orbit=3891 classes=1721 labelled=20652 failed=0 cuts={0: 1056, 1: 665} enum_cpu=4.62 cert_cpu=4.307 [116/506] 11:03:41
+orbit=3887 classes=4640 labelled=55680 failed=0 cuts={0: 1770, 1: 2870} enum_cpu=12.641 cert_cpu=15.478 [117/506] 11:04:54
+orbit=3895 classes=5470 labelled=65640 failed=0 cuts={0: 3655, 1: 1815} enum_cpu=14.707 cert_cpu=17.478 [118/506] 11:05:29
+orbit=3899 classes=4805 labelled=57660 failed=0 cuts={0: 1702, 1: 1792, 2: 674, 3: 354, 4: 283} enum_cpu=12.666 cert_cpu=16.811 [119/506] 11:05:35
+orbit=3903 classes=5921 labelled=71052 failed=0 cuts={0: 2396, 1: 2032, 2: 523, 3: 543, 4: 427} enum_cpu=15.585 cert_cpu=20.716 [120/506] 11:06:38
+orbit=3919 classes=1218 labelled=14616 failed=0 cuts={0: 342, 1: 579, 3: 297} enum_cpu=3.256 cert_cpu=3.36 [121/506] 11:07:08
+orbit=3907 classes=5521 labelled=66252 failed=0 cuts={0: 953, 1: 1928, 2: 1774, 3: 866} enum_cpu=14.871 cert_cpu=19.66 [122/506] 11:07:36
+orbit=3915 classes=4621 labelled=55452 failed=0 cuts={0: 636, 1: 2149, 2: 404, 3: 1006, 4: 426} enum_cpu=12.065 cert_cpu=16.708 [123/506] 11:07:36
+orbit=3911 classes=5555 labelled=66660 failed=0 cuts={0: 1945, 1: 2191, 2: 677, 3: 742} enum_cpu=14.64 cert_cpu=19.118 [124/506] 11:07:59
+orbit=3923 classes=1922 labelled=23064 failed=0 cuts={0: 869, 1: 756, 2: 291, 3: 6} enum_cpu=5.226 cert_cpu=6.608 [125/506] 11:08:04
+orbit=3939 classes=1846 labelled=22152 failed=0 cuts={0: 400, 1: 888, 2: 243, 3: 315} enum_cpu=4.809 cert_cpu=6.73 [126/506] 11:08:54
+orbit=3943 classes=2684 labelled=32208 failed=0 cuts={0: 1127, 1: 859, 2: 239, 3: 112, 4: 347} enum_cpu=7.002 cert_cpu=9.389 [127/506] 11:09:57
+orbit=3935 classes=4474 labelled=53688 failed=0 cuts={0: 1447, 1: 1484, 2: 774, 3: 288, 4: 481} enum_cpu=11.663 cert_cpu=15.579 [128/506] 11:10:04
+orbit=3931 classes=5115 labelled=61380 failed=0 cuts={0: 850, 1: 1885, 2: 1156, 3: 536, 4: 688} enum_cpu=13.34 cert_cpu=18.722 [129/506] 11:10:09
+orbit=3927 classes=6049 labelled=72588 failed=0 cuts={0: 725, 1: 1747, 2: 1782, 3: 396, 4: 1399} enum_cpu=15.733 cert_cpu=22.807 [130/506] 11:10:26
+orbit=3951 classes=1378 labelled=16536 failed=0 cuts={0: 445, 1: 595, 2: 338} enum_cpu=3.698 cert_cpu=3.776 [131/506] 11:10:33
+orbit=3963 classes=2950 labelled=35400 failed=0 cuts={0: 859, 1: 698, 2: 520, 3: 436, 4: 243, 5: 121, 6: 62, 7: 11} enum_cpu=7.486 cert_cpu=8.533 [132/506] 11:11:32
+orbit=3955 classes=4798 labelled=57576 failed=0 cuts={0: 721, 1: 2006, 2: 1356, 3: 715} enum_cpu=12.249 cert_cpu=17.548 [133/506] 11:12:14
+orbit=3959 classes=4449 labelled=53388 failed=0 cuts={0: 739, 1: 1846, 2: 1194, 3: 670} enum_cpu=11.379 cert_cpu=16.358 [134/506] 11:12:22
+orbit=3967 classes=3948 labelled=47376 failed=0 cuts={0: 1889, 1: 1883, 2: 118, 4: 58} enum_cpu=10.359 cert_cpu=13.453 [135/506] 11:12:26
+orbit=3979 classes=1670 labelled=20040 failed=0 cuts={0: 410, 1: 943, 2: 160, 3: 157} enum_cpu=4.626 cert_cpu=4.52 [136/506] 11:13:09
+orbit=3975 classes=2249 labelled=26988 failed=0 cuts={0: 844, 1: 886, 2: 286, 3: 233} enum_cpu=6.273 cert_cpu=6.073 [137/506] 11:13:15
+orbit=3987 classes=667 labelled=8004 failed=0 cuts={0: 161, 1: 228, 2: 215, 3: 37, 4: 26} enum_cpu=1.787 cert_cpu=2.007 [138/506] 11:13:28
+orbit=3983 classes=2710 labelled=32520 failed=0 cuts={0: 917, 1: 1218, 2: 575} enum_cpu=7.407 cert_cpu=7.07 [139/506] 11:13:31
+orbit=3971 classes=4763 labelled=57156 failed=0 cuts={0: 1492, 1: 1905, 2: 829, 4: 195, 5: 342} enum_cpu=12.499 cert_cpu=17.371 [140/506] 11:13:43
+orbit=3999 classes=554 labelled=6648 failed=0 cuts={0: 226, 1: 328} enum_cpu=1.521 cert_cpu=1.493 [141/506] 11:13:45
+orbit=4007 classes=768 labelled=9216 failed=0 cuts={0: 183, 1: 414, 2: 59, 3: 112} enum_cpu=2.093 cert_cpu=2.215 [142/506] 11:14:03
+orbit=3991 classes=2124 labelled=25488 failed=0 cuts={0: 284, 1: 660, 2: 605, 3: 188, 4: 387} enum_cpu=5.842 cert_cpu=6.196 [143/506] 11:14:08
+orbit=4003 classes=1109 labelled=13308 failed=0 cuts={0: 346, 1: 763} enum_cpu=2.99 cert_cpu=2.986 [144/506] 11:14:09
+orbit=3995 classes=2071 labelled=24852 failed=0 cuts={0: 311, 1: 585, 2: 377, 3: 546, 4: 252} enum_cpu=5.441 cert_cpu=6.179 [145/506] 11:14:19
+orbit=4019 classes=975 labelled=11700 failed=0 cuts={0: 508, 1: 467} enum_cpu=2.564 cert_cpu=2.53 [146/506] 11:14:28
+orbit=4031 classes=2412 labelled=28944 failed=0 cuts={0: 1159, 1: 959, 2: 181, 3: 62, 4: 51} enum_cpu=6.271 cert_cpu=6.203 [147/506] 11:15:21
+orbit=4035 classes=756 labelled=9072 failed=0 cuts={0: 465, 1: 231, 3: 60} enum_cpu=2.095 cert_cpu=1.972 [148/506] 11:15:38
+orbit=4015 classes=3998 labelled=47976 failed=0 cuts={0: 1653, 1: 1469, 2: 586, 3: 159, 4: 131} enum_cpu=10.175 cert_cpu=10.433 [149/506] 11:15:39
+orbit=4011 classes=4117 labelled=49404 failed=0 cuts={0: 1213, 1: 1511, 2: 873, 3: 520} enum_cpu=10.863 cert_cpu=14.506 [150/506] 11:15:42
+orbit=4027 classes=3392 labelled=40704 failed=0 cuts={0: 605, 1: 1328, 2: 1096, 3: 227, 4: 71, 5: 65} enum_cpu=8.741 cert_cpu=12.393 [151/506] 11:15:47
+orbit=4039 classes=2995 labelled=35940 failed=0 cuts={0: 1795, 1: 858, 2: 184, 3: 158} enum_cpu=8.047 cert_cpu=7.256 [152/506] 11:16:34
+orbit=4047 classes=3034 labelled=36408 failed=0 cuts={0: 1629, 1: 1336, 2: 69} enum_cpu=7.925 cert_cpu=9.853 [153/506] 11:16:50
+orbit=4051 classes=3134 labelled=37608 failed=0 cuts={0: 1440, 1: 1579, 2: 115} enum_cpu=8.15 cert_cpu=10.178 [154/506] 11:16:55
+orbit=4059 classes=1001 labelled=12012 failed=0 cuts={0: 369, 1: 280, 2: 234, 3: 70, 4: 48} enum_cpu=2.436 cert_cpu=2.724 [155/506] 11:17:03
+orbit=4063 classes=1423 labelled=17076 failed=0 cuts={0: 592, 1: 529, 2: 243, 3: 6, 4: 53} enum_cpu=3.66 cert_cpu=3.673 [156/506] 11:17:14
+orbit=4071 classes=517 labelled=6204 failed=0 cuts={0: 182, 1: 196, 2: 116, 3: 5, 4: 10, 5: 8} enum_cpu=1.345 cert_cpu=1.541 [157/506] 11:17:23
+orbit=4043 classes=5109 labelled=61308 failed=0 cuts={0: 2317, 1: 1688, 2: 555, 3: 549} enum_cpu=13.544 cert_cpu=17.296 [158/506] 11:17:28
+orbit=4079 classes=1508 labelled=18096 failed=0 cuts={0: 367, 1: 533, 2: 287, 3: 163, 4: 158} enum_cpu=3.721 cert_cpu=4.042 [159/506] 11:17:49
+orbit=4075 classes=2812 labelled=33744 failed=0 cuts={0: 1707, 1: 629, 2: 433, 3: 43} enum_cpu=7.048 cert_cpu=8.746 [160/506] 11:18:12
+orbit=4083 classes=2479 labelled=29748 failed=0 cuts={0: 549, 1: 1119, 2: 811} enum_cpu=6.325 cert_cpu=6.464 [161/506] 11:18:26
+orbit=4055 classes=6514 labelled=78168 failed=0 cuts={0: 2959, 1: 2973, 2: 582} enum_cpu=16.567 cert_cpu=20.834 [162/506] 11:18:27
+orbit=4067 classes=5210 labelled=62520 failed=0 cuts={0: 3702, 1: 983, 2: 331, 3: 194} enum_cpu=13.092 cert_cpu=15.974 [163/506] 11:18:30
+orbit=4091 classes=667 labelled=8004 failed=0 cuts={0: 276, 1: 262, 2: 66, 3: 12, 4: 51} enum_cpu=1.701 cert_cpu=1.846 [164/506] 11:18:38
+orbit=4099 classes=783 labelled=9396 failed=0 cuts={0: 292, 1: 434, 2: 57} enum_cpu=1.952 cert_cpu=2.085 [165/506] 11:18:42
+orbit=4107 classes=738 labelled=8856 failed=0 cuts={0: 285, 1: 327, 2: 126} enum_cpu=1.854 cert_cpu=2.0 [166/506] 11:18:56
+orbit=4103 classes=1221 labelled=14652 failed=0 cuts={0: 389, 1: 678, 2: 154} enum_cpu=3.174 cert_cpu=3.253 [167/506] 11:19:05
+orbit=4111 classes=811 labelled=9732 failed=0 cuts={0: 388, 1: 392, 2: 31} enum_cpu=2.317 cert_cpu=2.067 [168/506] 11:19:10
+orbit=4115 classes=516 labelled=6192 failed=0 cuts={0: 245, 1: 250, 2: 21} enum_cpu=1.519 cert_cpu=1.408 [169/506] 11:19:18
+orbit=4119 classes=395 labelled=4740 failed=0 cuts={0: 199, 1: 173, 3: 15, 4: 8} enum_cpu=1.063 cert_cpu=1.146 [170/506] 11:19:18
+orbit=4095 classes=3224 labelled=38688 failed=0 cuts={0: 658, 1: 1193, 2: 820, 3: 321, 4: 129, 5: 70, 6: 33} enum_cpu=7.823 cert_cpu=9.011 [171/506] 11:19:25
+orbit=4131 classes=525 labelled=6300 failed=0 cuts={0: 164, 1: 271, 3: 55, 4: 35} enum_cpu=1.471 cert_cpu=1.477 [172/506] 11:19:28
+orbit=4123 classes=1398 labelled=16776 failed=0 cuts={0: 664, 1: 691, 2: 43} enum_cpu=3.577 cert_cpu=3.469 [173/506] 11:19:44
+orbit=4087 classes=4714 labelled=56568 failed=0 cuts={0: 797, 1: 2081, 2: 1389, 3: 447} enum_cpu=11.99 cert_cpu=16.697 [174/506] 11:19:52
+orbit=4139 classes=1297 labelled=15564 failed=0 cuts={0: 445, 1: 397, 2: 117, 3: 220, 4: 118} enum_cpu=3.217 cert_cpu=3.619 [175/506] 11:19:54
+orbit=4135 classes=1571 labelled=18852 failed=0 cuts={0: 506, 1: 884, 2: 181} enum_cpu=4.04 cert_cpu=4.096 [176/506] 11:19:57
+orbit=4155 classes=1825 labelled=21900 failed=0 cuts={0: 700, 1: 1125} enum_cpu=4.66 cert_cpu=4.595 [177/506] 11:20:30
+orbit=4143 classes=2970 labelled=35640 failed=0 cuts={0: 1365, 1: 1540, 2: 65} enum_cpu=7.478 cert_cpu=7.314 [178/506] 11:20:42
+orbit=4163 classes=770 labelled=9240 failed=0 cuts={0: 353, 1: 417} enum_cpu=1.884 cert_cpu=1.938 [179/506] 11:20:51
+orbit=4151 classes=3067 labelled=36804 failed=0 cuts={0: 1106, 1: 1779, 2: 182} enum_cpu=7.546 cert_cpu=10.396 [180/506] 11:21:07
+orbit=4159 classes=2096 labelled=25152 failed=0 cuts={0: 1307, 1: 789} enum_cpu=5.725 cert_cpu=5.167 [181/506] 11:21:14
+orbit=4147 classes=3887 labelled=46644 failed=0 cuts={0: 1053, 1: 2087, 2: 232, 3: 312, 4: 203} enum_cpu=9.894 cert_cpu=13.59 [182/506] 11:21:25
+orbit=4167 classes=2229 labelled=26748 failed=0 cuts={0: 1155, 1: 1074} enum_cpu=5.938 cert_cpu=5.346 [183/506] 11:21:34
+orbit=4183 classes=787 labelled=9444 failed=0 cuts={0: 250, 1: 316, 2: 197, 3: 24} enum_cpu=1.937 cert_cpu=2.188 [184/506] 11:21:50
+orbit=4187 classes=1189 labelled=14268 failed=0 cuts={0: 536, 1: 389, 2: 225, 3: 39} enum_cpu=2.846 cert_cpu=3.212 [185/506] 11:22:08
+orbit=4191 classes=662 labelled=7944 failed=0 cuts={0: 276, 1: 214, 2: 154, 3: 18} enum_cpu=1.762 cert_cpu=1.794 [186/506] 11:22:24
+orbit=4171 classes=3621 labelled=43452 failed=0 cuts={0: 2195, 1: 1426} enum_cpu=9.101 cert_cpu=11.454 [187/506] 11:22:25
+orbit=4175 classes=3860 labelled=46320 failed=0 cuts={0: 1751, 1: 1607, 2: 502} enum_cpu=9.693 cert_cpu=12.727 [188/506] 11:22:46
+orbit=4195 classes=1412 labelled=16944 failed=0 cuts={0: 571, 1: 841} enum_cpu=3.768 cert_cpu=3.522 [189/506] 11:22:51
+orbit=4199 classes=1344 labelled=16128 failed=0 cuts={0: 608, 1: 736} enum_cpu=3.6 cert_cpu=3.342 [190/506] 11:22:52
+orbit=4179 classes=4051 labelled=48612 failed=0 cuts={0: 1360, 1: 1793, 2: 234, 3: 664} enum_cpu=10.102 cert_cpu=13.821 [191/506] 11:23:00
+orbit=4203 classes=867 labelled=10404 failed=0 cuts={0: 389, 1: 478} enum_cpu=2.356 cert_cpu=2.263 [192/506] 11:23:01
+orbit=4215 classes=1041 labelled=12492 failed=0 cuts={0: 397, 1: 422, 2: 222} enum_cpu=2.632 cert_cpu=2.738 [193/506] 11:23:20
+orbit=4223 classes=1275 labelled=15300 failed=0 cuts={0: 534, 1: 530, 2: 211} enum_cpu=3.29 cert_cpu=3.261 [194/506] 11:23:45
+orbit=4227 classes=426 labelled=5112 failed=0 cuts={0: 184, 1: 211, 2: 31} enum_cpu=1.139 cert_cpu=1.158 [195/506] 11:23:51
+orbit=4219 classes=3033 labelled=36396 failed=0 cuts={0: 804, 1: 1733, 2: 496} enum_cpu=7.751 cert_cpu=7.641 [196/506] 11:23:58
+orbit=4211 classes=3317 labelled=39804 failed=0 cuts={0: 648, 1: 1681, 2: 349, 3: 639} enum_cpu=8.543 cert_cpu=11.772 [197/506] 11:24:09
+orbit=4207 classes=4139 labelled=49668 failed=0 cuts={0: 1134, 1: 3005} enum_cpu=10.675 cert_cpu=10.283 [198/506] 11:24:12
+orbit=4231 classes=1349 labelled=16188 failed=0 cuts={0: 300, 1: 635, 2: 211, 3: 203} enum_cpu=3.557 cert_cpu=3.723 [199/506] 11:24:20
+orbit=4247 classes=941 labelled=11292 failed=0 cuts={0: 300, 1: 368, 2: 9, 3: 264} enum_cpu=2.478 cert_cpu=2.643 [200/506] 11:24:39
+orbit=4235 classes=2109 labelled=25308 failed=0 cuts={0: 569, 1: 965, 2: 302, 3: 273} enum_cpu=5.388 cert_cpu=5.81 [201/506] 11:24:42
+orbit=4243 classes=2799 labelled=33588 failed=0 cuts={0: 587, 1: 804, 2: 721, 3: 555, 4: 132} enum_cpu=7.117 cert_cpu=7.762 [202/506] 11:25:08
+orbit=4251 classes=1518 labelled=18216 failed=0 cuts={0: 559, 1: 620, 2: 1, 3: 338} enum_cpu=3.755 cert_cpu=5.075 [203/506] 11:25:12
+orbit=4239 classes=2998 labelled=35976 failed=0 cuts={0: 953, 1: 969, 2: 518, 3: 303, 4: 255} enum_cpu=7.746 cert_cpu=10.44 [204/506] 11:25:19
+orbit=4259 classes=961 labelled=11532 failed=0 cuts={0: 296, 1: 334, 2: 24, 3: 307} enum_cpu=2.395 cert_cpu=2.679 [205/506] 11:25:28
+orbit=4263 classes=903 labelled=10836 failed=0 cuts={0: 449, 1: 292, 2: 50, 3: 112} enum_cpu=2.21 cert_cpu=2.4 [206/506] 11:25:30
+orbit=4255 classes=3093 labelled=37116 failed=0 cuts={0: 709, 1: 1485, 2: 167, 3: 732} enum_cpu=7.436 cert_cpu=8.193 [207/506] 11:25:38
+orbit=4267 classes=2184 labelled=26208 failed=0 cuts={0: 824, 1: 634, 2: 311, 3: 170, 4: 148, 5: 97} enum_cpu=5.367 cert_cpu=7.729 [208/506] 11:26:10
+orbit=4283 classes=2446 labelled=29352 failed=0 cuts={0: 592, 1: 961, 2: 632, 3: 261} enum_cpu=5.487 cert_cpu=6.578 [209/506] 11:26:19
+orbit=4287 classes=612 labelled=7344 failed=0 cuts={0: 411, 1: 180, 2: 21} enum_cpu=1.719 cert_cpu=1.557 [210/506] 11:26:23
+orbit=4275 classes=3997 labelled=47964 failed=0 cuts={0: 492, 1: 1113, 2: 816, 3: 989, 4: 587} enum_cpu=9.273 cert_cpu=11.459 [211/506] 11:26:43
+orbit=4279 classes=3642 labelled=43704 failed=0 cuts={0: 728, 1: 1410, 2: 660, 3: 844} enum_cpu=8.731 cert_cpu=12.705 [212/506] 11:26:56
+orbit=4291 classes=5622 labelled=67464 failed=0 cuts={0: 3638, 1: 1396, 2: 588} enum_cpu=13.561 cert_cpu=17.561 [213/506] 11:28:22
+orbit=4295 classes=5916 labelled=70992 failed=0 cuts={0: 3977, 1: 1409, 2: 530} enum_cpu=13.893 cert_cpu=18.205 [214/506] 11:28:29
+orbit=4307 classes=1032 labelled=12384 failed=0 cuts={0: 473, 1: 445, 2: 114} enum_cpu=2.696 cert_cpu=2.615 [215/506] 11:28:42
+orbit=4303 classes=5165 labelled=61980 failed=0 cuts={0: 1779, 1: 2108, 2: 889, 3: 294, 4: 78, 5: 17} enum_cpu=12.474 cert_cpu=16.988 [216/506] 11:28:51
+orbit=4315 classes=780 labelled=9360 failed=0 cuts={0: 359, 1: 333, 2: 76, 3: 12} enum_cpu=1.958 cert_cpu=2.051 [217/506] 11:28:58
+orbit=4311 classes=1451 labelled=17412 failed=0 cuts={0: 583, 1: 735, 2: 133} enum_cpu=3.751 cert_cpu=3.593 [218/506] 11:28:58
+orbit=4323 classes=319 labelled=3828 failed=0 cuts={0: 119, 1: 123, 2: 62, 3: 6, 4: 9} enum_cpu=0.842 cert_cpu=0.966 [219/506] 11:29:04
+orbit=4331 classes=902 labelled=10824 failed=0 cuts={0: 522, 1: 324, 2: 14, 3: 42} enum_cpu=2.15 cert_cpu=2.258 [220/506] 11:29:18
+orbit=4327 classes=1597 labelled=19164 failed=0 cuts={0: 203, 1: 585, 2: 171, 3: 350, 4: 219, 5: 51, 6: 17, 7: 1} enum_cpu=3.989 cert_cpu=4.689 [221/506] 11:29:33
+orbit=4335 classes=2127 labelled=25524 failed=0 cuts={0: 556, 1: 909, 2: 662} enum_cpu=5.38 cert_cpu=5.517 [222/506] 11:30:02
+orbit=4339 classes=3796 labelled=45552 failed=0 cuts={0: 2929, 1: 867} enum_cpu=8.974 cert_cpu=11.487 [223/506] 11:30:53
+orbit=4299 classes=12024 labelled=144288 failed=0 cuts={0: 5522, 1: 5233, 2: 1269} enum_cpu=28.998 cert_cpu=38.24 [224/506] 11:31:08
+orbit=4343 classes=3817 labelled=45804 failed=0 cuts={0: 1783, 1: 1272, 2: 226, 3: 536} enum_cpu=9.176 cert_cpu=12.468 [225/506] 11:31:30
+orbit=4319 classes=7818 labelled=93816 failed=0 cuts={0: 2998, 1: 3288, 2: 753, 3: 445, 4: 334} enum_cpu=19.017 cert_cpu=25.471 [226/506] 11:31:45
+orbit=4347 classes=4732 labelled=56784 failed=0 cuts={0: 2736, 1: 1318, 2: 271, 3: 407} enum_cpu=11.482 cert_cpu=15.107 [227/506] 11:32:37
+orbit=4355 classes=7730 labelled=92760 failed=0 cuts={0: 3558, 1: 3135, 2: 1037} enum_cpu=18.119 cert_cpu=24.353 [228/506] 11:34:12
+orbit=4367 classes=3151 labelled=37812 failed=0 cuts={0: 1245, 1: 1443, 2: 46, 3: 417} enum_cpu=7.735 cert_cpu=7.642 [229/506] 11:34:56
+orbit=4363 classes=7750 labelled=93000 failed=0 cuts={0: 2590, 1: 3233, 2: 565, 3: 957, 4: 82, 6: 245, 7: 78} enum_cpu=18.231 cert_cpu=25.898 [230/506] 11:35:10
+orbit=4375 classes=373 labelled=4476 failed=0 cuts={0: 310, 1: 51, 3: 9, 5: 3} enum_cpu=0.954 cert_cpu=0.991 [231/506] 11:35:16
+orbit=4351 classes=12566 labelled=150792 failed=0 cuts={0: 5233, 1: 4626, 2: 875, 3: 1203, 4: 153, 6: 452, 7: 24} enum_cpu=29.521 cert_cpu=41.108 [232/506] 11:35:21
+orbit=4379 classes=1803 labelled=21636 failed=0 cuts={0: 1077, 1: 558, 2: 30, 3: 138} enum_cpu=4.278 cert_cpu=4.362 [233/506] 11:35:43
+rc=124 Wed Dec 16 11:35:51 UTC 2026
+## pass6 start Wed Dec 16 11:36:18 UTC 2026
+H5:m9#1 orbits=5520 sample seed=None count=1304 todo=273 bound=2 workers=4
+## pass6 restart Wed Dec 16 11:36:34 UTC 2026 (first start at 11:36:18 died with its parent shell)
+H5:m9#1 orbits=5520 sample seed=None count=1304 todo=273 bound=2 workers=4
+orbit=4387 classes=1529 labelled=18348 failed=0 cuts={0: 1003, 1: 362, 2: 76, 3: 88} enum_cpu=3.681 cert_cpu=4.772 [1/273] 11:37:05
+orbit=4383 classes=3477 labelled=41724 failed=0 cuts={0: 2225, 1: 939, 2: 196, 3: 66, 4: 15, 5: 36} enum_cpu=8.401 cert_cpu=10.898 [2/273] 11:37:55
+orbit=4391 classes=2600 labelled=31200 failed=0 cuts={0: 1025, 1: 615, 2: 370, 3: 387, 4: 203} enum_cpu=6.105 cert_cpu=8.891 [3/273] 11:38:05
+orbit=4395 classes=2436 labelled=29232 failed=0 cuts={0: 942, 1: 813, 2: 681} enum_cpu=5.93 cert_cpu=6.149 [4/273] 11:38:41
+orbit=4371 classes=5965 labelled=71580 failed=0 cuts={0: 1859, 1: 2761, 2: 984, 3: 361} enum_cpu=14.068 cert_cpu=19.575 [5/273] 11:38:46
+orbit=4407 classes=1744 labelled=20928 failed=0 cuts={0: 1302, 1: 388, 2: 54} enum_cpu=4.036 cert_cpu=4.085 [6/273] 11:39:18
+orbit=4399 classes=4216 labelled=50592 failed=0 cuts={0: 1283, 1: 1816, 2: 291, 3: 670, 4: 114, 5: 42} enum_cpu=10.403 cert_cpu=14.0 [7/273] 11:39:34
+orbit=4411 classes=1558 labelled=18696 failed=0 cuts={0: 645, 1: 733, 2: 130, 3: 50} enum_cpu=3.617 cert_cpu=3.91 [8/273] 11:39:47
+orbit=4415 classes=2258 labelled=27096 failed=0 cuts={0: 1041, 1: 1024, 2: 173, 3: 20} enum_cpu=5.359 cert_cpu=7.19 [9/273] 11:40:18
+orbit=4423 classes=1976 labelled=23712 failed=0 cuts={0: 912, 1: 778, 2: 254, 3: 32} enum_cpu=4.96 cert_cpu=4.987 [10/273] 11:40:51
+orbit=4403 classes=7150 labelled=85800 failed=0 cuts={0: 2374, 1: 2440, 2: 951, 3: 309, 4: 939, 5: 137} enum_cpu=16.803 cert_cpu=24.885 [11/273] 11:41:17
+orbit=4359 classes=14401 labelled=172812 failed=0 cuts={0: 7036, 1: 5724, 2: 1641} enum_cpu=34.398 cert_cpu=46.383 [12/273] 11:41:39
+orbit=4431 classes=1409 labelled=16908 failed=0 cuts={0: 638, 1: 512, 2: 200, 3: 34, 4: 25} enum_cpu=3.563 cert_cpu=3.556 [13/273] 11:41:46
+orbit=4439 classes=692 labelled=8304 failed=0 cuts={0: 190, 1: 297, 2: 125, 3: 26, 4: 18, 5: 36} enum_cpu=1.594 cert_cpu=1.93 [14/273] 11:41:54
+orbit=4443 classes=585 labelled=7020 failed=0 cuts={0: 266, 1: 234, 2: 85} enum_cpu=1.402 cert_cpu=1.615 [15/273] 11:42:04
+orbit=4447 classes=924 labelled=11088 failed=0 cuts={0: 183, 1: 386, 2: 238, 3: 60, 4: 57} enum_cpu=2.277 cert_cpu=2.586 [16/273] 11:42:22
+orbit=4435 classes=6415 labelled=76980 failed=0 cuts={0: 3326, 1: 1846, 2: 868, 3: 263, 4: 112} enum_cpu=15.462 cert_cpu=15.833 [17/273] 11:43:35
+orbit=4451 classes=4403 labelled=52836 failed=0 cuts={0: 977, 1: 1757, 2: 1032, 3: 131, 4: 506} enum_cpu=10.964 cert_cpu=11.696 [18/273] 11:43:43
+orbit=4455 classes=2577 labelled=30924 failed=0 cuts={0: 537, 1: 1051, 2: 617, 3: 322, 4: 50} enum_cpu=6.445 cert_cpu=6.98 [19/273] 11:44:27
+orbit=4419 classes=12801 labelled=153612 failed=0 cuts={0: 5966, 1: 4800, 2: 638, 3: 967, 4: 114, 6: 186, 7: 130} enum_cpu=32.196 cert_cpu=42.415 [20/273] 11:44:28
+orbit=4427 classes=13546 labelled=162552 failed=0 cuts={0: 6210, 1: 5225, 2: 1135, 3: 555, 4: 421} enum_cpu=33.678 cert_cpu=44.246 [21/273] 11:45:41
+orbit=4467 classes=4479 labelled=53748 failed=0 cuts={0: 2114, 1: 1521, 2: 844} enum_cpu=10.804 cert_cpu=10.955 [22/273] 11:45:42
+orbit=4475 classes=816 labelled=9792 failed=0 cuts={0: 126, 1: 407, 2: 174, 3: 109} enum_cpu=2.1 cert_cpu=2.295 [23/273] 11:45:59
+orbit=4463 classes=6469 labelled=77628 failed=0 cuts={0: 2346, 1: 2282, 2: 1285, 3: 382, 4: 104, 5: 70} enum_cpu=15.283 cert_cpu=16.248 [24/273] 11:46:09
+orbit=4483 classes=501 labelled=6012 failed=0 cuts={0: 131, 1: 340, 2: 15, 3: 15} enum_cpu=1.44 cert_cpu=1.428 [25/273] 11:46:12
+orbit=4479 classes=2151 labelled=25812 failed=0 cuts={0: 191, 1: 636, 2: 965, 3: 123, 4: 236} enum_cpu=5.523 cert_cpu=6.209 [26/273] 11:46:27
+orbit=4487 classes=1924 labelled=23088 failed=0 cuts={0: 331, 1: 843, 2: 750} enum_cpu=4.917 cert_cpu=5.183 [27/273] 11:46:41
+orbit=4459 classes=9115 labelled=109380 failed=0 cuts={0: 2650, 1: 3662, 2: 2034, 3: 517, 4: 252} enum_cpu=22.442 cert_cpu=31.116 [28/273] 11:46:53
+orbit=4499 classes=896 labelled=10752 failed=0 cuts={0: 200, 1: 432, 2: 216, 3: 48} enum_cpu=2.081 cert_cpu=2.513 [29/273] 11:46:57
+orbit=4503 classes=1268 labelled=15216 failed=0 cuts={0: 580, 1: 466, 2: 138, 3: 68, 5: 16} enum_cpu=3.04 cert_cpu=3.288 [30/273] 11:47:15
+orbit=4507 classes=1763 labelled=21156 failed=0 cuts={0: 249, 1: 605, 2: 463, 3: 279, 5: 167} enum_cpu=4.351 cert_cpu=5.079 [31/273] 11:47:28
+orbit=4511 classes=958 labelled=11496 failed=0 cuts={0: 327, 1: 532, 2: 99} enum_cpu=2.399 cert_cpu=2.534 [32/273] 11:47:32
+orbit=4495 classes=4476 labelled=53712 failed=0 cuts={0: 1405, 1: 1462, 2: 870, 3: 674, 4: 65} enum_cpu=10.583 cert_cpu=11.855 [33/273] 11:47:40
+orbit=4515 classes=1168 labelled=14016 failed=0 cuts={0: 267, 1: 581, 2: 320} enum_cpu=2.993 cert_cpu=3.017 [34/273] 11:47:45
+orbit=4491 classes=7943 labelled=95316 failed=0 cuts={0: 2078, 1: 3059, 2: 1934, 3: 872} enum_cpu=19.529 cert_cpu=20.663 [35/273] 11:48:19
+orbit=4519 classes=2810 labelled=33720 failed=0 cuts={0: 494, 1: 1190, 2: 1078, 3: 48} enum_cpu=7.01 cert_cpu=7.434 [36/273] 11:48:20
+orbit=4523 classes=3479 labelled=41748 failed=0 cuts={0: 2259, 1: 1220} enum_cpu=8.637 cert_cpu=7.866 [37/273] 11:48:30
+orbit=4527 classes=3489 labelled=41868 failed=0 cuts={0: 520, 1: 1473, 2: 1496} enum_cpu=8.56 cert_cpu=8.839 [38/273] 11:48:35
+orbit=4531 classes=1408 labelled=16896 failed=0 cuts={0: 612, 1: 796} enum_cpu=3.544 cert_cpu=3.558 [39/273] 11:48:43
+orbit=4539 classes=962 labelled=11544 failed=0 cuts={0: 104, 1: 396, 2: 77, 3: 186, 4: 143, 5: 56} enum_cpu=2.269 cert_cpu=2.81 [40/273] 11:48:46
+orbit=4535 classes=1650 labelled=19800 failed=0 cuts={0: 482, 1: 701, 2: 292, 3: 175} enum_cpu=4.125 cert_cpu=4.381 [41/273] 11:48:46
+orbit=4543 classes=1149 labelled=13788 failed=0 cuts={0: 327, 1: 556, 3: 266} enum_cpu=2.954 cert_cpu=3.134 [42/273] 11:48:54
+orbit=4547 classes=1810 labelled=21720 failed=0 cuts={0: 416, 1: 603, 2: 271, 3: 520} enum_cpu=4.419 cert_cpu=4.728 [43/273] 11:49:03
+orbit=4559 classes=3731 labelled=44772 failed=0 cuts={0: 1336, 1: 2395} enum_cpu=8.856 cert_cpu=9.068 [44/273] 11:49:51
+orbit=4551 classes=5137 labelled=61644 failed=0 cuts={0: 2864, 1: 2273} enum_cpu=12.279 cert_cpu=12.259 [45/273] 11:50:05
+orbit=4567 classes=4836 labelled=58032 failed=0 cuts={0: 2177, 1: 1510, 2: 221, 3: 928} enum_cpu=12.287 cert_cpu=12.063 [46/273] 11:51:18
+orbit=4555 classes=7479 labelled=89748 failed=0 cuts={0: 1134, 1: 3088, 2: 1666, 3: 905, 4: 686} enum_cpu=17.938 cert_cpu=26.699 [47/273] 11:51:19
+orbit=4579 classes=1028 labelled=12336 failed=0 cuts={0: 498, 1: 434, 3: 96} enum_cpu=2.531 cert_cpu=2.647 [48/273] 11:51:38
+orbit=4563 classes=8976 labelled=107712 failed=0 cuts={0: 1040, 1: 3361, 2: 518, 3: 2043, 4: 1335, 5: 679} enum_cpu=21.88 cert_cpu=26.102 [49/273] 11:51:43
+orbit=4583 classes=2673 labelled=32076 failed=0 cuts={0: 621, 1: 963, 2: 150, 3: 939} enum_cpu=6.455 cert_cpu=7.217 [50/273] 11:52:26
+orbit=4575 classes=4438 labelled=53256 failed=0 cuts={0: 1095, 1: 1639, 2: 1145, 3: 295, 4: 229, 5: 35} enum_cpu=10.498 cert_cpu=11.52 [51/273] 11:52:28
+orbit=4587 classes=4277 labelled=51324 failed=0 cuts={0: 1554, 1: 1726, 2: 673, 3: 324} enum_cpu=10.703 cert_cpu=10.506 [52/273] 11:52:47
+orbit=4599 classes=2497 labelled=29964 failed=0 cuts={0: 403, 1: 1055, 2: 1039} enum_cpu=6.155 cert_cpu=6.497 [53/273] 11:53:29
+orbit=4571 classes=9387 labelled=112644 failed=0 cuts={0: 1800, 1: 3138, 2: 2455, 3: 1117, 4: 613, 5: 264} enum_cpu=23.49 cert_cpu=33.275 [54/273] 11:53:40
+orbit=4595 classes=10370 labelled=124440 failed=0 cuts={0: 4483, 1: 3442, 2: 1265, 3: 1097, 4: 83} enum_cpu=25.006 cert_cpu=25.832 [55/273] 11:55:25
+orbit=4591 classes=10825 labelled=129900 failed=0 cuts={0: 2049, 1: 4835, 2: 2342, 3: 1272, 5: 327} enum_cpu=26.036 cert_cpu=37.548 [56/273] 11:56:22
+orbit=4607 classes=10438 labelled=125256 failed=0 cuts={0: 1321, 1: 4053, 2: 1550, 3: 2060, 4: 753, 5: 626, 6: 44, 7: 31} enum_cpu=25.733 cert_cpu=37.616 [57/273] 11:57:26
+orbit=4603 classes=12720 labelled=152640 failed=0 cuts={0: 5674, 1: 5027, 2: 2019} enum_cpu=31.371 cert_cpu=41.506 [58/273] 11:57:52
+orbit=4611 classes=10654 labelled=127848 failed=0 cuts={0: 1229, 1: 3172, 2: 3304, 3: 1595, 4: 804, 5: 385, 6: 165} enum_cpu=25.836 cert_cpu=30.168 [59/273] 11:58:10
+orbit=4623 classes=2039 labelled=24468 failed=0 cuts={0: 178, 1: 643, 2: 786, 3: 181, 4: 190, 5: 61} enum_cpu=5.012 cert_cpu=5.892 [60/273] 11:58:23
+orbit=4615 classes=8719 labelled=104628 failed=0 cuts={0: 1762, 1: 3811, 2: 157, 3: 2474, 5: 515} enum_cpu=20.439 cert_cpu=24.071 [61/273] 11:58:32
+orbit=4627 classes=2241 labelled=26892 failed=0 cuts={0: 641, 1: 959, 2: 155, 3: 346, 4: 78, 5: 62} enum_cpu=5.186 cert_cpu=6.042 [62/273] 11:58:40
+orbit=4635 classes=836 labelled=10032 failed=0 cuts={0: 113, 1: 323, 2: 190, 3: 102, 4: 54, 5: 54} enum_cpu=2.065 cert_cpu=2.565 [63/273] 11:58:45
+orbit=4643 classes=1498 labelled=17976 failed=0 cuts={0: 133, 1: 466, 2: 445, 3: 126, 4: 328} enum_cpu=3.494 cert_cpu=4.284 [64/273] 11:58:59
+orbit=4647 classes=4201 labelled=50412 failed=0 cuts={0: 484, 1: 1850, 2: 1764, 3: 103} enum_cpu=9.741 cert_cpu=10.62 [65/273] 11:59:39
+orbit=4639 classes=6212 labelled=74544 failed=0 cuts={0: 1546, 1: 2791, 2: 486, 3: 1316, 4: 60, 5: 13} enum_cpu=14.243 cert_cpu=15.46 [66/273] 11:59:42
+orbit=4655 classes=1675 labelled=20100 failed=0 cuts={0: 246, 1: 639, 2: 362, 3: 145, 4: 63, 5: 190, 6: 30} enum_cpu=4.063 cert_cpu=4.925 [67/273] 12:00:17
+orbit=4619 classes=12197 labelled=146364 failed=0 cuts={0: 4060, 1: 4240, 2: 1603, 3: 1358, 4: 936} enum_cpu=30.194 cert_cpu=41.511 [68/273] 12:01:27
+orbit=4659 classes=4926 labelled=59112 failed=0 cuts={0: 608, 1: 1755, 2: 1058, 3: 468, 4: 524, 5: 361, 6: 106, 7: 46} enum_cpu=12.092 cert_cpu=14.068 [69/273] 12:02:02
+orbit=4667 classes=326 labelled=3912 failed=0 cuts={0: 96, 1: 214, 2: 3, 3: 11, 5: 2} enum_cpu=0.853 cert_cpu=0.981 [70/273] 12:02:10
+orbit=4631 classes=12563 labelled=150756 failed=0 cuts={0: 3287, 1: 5585, 2: 2238, 3: 1157, 5: 296} enum_cpu=29.204 cert_cpu=42.592 [71/273] 12:02:22
+orbit=4651 classes=7534 labelled=90408 failed=0 cuts={0: 1062, 1: 2922, 2: 2554, 3: 995, 4: 1} enum_cpu=18.057 cert_cpu=26.288 [72/273] 12:02:27
+orbit=4675 classes=3814 labelled=45768 failed=0 cuts={0: 1095, 1: 1918, 2: 201, 3: 333, 4: 245, 5: 22} enum_cpu=9.144 cert_cpu=9.97 [73/273] 12:03:27
+orbit=4663 classes=5849 labelled=70188 failed=0 cuts={0: 1237, 1: 2045, 2: 946, 3: 745, 4: 467, 5: 275, 6: 134} enum_cpu=14.242 cert_cpu=16.311 [74/273] 12:03:30
+orbit=4679 classes=3951 labelled=47412 failed=0 cuts={0: 1570, 1: 1440, 2: 388, 3: 434, 4: 73, 5: 46} enum_cpu=9.555 cert_cpu=9.986 [75/273] 12:03:31
+orbit=4683 classes=3621 labelled=43452 failed=0 cuts={0: 1105, 1: 1834, 2: 442, 3: 240} enum_cpu=8.67 cert_cpu=9.288 [76/273] 12:03:33
+orbit=4699 classes=425 labelled=5100 failed=0 cuts={0: 95, 1: 202, 2: 92, 3: 18, 4: 18} enum_cpu=1.042 cert_cpu=1.283 [77/273] 12:03:43
+orbit=4687 classes=1770 labelled=21240 failed=0 cuts={0: 580, 1: 532, 2: 131, 3: 417, 4: 72, 5: 38} enum_cpu=4.233 cert_cpu=4.758 [78/273] 12:03:58
+orbit=4691 classes=1263 labelled=15156 failed=0 cuts={0: 420, 1: 480, 2: 148, 3: 95, 4: 46, 5: 64, 6: 10} enum_cpu=3.055 cert_cpu=3.478 [79/273] 12:03:58
+orbit=4695 classes=1439 labelled=17268 failed=0 cuts={0: 687, 1: 613, 2: 6, 3: 104, 5: 29} enum_cpu=3.49 cert_cpu=3.721 [80/273] 12:04:01
+orbit=4711 classes=1280 labelled=15360 failed=0 cuts={0: 474, 1: 337, 2: 190, 3: 180, 4: 79, 5: 20} enum_cpu=3.008 cert_cpu=3.559 [81/273] 12:04:26
+orbit=4719 classes=741 labelled=8892 failed=0 cuts={0: 186, 1: 512, 3: 43} enum_cpu=1.817 cert_cpu=2.002 [82/273] 12:04:41
+orbit=4703 classes=3705 labelled=44460 failed=0 cuts={0: 1460, 1: 1608, 2: 214, 3: 423} enum_cpu=9.0 cert_cpu=9.171 [83/273] 12:04:45
+orbit=4707 classes=3747 labelled=44964 failed=0 cuts={0: 814, 1: 1552, 2: 532, 3: 501, 4: 297, 5: 51} enum_cpu=8.868 cert_cpu=10.197 [84/273] 12:05:12
+orbit=4715 classes=3470 labelled=41640 failed=0 cuts={0: 612, 1: 1136, 2: 939, 3: 395, 4: 132, 5: 160, 6: 55, 7: 24, 8: 17} enum_cpu=8.378 cert_cpu=9.78 [85/273] 12:05:15
+orbit=4723 classes=3418 labelled=41016 failed=0 cuts={0: 769, 1: 1606, 2: 211, 3: 224, 4: 143, 5: 465} enum_cpu=8.586 cert_cpu=9.436 [86/273] 12:05:53
+orbit=4727 classes=5171 labelled=62052 failed=0 cuts={0: 1209, 1: 1860, 2: 549, 3: 1553} enum_cpu=12.465 cert_cpu=14.136 [87/273] 12:06:32
+orbit=4731 classes=5702 labelled=68424 failed=0 cuts={0: 1620, 1: 2000, 2: 1069, 3: 442, 4: 224, 5: 182, 6: 79, 8: 86} enum_cpu=13.742 cert_cpu=15.42 [88/273] 12:07:02
+orbit=4735 classes=6440 labelled=77280 failed=0 cuts={0: 834, 1: 1901, 2: 2094, 3: 706, 4: 671, 5: 234} enum_cpu=15.293 cert_cpu=17.861 [89/273] 12:07:14
+orbit=4739 classes=4801 labelled=57612 failed=0 cuts={0: 607, 1: 1407, 2: 1383, 3: 828, 5: 576} enum_cpu=11.723 cert_cpu=13.557 [90/273] 12:07:22
+orbit=4747 classes=1382 labelled=16584 failed=0 cuts={0: 579, 1: 803} enum_cpu=3.446 cert_cpu=3.425 [91/273] 12:07:27
+orbit=4751 classes=1700 labelled=20400 failed=0 cuts={0: 745, 1: 955} enum_cpu=4.178 cert_cpu=4.178 [92/273] 12:07:53
+orbit=4759 classes=1106 labelled=13272 failed=0 cuts={0: 261, 1: 714, 2: 122, 3: 9} enum_cpu=2.702 cert_cpu=2.953 [93/273] 12:07:54
+orbit=4755 classes=1520 labelled=18240 failed=0 cuts={0: 348, 1: 864, 2: 219, 3: 89} enum_cpu=3.781 cert_cpu=3.988 [94/273] 12:07:57
+orbit=4743 classes=4481 labelled=53772 failed=0 cuts={0: 960, 1: 2128, 2: 720, 3: 505, 4: 81, 5: 87} enum_cpu=11.466 cert_cpu=11.957 [95/273] 12:08:06
+orbit=4763 classes=1311 labelled=15732 failed=0 cuts={0: 162, 1: 519, 2: 310, 3: 320} enum_cpu=3.309 cert_cpu=3.635 [96/273] 12:08:19
+orbit=4771 classes=2592 labelled=31104 failed=0 cuts={0: 633, 1: 1387, 2: 572} enum_cpu=6.382 cert_cpu=6.769 [97/273] 12:08:51
+orbit=4783 classes=2242 labelled=26904 failed=0 cuts={0: 867, 1: 1032, 2: 94, 3: 146, 4: 95, 5: 8} enum_cpu=5.615 cert_cpu=5.835 [98/273] 12:09:04
+orbit=4787 classes=919 labelled=11028 failed=0 cuts={0: 163, 1: 452, 2: 107, 3: 141, 5: 56} enum_cpu=2.513 cert_cpu=2.682 [99/273] 12:09:11
+orbit=4791 classes=2069 labelled=24828 failed=0 cuts={0: 451, 1: 602, 2: 472, 3: 491, 4: 53} enum_cpu=5.347 cert_cpu=5.592 [100/273] 12:09:38
+orbit=4775 classes=5804 labelled=69648 failed=0 cuts={0: 1370, 1: 3370, 2: 1064} enum_cpu=13.726 cert_cpu=14.631 [101/273] 12:09:42
+orbit=4767 classes=6357 labelled=76284 failed=0 cuts={0: 819, 1: 2764, 2: 2328, 3: 446} enum_cpu=15.699 cert_cpu=17.115 [102/273] 12:10:04
+orbit=4807 classes=3233 labelled=38796 failed=0 cuts={0: 797, 1: 1280, 2: 45, 3: 1111} enum_cpu=7.439 cert_cpu=8.881 [103/273] 12:10:34
+orbit=4799 classes=6398 labelled=76776 failed=0 cuts={0: 1166, 1: 2732, 2: 604, 3: 1737, 4: 159} enum_cpu=14.981 cert_cpu=17.354 [104/273] 12:10:56
+orbit=4811 classes=8974 labelled=107688 failed=0 cuts={0: 1133, 1: 2342, 2: 1997, 3: 1913, 4: 807, 5: 782} enum_cpu=21.503 cert_cpu=25.588 [105/273] 12:12:32
+orbit=4803 classes=9534 labelled=114408 failed=0 cuts={0: 775, 1: 2690, 2: 3345, 3: 1443, 4: 893, 5: 388} enum_cpu=23.048 cert_cpu=35.154 [106/273] 12:12:54
+orbit=4827 classes=3042 labelled=36504 failed=0 cuts={0: 462, 1: 943, 2: 774, 3: 411, 4: 294, 5: 136, 6: 22} enum_cpu=7.462 cert_cpu=8.538 [107/273] 12:13:38
+orbit=4815 classes=10078 labelled=120936 failed=0 cuts={0: 700, 1: 2334, 2: 4403, 3: 2122, 4: 354, 5: 165} enum_cpu=23.943 cert_cpu=36.945 [108/273] 12:13:49
+orbit=4819 classes=10593 labelled=127116 failed=0 cuts={0: 1824, 1: 3594, 2: 1717, 3: 1499, 4: 653, 5: 865, 6: 220, 7: 221} enum_cpu=25.485 cert_cpu=38.736 [109/273] 12:14:16
+orbit=4839 classes=430 labelled=5160 failed=0 cuts={0: 115, 1: 141, 2: 11, 3: 163} enum_cpu=1.102 cert_cpu=1.317 [110/273] 12:14:24
+orbit=4823 classes=6911 labelled=82932 failed=0 cuts={0: 531, 1: 1915, 2: 2180, 3: 1912, 4: 155, 5: 218} enum_cpu=17.178 cert_cpu=19.517 [111/273] 12:14:25
+orbit=4847 classes=4131 labelled=49572 failed=0 cuts={0: 599, 1: 1482, 2: 1114, 3: 936} enum_cpu=9.696 cert_cpu=11.085 [112/273] 12:15:24
+orbit=4835 classes=5727 labelled=68724 failed=0 cuts={0: 361, 1: 1399, 2: 1227, 3: 791, 4: 1154, 5: 651, 6: 144} enum_cpu=13.981 cert_cpu=17.366 [113/273] 12:15:29
+orbit=4851 classes=719 labelled=8628 failed=0 cuts={0: 153, 1: 242, 2: 162, 3: 162} enum_cpu=1.846 cert_cpu=2.102 [114/273] 12:15:37
+orbit=4855 classes=1560 labelled=18720 failed=0 cuts={0: 608, 1: 620, 2: 172, 3: 59, 4: 59, 5: 32, 6: 10} enum_cpu=3.902 cert_cpu=4.002 [115/273] 12:15:52
+orbit=4843 classes=7363 labelled=88356 failed=0 cuts={0: 1240, 1: 2261, 2: 1647, 3: 2215} enum_cpu=17.909 cert_cpu=19.657 [116/273] 12:16:08
+orbit=4863 classes=1579 labelled=18948 failed=0 cuts={0: 226, 1: 436, 2: 322, 3: 229, 4: 147, 5: 202, 6: 17} enum_cpu=3.743 cert_cpu=4.625 [117/273] 12:16:18
+orbit=4859 classes=3981 labelled=47772 failed=0 cuts={0: 1072, 1: 1236, 2: 983, 3: 321, 4: 336, 5: 33} enum_cpu=9.802 cert_cpu=10.528 [118/273] 12:16:41
+orbit=4831 classes=9850 labelled=118200 failed=0 cuts={0: 1616, 1: 4562, 2: 1119, 3: 1774, 4: 189, 5: 590} enum_cpu=24.276 cert_cpu=34.658 [119/273] 12:16:42
+orbit=4879 classes=356 labelled=4272 failed=0 cuts={0: 76, 1: 200, 2: 40, 3: 40} enum_cpu=0.859 cert_cpu=1.011 [120/273] 12:16:46
+orbit=4867 classes=2566 labelled=30792 failed=0 cuts={0: 496, 1: 814, 2: 736, 3: 76, 4: 152, 5: 292} enum_cpu=6.08 cert_cpu=7.046 [121/273] 12:16:48
+orbit=4875 classes=1795 labelled=21540 failed=0 cuts={0: 260, 1: 560, 2: 593, 3: 157, 4: 225} enum_cpu=4.202 cert_cpu=5.078 [122/273] 12:16:48
+orbit=4887 classes=467 labelled=5604 failed=0 cuts={0: 88, 1: 293, 2: 55, 3: 31} enum_cpu=1.163 cert_cpu=1.31 [123/273] 12:16:50
+orbit=4891 classes=846 labelled=10152 failed=0 cuts={0: 177, 1: 397, 2: 189, 3: 83} enum_cpu=2.008 cert_cpu=2.303 [124/273] 12:16:58
+orbit=4895 classes=1009 labelled=12108 failed=0 cuts={0: 117, 1: 316, 2: 87, 3: 387, 4: 102} enum_cpu=2.354 cert_cpu=3.035 [125/273] 12:17:04
+orbit=4903 classes=1481 labelled=17772 failed=0 cuts={0: 334, 1: 589, 2: 180, 3: 217, 4: 67, 5: 94} enum_cpu=3.586 cert_cpu=4.186 [126/273] 12:17:11
+orbit=4899 classes=3280 labelled=39360 failed=0 cuts={0: 618, 1: 902, 2: 866, 3: 725, 4: 134, 5: 35} enum_cpu=8.031 cert_cpu=9.057 [127/273] 12:17:42
+orbit=4907 classes=3629 labelled=43548 failed=0 cuts={0: 294, 1: 915, 2: 978, 3: 554, 4: 759, 5: 129} enum_cpu=8.934 cert_cpu=10.466 [128/273] 12:17:56
+orbit=4911 classes=4201 labelled=50412 failed=0 cuts={0: 1453, 1: 1429, 2: 697, 3: 622} enum_cpu=10.154 cert_cpu=10.682 [129/273] 12:18:09
+orbit=4915 classes=4278 labelled=51336 failed=0 cuts={0: 1320, 1: 2364, 2: 295, 3: 299} enum_cpu=10.738 cert_cpu=10.54 [130/273] 12:18:16
+orbit=4923 classes=1657 labelled=19884 failed=0 cuts={0: 444, 1: 474, 2: 366, 3: 373} enum_cpu=4.037 cert_cpu=4.534 [131/273] 12:18:22
+orbit=4935 classes=796 labelled=9552 failed=0 cuts={0: 247, 1: 323, 3: 153, 4: 29, 5: 35, 6: 9} enum_cpu=2.028 cert_cpu=2.234 [132/273] 12:18:29
+orbit=4919 classes=3624 labelled=43488 failed=0 cuts={0: 1020, 1: 1775, 2: 318, 3: 511} enum_cpu=9.124 cert_cpu=9.269 [133/273] 12:18:42
+orbit=4947 classes=1184 labelled=14208 failed=0 cuts={0: 328, 1: 397, 2: 269, 3: 72, 4: 89, 5: 29} enum_cpu=2.709 cert_cpu=3.248 [134/273] 12:19:00
+orbit=4943 classes=2309 labelled=27708 failed=0 cuts={0: 882, 1: 773, 2: 432, 3: 160, 4: 36, 5: 26} enum_cpu=5.385 cert_cpu=6.024 [135/273] 12:19:05
+orbit=4955 classes=457 labelled=5484 failed=0 cuts={0: 130, 1: 322, 3: 5} enum_cpu=1.15 cert_cpu=1.27 [136/273] 12:19:12
+orbit=4951 classes=2052 labelled=24624 failed=0 cuts={0: 404, 1: 691, 2: 583, 3: 275, 4: 12, 5: 75, 6: 8, 8: 4} enum_cpu=5.046 cert_cpu=5.643 [137/273] 12:19:34
+orbit=4939 classes=4949 labelled=59388 failed=0 cuts={0: 1498, 1: 1453, 2: 792, 3: 177, 4: 614, 5: 415} enum_cpu=11.523 cert_cpu=13.388 [138/273] 12:19:36
+orbit=4959 classes=2101 labelled=25212 failed=0 cuts={0: 755, 1: 712, 2: 469, 3: 122, 4: 20, 5: 23} enum_cpu=5.194 cert_cpu=5.309 [139/273] 12:19:43
+orbit=4931 classes=7858 labelled=94296 failed=0 cuts={0: 2075, 1: 2695, 2: 1832, 3: 627, 4: 571, 5: 58} enum_cpu=19.183 cert_cpu=20.482 [140/273] 12:20:17
+orbit=4971 classes=2709 labelled=32508 failed=0 cuts={0: 960, 1: 1114, 2: 294, 3: 217, 4: 124} enum_cpu=6.382 cert_cpu=6.914 [141/273] 12:20:30
+orbit=4963 classes=4119 labelled=49428 failed=0 cuts={0: 975, 1: 2260, 2: 256, 3: 628} enum_cpu=9.699 cert_cpu=10.631 [142/273] 12:20:45
+orbit=4975 classes=2079 labelled=24948 failed=0 cuts={0: 860, 1: 716, 2: 78, 3: 425} enum_cpu=4.992 cert_cpu=5.287 [143/273] 12:20:55
+orbit=4967 classes=4692 labelled=56304 failed=0 cuts={0: 2550, 1: 1110, 2: 448, 3: 326, 4: 212, 5: 46} enum_cpu=11.164 cert_cpu=11.485 [144/273] 12:21:00
+orbit=4995 classes=1404 labelled=16848 failed=0 cuts={0: 640, 1: 470, 2: 33, 3: 249, 4: 12} enum_cpu=3.14 cert_cpu=3.616 [145/273] 12:21:27
+orbit=4999 classes=1061 labelled=12732 failed=0 cuts={0: 330, 1: 393, 2: 130, 3: 108, 4: 39, 5: 61} enum_cpu=2.522 cert_cpu=2.866 [146/273] 12:21:47
+orbit=4979 classes=4881 labelled=58572 failed=0 cuts={0: 812, 1: 1435, 2: 1121, 3: 938, 4: 322, 5: 253} enum_cpu=11.131 cert_cpu=13.42 [147/273] 12:22:01
+orbit=5007 classes=134 labelled=1608 failed=0 cuts={0: 65, 1: 46, 3: 22, 4: 1} enum_cpu=0.373 cert_cpu=0.516 [148/273] 12:22:03
+orbit=4987 classes=5873 labelled=70476 failed=0 cuts={0: 830, 1: 1420, 2: 1174, 3: 865, 4: 538, 5: 488, 6: 413, 7: 145} enum_cpu=13.317 cert_cpu=17.186 [149/273] 12:22:29
+orbit=4991 classes=5773 labelled=69276 failed=0 cuts={0: 932, 1: 1510, 2: 1296, 3: 1193, 4: 594, 5: 224, 6: 12, 7: 12} enum_cpu=13.241 cert_cpu=16.082 [150/273] 12:22:35
+orbit=5003 classes=3360 labelled=40320 failed=0 cuts={0: 628, 1: 1031, 2: 609, 3: 509, 4: 337, 5: 246} enum_cpu=7.914 cert_cpu=9.306 [151/273] 12:22:40
+orbit=5015 classes=2186 labelled=26232 failed=0 cuts={0: 448, 1: 1084, 3: 630, 4: 24} enum_cpu=5.118 cert_cpu=5.954 [152/273] 12:23:08
+orbit=5011 classes=4618 labelled=55416 failed=0 cuts={0: 1277, 1: 1767, 2: 206, 3: 1324, 4: 44} enum_cpu=10.853 cert_cpu=12.248 [153/273] 12:23:19
+orbit=5031 classes=1027 labelled=12324 failed=0 cuts={0: 307, 1: 720} enum_cpu=2.595 cert_cpu=2.638 [154/273] 12:23:27
+orbit=5027 classes=2735 labelled=32820 failed=0 cuts={0: 858, 1: 1585, 2: 17, 3: 188, 4: 87} enum_cpu=6.702 cert_cpu=6.938 [155/273] 12:23:29
+orbit=5035 classes=1569 labelled=18828 failed=0 cuts={0: 578, 1: 867, 3: 124} enum_cpu=3.976 cert_cpu=4.032 [156/273] 12:23:54
+orbit=5039 classes=3125 labelled=37500 failed=0 cuts={0: 985, 1: 1851, 2: 14, 3: 183, 4: 92} enum_cpu=7.658 cert_cpu=8.045 [157/273] 12:24:36
+orbit=5019 classes=5772 labelled=69264 failed=0 cuts={0: 595, 1: 1750, 2: 1465, 3: 888, 4: 766, 5: 280, 6: 28} enum_cpu=14.212 cert_cpu=16.612 [158/273] 12:24:42
+orbit=5047 classes=2071 labelled=24852 failed=0 cuts={0: 327, 1: 883, 2: 861} enum_cpu=5.218 cert_cpu=5.546 [159/273] 12:24:44
+orbit=5043 classes=4718 labelled=56616 failed=0 cuts={0: 926, 1: 2733, 3: 1028, 4: 31} enum_cpu=11.354 cert_cpu=12.523 [160/273] 12:25:20
+orbit=5059 classes=1737 labelled=20844 failed=0 cuts={0: 259, 1: 815, 2: 663} enum_cpu=4.188 cert_cpu=4.689 [161/273] 12:25:25
+orbit=5067 classes=1440 labelled=17280 failed=0 cuts={0: 175, 1: 525, 2: 361, 3: 217, 4: 162} enum_cpu=3.294 cert_cpu=4.104 [162/273] 12:26:01
+orbit=5071 classes=755 labelled=9060 failed=0 cuts={0: 311, 1: 276, 2: 42, 3: 126} enum_cpu=1.971 cert_cpu=2.066 [163/273] 12:26:19
+orbit=5063 classes=3852 labelled=46224 failed=0 cuts={0: 472, 1: 1942, 2: 1438} enum_cpu=8.965 cert_cpu=10.058 [164/273] 12:26:47
+orbit=5055 classes=5309 labelled=63708 failed=0 cuts={0: 881, 1: 2155, 2: 642, 3: 1037, 4: 434, 5: 160} enum_cpu=12.686 cert_cpu=14.525 [165/273] 12:26:48
+orbit=5075 classes=1910 labelled=22920 failed=0 cuts={0: 487, 1: 814, 2: 609} enum_cpu=4.721 cert_cpu=5.046 [166/273] 12:27:04
+orbit=5079 classes=1033 labelled=12396 failed=0 cuts={0: 172, 1: 286, 2: 266, 3: 268, 4: 26, 5: 15} enum_cpu=2.469 cert_cpu=3.053 [167/273] 12:27:12
+orbit=5083 classes=1585 labelled=19020 failed=0 cuts={0: 232, 1: 551, 2: 365, 3: 126, 4: 246, 5: 65} enum_cpu=3.674 cert_cpu=4.675 [168/273] 12:27:23
+orbit=5091 classes=1253 labelled=15036 failed=0 cuts={0: 574, 1: 679} enum_cpu=2.992 cert_cpu=3.109 [169/273] 12:27:42
+orbit=5051 classes=6844 labelled=82128 failed=0 cuts={0: 1137, 1: 2810, 2: 2036, 3: 117, 4: 249, 5: 495} enum_cpu=16.578 cert_cpu=24.473 [170/273] 12:27:52
+orbit=5087 classes=2189 labelled=26268 failed=0 cuts={0: 104, 1: 510, 2: 505, 3: 345, 4: 596, 5: 129} enum_cpu=5.246 cert_cpu=6.752 [171/273] 12:28:03
+orbit=5095 classes=2041 labelled=24492 failed=0 cuts={0: 950, 1: 1091} enum_cpu=4.778 cert_cpu=4.976 [172/273] 12:28:03
+orbit=5107 classes=947 labelled=11364 failed=0 cuts={0: 284, 1: 404, 2: 139, 3: 106, 4: 7, 5: 7} enum_cpu=2.403 cert_cpu=2.615 [173/273] 12:28:21
+orbit=5111 classes=814 labelled=9768 failed=0 cuts={0: 438, 1: 279, 2: 29, 3: 68} enum_cpu=2.017 cert_cpu=2.127 [174/273] 12:28:23
+orbit=5123 classes=742 labelled=8904 failed=0 cuts={0: 232, 1: 319, 2: 128, 3: 30, 4: 26, 5: 1, 6: 4, 7: 2} enum_cpu=1.779 cert_cpu=2.039 [175/273] 12:28:41
+orbit=5127 classes=164 labelled=1968 failed=0 cuts={0: 54, 1: 108, 3: 2} enum_cpu=0.446 cert_cpu=0.563 [176/273] 12:28:46
+orbit=5115 classes=1911 labelled=22932 failed=0 cuts={0: 300, 1: 651, 2: 477, 3: 367, 4: 74, 5: 42} enum_cpu=4.572 cert_cpu=5.321 [177/273] 12:28:49
+orbit=5119 classes=1709 labelled=20508 failed=0 cuts={0: 174, 1: 508, 2: 521, 3: 395, 4: 87, 5: 18, 6: 6} enum_cpu=4.243 cert_cpu=5.017 [178/273] 12:29:09
+orbit=5139 classes=1274 labelled=15288 failed=0 cuts={0: 664, 1: 520, 2: 90} enum_cpu=3.155 cert_cpu=3.204 [179/273] 12:29:19
+orbit=5135 classes=1584 labelled=19008 failed=0 cuts={0: 765, 1: 593, 2: 49, 3: 177} enum_cpu=4.064 cert_cpu=4.063 [180/273] 12:29:26
+orbit=5143 classes=795 labelled=9540 failed=0 cuts={0: 345, 1: 343, 2: 107} enum_cpu=2.065 cert_cpu=2.118 [181/273] 12:29:30
+rc=124 Wed Dec 16 12:29:34 UTC 2026
+## pass7 start Wed Dec 16 12:31:48 UTC 2026
+H5:m9#1 orbits=5520 sample seed=None count=1304 todo=92 bound=2 workers=4
+orbit=5155 classes=568 labelled=6816 failed=0 cuts={0: 182, 1: 386} enum_cpu=1.432 cert_cpu=2.047 [1/92] 12:32:08
+orbit=5159 classes=239 labelled=2868 failed=0 cuts={0: 122, 1: 85, 2: 24, 3: 8} enum_cpu=0.619 cert_cpu=0.741 [2/92] 12:32:16
+orbit=5151 classes=1405 labelled=16860 failed=0 cuts={0: 762, 1: 456, 2: 79, 3: 108} enum_cpu=3.467 cert_cpu=4.604 [3/92] 12:32:30
+orbit=5147 classes=2042 labelled=24504 failed=0 cuts={0: 659, 1: 814, 2: 569} enum_cpu=5.091 cert_cpu=7.012 [4/92] 12:32:51
+orbit=5163 classes=1403 labelled=16836 failed=0 cuts={0: 800, 1: 603} enum_cpu=3.522 cert_cpu=4.595 [5/92] 12:32:57
+orbit=5167 classes=1106 labelled=13272 failed=0 cuts={0: 377, 1: 729} enum_cpu=2.745 cert_cpu=3.672 [6/92] 12:33:04
+orbit=5179 classes=179 labelled=2148 failed=0 cuts={0: 50, 1: 60, 2: 7, 3: 60, 4: 2} enum_cpu=0.477 cert_cpu=0.652 [7/92] 12:33:11
+orbit=5183 classes=507 labelled=6084 failed=0 cuts={0: 89, 1: 221, 2: 74, 3: 115, 4: 8} enum_cpu=1.285 cert_cpu=1.514 [8/92] 12:33:28
+orbit=5171 classes=1872 labelled=22464 failed=0 cuts={0: 609, 1: 880, 2: 383} enum_cpu=4.545 cert_cpu=6.362 [9/92] 12:33:45
+orbit=5187 classes=715 labelled=8580 failed=0 cuts={0: 128, 1: 255, 2: 214, 3: 103, 4: 15} enum_cpu=1.78 cert_cpu=2.036 [10/92] 12:33:46
+orbit=5191 classes=456 labelled=5472 failed=0 cuts={0: 141, 1: 315} enum_cpu=1.116 cert_cpu=1.246 [11/92] 12:33:56
+orbit=5175 classes=1888 labelled=22656 failed=0 cuts={0: 380, 1: 898, 2: 610} enum_cpu=4.703 cert_cpu=6.497 [12/92] 12:33:56
+orbit=5103 classes=5176 labelled=62112 failed=0 cuts={0: 2336, 1: 1632, 2: 371, 3: 837} enum_cpu=12.49 cert_cpu=17.274 [13/92] 12:34:18
+orbit=5195 classes=1369 labelled=16428 failed=0 cuts={0: 710, 1: 659} enum_cpu=3.269 cert_cpu=4.444 [14/92] 12:34:21
+orbit=5199 classes=2638 labelled=31656 failed=0 cuts={0: 1233, 1: 1405} enum_cpu=6.27 cert_cpu=8.738 [15/92] 12:35:17
+orbit=5211 classes=1932 labelled=23184 failed=0 cuts={0: 493, 1: 761, 2: 295, 3: 308, 4: 48, 5: 27} enum_cpu=4.537 cert_cpu=6.883 [16/92] 12:35:22
+orbit=5207 classes=2654 labelled=31848 failed=0 cuts={0: 550, 1: 873, 2: 303, 3: 649, 4: 279} enum_cpu=6.331 cert_cpu=7.449 [17/92] 12:35:29
+orbit=5215 classes=657 labelled=7884 failed=0 cuts={0: 197, 1: 246, 2: 132, 3: 77, 4: 4, 5: 1} enum_cpu=1.709 cert_cpu=1.839 [18/92] 12:35:36
+orbit=5203 classes=4240 labelled=50880 failed=0 cuts={0: 1823, 1: 1496, 2: 452, 3: 469} enum_cpu=10.332 cert_cpu=14.063 [19/92] 12:36:07
+orbit=5223 classes=1871 labelled=22452 failed=0 cuts={0: 225, 1: 443, 2: 510, 3: 449, 4: 126, 5: 106, 6: 12} enum_cpu=4.669 cert_cpu=5.412 [20/92] 12:36:18
+orbit=5231 classes=959 labelled=11508 failed=0 cuts={0: 249, 1: 399, 2: 137, 3: 84, 4: 72, 5: 18} enum_cpu=2.337 cert_cpu=2.579 [21/92] 12:36:28
+orbit=5219 classes=4093 labelled=49116 failed=0 cuts={0: 702, 1: 2157, 2: 770, 3: 305, 4: 159} enum_cpu=10.085 cert_cpu=14.018 [22/92] 12:37:23
+orbit=5235 classes=3638 labelled=43656 failed=0 cuts={0: 1023, 1: 1269, 2: 906, 3: 440} enum_cpu=8.776 cert_cpu=12.332 [23/92] 12:38:05
+orbit=5243 classes=1678 labelled=20136 failed=0 cuts={0: 185, 1: 452, 2: 429, 3: 75, 4: 314, 5: 63, 6: 9, 7: 151} enum_cpu=4.061 cert_cpu=5.122 [24/92] 12:38:10
+orbit=5227 classes=6255 labelled=75060 failed=0 cuts={0: 1334, 1: 2184, 2: 1687, 3: 695, 4: 254, 5: 101} enum_cpu=14.925 cert_cpu=21.787 [25/92] 12:38:46
+orbit=5251 classes=1976 labelled=23712 failed=0 cuts={0: 516, 1: 684, 2: 407, 3: 177, 5: 192} enum_cpu=4.722 cert_cpu=5.369 [26/92] 12:39:00
+orbit=5239 classes=5113 labelled=61356 failed=0 cuts={0: 710, 1: 1413, 2: 1882, 3: 972, 4: 136} enum_cpu=12.113 cert_cpu=18.296 [27/92] 12:39:09
+orbit=5255 classes=2727 labelled=32724 failed=0 cuts={0: 496, 1: 1060, 2: 1171} enum_cpu=6.583 cert_cpu=7.211 [28/92] 12:39:58
+orbit=5247 classes=4189 labelled=50268 failed=0 cuts={0: 244, 1: 837, 2: 758, 3: 530, 4: 963, 5: 593, 6: 124, 7: 140} enum_cpu=10.091 cert_cpu=16.623 [29/92] 12:40:24
+orbit=5259 classes=4896 labelled=58752 failed=0 cuts={0: 1743, 1: 1882, 2: 500, 3: 596, 5: 175} enum_cpu=11.916 cert_cpu=16.526 [30/92] 12:41:23
+orbit=5263 classes=4583 labelled=54996 failed=0 cuts={0: 1226, 1: 2125, 2: 954, 3: 40, 4: 238} enum_cpu=11.216 cert_cpu=15.496 [31/92] 12:41:27
+orbit=5279 classes=1182 labelled=14184 failed=0 cuts={0: 321, 1: 413, 2: 177, 3: 164, 4: 107} enum_cpu=2.783 cert_cpu=3.207 [32/92] 12:41:50
+orbit=5267 classes=4609 labelled=55308 failed=0 cuts={0: 1456, 1: 2037, 2: 1116} enum_cpu=10.917 cert_cpu=15.283 [33/92] 12:42:02
+orbit=5271 classes=3968 labelled=47616 failed=0 cuts={0: 1022, 1: 1582, 2: 792, 3: 346, 4: 226} enum_cpu=9.327 cert_cpu=13.521 [34/92] 12:42:08
+orbit=5275 classes=3443 labelled=41316 failed=0 cuts={0: 979, 1: 1465, 2: 999} enum_cpu=8.2 cert_cpu=8.566 [35/92] 12:42:27
+orbit=5291 classes=1419 labelled=17028 failed=0 cuts={0: 547, 1: 720, 2: 152} enum_cpu=3.271 cert_cpu=3.451 [36/92] 12:42:31
+orbit=5287 classes=2416 labelled=28992 failed=0 cuts={0: 757, 1: 1093, 2: 430, 3: 125, 5: 11} enum_cpu=5.584 cert_cpu=5.981 [37/92] 12:42:45
+orbit=5295 classes=821 labelled=9852 failed=0 cuts={0: 251, 1: 440, 2: 86, 3: 44} enum_cpu=1.974 cert_cpu=2.149 [38/92] 12:42:45
+orbit=5303 classes=94 labelled=1128 failed=0 cuts={0: 42, 1: 46, 2: 2, 3: 4} enum_cpu=0.251 cert_cpu=0.363 [39/92] 12:42:47
+orbit=5283 classes=3582 labelled=42984 failed=0 cuts={0: 624, 1: 1513, 2: 1445} enum_cpu=8.289 cert_cpu=12.304 [40/92] 12:43:17
+orbit=5299 classes=2593 labelled=31116 failed=0 cuts={0: 429, 1: 1015, 2: 713, 3: 436} enum_cpu=6.167 cert_cpu=6.929 [41/92] 12:43:33
+orbit=5315 classes=667 labelled=8004 failed=0 cuts={0: 200, 1: 467} enum_cpu=1.626 cert_cpu=1.703 [42/92] 12:43:33
+orbit=5307 classes=2160 labelled=25920 failed=0 cuts={0: 291, 1: 803, 2: 581, 3: 274, 4: 64, 5: 147} enum_cpu=5.208 cert_cpu=5.937 [43/92] 12:43:34
+orbit=5311 classes=1788 labelled=21456 failed=0 cuts={0: 660, 1: 739, 2: 152, 3: 237} enum_cpu=4.374 cert_cpu=4.513 [44/92] 12:43:34
+orbit=5331 classes=981 labelled=11772 failed=0 cuts={0: 334, 1: 408, 2: 30, 3: 209} enum_cpu=2.177 cert_cpu=2.647 [45/92] 12:43:58
+orbit=5323 classes=918 labelled=11016 failed=0 cuts={0: 217, 1: 347, 2: 249, 3: 105} enum_cpu=2.117 cert_cpu=2.554 [46/92] 12:43:58
+orbit=5319 classes=1061 labelled=12732 failed=0 cuts={0: 303, 1: 758} enum_cpu=2.482 cert_cpu=2.73 [47/92] 12:44:00
+orbit=5339 classes=988 labelled=11856 failed=0 cuts={0: 346, 1: 336, 2: 42, 3: 264} enum_cpu=2.436 cert_cpu=2.688 [48/92] 12:44:21
+orbit=5327 classes=2045 labelled=24540 failed=0 cuts={0: 602, 1: 876, 2: 301, 3: 266} enum_cpu=4.879 cert_cpu=5.348 [49/92] 12:44:25
+orbit=5335 classes=1374 labelled=16488 failed=0 cuts={0: 414, 1: 960} enum_cpu=3.41 cert_cpu=3.402 [50/92] 12:44:33
+orbit=5343 classes=1223 labelled=14676 failed=0 cuts={0: 252, 1: 653, 2: 318} enum_cpu=3.102 cert_cpu=3.217 [51/92] 12:44:34
+orbit=5363 classes=681 labelled=8172 failed=0 cuts={0: 298, 1: 359, 2: 24} enum_cpu=1.659 cert_cpu=1.813 [52/92] 12:44:53
+orbit=5359 classes=2672 labelled=32064 failed=0 cuts={0: 537, 1: 1566, 2: 569} enum_cpu=6.34 cert_cpu=9.071 [53/92] 12:45:56
+orbit=5367 classes=3043 labelled=36516 failed=0 cuts={0: 965, 1: 1813, 2: 265} enum_cpu=7.396 cert_cpu=9.902 [54/92] 12:46:23
+orbit=5351 classes=4195 labelled=50340 failed=0 cuts={0: 1462, 1: 2209, 2: 388, 3: 125, 5: 11} enum_cpu=10.163 cert_cpu=13.813 [55/92] 12:46:36
+orbit=5347 classes=4321 labelled=51852 failed=0 cuts={0: 719, 1: 2345, 2: 1257} enum_cpu=10.564 cert_cpu=14.649 [56/92] 12:46:43
+orbit=5371 classes=2416 labelled=28992 failed=0 cuts={0: 624, 1: 1792} enum_cpu=5.783 cert_cpu=6.079 [57/92] 12:46:59
+orbit=5387 classes=706 labelled=8472 failed=0 cuts={0: 281, 1: 279, 2: 51, 3: 95} enum_cpu=1.698 cert_cpu=1.958 [58/92] 12:47:17
+orbit=5375 classes=2983 labelled=35796 failed=0 cuts={0: 831, 1: 2152} enum_cpu=7.141 cert_cpu=9.984 [59/92] 12:47:50
+orbit=5395 classes=396 labelled=4752 failed=0 cuts={0: 212, 1: 120, 3: 64} enum_cpu=1.13 cert_cpu=1.259 [60/92] 12:48:05
+orbit=5391 classes=1901 labelled=22812 failed=0 cuts={0: 841, 1: 713, 2: 124, 3: 223} enum_cpu=4.639 cert_cpu=5.011 [61/92] 12:48:09
+orbit=5403 classes=791 labelled=9492 failed=0 cuts={0: 263, 1: 329, 2: 22, 3: 107, 4: 53, 5: 17} enum_cpu=2.02 cert_cpu=2.337 [62/92] 12:48:32
+orbit=5399 classes=1657 labelled=19884 failed=0 cuts={0: 698, 1: 628, 2: 8, 3: 323} enum_cpu=4.29 cert_cpu=4.395 [63/92] 12:48:48
+orbit=5379 classes=5858 labelled=70296 failed=0 cuts={0: 1009, 1: 3626, 2: 1223} enum_cpu=13.793 cert_cpu=20.103 [64/92] 12:49:27
+orbit=5411 classes=2518 labelled=30216 failed=0 cuts={0: 717, 1: 1004, 2: 423, 3: 374} enum_cpu=6.154 cert_cpu=6.577 [65/92] 12:49:35
+orbit=5383 classes=5655 labelled=67860 failed=0 cuts={0: 1269, 1: 3541, 2: 845} enum_cpu=13.676 cert_cpu=19.219 [66/92] 12:49:35
+orbit=5419 classes=975 labelled=11700 failed=0 cuts={0: 372, 1: 323, 2: 124, 3: 148, 4: 8} enum_cpu=2.313 cert_cpu=2.678 [67/92] 12:49:50
+orbit=5415 classes=3886 labelled=46632 failed=0 cuts={0: 937, 1: 1449, 2: 269, 3: 693, 4: 410, 5: 128} enum_cpu=9.309 cert_cpu=13.947 [68/92] 12:50:46
+orbit=5427 classes=2424 labelled=29088 failed=0 cuts={0: 620, 1: 733, 2: 311, 3: 374, 4: 272, 5: 114} enum_cpu=5.846 cert_cpu=8.841 [69/92] 12:50:46
+orbit=5423 classes=2586 labelled=31032 failed=0 cuts={0: 790, 1: 811, 2: 431, 3: 539, 4: 15} enum_cpu=6.198 cert_cpu=9.033 [70/92] 12:50:52
+orbit=5431 classes=2735 labelled=32820 failed=0 cuts={0: 822, 1: 1351, 2: 406, 3: 145, 5: 11} enum_cpu=6.923 cert_cpu=6.954 [71/92] 12:51:04
+orbit=5439 classes=861 labelled=10332 failed=0 cuts={0: 284, 1: 437, 2: 140} enum_cpu=2.068 cert_cpu=2.302 [72/92] 12:51:10
+orbit=5435 classes=1216 labelled=14592 failed=0 cuts={0: 229, 1: 531, 2: 456} enum_cpu=2.828 cert_cpu=3.261 [73/92] 12:51:16
+orbit=5447 classes=435 labelled=5220 failed=0 cuts={0: 106, 1: 195, 2: 84, 3: 50} enum_cpu=1.117 cert_cpu=1.28 [74/92] 12:51:17
+orbit=5443 classes=3432 labelled=41184 failed=0 cuts={0: 544, 1: 1463, 2: 1425} enum_cpu=8.054 cert_cpu=11.983 [75/92] 12:52:28
+orbit=5455 classes=3268 labelled=39216 failed=0 cuts={0: 464, 1: 1260, 2: 935, 3: 609} enum_cpu=7.66 cert_cpu=11.601 [76/92] 12:52:48
+orbit=5459 classes=3247 labelled=38964 failed=0 cuts={0: 799, 1: 1637, 2: 430, 3: 151, 4: 165, 5: 65} enum_cpu=7.623 cert_cpu=11.2 [77/92] 12:52:51
+orbit=5451 classes=3774 labelled=45288 failed=0 cuts={0: 380, 1: 1326, 2: 839, 3: 628, 4: 516, 5: 85} enum_cpu=8.931 cert_cpu=13.9 [78/92] 12:53:00
+orbit=5471 classes=1127 labelled=13524 failed=0 cuts={0: 236, 1: 486, 2: 233, 3: 172} enum_cpu=2.698 cert_cpu=3.108 [79/92] 12:53:18
+orbit=5475 classes=1913 labelled=22956 failed=0 cuts={0: 188, 1: 566, 2: 317, 3: 241, 4: 337, 5: 57, 6: 185, 7: 22} enum_cpu=4.554 cert_cpu=5.668 [80/92] 12:53:44
+orbit=5483 classes=1994 labelled=23928 failed=0 cuts={0: 366, 1: 732, 2: 296, 3: 167, 4: 233, 5: 200} enum_cpu=4.859 cert_cpu=5.497 [81/92] 12:53:59
+orbit=5463 classes=3988 labelled=47856 failed=0 cuts={0: 485, 1: 1379, 2: 1032, 3: 371, 4: 420, 5: 260, 6: 37, 7: 4} enum_cpu=9.56 cert_cpu=14.424 [82/92] 12:54:08
+orbit=5491 classes=808 labelled=9696 failed=0 cuts={0: 257, 1: 279, 2: 155, 3: 117} enum_cpu=1.949 cert_cpu=2.19 [83/92] 12:54:15
+orbit=5467 classes=3459 labelled=41508 failed=0 cuts={0: 242, 1: 1091, 2: 944, 3: 673, 4: 422, 5: 87} enum_cpu=8.249 cert_cpu=12.506 [84/92] 12:54:15
+orbit=5495 classes=580 labelled=6960 failed=0 cuts={0: 119, 1: 185, 2: 136, 3: 63, 4: 43, 5: 34} enum_cpu=1.331 cert_cpu=1.688 [85/92] 12:54:19
+orbit=5507 classes=848 labelled=10176 failed=0 cuts={0: 126, 1: 354, 2: 179, 3: 189} enum_cpu=1.941 cert_cpu=2.381 [86/92] 12:54:36
+orbit=5503 classes=1282 labelled=15384 failed=0 cuts={0: 130, 1: 486, 2: 442, 3: 64, 4: 93, 5: 67} enum_cpu=2.843 cert_cpu=3.578 [87/92] 12:54:37
+orbit=5487 classes=5124 labelled=61488 failed=0 cuts={0: 756, 1: 1484, 2: 1341, 3: 1052, 4: 255, 5: 236} enum_cpu=11.506 cert_cpu=17.87 [88/92] 12:55:30
+orbit=5499 classes=4140 labelled=49680 failed=0 cuts={0: 669, 1: 1254, 2: 1241, 3: 686, 4: 175, 5: 115} enum_cpu=9.099 cert_cpu=14.248 [89/92] 12:55:35
+orbit=5515 classes=3274 labelled=39288 failed=0 cuts={0: 451, 1: 976, 2: 652, 3: 422, 4: 506, 5: 267} enum_cpu=7.235 cert_cpu=11.868 [90/92] 12:55:46
+orbit=5519 classes=1783 labelled=21396 failed=0 cuts={0: 294, 1: 531, 2: 457, 3: 274, 4: 168, 5: 59} enum_cpu=4.013 cert_cpu=4.974 [91/92] 12:55:58
+orbit=5511 classes=4970 labelled=59640 failed=0 cuts={0: 553, 1: 1920, 2: 1634, 3: 863} enum_cpu=11.214 cert_cpu=17.15 [92/92] 12:56:12
+run end: 92 orbits written, 0 with a failing class
+verdict: 1304/1304 orbits finished, 0 with a failing class (0 failing classes)
