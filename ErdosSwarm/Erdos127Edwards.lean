@@ -282,4 +282,17 @@ theorem edwards : type_of% @_root_.Erdos127.erdos_127.variants.edwards.{u} := by
     refine ⟨⊥, bot_le, ⟨Coloring.mk (fun _ ↦ 0) fun h ↦ h.elim⟩, ?_⟩
     simp [hE]
 
+/-- A finite graph with at least `k * (2 * k + 1)` edges has a bipartite subgraph with at least
+`k * (k + 1)` edges. -/
+theorem exists_bipartite_of_triangular_le [Finite V] (G : SimpleGraph V) (k : ℕ)
+    (hm : k * (2 * k + 1) ≤ G.edgeSet.ncard) :
+    ∃ H : SimpleGraph V, H ≤ G ∧ H.IsBipartite ∧ k * (k + 1) ≤ H.edgeSet.ncard := by
+  obtain ⟨H, hle, hbip, hH⟩ := edwards G
+  refine ⟨H, hle, hbip, ?_⟩
+  have hm' : (k : ℝ) * (2 * k + 1) ≤ G.edgeSet.ncard := by exact_mod_cast hm
+  have hsqrt : 4 * (k : ℝ) + 1 ≤ √(8 * G.edgeSet.ncard + 1) := by
+    apply Real.le_sqrt_of_sq_le
+    linarith only [hm']
+  exact_mod_cast (by linarith only [hm', hsqrt, hH] : (k : ℝ) * (k + 1) ≤ H.edgeSet.ncard)
+
 end ErdosSwarm.Erdos127Edwards
