@@ -49,6 +49,37 @@ An independent small-case check takes every linear extension of the singleton co
 
 Weighting each group's mean by its population gives a pilot estimate of 3,438,719 classes with estimated sampling standard error 129,197. The corresponding projected cost is 3,366 CPU-seconds for enumeration and 518,521 CPU-seconds, about **6.0 core-days**, for whole-cube certification with this checker. For the latter estimate each selected order contributes its enumerated class count times the measured cost of its uniformly drawn class. Using the completed census gives an updated projection of **545,801 CPU-seconds, or 6.32 core-days**. In each group this multiplies its actual class count by the class-count-weighted mean certificate time from the pilot. Machine load and variation among classes affect these estimates. [Pilot measurements](logs/petersen_enum.log) · [Census-weighted projection](logs/petersen_census.log)
 
+## An integer square certificate
+
+**[proved]** Let $B_0(t)=(1-t)^2$, $B_1(t)=2t(1-t)$ and $B_2(t)=t^2$. Write the slack $b-S$ in the tensor product of these bases. Suppose a coefficient is $-d<0$ at an index with digit 1 on axis $i$. If the two coefficients with that digit changed to 0 and 2 are each at least $d$, subtract
+
+$$
+d(1-2\pi_i)^2 \prod_{j\ne i} B_{\alpha_j}(\pi_j).
+$$
+
+This polynomial is nonnegative on the cube. Its three coefficients on the chosen line are $d,-d,d$, because $B_0-B_1+B_2=(1-2t)^2$. Subtraction sets the middle coefficient to zero and leaves both endpoints nonnegative. Each successful step removes one negative coefficient. If all are removed, the original slack is a sum of the displayed nonnegative polynomials and a residual with nonnegative Bernstein coefficients.
+
+The checker constructs the root tensor from the two-copy identity. For a retained set $X$, let $P_X=\{v:v\in f(X\cup\{v\})\}$ and $I(X)=\sum_{v\in X}3^v$. Group unordered pairs $X\le Y$ of bitmasks by $I(X)+I(Y)$. Within each group take the integer sum of $\lvert P_X\cap P_Y\cap(X\cup Y)\rvert$ and multiply by 1,024 divided by the group size. This gives 1,024 times the corresponding coefficient of $S$. For a group with a digit 1, each unordered pair has two orientations contributing equally. A group with no digit 1 is a single diagonal pair. Every group size is therefore a power of two dividing 1,024. [Two-copy coefficient formula](../cmax/NOTES.md) · [Accepted root tensor](girth5.py)
+
+The largest possible scaled coefficient is $10\cdot1{,}024$, which also bounds each partial sum. The vectorized sums and products use signed 32-bit integers. For $b=p/q$, the subtraction pass works at common denominator $1{,}024q$. It uses signed 64-bit integers when the initial slack fits its checked bound and switches to Python integers for larger rational inputs. It scans the negative coefficients in increasing ternary-index order and tries the ten axes in edge order. If a coefficient cannot be removed, the accepted midpoint and adaptive subdivision routines receive the original tensor. An unresolved box at their depth cap stops the check. A negative corner at full retention is checked directly from the rule. [Checker and replay driver](petersen_fast.py) · [Subdivision fallback](petersen.py)
+
+### Validation and census projection
+
+**[computation]** The checkers agreed on all 3,449 tables and all 203,660,001 root coefficients. The first 2,937 tables exhaust ten star orders. For each of $k=2,5,8,11,14,17,19,21,24,27$ unresolved comparisons, the validation took the order with the fewest classes, breaking ties by order ID. The DFS uses the accepted strict comparison rows and exact feasibility checks. Each witness induces the required star order and each table passes the integer maximum-matching tiebreak check on all 1,024 retained sets. Within each order the full tables are distinct and their count agrees with the accepted census. The two seeded rule samples also reproduce both SHA-256 digests from the original experiment. [Agreement log](logs/petersen_fast_agreement.log) · [Sign search and exact checks](petersen_enum.py) · [Accepted sample digests](logs/petersen_sample.log)
+
+| Timed tables | Count | Accepted checker (CPU-ms/table) | New checker (CPU-ms/table) | Speedup |
+| --- | ---: | ---: | ---: | ---: |
+| Ten complete star orders | 2,937 | 131.252 | 3.516 | 37.33× |
+| Sampled generic weights | 256 | 151.339 | 3.576 | 42.33× |
+| Sampled abstract edge-first rules | 256 | 122.051 | 3.474 | 35.14× |
+| All validation tables | 3,449 | 132.060 | 3.517 | **37.55×** |
+
+Both timers started with the same rule table and included root construction and the whole-cube check. The comparison of the two tensors took place after timing. On this AMD EPYC 7R13, 66 tables passed at the root and 3,383 used square subtraction. The tighter bound $199/100$ failed with $S=2$ at full retention, and the directly evaluated interior value at $\pi_e=999/1000$ also reproduced the original rational witness. [Timings](logs/petersen_fast_agreement.log) · [Negative control](logs/petersen_fast_negative.log)
+
+**Full-census estimate [computation].** Let $N_k$ be the actual number of classes with $k$ unresolved comparisons. From each of the 32 groups, draw $\min(8,N_k)$ class ranks uniformly without replacement using seed 530, then locate each rank by star order and DFS leaf. All 252 sampled tables agreed with the accepted checker on every coefficient and verdict. Multiplying each group's mean certification time by $N_k$ and summing gives **12,792 CPU-seconds (3.55 core-hours)** for certifying all 3,650,968 classes. Constructing and independently checking their rule tables is projected at 3,148 CPU-seconds. Adding the 4,694 worker-CPU seconds from the accepted complete enumeration gives **5.73 core-hours** overall. This estimate excludes startup, digesting the tables and writing the logs. The full rank check still requires replaying the census. [Per-group measurements and projection](logs/petersen_fast_projection.log) · [Enumeration timings](logs/petersen_census.log)
+
+One production part covers star-order IDs $[0,4524)$. For runs of about 43 CPU-minutes each, use consecutive endpoints 0, 213, 494, 897, 1310, 1853, 2584, 3335 and 4524. These boundaries use each order's class count, its group's two estimated costs per class and its recorded enumeration time. [Per-order census](logs/petersen_census.log) · [Group costs](logs/petersen_fast_projection.log)
+
 ## Replay
 
 From this directory, the certificate and face commands use the Python standard library. The recorded runs used Python 3.12.3, with NumPy 1.26.4 and SciPy 1.11.4 for the LP proposals.
@@ -63,5 +94,17 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IBu petersen_enum.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IBu petersen_enum.py --census --jobs 2
 python3 -ISBu petersen_enum.py --total logs/petersen_census.log
 ```
+
+To compare the two checkers, reproduce the cost projection, and replay the negative control on the same rule, run these commands from this directory. The last check expects the counterexample exit status of 1.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -IBu petersen_fast.py validate
+python3 -IBu petersen_fast.py project
+python3 -IBu petersen_fast.py negative
+test "$?" -eq 1
+```
+
+`python3 -IBu petersen_fast.py orders 4263 4264` is a short replay of the four classes of star order 4263. The two arguments give a half-open interval of the accepted census IDs. Each completed order emits its class count, certificate methods, CPU times and SHA-256 of the concatenated tables in DFS order. A stopped run can resume at the first order missing from its log.
 
 The experiment addresses one matching-polytope inequality in the swarm's approach to Erdős #530. The problem-level estimates have separate proofs. [Phal–Gemini upper bound](https://github.com/shubhamphal/erdos-530/blob/42a01f6/paper/erdos_530.tex) · [Bailleul–Riblet](https://arxiv.org/abs/2605.03181) · [October 2026 sidon-palomar report](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex) · [Park](https://doi.org/10.5281/zenodo.24528338)
