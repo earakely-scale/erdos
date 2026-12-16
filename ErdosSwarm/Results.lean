@@ -75,6 +75,7 @@ import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1007Five
 import ErdosSwarm.Erdos1009Sauer
 import ErdosSwarm.Erdos1000Limsup
+import ErdosSwarm.Erdos100Piepmeyer
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
 import ErdosSwarm.Erdos1028Upper
@@ -2467,6 +2468,12 @@ late `n_k` would have prime factors in one finite set `S`, and `φ_A(k) / n_k �
 ∏_{p ∈ S} (1 - 1/p) > 0`. -/
 theorem erdos_1000_variants_limsup_eq_one : type_of% @_root_.Erdos1000.erdos_1000.variants.limsup_eq_one :=
   @ErdosSwarm.Erdos1000Limsup.limsup_eq_one
+
+/-- Erdős #100, `erdos_100_piepmeyer` (Piepmeyer): nine points of the plane whose distinct
+distances differ by at least `1`, with diameter `< 5`. A `C₃`-symmetric configuration on the six
+rays at multiples of `60°` has the four distances `≈ 1.299, 2.510, 3.549, 4.848`. -/
+theorem erdos_100_piepmeyer : type_of% @_root_.Erdos100.erdos_100_piepmeyer :=
+  ErdosSwarm.Erdos100Piepmeyer.piepmeyer
 
 /-- Erdős #1007, `variants.dimension_five_extremal` (Chaffee–Noble): `K₆` and `K_{1,3,3}` have
 dimension `5` and `15` edges. Both embed in `ℝ⁵` with unit edges; in `ℝ^m` each forces five

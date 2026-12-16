@@ -190,6 +190,7 @@ import ErdosSwarm.Erdos1009Sauer
 import ErdosSwarm.Erdos1009Complete
 import ErdosSwarm.Erdos1009Packing
 import ErdosSwarm.Erdos1000Limsup
+import ErdosSwarm.Erdos100Piepmeyer
 import ErdosSwarm.Erdos1007Five
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
