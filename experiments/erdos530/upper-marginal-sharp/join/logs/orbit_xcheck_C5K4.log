@@ -1,0 +1,11 @@
+cut leaves 61108 distinct rules 61108 recorded choices == recomputed: True
+full job 458 leaves 502 with an image among the cut leaves 502
+full job 1837 leaves 32 with an image among the cut leaves 32
+full job 3222 leaves 2726 with an image among the cut leaves 2726
+total 3260 found 3260 MISSING 0
+PASS: every full-job leaf has an image among the cut leaves
+
+real	1m19.962s
+user	0m33.714s
+sys	0m0.165s
+rc=0

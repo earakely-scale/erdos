@@ -1,0 +1,66 @@
+cut: domain rows of C5K4: [(1, -1, 0, 0, 0, 0, 0, 0, 0), (1, 0, -1, 0, 0, 0, 0, 0, 0), (1, 0, 0, -1, 0, 0, 0, 0, 0), (1, 0, 0, 0, -1, 0, 0, 0, 0), (0, 1, 0, 0, -1, 0, 0, 0, 0), (0, 0, 0, 0, 0, 1, -1, 0, 0), (0, 0, 0, 0, 0, 0, 1, -1, 0), (0, 0, 0, 0, 0, 0, 0, 1, -1)]
+cut: 59986 of 60000 samples moved into D (14 with a tie dropped)
+C5K4 branching X 497 split depth 18 samples 59986 jobs dir <work>/jobs_cut_C5K4
+frontier nodes (jobs) 220 frontier stats {'nodes': 1263, 'sample': 1262, 'cert2': 177, 'cert3': 639, 'lp_feasible': 0, 'lp_farkas': 8} 6 s
+jobs to run 220 already done 0
+job 0 done 1 / 220 13 s
+job 11 done 12 / 220 39 s
+LP guard totals: 40 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 100 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 23 done 23 / 220 147 s
+job 33 done 34 / 220 179 s
+LP guard totals: 138 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 232 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 46 done 45 / 220 271 s
+LP guard totals: 319 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 476 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 592 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 696 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 902 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 57 done 56 / 220 551 s
+LP guard totals: 943 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 67 done 67 / 220 646 s
+LP guard totals: 1006 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 55 done 78 / 220 719 s
+LP guard totals: 1103 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1383 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 88 done 89 / 220 821 s
+LP guard totals: 1698 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 2056 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 2349 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 2597 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 101 done 100 / 220 1035 s
+LP guard totals: 2666 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 2825 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 111 done 111 / 220 1158 s
+LP guard totals: 3001 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 3335 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 3676 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 123 done 122 / 220 1331 s
+LP guard totals: 3856 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 133 done 133 / 220 1399 s
+LP guard totals: 4016 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 143 done 144 / 220 1465 s
+LP guard totals: 4096 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4174 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4263 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 155 done 155 / 220 1632 s
+LP guard totals: 4367 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4477 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4596 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4691 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 167 done 166 / 220 1878 s
+LP guard totals: 4807 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 176 done 177 / 220 1958 s
+LP guard totals: 4852 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4975 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 5148 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 189 done 188 / 220 2116 s
+LP guard totals: 5326 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 186 done 199 / 220 2200 s
+LP guard totals: 5454 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 187 done 210 / 220 2277 s
+LP guard totals: 5716 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 6035 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 6576 non-optimal HiGHS calls retried with presolve off, 0 rescues
+[stopped by TaskStop at 17:19:38 UTC after all 220 job files were written; final phase done by merge_par.py]

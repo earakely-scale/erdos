@@ -1,0 +1,36 @@
+# join_exact.py jobs-dir mode record (§5f), 2026-12-16. T=$(mktemp -d); every run: --split 0 --samples 0 --jobs $T/<dir>.
+# First: enumcut C5K2 $T/a.json --jobs $T/D (rc 0, 2 min; writes D/join_mode.json). Then: enum C5K2 $T/b.json --jobs $T/D:
+#   jobs dir $T/D was made by `join_exact.py enumcut C5K2`, not by this `enum C5K2` run: use a fresh --jobs dir   rc=1
+# The rest, in order (F = copies of D/job_00000.json and frontier.json without the record; last lines: enum_jobdir defaults):
+== enum makes E (killed after 15 s)
+jobs dir $T/E: new `enum C5K2` run (join_mode.json written)
+C5K2 branching X 115 split depth 0 samples 0 jobs dir $T/E
+frontier.json
+join_mode.json
+{"mode": "enum", "graph": "C5K2", "domain": null}
+== enumcut on E
+jobs dir $T/E was made by `join_exact.py enum C5K2`, not by this `enumcut C5K2` run: use a fresh --jobs dir
+rc=1
+== enumcut C5K3 on D (other graph)
+jobs dir $T/D was made by `join_exact.py enumcut C5K2`, not by this `enumcut C5K3` run: use a fresh --jobs dir
+rc=1
+== unmarked F
+jobs dir $T/F has files but no join_mode.json, so the command that made them is unknown: use a fresh --jobs dir (if you know they come from `enum C5K2`, write {"mode": "enum", "graph": "C5K2", "domain": null} to $T/F/join_mode.json)
+rc=1
+jobs dir $T/F has files but no join_mode.json, so the command that made them is unknown: use a fresh --jobs dir (if you know they come from `enumcut C5K2`, write {"mode": "enumcut", "graph": "C5K2", "domain": [[1, -1, 0, 0, 0, 0, 0], [1, 0, -1, 0, 0, 0, 0], [1, 0, 0, -1, 0, 0, 0], [1, 0, 0, 0, -1, 0, 0], [0, 1, 0, 0, -1, 0, 0], [0, 0, 0, 0, 0, 1, -1]]} to $T/F/join_mode.json)
+rc=1
+== resume enumcut on D
+jobs dir $T/D: resuming a `enumcut C5K2` run (join_mode.json)
+cut: domain rows of C5K2: [(1, -1, 0, 0, 0, 0, 0), (1, 0, -1, 0, 0, 0, 0), (1, 0, 0, -1, 0, 0, 0), (1, 0, 0, 0, -1, 0, 0), (0, 1, 0, 0, -1, 0, 0), (0, 0, 0, 0, 0, 1, -1)]
+cut: 0 of 0 samples moved into D (0 with a tie dropped)
+C5K2 branching X 115 split depth 0 samples 0 jobs dir $T/D
+frontier nodes (jobs) 1 frontier stats {'nodes': 1, 'sample': 0, 'cert2': 0, 'cert3': 0, 'lp_feasible': 0, 'lp_farkas': 0} 0 s
+jobs to run 0 already done 1
+subtree stats (summed over jobs): {'nodes': 234515, 'sample': 230159, 'cert2': 582459, 'cert3': 4277, 'lp_feasible': 4355, 'lp_farkas': 366} pruned branches with exact certificates 587102
+generic max-a rules 3040 up to dihedral symmetry of C5K2 1718 time 56
+LP guard totals: 0 non-optimal HiGHS calls retried with presolve off, 0 rescues
+SAME
+('../antihole/jobs/C5K2-cut', None)
+('../antihole/jobs/C5K2', None)
+('X', 'X')
+(None, None)

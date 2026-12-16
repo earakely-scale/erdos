@@ -1,0 +1,16 @@
+chunk 1 / 8 leaves so far 2057 13 s
+chunk 2 / 8 leaves so far 4864 30 s
+chunk 3 / 8 leaves so far 5864 37 s
+chunk 4 / 8 leaves so far 7065 43 s
+chunk 5 / 8 leaves so far 8361 52 s
+chunk 6 / 8 leaves so far 10029 62 s
+chunk 7 / 8 leaves so far 13113 80 s
+chunk 8 / 8 leaves so far 15370 97 s
+jobs 172 branching X 242
+subtree stats (summed over jobs): {'nodes': 2867617, 'sample': 2859127, 'cert2': 8221658, 'cert3': 27254, 'lp_feasible': 8318, 'lp_farkas': 1803} pruned branches with exact certificates 8250715
+generic max-a rules 15370 up to dihedral symmetry of C5K3 9530 time 97
+
+real	1m43.170s
+user	0m24.871s
+sys	0m0.204s
+rc=0

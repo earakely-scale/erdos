@@ -1,0 +1,20 @@
+# measure_jobs.py on the C5K4 cut jobs dir (drafts copy of jobs_C5K4, 220 jobs). Previous revision on '2 --k 2': ZeroDivisionError.
+== measure_jobs.py JOBS 2 --k 2
+job     1       7.8 s
+sample sum 14.7 s  mean 7.35 s  stdev 0.64 s
+projection 0.004 worker-h  one SE 0.000 worker-h
+all 2 jobs: 14.7 worker-s = 0.004 worker-h, longest 7.8 s (job 1); SE is 0 (K = N or equal drawn times), so no standardized discrepancy
+rc=0
+== measure_jobs.py JOBS 220
+job   213      16.5 s
+sample sum 376.9 s  mean 18.84 s  stdev 16.07 s
+projection 1.152 worker-h  one SE 0.209 worker-h
+all 220 jobs: 7167.4 worker-s = 1.991 worker-h, longest 276.1 s (job 55); full - projection = +4.01 SE
+[2]+  Done                    ( ( timeout 200 python3 -B jobdir_claim_test.py --module $TMPDIR/oldje/join_exact.py --rounds 200 --cli 0 ) > $TMPDIR/claim_old.log 2>&1; echo "rc=$?" >> $TMPDIR/claim_old.log )
+rc=0
+== measure_jobs.py JOBS 5 --k 5
+job     4       7.5 s
+sample sum 37.2 s  mean 7.44 s  stdev 0.33 s
+projection 0.010 worker-h  one SE 0.000 worker-h
+all 5 jobs: 37.2 worker-s = 0.010 worker-h, longest 7.8 s (job 1); SE is 0 (K = N or equal drawn times), so no standardized discrepancy
+rc=0

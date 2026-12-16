@@ -1,0 +1,56 @@
+cut: domain rows of C5K3: [(1, -1, 0, 0, 0, 0, 0, 0), (1, 0, -1, 0, 0, 0, 0, 0), (1, 0, 0, -1, 0, 0, 0, 0), (1, 0, 0, 0, -1, 0, 0, 0), (0, 1, 0, 0, -1, 0, 0, 0), (0, 0, 0, 0, 0, 1, -1, 0), (0, 0, 0, 0, 0, 0, 1, -1)]
+cut: 59991 of 60000 samples moved into D (9 with a tie dropped)
+C5K3 branching X 242 split depth 16 samples 59991 jobs dir <work>/jobs_cut_C5K3
+frontier nodes (jobs) 172 frontier stats {'nodes': 864, 'sample': 863, 'cert2': 177, 'cert3': 336, 'lp_feasible': 0, 'lp_farkas': 8} 1 s
+jobs to run 172 already done 0
+job 2 done 1 / 172 2 s
+job 8 done 9 / 172 5 s
+job 17 done 17 / 172 8 s
+job 19 done 25 / 172 13 s
+job 20 done 33 / 172 17 s
+job 42 done 41 / 172 23 s
+job 50 done 49 / 172 30 s
+job 58 done 57 / 172 37 s
+job 67 done 65 / 172 44 s
+job 74 done 73 / 172 55 s
+LP guard totals: 417 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 83 done 81 / 172 74 s
+job 90 done 89 / 172 82 s
+job 97 done 97 / 172 90 s
+job 81 done 105 / 172 109 s
+job 111 done 113 / 172 116 s
+LP guard totals: 989 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 120 done 121 / 172 124 s
+job 131 done 129 / 172 135 s
+job 138 done 137 / 172 146 s
+job 144 done 145 / 172 158 s
+job 154 done 153 / 172 171 s
+job 161 done 161 / 172 179 s
+LP guard totals: 1399 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 169 done 169 / 172 190 s
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 1811 non-optimal HiGHS calls retried with presolve off, 0 rescues
+
+real	25m0.066s
+user	12m11.210s
+sys	0m6.850s
+rc=124

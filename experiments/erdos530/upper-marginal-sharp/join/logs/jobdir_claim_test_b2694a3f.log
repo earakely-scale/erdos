@@ -1,0 +1,18 @@
+# python3 -B jobdir_claim_test.py --module <join_exact.py of b2694a3f> --rounds 200 --cli 0   (the previous claim_jobdir; expected to FAIL)
+# Traceback blocks of the children (FileNotFoundError: both renamed the same join_mode.json.tmp) removed; the check lines are verbatim.
+module under test: <b2694a3f>/join_exact.py
+A race: 200 dirs, both modes admitted in 9, record != winner in 10 (5 s)   FAIL
+B worst case: 200 dirs, both modes admitted in 14, record != winner in 6 (5 s) FAIL
+C before_link: killed enum left ['join_mode.json']                         FAIL
+C before_link: then enumcut refused, enum ok                               FAIL
+C before_link: record is the first successful claim                        FAIL
+C after_link: killed enum left ['join_mode.json']                          FAIL
+C after_link: then enumcut refused, enum ok                                ok
+C after_link: record is the first successful claim                         ok
+D enum_jobdir(C3 o.json --split 0) name None                               FAIL
+D enum_jobdir(--split 0 C3 o.json --samples 0 --jobs D) name D             FAIL
+D enum_jobdir(--jobs D --samples 0 C3 o.json) name D                       FAIL
+D enum_jobdir(--sp 0 C5K2 o.json) name None                                FAIL
+FAILED: 10 checks
+rc=1
+FileNotFoundError tracebacks: 18

@@ -5,6 +5,9 @@ Reads the finished job files of `enum_fast.py NAME OUT --jobs DIR` (all jobs mus
 OUT (sorted list of canonical rules, each a list of f(X) over X = 0 .. 2^n - 1) as enum_fast.py would.
 The per-leaf checks are enum_fast's, verbatim: the job prefix matches, every weight is >= 1, and the integer
 point realises every choice strictly (exact integers). Rules are kept as bytes (n <= 8) to bound memory.
+For n > 8 (or with --wide) each rule is kept as big-endian 2-byte values ('>u2', masks < 2^16) and the symmetry
+minimum is taken with numpy over all symmetries at once; '>u2' bytes sort as the value sequences do, so OUT is the
+same sorted list (checked: --wide reproduces the byte path's OUT on C5K2 and C5K3, NOTES.md §5f).
 It does not run the search: it needs the finished jobs directory of enum_fast.py (whose own final phase does the
 same work in one process, about an hour for W8). Checked: on W6 its output is byte-identical to enum_fast.py's
 (2070 rules, 207 classes, logs/merge_W6_check.log).
@@ -16,12 +19,14 @@ ap = argparse.ArgumentParser()
 ap.add_argument('name'); ap.add_argument('out')
 ap.add_argument('--jobs', required=True)
 ap.add_argument('--workers', type=int, default=4)
+ap.add_argument('--wide', action='store_true', help="use the 2-byte path (automatic for n > 8)")
 ap.add_argument('--antihole', default=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'antihole')))
 args = ap.parse_args()
 sys.path.insert(0, args.antihole)
 from graphs import graph
 n, adj, I, _, syms = graph(args.name)
-if n > 8: ap.error('bytes encoding needs n <= 8')
+if n > 16: ap.error('the 2-byte encoding needs n <= 16')
+WIDE = n > 8 or args.wide
 
 def maximal_in(X):
     c = [S for S in I if not S & ~X]
@@ -37,6 +42,19 @@ def perm_rule(f, pm):
     for X in range(1 << n): g[pm[X]] = pm[f[X]]
     return bytes(g)
 
+if WIDE:
+    import numpy as np
+    PMA = np.array(PM, dtype=np.int64)                 # (symmetries, 2^n)
+    GI = np.arange(len(PM))[:, None]
+
+    def canon_wide(r):
+        """min over symmetries of perm_rule(r, pm), each as '>u2' bytes: G[k, pm_k[X]] = pm_k[r[X]]"""
+        G = np.empty_like(PMA)
+        G[GI, PMA] = PMA[:, r]
+        G = G.astype('>u2')
+        return min(G[k].tobytes() for k in range(len(PM)))
+
+
 def work(chunk):
     tot = {}; rules = []; canon = set(); nleaves = 0
     for k, ch in chunk:
@@ -49,6 +67,11 @@ def work(chunk):
                 M = MX[X]; wS = sum(a[u] for u in range(n) if M[choice[i]] >> u & 1)
                 assert all(wS > sum(a[u] for u in range(n) if T >> u & 1) for T in M if T != M[choice[i]])
             f = {X: MX[X][choice[i]] for i, X in enumerate(branch)}
+            if WIDE:
+                ra = np.array([f.get(X, MX[X][0]) for X in range(1 << n)], dtype=np.int64)
+                rules.append(ra.astype('>u2').tobytes()); nleaves += 1
+                canon.add(canon_wide(ra))
+                continue
             r = bytes(f.get(X, MX[X][0]) for X in range(1 << n))
             rules.append(r); nleaves += 1
             canon.add(min(perm_rule(r, pm) for pm in PM))
@@ -72,4 +95,5 @@ if __name__ == '__main__':
     print('subtree stats (summed over jobs):', tot, 'pruned branches with exact certificates', tot['cert2'] + tot['cert3'] + tot['lp_farkas'], flush=True)
     symmetry = 'up to weight-preserving symmetry of' if args.name.startswith('g6:') else 'up to dihedral symmetry of'
     print('generic max-a rules', nleaves, symmetry, args.name, len(canon), 'time', round(time.time() - t0), flush=True)
-    json.dump([list(f) for f in sorted(canon)], open(args.out, 'w'))
+    if WIDE: json.dump([np.frombuffer(f, dtype='>u2').tolist() for f in sorted(canon)], open(args.out, 'w'))
+    else: json.dump([list(f) for f in sorted(canon)], open(args.out, 'w'))

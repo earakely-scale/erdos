@@ -1,0 +1,47 @@
+# 2026-12-16 rerun of the full (uncut) C5K2 enumeration through join_exact.py enum (with the join_mode.json record), for job-seconds (§5f):
+# OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B join_exact.py enum C5K2 <dir>/rules_C5K2_rerun.json --workers 3 --jobs <dir>/jobs_enum_C5K2   (load ~8-12 on 4 cores)
+Wed Dec 16 20:16:39 UTC 2026
+jobs dir <dir>/jobs_enum_C5K2: new `enum C5K2` run (join_mode.json written)
+C5K2 branching X 115 split depth 14 samples 60000 jobs dir <dir>/jobs_enum_C5K2
+frontier nodes (jobs) 1416 frontier stats {'nodes': 4417, 'sample': 4416, 'cert2': 0, 'cert3': 1324, 'lp_feasible': 0, 'lp_farkas': 262} 4 s
+jobs to run 1416 already done 0
+job 1 done 1 / 1416 4 s
+job 72 done 71 / 1416 19 s
+job 140 done 141 / 1416 32 s
+job 212 done 211 / 1416 53 s
+LP guard totals: 872 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 282 done 281 / 1416 62 s
+job 348 done 351 / 1416 76 s
+job 422 done 421 / 1416 92 s
+job 491 done 491 / 1416 102 s
+job 561 done 561 / 1416 115 s
+LP guard totals: 1903 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 628 done 631 / 1416 127 s
+job 701 done 701 / 1416 138 s
+job 772 done 771 / 1416 151 s
+job 842 done 841 / 1416 163 s
+job 912 done 911 / 1416 175 s
+LP guard totals: 2753 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 981 done 981 / 1416 186 s
+job 1052 done 1051 / 1416 195 s
+job 1121 done 1121 / 1416 206 s
+job 1177 done 1191 / 1416 217 s
+job 1261 done 1261 / 1416 226 s
+job 1331 done 1331 / 1416 237 s
+LP guard totals: 3965 non-optimal HiGHS calls retried with presolve off, 0 rescues
+job 1401 done 1401 / 1416 246 s
+LP guard totals: 4084 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4084 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4084 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4084 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4084 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4084 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4084 non-optimal HiGHS calls retried with presolve off, 0 rescues
+LP guard totals: 4084 non-optimal HiGHS calls retried with presolve off, 0 rescues
+subtree stats (summed over jobs): {'nodes': 2617630, 'sample': 2594030, 'cert2': 6539790, 'cert3': 42096, 'lp_feasible': 22184, 'lp_farkas': 3822} pruned branches with exact certificates 6585708
+generic max-a rules 34360 up to dihedral symmetry of C5K2 1718 time 721
+LP guard totals: 4084 non-optimal HiGHS calls retried with presolve off, 0 rescues
+rc=0
+Wed Dec 16 20:28:42 UTC 2026
+$ cmp <dir>/rules_C5K2_rerun.json logs/rules_exact_C5K2.json   -> identical
+$ sum of the 1416 job files' "seconds": 715.9 worker-s (longest 6.0 s)

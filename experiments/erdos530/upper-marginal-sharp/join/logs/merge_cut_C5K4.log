@@ -1,0 +1,40 @@
+chunk 1 / 32 leaves so far 90 2 s
+chunk 2 / 32 leaves so far 206 3 s
+chunk 3 / 32 leaves so far 328 3 s
+chunk 4 / 32 leaves so far 529 7 s
+chunk 5 / 32 leaves so far 849 10 s
+chunk 6 / 32 leaves so far 1197 10 s
+chunk 7 / 32 leaves so far 1354 10 s
+chunk 8 / 32 leaves so far 1715 17 s
+chunk 9 / 32 leaves so far 2225 21 s
+chunk 10 / 32 leaves so far 2907 24 s
+chunk 11 / 32 leaves so far 3504 30 s
+chunk 12 / 32 leaves so far 6385 40 s
+chunk 13 / 32 leaves so far 7229 40 s
+chunk 14 / 32 leaves so far 8175 43 s
+chunk 15 / 32 leaves so far 9032 48 s
+chunk 16 / 32 leaves so far 10047 56 s
+chunk 17 / 32 leaves so far 11167 61 s
+chunk 18 / 32 leaves so far 12539 62 s
+chunk 19 / 32 leaves so far 13722 66 s
+chunk 20 / 32 leaves so far 16688 104 s
+chunk 21 / 32 leaves so far 19629 108 s
+chunk 22 / 32 leaves so far 22805 113 s
+chunk 23 / 32 leaves so far 26670 126 s
+chunk 24 / 32 leaves so far 30431 172 s
+chunk 25 / 32 leaves so far 34789 177 s
+chunk 26 / 32 leaves so far 39774 182 s
+chunk 27 / 32 leaves so far 43938 192 s
+chunk 28 / 32 leaves so far 45854 208 s
+chunk 29 / 32 leaves so far 48569 212 s
+chunk 30 / 32 leaves so far 52428 219 s
+chunk 31 / 32 leaves so far 56636 228 s
+chunk 32 / 32 leaves so far 61108 236 s
+jobs 220 branching X 497
+subtree stats (summed over jobs): {'nodes': 25706310, 'sample': 25650515, 'cert2': 83611504, 'cert3': 130721, 'lp_feasible': 55575, 'lp_farkas': 6834} pruned branches with exact certificates 83749059
+generic max-a rules 61108 up to dihedral symmetry of C5K4 40538 time 236
+
+real	4m9.102s
+user	5m3.500s
+sys	0m7.787s
+rc=0

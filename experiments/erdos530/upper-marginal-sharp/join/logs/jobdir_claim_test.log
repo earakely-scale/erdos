@@ -1,0 +1,25 @@
+# python3 -B jobdir_claim_test.py --rounds 200 --cli 5   (2026-12-16, this revision of join_exact.py; load ~15 on 4 CPUs)
+module under test: join_exact.py
+A race: 200 dirs, both modes admitted in 0, record != winner in 0 (11 s)   ok
+B worst case: 200 dirs, both modes admitted in 0, record != winner in 0 (10 s) ok
+C before_link: killed enum left ['.join_mode.json.1631.2368fa6de118c37d.tmp'] ok
+C before_link: then enumcut ok, enum refused                               ok
+C before_link: record is the first successful claim                        ok
+C after_link: killed enum left ['.join_mode.json.1634.ee9a7c4e0a18536b.tmp', 'join_mode.json'] ok
+C after_link: then enumcut refused, enum ok                                ok
+C after_link: record is the first successful claim                         ok
+D enum_jobdir(C3 o.json --split 0) name C3                                 ok
+D enum_jobdir(--split 0 C3 o.json --samples 0 --jobs D) name C3            ok
+D enum_jobdir(--jobs D --samples 0 C3 o.json) name C3                      ok
+D enum_jobdir(--sp 0 C5K2 o.json) name C5K2                                ok
+E 00: new ['enumcut'], refused ['enum'], fresh enum rc 1 refused           ok
+E 01: new ['enum'], refused ['enumcut'], fresh enum rc 124 reruns job 0    ok
+E 02: new ['enum'], refused ['enumcut'], fresh enum rc 124 reruns job 0    ok
+E 03: new ['enum'], refused ['enumcut'], fresh enum rc 124 reruns job 0    ok
+E 04: new ['enum'], refused ['enumcut'], fresh enum rc 124 reruns job 0    ok
+E winners over 5 CLI races: {'enum': 4, 'enumcut': 1} (182 s)
+ALL PASS
+
+real	3m22.642s
+user	1m6.458s
+sys	0m9.030s

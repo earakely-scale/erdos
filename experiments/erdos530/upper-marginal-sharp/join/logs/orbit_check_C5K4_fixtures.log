@@ -1,0 +1,17 @@
+== fixture: cut = {leaf1}, full = {leaf2} (another orbit) -> expect FAIL rc 1
+cut leaves 1 distinct rules 1 recorded choices == recomputed: True
+full job 1 leaves 1 with an image among the cut leaves 0
+total 1 found 0 MISSING 1
+FAIL: 1 leaves have no image among the cut leaves
+rc=1
+== fixture: cut = {leaf1}, full = {leaf1} -> expect PASS rc 0
+cut leaves 1 distinct rules 1 recorded choices == recomputed: True
+full job 1 leaves 1 with an image among the cut leaves 1
+total 1 found 1 MISSING 0
+PASS: every full-job leaf has an image among the cut leaves
+rc=0
+== no ids -> usage, rc 1
+rc=1
+== empty cut dir -> FAIL
+FAIL: no cut leaves in $T/orb/empty
+rc=1

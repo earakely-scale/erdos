@@ -1,0 +1,29 @@
+$ python3 -B measure_jobs.py "$cut/jobs_C5K4" 220      # (rerun 2026-12-16 on the 220 job files of the §5f run)
+sample: 20 of 220 jobs, random.Random(530).sample, sorted
+job     8       9.4 s
+job    14      20.2 s
+job    23      41.2 s
+job    27       6.6 s
+job    43      52.8 s
+job    57       8.2 s
+job    84      45.0 s
+job    99       8.3 s
+job   100       7.0 s
+job   125       8.3 s
+job   129       8.9 s
+job   141      15.6 s
+job   142      14.7 s
+job   155      54.1 s
+job   162      11.3 s
+job   180      25.5 s
+job   191       6.0 s
+job   202       7.9 s
+job   207       9.4 s
+job   213      16.5 s
+sample sum 376.9 s  mean 18.84 s  stdev 16.07 s
+projection 1.152 worker-h  one SE 0.209 worker-h
+all 220 jobs: 7167.4 worker-s = 1.991 worker-h, longest 276.1 s (job 55); full - projection = +4.01 SE
+
+$ sha256sum "$cut/C5K4.json"      # merge_par.py output (logs/merge_cut_C5K4.log), = gunzip of logs/rules_exact_C5K4.json.gz
+cc675c6ebe60799ee9811a306f60be969bb4be30aec13747c739abc6b6a539b9  <cut>/C5K4.json
+cc675c6ebe60799ee9811a306f60be969bb4be30aec13747c739abc6b6a539b9  -

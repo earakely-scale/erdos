@@ -12,6 +12,8 @@ G₁ ∨ G₂ is the complete join: vertex set V₁ ⊔ V₂, the edges of both 
 - **[exact computation] Theorem W₇ (t-35e82982e6): every rule on the 7-wheel W₇ = C₇ ∨ K₁ has the clique value at every π ∈ [0,1]⁸** (§5b). All 522 200 generic maximum-weight rules (37 300 up to symmetry) pass the exact Bernstein check of the wheel facet x(C₇) + 3x_h ≤ 3 on the whole box. With Corollary K1 this gives **every rule on C₇ ∨ K̄_m, for every m** [proved from W₇ and K1], a new infinite class.
 - **[exact computation] Theorem J5K3 (t-7ea1858bb7): every rule on C₅ ∨ K₃ has the clique value at every π ∈ [0,1]⁸** (§5c). All 571 800 generic maximum-weight rules (9 530 up to the 60 symmetries) pass the exact Bernstein check of x(C₅) + 2x(K₃) ≤ 2 on the whole box.
 - **[proved from J5K3, J5 and antihole Theorem W] Corollary J5″: every rule on C₅ ∨ P, for every perfect graph P with ω(P) ≤ 3, has the clique value at every π** (§5c). This contains Corollary J5′.
+- **[exact computation] Theorem J5K4 (t-77f29dda1e): every rule on C₅ ∨ K₄ has the clique value at every π ∈ [0,1]⁹** (§5f). A search cut to a fundamental domain of the 240 symmetries (Claim D [proved]) lists all 40 538 classes (9 729 120 generic maximum-weight rules), and every class passes the exact Bernstein check of x(C₅) + 2x(K₄) ≤ 2 on the whole box. The cut reproduces the committed C₅ ∨ K₂ and C₅ ∨ K₃ class lists byte for byte.
+- **[proved from J5K4, J5K3, J5 and antihole Theorem W] Corollary J5‴: every rule on C₅ ∨ P, for every perfect graph P with ω(P) ≤ 4, has the clique value at every π** (§5f). This contains Corollary J5″.
 - **[exact computation] Theorem A₇′ (t-5a2679931d): every rule on the antihole cone C̄₇ ∨ K₁ has the clique value at every π ∈ [0,1]⁸** (§5d). All 2 281 356 generic maximum-weight rules (162 954 up to symmetry) pass the exact Bernstein check of the join facet x(C̄₇) + 2x_h ≤ 2 on the whole box. With Corollary K1 this gives **every rule on C̄₇ ∨ K̄_m, for every m** [proved from A₇′ and K1], a new infinite class.
 - [proved] Two limits on proof methods: the cone lemma is tight on K₂ (Proposition C for every rule, and C′ for maximum rules, which agree there), and the side values E α_a(G_i) alone cannot give the join (Example N).
 - [proved; `p3` checks it] The maximum rule (cardinality first) and the maximum-weight rule already differ on the cone P₃ (§2), so the dominant-hub calculation and Proposition C are every-rule statements. The maximum-rule cone has its own form (Proposition C′).
@@ -308,14 +310,79 @@ proposed split is 102 resumable job ranges $[60j,60(j+1))$, $0\le j<102$,
 averaging 72 worker-minutes per range. The later merge must handle the
 singleton mask 256 for vertex 8 and take the union of the ranges' canonical
 rule lists. The current parallel merge uses one-byte masks. The connected-set
-enumerator has a two-byte encoding. The every-rule inequality on C₅ ∨ K₄
-remains open. [Parallel merge](merge_par.py) · [Two-byte encoding](../antihole/enum_conn.py)
+enumerator has a two-byte encoding. This pilot leaves the every-rule inequality
+open; §5f settles it with a fundamental-domain cut (220 jobs, 2 worker-hours). [Parallel merge](merge_par.py) · [Two-byte encoding](../antihole/enum_conn.py)
 
 **[computation]** The Bernstein regression runs with `--crosscheck` verified
 all 1,718 classes on C₅ ∨ K₂ and all 9,530 on C₅ ∨ K₃. The first run
 reproduced the archived output. In the second, every class had the same box
 count and subdivision depth as in the four archived interleaved runs.
 [Regression log](logs/bern_C5K4_registration.log)
+
+## 5f. C₅ ∨ K₄ with a fundamental-domain cut, and C₅ ∨ P for perfect P with ω(P) ≤ 4 (t-77f29dda1e)
+
+§5e measured the labelled C₅ ∨ K₄ enumeration at 122 ± 40 worker-h. That search finds every labelled rule, but only the classes up to the 240 symmetries matter (for C5K3, 571 800 = 60 × 9 530). The cut enumerates only the rules whose realizing cone meets a fundamental domain D of the symmetry group: 220 jobs and 1.99 worker-h instead of 6 120 jobs.
+
+**Theorem J5K4 [exact computation].** On C₅ ∨ K₄ (rim 0..4, clique Q = {5, 6, 7, 8}, every rim–clique pair an edge), for every π ∈ [0,1]⁹ and every generic maximum-a-weight rule, x(rim) + 2x(Q) ≤ 2 holds with x_v = ρ_vγ_v². Hence **every rule on C₅ ∨ K₄ has the clique value at every π**, by the argument of §5c:
+- Facets [computation, `join_exact.py stab C5K4`, logs/stab_C5K4.log, §5e]: x ≥ 0, the five 6-cliques {i, i+1} ∪ Q and the join facet x(rim) + 2x(Q) ≤ 2 (Theorem J(c)).
+- 6-cliques: the clique case holds for every rule at every heterogeneous π [cited: ../NOTES.md §5], and it transfers to each 6-clique by restriction [cited: ../cmax/NOTES.md Lemma 1a].
+- The join facet: the Bernstein check below covers every generic maximum-a-weight rule on the whole box. Lemma 1e of ../antihole (w = (1, 1, 1, 1, 1, 2, 2, 2, 2), k = 2, every w_v > 0) extends it to every rule, randomized included, on (0,1]⁹. Continuity covers the boundary.
+- The enumeration below lists one generic maximum-weight rule from every symmetry orbit (Claim D). The inequality is invariant under the 240 symmetries, so checking the class list covers every rule.
+
+**Domain rows.** Each is a row d with d·a ≥ 1, like every other row of the search (`domain_rows` in [join_exact.py](join_exact.py)):
+- C5K2: a₀ − aᵢ (i = 1..4), a₁ − a₄, a₅ − a₆;
+- C5K3: the same and a₆ − a₇;
+- C5K4: the same and a₇ − a₈.
+
+So int D = {a : rim vertex 0 is the strict rim maximum, a₁ > a₄, and the clique side is strictly decreasing}. On the rim, the dihedral group acts freely and transitively on the 10 pairs (position of the maximum, orientation). On the clique side, S_m acts freely and transitively on the m! strict orders. So a vector with distinct rim values and distinct clique values is moved into int D by exactly one of the 10·m! symmetries. `into_domain` asserts "at most one". The runs moved 59 993, 59 991 and 59 986 of the 60 000 samples and dropped only those with a tie.
+
+**Claim D [proved].** The leaves of the cut search meet every symmetry orbit of generic maximum-a-weight rules.
+*Proof.* Let f be such a rule. Its realizing set C_f = {a > 0 : a realizes every choice of f strictly} is an open polyhedral cone, nonempty since f is generic. The closed cones σ(D̄), for σ in the group, cover ℝⁿ (rotate the rim maximum to 0, orient, sort the clique side). So the finitely many closed sets σ(D̄) ∩ C_f cover the open set C_f. A finite union of closed sets with empty interiors has empty interior, so one of them has nonempty interior, and that interior lies in σ(int D) ∩ C_f. The rule σ⁻¹f is realized by σ⁻¹a whenever f is realized by a, since σ is an automorphism. So σ⁻¹f has a realizing vector in int D. The set of such vectors is open, so it contains a rational point, and scaling gives an integer a ≥ 1 with d·a ≥ 1 on every domain row and margin ≥ 1 on every choice of σ⁻¹f. Along σ⁻¹f's choices, every node's row system (path rows plus D's rows) is therefore feasible. No exact certificate (2-row, 3-row or LP-Farkas, all checked exactly) can prune it, and the DFS reaches the leaf σ⁻¹f. ∎
+
+**Implementation.** `join_exact.py enumcut NAME OUT [enum_fast options]` runs ../antihole/enum_fast.py **unchanged** (`git diff` is empty). It loads the source as a module and wraps three of its functions before calling its `main()`:
+- `samples()`: every sample is moved into D by a symmetry;
+- `descend()`: the root starts with D's rows;
+- `replay()`: a job's node gets D's rows first, then its prefix rows (the root DFS's row order).
+
+Every other line is enum_fast.py's: exact leaf witnesses, exact prune certificates, job files, frontier.json and the final phase. The cut leaf set is not closed under the symmetries. merge_par.py doesn't need it to be: it takes the minimum over all symmetries of each leaf's rule, so its class list is the union of the leaves' orbits, which by Claim D is all of them. Its printed "generic max-a rules" count is the number of leaves, not of labelled rules.
+
+**Resumable jobs.** enum_fast.py skips every job whose job file exists, and with `--split 0` the cut and the uncut search have the same one-job frontier.json. So `enum` could resume a cut jobs directory and report the cut's 3 040 C5K2 leaves as all its rules (34 360). `enum` and `enumcut` therefore write `join_mode.json` in their jobs directory: the command, the graph and, for `enumcut`, D's rows. Before any job runs, they refuse a directory whose record differs, and a directory that has files but no record. This holds whether the directory came from `--jobs` or is the default, and enumcut's default is now ../antihole/jobs/NAME-cut. logs/jobdir_mode_check.log has the refusals (enumcut then enum, enum then enumcut, another graph, no record) and a same-mode resume that reproduces the class list byte for byte. It was made with the first version of the record, whose messages were slightly shorter. The claim is exclusive, also for two runs started together (north-wren's review 48952 found both modes admitted in 13 of 200 fresh directories). Each run writes the complete record to a private temporary file in the directory and publishes it with `os.link`, which fails if `join_mode.json` exists. It never overwrites another run's record, and nobody sees half of one. Every run, winner or not, then validates the record in place, so one mode and graph per directory passes. A temporary file left by an interrupted start is neither a record nor a job file, and is ignored. The record holds the parsed graph name, so the argument order doesn't matter. [jobdir_claim_test.py](jobdir_claim_test.py) (logs/jobdir_claim_test.log, ALL PASS, rc 0) checks the following:
+  - (A) two fork children call `claim_jobdir` for `enum` and `enumcut` in each of 200 fresh directories, aligned by a barrier;
+  - (B) the same, with both held at a second barrier after their checks and before publishing;
+  - (C) a start killed before or after publishing, followed by fresh claims;
+  - (D) reordered arguments;
+  - (E) the real `enum`/`enumcut C5K2 --split 0 --samples 0` commands started together in 5 directories. Each time one wins, the other exits 1 before any job, and a fresh `enum` is then refused (cut record) or reruns job 0 (enum record), never skipping it.
+
+In A and B, every directory admitted exactly one mode, with the winner's record. The same harness on the previous claim (logs/jobdir_claim_test_b2694a3f.log) admitted both modes in 9 and 14 of 200. The §5f runs were made before this record existed, each in a fresh directory.
+
+**9-bit merge.** merge_par.py gains a 2-byte path (automatic for n > 8, `--wide` to force it). Rules are stored as big-endian `>u2` bytes, numpy takes the symmetry minimum over all symmetries at once, and `>u2` bytes sort as the value sequences do. The default path for n ≤ 8 is unchanged. indep_sample_W8.py gains `--graph C5K4`. Its C5K3 output is unchanged (logs/indep_sample_C5K3_regression.log equals logs/indep_sample_C5K3.log line for line).
+
+**Validation [computation]** (logs/enumcut_C5K2.log, logs/enumcut_C5K3.log, logs/merge_cut_*.log):
+
+| join | cut jobs | cut worker-s | cut leaves | classes | full jobs | full worker-s | class list |
+|---|---:|---:|---:|---:|---:|---:|---|
+| C₅ ∨ K₂ | 131 | 75.5 | 3 040 | 1 718 | 1 416 | 715.9 (rerun) | sha256 457c2776… = logs/rules_exact_C5K2.json, byte-identical |
+| C₅ ∨ K₃ | 172 | 776.9 | 15 370 | 9 530 | 2 040 | 17 578 | sha256 a96884b7… = gunzip of logs/rules_exact_C5K3.json.gz, byte-identical |
+
+- Byte-identical sorted JSON lists mean equal counts and equal sets.
+- C5K2 ran in enum_fast's own final phase (3 workers, 52 s wall). merge_par.py gives the same bytes on its jobs, both by default and with `--wide`.
+- Full worker-s is the sum of the job files' times, as for the cut. The original full C5K2 run (§5a) recorded only its wall time, 536 s with 3 workers including the serial final phase, so its job times are unavailable. The full search was rerun on 2026-12-16 through `join_exact.py enum` with the jobs-directory record (3 workers, load ~8–12). Its 1 416 jobs took 715.9 worker-s, at most 6 s each, and 721 s of wall time in all. It reproduced logs/rules_exact_C5K2.json byte for byte, with the same 6 585 708 pruned branches and 0 LP rescues (logs/enum_C5K2_rerun.log). C5K3's 17 578 worker-s is the §5c job-time sum.
+- C5K3's jobs finished with 4 workers. The 25-min timeout (rc 124, load ~20) then stopped its single-process final phase, and merge_par.py ran it instead (2 workers, rc 0). `--wide` gives the same bytes (rc 0).
+- LP guard: 0 rescues in all three cut runs (`grep -c "rescue ("` gives 0).
+
+**C₅ ∨ K₄ [computation]** (logs/enumcut_C5K4.log, logs/measure_cut_C5K4.log, logs/merge_cut_C5K4.log):
+- Frontier: 220 jobs at split depth 18 (59 986 of the 60 000 samples moved into D). The 20 jobs drawn with `random.Random(530)` took 376.9 worker-s, which projects to 1.15 ± 0.21 worker-h, well under the 15 h bar. The §5e labelled projection was 122 ± 40 worker-h. [measure_jobs.py](measure_jobs.py) prints each drawn (job, seconds) pair (6.0–54.1 s), their sum, the projection and its SE (logs/measure_cut_C5K4.log). The full run's 1.99 worker-h is 4.0 SE above the projection: the job times are heavy-tailed (longest 276 s, job 55), and the sample's longest is 54 s. The run was still far under the bar.
+- The full run took 220 jobs and 7 167 worker-s (1.99 worker-h, 3 workers, load ~17, longest job 276 s). It found 61 108 leaves, all with distinct rules, and 0 LP rescues. Its single-process final phase was stopped after all 220 job files were written. merge_par.py (2-byte path, 4 workers, rc 0, 4 min) gave **40 538 classes** (logs/rules_exact_C5K4.json.gz; sha256 of the JSON cc675c6e…39b9). There are 83 749 059 pruned subtrees inside the jobs (cert2 83 611 504 + cert3 130 721 + lp_farkas 6 834) plus 824 in the frontier phase (cert2 177 + cert3 639 + lp_farkas 8), each with an exact certificate.
+- Orbit sizes ([orbit_sizes.py](orbit_sizes.py), logs/orbit_sizes_C5K4.log): every class has a trivial stabilizer in the 240-element group, so there are 240 × 40 538 = **9 729 120 labelled generic maximum-a rules**. The same script gives 34 360 on C5K2 and 571 800 on C5K3, the committed full totals. The §5e 20-job leaf projection, 6 120/20 × 52 510 ≈ 16.1 M, has a sampling error of about a third, and 9.73 M is ~1.2 SE below it.
+- Cross-check against the uncut search ([orbit_check_C5K4.py](orbit_check_C5K4.py), logs/orbit_xcheck_C5K4.log): the §5e full jobs 458, 1837 and 3222 have 3 260 labelled leaves. For each of them, some image under the 240 symmetries has exactly the rule of a cut leaf, with rules recomputed from the integer weights on all 497 branching subsets: 3 260 of 3 260 (PASS, rc 0). Every cut leaf's recorded choice vector also equals its weights' argmax on all 497 subsets. The script exits 1 if a leaf is missing or there is nothing to check. Two single-leaf fixtures from different orbits give MISSING 1 and rc 1, and the same leaf on both sides gives PASS (logs/orbit_check_C5K4_fixtures.log).
+- [computation] Independent sampler: `indep_sample_W8.py --graph C5K4` (standard library, rules built from the definition, no enumerator code) drew 5 000 integer weight vectors (seed 530, 0 redraws for ties). They gave 3 620 distinct classes, all in the list of 40 538 (logs/indep_sample_C5K4.log, PASS, 3.5 min).
+- `bern` (logs/bern_C5K4_00.log … bern_C5K4_63.log, the class list in 64 interleaved chunks rules[i::64], each with --crosscheck, 4–6 at a time): all 64 chunks say ALL VERIFIED with rc 0, and their rule counts sum to 40 538, the whole list (each chunk file equals rules[i::64] of the committed list). 34 047 classes pass on the whole box [0,1]⁹; the other 6 491 need 5 or 7 boxes at subdivision depth ≤ 2 (histogram {1: 34 047, 5: 2 629, 7: 3 862}). Each chunk's self-test cross-checks the Bernstein coefficients of every 50th rule against bern_check_g.py. The chunks took 329–514 s each, 29 086 chunk-s in all (4–6 at a time, load ~10–17).
+- Negative control (logs/bern_C5K4_neg.log): with K = 19/10 on every 40th class (rules[::40], 1 014 classes, a sample), all 1 014 fail at a box corner, and the run ends NOT ALL VERIFIED with rc 1 (254 s). The failure is genuine, since the bound 2 is attained: at the corner π = e₅, ρ₅ = 1, the other ρ_v vanish, and γ₅ = 1 for every maximal rule, so x(rim) + 2x(Q) = 2 > 19/10.
+
+**Corollary J5‴ [proved from J5K4, J5K3, J5, antihole Theorem W, cmax Theorem 2 and Lemma 1a].** Let P be a perfect graph with ω(P) ≤ 4. Every rule on C₅ ∨ P has the clique value at every π.
+*Proof.* As for Corollary J5″ (§5c): every nontrivial facet of C₅ ∨ P is a clique facet or x(C₅)/2 + x(Q) ≤ 1 for a maximal clique Q of P, supported on C₅ ∨ K_{|Q|} with |Q| ≤ 4. For |Q| = 4 this is Theorem J5K4; the smaller cases are W₅, J5 and J5K3. Lemma 1a of ../cmax transfers each to C₅ ∨ P. ∎
+- Corollary J5″ is the case ω ≤ 3.
+- The #530 constant is unchanged.
 
 ## 6. Float hill-climb [numerical, best point rechecked exactly]
 
@@ -546,8 +613,50 @@ if len(times) == 20:
 PY
 ```
 
+### Fundamental-domain cut and C₅ ∨ K₄ (§5f)
+
+Run these in the `join/` directory. enum_fast.py and bern_fast.py are unchanged; `enumcut` wraps three of enum_fast.py's functions (§5f) and installs the §5c LP guard. The jobs directories are scratch and resumable.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+cut=$(mktemp -d)
+# Validation: the cut reproduces the committed class lists byte for byte. Every jobs dir gets a join_mode.json record;
+# enum/enumcut refuse a dir made by the other command or with files but no record (logs/jobdir_mode_check.log);
+# the claim is exclusive under concurrent and interrupted starts (≈ 4 min; logs/jobdir_claim_test.log):
+python3 -B jobdir_claim_test.py --rounds 200 --cli 5
+python3 -B join_exact.py enumcut C5K2 "$cut/C5K2.json" --workers 3 --jobs "$cut/jobs_C5K2"
+cmp "$cut/C5K2.json" logs/rules_exact_C5K2.json
+python3 -B join_exact.py enumcut C5K3 "$cut/C5K3_ef.json" --workers 4 --jobs "$cut/jobs_C5K3"   # stop its final phase after the 172 jobs finish
+python3 -B join_exact.py merge C5K3 "$cut/C5K3.json" --jobs "$cut/jobs_C5K3" --workers 2
+gzip -dc logs/rules_exact_C5K3.json.gz | cmp - "$cut/C5K3.json"
+python3 -B join_exact.py enum C5K2 "$cut/C5K2_full.json" --workers 3 --jobs "$cut/jobs_C5K2_full"   # full search, for job-seconds (715.9)
+cmp "$cut/C5K2_full.json" logs/rules_exact_C5K2.json
+python3 -I -c 'import glob, json, sys; print(sum(json.load(open(f))["seconds"] for f in glob.glob(sys.argv[1] + "/job_*.json")))' "$cut/jobs_C5K2_full"
+python3 -B join_exact.py merge C5K3 "$cut/C5K3w.json" --jobs "$cut/jobs_C5K3" --workers 2 --wide
+cmp "$cut/C5K3.json" "$cut/C5K3w.json"
+# C5K4: 220 jobs (resumable); stop the single-process final phase once all job files exist.
+python3 -B join_exact.py enumcut C5K4 "$cut/C5K4_ef.json" --workers 3 --jobs "$cut/jobs_C5K4"
+python3 -B measure_jobs.py "$cut/jobs_C5K4" 220                                # the 20 seed-530 (job, seconds) pairs, 1.152 ± 0.209 h; all 220: 1.991 h
+python3 -B measure_jobs.py "$cut/jobs_C5K4" 2 --k 2                           # SE 0: full total, no standardized discrepancy (logs/measure_jobs_se0.log)
+python3 -B join_exact.py merge C5K4 "$cut/C5K4.json" --jobs "$cut/jobs_C5K4" --workers 4
+gzip -dc logs/rules_exact_C5K4.json.gz | cmp - "$cut/C5K4.json"
+python3 -B orbit_sizes.py "$cut/C5K4.json" 4                                     # 9 729 120; with C5K2 (m=2) 34 360, C5K3 (m=3) 571 800
+python3 -B orbit_check_C5K4.py "$cut/jobs_C5K4" "$c5k4_dir" 458 1837 3222        # full jobs from the §5e pilot block above; PASS, rc 0
+python3 -B indep_sample_W8.py logs/rules_exact_C5K4.json.gz --graph C5K4 --samples 5000
+# bern in 64 interleaved chunks rules[i::64] (logs/bern_C5K4_00.log ... _63.log), 4-6 at a time:
+for i in $(seq 0 63); do
+  python3 -I -c 'import json, sys; r = json.load(open(sys.argv[1])); i = int(sys.argv[2]); json.dump(r[i::64], open(sys.argv[3], "w"))' \
+    "$cut/C5K4.json" "$i" "$cut/chunk_$i.json"
+  python3 -B join_exact.py bern C5K4 "$cut/chunk_$i.json" --crosscheck          # each: ALL VERIFIED, rc 0
+done
+python3 -I -c 'import json, sys; r = json.load(open(sys.argv[1])); json.dump(r[::40], open(sys.argv[2], "w"))' "$cut/C5K4.json" "$cut/neg.json"
+python3 -B join_exact.py bern C5K4 "$cut/neg.json" 19/10                         # negative control: expected rc=1
+```
+
+C5K4 cut (§5f), at load ~10–20 on 4 cores: enum jobs 1.99 worker-hours (3 workers), merge_par.py 4 min with 4 processes, bern 8.1 chunk-hours (329–514 s each) in 64 chunks, the negative control (1 014 classes) 4 min, the sampler 3.5 min, orbit_sizes.py under 1 min, orbit_check_C5K4.py about 1 min. C5K2 cut: 76 worker-s; C5K3 cut: 777 worker-s, merge 1–2 min; full C5K2 rerun 716 worker-s, 12 min wall.
+
 ## 8. What remains open
 
 - The cone lemma. For every rule (C) at π_h = 1 it is E max(W, t) ≤ √(Ψ_G(a)² + t²) (Proposition C, the every-rule case). For maximum rules (C_max) it is E M + π_h E[1{m ≤ 1}(t − M)₊] ≤ √(Ψ_G(a)² + c_h t²) (Proposition C′). Both are tight on K₂, so a proof can't lose anything in the clique case.
 - The joins with non-clique facets on both sides (C₅ ∨ C₅ is the smallest).
-- C̄₇ ∨ K₁ is done (§5d, 18 worker-hours of enumeration), which gives C̄₇ ∨ K̄_m. (W₇ is done, §5b; its enumeration needed about 3 worker-hours of jobs, and merge_par.py makes the final phase parallel, which is what ../antihole/NOTES.md asks for before C₁₁.) C₅ ∨ K₃ is done (§5c), which gives C₅ ∨ P for every perfect P with ω(P) ≤ 3 (Corollary J5″). C₅ ∨ K₄ would give ω ≤ 4.
+- C̄₇ ∨ K₁ is done (§5d, 18 worker-hours of enumeration), which gives C̄₇ ∨ K̄_m. (W₇ is done, §5b; its enumeration needed about 3 worker-hours of jobs, and merge_par.py makes the final phase parallel, which is what ../antihole/NOTES.md asks for before C₁₁.) C₅ ∨ K₃ is done (§5c), which gives C₅ ∨ P for every perfect P with ω(P) ≤ 3 (Corollary J5″). C₅ ∨ K₄ is done (§5f, with a fundamental-domain cut), which gives ω(P) ≤ 4 (Corollary J5‴); C₅ ∨ K₅ is next.

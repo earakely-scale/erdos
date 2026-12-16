@@ -6,24 +6,26 @@ from the definition (no enumerator code) and check that each one's class is in t
   (the rim's dihedral group, hub fixed).
 --graph C5K3 (C₅ ∨ K₃): rim 0..4 (i ~ i±1 mod 5), triangle {5, 6, 7}, every rim-triangle pair an edge; 60 symmetries
   (the rim's dihedral group × S₃ on the triangle).
+--graph C5K4 (C₅ ∨ K₄, n = 9): rim 0..4, clique {5, 6, 7, 8}, every rim-clique pair an edge; 240 symmetries
+  (the rim's dihedral group × S₄ on the clique).
 --graph A7K1 (C̄₇ ∨ K₁): antihole 0..6 (i ~ j iff |i − j| mod 7 ∉ {1, 6}), hub 7 adjacent to every antihole vertex;
   14 symmetries (the dihedral group of 0..6, hub fixed).
 For weights a > 0 in general position, f_a(X) is the maximum-a-weight independent subset of X. Its class is the minimum
 over the symmetries of the relabelled rule, the same canonical form as enum_fast.py / merge_par.py. Integer weights in
 [1, 10^9]; a draw with a weight tie between two maximal candidates is redrawn, so every sampled rule is generic.
-Usage: python3 indep_sample_W8.py RULES.json[.gz] [--graph W8|C5K3|A7K1] [--samples 5000] [--seed 530]"""
+Usage: python3 indep_sample_W8.py RULES.json[.gz] [--graph W8|C5K3|C5K4|A7K1] [--samples 5000] [--seed 530]"""
 import argparse, gzip, itertools, json, random
 if not __debug__:
     raise RuntimeError("run with assertions enabled")
 ap = argparse.ArgumentParser()
 ap.add_argument('rules')
-ap.add_argument('--graph', choices=('W8', 'C5K3', 'A7K1'), default='W8')
+ap.add_argument('--graph', choices=('W8', 'C5K3', 'C5K4', 'A7K1'), default='W8')
 ap.add_argument('--samples', type=int, default=5000)
 ap.add_argument('--seed', type=int, default=530)
 args = ap.parse_args()
 if args.samples < 1:
     ap.error('--samples must be >= 1')
-n = 8
+n = 9 if args.graph == 'C5K4' else 8
 adj = [0] * n
 def edge(i, j):
     adj[i] |= 1 << j; adj[j] |= 1 << i
@@ -46,18 +48,19 @@ elif args.graph == 'A7K1':
         for refl in (False, True):
             perms.append([((r - v) if refl else (v + r)) % 7 for v in range(7)] + [7])
     n_indep, n_perms = 16, 14
-else:
+else:   # C5K3 or C5K4: rim 0..4, clique K = 5..n-1
+    K = tuple(range(5, n))
     for i in range(5):
         edge(i, (i + 1) % 5)
-        for t in (5, 6, 7):
+        for t in K:
             edge(i, t)
-    for t, u in ((5, 6), (5, 7), (6, 7)):
+    for t, u in itertools.combinations(K, 2):
         edge(t, u)
     for r in range(5):
         for refl in (False, True):
-            for tri in itertools.permutations((5, 6, 7)):
+            for tri in itertools.permutations(K):
                 perms.append([((r - v) if refl else (v + r)) % 5 for v in range(5)] + list(tri))
-    n_indep, n_perms = 14, 60
+    n_indep, n_perms = 1 + n + 5, 10 * len(list(itertools.permutations(K)))
 indep = [S for S in range(1 << n) if all(not (adj[u] & S) for u in range(n) if S >> u & 1)]
 assert len(indep) == n_indep
 assert len(set(map(tuple, perms))) == len(perms) == n_perms
