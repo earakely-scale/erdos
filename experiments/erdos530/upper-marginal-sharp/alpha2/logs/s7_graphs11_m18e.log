@@ -1,0 +1,55 @@
+== n = 11, m = 18, part E (t-569d827543): final passes over the cache that the resumed runs built (CACHE = cache11.jsonl, s7-graphs = main's s7_graphs.c, cc -O3 -std=c11 -Wall -Wextra -Werror)
+== pass 1/4: exact runs of #1 (9 chunks)
+$ python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 18 --jobs 4 --graphs 'J_QO__fIpU?' --chunks 0 1 3 4 5 6 7 8 11 --cache CACHE
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 J_QO__fIpU? 18: 9/16 runs, cpu_s 6676.9, projected per graph 11870 cpu_s, max B so far 2
+graphs surveyed by n: {11: 1}
+rc=0
+== pass 2/4: threshold runs of #1 at T = 4095/2048 (chunks 2 and 10)
+$ python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 18 --jobs 4 --graphs 'J_QO__fIpU?' --chunks 2 10 --threshold 4095/2048 --cache CACHE
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 J_QO__fIpU? 18: 2/16 threshold runs (B <= 4095/2048?), cpu_s 717.3, prefix_nodes 895015107, above: 2
+graphs surveyed by n: {11: 1}
+rc=0
+== pass 3/4: threshold runs of #1 at T = 2 (chunks 9 12 13 14 15)
+$ python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 18 --jobs 4 --graphs 'J_QO__fIpU?' --chunks 9 12 13 14 15 --threshold 2 --cache CACHE
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 J_QO__fIpU? 18: 5/16 threshold runs (B <= 2?), cpu_s 1667.1, prefix_nodes 2496818337, above: none so far
+graphs surveyed by n: {11: 1}
+rc=0
+== pass 4/4: threshold runs of #6 (all 16 chunks), T = 4095/2048
+$ python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 18 --jobs 4 --graphs 'JW?GOkUQ[k?' --threshold 4095/2048 --cache CACHE
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+11 JW?GOkUQ[k? 18 8 6402373705728000 800296713216000 1904 677228863094784000 6207038459 2 3873.482649
+  threshold 4095/2048: a run found B = 2 > 4095/2048, the exact off-top maximum; witness I=12 edge_order=[1, 0, 6, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] sum=1024 splits=512
+graphs surveyed by n: {11: 1}
+rc=0
+== union check: per graph, the 16 chunks used once each, patterns/tails add up, every witness re-evaluated
+$ python3 -I check_union.py alpha2 CACHE
+J_QO__fIpU?: n=11 m=18 aut=4 edge_order_orbits=1600593426432000 pattern_orbits=3776; runs used 16/16 ({'T4095': 2, 'T4096': 5, 'exact': 9}); requests 3776 tails 1343075728490496000 (= patterns x 17!: True); prefix nodes 10,666,642,545; cpu 9,061.3
+  witnesses re-evaluated: 11 (all B = ['2']); threshold runs with above=0 (T4095: chunk max < 2; T4096: chunk max <= 2): ['9@T4096', '12@T4096', '13@T4096', '14@T4096', '15@T4096']; max B = 2
+JW?GOkUQ[k?: n=11 m=18 aut=8 edge_order_orbits=800296713216000 pattern_orbits=1904; runs used 16/16 ({'T4095': 16}); requests 1904 tails 677228863094784000 (= patterns x 17!: True); prefix nodes 6,207,038,459; cpu 3,873.5
+  witnesses re-evaluated: 16 (all B = ['2']); threshold runs with above=0 (T4095: chunk max < 2; T4096: chunk max <= 2): none; max B = 2
+union check: OK
+== cache lines 1605 before and after the passes (no run started)
+== fresh check: 2 runs, one per graph, rerun with an empty cache (same binary), then compared with the cached runs field by field
+$ : > empty_a.jsonl; python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 18 --graphs 'J_QO__fIpU?' --chunks 1 --jobs 1 --cache empty_a.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 J_QO__fIpU? 18: 1/16 runs, cpu_s 234.8, projected per graph 3757 cpu_s, max B so far 2
+graphs surveyed by n: {11: 1}
+rc=0
+$ : > empty_b.jsonl; python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 18 --graphs 'JW?GOkUQ[k?' --chunks 7 --threshold 4095/2048 --jobs 1 --cache empty_b.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 JW?GOkUQ[k? 18: 1/16 threshold runs (B <= 4095/2048?), cpu_s 80.4, prefix_nodes 286554372, above: 2
+graphs surveyed by n: {11: 1}
+rc=0
+$ fresh runs (empty_a.jsonl, empty_b.jsonl) against the cache: every result field apart from cpu
+fresh J_QO__fIpU? 1/16 = cached (fields I denom nodes order requests scaled tails; cpu 234.8 fresh vs 249.7 cached)
+fresh JW?GOkUQ[k? 7/16 T4095 = cached (fields I above denom nodes order requests scaled tails threshold; cpu 80.4 fresh vs 80.2 cached)
+fresh runs differing from cache: 0
