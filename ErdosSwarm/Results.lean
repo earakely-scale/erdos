@@ -330,6 +330,7 @@ import ErdosSwarm.Erdos947
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
 import ErdosSwarm.Erdos185Moser
+import ErdosSwarm.Erdos186Bosznay
 import ErdosSwarm.Erdos173Strips
 import ErdosSwarm.Erdos331
 import ErdosSwarm.Erdos403
@@ -520,6 +521,13 @@ exactly `m` coordinates `≠ 1` lie on a sphere about `(1,…,1)`, so no three a
 Chebyshev for `∑ᵢ g(xᵢ)` with `g = (1,-2,1)` half of `{0,1,2}ⁿ` lies in `≤ 4⌊√n⌋ + 3` such
 level sets, so `3ⁿ ≤ 2(4⌊√n⌋ + 3)·f₃(n)`. -/
 theorem erdos_185_variants_moser : type_of% @_root_.Erdos185.erdos_185.variants.moser := ErdosSwarm.Erdos185.erdos_185_variants_moser
+
+/-- Erdős #186, `variants.bosznay` (Bosznay): `N^{1/4} ≪ F(N)`. For `B = m³ + 1` the set
+`{i² + B·i : 1 ≤ i ≤ m}` is non-averaging: `∑_{t∈T} a_t = |T|·a_i` gives `E + B·D = 0` with
+`D = ∑(t - i)`, `E = ∑(t² - i²)` and `|E| ≤ m³ < B`, so `D = E = 0` and `∑(t - i)² = 0`. Its
+elements are `≤ 3m⁴`, and `m = ⌊√⌊√(N/3)⌋⌋` gives `N^{1/4}/3 ≤ F(N)` for `N ≥ 3`. -/
+theorem erdos_186_variants_bosznay : type_of% @_root_.Erdos186.erdos_186.variants.bosznay :=
+  ErdosSwarm.Erdos186.erdos_186_variants_bosznay
 
 /-- Erdős #173, `variants.equilateral_exception`: colour `p ∈ ℝ²` by the parity of `⌊p_y/s⌋`,
 `s = √3/2`. A unit equilateral triangle has `|Δy| ≤ 1 < 2s`, so equal parities force all three

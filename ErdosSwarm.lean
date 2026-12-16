@@ -466,6 +466,7 @@ import ErdosSwarm.Erdos233Lower
 import ErdosSwarm.Erdos213
 import ErdosSwarm.Erdos198
 import ErdosSwarm.Erdos185Moser
+import ErdosSwarm.Erdos186Bosznay
 import ErdosSwarm.Erdos173Strips
 import ErdosSwarm.Erdos232Third
 import ErdosSwarm.Erdos252LowTails
