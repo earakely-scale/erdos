@@ -157,6 +157,7 @@ import ErdosSwarm.Erdos652Product
 import ErdosSwarm.Erdos652SqrtUpper
 import ErdosSwarm.Erdos961SylvesterSchur
 import ErdosSwarm.Erdos962Tao
+import ErdosSwarm.Erdos962NatSqrt
 import ErdosSwarm.Erdos963Small
 import ErdosSwarm.Erdos699SylvesterSchur
 import ErdosSwarm.Erdos697Density
