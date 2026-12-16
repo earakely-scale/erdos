@@ -103,6 +103,7 @@ import ErdosSwarm.Erdos232Hexagonal
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos767Czipszer
 import ErdosSwarm.Erdos767Posa
+import ErdosSwarm.Erdos766DiracErdos
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos999Easy
 import ErdosSwarm.Erdos982
@@ -1333,6 +1334,12 @@ edges would be a triangle plus a vertex joined to two of its corners, a 4-cycle 
 deleting a vertex with at most two neighbours inducts. `K_{2, n-2}` attains the bound. -/
 theorem erdos_767_variants_posa : type_of% @_root_.Erdos767.erdos_767.variants.posa :=
   ErdosSwarm.Erdos767.posa
+
+/-- Erdős #766, Dirac–Erdős: `f(n; k, ⌊k²/4⌋ + 1) ≤ ⌊n²/4⌋ + 1` for `3 ≤ k ≤ n`. By induction on
+the vertex count `s ≥ k`, a graph with more than `⌊s²/4⌋` edges contains `⌊k²/4⌋ + 1` edges on `k`
+vertices: delete a vertex `v` with `s · deg v ≤ 2e`, which leaves more than `⌊(s − 1)²/4⌋` edges. -/
+theorem erdos_766_variants_dirac_erdos : type_of% @_root_.Erdos766.erdos_766.variants.dirac_erdos :=
+  ErdosSwarm.Erdos766DiracErdos.dirac_erdos
 
 /-- Erdős #794 (Harris): the answer is no. At `n = 3`, FC's `harrisHypergraph` on `Fin 9` has
 `28 = 3³ + 1` edges and neither `4` vertices spanning `3` edges nor `5` spanning `7`. -/

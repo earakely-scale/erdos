@@ -115,6 +115,7 @@ import ErdosSwarm.Erdos508SevenSubset
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos767Czipszer
 import ErdosSwarm.Erdos767Posa
+import ErdosSwarm.Erdos766DiracErdos
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos917Dirac
 import ErdosSwarm.Erdos1032Dirac
