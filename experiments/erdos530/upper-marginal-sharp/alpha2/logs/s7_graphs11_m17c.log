@@ -1,0 +1,41 @@
+== n = 11, m = 17, part C (t-69f2fb64d6): survey of 8 graphs, final pass over the cache that the resumed runs built
+$ python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 19 --graphs 'J_CaCWKKhd?' 'JB?_WYB_qP_' 'JL??WWKO{F?' 'J??F?w[NEB?' 'J??@F?]Few?' 'JG?i_oW_{J?' 'JB??@@Mbs]?' 'J??HhjGqF_?' --jobs 4 --cache cache11.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+11 J_CaCWKKhd? 17 4 355687428096000 88921857024000 3024 63270516621312000 1194114192 2 1528.124992
+  off-top B witness I=6 edge_order=[13, 2, 4, 0, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16] sum=1024 splits=512
+11 JB?_WYB_qP_ 17 4 355687428096000 88921857024000 3488 72978691129344000 4448343408 2 4156.292674
+  off-top B witness I=19 edge_order=[11, 0, 6, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16] sum=512 splits=256
+11 JL??WWKO{F? 17 24 355687428096000 14820309504000 1008 21090172207104000 1151597723 2 1289.639793
+  off-top B witness I=21 edge_order=[12, 1, 5, 0, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16] sum=512 splits=256
+11 J??F?w[NEB? 17 24 355687428096000 14820309504000 1368 28622376566784000 651981383 2 905.955413
+  off-top B witness I=91 edge_order=[5, 4, 8, 0, 1, 2, 3, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16] sum=128 splits=64
+11 J??@F?]Few? 17 24 355687428096000 14820309504000 1368 28622376566784000 732444721 2 1011.016545
+  off-top B witness I=157 edge_order=[3, 1, 2, 0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] sum=128 splits=64
+11 JG?i_oW_{J? 17 4 355687428096000 88921857024000 2776 58081664729088000 1852716608 2 1865.040296
+  off-top B witness I=7 edge_order=[11, 1, 4, 0, 2, 3, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16] sum=512 splits=256
+11 JB??@@Mbs]? 17 12 355687428096000 29640619008000 1952 40841285861376000 1947401952 2 2281.167004
+  off-top B witness I=13 edge_order=[15, 0, 5, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16] sum=512 splits=256
+11 J??HhjGqF_? 17 32 355687428096000 11115232128000 810 16947459809280000 229137350 2 314.551077
+  off-top B witness I=69 edge_order=[16, 7, 10, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 8, 9, 11] sum=512 splits=256
+graphs surveyed by n: {11: 8}
+totals by (n, m) for n >= 10: graphs raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes cpu_s runs max_B
+  n=11 m=17 8 2845499424768000 351982350720000 15794 330454543491072000 12207737337 13351.8 64 2
+rc=0
+== fresh check: 2 runs from 2 graphs rerun with an empty cache (same binary), then compared with the cached runs field by field
+$ : > empty_a.jsonl; python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 19 --graphs 'J_CaCWKKhd?' --chunks 2 --jobs 1 --cache empty_a.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 J_CaCWKKhd? 17: 1/8 runs, cpu_s 60.9, projected per graph 487 cpu_s, max B so far 2
+graphs surveyed by n: {11: 1}
+rc=0
+$ : > empty_b.jsonl; python3 -IB s7_graphs.py survey s7-graphs --max-n 11 --min-n 11 --max-m 19 --graphs 'JB?_WYB_qP_' --chunks 3 --jobs 1 --cache empty_b.jsonl
+Core augmentation: 1 at 7, 3 at 8, 22 at 9, 136 at 10, 1094 at 11 (including odd cycles); C5 control.
+n graph6 edges aut raw_lists edge_order_orbits pattern_orbits certified_tails prefix_nodes max_B cpu_s
+PARTIAL 11 JB?_WYB_qP_ 17: 1/8 runs, cpu_s 236.6, projected per graph 1892 cpu_s, max B so far 2
+graphs surveyed by n: {11: 1}
+rc=0
+$ fresh runs (empty_a.jsonl, empty_b.jsonl) against the cache: every result field apart from cpu
+fresh J_CaCWKKhd? 2/8 = cached (fields I denom nodes order requests scaled tails; cpu 60.9 fresh vs 61.0 cached)
+fresh JB?_WYB_qP_ 3/8 = cached (fields I denom nodes order requests scaled tails; cpu 236.6 fresh vs 233.1 cached)
+fresh runs differing from cache: 0
