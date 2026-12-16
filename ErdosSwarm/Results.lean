@@ -75,6 +75,7 @@ import ErdosSwarm.Erdos1010Rademacher
 import ErdosSwarm.Erdos1007Five
 import ErdosSwarm.Erdos1009Sauer
 import ErdosSwarm.Erdos1000Limsup
+import ErdosSwarm.Erdos1000Liminf
 import ErdosSwarm.Erdos100Piepmeyer
 import ErdosSwarm.Erdos1026Weighted
 import ErdosSwarm.Erdos1028Lower
@@ -2496,6 +2497,13 @@ late `n_k` would have prime factors in one finite set `S`, and `φ_A(k) / n_k �
 ∏_{p ∈ S} (1 - 1/p) > 0`. -/
 theorem erdos_1000_variants_limsup_eq_one : type_of% @_root_.Erdos1000.erdos_1000.variants.limsup_eq_one :=
   @ErdosSwarm.Erdos1000Limsup.limsup_eq_one
+
+/-- Erdős #1000 (Cassels 1950): some sequence has `liminf_N (1/N) ∑_{k < N} φ_A(k) / n_k = 0`.
+Block `r` is `{B r * ∏ s | s ⊆ W r}` for the primes `W r` below a cutoff with
+`∏_{p ∈ W r} (1 - 1/(2p)) ≤ 1 / ((r + 1)(B r + 1))`; a term `B r * ∏ s` has ratio
+`≤ ∏_{p ∈ s} (1 - 1/p)`, so the average at the end of block `r` is `≤ 2 / (r + 1)`. -/
+theorem erdos_1000_variants_liminf_eq_zero : type_of% @_root_.Erdos1000.erdos_1000.variants.liminf_eq_zero :=
+  ErdosSwarm.Erdos1000Liminf.liminf_eq_zero
 
 /-- Erdős #100, `erdos_100_piepmeyer` (Piepmeyer): nine points of the plane whose distinct
 distances differ by at least `1`, with diameter `< 5`. A `C₃`-symmetric configuration on the six
