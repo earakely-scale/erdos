@@ -1,0 +1,52 @@
+python3 -IB girth5_exact.py control
+
+n=4 H=C? rank_chambers=2 classes=1 labelled=24
+n=4 H=C@ rank_chambers=2 classes=6 labelled=18
+n=4 H=CB rank_chambers=2 classes=6 labelled=12
+n=4 H=CK rank_chambers=2 classes=4 labelled=18
+n=4 H=CL rank_chambers=2 classes=5 labelled=10
+n=4 H=CF rank_chambers=2 classes=1 labelled=6
+n=4 H=C] rank_chambers=2 classes=1 labelled=4
+n=5 H=D?? rank_chambers=12 classes=1 labelled=120
+n=5 H=D?C rank_chambers=12 classes=10 labelled=96
+n=5 H=D?K rank_chambers=12 classes=18 labelled=72
+n=5 H=D@O rank_chambers=12 classes=20 labelled=102
+n=5 H=D@S rank_chambers=12 classes=33 labelled=66
+n=5 H=D?[ rank_chambers=12 classes=8 labelled=48
+n=5 H=DBW rank_chambers=12 classes=6 labelled=36
+n=5 H=DBg rank_chambers=12 classes=36 labelled=72
+n=5 H=D@o rank_chambers=12 classes=30 labelled=96
+n=5 H=D@s rank_chambers=12 classes=27 labelled=54
+n=5 H=D?{ rank_chambers=12 classes=1 labelled=24
+n=5 H=DBw rank_chambers=12 classes=18 labelled=36
+n=5 H=DLo rank_chambers=12 classes=6 labelled=60
+n=5 H=DFw rank_chambers=12 classes=1 labelled=12
+
+python3 -IB girth5_exact.py exact --reference --graphs 398 12 103
+
+n=8 triangle_free=410 nonbipartite=107 odd_girth={5: 104, 7: 3} selected=104
+{"H": "G??Nno", "adaptive": 0, "aut": 48, "classes": 615, "cpu_s": 7.876, "depth": 3, "distinct_sampled": 332, "grid": 615, "id": 398, "labelled": 29520, "leaves": 1250, "orbits": 90, "samples": 1000, "sha256": "fc201c80149c14b98dab45cfcfc69a9c1786177088947e6c7f4ebd47528b83e0"}
+{"H": "G??Ggo", "adaptive": 0, "aut": 60, "classes": 612, "cpu_s": 6.996, "depth": 1, "distinct_sampled": 386, "grid": 612, "id": 12, "labelled": 36720, "leaves": 895, "orbits": 312, "samples": 1000, "sha256": "fb55d7f1ed3ef1cf8ddd4f977b3f6edd0f2401c8007ce7eb8749bff31b8251ae"}
+{"H": "G??Jjo", "adaptive": 0, "aut": 12, "classes": 3032, "cpu_s": 36.211, "depth": 4, "distinct_sampled": 689, "grid": 3032, "id": 103, "labelled": 36384, "leaves": 5717, "orbits": 660, "samples": 1000, "sha256": "92f87093118584886f58f429510bc4535538159ff44ef69f9b51a56f4204c3b3"}
+
+Every replay matched the class count, labelled count, leaf count, depth and SHA-256 in girth5_exact.log.
+
+Independent fixed-grid obstruction replay with girth5.py on graph 405
+
+H=G@Umf? weights=(7, 1, 6, 4, 12, 5, 17, 19) scaled_peak=544
+128-box grid: path=((3, 0), (7, 0), (5, 1), (6, 0), (2, 0)) index=3202 slack=-1/512
+unrestricted: (1, 1, 1, 1) cuts={(0, Fraction(1, 2)): 1}
+
+python3 -IB girth5_exact.py exact --seed 2026 --graphs 38 398 103
+
+n=8 triangle_free=410 nonbipartite=107 odd_girth={5: 104, 7: 3} selected=104
+{"H": "GG?Ggo", "adaptive": 0, "aut": 20, "classes": 4872, "cpu_s": 1.503, "depth": 1, "distinct_sampled": 785, "full_grid": 4872, "grid": 4872, "id": 38, "labelled": 84840, "leaves": 6952, "orbits": 936, "samples": 1000, "sha256": "13971841fbbd463b4784950da08dd86982231dec16345d1e20f7f45ded044f1c"}
+{"H": "G??Nno", "adaptive": 0, "aut": 48, "classes": 615, "cpu_s": 0.547, "depth": 3, "distinct_sampled": 326, "full_grid": 615, "grid": 615, "id": 398, "labelled": 29520, "leaves": 1250, "orbits": 90, "samples": 1000, "sha256": "fc201c80149c14b98dab45cfcfc69a9c1786177088947e6c7f4ebd47528b83e0"}
+{"H": "G??Jjo", "adaptive": 0, "aut": 12, "classes": 3032, "cpu_s": 1.131, "depth": 4, "distinct_sampled": 690, "full_grid": 3032, "grid": 3032, "id": 103, "labelled": 36384, "leaves": 5717, "orbits": 660, "samples": 1000, "sha256": "92f87093118584886f58f429510bc4535538159ff44ef69f9b51a56f4204c3b3"}
+
+Initial and optimized pilots agreed on the orientation population, sample counts and projected counts of all 104 graphs.
+
+Original dense coefficient replay {'G@Umf?': 72} classes 72 terminal boxes 146
+Eight-coordinate and seven-coordinate root implementations matched on graph 311, 165369 classes, digest ffe81538d964d3ed8cd98c46a61194d4a4b13850b545f28f6542c26822c978da
+All 104 report rows and graph6 codes match both censuses. Independent degree-preserving permutation counts match all 104 automorphism orders. All local links resolve.
+Published obstruction replay: path=((3, 0), (7, 0), (5, 1), (6, 0), (2, 0)) index=3202 slack=-1/512
