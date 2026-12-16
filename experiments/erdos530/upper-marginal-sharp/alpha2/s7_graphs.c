@@ -166,11 +166,14 @@ static void visit(int used, int depth, int next, int total, int count) {
         visit(after, depth + 1, first_bit(rest), total, pending);
 }
 
-static void survey(void) {
+/* threshold < 0: the exact maximum (survey). threshold = T >= 0: the incumbent
+   starts at T, so every subtree whose bound is <= T is pruned from the start;
+   an order with B > T (scaled) is still found, and then the exact maximum. */
+static void survey(int threshold) {
     int top;
     uint64_t requests = 0;
     /* Find an attaining order even with I disjoint from the first edge. */
-    best_scaled = -1;
+    best_scaled = threshold < 0 ? -1 : threshold;
     while (scanf("%d %d", &intersection, &top) == 2) {
         assert(0 <= intersection && intersection <= full && 0 <= top && top < m);
         assert(!(intersection & edge[top]));
@@ -194,8 +197,16 @@ static void survey(void) {
     assert(feof(stdin) && requests);
     printf("requests=%" PRIu64 " tails=", requests);
     print_u128(covered);
-    printf(" nodes=%" PRIu64 " scaled=%d denom=%d I=%d order=", nodes,
-           best_scaled, size, best_i);
+    printf(" nodes=%" PRIu64, nodes);
+    if (threshold >= 0) {
+        int above = best_scaled > threshold;
+        printf(" threshold=%d above=%d", threshold, above);
+        if (!above) { /* no tail beats T: nothing to witness */
+            printf(" denom=%d cpu=%.6f\n", size, (double)clock() / CLOCKS_PER_SEC);
+            return;
+        }
+    }
+    printf(" scaled=%d denom=%d I=%d order=", best_scaled, size, best_i);
     for (int j = 0; j < m; ++j) printf("%s%d", j ? "," : "", best_order[j]);
     printf(" cpu=%.6f\n", (double)clock() / CLOCKS_PER_SEC);
 }
@@ -315,11 +326,22 @@ static void evaluate(void) {
 
 int main(int argc, char **argv) {
     assert(argc >= 4);
-    n = atoi(argv[2]);
-    assert(n >= 3 && n <= MAX_N && argc == 3 + n);
-    for (int i = 0; i < n; ++i) adj[i] = atoi(argv[3 + i]);
+    /* "threshold T" takes the place of "survey"; T is in scaled units (B * 2^n). */
+    int threshold = -1, base = 2;
+    if (!strcmp(argv[1], "threshold")) {
+        char *end;
+        long t = strtol(argv[2], &end, 10);
+        assert(*argv[2] && !*end && 0 <= t && t < (1L << 24));
+        threshold = (int)t;
+        base = 3;
+    }
+    assert(argc >= base + 1);
+    n = atoi(argv[base]);
+    assert(n >= 3 && n <= MAX_N && argc == base + 1 + n);
+    for (int i = 0; i < n; ++i) adj[i] = atoi(argv[base + 1 + i]);
     init_graph();
-    if (!strcmp(argv[1], "survey")) survey();
+    if (!strcmp(argv[1], "survey")) survey(-1);
+    else if (threshold >= 0) survey(threshold);
     else if (!strcmp(argv[1], "evaluate")) evaluate();
     else if (!strcmp(argv[1], "scores")) scores();
     else return 2;

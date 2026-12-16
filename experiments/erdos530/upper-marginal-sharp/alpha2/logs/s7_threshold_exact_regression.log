@@ -1,0 +1,18 @@
+run_s7_11.sh 4 with the threshold-mode s7_graphs.c/py (task t-148f33b9d5), committed cache; started Wed Dec 16 04:12:00 UTC 2026, ended Wed Dec 16 04:18:31 UTC 2026
+== n <= 9 regression against logs/s7_graphs.log (rows apart from cpu_s)
+regression rows identical: 54 lines
+== n = 11, m <= 16 (cache /tmp/claude-1002/s7-11/cache11.jsonl)
+n = 11 survey rows and off-top witness lines (awk as in run_s7_11.sh, rows with n = 11) against logs/s7_graphs11.log: 2124 lines, cmp identical (1062 graph rows)
+rerun from scratch: 10 random graphs with n=11, seed 514
+  rerun 11 J?C?@LEIeg? 14 1 runs 44635285094400 5663402 2 6.412453 = cached
+  rerun 11 J???Gu?XJp? 14 1 runs 20324995891200 19734448 2 22.801975 = cached
+  rerun 11 J???Wg`QC`_ 12 1 runs 245248819200 2097073 2 1.954425 = cached
+  rerun 11 J???OkeqBg? 14 1 runs 24708818534400 2927629 2 3.633805 = cached
+  rerun 11 J@??E_mRc[? 16 4 runs 2113201778688000 45616734 2 66.351965 = cached
+  rerun 11 JB??[?LJUD? 16 4 runs 7030057402368000 252780150 2 282.489024 = cached
+  rerun 11 J??W?OqWuE? 14 1 runs 44635285094400 20328918 2 20.955420 = cached
+  rerun 11 J??PAUKSdG_ 15 2 runs 336159490867200 30179510 2 33.562126 = cached
+  rerun 11 J@S???fPsM? 15 2 runs 123444460339200 20790581 2 28.157155 = cached
+  rerun 11 J????CKLUS? 11 1 runs 5094835200 58483 2 0.090325 = cached
+rc=0
+rc 0

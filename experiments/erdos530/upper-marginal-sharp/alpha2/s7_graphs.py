@@ -120,8 +120,8 @@ def pattern_orbits(adj):
     return reps, len(actions), len({pe for _, pe in actions})
 
 
-def run(binary, mode, adj, data):
-    command = [str(binary), mode, str(len(adj)), *map(str, adj)]
+def run(binary, mode, adj, data, extra=()):
+    command = [str(binary), mode, *map(str, extra), str(len(adj)), *map(str, adj)]
     return subprocess.run(command, input=data, text=True, stdout=subprocess.PIPE,
                           check=True).stdout
 
@@ -131,16 +131,79 @@ def chunks_for(m):
     return 1 if m <= 14 else 1 << (m - 14)
 
 
-def run_chunk(binary, adj, reps, cache, key):
+def run_chunk(binary, adj, reps, cache, key, threshold=None):
+    """threshold: None for the exact maximum, else T in scaled units (B * 2^n)."""
     if cache is not None and key in cache:
         return cache[key]
     data = "".join(f"{i} {top}\n" for i, top in reps)
-    result = dict(field.split("=") for field in
-                  run(binary, "survey", adj, data).split())
+    if threshold is None:
+        output = run(binary, "survey", adj, data)
+    else:
+        output = run(binary, "threshold", adj, data, (threshold,))
+    result = dict(field.split("=") for field in output.split())
+    if threshold is not None:
+        assert result["threshold"] == str(threshold) and result["above"] in "01"
+        assert ("scaled" in result) == (result["above"] == "1")
     assert int(result["requests"]) == len(reps)
     m = len(edges(adj))
     assert int(result["tails"]) == len(reps) * math.factorial(m - 1)
     return result
+
+
+def threshold_scaled(bound, n):
+    """T in scaled units for the bound B, which must be a multiple of 2^-n."""
+    t = bound * (1 << n)
+    assert t.denominator == 1 and t >= 0, (bound, n)
+    return int(t)
+
+
+def check_witness(adj, n, result):
+    """Evaluate a reported order directly (as survey does); return its exact B."""
+    order = tuple(map(int, result["order"].split(",")))
+    i = int(result["I"])
+    actual, bound = split_sums(n, *rule_masks(adj, order, range(n)), i)
+    u, v = edges(adj)[order[0]]
+    assert not (i & ((1 << u) | (1 << v)))
+    value = Fraction(bound, 1 << (n - i.bit_count()))
+    assert actual <= bound and value == Fraction(int(result["scaled"]),
+                                                 int(result["denom"]))
+    return value, i, order, bound
+
+
+def threshold_row(n, adj, m, aut, edge_action, reps, keys, cache, bound):
+    """Threshold mode: B <= bound unless a run reports (and we verify) a tail above it."""
+    t = threshold_scaled(bound, n)
+    done = [cache[key] for key in keys if key in cache]
+    for r in done:
+        assert r["threshold"] == str(t) and int(r["denom"]) == 1 << n
+    above = [r for r in done if r["above"] == "1"]
+    cpu = sum(float(r["cpu"]) for r in done)
+    nodes = sum(int(r["nodes"]) for r in done)
+    found = None
+    if above:
+        best = max(above, key=lambda r: int(r["scaled"]))
+        value, i, order, total = check_witness(adj, n, best)
+        assert value > bound
+        found = value
+    if len(done) < len(keys):
+        print(f"PARTIAL {n} {graph6(adj)} {m}: {len(done)}/{len(keys)} threshold runs"
+              f" (B <= {bound}?), cpu_s {cpu:.1f}, prefix_nodes {nodes},"
+              f" above: {found if found is not None else 'none so far'}", flush=True)
+        return found
+    tails = sum(int(r["tails"]) for r in done)
+    assert tails == len(reps) * math.factorial(m - 1)
+    assert sum(int(r["requests"]) for r in done) == len(reps)
+    shown = f"<={max(Fraction(2), bound)}" if found is None else max(Fraction(2), found)
+    print(n, graph6(adj), m, aut, math.factorial(m), math.factorial(m) // edge_action,
+          len(reps), tails, nodes, shown, "%.6f" % cpu, flush=True)
+    if found is None:
+        print(f"  max B <= {max(Fraction(2), bound)} [threshold {bound}]: no run found"
+              f" a tail with B > {bound}", flush=True)
+    else:
+        print(f"  threshold {bound}: a run found B = {found} > {bound}, the exact"
+              f" off-top maximum; witness I={i} edge_order={list(order)}"
+              f" sum={total} splits={1 << (n - i.bit_count())}", flush=True)
+    return found
 
 
 def combine(results):
@@ -154,7 +217,9 @@ def combine(results):
 
 
 def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
-           recheck=0, seed=530, only_graphs=None, only_chunks=None):
+           recheck=0, seed=530, only_graphs=None, only_chunks=None, threshold=None):
+    """threshold: None for exact runs, else a bound B (Fraction); its runs use
+    cache keys ending in " T<scaled>", so they never mix with exact runs."""
     cache = {}
     if cache_path and cache_path.exists():
         for line in cache_path.read_text().splitlines():
@@ -177,6 +242,8 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
             reps, aut, edge_action = pattern_orbits(adj)
             k = min(chunks_for(m), len(reps))
             keys = [f"{graph6(adj)} {j}/{k}" for j in range(k)]
+            if threshold is not None:
+                keys = [f"{key} T{threshold_scaled(threshold, n)}" for key in keys]
             work.append((n, adj, m, reps, aut, edge_action, keys,
                          [reps[j::k] for j in range(k)]))
     # Cheapest edge counts first, so that whole edge counts finish early.
@@ -190,7 +257,10 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
 
         def task(item):
             adj, part, key = item
-            return key, run_chunk(binary, adj, part, None, key)
+            if threshold is None:
+                return key, run_chunk(binary, adj, part, None, key)
+            return key, run_chunk(binary, adj, part, None, key,
+                                  threshold_scaled(threshold, len(adj)))
 
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             # Record each run as soon as it finishes, so that an interrupted
@@ -208,6 +278,13 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
     exceed = []
     totals = {}
     for n, adj, m, reps, aut, edge_action, keys, parts in work:
+        if threshold is not None:
+            found = threshold_row(n, adj, m, aut, edge_action, reps, keys, cache,
+                                  threshold)
+            if found is not None and n >= 10 and found > 2:
+                exceed.append((n, graph6(adj), found))
+                print("  MAX B EXCEEDS 2: needs the exact |K| check", flush=True)
+            continue
         done = [cache[key] for key in keys if key in cache]
         if len(done) < len(keys):
             # Measurement only (--chunks): not a result for this graph.
@@ -273,7 +350,8 @@ def survey(binary, graphs, jobs=1, cache_path=None, min_n=5, max_m=None,
         number = {}
         for n, m, g6 in sorted(not_run, key=lambda t: (t[0], t[1])):
             number[n, m] = number.get((n, m), 0) + 1
-            runs = [(key, r) for key, r in cache.items() if key.split()[0] == g6]
+            runs = [(key, r) for key, r in cache.items() if key.split()[0] == g6
+                    and len(key.split()) == 2]  # exact runs only
             k = runs[0][0].split()[1].split("/")[1] if runs else "?"
             cpu = sum(float(r["cpu"]) for _, r in runs)
             projected = (f" projected_cpu_s {cpu / len(runs) * int(k):.0f}"
@@ -513,6 +591,10 @@ def main():
                         help="start only runs with these chunk indices j (cost"
                              " measurement); incomplete graphs print as PARTIAL")
     parser.add_argument("--jobs", type=int, default=1, help="parallel C runs")
+    parser.add_argument("--threshold", type=Fraction, metavar="B",
+                        help="decide max B <= B instead of computing the maximum"
+                             " (incumbent seeded at B; S7threshold.md); separate"
+                             " cache keys")
     parser.add_argument("--cache", type=Path,
                         help="JSON-lines file of finished C runs (resume)")
     parser.add_argument("--samples", type=int, default=20000,
@@ -523,6 +605,9 @@ def main():
     args = parser.parse_args()
     if min(args.rules, args.jobs, args.per_n, args.samples) < 1:
         parser.error("--rules, --jobs, --per-n and --samples must be positive")
+    if args.threshold is not None and (args.mode != "survey" or args.recheck
+                                       or args.threshold < 0):
+        parser.error("--threshold B >= 0 works with survey only, without --recheck")
     graphs = graphs_by_size(args.max_n)
     print("Core augmentation: " + ", ".join(
         f"{COUNTS[n]} at {n}" for n in range(7, args.max_n + 1))
@@ -531,7 +616,8 @@ def main():
         survey(args.binary.resolve(), graphs, args.jobs, args.cache, args.min_n,
                args.max_m, args.recheck, args.seed,
                set(args.graphs) if args.graphs else None,
-               set(args.chunks) if args.chunks is not None else None)
+               set(args.chunks) if args.chunks is not None else None,
+               args.threshold)
     else:
         crosscheck(args.binary.resolve(), graphs, args)
     print("rc=0", flush=True)
