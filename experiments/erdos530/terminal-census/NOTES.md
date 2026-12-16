@@ -37,17 +37,33 @@ Per graph: n, e, Δ, components, induced holes by length (4 up to 13), odd antih
 | 2000 | 44.7 | 28 | 3 | 264–317 | 58–75 | n 30–35, e 9–15, Δ 2 | matchings | Δ 2, e ≤ 13 | edgeless | edgeless |
 | 4000 | 63.2 | 38 | 3 | 462–465 | 68–98 | n 27–40, e 12–20, Δ 2 | matchings | Δ ≤ 2, e ≤ 12 | edgeless | edgeless |
 | 10000 | 100 | 57 | 4 | 629–761 | 108–167 | n 51–76, e 30–49, Δ 3, ≤ 8 claws | matchings | Δ 2, e ≤ 11 | Singer/B–C: Δ 3, e 32–35, ≤ 8 claws; greedy: e 1 | edgeless |
+| 20000 | 141.4 | 77 | 4 | 1068–1115 | 122–221 | n 47–89, e 27–54, Δ 3, ≤ 9 claws | matchings, e ≤ 7 | Δ 2, e ≤ 18 | Singer/B–C: Δ 3, e 26–28, ≤ 3 claws; greedy: e ≤ 3 | Singer at L = 5: Δ 3, e 36, 1 claw; otherwise edgeless |
 
-Every row: 0 odd holes, 0 odd antiholes, 0 odd wheels, all atoms perfect, h-perfect, delete 0/0. Totals over the 96 graphs: one induced C₄ and 29 claws, Δ ≤ 3, largest component 25.
+Every row: 0 odd holes, 0 odd antiholes, 0 odd wheels, all atoms perfect, h-perfect, delete 0/0. Totals over the 96 graphs at M ≤ 10⁴: one induced C₄ and 29 claws, Δ ≤ 3, largest component 25. Totals over the 24 graphs at M = 2·10⁴: no induced hole of any length and 21 claws, Δ ≤ 3, largest component 19.
+
+### M = 2·10⁴, one process per target (t-ba0d9d5322)
+
+**[Computation, not proof; these 4 inputs and 24 graphs.]** All four targets are admissible at h = 77 ([preflight](preflight.log)). Each ran in its own process under `/usr/bin/time -v` with the unchanged `run_census.py --target X 20000`, and all four exited 0 (logs `census_20000_<target>.log`; rows in [table.md](table.md)). All 24 terminal graphs are perfect, so h-perfect, with deletion 0/0. No induced hole of any length occurs, nor any odd antihole or odd wheel. The second-stage level is L1 = ⌈m^{1/4}⌉ = 4, as at 10⁴, and the chain's final level is still 2.
+
+| target | \|I\| | \|C1\| | rec | \|F1\| | \|U1\| | \|C2\| | C2 quads | user s | wall | max RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| singer(p=139) | 140 | 1106 | 11 | 132 | 89 | 221 | 7,983 | 269.4 | 5:26.7 | 1.52 GB |
+| bose_chowla(p=139) | 139 | 1068 | 11 | 135 | 71 | 206 | 5,422 | 203.6 | 3:47.4 | 1.45 GB |
+| greedy(seed=530, #0) | 77 | 1115 | 0 | 65 | 57 | 122 | 1,084 | 606.6 | 11:35.0 | 5.90 GB |
+| greedy(seed=530, #1) | 77 | 1115 | 0 | 76 | 47 | 123 | 1,092 | 533.6 | 10:32.6 | 4.46 GB |
+
+"C2 quads" is the `quads` field of the final rows. The four processes shared 4 cores with other jobs: bose ran first alone, then greedy0, singer and greedy1 overlapped. Each run took 4.8–7.3× the user time of the same target at M = 10⁴ (40–83 s, `census_10000_<target>.log`). The greedy targets have T = I (|I| = h), so the first reduction records nothing and C1 is larger. They are the slowest and largest runs, at 4.5–5.9 GB. The bose run was repeated in a separate process, and its 6 JSON rows matched byte for byte.
+
+New at this size [from the data, not proved]: the Singer container is the first in these censuses (the adversarial one below included) whose final graph at L = 5 has edges (36 edges, Δ 3, 9-vertex largest component, all atoms perfect). Its final graph at L = 6 is edgeless. The greedy containers stay much sparser (C2 ≈ 122 with ~1,090 quadruples, against 206–221 with 5,400–8,000 for Singer and Bose–Chowla).
 
 Observations [from the data, not proved]:
 - The second reduction records most of the target: |F1| is 21–24 of |I| = 24–32 at M = 1000. So the outer container C2 is small (≤ 1.8m) and sparse in additive quadruples (384–673 at M = 1000).
 - Structured targets (Singer, Bose–Chowla) give denser graphs than greedy ones at M = 10⁴ (stage 2: e 39–49 vs 30–39; final L = 4: e 32–35 vs 1).
-- Final graphs are edgeless once L ≥ 5, because C2 has too few active quadruples to reach the L² pair threshold. The chain's own level ⌈m^{1/8}⌉ stays 2 until M ≥ 2¹⁶ (= 65536), where it becomes 3.
+- For M ≤ 10⁴, final graphs are edgeless once L ≥ 5, because C2 has too few active quadruples to reach the L² pair threshold. At M = 2·10⁴ the Singer container breaks this at L = 5, though not at L = 6 (subsection above). The chain's own level ⌈m^{1/8}⌉ stays 2 until M ≥ 2¹⁶ (= 65536), where it becomes 3.
 
 ## Limits
 - One seeded T per target and one target per family per M; 16 inputs in all. "Does not occur" means "not found in these runs".
-- M ≤ 10⁴. M = 10⁴ took 24.6 min wall (4 targets in one process, 1.16 GB max RSS; `time_10000.log`), dominated by the second reduction on |C1| ≈ 700 hosts with up to ~10⁶ additive quadruples. M = 2·10⁴ needs ~4× the quadruples, so it should be split per target, or the quadruple index needs to be streamed.
+- M ≤ 2·10⁴. M = 10⁴ took 24.6 min wall (4 targets in one process, 1.16 GB max RSS; `time_10000.log`), dominated by the second reduction on |C1| ≈ 700 hosts with up to ~10⁶ additive quadruples. At M = 2·10⁴ (|C1| ≈ 1,100) each target ran in its own process in 3.8–11.6 min wall and 1.45–5.9 GB (table above).
 - Ordinary thresholds only. Under the Lean `Thresholds.final` (L, 2L, 8L², 16L², 1024L³) the refinements stop even earlier ([terminal §3](../upper-marginal-sharp/terminal/NOTES.md)).
 - The original 16 inputs use unmodified targets. The following census varies the target and the first-stage sample to test reachability on more chain-generated containers.
 
@@ -127,7 +143,11 @@ python3 -I validate.py 1 12          # fastrefine == refine_sim, 72 runs, ~4 s
 python3 -I validate_census.py        # census self-test, ~10 s
 python3 -I run_census.py 1000 > census_1000.log    # smallest case, ~25 s
 python3 -I run_census.py 2000 > census_2000.log    # ~1.5 min;  4000: ~6 min;  10000: ~25 min, 1.2 GB
-python3 -I summarize.py census_1000.log census_2000.log census_4000.log census_10000.log > table.md
+for X in singer bose greedy0 greedy1; do      # M = 2·10⁴: one process per target, 4–12 min and ≤ 6 GB each
+  /usr/bin/time -v python3 -IB run_census.py --target $X 20000 > /tmp/c20k_$X.out 2> /tmp/c20k_$X.err
+done   # compare per X: diff <(grep -v '^#' census_20000_$X.log) <(grep -v '^#' /tmp/c20k_$X.out)
+python3 -I summarize.py census_1000.log census_2000.log census_4000.log census_10000.log \
+  census_20000_singer.log census_20000_bose.log census_20000_greedy0.log census_20000_greedy1.log > table.md
 ```
 Standard library only. Runs assert on any failed check.
 
