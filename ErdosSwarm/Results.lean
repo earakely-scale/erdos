@@ -174,6 +174,7 @@ import ErdosSwarm.Erdos707
 import ErdosSwarm.Erdos707MianChowla
 import ErdosSwarm.Erdos707Hall
 import ErdosSwarm.Erdos794
+import ErdosSwarm.Erdos395Sharp
 import ErdosSwarm.Erdos792AlonKleitman
 import ErdosSwarm.Erdos384Strict
 import ErdosSwarm.Erdos392
@@ -1303,6 +1304,12 @@ theorem erdos_767_variants_posa : type_of% @_root_.Erdos767.erdos_767.variants.p
 `28 = 3³ + 1` edges and neither `4` vertices spanning `3` edges nor `5` spanning `7`. -/
 theorem erdos_794 : type_of% @_root_.Erdos794.erdos_794 :=
   ErdosSwarm.Erdos794.erdos_794
+
+/-- Erdős #395, `variants.sharp` (research solved): the `1 / n` rate is best possible. With
+`z = 1` on the first `⌊n/2⌋` coordinates and `i` on the rest, `|A + B i| ≤ √2` forces both
+block sums into `[-1, 1]`, and `C(m, ⌊m/2⌋)² (m+1) ≤ 4ᵐ` gives the constant `C = 8`. -/
+theorem erdos_395_variants_sharp : type_of% @_root_.Erdos395.erdos_395.variants.sharp :=
+  ErdosSwarm.Erdos395.sharp
 
 /-- Erdős #792, `variants.alon_kleitman`: `N ≥ 3` positive integers contain a sum-free subset of
 size `≥ (N+1)/3` (middle third of `ZMod (3∏A − 1)`, averaged over multipliers). -/
