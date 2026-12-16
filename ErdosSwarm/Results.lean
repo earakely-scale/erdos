@@ -159,6 +159,7 @@ import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos917Dirac
 import ErdosSwarm.Erdos1032Dirac
+import ErdosSwarm.Erdos739AlephZero
 import ErdosSwarm.Erdos917Three
 import ErdosSwarm.Erdos627Conditional
 import ErdosSwarm.Erdos627Limit
@@ -1286,6 +1287,11 @@ theorem erdos_918_variants_eq_aleph_0_all_subgraphs_parts_i : type_of% @_root_.E
 vertices. -/
 theorem erdos_918_variants_eq_aleph_0_all_subgraphs_parts_ii : type_of% @_root_.Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii :=
   ErdosSwarm.Erdos918.eq_aleph_0_all_subgraphs_parts_ii
+
+/-- de Bruijn–Erdős compactness: every graph with chromatic cardinal `> ℵ₀` has a subgraph with
+chromatic cardinal exactly `ℵ₀`, a solved variant of Erdős #739. -/
+theorem erdos_739_variants_aleph_zero : type_of% @_root_.Erdos739.erdos_739.variants.aleph_zero :=
+  ErdosSwarm.Erdos739AlephZero.aleph_zero
 
 /-- Erdős #999, textbook (the easy direction of Duffin–Schaeffer): if almost every real is
 approximable by reduced fractions `p/q` within `f(q)/q`, then `∑ φ(q) f(q)/q` diverges

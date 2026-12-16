@@ -121,6 +121,7 @@ import ErdosSwarm.Erdos766DiracErdos
 import ErdosSwarm.Erdos918EqAleph0
 import ErdosSwarm.Erdos917Dirac
 import ErdosSwarm.Erdos1032Dirac
+import ErdosSwarm.Erdos739AlephZero
 import ErdosSwarm.Erdos917Three
 import ErdosSwarm.Erdos999Easy
 import ErdosSwarm.Erdos1000
