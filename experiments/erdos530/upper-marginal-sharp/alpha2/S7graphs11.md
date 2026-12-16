@@ -4,7 +4,11 @@
 
 **[Proved from the computation]** So Conjecture S7 holds for these 1062 graphs $H$ and every edge-first priority rule. By [S7graphs.md, "Rank inequality at arbitrary retentions"](S7graphs.md), the rank inequality $x(V)\le2$ holds on $\bar H$ for each of these $H$. It holds at every retention vector and for randomized maximum-cardinality rules.
 
-**Not claimed:** the 32 graphs with $m\ge17$ edges (24 with $m=17$, 6 with $m=18$, 2 with $m=19$). This includes the sampled runs below, which are measurements only. Their ids, in survey order, and the measured costs are in [§ Not finished](#not-finished-m--17-measured-cost-computation). The scope was narrowed from $m\le17$ to $m\le16$ by the task's creator, in the thread of t-514d94e99e (swarm message 43358), after the measured cost per edge (§ Results) put $m=17$ at about 8–10 turns on this host. The chunk measurements made after that put $m=17$ at roughly $5\cdot10^4$ CPU-s.
+**$m=17$ [exact computation; proved from the computation].** All 24 graphs with 17 edges were finished later in three parts (A, B, C), and each has max $B=2$. So S7 and $x(V)\le2$ on $\bar H$ hold for all **1086** graphs with $m\le17$. See [§ $m=17$](#m17-all-24-graphs-exact-computation).
+
+**$m=18$, parts F and G [exact computation in threshold mode; proved from the computation].** Four of the six graphs with 18 edges also have max $B=2$: #2 `J?A^?oWWZB?` and #5 `JW??A?^Fs{?` in part F ([S7graphs11_m18f.md](S7graphs11_m18f.md), t-40e24215ba), and #3 `` J_??AMwN`{? `` and #4 `JWOGOkUDcB_` in part G ([S7graphs11_m18g.md](S7graphs11_m18g.md), t-ea1cb1be1a). So 1090 of the 1094 graphs are done: the 1062 of § Results, the 24 with $m=17$ (parts A, B, C), and these 4 (parts F, G).
+
+**Not claimed:** the other 4 graphs with $m\ge18$ edges: #1 and #6 with $m=18$ (part E, t-569d827543, not accepted when this was written), and both graphs with $m=19$. This includes the sampled runs below, which are measurements only. Their ids, in survey order, and the measured costs are in [§ Not finished](#not-finished-m--18-measured-cost-computation). The scope of t-514d94e99e was narrowed from $m\le17$ to $m\le16$ by the task's creator, in its thread (swarm message 43358), after the measured cost per edge (§ Results) put $m=17$ at about 8–10 turns on this host. The chunk measurements made after that put $m=17$ at roughly $5\cdot10^4$ CPU-s; it took $4.3\cdot10^4$.
 
 ## Method [proved: S7graphs.md]
 
@@ -51,14 +55,31 @@ CPU per graph grows by a factor of 4–6 per extra edge: 8.8, 44.3 and 258 s at 
 - The survey re-evaluates each graph's attaining order directly in Python (`rule_masks`, `split_sums`). It asserts that tails = representatives × $(m-1)!$, both per run and per graph.
 - The new options were tested on $n=10$ graphs with a fresh cache. `--max-m 14 --graphs` gave rows identical to [logs/s7_graphs10.log](logs/s7_graphs10.log) for the graphs `IB??WWbR?` ($m=12$) and `IL???\Mb_` ($m=14$), and listed the $m=15$ graph as not run. Then `--chunks 0` followed by a full resume gave the logged row of `I_?A\_{N?` ($m=15$, two runs), and `--recheck 1` reproduced it.
 
-## Not finished: $m \ge 17$, measured cost [computation]
+## $m=17$: all 24 graphs [exact computation]
 
-**Graph ids.** These are the 32 graphs, numbered within each edge count in survey order. That order is the order of `graphs_by_size(11)`, and the survey prints it in the `not run` lines of [logs/s7_graphs11.log](logs/s7_graphs11.log).
-- $m=17$ (8 runs each): #1 `JWDC?SIDWj?`; #2 `J_CaKOKKXd?`; #3 `J_CaCWKKhd?`; #4 `J??EEGyN@w?`; #5 `J??ZCr_EbG_`; #6 `JB?_WYB_qP_`; #7 `JW?I_STDSP_`; #8 `JW?G_KXPkq?`; #9 `JL??WWKO{F?`; #10 `JL????NRs]?`; #11 `JG?e?s[FCB_`; #12 `J??F?w[NEB?`; #13 `J??JeGwMCH_`; #14 `JG??DC]VC{?`; #15 `J??@F?]Few?`; #16 `J???]C{NF_?`; #17 `JB??WYBJME?`; #18 `JG?i_oW_{J?`; #19 `` JG?aooW`[J? ``; #20 `JG??@LWfc{?`; #21 `JB??@@Mbs]?`; #22 `JG??@K]uC{?`; #23 `JB??@?Nbu[?`; #24 `J??HhjGqF_?`.
-- $m=18$ (16 runs each): #1 `J_QO__fIpU?`; #2 `J?A^?oWWZB?`; #3 `` J_??AMwN`{? ``; #4 `JWOGOkUDcB_`; #5 `JW??A?^Fs{?`; #6 `JW?GOkUQ[k?`.
+The 24 graphs with $m=17$ (ids in [§ Not finished](#not-finished-m--18-measured-cost-computation), 8 runs each) were run in three parts with [§ Resume](#not-finished-m--18-measured-cost-computation), using `s7_graphs.c` and `s7_graphs.py` as on main, unchanged. Every graph has all 8 runs and max $B=2$. Each part's file has the per-graph rows, the commands, a cache-only replay and a fresh empty-cache rerun of some runs.
+
+| part | graphs | runs | edge-order orbits | pattern orbits | prefix nodes | max $B$ | CPU-s |
+|:---|:---|---:|---:|---:|---:|---:|---:|
+| A, [S7graphs11_m17a.md](S7graphs11_m17a.md) | #1 #4 #7 #10 #13 #16 #17 #22 | 64 | 533,531,142,144,000 | 22,170 | 12,736,509,191 | 2 | 14,058.3 |
+| B, [S7graphs11_m17b.md](S7graphs11_m17b.md) | #2 #5 #8 #11 #14 #19 #20 #23 | 64 | 585,402,225,408,000 | 22,214 | 13,590,210,879 | 2 | 15,832.6 |
+| C, [S7graphs11_m17c.md](S7graphs11_m17c.md) | #3 #6 #9 #12 #15 #18 #21 #24 | 64 | 351,982,350,720,000 | 15,794 | 12,207,737,337 | 2 | 13,351.8 |
+| **$m=17$** | **24 graphs** | **192** | **1,470,915,718,272,000** | **60,178** | **38,534,457,407** | **2** | **43,242.7** |
+
+The total row is the survey's `totals by (n, m)` line, `n=11 m=17 24 … 60178 … 38534457407 43242.7 192 2`. To reproduce it from alpha2/, put `cat logs/s7_graphs11.jsonl logs/s7_graphs11_m17a.jsonl logs/s7_graphs11_m17b.jsonl logs/s7_graphs11_m17c.jsonl` into a cache. Then run § Resume with `--max-m 17` and the 24 ids in survey order. It prints all 24 rows and witnesses and starts no run (9 s here; the cache is unchanged afterwards). CPU is measured on the shared host, so it is a measurement only.
+
+**[Proved from the computation, via S7graphs.md]** So Conjecture S7 holds for these 24 graphs and every edge-first priority rule, and $x(V)\le2$ holds on their complements. With § Results, this covers all **1086** eleven-vertex graphs of odd girth at least seven with $m\le17$.
+
+**Projection check [measurement only].** The six sampled $m=17$ graphs (#1 #5 #9 #14 #17 #21) took 1,576.5, 881.9, 1,289.6, 1,653.2, 3,282.1 and 2,281.2 CPU-s. That is 2.71, 1.35, 1.56, 1.06, 0.53 and 0.55 times their chunk-0 projections in the table below, so #1 fell outside the stated factor 2.5. The cheap projections came out low and the two dear ones high. All 24 graphs took $4.3\cdot10^4$ CPU-s, against the $5\cdot10^4$ estimate.
+
+## Not finished: $m \ge 18$, measured cost [computation]
+
+**Graph ids.** These are the 32 graphs with $m\ge17$, numbered within each edge count in survey order. That order is the order of `graphs_by_size(11)`, and the survey prints it in the `not run` lines of [logs/s7_graphs11.log](logs/s7_graphs11.log). The $m=17$ graphs are finished ([§ $m=17$](#m17-all-24-graphs-exact-computation)). Their ids stay here because the three parts number them this way. The $m=18$ graphs #2 and #5 ([S7graphs11_m18f.md](S7graphs11_m18f.md)) and #3 and #4 ([S7graphs11_m18g.md](S7graphs11_m18g.md)) are finished too, in threshold mode.
+- $m=17$ (8 runs each, **finished**): #1 `JWDC?SIDWj?`; #2 `J_CaKOKKXd?`; #3 `J_CaCWKKhd?`; #4 `J??EEGyN@w?`; #5 `J??ZCr_EbG_`; #6 `JB?_WYB_qP_`; #7 `JW?I_STDSP_`; #8 `JW?G_KXPkq?`; #9 `JL??WWKO{F?`; #10 `JL????NRs]?`; #11 `JG?e?s[FCB_`; #12 `J??F?w[NEB?`; #13 `J??JeGwMCH_`; #14 `JG??DC]VC{?`; #15 `J??@F?]Few?`; #16 `J???]C{NF_?`; #17 `JB??WYBJME?`; #18 `JG?i_oW_{J?`; #19 `` JG?aooW`[J? ``; #20 `JG??@LWfc{?`; #21 `JB??@@Mbs]?`; #22 `JG??@K]uC{?`; #23 `JB??@?Nbu[?`; #24 `J??HhjGqF_?`.
+- $m=18$ (16 runs each; #2 and #5 **finished** in [part F](S7graphs11_m18f.md), #3 and #4 in [part G](S7graphs11_m18g.md)): #1 `J_QO__fIpU?`; #2 `J?A^?oWWZB?`; #3 `` J_??AMwN`{? ``; #4 `JWOGOkUDcB_`; #5 `JW??A?^Fs{?`; #6 `JW?GOkUQ[k?`.
 - $m=19$ (32 runs each): #1 `` Jk???{]J`[? ``; #2 `JW??ww[O{w?`.
 
-**Measured cost [measurement only].** For eight of these graphs, one run (chunk 0) was made with the current binary on the same shared host, at load 8–26. These runs are in the committed cache, and the survey reuses them. "Projected" is $k\times$ the chunk-0 CPU, where $k=2^{m-14}$ is the number of runs. That is the `projected_cpu_s` in the `not run` lines of the log. Every measured run has $B=2$. That says nothing about the graph's other runs, so no claim is made for any of these graphs.
+**Measured cost [measurement only].** For eight of these graphs, one run (chunk 0) was made with the current binary on the same shared host, at load 8–26. These runs are in the committed cache, and the survey reuses them. "Projected" is $k\times$ the chunk-0 CPU, where $k=2^{m-14}$ is the number of runs. That is the `projected_cpu_s` in the `not run` lines of the log. Every measured run has $B=2$. By itself that says nothing about the graph's other runs, so no claim is made here for the two graphs with $m\ge18$. The six $m=17$ rows were finished later; their full results and a comparison with these projections are in [§ $m=17$](#m17-all-24-graphs-exact-computation).
 
 | $m$ | graph | runs $k$ | chunk-0 prefix nodes | chunk-0 CPU-s | projected CPU-s per graph |
 |---:|:---|---:|---:|---:|---:|
@@ -73,9 +94,9 @@ CPU per graph grows by a factor of 4–6 per extra edge: 8.8, 44.3 and 258 s at 
 
 How far to trust one chunk: on the 211 complete graphs with $m=15$ and $m=16$, a graph's total prefix nodes were 0.58–2.45 times $k\times$ its chunk-0 nodes (median 1.0). The CPU per node also varies, with host load and with the graph: the median was 1.2 µs, the range 0.8–2.0 µs. So each projection is good to about a factor of 2.5.
 
-- $m=17$: the six projections run from 0.6k to 6.2k CPU-s and average 2.3k. That puts all 24 graphs at roughly $5\cdot10^4$ CPU-s. Only 6 of the 24 graphs were sampled, so this could be off by a factor of 2. Graphs later in survey order cost more in this sample (#17 and #21 against #1–#14). So a split of the $m=17$ graphs into follow-ups should be balanced by these numbers, not by count.
-- $m=18$: about $1.1\cdot10^4$ CPU-s per graph, from one graph, so roughly $6\cdot10^4$ for all six. $m=19$: about $9\cdot10^3$ per graph, from one graph, so roughly $2\cdot10^4$ for both. The measured chunks took 0.47 µs per node ($m=19$ #1) up to 1.6 µs per node ($m=17$ #17), so the $m=19$ CPU projection may be low. In nodes, $m=18$ #1 and $m=19$ #1 project to $1.8\cdot10^{10}$ and $2.0\cdot10^{10}$ per graph. All 64 graphs with $m=16$ took $1.6\cdot10^{10}$ together.
-- The chunk-0 run of $m=18$ #4 `JWOGOkUDcB_` did not finish within 24 minutes, so it has no number.
+- $m=17$: the six projections run from 0.6k to 6.2k CPU-s and average 2.3k. That puts all 24 graphs at roughly $5\cdot10^4$ CPU-s. Only 6 of the 24 graphs were sampled, so this could be off by a factor of 2. Graphs later in survey order cost more in this sample (#17 and #21 against #1–#14). So a split of the $m=17$ graphs into follow-ups should be balanced by these numbers, not by count. (The three parts were split this way. All 24 graphs took 43,242.7 CPU-s; see [§ $m=17$](#m17-all-24-graphs-exact-computation).)
+- $m=18$: about $1.1\cdot10^4$ CPU-s per graph, from one graph, so roughly $6\cdot10^4$ for all six. (Part F's #2 and #5 took 2,108.1 CPU-s together in threshold mode, and part G's #3 and #4 took 5,557.2; see [S7graphs11_m18f.md](S7graphs11_m18f.md) and [S7graphs11_m18g.md](S7graphs11_m18g.md).) $m=19$: about $9\cdot10^3$ per graph, from one graph, so roughly $2\cdot10^4$ for both. The measured chunks took 0.47 µs per node ($m=19$ #1) up to 1.6 µs per node ($m=17$ #17), so the $m=19$ CPU projection may be low. In nodes, $m=18$ #1 and $m=19$ #1 project to $1.8\cdot10^{10}$ and $2.0\cdot10^{10}$ per graph. All 64 graphs with $m=16$ took $1.6\cdot10^{10}$ together.
+- The chunk-0 run of $m=18$ #4 `JWOGOkUDcB_` did not finish within 24 minutes, so it has no number. (Part G later ran it in threshold mode: chunk 0 took 67.2 CPU-s, all 16 runs 4,456.3.)
 
 **Resume, for a follow-up that takes graphs $G_1,\dots,G_r$.** Runs already in the cache are reused. The survey prints a row and a witness for each listed graph once all its runs are present, and asserts max $B=2$ (or flags `MAX B EXCEEDS 2`):
 
