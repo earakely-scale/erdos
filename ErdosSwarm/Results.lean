@@ -127,6 +127,7 @@ import ErdosSwarm.Erdos602Countable
 import ErdosSwarm.Erdos349Binary
 import ErdosSwarm.Erdos349Elementary
 import ErdosSwarm.Erdos231
+import ErdosSwarm.Erdos233Lower
 import ErdosSwarm.Erdos213
 import ErdosSwarm.Erdos198
 import ErdosSwarm.Erdos252K0
@@ -1106,6 +1107,11 @@ theorem erdos_97_variants_three_equidistant : type_of% @_root_.Erdos97.erdos_97.
 /-- The binary word `010` has length `2^2 - 1` and contains no abelian square. -/
 theorem erdos_231 : type_of% @_root_.Erdos231.erdos_231 :=
   ErdosSwarm.Erdos231.not_forall_containsAbelianSquare
+
+/-- Erdős #233, `variants.lower_bound`: `N (log N)² ≪ ∑_{n < N} g_n²`. The gaps telescope to
+`p_N − 2`, Cauchy–Schwarz gives `(p_N − 2)² ≤ N ∑ g_n²`, and Chebyshev gives `p_N ≫ N log N`. -/
+theorem erdos_233_variants_lower_bound : type_of% @_root_.Erdos233.erdos_233.variants.lower_bound :=
+  ErdosSwarm.Erdos233.lower_bound
 
 /-- Erdős #213, `variants.KK08` (Kreisel–Kurz): seven points of the plane, no three on a line and no
 four on a circle, with integer pairwise distances; an explicit witness of diameter `22270` with
