@@ -156,6 +156,7 @@ import ErdosSwarm.Erdos36Lower
 import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos917Dirac
+import ErdosSwarm.Erdos1032Dirac
 import ErdosSwarm.Erdos917Three
 import ErdosSwarm.Erdos627Conditional
 import ErdosSwarm.Erdos627Limit
@@ -996,6 +997,11 @@ theorem erdos_704_variants_cube_colouring : type_of% @_root_.Erdos704.erdos_704.
 all edges between them form a `6`-critical graph. -/
 theorem erdos_917_variants_dirac : type_of% @_root_.Erdos917.erdos_917.variants.dirac :=
   ErdosSwarm.Erdos917Dirac.f_six_ge
+
+/-- Erdős #1032, Dirac [Di52]: for infinitely many `n` there is a `6`-critical graph on `n`
+vertices with minimum degree `> n / 2` (two copies of `C_{2k+3}` joined by all cross edges). -/
+theorem erdos_1032_variants_dirac_six : type_of% @_root_.Erdos1032.erdos_1032.variants.dirac_six :=
+  ErdosSwarm.Erdos1032Dirac.dirac_six
 
 /-- Erdős #917, Erdős's observation for `3 ∣ k`: the join of `k / 3` copies of an odd cycle `C_m`
 is `k`-critical, so `f_k(mk/3) ≥ ½ (1 - 1/(k/3)) (mk/3)² + mk/3`. -/
