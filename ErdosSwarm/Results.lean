@@ -333,6 +333,7 @@ import ErdosSwarm.Erdos977Aurif.Size
 import ErdosSwarm.Erdos947
 import ErdosSwarm.Erdos493
 import ErdosSwarm.Erdos120Finite
+import ErdosSwarm.Erdos127Edwards
 import ErdosSwarm.Erdos185Moser
 import ErdosSwarm.Erdos186Bosznay
 import ErdosSwarm.Erdos173Strips
@@ -1705,6 +1706,11 @@ whose finite sums of distinct terms have one colour (Hindman 1974; Mathlib's ult
 the terms grouped into consecutive blocks of growing sum), a solved variant of Erdős #1198. -/
 theorem erdos_1198_variants_hindman : type_of% @_root_.Erdos1198.erdos_1198.variants.hindman :=
   ErdosSwarm.Erdos1198.hindman
+
+/-- Edwards' bound: every finite graph with `m` edges has a bipartite subgraph with at least
+`m / 2 + (√(8m + 1) - 1) / 8` edges, a solved variant of Erdős #127. -/
+theorem erdos_127_variants_edwards : type_of% @_root_.Erdos127.erdos_127.variants.edwards :=
+  ErdosSwarm.Erdos127Edwards.edwards
 
 /-- Kitamura's 48-vertex graph witnesses the four-chromatic case of Dirac's conjecture. -/
 theorem erdos_944_variants_dirac_conjecture_k_eq_four : type_of% @Erdos944.erdos_944.variants.dirac_conjecture.k_eq_four :=

@@ -1292,6 +1292,7 @@ import ErdosSwarm.Erdos934HSevenThree
 import ErdosSwarm.Erdos501Gladysz
 import ErdosSwarm.Erdos501ClosedSize3
 import ErdosSwarm.Erdos120Finite
+import ErdosSwarm.Erdos127Edwards
 import ErdosSwarm.Erdos273
 import ErdosSwarm.Erdos105
 import ErdosSwarm.Erdos105Main
