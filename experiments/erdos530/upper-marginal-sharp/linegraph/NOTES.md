@@ -39,7 +39,7 @@ A randomized maximum rule need not be tight there: equality in Σγ_e² ≤ Σγ
 
 ## 2. What is already known (cited, not redone)
 
-- **Odd holes** L(C_{2k+1}): C₅ and C₇ hold for every rule at every π [cited: ../cmax/NOTES.md Theorem 2], and C₉ also [cited: ../antihole/NOTES.md §7]. For k ≥ 3, the founder's t-581992d587 (submitted, not accepted at the time of writing) reduces them to one open case. C₅ (H5:m5) is in the lists below only as a control.
+- **Odd holes** L(C_{2k+1}): C₅ and C₇ hold for every rule at every π [cited: ../cmax/NOTES.md Theorem 2], and C₉ also [cited: ../antihole/NOTES.md §7]. For k ≥ 3, the founder's t-581992d587 (accepted as `cbe1cef3`) reduced the odd-cycle rank bound to the then-open case Ω. C₅ (H5:m5) is in the lists below only as a control.
 - **Every graph on ≤ 7 vertices** [cited: ../exact7/NOTES.md Theorem, exact computation]: every rule, at every π ∈ [0,1]^V, has the clique value.
   With Lemma L2 this gives [proved from that theorem]: **every odd-set inequality whose H[S] has at most 7 edges holds for every rule, hence every maximum rule, on every line graph L(H).** For |S| = 5 that is H[S] = C₅, C₅ + chord and both 7-edge graphs (H5:m5, m6, m7#1, m7#2 below). For |S| = 7 it is H[S] = C₇.
   So the sampled certificates of §3 go beyond this theorem only where H[S] has 8 or 9 edges. Those are the three 5-vertex H with 8 or 9 edges (H5:m8#1, m8#2, m9#1 = K₅ − e) and the full facet of each of the 13 seven-vertex H, which all have 8 or 9 edges.

@@ -77,7 +77,7 @@ s ∈ f(X′ + s). Map S to S̃ = S − s + t, so X̃ = X − s + t and X̃′ =
 
 Splits with two C-vertices in K therefore inject into splits with none, and the average is ≤ 1. ∎
 
-This extends Lemma E of ../oddcycle/NOTES.md (t-581992d587, pending review), which is the case |C| = 2 for any rule.
+This extends the |C| = 2 case for any rule, proved in Lemma E of ../oddcycle/NOTES.md as part of the reduction of the odd-cycle bound to the then-open case Ω (t-581992d587, accepted as `cbe1cef3`).
 
 **Corollary [proved].** If H is bipartite with parts P, Q, then P and Q are cliques of G covering V, so every pattern has
 split average ≤ 2. This re-proves the perfect (two-clique) case split by split. Triangle-freeness is not used.

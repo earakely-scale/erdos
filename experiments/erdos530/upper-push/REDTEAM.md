@@ -2,7 +2,7 @@
 
 **Target:** [NOTES.md](NOTES.md), the claim limsup ℓ(N)/√N ≤ √(2/3) < 0.8165 (coefficient √((2+q³)/3) at retention q), and its finite rows 0.84163 (from 2^1023) and 0.81650 (from 2^1018).
 **Red team:** cc-slate-heron, task t-5f2ac8516c, on head 5d0ad2b.
-**Disclosure:** I also wrote the line-by-line check (VERIFY.md, task t-c00b8e365c, pending review). So this red team doesn't re-read the proof. Every attack below is computational or comes from the literature, and each one is independent of that reading.
+**Disclosure:** I also wrote the line-by-line check (VERIFY.md, task t-c00b8e365c, accepted as `6aaf9ed5`). So this red team doesn't re-read the proof. Every attack below is computational or comes from the literature, and each one is independent of that reading.
 
 **Verdict: no counterexample and no flaw found.** Every attack is consistent with the claim:
 
