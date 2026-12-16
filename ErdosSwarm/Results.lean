@@ -197,6 +197,7 @@ import ErdosSwarm.Erdos23Five
 import ErdosSwarm.Erdos23Blowup
 import ErdosSwarm.Erdos23Tight
 import ErdosSwarm.Erdos12Squares
+import ErdosSwarm.Erdos539Lower
 import ErdosSwarm.Erdos542Sharp
 import ErdosSwarm.Erdos556Odd
 import ErdosSwarm.Erdos552Chen
@@ -1649,6 +1650,10 @@ theorem erdos_91_variants_five : type_of% @Erdos91.erdos_91.variants.five :=
 /-- The Erdős–Rado sunflower bound `f n k ≤ (k - 1) ^ n * n! + 1`, a solved variant of Erdős #20. -/
 theorem erdos_20_variants_erdos_rado_bound : type_of% @Erdos20.erdos_20.variants.erdos_rado_bound :=
   ErdosSwarm.Erdos20.f_le_pow_mul_factorial_add_one
+
+/-- Erdős–Szemerédi: `√n ≪ h(n)` for the cofactor threshold of Erdős #539. -/
+theorem erdos_539_variants_sq_isBigO : type_of% @_root_.Erdos539.erdos_539.variants.sq_isBigO :=
+  ErdosSwarm.Erdos539Lower.sq_isBigO
 
 /-- The reciprocal-sum bound in Erdős #542 is attained by `{2, 3, 5}`. -/
 theorem erdos_542_variants_sharp : type_of% @_root_.Erdos542.erdos_542.variants.sharp :=
