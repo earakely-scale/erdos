@@ -58,3 +58,85 @@ python3 -I run_census.py 2000 > census_2000.log    # ~1.5 min;  4000: ~6 min;  1
 python3 -I summarize.py census_1000.log census_2000.log census_4000.log census_10000.log > table.md
 ```
 Standard library only. Runs assert on any failed check.
+
+## Local search over Sidon targets and first samples (t-a6a1306735)
+
+**[Exact computation] An induced seven-cycle occurs in a chain-generated second-stage terminal graph.** At M = 500 take the following 16-element Sidon target. Its first sample is the whole target, so every first-sample seed gives the same container.
+
+```text
+I = T = [8, 21, 25, 45, 61, 103, 182, 223, 257, 271, 316, 326, 370, 402, 476, 482]
+```
+
+The first reduction has an empty record and leaves a 140-element container. Its level-3 refinement terminates with 22 vertices and 14 edges. Seven of them form the component
+
+```text
+485 — 489 — 493 — 497 — 487 — 491 — 495 — 485
+```
+
+Five of its edges have difference 4 and come from the rule-4 yes answer on the target pair (21, 25). The two edges of difference 10 come from the yes answer on (316, 326). The direct `refine_sim.refine` replay used 70,661 initial additive quadruples and 286 refinement steps. Its chordless-cycle test recovered exactly the displayed edges on these vertices. The census certifies the graph as h-perfect, with one odd-hole atom and seven perfect atoms in its nontrivial components. This example answers the reachability question for an imperfect second-stage graph. The general h-perfection question in t-b90d515265 remains open.
+
+All seven vertices survive the final refinement at level 3. Passing from the 140-element first container to the 37-element outer container reduces the initial numbers of additive quadruples containing (21, 25) and (316, 326) from 86 and 59 to 6 and 3. Both fall below the rule-4 threshold of 9. The final graph induces just four edges on the seven vertices, all of difference 6 from the recorded pair (476, 482).
+
+An example with a proper first sample occurs at M = 500, Bose–Chowla restart 1, evaluation 61. Its 18-element target has a 16-element sample. The first reduction records both remaining target elements, 184 and 405. The second stage on the resulting 142-element container produces the induced cycle 439–447–463–471–480–481–473–465–457–439. The reference replay found two rule-4 no edges, (439, 457) and (447, 463), and seven rule-4 yes edges. The full input and certificate are in [the M = 500 log](reach_500.jsonl).
+
+The earlier 96 graphs used one first sample per target. Here a search state is a Sidon target `I` together with the sampled subset `T`. At each of M = 500, 1000 and 2000, the three walks start from the accepted Singer, Bose–Chowla and first seed-530 greedy targets. The first-sample sizes are 16, 21 and 28, respectively. Each walk uses its own search seed, printed in the log. A proposal adds, removes or swaps one target element, or changes the chain seed. An addition checks all new pair sums, including the double. Each evaluation separately asserts the Sidon property of the whole target and checks the predicted sample against the chain's actual `T`. A walk skips any pair `(I,T)` it has already evaluated.
+
+Each proposal runs `chain.stages` and both final refinements through `fastrefine.refine`. In the order given, the score counts edges, induced four-cycles plus four-vertex paths, odd holes of length at least five, odd wheels, and odd antiholes of length at least seven. Each coordinate sums the three graphs (second stage, final at 2, final at 3). The walk accepts a lexicographic improvement or tie, and accepts a lower score with probability 1/8. The JSONL records every new best at its evaluation number and saves every positive witness, including proposals the walk declines. Each hit supplies the full target, `T`, chain seed, stage, census verdict, and the vertices and induced edges of every odd hole.
+
+Here all three second-stage levels are 3. At level 2 the final graph is a matching with possible isolated vertices. At level 3 each component is a path or a cycle since termination forces maximum degree at most 2. A path on $s$ vertices supplies $\max(s-3,0)$ induced copies of $P_4$. A cycle supplies $s$ copies for $s\ge5$ and zero for $s=3,4$. Path and cycle lengths in the logs count vertices, including triangles for the longest cycle. The driver also runs `census.hperfect_report` with the hole length limit set to the entire graph order and cross-checks its cycle counts.
+
+**[Proved from the degree bound]** Every such component is h-perfect, including each odd-cycle component. This holds for every admissible second-stage target and first sample at $M\le 3^8$, since $L_1=\lceil M^{1/8}\rceil\le3$. An odd antihole of order at least 7 needs degree at least 4, requiring $M>4^8$ in that stage. An odd wheel needs a hub of degree at least 5, requiring $M>5^8$. These are necessary conditions for reachability. The chain's own final level is 2 throughout the three searched sizes.
+
+**[Computation]** Each row covers the three restarts at the stated size. Edge count, degree and path/cycle length are maxima of individual graphs. The last three columns count induced subgraphs across all graphs in the row, including candidates that did not improve the score.
+
+| M | Stage | Graphs | Max edges | Max degree | Longest path | Longest cycle | $C_4$ | $P_4$ | Odd-hole length (copies) |
+|---:|:---|---:|---:|---:|---:|---:|---:|---:|:---|
+| 500 | Second | 768 | 21 | 2 | 14 | 9 | 22 | 2,362 | 5 (10), 7 (1), 9 (1) |
+| 500 | Final 2 | 768 | 7 | 1 | 2 | 0 | 0 | 0 | 0 |
+| 500 | Final 3 | 768 | 18 | 2 | 12 | 4 | 16 | 820 | 0 |
+| 1000 | Second | 384 | 22 | 2 | 14 | 8 | 4 | 1,185 | 5 (3) |
+| 1000 | Final 2 | 384 | 9 | 1 | 2 | 0 | 0 | 0 | 0 |
+| 1000 | Final 3 | 384 | 20 | 2 | 11 | 4 | 5 | 560 | 0 |
+| 2000 | Second | 192 | 23 | 2 | 13 | 7 | 3 | 582 | 5 (1), 7 (1) |
+| 2000 | Final 2 | 192 | 8 | 1 | 2 | 0 | 0 | 0 | 0 |
+| 2000 | Final 3 | 192 | 22 | 2 | 11 | 3 | 0 | 290 | 0 |
+
+The fixed budgets were 256, 128 and 64 evaluations per restart at M = 500, 1000 and 2000. The three restarts together took 488.62, 594.49 and 764.38 wall seconds at those sizes (30 min 47.49 s total). The 1,344 evaluations comprise nine starting states, 208 additions, 259 removals, 630 swaps and 238 changes of seed alone. Across 4,032 terminal graphs, 17 distinct targets produced second-stage odd holes. At final level 3, an odd hole was **not found within budget** in 1,344 graphs. The longest induced cycle there had four vertices. [M = 500 log](reach_500.jsonl), [M = 1000 log](reach_1000.jsonl), [M = 2000 log](reach_2000.jsonl).
+
+Run the search from this directory. The restart number selects Singer (0), Bose–Chowla (1), or greedy (2). The logged runs used CPython 3.12.3 and its standard library. Search logs omit timings so they can be compared byte for byte.
+
+```sh
+python3 -IB reach_search.py 500 --restart 0 > /tmp/reach_500_0.jsonl
+rg '"restart":0[,}]' reach_500.jsonl | diff - /tmp/reach_500_0.jsonl
+python3 -IB reach_search.py --verify reach_500.jsonl
+python3 -IB reach_search.py --verify reach_1000.jsonl
+python3 -IB reach_search.py --verify reach_2000.jsonl
+```
+
+The same search command with only `M` regenerates all three restarts for that size. The Singer run at M = 500 attains its best score (38, 14, 0, 0, 0) at evaluation 41. Its seven-cycle occurs at evaluation 188 with score (31, 11, 1, 0, 0). The complete Singer and Bose–Chowla restarts at M = 500 both reproduced byte for byte. Verification reconstructs the three graphs for each logged improvement and hit, and checks the saved census and induced edges for every hit.
+
+To obtain the seven edges and their rule origins from the slower reference implementation, run the following from this directory.
+
+```sh
+python3 -IB - <<'PY'
+import json, random, sys
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd()))
+from chain import first_reduction
+from fastrefine import additive_quads
+from refine_sim import chordless_cycles, refine
+row = next(r for r in map(json.loads, Path("reach_500.jsonl").read_text().splitlines())
+           if r["event"] == "hit" and r["restart"] == 0 and r["step"] == 188)
+C, T, rec = first_reduction(500, row["target"], 16, random.Random(row["chain_seed"]))
+assert T == row["target"] and rec == []
+U, adj, F, E, tags, steps, quads, origin = refine(C, T, 3)
+H = frozenset([485, 489, 493, 497, 487, 491, 495])
+assert H in chordless_cycles(U, adj, 7)
+print(sorted((sorted(e), origin[e]) for e in E if e <= H))
+for host in (C, set(F) | U):
+    quads = additive_quads(host)
+    print([sum(a in q and b in q for q in quads) for a, b in [(21, 25), (316, 326)]])
+PY
+```
+
+For context on Erdős #530, Phal and Gemini prove a strict upper coefficient below 1. Bailleul and Riblet give the lower coefficient $1/(3\sqrt3)$. The October 2026 sidon-palomar report is the earliest proof of $2/(3\sqrt3)$ among the supplied sources, and Park gives a later proof. The reachability calculation uses the accepted container and census implementations described above. [Phal–Gemini](https://github.com/google-deepmind/formal-conjectures/pull/8984), [Bailleul–Riblet](https://arxiv.org/abs/2605.03181), [sidon-palomar report](https://github.com/xinjiegit/sidon-palomar), [Park](https://doi.org/10.5281/zenodo.24528338).
