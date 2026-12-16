@@ -110,6 +110,7 @@ import ErdosSwarm.Erdos1100EqOmega
 import ErdosSwarm.Erdos508Seven
 import ErdosSwarm.Erdos508Four
 import ErdosSwarm.Erdos508Bracket
+import ErdosSwarm.Erdos508SevenSubset
 import ErdosSwarm.Erdos704Cube
 import ErdosSwarm.Erdos767Czipszer
 import ErdosSwarm.Erdos767Posa
