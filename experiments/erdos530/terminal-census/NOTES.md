@@ -49,7 +49,77 @@ Observations [from the data, not proved]:
 - One seeded T per target and one target per family per M; 16 inputs in all. "Does not occur" means "not found in these runs".
 - M ≤ 10⁴. M = 10⁴ took 24.6 min wall (4 targets in one process, 1.16 GB max RSS; `time_10000.log`), dominated by the second reduction on |C1| ≈ 700 hosts with up to ~10⁶ additive quadruples. M = 2·10⁴ needs ~4× the quadruples, so it should be split per target, or the quadruple index needs to be streamed.
 - Ordinary thresholds only. Under the Lean `Thresholds.final` (L, 2L, 8L², 16L², 1024L³) the refinements stop even earlier ([terminal §3](../upper-marginal-sharp/terminal/NOTES.md)).
-- The census does not test adversarial targets, i.e. Sidon targets chosen to make C1 contain a cx-brisk-tern-type host. That is the reachability question for t-b90d515265.
+- The original 16 inputs use unmodified targets. The following census varies the target and the first-stage sample to test reachability on more chain-generated containers.
+
+## Adversarial Sidon targets (t-860c759d1f)
+
+**Exact computation on sampled inputs.** For each of M = 1000, 2000 and 4000, the runner generates 40 distinct Sidon subsets of [1, M]. Each target has three distinct samples T, drawn with seeds 530, 531 and 532. Each sample yields six graphs, one from the second reduction at L₁ = 3 and five from final refinements of its container C₂ at L = 2, 3, 4, 5, 6. That gives 360 target/sample pairs and 2,160 graphs. [adversarial.py](adversarial.py)
+
+**The census certified all 2,160 graphs as h-perfect.** It searched every graph for odd wheels and odd antiholes, with none found. Exactly two are imperfect, each with a single induced five-cycle at the second reduction of a translated-block target. The other 2,158 graphs have neither an odd hole nor an odd antihole and hence are perfect. The final graphs at L = 5 and 6 are all edgeless. Across all 360 containers the largest pair load was 16 and the largest vertex load was 118, below the L = 5 thresholds of 25 and 125. Reachability of a non-h-perfect graph from a general Sidon target remains open.
+
+| Family | Targets per M | Construction |
+|---|---:|---|
+| Perturbed | 8 | For each of the largest fitting Singer and Bose–Chowla sets, delete k = 1, 2, 4, 8 random points in separate runs. Greedily complete in shuffled order over [1, M], allowing the deleted points back. Retain a completion in which at least one deleted point stays absent. |
+| Affine | 10 | Map the Singer residues to 1 + ((ax + b) mod n) with a unit multiplier a modulo the Singer period n. |
+| Blocks | 12 | Use the smallest Singer prime with p + 1 ≥ h + 2, where h is the sample size. Split an affine image of its residues into 2, 3 or 4 consecutive short intervals, with at least two points per block. Translate a nonempty proper subset of the blocks by one period, keeping all points in [1, M]. There are four targets per block count. Reducing a sum collision modulo the period recovers an equality in the cyclic Sidon set, and each residue has only one lift. |
+| Greedy | 10 | Use the accepted random-order greedy generator with seeds 530 through 539. |
+
+The first three families use a generator seeded with 530000 + M. Selection uses the construction, distinctness and size only. The run checks each target for repeated sums, including doubles, then calls the same reductions and census used above. The hole search uses the full vertex count as its length bound. An antihole on k vertices needs degree k − 3, and a wheel with k rim vertices needs a hub of degree k. Since Δ < L ≤ 6, the seven-antihole first fits at L = 5 and the five-wheel at L = 6. These exhaust the possible odd antiholes of length at least seven and wheels with an odd rim of length at least five in these runs. [sidon.py](sidon.py), [chain.py](chain.py), [fastrefine.py](fastrefine.py), [census.py](census.py)
+
+The pair and vertex loads are the maximum numbers of additive quadruples in C₂ containing one unordered pair or one vertex, respectively. A quadruple consists of four distinct sites a < b < c < d with a + d = b + c. The stored edge and triple families start empty. If the two loads are below L² and L³, rules 4 and 5 are both ineligible and refinement returns the edgeless graph on C₂. The per-target table gives both loads for each of the three samples in seed order. [Loads by target](adversarial_loads.log)
+
+The family counts sum over three samples and six graphs per target. In the level table each load column counts the containers that reach that rule's threshold before the final refinement.
+
+| M | Family | Targets | Graphs | Odd holes | Antiholes | Wheels | Max Δ | h-perfect | Non-h-perfect | Undecided | Max pair load | Max vertex load |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1000 | perturbed | 8 | 144 | 0 | 0 | 0 | 3 | 144 | 0 | 0 | 13 | 99 |
+| 1000 | affine | 10 | 180 | 0 | 0 | 0 | 3 | 180 | 0 | 0 | 16 | 104 |
+| 1000 | blocks | 12 | 216 | C5×1 | 0 | 0 | 2 | 216 | 0 | 0 | 15 | 81 |
+| 1000 | greedy | 10 | 180 | 0 | 0 | 0 | 2 | 180 | 0 | 0 | 13 | 77 |
+| 2000 | perturbed | 8 | 144 | 0 | 0 | 0 | 2 | 144 | 0 | 0 | 11 | 101 |
+| 2000 | affine | 10 | 180 | 0 | 0 | 0 | 3 | 180 | 0 | 0 | 12 | 118 |
+| 2000 | blocks | 12 | 216 | 0 | 0 | 0 | 2 | 216 | 0 | 0 | 15 | 80 |
+| 2000 | greedy | 10 | 180 | 0 | 0 | 0 | 2 | 180 | 0 | 0 | 13 | 76 |
+| 4000 | perturbed | 8 | 144 | 0 | 0 | 0 | 2 | 144 | 0 | 0 | 12 | 107 |
+| 4000 | affine | 10 | 180 | 0 | 0 | 0 | 3 | 180 | 0 | 0 | 12 | 110 |
+| 4000 | blocks | 12 | 216 | C5×1 | 0 | 0 | 2 | 216 | 0 | 0 | 12 | 86 |
+| 4000 | greedy | 10 | 180 | 0 | 0 | 0 | 2 | 180 | 0 | 0 | 14 | 75 |
+
+| Stage | L | Graphs | With edges | Max edges | Max Δ | Odd holes | Pair load ≥ L² | Vertex load ≥ L³ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| second | 3 | 360 | 360 | 27 | 2 | C5×2 | — | — |
+| final | 2 | 360 | 355 | 8 | 1 | 0 | 360 | 360 |
+| final | 3 | 360 | 349 | 21 | 2 | 0 | 294 | 360 |
+| final | 4 | 360 | 9 | 25 | 3 | 0 | 1 | 239 |
+| final | 5 | 360 | 0 | 0 | 0 | 0 | 0 | 0 |
+| final | 6 | 360 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+An independent count checked all 120 containers in the M = 1000 replay. Let S(t) count distinct-site pairs of sum t in C₂ and let D(h) count pairs of positive difference h. For a < b and h = b − a, the number of quadruples containing the pair is
+
+```text
+S(a + b) − 1 + D(h) − 1 − 1[a − h ∈ C₂] − 1[b + h ∈ C₂].
+```
+
+The other pair either has sum a + b or difference h. Each count includes (a, b) itself once. In the difference count the two indicator terms also remove pairs sharing just one endpoint. Summing pair counts at a vertex counts each quadruple there three times. Both maxima agreed with direct quadruple enumeration in every trial, and the full JSONL replay matched byte for byte.
+
+At M = 1000, two-block target 20 and sample seed 531 give the induced cycle 987–990–1000–998–991–987 at the second reduction. The stage has 31 vertices, 14 edges and maximum degree 2, so the cycle is a component. Reading around it, each edge is a complementary pair from a rule-4 yes answer on (696,699), (313,323), (583,585), (605,612) and (684,688), respectively. These recorded pairs have differences 3, 10, 2, 7 and 4. The direct refinement independently reproduced the recorded vertices in order, the terminal vertex and edge sets, and every edge origin. The target and sample appear together in row 20 (zero-based). [M = 1000 log](adversarial_1000.jsonl), [direct refinement](../upper-marginal-sharp/terminal/refine_sim.py)
+
+At M = 4000, three-block target 24 and seed 531 give the other induced cycle, 3935–3945–3955–3941–3949–3935. The stage has 45 vertices, 24 edges and maximum degree 2. Three rule-4 yes answers supply all five edges, from the recorded pairs (2703,2713), (2453,2467) and (2320,2328). Replaying this target and checking its ten vertex pairs verifies the five edges and five missing chords. [M = 4000 log](adversarial_4000.jsonl)
+
+Each JSON line contains the full integer target, its construction parameters and the three trials, including T, the loads and six graph verdicts. For a non-h-perfect verdict the runner saves the obstruction's induced edges, its exact weighted objective and its weighted stability number. The summary command reconstructs each saved obstruction and calls the census's rational point checker. On control graphs the five-wheel gives 12/5 > 2, the seven-antihole gives 7/3 > 2, and a 15-cycle is counted as one odd hole and certified h-perfect. [M = 1000](adversarial_1000.jsonl), [M = 2000](adversarial_2000.jsonl), [M = 4000](adversarial_4000.jsonl)
+
+The runs used Python 3.12.3 and its standard library. From this directory, replay the smallest size and print the tables with
+
+```sh
+python3 -IB adversarial.py run 1000 --workers 2 > /tmp/adversarial_1000.jsonl
+cmp /tmp/adversarial_1000.jsonl adversarial_1000.jsonl
+python3 -IB adversarial.py summary adversarial_*.jsonl
+python3 -IB adversarial.py summary --loads adversarial_*.jsonl
+```
+
+Use `run 2000` or `run 4000` for the other logs. The optional `--start i --stop j` runs target indices i ≤ k < j in generation order. Concatenating adjacent slices recovers the same file. The summary checks the target list, sample seeds and all six graph records per trial. At each M the greedy target with seed 530 and first sample seed 530 reproduces all six rows of the original census. An independent positive-difference check confirmed all 120 Sidon targets and verified maximality of the 24 perturbed completions.
+
+Phal–Gemini give the container-method background for the upper bound, and Bailleul–Riblet use Singer sets for the lower bound. The October 2026 sidon-palomar report is the earliest proof of the lower coefficient 2/(3√3) found in the supplied sources, and Park gives a subsequent proof. The graph counts here come from the recorded runs. [Phal–Gemini](https://github.com/google-deepmind/formal-conjectures/pull/8984), [Bailleul–Riblet](https://arxiv.org/abs/2605.03181), [sidon-palomar](https://github.com/xinjiegit/sidon-palomar/blob/main/docs/research-report.tex), [Park](https://doi.org/10.5281/zenodo.24528338)
 
 ## Reproduce
 ```
