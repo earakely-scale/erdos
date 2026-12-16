@@ -1,0 +1,31 @@
+# Input {"M": 10000, "target": "bose_chowla(p=97, n=9408)", "draw": null, "I": 97, "h": 57, "sha256_12": "ad5b324e0aeb", "admissible": true}
+{"M": 10000, "target": "bose_chowla(p=97, n=9408)", "I": 97, "h": 57, "C1": 629, "rec": 9, "L1": 4, "F1": 91, "U1": 76, "C2": 167, "stage": "second", "L": 4, "n": 76, "e": 49, "maxdeg": 3, "comps": 13, "bigcomp": 25, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 8, "atoms_ok": {"perfect": 47}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "bose_chowla(p=97, n=9408)", "I": 97, "h": 57, "C1": 629, "rec": 9, "L1": 4, "F1": 91, "U1": 76, "C2": 167, "stage": "final", "L": 2, "chainL": true, "F": 52, "quads": 5366, "n": 59, "e": 4, "maxdeg": 1, "comps": 4, "bigcomp": 2, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {"perfect": 4}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "bose_chowla(p=97, n=9408)", "I": 97, "h": 57, "C1": 629, "rec": 9, "L1": 4, "F1": 91, "U1": 76, "C2": 167, "stage": "final", "L": 3, "chainL": false, "F": 26, "quads": 5366, "n": 89, "e": 6, "maxdeg": 2, "comps": 3, "bigcomp": 4, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {"perfect": 6}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "bose_chowla(p=97, n=9408)", "I": 97, "h": 57, "C1": 629, "rec": 9, "L1": 4, "F1": 91, "U1": 76, "C2": 167, "stage": "final", "L": 4, "chainL": false, "F": 21, "quads": 5366, "n": 115, "e": 35, "maxdeg": 3, "comps": 12, "bigcomp": 9, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 6, "atoms_ok": {"perfect": 35}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "bose_chowla(p=97, n=9408)", "I": 97, "h": 57, "C1": 629, "rec": 9, "L1": 4, "F1": 91, "U1": 76, "C2": 167, "stage": "final", "L": 5, "chainL": false, "F": 1, "quads": 5366, "n": 148, "e": 0, "maxdeg": 0, "comps": 0, "bigcomp": 0, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "bose_chowla(p=97, n=9408)", "I": 97, "h": 57, "C1": 629, "rec": 9, "L1": 4, "F1": 91, "U1": 76, "C2": 167, "stage": "final", "L": 6, "chainL": false, "F": 0, "quads": 5366, "n": 167, "e": 0, "maxdeg": 0, "comps": 0, "bigcomp": 0, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+# 10000 bose_chowla(p=97, n=9408) 40.8s
+# Command being timed: "python3 -IB run_census.py --target bose 10000"
+# User time (seconds): 40.20
+# System time (seconds): 0.28
+# Percent of CPU this job got: 98%
+# Elapsed (wall clock) time (h:mm:ss or m:ss): 0:40.91
+# Average shared text size (kbytes): 0
+# Average unshared data size (kbytes): 0
+# Average stack size (kbytes): 0
+# Average total size (kbytes): 0
+# Maximum resident set size (kbytes): 388528
+# Average resident set size (kbytes): 0
+# Major (requiring I/O) page faults: 0
+# Minor (reclaiming a frame) page faults: 101808
+# Voluntary context switches: 85
+# Involuntary context switches: 1110
+# Swaps: 0
+# File system inputs: 0
+# File system outputs: 16
+# Socket messages sent: 0
+# Socket messages received: 0
+# Signals delivered: 0
+# Page size (bytes): 4096
+# Exit status: 0

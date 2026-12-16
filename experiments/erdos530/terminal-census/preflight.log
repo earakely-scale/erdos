@@ -1,0 +1,10 @@
+{"M": 20000, "target": "singer(p=139, n=19461)", "draw": null, "I": 140, "h": 77, "sha256_12": "cc2d2fc0d945", "admissible": true}
+{"M": 20000, "target": "bose_chowla(p=139, n=19320)", "draw": null, "I": 139, "h": 77, "sha256_12": "5e256d11b933", "admissible": true}
+{"M": 20000, "target": "greedy(seed=530, #0)", "draw": 0, "I": 77, "h": 77, "sha256_12": "569c2a0cd221", "admissible": true}
+{"M": 20000, "target": "greedy(seed=530, #1)", "draw": 1, "I": 77, "h": 77, "sha256_12": "d8aa2505ce90", "admissible": true}
+{"M": 40000, "target": "singer(p=199, n=39801)", "draw": null, "I": 200, "h": 104, "sha256_12": "3191fcc4d616", "admissible": true}
+{"M": 40000, "target": "bose_chowla(p=199, n=39600)", "draw": null, "I": 199, "h": 104, "sha256_12": "034217eb89cb", "admissible": true}
+{"M": 40000, "target": "greedy(seed=530, #0)", "draw": 0, "I": 100, "h": 104, "sha256_12": "d28ec671b5f9", "admissible": false, "status": "skipped: |I| < h"}
+{"M": 40000, "target": "greedy(seed=530, #1)", "draw": 1, "I": 99, "h": 104, "sha256_12": "5a54e6a44b37", "admissible": false, "status": "skipped: |I| < h"}
+{"M": 40000, "target": "greedy(seed=530, #18)", "draw": 18, "I": 104, "h": 104, "sha256_12": "c007be79f8d5", "admissible": true}
+{"M": 40000, "target": "greedy(seed=530, #60)", "draw": 60, "I": 104, "h": 104, "sha256_12": "7833a4222701", "admissible": true}

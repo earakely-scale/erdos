@@ -17,6 +17,8 @@ The refinement is `fastrefine.refine`, an incremental copy of `refine_sim.refine
 
 Targets: the largest Singer set (p+1 elements mod p²+p+1, p prime) and Bose–Chowla set (p elements mod p²−1) that fit in [M], shifted by +1, plus two random-order greedy Sidon sets (`random.Random(530)`).
 
+Use `python3 -IB run_census.py --target singer 10000` for one input. The other selectors are `bose`, `greedy0` and `greedy1`. `--greedy-draw K` selects zero-based draw K from seed 530. Each run writes a JSON input record to stderr with the draw index (null for structured targets), |I|, h, admissibility, and the first 12 SHA-256 digits of the sorted decimal entries joined by commas without a newline. `--preflight-only` writes these records to stdout and stops before sampling. At M = 40,000, draws 0 and 1 were skipped (100 and 99 points, h = 104). Draws 18 and 60 each had 104 points. The four `census_10000_<target>.log` files include wall time and peak RSS from `/usr/bin/time -v` in comment lines. [Preflight records](preflight.log)
+
 ## Census and h-perfection (`census.py`)
 
 Per graph: n, e, Δ, components, induced holes by length (4 up to 13), odd antiholes C̄₇ and C̄₉, odd wheels (an odd hole of length ≥ 5 plus a vertex adjacent to all of it), claws (the line-graph obstruction K₁,₃; the other eight Beineke graphs are not counted), clique-cutset atoms, and the verdict:

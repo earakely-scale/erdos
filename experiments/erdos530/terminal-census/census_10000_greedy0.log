@@ -1,0 +1,31 @@
+# Input {"M": 10000, "target": "greedy(seed=530, #0)", "draw": 0, "I": 59, "h": 57, "sha256_12": "d5c1509e1b5e", "admissible": true}
+{"M": 10000, "target": "greedy(seed=530, #0)", "I": 59, "h": 57, "C1": 759, "rec": 1, "L1": 4, "F1": 57, "U1": 51, "C2": 108, "stage": "second", "L": 4, "n": 51, "e": 30, "maxdeg": 3, "comps": 12, "bigcomp": 12, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {"perfect": 28}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "greedy(seed=530, #0)", "I": 59, "h": 57, "C1": 759, "rec": 1, "L1": 4, "F1": 57, "U1": 51, "C2": 108, "stage": "final", "L": 2, "chainL": true, "F": 20, "quads": 1464, "n": 58, "e": 2, "maxdeg": 1, "comps": 2, "bigcomp": 2, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {"perfect": 2}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "greedy(seed=530, #0)", "I": 59, "h": 57, "C1": 759, "rec": 1, "L1": 4, "F1": 57, "U1": 51, "C2": 108, "stage": "final", "L": 3, "chainL": false, "F": 9, "quads": 1464, "n": 80, "e": 10, "maxdeg": 2, "comps": 8, "bigcomp": 4, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {"perfect": 10}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "greedy(seed=530, #0)", "I": 59, "h": 57, "C1": 759, "rec": 1, "L1": 4, "F1": 57, "U1": 51, "C2": 108, "stage": "final", "L": 4, "chainL": false, "F": 1, "quads": 1464, "n": 97, "e": 1, "maxdeg": 1, "comps": 1, "bigcomp": 2, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {"perfect": 1}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "greedy(seed=530, #0)", "I": 59, "h": 57, "C1": 759, "rec": 1, "L1": 4, "F1": 57, "U1": 51, "C2": 108, "stage": "final", "L": 5, "chainL": false, "F": 0, "quads": 1464, "n": 108, "e": 0, "maxdeg": 0, "comps": 0, "bigcomp": 0, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 10000, "target": "greedy(seed=530, #0)", "I": 59, "h": 57, "C1": 759, "rec": 1, "L1": 4, "F1": 57, "U1": 51, "C2": 108, "stage": "final", "L": 6, "chainL": false, "F": 0, "quads": 1464, "n": 108, "e": 0, "maxdeg": 0, "comps": 0, "bigcomp": 0, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+# 10000 greedy(seed=530, #0) 83.9s
+# Command being timed: "python3 -IB run_census.py --target greedy0 10000"
+# User time (seconds): 83.03
+# System time (seconds): 0.58
+# Percent of CPU this job got: 99%
+# Elapsed (wall clock) time (h:mm:ss or m:ss): 1:24.00
+# Average shared text size (kbytes): 0
+# Average unshared data size (kbytes): 0
+# Average stack size (kbytes): 0
+# Average total size (kbytes): 0
+# Maximum resident set size (kbytes): 1120844
+# Average resident set size (kbytes): 0
+# Major (requiring I/O) page faults: 0
+# Minor (reclaiming a frame) page faults: 287005
+# Voluntary context switches: 307
+# Involuntary context switches: 1245
+# Swaps: 0
+# File system inputs: 0
+# File system outputs: 16
+# Socket messages sent: 0
+# Socket messages received: 0
+# Signals delivered: 0
+# Page size (bytes): 4096
+# Exit status: 0
