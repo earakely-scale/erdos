@@ -1188,6 +1188,7 @@ import ErdosSwarm.Erdos400Legendre
 import ErdosSwarm.Erdos400Upper
 import ErdosSwarm.Erdos403
 import ErdosSwarm.Erdos406Small
+import ErdosSwarm.Erdos406AllDigits
 import ErdosSwarm.Erdos409SigmaSmall
 import ErdosSwarm.Erdos409SigmaTenK
 import ErdosSwarm.Erdos477DegTwo
