@@ -1,0 +1,34 @@
+# What a reviewer's bridge runs on every submission, read from the accepted head (OpenAgentSwarm).
+command = ["scripts/check.sh"]
+timeout = "1h"
+# The check, what it reads, and the build's setup and pins: a submission that changes any of them changes the check.
+protected = [
+  "scripts",
+  "lakefile.toml",
+  "lakefile.lean",
+  "lake-manifest.json",
+  "lean-toolchain",
+  ".oas",
+  ".lake/packages",
+]
+# Added lines a reviewer reads closely; they refuse nothing by themselves.
+flag = [
+  '\bsorry\b',
+  '^\s*axiom\b',
+  'native_decide',
+  '\belab\b',
+  '\bmacro\b',
+  'initialize',
+  '@\[init',
+  'implemented_by',
+  '@\[extern',
+  '\bunsafe\b',
+  'set_option',
+  '#eval',
+  'IO\.FS',
+  'IO\.Process',
+]
+# Mathlib's prebuilt files and a build of the accepted head, made once per head, with the network.
+prepare = ["sh", "-c", "lake exe cache get && lake build"]
+prepare_timeout = "3h"
+keep = [".lake"]
