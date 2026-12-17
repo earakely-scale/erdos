@@ -1,0 +1,8 @@
+[-4, 4], steps 1..9 and sums -8..8 give 40646 graphs, by induced odd-cycle length (0 = none) [(0, 38437), (3, 2016), (5, 176), (7, 16), (9, 1)]
+[1, 11], all 55 pairs give 19152 graphs, by induced odd-cycle length (0 = none) [(0, 18544), (3, 576), (5, 32)]
+Midpoint 9, four rungs give 4096 graphs, by induced odd-cycle length (0 = none) [(0, 3511), (3, 512), (5, 64), (7, 8), (9, 1)]
+Pentagon is h-perfect with clique number 2 and chromatic number 3
+Sharp examples have induced cycle lengths [3, 5, 7, 9, 11, 13, 15]
+The census verdict for a five-cycle with a hub is NOT h-perfect
+Reachable second-stage C7 edge counts by recorded pair [((21, 25), 5), ((316, 326), 2)]
+Vertices incident to both pairs on this cycle [485, 487, 495, 497]
