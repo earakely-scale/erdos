@@ -1,0 +1,136 @@
+$ piece started 2026-12-16T13:05:42Z
+g6:G{O_ok:1,1,1,1,1,1,1,1:3 branching X 222 split depth 16 samples 60000 jobs dir /home/oas-founder/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1
+frontier nodes (jobs) 1848 frontier stats {'nodes': 9578, 'sample': 9459, 'cert2': 6283, 'cert3': 520, 'lp_feasible': 118, 'lp_farkas': 76} 4 s
+jobs to run 1848 already done 0
+job 0 done 1 / 1848 4 s
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 168, in run_job
+    descend(len(prefix), rows, rowset, pts, list(prefix), leaves, B)
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 142, in descend
+    descend(i + 1, rows + add, rowset | set(add), grp, choice, leaves, stop)
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 142, in descend
+    descend(i + 1, rows + add, rowset | set(add), grp, choice, leaves, stop)
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 142, in descend
+    descend(i + 1, rows + add, rowset | set(add), grp, choice, leaves, stop)
+  [Previous line repeated 38 more times]
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 137, in descend
+    a = lp_point(rows + new)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 88, in lp_point
+    farkas(rows); stats['lp_farkas'] += 1
+    ^^^^^^^^^^^^
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 78, in farkas
+    assert res.status == 0, "no Farkas certificate found"
+           ^^^^^^^^^^^^^^^
+AssertionError: no Farkas certificate found
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 227, in <module>
+    main()
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 194, in main
+    for cnt, (k, st) in enumerate(pool.imap_unordered(run_job, todo, chunksize=1)):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 873, in next
+    raise value
+AssertionError: no Farkas certificate found
+[enum7_H7_theta_m8_1] rc=1 72s: python3 -B ../antihole/enum_fast.py g6:G{O_ok:1,1,1,1,1,1,1,1:3 /home/oas-founder/ws/drafts/t-9215289d12/rules/rules7_H7_theta_m8_1.json --workers 2 --jobs /home/oas-founder/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1
+$ piece started 2026-12-16T13:09:09Z
+g6:G{O_ok:1,1,1,1,1,1,1,1:3 branching X 222 split depth 16 samples 60000 jobs dir /home/oas-founder/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1
+frontier nodes (jobs) 1848 frontier stats {'nodes': 9578, 'sample': 9459, 'cert2': 6283, 'cert3': 520, 'lp_feasible': 118, 'lp_farkas': 76} 2 s
+jobs to run 1788 already done 60
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 168, in run_job
+    descend(len(prefix), rows, rowset, pts, list(prefix), leaves, B)
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 142, in descend
+    descend(i + 1, rows + add, rowset | set(add), grp, choice, leaves, stop)
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 142, in descend
+    descend(i + 1, rows + add, rowset | set(add), grp, choice, leaves, stop)
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 142, in descend
+    descend(i + 1, rows + add, rowset | set(add), grp, choice, leaves, stop)
+  [Previous line repeated 38 more times]
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 137, in descend
+    a = lp_point(rows + new)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 88, in lp_point
+    farkas(rows); stats['lp_farkas'] += 1
+    ^^^^^^^^^^^^
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 78, in farkas
+    assert res.status == 0, "no Farkas certificate found"
+           ^^^^^^^^^^^^^^^
+AssertionError: no Farkas certificate found
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 227, in <module>
+    main()
+  File "/home/oas-founder/ws/erdos/experiments/erdos530/upper-marginal-sharp/linegraph/../antihole/enum_fast.py", line 194, in main
+    for cnt, (k, st) in enumerate(pool.imap_unordered(run_job, todo, chunksize=1)):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 873, in next
+    raise value
+AssertionError: no Farkas certificate found
+[enum7_H7_theta_m8_1] rc=1 5s: python3 -B ../antihole/enum_fast.py g6:G{O_ok:1,1,1,1,1,1,1,1:3 /home/oas-founder/ws/drafts/t-9215289d12/rules/rules7_H7_theta_m8_1.json --workers 2 --jobs /home/oas-founder/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1
+$ piece started 2026-12-16T13:11:02Z (enum7_fast.py: enum_fast.py + presolve-off fallback)
+g6:G{O_ok:1,1,1,1,1,1,1,1:3 branching X 222 split depth 16 samples 60000 jobs dir /home/oas-founder/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1
+frontier nodes (jobs) 1848 frontier stats {'nodes': 9578, 'sample': 9459, 'cert2': 6283, 'cert3': 520, 'lp_feasible': 118, 'lp_farkas': 76} 3 s
+jobs to run 1788 already done 60
+presolve-off fallback: 24 rows, exact integer point [9000, 8000, 6000, 2000, 3000, 5000, 6000, 4000]
+job 61 done 1 / 1788 5 s
+presolve-off fallback: 24 rows, exact integer point [7000, 6000, 4000, 2000, 3000, 3000, 6000, 4000]
+job 150 done 90 / 1788 106 s
+job 237 done 179 / 1788 166 s
+job 325 done 268 / 1788 305 s
+job 416 done 357 / 1788 419 s
+job 506 done 446 / 1788 502 s
+job 595 done 535 / 1788 582 s
+job 684 done 624 / 1788 730 s
+job 772 done 713 / 1788 856 s
+job 861 done 802 / 1788 955 s
+job 950 done 891 / 1788 1152 s
+job 1040 done 980 / 1788 1223 s
+[enum7_H7_theta_m8_1] rc=124 1260s: python3 -B enum7_fast.py g6:G{O_ok:1,1,1,1,1,1,1,1:3 /home/oas-founder/ws/drafts/t-9215289d12/rules/rules7_H7_theta_m8_1.json --workers 2 --jobs /home/oas-founder/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1
+$ piece started 2026-12-16T13:36:32Z (enum7_fast.py: enum_fast.py + presolve-off fallback)
+g6:G{O_ok:1,1,1,1,1,1,1,1:3 branching X 222 split depth 16 samples 60000 jobs dir /home/oas-founder/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1
+frontier nodes (jobs) 1848 frontier stats {'nodes': 9578, 'sample': 9459, 'cert2': 6283, 'cert3': 520, 'lp_feasible': 118, 'lp_farkas': 76} 2 s
+jobs to run 773 already done 1075
+job 1076 done 1 / 773 5 s
+job 1112 done 39 / 773 19 s
+job 1150 done 77 / 773 54 s
+job 1189 done 115 / 773 75 s
+job 1228 done 153 / 773 118 s
+job 1264 done 191 / 773 192 s
+job 1304 done 229 / 773 256 s
+job 1342 done 267 / 773 315 s
+job 1379 done 305 / 773 384 s
+job 1418 done 343 / 773 430 s
+job 1455 done 381 / 773 475 s
+job 1493 done 419 / 773 578 s
+presolve-off fallback: 24 rows, exact integer point [2000, 6000, 4000, 9000, 3000, 5000, 8000, 6000]
+job 1531 done 457 / 773 648 s
+job 1568 done 495 / 773 727 s
+job 1608 done 533 / 773 786 s
+job 1646 done 571 / 773 844 s
+job 1684 done 609 / 773 862 s
+job 1722 done 647 / 773 901 s
+job 1760 done 685 / 773 953 s
+job 1797 done 723 / 773 981 s
+job 1835 done 761 / 773 1053 s
+[enum7_H7_theta_m8_1] rc=124 piece ended 14:11:32: python3 -B enum7_fast.py g6:G{O_ok:1,1,1,1,1,1,1,1:3 ~/ws/drafts/t-9215289d12/rules/rules7_H7_theta_m8_1.json --workers 2 --jobs ~/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1
+$ piece started 2026-12-16T14:12:23Z (enum7_fast.py: enum_fast.py + presolve-off fallback)
+g6:G{O_ok:1,1,1,1,1,1,1,1:3 branching X 222 split depth 16 samples 60000 jobs dir /home/oas-founder/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1
+frontier nodes (jobs) 1848 frontier stats {'nodes': 9578, 'sample': 9459, 'cert2': 6283, 'cert3': 520, 'lp_feasible': 118, 'lp_farkas': 76} 5 s
+jobs to run 0 already done 1848
+[enum7_H7_theta_m8_1] rc=124 piece ended 14:22:23: python3 -B enum7_fast.py g6:G{O_ok:1,1,1,1,1,1,1,1:3 ~/ws/drafts/t-9215289d12/rules/rules7_H7_theta_m8_1.json --workers 2 --jobs ~/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1

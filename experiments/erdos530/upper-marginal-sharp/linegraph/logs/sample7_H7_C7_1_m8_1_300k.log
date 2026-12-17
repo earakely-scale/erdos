@@ -1,0 +1,5 @@
+g6:G}c_OK:1,1,1,1,1,1,1,1:3 branching 222 max choices 9
+dist 0 samples 100000 distinct 33409 f1 16892 f2 6592 chao1 55051
+dist 1 samples 200000 distinct 39900 f1 17579 f2 7552 chao1 60359
+dist 2 samples 300000 distinct 40721 f1 17278 f2 7612 chao1 60330
+[sample7_H7_C7_1_m8_1_300k] rc=0 35s: python3 -B ../antihole/sample_count.py 'g6:G}c_OK:1,1,1,1,1,1,1,1:3' 300000

@@ -1,0 +1,25 @@
+g6:G}c_OK:1,1,1,1,1,1,1,1:3 branching X 222 split depth 16 samples 60000 jobs dir /home/oas-founder/ws/drafts/t-9215289d12/jobs/H7_C7_1_m8_1
+frontier nodes (jobs) 1625 frontier stats {'nodes': 7383, 'sample': 7269, 'cert2': 5586, 'cert3': 120, 'lp_feasible': 113, 'lp_farkas': 96} 4 s
+jobs to run 1625 already done 0
+job 1 done 1 / 1625 4 s
+job 83 done 82 / 1625 35 s
+job 163 done 163 / 1625 85 s
+job 245 done 244 / 1625 125 s
+job 324 done 325 / 1625 156 s
+job 406 done 406 / 1625 200 s
+job 488 done 487 / 1625 252 s
+job 566 done 568 / 1625 298 s
+job 644 done 649 / 1625 359 s
+job 728 done 730 / 1625 417 s
+job 806 done 811 / 1625 488 s
+job 892 done 892 / 1625 564 s
+job 971 done 973 / 1625 636 s
+job 1054 done 1054 / 1625 674 s
+job 1136 done 1135 / 1625 707 s
+job 1214 done 1216 / 1625 736 s
+job 1291 done 1297 / 1625 788 s
+job 1378 done 1378 / 1625 832 s
+job 1460 done 1459 / 1625 878 s
+job 1540 done 1540 / 1625 934 s
+job 1620 done 1621 / 1625 980 s
+[enum7_H7_C7_1_m8_1] rc=124 1500s: timeout 1500 python3 -B ../antihole/enum_fast.py 'g6:G}c_OK:1,1,1,1,1,1,1,1:3' rules_H7_C7_1_m8_1.json --workers 3 --jobs jobs/H7_C7_1_m8_1   (the measuring pilot of ENUM7.md, run by hand with files outside the clone; all 1625 job files were written, then the timeout stopped the single-process final phase, which logs/merge7_H7_C7_1_m8_1.log ran instead)

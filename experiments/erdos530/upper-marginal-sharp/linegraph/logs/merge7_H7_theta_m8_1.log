@@ -1,0 +1,36 @@
+chunk 1 / 32 leaves so far 3335 13 s
+chunk 2 / 32 leaves so far 6811 14 s
+chunk 3 / 32 leaves so far 10294 16 s
+chunk 4 / 32 leaves so far 14513 18 s
+chunk 5 / 32 leaves so far 18489 30 s
+chunk 6 / 32 leaves so far 21826 33 s
+chunk 7 / 32 leaves so far 25912 33 s
+chunk 8 / 32 leaves so far 29822 37 s
+chunk 9 / 32 leaves so far 34004 48 s
+chunk 10 / 32 leaves so far 37803 51 s
+chunk 11 / 32 leaves so far 41953 53 s
+chunk 12 / 32 leaves so far 46983 62 s
+chunk 13 / 32 leaves so far 50581 66 s
+chunk 14 / 32 leaves so far 54517 69 s
+chunk 15 / 32 leaves so far 58380 78 s
+chunk 16 / 32 leaves so far 62312 83 s
+chunk 17 / 32 leaves so far 66413 88 s
+chunk 18 / 32 leaves so far 70493 89 s
+chunk 19 / 32 leaves so far 74202 94 s
+chunk 20 / 32 leaves so far 77835 102 s
+chunk 21 / 32 leaves so far 81455 107 s
+chunk 22 / 32 leaves so far 85821 107 s
+chunk 23 / 32 leaves so far 89664 110 s
+chunk 24 / 32 leaves so far 93124 116 s
+chunk 25 / 32 leaves so far 96691 120 s
+chunk 26 / 32 leaves so far 100405 122 s
+chunk 27 / 32 leaves so far 104856 127 s
+chunk 28 / 32 leaves so far 109429 137 s
+chunk 29 / 32 leaves so far 113720 141 s
+chunk 30 / 32 leaves so far 118072 142 s
+chunk 31 / 32 leaves so far 122379 149 s
+chunk 32 / 32 leaves so far 127420 159 s
+jobs 1848 branching X 222
+subtree stats (summed over jobs): {'nodes': 9704376, 'sample': 9558020, 'cert2': 33573845, 'cert3': 110610, 'lp_feasible': 144508, 'lp_farkas': 7740} pruned branches with exact certificates 33692195
+generic max-a rules 127420 up to weight-preserving symmetry of g6:G{O_ok:1,1,1,1,1,1,1,1:3 31855 time 159
+[merge7_H7_theta_m8_1] rc=0 178s: python3 -B ../join/merge_par.py g6:G{O_ok:1,1,1,1,1,1,1,1:3 /home/oas-founder/ws/drafts/t-9215289d12/rules/rules7_H7_theta_m8_1.json --jobs /home/oas-founder/ws/drafts/t-9215289d12/jobs/enum7_H7_theta_m8_1 --workers 4

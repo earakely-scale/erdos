@@ -15,7 +15,7 @@ def _graph6_facet(name):
     from search.graphs import automorphisms, from_graph6, to_graph6
 
     _, code, coeffs, bound = name.split(':')
-    assert code and 1 <= ord(code[0]) - 63 <= 7
+    assert code and 1 <= ord(code[0]) - 63 <= 8   # n = 8 admitted for linegraph/ENUM7.md (t-9215289d12)
     adj = from_graph6(code)
     n = len(adj)
     assert to_graph6(adj) == code, "invalid or noncanonical graph6 padding"

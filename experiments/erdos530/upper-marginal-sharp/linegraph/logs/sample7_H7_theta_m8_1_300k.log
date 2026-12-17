@@ -1,0 +1,5 @@
+g6:G{O_ok:1,1,1,1,1,1,1,1:3 branching 222 max choices 10
+dist 0 samples 100000 distinct 42614 f1 24116 f2 8406 chao1 77207
+dist 1 samples 200000 distinct 52696 f1 25872 f2 10305 chao1 85173
+dist 2 samples 300000 distinct 54093 f1 25445 f2 10383 chao1 85271
+[sample7_H7_theta_m8_1_300k] rc=0 32s: python3 -B ../antihole/sample_count.py 'g6:G{O_ok:1,1,1,1,1,1,1,1:3' 300000

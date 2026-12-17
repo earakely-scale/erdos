@@ -1,0 +1,28 @@
+g6:FhCKG:1,1,1,1,1,1,1:3 branching X 99 split depth 14 samples 60000 jobs dir /home/oas-founder/ws/drafts/t-9215289d12/jobs/C7_g6
+frontier nodes (jobs) 190 frontier stats {'nodes': 1487, 'sample': 1485, 'cert2': 1106, 'cert3': 0, 'lp_feasible': 1, 'lp_farkas': 2} 1 s
+jobs to run 190 already done 0
+job 0 done 1 / 190 1 s
+job 9 done 10 / 190 2 s
+job 18 done 19 / 190 3 s
+job 28 done 28 / 190 4 s
+job 35 done 37 / 190 5 s
+job 45 done 46 / 190 6 s
+job 54 done 55 / 190 7 s
+job 62 done 64 / 190 8 s
+job 70 done 73 / 190 9 s
+job 80 done 82 / 190 9 s
+job 90 done 91 / 190 10 s
+job 98 done 100 / 190 11 s
+job 108 done 109 / 190 12 s
+job 118 done 118 / 190 13 s
+job 127 done 127 / 190 14 s
+job 135 done 136 / 190 15 s
+job 145 done 145 / 190 16 s
+job 152 done 154 / 190 17 s
+job 163 done 163 / 190 18 s
+job 171 done 172 / 190 19 s
+job 180 done 181 / 190 20 s
+job 189 done 190 / 190 21 s
+subtree stats (summed over jobs): {'nodes': 73246, 'sample': 73007, 'cert2': 175006, 'cert3': 192, 'lp_feasible': 49, 'lp_farkas': 60} pruned branches with exact certificates 175258
+generic max-a rules 2072 up to weight-preserving symmetry of g6:FhCKG:1,1,1,1,1,1,1:3 148 time 56
+[enum7_C7_control] rc=0 57s: python3 -B ../antihole/enum_fast.py g6:FhCKG:1,1,1,1,1,1,1:3 logs/rules_C7_g6.json --workers 2 --jobs /home/oas-founder/ws/drafts/t-9215289d12/jobs/C7_g6

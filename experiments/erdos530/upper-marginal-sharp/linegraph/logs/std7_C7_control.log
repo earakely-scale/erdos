@@ -1,0 +1,16 @@
+listed classes 148 orbit sizes {size: classes} {14: 148} rules 2072
+batch 1 distribution 0 drawn 10000 kept (generic) 10000 missing 0
+batch 2 distribution 1 drawn 20000 kept (generic) 19726 missing 0
+batch 3 distribution 2 drawn 30000 kept (generic) 29709 missing 0
+batch 4 distribution 0 drawn 40000 kept (generic) 39709 missing 0
+batch 5 distribution 1 drawn 50000 kept (generic) 49461 missing 0
+batch 6 distribution 2 drawn 60000 kept (generic) 59444 missing 0
+batch 7 distribution 0 drawn 70000 kept (generic) 69444 missing 0
+batch 8 distribution 1 drawn 80000 kept (generic) 79180 missing 0
+batch 9 distribution 2 drawn 90000 kept (generic) 89164 missing 0
+batch 10 distribution 0 drawn 100000 kept (generic) 99164 missing 0
+batch 11 distribution 1 drawn 100836 kept (generic) 99983 missing 0
+batch 12 distribution 2 drawn 100853 kept (generic) 100000 missing 0
+samples kept 100000 of 100853 drawn; distinct rules hit 2054 classes hit 148 of 148
+ALL SAMPLED RULES IN THE LIST
+[std7_C7_control] rc=0 10s: python3 -B -I -S ../antihole/cycle_sample_std.py logs/rules_C7_g6.json 100000 --n 7

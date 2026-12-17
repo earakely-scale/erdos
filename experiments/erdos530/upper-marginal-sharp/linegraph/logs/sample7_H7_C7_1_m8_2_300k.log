@@ -1,0 +1,5 @@
+g6:G{dP?S:1,1,1,1,1,1,1,1:3 branching 221 max choices 9
+dist 0 samples 100000 distinct 40353 f1 22395 f2 7746 chao1 72726
+dist 1 samples 200000 distinct 49954 f1 23947 f2 9524 chao1 80059
+dist 2 samples 300000 distinct 51290 f1 23558 f2 9631 chao1 80102
+[sample7_H7_C7_1_m8_2_300k] rc=0 36s: python3 -B ../antihole/sample_count.py 'g6:G{dP?S:1,1,1,1,1,1,1,1:3' 300000
