@@ -1,0 +1,300 @@
+## Part 1: minimal non-h-perfect graphs on n <= 8 vertices
+n | graphs (A000088) | clipped | non-h-perfect | minimal
+1 | 1 | 1 | 0 | 0
+2 | 2 | 2 | 0 | 0
+3 | 4 | 4 | 0 | 0
+4 | 11 | 11 | 0 | 0
+5 | 34 | 34 | 0 | 0
+6 | 156 | 156 | 3 | 3
+7 | 1044 | 970 | 76 | 2
+8 | 12346 | 9860 | 2507 | 21
+Perfect graphs among the clipped ones: all h-perfect (asserted).
+M1: g6 ELpw  n=6 m=9  fractional vertices 1  edges [(0, 3), (0, 4), (1, 2), (1, 4), (1, 5), (2, 3), (2, 5), (3, 5), (4, 5)]
+    certificate x=(2/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3)  w.x=7 > alpha_w=6
+M2: g6 E`]o  n=6 m=8  fractional vertices 2  edges [(0, 1), (0, 5), (1, 4), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5)]
+    certificate x=(1/3,2/3,1/3,1/3,1/3,1/3)  w=(3, 4, 3, 3, 4, 3)  w.x=8 > alpha_w=7
+M3: g6 ELrw  n=6 m=10  fractional vertices 1  edges [(0, 3), (0, 4), (0, 5), (1, 2), (1, 4), (1, 5), (2, 3), (2, 5), (3, 5), (4, 5)]
+    certificate x=(2/5,2/5,2/5,2/5,2/5,1/5)  w=(3, 3, 3, 3, 3, 5)  w.x=7 > alpha_w=6
+M4: g6 F@U^?  n=7 m=9  fractional vertices 1  edges [(0, 5), (0, 6), (1, 4), (1, 6), (2, 3), (2, 6), (3, 4), (3, 5), (4, 5)]
+    certificate x=(1/3,1/3,1/3,1/3,1/3,1/3,2/3)  w=(3, 3, 3, 3, 3, 3, 6)  w.x=10 > alpha_w=9
+M5: g6 FLvn_  n=7 m=14  fractional vertices 1  edges [(0, 3), (0, 4), (0, 5), (0, 6), (1, 2), (1, 4), (1, 5), (1, 6), (2, 3), (2, 5), (2, 6), (3, 4), (3, 6), (4, 5)]
+    certificate x=(1/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3)  w.x=7 > alpha_w=6
+M6: g6 GKQHhs  n=8 m=12  fractional vertices 1  edges [(0, 3), (0, 5), (1, 2), (1, 4), (2, 6), (2, 7), (3, 6), (3, 7), (4, 5), (4, 7), (5, 6), (6, 7)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+M7: g6 GGaPqw  n=8 m=11  fractional vertices 2  edges [(0, 4), (0, 5), (1, 2), (1, 7), (2, 6), (3, 5), (3, 6), (3, 7), (4, 6), (4, 7), (5, 7)]
+    certificate x=(2/3,1/3,2/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 4, 3, 3, 3, 4, 3)  w.x=11 > alpha_w=10
+M8: g6 G_LT@{  n=8 m=12  fractional vertices 2  edges [(0, 1), (0, 6), (1, 5), (2, 4), (2, 6), (2, 7), (3, 4), (3, 5), (3, 7), (4, 7), (5, 7), (6, 7)]
+    certificate x=(2/5,3/5,2/5,2/5,2/5,2/5,2/5,1/5)  w=(3, 4, 3, 3, 3, 4, 3, 5)  w.x=11 > alpha_w=10
+M9: g6 GWDK_{  n=8 m=11  fractional vertices 1  edges [(0, 2), (0, 6), (1, 2), (1, 5), (3, 4), (3, 6), (3, 7), (4, 5), (4, 7), (5, 7), (6, 7)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+M10: g6 GAdd@{  n=8 m=12  fractional vertices 1  edges [(0, 4), (0, 6), (1, 3), (1, 5), (2, 5), (2, 6), (2, 7), (3, 4), (3, 7), (4, 7), (5, 7), (6, 7)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+M11: g6 GHQK_{  n=8 m=11  fractional vertices 2  edges [(0, 5), (0, 6), (1, 2), (1, 4), (2, 3), (3, 6), (3, 7), (4, 5), (4, 7), (5, 7), (6, 7)]
+    certificate x=(2/3,1/3,2/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 4, 4, 3, 3, 3, 3)  w.x=11 > alpha_w=10
+M12: g6 GGMU?{  n=8 m=11  fractional vertices 2  edges [(0, 5), (0, 6), (1, 2), (1, 6), (2, 4), (3, 4), (3, 5), (3, 7), (4, 7), (5, 7), (6, 7)]
+    certificate x=(2/3,1/3,2/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 4, 3, 4, 3, 3, 3)  w.x=11 > alpha_w=10
+M13: g6 G@Ue@{  n=8 m=12  fractional vertices 1  edges [(0, 5), (0, 6), (1, 4), (1, 6), (2, 3), (2, 5), (2, 7), (3, 4), (3, 7), (4, 7), (5, 7), (6, 7)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+M14: g6 G@UeB{  n=8 m=13  fractional vertices 1  edges [(0, 5), (0, 6), (1, 4), (1, 6), (1, 7), (2, 3), (2, 5), (2, 7), (3, 4), (3, 7), (4, 7), (5, 7), (6, 7)]
+    certificate x=(3/5,2/5,2/5,2/5,2/5,2/5,2/5,1/5)  w=(3, 3, 3, 3, 3, 3, 3, 5)  w.x=10 > alpha_w=9
+M15: g6 GL?I[W  n=8 m=10  fractional vertices 3  edges [(0, 3), (0, 7), (1, 2), (1, 6), (2, 3), (4, 5), (4, 6), (4, 7), (5, 6), (5, 7)]
+    certificate x=(1/3,2/3,1/3,2/3,1/3,1/3,1/3,1/3)  w=(3, 4, 4, 4, 3, 3, 4, 3)  w.x=12 > alpha_w=11
+M16: g6 GKCiSK  n=8 m=10  fractional vertices 4  edges [(0, 3), (0, 7), (1, 2), (1, 6), (2, 5), (3, 4), (4, 5), (4, 6), (5, 7), (6, 7)]
+    certificate x=(1/3,1/3,2/3,2/3,1/3,1/3,1/3,1/3)  w=(3, 3, 4, 4, 4, 4, 3, 3)  w.x=12 > alpha_w=11
+M17: g6 GK?X]O  n=8 m=10  fractional vertices 4  edges [(0, 3), (0, 7), (1, 2), (1, 7), (2, 6), (3, 5), (4, 5), (4, 6), (4, 7), (5, 6)]
+    certificate x=(1/3,1/3,2/3,2/3,1/3,1/3,1/3,1/3)  w=(3, 3, 4, 4, 3, 4, 4, 3)  w.x=12 > alpha_w=11
+M18: g6 GAY`ks  n=8 m=12  fractional vertices 1  edges [(0, 5), (0, 7), (1, 3), (1, 4), (2, 4), (2, 5), (2, 6), (3, 6), (3, 7), (4, 7), (5, 6), (6, 7)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+M19: g6 G@UbKs  n=8 m=12  fractional vertices 1  edges [(0, 5), (0, 7), (1, 4), (1, 6), (2, 3), (2, 5), (2, 6), (3, 4), (3, 7), (4, 7), (5, 6), (6, 7)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+M20: g6 G@URLS  n=8 m=12  fractional vertices 1  edges [(0, 5), (0, 7), (1, 4), (1, 6), (2, 3), (2, 6), (2, 7), (3, 4), (3, 5), (4, 7), (5, 6), (6, 7)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(4, 4, 3, 4, 4, 4, 4, 4)  w.x=13 > alpha_w=12
+M21: g6 G@TctG  n=8 m=11  fractional vertices 1  edges [(0, 6), (0, 7), (1, 4), (1, 5), (2, 3), (2, 5), (2, 7), (3, 4), (3, 6), (4, 6), (5, 7)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+M22: g6 G@TclO  n=8 m=11  fractional vertices 1  edges [(0, 6), (0, 7), (1, 4), (1, 5), (2, 3), (2, 5), (2, 7), (3, 4), (3, 6), (4, 7), (5, 6)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(5, 5, 4, 4, 5, 5, 5, 5)  w.x=16 > alpha_w=15
+M23: g6 G@Tc|W  n=8 m=13  fractional vertices 1  edges [(0, 6), (0, 7), (1, 4), (1, 5), (2, 3), (2, 5), (2, 7), (3, 4), (3, 6), (4, 6), (4, 7), (5, 6), (5, 7)]
+    certificate x=(2/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+M24: g6 G@Td]g  n=8 m=13  fractional vertices 1  edges [(0, 6), (0, 7), (1, 4), (1, 5), (1, 7), (2, 3), (2, 5), (2, 6), (3, 4), (3, 7), (4, 6), (5, 6), (5, 7)]
+    certificate x=(4/5,2/5,2/5,2/5,2/5,2/5,1/5,1/5)  w=(5, 3, 3, 3, 3, 3, 5, 5)  w.x=12 > alpha_w=11
+M25: g6 G@Umf?  n=8 m=12  fractional vertices 1  edges [(0, 5), (0, 6), (0, 7), (1, 4), (1, 6), (1, 7), (2, 3), (2, 5), (2, 7), (3, 4), (3, 6), (4, 5)]
+    certificate x=(2/5,2/5,2/5,2/5,2/5,2/5,2/5,2/5)  w=(5, 5, 5, 5, 5, 5, 5, 5)  w.x=16 > alpha_w=15
+M26: g6 G@UeF{  n=8 m=14  fractional vertices 1  edges [(0, 5), (0, 6), (0, 7), (1, 4), (1, 6), (1, 7), (2, 3), (2, 5), (2, 7), (3, 4), (3, 7), (4, 7), (5, 7), (6, 7)]
+    certificate x=(3/7,3/7,3/7,3/7,3/7,3/7,3/7,1/7)  w=(3, 3, 3, 3, 3, 3, 3, 7)  w.x=10 > alpha_w=9
+
+## Part 2: realizability of each minimal graph as an edge subset
+M1 (ELpw, n=6, m=9):
+    a: realizable, labels used d1d2d3; sites [1, 6, 5, 3, 2, 4], sums [], differences [2, 1, 4] (139 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [3, 11, 1, 9, 7, 5], sums [12, 10], differences [4, 6] (10 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [6, 5, 3, 1, 4, 2], sums [7], differences [2, 1] (52 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 112 search nodes, 329 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 33 search nodes, 94 pruned)
+M2 (E`]o, n=6, m=8):
+    a: realizable, labels used d1d2d3; sites [3, 4, 1, 6, 5, 2], sums [], differences [1, 4, 5] (11 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [3, 11, 5, 13, 1, 9], sums [14, 12], differences [4, 8] (9 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [4, 3, 6, 1, 2, 5], sums [7], differences [1, 4] (50 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 190 search nodes, 561 pruned)
+    one_pair: NOT realizable (exhaustive: 29 search nodes, 57 pruned)
+    two_lengths: NOT realizable (exhaustive: 86 search nodes, 252 pruned)
+M3 (ELrw, n=6, m=10):
+    a: realizable, labels used d1d2d3; sites [2, 6, 4, 1, 5, 3], sums [], differences [1, 3, 2] (107 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [5, 1, 6, 4, 2, 3], sums [9, 7], differences [2, 1] (14 nodes to first witness)
+    b_s1: NOT realizable (exhaustive: 258 search nodes, 1018 pruned)
+    b_d1: NOT realizable (exhaustive: 51 search nodes, 148 pruned)
+    one_pair: NOT realizable (exhaustive: 11 search nodes, 21 pruned)
+    two_lengths: NOT realizable (exhaustive: 22 search nodes, 62 pruned)
+M4 (F@U^?, n=7, m=9):
+    a: realizable, labels used d1d2d3; sites [4, 6, 7, 2, 1, 3, 5], sums [], differences [1, 2, 5] (10 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [4, 2, 7, 6, 1, 3, 5], sums [7, 9], differences [2, 1] (10 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [6, 4, 7, 1, 3, 2, 5], sums [8], differences [1, 2] (10 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 191 search nodes, 566 pruned)
+    one_pair: NOT realizable (exhaustive: 28 search nodes, 55 pruned)
+    two_lengths: NOT realizable (exhaustive: 72 search nodes, 211 pruned)
+M5 (FLvn_, n=7, m=14):
+    a: NOT realizable (exhaustive: 313 search nodes, 1539 pruned)
+    b: NOT realizable (exhaustive: 2935 search nodes, 14610 pruned)
+    b_s1: NOT realizable (exhaustive: 230 search nodes, 906 pruned)
+    b_d1: NOT realizable (exhaustive: 41 search nodes, 118 pruned)
+    one_pair: NOT realizable (exhaustive: 11 search nodes, 21 pruned)
+    two_lengths: NOT realizable (exhaustive: 19 search nodes, 53 pruned)
+M6 (GKQHhs, n=8, m=12):
+    a: realizable, labels used d1d2d3; sites [4, 3, 9, 6, 1, 2, 8, 7], sums [], differences [2, 6, 1] (41 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [5, 1, 3, 7, 4, 8, 6, 9], sums [12, 13], differences [2, 3] (29 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [10, 1, 17, 8, 4, 7, 11, 14], sums [18], differences [3, 6] (42 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 110 search nodes, 323 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 29 search nodes, 82 pruned)
+M7 (GGaPqw, n=8, m=11):
+    a: realizable, labels used d1d2d3; sites [2, 10, 9, 7, 3, 1, 6, 4], sums [], differences [1, 3, 6] (90 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [9, 5, 1, 17, 15, 13, 7, 11], sums [24, 22], differences [4, 6] (14 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [3, 7, 1, 11, 15, 5, 17, 13], sums [18], differences [2, 6] (29 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 168 search nodes, 497 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 52 search nodes, 151 pruned)
+M8 (G_LT@{, n=8, m=12):
+    a: realizable, labels used d1d2d3; sites [3, 2, 9, 6, 10, 1, 4, 5], sums [], differences [1, 5, 4] (81 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [4, 7, 6, 1, 8, 2, 5, 3], sums [11, 9], differences [2, 1] (50 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [15, 13, 3, 9, 7, 11, 1, 5], sums [16], differences [2, 4] (390 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 221 search nodes, 654 pruned)
+    one_pair: NOT realizable (exhaustive: 32 search nodes, 63 pruned)
+    two_lengths: NOT realizable (exhaustive: 84 search nodes, 246 pruned)
+M9 (GWDK_{, n=8, m=11):
+    a: realizable, labels used d1d2d3; sites [3, 1, 2, 5, 7, 8, 4, 6], sums [], differences [1, 2, 7] (27 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [13, 11, 5, 15, 17, 9, 3, 1], sums [18, 16], differences [2, 8] (22 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [1, 8, 7, 3, 5, 6, 2, 4], sums [8], differences [1, 2] (130 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 490 search nodes, 1461 pruned)
+    one_pair: NOT realizable (exhaustive: 49 search nodes, 97 pruned)
+    two_lengths: NOT realizable (exhaustive: 164 search nodes, 486 pruned)
+M10 (GAdd@{, n=8, m=12):
+    a: realizable, labels used d1d2d3; sites [2, 11, 5, 7, 3, 8, 1, 4], sums [], differences [1, 4, 3] (107 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [9, 1, 17, 7, 15, 5, 13, 11], sums [24, 22], differences [4, 6] (16 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [8, 7, 4, 2, 1, 5, 6, 3], sums [9], differences [2, 1] (147 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 108 search nodes, 317 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 33 search nodes, 94 pruned)
+M11 (GHQK_{, n=8, m=11):
+    a: realizable, labels used d1d2d3; sites [2, 8, 9, 5, 7, 3, 1, 4], sums [], differences [1, 4, 3] (114 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [7, 1, 19, 15, 5, 13, 11, 9], sums [20, 18], differences [4, 6] (13 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [4, 7, 8, 1, 6, 5, 2, 3], sums [9], differences [2, 1] (104 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 110 search nodes, 323 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 33 search nodes, 94 pruned)
+M12 (GGMU?{, n=8, m=11):
+    a: realizable, labels used d1d2d3; sites [4, 1, 3, 7, 9, 6, 2, 8], sums [], differences [2, 1, 6] (259 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [7, 3, 1, 8, 10, 4, 5, 6], sums [11, 12], differences [2, 4] (13 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [4, 3, 1, 8, 9, 6, 5, 7], sums [10], differences [1, 2] (112 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 133 search nodes, 392 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 42 search nodes, 121 pruned)
+M13 (G@Ue@{, n=8, m=12):
+    a: realizable, labels used d1d2d3; sites [2, 6, 5, 8, 7, 1, 3, 4], sums [], differences [1, 4, 3] (348 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [5, 15, 3, 13, 1, 11, 9, 7], sums [16, 14], differences [4, 6] (18 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [9, 1, 10, 14, 16, 8, 5, 12], sums [17], differences [4, 2] (141 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 129 search nodes, 380 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 40 search nodes, 115 pruned)
+M14 (G@UeB{, n=8, m=13):
+    a: realizable, labels used d1d2d3; sites [7, 9, 1, 2, 6, 4, 8, 5], sums [], differences [3, 1, 4] (204 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [2, 8, 4, 3, 1, 5, 7, 6], sums [7, 9], differences [1, 2] (73 nodes to first witness)
+    b_s1: NOT realizable (exhaustive: 658 search nodes, 2605 pruned)
+    b_d1: NOT realizable (exhaustive: 108 search nodes, 317 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 33 search nodes, 94 pruned)
+M15 (GL?I[W, n=8, m=10):
+    a: realizable, labels used d1d2d3; sites [4, 1, 2, 3, 6, 7, 8, 5], sums [], differences [1, 2, 7] (11 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [6, 1, 8, 3, 4, 7, 2, 5], sums [9, 11], differences [2, 1] (11 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [19, 1, 3, 5, 7, 15, 9, 17], sums [24], differences [2, 8] (30 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 788 search nodes, 2355 pruned)
+    one_pair: NOT realizable (exhaustive: 51 search nodes, 101 pruned)
+    two_lengths: NOT realizable (exhaustive: 333 search nodes, 993 pruned)
+M16 (GKCiSK, n=8, m=10):
+    a: realizable, labels used d1d2d3; sites [3, 7, 6, 2, 1, 5, 8, 4], sums [], differences [1, 4, 7] (11 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [13, 9, 1, 5, 11, 15, 7, 3], sums [18, 16], differences [4, 8] (11 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [1, 3, 5, 17, 11, 13, 9, 7], sums [18], differences [6, 2] (125 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 298 search nodes, 885 pruned)
+    one_pair: NOT realizable (exhaustive: 29 search nodes, 57 pruned)
+    two_lengths: NOT realizable (exhaustive: 134 search nodes, 396 pruned)
+M17 (GK?X]O, n=8, m=10):
+    a: realizable, labels used d1d2d3; sites [5, 1, 2, 7, 11, 9, 10, 3], sums [], differences [2, 8, 1] (26 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [2, 1, 10, 8, 7, 3, 5, 9], sums [10, 11], differences [2, 5] (11 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [3, 17, 11, 15, 7, 13, 5, 1], sums [18], differences [2, 6] (48 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 371 search nodes, 1104 pruned)
+    one_pair: NOT realizable (exhaustive: 32 search nodes, 63 pruned)
+    two_lengths: NOT realizable (exhaustive: 144 search nodes, 426 pruned)
+M18 (GAY`ks, n=8, m=12):
+    a: realizable, labels used d1d2d3; sites [2, 10, 5, 7, 6, 1, 4, 3], sums [], differences [1, 4, 3] (122 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [17, 3, 21, 11, 1, 5, 13, 9], sums [22, 26], differences [8, 2] (18 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [4, 8, 6, 1, 7, 5, 3, 2], sums [9], differences [2, 1] (88 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 106 search nodes, 311 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 33 search nodes, 94 pruned)
+M19 (G@UbKs, n=8, m=12):
+    a: realizable, labels used d1d2d3; sites [4, 9, 7, 1, 3, 6, 8, 2], sums [], differences [2, 1, 6] (82 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [6, 1, 7, 2, 8, 3, 5, 4], sums [9, 10], differences [2, 4] (14 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [10, 17, 14, 4, 1, 8, 11, 7], sums [18], differences [3, 6] (90 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 115 search nodes, 338 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 33 search nodes, 94 pruned)
+M20 (G@URLS, n=8, m=12):
+    a: realizable, labels used d1d2d3; sites [3, 8, 4, 2, 7, 1, 6, 5], sums [], differences [2, 1, 5] (201 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [5, 13, 7, 2, 1, 9, 8, 6], sums [14, 11], differences [1, 5] (22 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [8, 5, 4, 2, 7, 1, 3, 6], sums [9], differences [2, 1] (118 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 162 search nodes, 479 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 52 search nodes, 151 pruned)
+M21 (G@TctG, n=8, m=11):
+    a: realizable, labels used d1d2d3; sites [6, 1, 10, 2, 3, 9, 4, 8], sums [], differences [2, 1, 8] (40 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [3, 1, 5, 2, 8, 4, 7, 6], sums [10, 9], differences [1, 3] (36 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [17, 15, 9, 5, 3, 11, 1, 13], sums [18], differences [4, 2] (156 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 198 search nodes, 587 pruned)
+    one_pair: NOT realizable (exhaustive: 28 search nodes, 55 pruned)
+    two_lengths: NOT realizable (exhaustive: 75 search nodes, 220 pruned)
+M22 (G@TclO, n=8, m=11):
+    a: realizable, labels used d1d2d3; sites [3, 7, 5, 1, 8, 6, 2, 4], sums [], differences [1, 4, 7] (12 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [7, 5, 8, 6, 3, 4, 2, 1], sums [9, 8], differences [2, 4] (12 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [3, 1, 11, 13, 7, 17, 15, 5], sums [18], differences [2, 6] (98 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 307 search nodes, 914 pruned)
+    one_pair: NOT realizable (exhaustive: 28 search nodes, 55 pruned)
+    two_lengths: NOT realizable (exhaustive: 113 search nodes, 334 pruned)
+M23 (G@Tc|W, n=8, m=13):
+    a: realizable, labels used d1d2d3; sites [4, 8, 1, 6, 7, 3, 5, 2], sums [], differences [1, 2, 5] (249 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [7, 1, 6, 8, 11, 3, 5, 9], sums [12, 16], differences [3, 2] (189 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [4, 5, 1, 8, 7, 3, 6, 2], sums [9], differences [2, 1] (308 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 92 search nodes, 269 pruned)
+    one_pair: NOT realizable (exhaustive: 23 search nodes, 45 pruned)
+    two_lengths: NOT realizable (exhaustive: 31 search nodes, 88 pruned)
+M24 (G@Td]g, n=8, m=13):
+    a: realizable, labels used d1d2d3; sites [1, 5, 3, 8, 7, 4, 2, 6], sums [], differences [1, 5, 2] (417 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [9, 6, 11, 1, 2, 7, 3, 5], sums [12, 14], differences [1, 4] (107 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [5, 4, 8, 1, 2, 6, 7, 3], sums [9], differences [2, 1] (499 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 99 search nodes, 290 pruned)
+    one_pair: NOT realizable (exhaustive: 18 search nodes, 35 pruned)
+    two_lengths: NOT realizable (exhaustive: 40 search nodes, 115 pruned)
+M25 (G@Umf?, n=8, m=12):
+    a: realizable, labels used d1d2d3; sites [6, 3, 2, 7, 5, 4, 8, 1], sums [], differences [2, 5, 1] (83 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [9, 15, 3, 5, 11, 7, 1, 13], sums [16, 10], differences [4, 2] (16 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [3, 7, 17, 11, 13, 15, 5, 1], sums [18], differences [2, 6] (15 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 354 search nodes, 1057 pruned)
+    one_pair: NOT realizable (exhaustive: 28 search nodes, 55 pruned)
+    two_lengths: NOT realizable (exhaustive: 122 search nodes, 362 pruned)
+M26 (G@UeF{, n=8, m=14):
+    a: NOT realizable (exhaustive: 319 search nodes, 1566 pruned)
+    b: NOT realizable (exhaustive: 2441 search nodes, 12127 pruned)
+    b_s1: NOT realizable (exhaustive: 258 search nodes, 1018 pruned)
+    b_d1: NOT realizable (exhaustive: 51 search nodes, 148 pruned)
+    one_pair: NOT realizable (exhaustive: 11 search nodes, 21 pruned)
+    two_lengths: NOT realizable (exhaustive: 22 search nodes, 62 pruned)
+
+## Controls
+W5 is M3 in the list.
+complement of C7 is M5 in the list.
+W7 is M26 in the list.
+S1 = H`?I\_{ : sites [15, -13, 1, 5, -5, -7, -9, 3, -3] realize it with sums 18,2 and differences 4,2 (recomputed).
+S1 is not h-perfect: 49928's point (1/2 on singleton fibres, 1/4 on doubled) has unit weight 7/2 > alpha=3; 13 fractional vertices.
+S1 is not minimal; its induced subgraphs include M15.
+    S1 b: realizable, labels used d1d2s1s2; sites [7, 2, 6, 4, 1, 9, 8, 3, 5], sums [9, 10], differences [1, 4] (14 nodes to first witness)
+    S1 one_pair: NOT realizable (exhaustive: 60 search nodes, 119 pruned)
+    S1 two_lengths: NOT realizable (exhaustive: 533 search nodes, 1593 pruned)
+    S1 b_s1: realizable, labels used d1d2s1; sites [1, 9, 3, 4, 7, 6, 8, 2, 5], sums [10], differences [1, 2] (1585 nodes to first witness)
+    S1 b_d1: NOT realizable (exhaustive: 1493 search nodes, 4470 pruned)
+    S1 a: realizable, labels used d1d2d3; sites [5, 7, 1, 8, 11, 4, 9, 3, 6], sums [], differences [2, 5, 7] (273 nodes to first witness)
+W5 (hub 2, rim 0,1,4,5,3) on sites 0..5 has lengths {1,2,3} (recomputed).
+    W5 a: realizable, labels used d1d2d3; sites [2, 1, 3, 5, 4, 6], sums [], differences [1, 2, 3] (43 nodes to first witness)
+    W5 two_lengths: NOT realizable (exhaustive: 20 search nodes, 56 pruned)
+    W5 one_pair: NOT realizable (exhaustive: 11 search nodes, 21 pruned)
+Brute force (all labellings, one linear system each) agrees with the search on every connected graph with n <= 6 and m <= 5 edges: a yes 22, b yes 22, b_d1 no 1, b_d1 yes 21, b_s1 yes 22, one_pair no 5, one_pair yes 17, two_lengths no 1, two_lengths yes 21
+
+## Independent bounded check: integer sites in [1, 16]
+a: search yes & found in box 24, search yes & not found 0, search no & none in box 2
+b: search yes & found in box 24, search yes & not found 0, search no & none in box 2
+b_s1: search yes & found in box 22, search yes & not found 0, search no & none in box 4
+b_d1: search yes & found in box 0, search yes & not found 0, search no & none in box 26
+
+## Summary
+M1 ELpw: (a) yes, (b) yes [needs both differences]
+M2 E`]o: (a) yes, (b) yes [needs both differences]
+M3 ELrw: (a) yes, (b) yes [needs both sums, needs both differences]
+M4 F@U^?: (a) yes, (b) yes [needs both differences]
+M5 FLvn_: (a) no, (b) no
+M6 GKQHhs: (a) yes, (b) yes [needs both differences]
+M7 GGaPqw: (a) yes, (b) yes [needs both differences]
+M8 G_LT@{: (a) yes, (b) yes [needs both differences]
+M9 GWDK_{: (a) yes, (b) yes [needs both differences]
+M10 GAdd@{: (a) yes, (b) yes [needs both differences]
+M11 GHQK_{: (a) yes, (b) yes [needs both differences]
+M12 GGMU?{: (a) yes, (b) yes [needs both differences]
+M13 G@Ue@{: (a) yes, (b) yes [needs both differences]
+M14 G@UeB{: (a) yes, (b) yes [needs both sums, needs both differences]
+M15 GL?I[W: (a) yes, (b) yes [needs both differences]
+M16 GKCiSK: (a) yes, (b) yes [needs both differences]
+M17 GK?X]O: (a) yes, (b) yes [needs both differences]
+M18 GAY`ks: (a) yes, (b) yes [needs both differences]
+M19 G@UbKs: (a) yes, (b) yes [needs both differences]
+M20 G@URLS: (a) yes, (b) yes [needs both differences]
+M21 G@TctG: (a) yes, (b) yes [needs both differences]
+M22 G@TclO: (a) yes, (b) yes [needs both differences]
+M23 G@Tc|W: (a) yes, (b) yes [needs both differences]
+M24 G@Td]g: (a) yes, (b) yes [needs both differences]
+M25 G@Umf?: (a) yes, (b) yes [needs both differences]
+M26 G@UeF{: (a) no, (b) no
