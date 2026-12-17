@@ -202,4 +202,28 @@ theorem limsup_eq_one (n : ℕ → ℕ) (hn : StrictMono n) (hn0 : 0 < n 0)
     rw [hr] at hlim
     linarith
 
+/-- For the sequence of all positive integers, `phiSeq` counts the reduced numerators. -/
+theorem phiSeq_succ (k : ℕ) : phiSeq (fun k => k + 1) k = (k + 1).totient := by
+  unfold phiSeq
+  rw [← Nat.filter_coprime_Ico_eq_totient (k + 1) 1, Nat.add_comm 1 (k + 1),
+    Finset.Ico_add_one_right_eq_Icc]
+  apply congrArg Finset.card
+  refine Finset.filter_congr fun m _ => ?_
+  change (∀ j < k, ¬ (k + 1) / m.gcd (k + 1) ∣ j + 1) ↔ (k + 1).Coprime m
+  rw [Nat.coprime_comm]
+  constructor
+  · intro h
+    by_contra hcop
+    change m.gcd (k + 1) ≠ 1 at hcop
+    have hg := Nat.gcd_pos_of_pos_right m (Nat.succ_pos k)
+    have hq := Nat.div_pos (Nat.gcd_le_right m (Nat.succ_pos k)) hg
+    have hlt : (k + 1) / m.gcd (k + 1) < k + 1 :=
+      Nat.div_lt_self (Nat.succ_pos k) (lt_of_le_of_ne hg hcop.symm)
+    obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero hq.ne'
+    rw [hj] at hlt
+    exact h j (Nat.lt_of_succ_lt_succ hlt) (by rw [hj])
+  · intro hm j hj
+    rw [hm.gcd_eq_one, Nat.div_one]
+    exact Nat.not_dvd_of_pos_of_lt (Nat.succ_pos j) (Nat.succ_lt_succ hj)
+
 end ErdosSwarm.Erdos1000Limsup
