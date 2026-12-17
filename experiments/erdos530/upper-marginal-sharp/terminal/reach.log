@@ -1,0 +1,28 @@
+ordinary differential: 36 runs, identical ordered F, U, E, adjacency, origins, steps and four-set count
+ordinary host: M=152587890625 n=119 four-sets=659 max pair=36 max vertex=87
+  outer ordinary L1=25 cutoffs=625/15625 queries=0 C2=C1
+  outer final L1=25 cutoffs=10000/16000000 queries=0 C2=C1
+  last stage (ordinary, L=5): rule 4 Yes on ((7, 11), (0, 2)), inserted=[32, 33], |E|=65
+  isolated S1: 13 edges, origins=6+7, feasible marginal sum=7/2, alpha=3
+final host: M=152587890625 n=1615 four-sets=84061 max pair=410 max vertex=1022
+  outer ordinary L1=25 cutoffs=625/15625 queries=0 C2=C1
+  outer final L1=25 cutoffs=10000/16000000 queries=0 C2=C1
+  last stage (final, L=5): rule 4 Yes on ((7, 11), (0, 2)), inserted=[406, 407], |E|=813
+  isolated S1: 13 edges, origins=6+7, feasible marginal sum=7/2, alpha=3
+planted interval: M=128 h=9 sample=[3, 30, 43, 46, 65, 98, 102, 107, 109] |C1|=65 |remainder|=56
+  first queries=63 (all No), S1 core in remainder=9, record sites in T=4
+  ordinary outer L1=2: |C2|=18, S1 core retained=4/9
+  last stage (ordinary, L=2): |U|=13 |E|=1 S1 core live=3/9
+  last stage (final, L=2): |U|=18 |E|=0 S1 core live=4/9
+residue replay: M=10440 h=58 first records=1 |C1|=778
+  forced rows=58, actual common rows=244, marked site=13, augmented sample seed=633
+  same T, ordered records and remainder. Pair (13, 14) has load=391 (outer cutoffs 16/256)
+  ordinary outer L1=4: four-sets=5411024, queries=2174, |C2|=110, pair sites retained=[13]
+  last stage (ordinary, L=2): queries=42, |U|=54, |E|=2
+  last stage (final, L=2): queries=0, |U|=110, |E|=0
+compact S1: residues=(25, 21, 1, 5, 11, 13, 17, 3, 9), pairs=((4, 6), (12, 16)), seed residue=7 mod 25
+  record offsets=[5, 9, 22, 24], two-mark sums mod 25=[2, 4, 6, 8, 10, 14, 18, 19, 21, 23]
+  13 support edges, feasible sum=7/2, alpha=3. Paper bound on each row pair load: 78124
+size obstruction: ordinary n=1171875, some vertex load >= 1562497, rule-5 cutoff=15625
+size obstruction: final n=2343750, some vertex load >= 18749985, rule-5 cutoff=16000000
+All checks passed.
