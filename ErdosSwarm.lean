@@ -2,6 +2,7 @@ import ErdosSwarm.Erdos252
 import ErdosSwarm.Erdos770
 import ErdosSwarm.Erdos770Odd
 import ErdosSwarm.Erdos775MoonMoser
+import ErdosSwarm.Erdos775CliqueSizesBasic
 import ErdosSwarm.Erdos779Small
 import ErdosSwarm.Erdos780Inside
 import ErdosSwarm.Erdos780Meeting
