@@ -192,6 +192,7 @@ import ErdosSwarm.Erdos1009Sauer
 import ErdosSwarm.Erdos1009Complete
 import ErdosSwarm.Erdos1009Packing
 import ErdosSwarm.Erdos1000PowTwo
+import ErdosSwarm.Erdos1000PrimePow
 import ErdosSwarm.Erdos1000Limsup
 import ErdosSwarm.Erdos1000Liminf
 import ErdosSwarm.Erdos100Piepmeyer
