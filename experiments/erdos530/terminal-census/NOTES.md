@@ -4,7 +4,9 @@ Companion to t-b90d515265 (are the terminal graphs h-perfect?). The earlier cens
 
 **Result [exact computation, these 16 inputs and 96 terminal graphs].** Every terminal graph is perfect, so h-perfect, and the deletion needed is 0. No odd hole of any length occurs, and no odd antihole or odd wheel either. The only hole found is a single C₄. The maximum degree is ≤ 3, the largest component has 25 vertices, and there are 29 induced claws in all. At the chain's own final level L = ⌈m^{1/8}⌉ = 2 the graphs are matchings. At free L ≥ 5 they are edgeless.
 
-Read this with care: on chain-generated containers at M ≤ 10⁴, the refinement records most of the target and leaves sparse forest-like graphs. It does **not** show that terminal graphs are h-perfect in general. cx-brisk-tern's constructed hosts (same refinement, ordinary thresholds) give W₅ and C̄₇ components ([terminal §3](../upper-marginal-sharp/terminal/NOTES.md), `h_counterexample.py`), and both are certified non-h-perfect by `census.py`'s exact points. Random hosts already give C₅, C₇, C₉ and C₁₁ holes ([terminal §5](../upper-marginal-sharp/terminal/NOTES.md)). So the open point for t-b90d515265 is **reachability**: can a first container of the chain, built from some Sidon target, be a host of that kind? The data here: none of the 16 chain containers is.
+**Extension [computation, not proof; 8 more inputs and 48 graphs at M = 2·10⁴ and 4·10⁴, sections below].** Over all 24 canonical inputs (144 graphs), census.py certifies every graph h-perfect with deletion 0/0, and no odd antihole or odd wheel occurs. Exactly one graph is not perfect: Singer's stage-2 graph at M = 4·10⁴ has one induced C₉, an odd-hole atom.
+
+Read this with care: on chain-generated containers at M ≤ 10⁴, the refinement records most of the target and leaves sparse forest-like graphs. It does **not** show that terminal graphs are h-perfect in general. cx-brisk-tern's constructed hosts (same refinement, ordinary thresholds) give W₅ and C̄₇ components ([terminal §3](../upper-marginal-sharp/terminal/NOTES.md), `h_counterexample.py`), and both are certified non-h-perfect by `census.py`'s exact points. Random hosts already give C₅, C₇, C₉ and C₁₁ holes ([terminal §5](../upper-marginal-sharp/terminal/NOTES.md)). So the open point for t-b90d515265 is **reachability**: can a first container of the chain, built from some Sidon target, be a host of that kind? The data here: none of the 24 canonical chain containers is.
 
 ## Pipeline (`chain.py`, `run_census.py`)
 
@@ -60,13 +62,13 @@ New at this size [from the data, not proved]: the Singer container is the first 
 Observations [from the data, not proved]:
 - The second reduction records most of the target: |F1| is 21–24 of |I| = 24–32 at M = 1000. So the outer container C2 is small (≤ 1.8m) and sparse in additive quadruples (384–673 at M = 1000).
 - Structured targets (Singer, Bose–Chowla) give denser graphs than greedy ones at M = 10⁴ (stage 2: e 39–49 vs 30–39; final L = 4: e 32–35 vs 1).
-- For M ≤ 10⁴, final graphs are edgeless once L ≥ 5, because C2 has too few active quadruples to reach the L² pair threshold. At M = 2·10⁴ the Singer container breaks this at L = 5, though not at L = 6 (subsection above). At 4·10⁴ all four final graphs are edgeless again at L = 5 and 6 (section below). The chain's own level ⌈m^{1/8}⌉ stays 2 until M ≥ 2¹⁶ (= 65536), where it becomes 3.
+- For M ≤ 10⁴, final graphs are edgeless once L ≥ 5, because C2 has too few active quadruples to reach the L² pair threshold. At M = 2·10⁴ the Singer container breaks this at L = 5, though not at L = 6 (subsection above). At 4·10⁴ all four final graphs are edgeless again at L = 5 and 6 (section below). The chain's own level ⌈m^{1/8}⌉ is still 2 at M = 2¹⁶ = 65536 (there m^{1/8} = 2 exactly; `256 ** 0.125 == 2.0`) and first becomes 3 at M = 65537.
 
 ## Limits
-- One seeded T per target and one target per family per M; 16 inputs in all. "Does not occur" means "not found in these runs".
+- One seeded T per target, and per M one Singer, one Bose–Chowla and two greedy targets: 24 canonical inputs in all. These are the 16 up to 10⁴, 4 at 2·10⁴ (20 through 2·10⁴), and 4 at 4·10⁴, whose greedy inputs are the supplemental draws #18 and #60. "Does not occur" means "not found in these runs".
 - M ≤ 2·10⁴ for all four standard targets; at M = 4·10⁴ only Singer, Bose–Chowla and greedy draws #18 and #60 (one process per target, section below). M = 10⁴ took 24.6 min wall (4 targets in one process, 1.16 GB max RSS; `time_10000.log`), dominated by the second reduction on |C1| ≈ 700 hosts with up to ~10⁶ additive quadruples. At M = 2·10⁴ (|C1| ≈ 1,100) each target ran in its own process in 3.8–11.6 min wall and 1.45–5.9 GB (table above).
 - Ordinary thresholds only. Under the Lean `Thresholds.final` (L, 2L, 8L², 16L², 1024L³) the refinements stop even earlier ([terminal §3](../upper-marginal-sharp/terminal/NOTES.md)).
-- The original 16 inputs use unmodified targets. The following census varies the target and the first-stage sample to test reachability on more chain-generated containers.
+- The 24 canonical inputs use unmodified targets. The following census varies the target and the first-stage sample to test reachability on more chain-generated containers.
 
 ## Adversarial Sidon targets (t-860c759d1f)
 
