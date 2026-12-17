@@ -1,0 +1,25 @@
+ordinary boundary control L=6 copies=35 T=36, zero queries
+graph=W5 L=6 table=ordinary pools=1 T=36 t=36 U=216 F=20 r=10 helpers=0 t/U=1/6 F/U=5/54
+  sites=236 target=56 max_site=266774 initial_quads=9810 edge_free_quads=3150 4yes=10 edges=360 certified_atoms=36
+graph=W5 L=6 table=final pools=1 T=576 t=576 U=3456 F=20 r=10 helpers=0 t/U=1/6 F/U=5/864
+  sites=3476 target=596 max_site=43268054 initial_quads=2489760 edge_free_quads=828000 4yes=10 edges=5760 certified_atoms=576
+graph=W5 L=7 table=ordinary pools=1 T=49 t=49 U=294 F=20 r=10 helpers=0 t/U=1/6 F/U=10/147
+  sites=314 target=69 max_site=431267 initial_quads=18130 edge_free_quads=5880 4yes=10 edges=490 certified_atoms=49
+graph=W5 L=7 table=final pools=1 T=784 t=784 U=4704 F=20 r=10 helpers=0 t/U=1/6 F/U=5/1176
+  sites=4724 target=804 max_site=79635686 initial_quads=4611880 edge_free_quads=1534680 4yes=10 edges=7840 certified_atoms=784
+graph=W5 L=6 table=ordinary pools=2 T=36 t=72 U=432 F=40 r=20 helpers=0 t/U=1/6 F/U=5/54
+  sites=472 target=112 max_site=36212454 initial_quads=19620 edge_free_quads=6300 4yes=20 edges=720 certified_atoms=72
+reversed order L=6 pools=2, exactly 20 initially eligible pairs, all 70 wheels certified
+graph=W5 L=6 table=ordinary pools=1 T=36 t=35 U=230 F=20 r=10 helpers=20 t/U=7/46 F/U=2/23
+  sites=250 target=55 max_site=1305707 initial_quads=9465 edge_free_quads=2975 4yes=10 edges=360 certified_atoms=35
+graph=W5 L=6 table=final pools=1 T=576 t=575 U=3470 F=20 r=10 helpers=20 t/U=115/694 F/U=2/347
+  sites=3490 target=595 max_site=215971907 initial_quads=2481315 edge_free_quads=825125 4yes=10 edges=5760 certified_atoms=575
+graph=W5 L=7 table=ordinary pools=1 T=49 t=48 U=308 F=20 r=10 helpers=20 t/U=12/77 F/U=5/77
+  sites=328 target=68 max_site=2119982 initial_quads=17590 edge_free_quads=5640 4yes=10 edges=490 certified_atoms=48
+graph=W5 L=7 table=final pools=1 T=784 t=783 U=4718 F=20 r=10 helpers=20 t/U=783/4718 F/U=10/2359
+  sites=4738 target=803 max_site=397679027 initial_quads=4600315 edge_free_quads=1530765 4yes=10 edges=7840 certified_atoms=783
+graph=S1 L=6 table=ordinary pools=1 T=36 t=35 U=341 F=26 r=13 helpers=26 t/U=35/341 F/U=26/341
+  sites=367 target=61 max_site=12821246 initial_quads=22200 edge_free_quads=13685 4yes=13 edges=468 certified_atoms=35
+graph=S1 L=5 table=final pools=1 T=400 t=399 U=3617 F=26 r=13 helpers=26 t/U=399/3617 F/U=26/3617
+  sites=3643 target=425 max_site=880151766 initial_quads=2863948 edge_free_quads=1826223 4yes=13 edges=5200 certified_atoms=399
+All edge origins, atom certificates and packing counts verified.
