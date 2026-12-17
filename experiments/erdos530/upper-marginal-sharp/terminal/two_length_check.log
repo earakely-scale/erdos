@@ -1,0 +1,11 @@
+lengths 1,2 | 13 allowed edges | 8192 edge subsets | 45966 atom occurrences | 8 atom classes
+lengths 1,3 | 12 allowed edges | 4096 edge subsets | 22676 atom occurrences | 17 atom classes
+lengths 1,4 | 11 allowed edges | 2048 edge subsets | 11721 atom occurrences | 15 atom classes
+lengths 2,3 | 11 allowed edges | 2048 edge subsets | 11847 atom occurrences | 13 atom classes
+lengths 2,4 | 10 allowed edges | 1024 edge subsets | 5504 atom occurrences | 4 atom classes
+lengths 3,4 | 9 allowed edges | 512 edge subsets | 3063 atom occurrences | 5 atom classes
+Atom classes by number of vertices [(1, 1), (2, 1), (3, 1), (4, 1), (5, 2), (6, 3), (7, 7), (8, 15)]
+Exact cube clipping recovered 898 stable-set vectors across 31 atom classes. All 17920 graph/length-pair cases are h-perfect.
+Saved M=500 second-stage C7 on [485, 487, 489, 491, 493, 495, 497] has (length, edges) [(4, 5), (10, 2)] and is h-perfect with 29 stable-set vectors.
+W5 with lengths 1,2,3 fails h-perfection. At x_rim=2/5 and x_hub=1/5, weights 1 on the rim and 2 on the hub give 12/5 > alpha_w=2.
+The complement of C7 fails h-perfection. At uniform x=1/3, unit weights give 7/3 > alpha=2.
