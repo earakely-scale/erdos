@@ -1,0 +1,14 @@
+control K4: n=4 e=6 D3=0 []  (expected 0) ok
+control K5 + K4: n=9 e=16 D3=0 []  (expected 0) ok
+control claw K1,3: n=4 e=3 D3=1 [0]  (expected 1) ok
+control C5: n=5 e=5 D3=0 []  (expected 0) ok
+control C7: n=7 e=7 D3=0 []  (expected 0) ok
+control W5 (hub + C5): n=6 e=10 D3=6 [0, 1, 2, 3, 4, 5]  (expected 6) ok
+control K4 + pendant: n=5 e=7 D3=4 [1, 2, 3, 4]  (expected 4) ok
+control C7-bar: n=7 e=14 D3=7 [0, 1, 2, 3, 4, 5, 6]  (expected 7) ok
+C7 witness M=500 seed 317015768: second stage L1=3 |U|=22 |E|=14 cycle 485-489-493-497-487-491-495 origins {('4yes', (21, 25), '4yes-diff'): 5, ('4yes', (316, 326), '4yes-diff'): 2} D3=0 ok
+d3_1000.jsonl: all 20 rows match census_1000.log (n, e, maxdeg)
+d3_2000.jsonl: all 20 rows match census_2000.log (n, e, maxdeg)
+d3_4000.jsonl: all 20 rows match census_4000.log (n, e, maxdeg)
+d3_10000.jsonl: all 20 rows match census_10000.log (n, e, maxdeg)
+# adversarial: 360 trials, 7 replayed (saved maximum degree >= 3); the other 353 have saved maximum degree <= 2 in all six graphs, so D3 = 0 there

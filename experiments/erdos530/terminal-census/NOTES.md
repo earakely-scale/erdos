@@ -279,3 +279,57 @@ PY
 ```
 
 For context on Erdős #530, Phal and Gemini prove a strict upper coefficient below 1. Bailleul and Riblet give the lower coefficient $1/(3\sqrt3)$. The October 2026 sidon-palomar report is the earliest proof of $2/(3\sqrt3)$ among the supplied sources, and Park gives a later proof. The reachability calculation uses the accepted container and census implementations described above. [Phal–Gemini](https://github.com/google-deepmind/formal-conjectures/pull/8984), [Bailleul–Riblet](https://arxiv.org/abs/2605.03181), [sidon-palomar report](https://github.com/xinjiegit/sidon-palomar), [Park](https://doi.org/10.5281/zenodo.24528338).
+
+## Vertices of degree ≥ 3 outside complete components (t-f7dba97991)
+
+**Measured quantity.** For a terminal graph G on U, D₃ is the number of vertices of degree at least 3 that lie outside complete connected components. Deleting them leaves complete components and components of maximum degree at most 2, which are paths and cycles. Such a graph is h-perfect. For each row the runner deletes the counted vertices and asserts that every remaining component is complete or has maximum degree ≤ 2. This measures the deletion side of the split in t-b90d515265 (entries 48991, 49001): a uniform D₃ = o(m) there would feed the deletion step of upper-marginal-sharp/reduce. [d3.py](d3.py)
+
+**Edge origins.** The refinement tags each edge at its first insertion, and an edge is never reinserted. For each edge incident to a counted vertex the table records the tag:
+- heavy pair: `2no` (rule 2 No) or `4no` (rule 4 No);
+- record pair: `4yes` on a recorded pair P, or `3yes` on a recorded vertex v.
+
+A `4yes` edge {a, b} is sum type when P's sum is a + b and difference type when P's difference is b − a. A `3yes` edge {a, b} is completed from a triple {v, a, b}, which a rule-5 Yes record r stored from the additive quadruple {r, v, a, b}. The tag does not keep r. The runner therefore lists every r recorded before v such that r + v = a + b (sum) or |r − v| = b − a (difference). It reports the type when exactly one candidate exists and counts the edge as ambiguous otherwise. No ambiguous edge occurred. As a second check, `2 witnesses` counts record edges whose pair has both a sum witness and a difference witness among the pairs of the final record. Each witness is unique because the record is a Sidon set. No such edge is incident to a counted vertex. Fourteen record edges elsewhere have two witnesses: thirteen in second-stage graphs and one in a final graph at L = 2. Their type is the inserting pair's.
+
+**[Proved from the degree bound]** Termination gives Δ < L, so D₃ = 0 at every level L ≤ 3. At the chain's own levels this covers the second reduction (L₁ = ⌈m^{1/4}⌉) for M ≤ 3⁸ = 6561 and the final refinement (L = ⌈m^{1/8}⌉) for M ≤ 3¹⁶. Below, D₃ can be positive only at the second reduction for M = 10⁴ (L₁ = 4) and at free final levels L = 4, 5, 6.
+
+**[Exact computation on these inputs]** Inputs:
+- the 16 canonical targets (M = 1000, 2000, 4000, 10⁴; sample seed 530);
+- the 17 distinct saved odd-hole hits of `reach_search.py` (M = 500, 1000, 2000, each with its target and chain seed);
+- the 7 trials of `adversarial.py` whose saved graphs contain a vertex of degree 3.
+
+The other 353 adversarial trials have saved maximum degree ≤ 2 in all six graphs, so D₃ = 0 there. Each input gives five rows: the second reduction at L₁, then the final refinement at the chain's L = 2 and at L = 4, 5, 6.
+
+| Input | M | Stage, L | Graphs | D₃ > 0 | D₃ values | Max D₃/√M | Edges at D₃: 2no / 4no / 3yes sum / 3yes diff / 4yes sum / 4yes diff |
+|---|---:|---|---:|---:|---|---:|---|
+| canonical | 10⁴ | second, 4 | 4 | 4 | Singer 4, B–C 9, greedy 2, 5 | 0.09 | 1 / 14 / 0 / 17 / 0 / 24 |
+| canonical | 10⁴ | final, 4 | 4 | 2 | Singer 8, B–C 6, greedy 0, 0 | 0.08 | 1 / 0 / 1 / 33 / 0 / 0 |
+| adversarial | 1000–4000 | final, 4 | 7 | 7 | 2, 2, 5 (M = 1000); 3, 4 (2000); 1, 5 (4000) | 0.1581 | 0 / 1 / 5 / 55 / 0 / 0 |
+| every other row | 500–10⁴ | all | 185 | 0 | 0 | 0 | — |
+
+The maximum, 5/√1000 = 0.1581, comes from an affine Singer image, target 11 with sample seed 531. The largest D₃ is 9 (Bose–Chowla, M = 10⁴, second reduction). At free L = 4 nearly every edge at a counted vertex is a `3yes` difference edge, so a rule-5 record and then a rule-3 record inserted it. At the second reduction for M = 10⁴ the `4yes` difference edges and the `4no` heavy pairs share the count. All free L = 5 and 6 graphs are edgeless, and so is every final graph of the saved odd-hole hits at L ≥ 4. Their second-stage graphs have Δ = 2 (L₁ = 3). The published seven-cycle is a component with D₃ = 0. Its seven edges are `4yes` difference edges, five from (21, 25) and two from (316, 326), and `d3.py controls` checks them. The full per-row table, with |U|, |E|, Δ, the counted vertices' edge origins and the grouped totals, is in [d3_table.md](d3_table.md).
+
+**What this does not show.** These are exact counts for 40 inputs (200 graphs) at M ≤ 10⁴, where m = √M ≤ 100. The ratio D₃/√M = D₃/m is the quantity that S3 of the split must send to 0. These values come from finitely many graphs, and they give no asymptotic density bound and no evidence of a trend in M. The chain's own levels force D₃ = 0 at these sizes, so every positive count comes from a free level or from L₁ = 4. The adversarial maximum of 0.158 at M = 1000 is the largest ratio, and it exceeds every canonical value.
+
+**Controls and checks** (`d3_controls.log`):
+- The synthetic controls give K₄ and K₅ + K₄ → 0, the claw K₁,₃ → 1, C₅ and C₇ → 0, W₅ → 6, K₄ plus a pendant → 4, and C̄₇ → 7.
+- Every canonical row's |U|, |E| and Δ equal the accepted `census_<M>.log` (80 rows).
+- Every reach row reproduces its hit's first sample and the saved induced edges of each odd hole.
+- Every adversarial row reproduces the saved n, e and Δ of its trial.
+
+**Reproduce.** From this directory, with CPython 3.12 and its standard library, the following regenerates every `d3_*` file. Two runs took 4 min 45 s and 5 min 47 s wall on 4 cores, with 1.2 GB peak RSS, and gave byte-identical JSONL files.
+
+```sh
+sh run_d3.sh
+```
+
+Single rows:
+
+```sh
+python3 -IB d3.py controls
+python3 -IB d3.py canonical 1000 --target singer      # 5 rows, ~1 s
+python3 -IB d3.py canonical 10000 --target bose       # 5 rows, ~2 min
+python3 -IB d3.py reach reach_500.jsonl --hit 0       # the seven-cycle hit, 5 rows
+python3 -IB d3.py adversarial adversarial_1000.jsonl  # the 3 trials at M = 1000 with a degree-3 vertex
+```
+
+Each output line is a JSON row with exact integers: M, target and its SHA-256 prefix, sample seed, stage, L, |U|, |E|, Δ, D₃, the counted vertices, D₃/√M to six places, and the edge origins, both at D₃ and over all edges.
