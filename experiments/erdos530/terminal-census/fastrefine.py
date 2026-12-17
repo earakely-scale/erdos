@@ -35,15 +35,21 @@ def refine(C, I, L, check=True):
     alive = [True] * nq
     by_pair = defaultdict(list)
     by_vert = defaultdict(list)
-    pair_q = Counter(); vert_q = Counter()
     for i, q in enumerate(quads):
-        for p in itertools.combinations(q, 2):
-            by_pair[p].append(i); pair_q[p] += 1
+        a, b, c, d = q                  # sorted, distinct; pairs in itertools.combinations order
+        for p in ((a, b), (a, c), (a, d), (b, c), (b, d), (c, d)):
+            by_pair[p].append(i)
         for v in q:
-            by_vert[v].append(i); vert_q[v] += 1
+            by_vert[v].append(i)
+    pair_q = Counter({p: len(js) for p, js in by_pair.items()})
+    vert_q = Counter({v: len(js) for v, js in by_vert.items()})
     T2, T3, T4, T5 = L, L * L, L * L, L ** 3
     el4 = {p for p, c in pair_q.items() if c >= T4}
     el5 = {v for v, c in vert_q.items() if c >= T5}
+    # el4 and el5 only shrink (counts of active quadruples never rise), so their minimum is the first entry of the
+    # sorted initial set that is still eligible; s4[:i4] and s5[:i5] have left the sets for good.
+    s4, s5 = sorted(el4), sorted(el5)
+    i4 = i5 = 0
     pair_t = Counter(); vert_t = Counter()
     el2, el3, el1 = set(), set(), set()
     steps = 0
@@ -53,7 +59,8 @@ def refine(C, I, L, check=True):
             return
         alive[i] = False
         q = quads[i]
-        for p in itertools.combinations(q, 2):
+        a, b, c, d = q
+        for p in ((a, b), (a, c), (a, d), (b, c), (b, d), (c, d)):
             pair_q[p] -= 1
             if pair_q[p] < T4: el4.discard(p)
         for v in q:
@@ -94,7 +101,7 @@ def refine(C, I, L, check=True):
         for t in [t for t in triples if v in t]:
             drop_triple(t)
         for i in by_vert[v]:
-            kill(i)
+            if alive[i]: kill(i)
 
     def record(vs):
         for v in vs:
@@ -111,7 +118,7 @@ def refine(C, I, L, check=True):
         for t in [t for t in triples if a in t and b in t]:
             drop_triple(t)
         for i in by_pair[(min(a, b), max(a, b))]:
-            kill(i)
+            if alive[i]: kill(i)
 
     while True:
         steps += 1
@@ -142,7 +149,8 @@ def refine(C, I, L, check=True):
                 remove(v)
             continue
         if el4:
-            P = min(el4)
+            while s4[i4] not in el4: i4 += 1
+            P = s4[i4]
             if set(P) <= I:
                 comps = [tuple(x for x in quads[i] if x not in P) for i in by_pair[P] if alive[i]]
                 record(P)
@@ -151,7 +159,8 @@ def refine(C, I, L, check=True):
                 add_edge(*P, tag='4no')
             continue
         if el5:
-            v = min(el5)
+            while s5[i5] not in el5: i5 += 1
+            v = s5[i5]
             if v in I:
                 comps = [frozenset(x for x in quads[i] if x != v) for i in by_vert[v] if alive[i]]
                 record([v])

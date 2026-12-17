@@ -1,0 +1,31 @@
+# Input {"M": 40000, "target": "singer(p=199, n=39801)", "draw": null, "I": 200, "h": 104, "sha256_12": "3191fcc4d616", "admissible": true}
+{"M": 40000, "target": "singer(p=199, n=39801)", "I": 200, "h": 104, "C1": 1620, "rec": 14, "L1": 4, "F1": 197, "U1": 99, "C2": 296, "stage": "second", "L": 4, "n": 99, "e": 67, "maxdeg": 3, "comps": 15, "bigcomp": 27, "holes": {"9": 1}, "antiholes": {}, "wheels_antiholes": {}, "claws": 13, "atoms_ok": {"perfect": 58, "odd-hole": 1}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 40000, "target": "singer(p=199, n=39801)", "I": 200, "h": 104, "C1": 1620, "rec": 14, "L1": 4, "F1": 197, "U1": 99, "C2": 296, "stage": "final", "L": 2, "chainL": true, "F": 72, "quads": 11949, "n": 128, "e": 0, "maxdeg": 0, "comps": 0, "bigcomp": 0, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 40000, "target": "singer(p=199, n=39801)", "I": 200, "h": 104, "C1": 1620, "rec": 14, "L1": 4, "F1": 197, "U1": 99, "C2": 296, "stage": "final", "L": 3, "chainL": false, "F": 39, "quads": 11949, "n": 163, "e": 0, "maxdeg": 0, "comps": 0, "bigcomp": 0, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 40000, "target": "singer(p=199, n=39801)", "I": 200, "h": 104, "C1": 1620, "rec": 14, "L1": 4, "F1": 197, "U1": 99, "C2": 296, "stage": "final", "L": 4, "chainL": false, "F": 31, "quads": 11949, "n": 198, "e": 17, "maxdeg": 2, "comps": 10, "bigcomp": 5, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {"perfect": 17}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 40000, "target": "singer(p=199, n=39801)", "I": 200, "h": 104, "C1": 1620, "rec": 14, "L1": 4, "F1": 197, "U1": 99, "C2": 296, "stage": "final", "L": 5, "chainL": false, "F": 13, "quads": 11949, "n": 244, "e": 0, "maxdeg": 0, "comps": 0, "bigcomp": 0, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+{"M": 40000, "target": "singer(p=199, n=39801)", "I": 200, "h": 104, "C1": 1620, "rec": 14, "L1": 4, "F1": 197, "U1": 99, "C2": 296, "stage": "final", "L": 6, "chainL": false, "F": 0, "quads": 11949, "n": 283, "e": 0, "maxdeg": 0, "comps": 0, "bigcomp": 0, "holes": {}, "antiholes": {}, "wheels_antiholes": {}, "claws": 0, "atoms_ok": {}, "atoms_open": [], "certified": "h-perfect", "delete_lb": 0, "delete_ub": 0}
+# 40000 singer(p=199, n=39801) 678.2s
+# Command being timed: "python3 -IB run_census.py --target singer 40000"
+# User time (seconds): 689.85
+# System time (seconds): 2.75
+# Percent of CPU this job got: 97%
+# Elapsed (wall clock) time (h:mm:ss or m:ss): 11:50.06
+# Average shared text size (kbytes): 0
+# Average unshared data size (kbytes): 0
+# Average stack size (kbytes): 0
+# Average total size (kbytes): 0
+# Maximum resident set size (kbytes): 3464764
+# Average resident set size (kbytes): 0
+# Major (requiring I/O) page faults: 9
+# Minor (reclaiming a frame) page faults: 906058
+# Voluntary context switches: 183
+# Involuntary context switches: 61678
+# Swaps: 0
+# File system inputs: 1288
+# File system outputs: 16
+# Socket messages sent: 0
+# Socket messages received: 0
+# Signals delivered: 0
+# Page size (bytes): 4096
+# Exit status: 0

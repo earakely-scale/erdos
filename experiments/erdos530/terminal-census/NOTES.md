@@ -38,8 +38,9 @@ Per graph: n, e, Δ, components, induced holes by length (4 up to 13), odd antih
 | 4000 | 63.2 | 38 | 3 | 462–465 | 68–98 | n 27–40, e 12–20, Δ 2 | matchings | Δ ≤ 2, e ≤ 12 | edgeless | edgeless |
 | 10000 | 100 | 57 | 4 | 629–761 | 108–167 | n 51–76, e 30–49, Δ 3, ≤ 8 claws | matchings | Δ 2, e ≤ 11 | Singer/B–C: Δ 3, e 32–35, ≤ 8 claws; greedy: e 1 | edgeless |
 | 20000 | 141.4 | 77 | 4 | 1068–1115 | 122–221 | n 47–89, e 27–54, Δ 3, ≤ 9 claws | matchings, e ≤ 7 | Δ 2, e ≤ 18 | Singer/B–C: Δ 3, e 26–28, ≤ 3 claws; greedy: e ≤ 3 | Singer at L = 5: Δ 3, e 36, 1 claw; otherwise edgeless |
+| 40000 | 200 | 104 | 4 | 1457–1642 | 152–296 | n 60–99, e 25–67, Δ 3, ≤ 13 claws; Singer: one C₉, greedy #18: four C₄ | Singer/B–C edgeless; greedy: matchings, e ≤ 6 | Singer/B–C edgeless; greedy: Δ 2, e ≤ 11 | Singer/B–C: Δ ≤ 3, e 11–17; greedy: e ≤ 1 | edgeless |
 
-Every row: 0 odd holes, 0 odd antiholes, 0 odd wheels, all atoms perfect, h-perfect, delete 0/0. Totals over the 96 graphs at M ≤ 10⁴: one induced C₄ and 29 claws, Δ ≤ 3, largest component 25. Totals over the 24 graphs at M = 2·10⁴: no induced hole of any length and 21 claws, Δ ≤ 3, largest component 19.
+Every row up to 2·10⁴: 0 odd holes, 0 odd antiholes, 0 odd wheels, all atoms perfect, h-perfect, delete 0/0. At 4·10⁴ (Singer, Bose–Chowla and greedy draws #18 and #60; greedy #0 and #1 are undersized), all 24 graphs are h-perfect with delete 0/0, but Singer's stage-2 graph has one induced C₉ (an odd-hole atom; see the M = 4·10⁴ section below). Totals over the 96 graphs at M ≤ 10⁴: one induced C₄ and 29 claws, Δ ≤ 3, largest component 25. Totals over the 24 graphs at M = 2·10⁴: no induced hole of any length and 21 claws, Δ ≤ 3, largest component 19.
 
 ### M = 2·10⁴, one process per target (t-ba0d9d5322)
 
@@ -59,11 +60,11 @@ New at this size [from the data, not proved]: the Singer container is the first 
 Observations [from the data, not proved]:
 - The second reduction records most of the target: |F1| is 21–24 of |I| = 24–32 at M = 1000. So the outer container C2 is small (≤ 1.8m) and sparse in additive quadruples (384–673 at M = 1000).
 - Structured targets (Singer, Bose–Chowla) give denser graphs than greedy ones at M = 10⁴ (stage 2: e 39–49 vs 30–39; final L = 4: e 32–35 vs 1).
-- For M ≤ 10⁴, final graphs are edgeless once L ≥ 5, because C2 has too few active quadruples to reach the L² pair threshold. At M = 2·10⁴ the Singer container breaks this at L = 5, though not at L = 6 (subsection above). The chain's own level ⌈m^{1/8}⌉ stays 2 until M ≥ 2¹⁶ (= 65536), where it becomes 3.
+- For M ≤ 10⁴, final graphs are edgeless once L ≥ 5, because C2 has too few active quadruples to reach the L² pair threshold. At M = 2·10⁴ the Singer container breaks this at L = 5, though not at L = 6 (subsection above). At 4·10⁴ all four final graphs are edgeless again at L = 5 and 6 (section below). The chain's own level ⌈m^{1/8}⌉ stays 2 until M ≥ 2¹⁶ (= 65536), where it becomes 3.
 
 ## Limits
 - One seeded T per target and one target per family per M; 16 inputs in all. "Does not occur" means "not found in these runs".
-- M ≤ 2·10⁴. M = 10⁴ took 24.6 min wall (4 targets in one process, 1.16 GB max RSS; `time_10000.log`), dominated by the second reduction on |C1| ≈ 700 hosts with up to ~10⁶ additive quadruples. At M = 2·10⁴ (|C1| ≈ 1,100) each target ran in its own process in 3.8–11.6 min wall and 1.45–5.9 GB (table above).
+- M ≤ 2·10⁴ for all four standard targets; at M = 4·10⁴ only Singer, Bose–Chowla and greedy draws #18 and #60 (one process per target, section below). M = 10⁴ took 24.6 min wall (4 targets in one process, 1.16 GB max RSS; `time_10000.log`), dominated by the second reduction on |C1| ≈ 700 hosts with up to ~10⁶ additive quadruples. At M = 2·10⁴ (|C1| ≈ 1,100) each target ran in its own process in 3.8–11.6 min wall and 1.45–5.9 GB (table above).
 - Ordinary thresholds only. Under the Lean `Thresholds.final` (L, 2L, 8L², 16L², 1024L³) the refinements stop even earlier ([terminal §3](../upper-marginal-sharp/terminal/NOTES.md)).
 - The original 16 inputs use unmodified targets. The following census varies the target and the first-stage sample to test reachability on more chain-generated containers.
 
@@ -137,6 +138,51 @@ Use `run 2000` or `run 4000` for the other logs. The optional `--start i --stop 
 
 Phal–Gemini give the container-method background for the upper bound, and Bailleul–Riblet use Singer sets for the lower bound. The October 2026 sidon-palomar report is the earliest proof of the lower coefficient 2/(3√3) found in the supplied sources, and Park gives a subsequent proof. The graph counts here come from the recorded runs. [Phal–Gemini](https://github.com/google-deepmind/formal-conjectures/pull/8984), [Bailleul–Riblet](https://arxiv.org/abs/2605.03181), [sidon-palomar](https://github.com/xinjiegit/sidon-palomar/blob/main/docs/research-report.tex), [Park](https://doi.org/10.5281/zenodo.24528338)
 
+## M = 4·10⁴, one process per target (t-40c45fe291)
+
+At M = 40,000: m = 200, h = ⌈m^{7/8}⌉ = 104, L1 = 4 and the chain's final level ⌈m^{1/8}⌉ = 2. The original greedy0 and greedy1 (draws #0 and #1 of `random.Random(530)`) have only 100 and 99 points, fewer than h = 104, so the chain cannot sample T. They are recorded as **undersized** in [preflight.log](preflight.log) and were not run. The table also includes two supplemental draws from the same stream, `greedy(seed=530, #18)` and `#60`, with 104 points each (so T = I). They are reported under their own indices, not as substitutes for #0 and #1.
+
+| target | \|I\| | \|C1\| | rec | \|F1\| | \|U1\| | \|C2\| | quadruples in C1 | user s | wall | max RSS | fastrefine | log |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| singer(p=199) | 200 | 1,620 | 14 | 197 | 99 | 296 | 13,296,218 | 689.9 | 11:50 | 3.46 GB | accepted | [log](census_40000_singer.log) |
+| bose_chowla(p=199) | 199 | 1,457 | 15 | 192 | 83 | 275 | 8,965,673 | 491.1 | 8:34 | 2.38 GB | accepted | [log](census_40000_bose.log) |
+| greedy(seed=530, #18) | 104 | 1,642 | 0 | 92 | 62 | 154 | 60,008,067 | 934.0 | 16:01 | 13.1 GB | sped-up | [log](census_40000_greedy18.log) |
+| greedy(seed=530, #60) | 104 | 1,642 | 0 | 92 | 60 | 152 | — | 896.0 | 16:07 | 11.9 GB | sped-up | [log](census_40000_greedy60.log) |
+
+**Results [computation, not proof].** All 24 graphs (4 targets × stage 2 + final L = 2..6) are certified h-perfect, with no odd antiholes and no odd wheels. Deletion bounds are 0/0. The first odd hole in a standard-target row is singer's stage-2 graph (n 99, e 67, Δ 3, 13 claws). It contains one induced C₉, and census.py certifies it as h-perfect with 58 perfect atoms and 1 odd-hole atom. greedy #18's stage-2 graph (n 62, e 40, Δ 3, 8 claws) has four induced C₄, and #60's (n 60, e 25, Δ 3, 3 claws) has no hole. The finals are edgeless or sparse (e ≤ 17, Δ ≤ 3), and all of them are edgeless at L = 5 and 6. The rows are in [table.md](table.md).
+
+**The C₉ in Singer's stage-2 graph [computation].** `hole_origins.py` repeats `chain.stages` with the same seed, keeping refine's edge-origin tags, and names every induced odd hole of G[U1] together with the rule behind each edge ([hole_origins_40000_singer.log](hole_origins_40000_singer.log), 249.6 user-s, 3.46 GB; U1 99, e 67, as in the census row). The hole is unique. Its vertices, in cycle order, are 36264, 37802, 37190, 37153, 37038, 38276, 38070, 38747, 38648, and none of them is in I. None of its edges comes from a heavy pair ('2no'/'4no'). All nine come from recorded points of I, and every one of them is a recorded **difference**, never a sum. The nine differences are distinct, so the hole needs nine different recorded pairs:
+
+| edge | rule | recorded pair (p, q) | \|a − b\| = \|p − q\| |
+|---|---|---|---:|
+| 36264–37802 | 4yes, pair recorded | 31537, 33075 | 1538 |
+| 37802–37190 | 4yes, pair recorded | 22066, 22678 | 612 |
+| 37190–37153 | 3yes, recorded 33826 (u = 33789 recorded before it) | 33789, 33826 | 37 |
+| 37153–37038 | 4yes, pair recorded | 15297, 15412 | 115 |
+| 37038–38276 | 3yes, recorded 31549 (u = 32787) | 32787, 31549 | 1238 |
+| 38276–38070 | 4yes, pair recorded | 21174, 21380 | 206 |
+| 38070–38747 | 3yes, recorded 25799 (u = 25122) | 25122, 25799 | 677 |
+| 38747–38648 | 4yes, pair recorded | 7137, 7236 | 99 |
+| 38648–36264 | 3yes, recorded 32615 (u = 30231) | 30231, 32615 | 2384 |
+
+A 3yes edge comes from a triple {v, a, b}. The triple was left when u was recorded at an el5 step from the additive quadruple {u, v, a, b}, and the edge was added when v was recorded. For each 3yes edge, the u shown is the only point of F1 with a + b = u + v or |a − b| = |u − v|. Reproduce: `python3 -IB hole_origins.py --target singer 40000` (~4 min, 3.5 GB).
+
+**Measured stages (posted before the long runs).** Times are CPU seconds with the accepted fastrefine, at host load ~6 on 4 cores. For bose, the first reduction took 117.8 s and the second reduction (L1 = 4) 408.1 s on 8,965,673 additive quadruples, at 2.33 GB. For greedy #18 the first reduction took 360.3 s, and C1 holds 60,008,067 quadruples, 6.7× bose's. The first reduction runs a full maximum-degree scan for each removed vertex. greedy has no yes answers, so u falls by one per query, to ⌈4M/h⌉ − 1. Its C1 is therefore the largest (1,642), and its quadruple count dominates both time and memory: about 220 bytes and, before the speed-up, about 45 µs per quadruple.
+
+**fastrefine speed-up (output-identical).** This affects only performance. el4 and el5 only shrink, because active-quadruple counts never rise. So their minimum is taken from the sorted initial set with a moving pointer instead of `min()` at every step. `kill` is called only on live quadruples, and pair and vertex counts are read from the index list lengths. Checks:
+- `validate.py 1 12` and `validate.py s 40` for s = 2..6: 1,272 runs, all identical to refine_sim (F order, U, E, origins).
+- The accepted and new refine on chain containers C1 at L = 2..5 (M = 2000 bose; M = 4000 and 10⁴ greedy0): 12 of 12 identical (U, adjacency, F, E, origins, steps, quadruple count), 1.8–2.6× faster.
+- A full M = 4·10⁴ bose rerun with the new code gives JSON rows byte-identical to the accepted-code run, in 201.4 s user instead of 491.1 s.
+
+singer and bose ran with the accepted fastrefine, and #18 and #60 with the new one.
+
+Reproduce (one target per process, ~4 min for bose and ~16 min and 13 GB per greedy draw with the current fastrefine):
+```
+t=bose; /usr/bin/time -v python3 -IB run_census.py --target $t 40000 > $t.out 2> $t.err   # or --greedy-draw 18
+{ echo "# Input $(grep '^{' $t.err)"; cat $t.out; grep -v '^{' $t.err | sed 's/^\t/# /'; } > census_40000_$t.log
+python3 -IB summarize.py census_40000_singer.log census_40000_bose.log census_40000_greedy18.log census_40000_greedy60.log | tail -n +3 >> table.md
+```
+
 ## Reproduce
 ```
 python3 -I validate.py 1 12          # fastrefine == refine_sim, 72 runs, ~4 s
@@ -147,7 +193,8 @@ for X in singer bose greedy0 greedy1; do      # M = 2·10⁴: one process per ta
   /usr/bin/time -v python3 -IB run_census.py --target $X 20000 > /tmp/c20k_$X.out 2> /tmp/c20k_$X.err
 done   # compare per X: diff <(grep -v '^#' census_20000_$X.log) <(grep -v '^#' /tmp/c20k_$X.out)
 python3 -I summarize.py census_1000.log census_2000.log census_4000.log census_10000.log \
-  census_20000_singer.log census_20000_bose.log census_20000_greedy0.log census_20000_greedy1.log > table.md
+  census_20000_singer.log census_20000_bose.log census_20000_greedy0.log census_20000_greedy1.log \
+  census_40000_singer.log census_40000_bose.log census_40000_greedy18.log census_40000_greedy60.log > table.md
 ```
 Standard library only. Runs assert on any failed check.
 

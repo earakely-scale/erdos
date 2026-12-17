@@ -1,0 +1,35 @@
+# python3 -IB hole_origins.py --target singer 40000
+{"M": 40000, "target": "singer(p=199, n=39801)", "C1": 1620, "rec": 14, "L1": 4, "F1": 197, "U1": 99, "e": 67}
+{"hole": 9, "cycle": [36264, 37802, 37190, 37153, 37038, 38276, 38070, 38747, 38648], "in_I": []}
+{"edge": [36264, 37802], "tag": ["4yes", [31537, 33075]], "relation": "difference: |36264 - 37802| = |31537 - 33075| = 1538"}
+{"edge": [37802, 37190], "tag": ["4yes", [22066, 22678]], "relation": "difference: |37802 - 37190| = |22066 - 22678| = 612"}
+{"edge": [37190, 37153], "tag": ["3yes", 33826], "relation": "triple through recorded 33826; difference: |37190 - 37153| = |33789 - 33826| = 37"}
+{"edge": [37153, 37038], "tag": ["4yes", [15297, 15412]], "relation": "difference: |37153 - 37038| = |15297 - 15412| = 115"}
+{"edge": [37038, 38276], "tag": ["3yes", 31549], "relation": "triple through recorded 31549; difference: |37038 - 38276| = |32787 - 31549| = 1238"}
+{"edge": [38276, 38070], "tag": ["4yes", [21174, 21380]], "relation": "difference: |38276 - 38070| = |21174 - 21380| = 206"}
+{"edge": [38070, 38747], "tag": ["3yes", 25799], "relation": "triple through recorded 25799; difference: |38070 - 38747| = |25122 - 25799| = 677"}
+{"edge": [38747, 38648], "tag": ["4yes", [7137, 7236]], "relation": "difference: |38747 - 38648| = |7137 - 7236| = 99"}
+{"edge": [38648, 36264], "tag": ["3yes", 32615], "relation": "triple through recorded 32615; difference: |38648 - 36264| = |30231 - 32615| = 2384"}
+# Command being timed: "python3 -IB hole_origins.py --target singer 40000"
+# User time (seconds): 249.57
+# System time (seconds): 2.67
+# Percent of CPU this job got: 99%
+# Elapsed (wall clock) time (h:mm:ss or m:ss): 4:13.36
+# Average shared text size (kbytes): 0
+# Average unshared data size (kbytes): 0
+# Average stack size (kbytes): 0
+# Average total size (kbytes): 0
+# Maximum resident set size (kbytes): 3464968
+# Average resident set size (kbytes): 0
+# Major (requiring I/O) page faults: 91
+# Minor (reclaiming a frame) page faults: 907494
+# Voluntary context switches: 409
+# Involuntary context switches: 4604
+# Swaps: 0
+# File system inputs: 14272
+# File system outputs: 8
+# Socket messages sent: 0
+# Socket messages received: 0
+# Signals delivered: 0
+# Page size (bytes): 4096
+# Exit status: 0
