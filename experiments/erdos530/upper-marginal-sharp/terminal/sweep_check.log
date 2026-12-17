@@ -1,0 +1,62 @@
+compact core is REACH's S1 gadget (reach.check_s1): (Fraction(7, 2), 3)
+p=5 h=6 M=775 top_row=30 in R(|R|=20) final L1=2 T4=64 T5=8192 |C1|=522 nq=7894566 steps=1378 r4=922 r5=0
+   tau=end@1379 |U_tau|=56 n_b=31 |W_tau|=25 |A_tau|=10741 max_vertex_load=895 window_bound_max=77 exact_row_pair_max=60 local_steps=0
+   H0(sweep never enters W)=yes H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=yes
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1']  core in U1: 9/9, marks in F1 or U1: 4/4
+p=5 h=6 M=775 top_row=30 in R(|R|=20) final L1=3 T4=144 T5=27648 |C1|=522 nq=7894566 steps=1578 r4=1195 r5=0
+   tau=end@1579 |U_tau|=127 n_b=102 |W_tau|=25 |A_tau|=122891 max_vertex_load=4611 window_bound_max=144 exact_row_pair_max=119 local_steps=0
+   H0(sweep never enters W)=yes H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=yes
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1']  core in U1: 9/9, marks in F1 or U1: 4/4
+p=5 h=6 M=775 top_row=30 in R(|R|=20) ordinary L1=2 T4=4 T5=8 |C1|=522 nq=7894566 steps=1481 r4=983 r5=0
+   tau=rule4@1456 |U_tau|=25 n_b=0 |W_tau|=25 |A_tau|=1078 max_vertex_load=193 window_bound_max=35 exact_row_pair_max=32 local_steps=26
+   H0(sweep never enters W)=no H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=no
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'r1no', 'r1no', 'U1', 'r1yes', 'r1no', 'r1no', 'r1no', 'r1no']  core in U1: 2/9, marks in F1 or U1: 4/4
+p=5 h=6 M=775 top_row=30 in R(|R|=20) ordinary L1=3 T4=9 T5=27 |C1|=522 nq=7894566 steps=1946 r4=1458 r5=0
+   tau=rule4@1917 |U_tau|=25 n_b=0 |W_tau|=25 |A_tau|=1078 max_vertex_load=193 window_bound_max=35 exact_row_pair_max=32 local_steps=30
+   H0(sweep never enters W)=no H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=no
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'U1', 'r1no', 'U1', 'r1no', 'r1no', 'U1', 'r1no', 'r1no']  core in U1: 4/9, marks in F1 or U1: 4/4
+p=3 h=4 M=325 top_row=12 in R(|R|=13) final L1=2 T4=64 T5=8192 |C1|=325 nq=2821203 steps=799 r4=536 r5=0
+   tau=end@800 |U_tau|=56 n_b=31 |W_tau|=25 |A_tau|=10741 max_vertex_load=895 window_bound_max=77 exact_row_pair_max=60 local_steps=0
+   H0(sweep never enters W)=yes H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=yes
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1']  core in U1: 9/9, marks in F1 or U1: 4/4
+p=3 h=4 M=325 top_row=12 in R(|R|=13) final L1=3 T4=144 T5=27648 |C1|=325 nq=2821203 steps=815 r4=622 r5=0
+   tau=end@816 |U_tau|=123 n_b=98 |W_tau|=25 |A_tau|=120422 max_vertex_load=4564 window_bound_max=145 exact_row_pair_max=121 local_steps=0
+   H0(sweep never enters W)=yes H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=yes
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1']  core in U1: 9/9, marks in F1 or U1: 4/4
+p=3 h=4 M=325 top_row=12 in R(|R|=13) ordinary L1=2 T4=4 T5=8 |C1|=325 nq=2821203 steps=902 r4=597 r5=0
+   tau=rule4@877 |U_tau|=25 n_b=0 |W_tau|=25 |A_tau|=1078 max_vertex_load=193 window_bound_max=35 exact_row_pair_max=32 local_steps=26
+   H0(sweep never enters W)=no H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=no
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'r1no', 'r1no', 'U1', 'r1yes', 'r1no', 'r1no', 'r1no', 'r1no']  core in U1: 2/9, marks in F1 or U1: 4/4
+p=3 h=4 M=325 top_row=12 in R(|R|=13) ordinary L1=3 T4=9 T5=27 |C1|=325 nq=2821203 steps=1182 r4=885 r5=0
+   tau=rule4@1153 |U_tau|=25 n_b=0 |W_tau|=25 |A_tau|=1078 max_vertex_load=193 window_bound_max=35 exact_row_pair_max=32 local_steps=30
+   H0(sweep never enters W)=no H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=no
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'U1', 'r1no', 'U1', 'r1no', 'r1no', 'U1', 'r1no', 'r1no']  core in U1: 4/9, marks in F1 or U1: 4/4
+p=2 h=3 M=175 top_row=6 in R(|R|=7) final L1=2 T4=64 T5=8192 |C1|=175 nq=435203 steps=355 r4=240 r5=0
+   tau=end@356 |U_tau|=56 n_b=31 |W_tau|=25 |A_tau|=10741 max_vertex_load=895 window_bound_max=77 exact_row_pair_max=60 local_steps=0
+   H0(sweep never enters W)=yes H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=yes
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1']  core in U1: 9/9, marks in F1 or U1: 4/4
+p=2 h=3 M=175 top_row=6 in R(|R|=7) final L1=3 T4=144 T5=27648 |C1|=175 nq=435203 steps=222 r4=177 r5=0
+   tau=end@223 |U_tau|=124 n_b=99 |W_tau|=25 |A_tau|=124797 max_vertex_load=4665 window_bound_max=142 exact_row_pair_max=119 local_steps=0
+   H0(sweep never enters W)=yes H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=yes
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1', 'U1']  core in U1: 9/9, marks in F1 or U1: 4/4
+p=2 h=3 M=175 top_row=6 in R(|R|=7) ordinary L1=2 T4=4 T5=8 |C1|=175 nq=435203 steps=458 r4=301 r5=0
+   tau=rule4@433 |U_tau|=25 n_b=0 |W_tau|=25 |A_tau|=1078 max_vertex_load=193 window_bound_max=35 exact_row_pair_max=32 local_steps=26
+   H0(sweep never enters W)=no H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=no
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'r1no', 'r1no', 'U1', 'r1yes', 'r1no', 'r1no', 'r1no', 'r1no']  core in U1: 2/9, marks in F1 or U1: 4/4
+p=2 h=3 M=175 top_row=6 in R(|R|=7) ordinary L1=3 T4=9 T5=27 |C1|=175 nq=435203 steps=594 r4=444 r5=0
+   tau=rule4@565 |U_tau|=25 n_b=0 |W_tau|=25 |A_tau|=1078 max_vertex_load=193 window_bound_max=35 exact_row_pair_max=32 local_steps=30
+   H0(sweep never enters W)=no H1(no core loss before tau)=yes H2(vertex loads < T5 at tau)=no
+   core residues (25, 21, 1, 5, 11, 13, 17, 3, 9)
+   fates (replay = prediction) ['U1', 'U1', 'r1no', 'U1', 'r1no', 'r1no', 'U1', 'r1no', 'r1no']  core in U1: 4/9, marks in F1 or U1: 4/4
+all assertions passed on 12 runs (3 instances x 2 tables x L1 in (2,3))
