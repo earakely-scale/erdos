@@ -22,7 +22,10 @@ the check run with `ERDOS_ALLOW_CHECK_CHANGE=1`. The check passes when:
 
 1. No swarm source turns the kernel or the sorry warning off (`debug.skipKernelTC`, `warn.sorry`), runs code whenever
    it's imported (`initialize`, `@[init …]`), or runs commands at build time (`#eval`, `run_cmd`, `run_tac`, ...).
-2. `lake build` succeeds and reports no `sorry`.
+2. `lake build` succeeds and reports no `sorry`, also for the standalone modules under `ErdosSwarm/` that the root
+   doesn't import (the `*/Plan.lean` restatements), which the check builds by name and audits and replays like the rest.
+   Which module imports which is read from each file's header, as Lean reads it, so an `import` line inside a
+   docstring or a comment after the header doesn't hide a module from this.
 3. `ErdosSwarm/Results.lean` declares only theorems, each directly in `namespace ErdosSwarm.Results` with at most a
    docstring (no `_root_`, `private`, attributes, `example`, `set_option` or other commands), and every one takes its
    statement from Formal Conjectures verbatim, as `type_of% @<upstream name>` for a proof or
@@ -39,7 +42,9 @@ the check run with `ERDOS_ALLOW_CHECK_CHANGE=1`. The check passes when:
    They and step 5 run before anything else that runs swarm code, so only the build's swarm code runs before them, and
    that can still rewrite files they read: only a build that can write nothing else would close that.
 5. The kernel accepts every declaration of each `ErdosSwarm` module the change touches, and of every module that
-   imports one, when `leanchecker` replays it from the build (`ERDOS_KERNEL_REPLAY=all` replays every module).
+   imports one (importers of the root `ErdosSwarm.lean` included), when `leanchecker` replays it from the build
+   (`ERDOS_KERNEL_REPLAY=all` replays every module). The root itself may hold only imports and its module docstring:
+   `leanchecker ErdosSwarm` would replay the whole library, since leanchecker takes a module name as a prefix.
 
 A reviewer also reads the proof's idea in the submission summary, and sends back a change that games the check (for
 example, a definition that differs from the upstream one).
