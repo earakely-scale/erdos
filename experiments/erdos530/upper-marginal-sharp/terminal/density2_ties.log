@@ -1,0 +1,102 @@
+dummy L=6 table=ordinary g=2 pools=1 T=36 w=32 h=4 initial_quads=10826
+  order=lex: initially_eligible=370 (marks 10) queries=10 record_yes=10 non_target_no=0 first=(4, (1, 2)) marks_left_live=0 |E|=360 certified_wheels=32/32 same_as_lex=True
+  order=revlex: initially_eligible=370 (marks 10) queries=32 record_yes=0 non_target_no=30 first=(4, (553093, 553109)) marks_left_live=10 |E|=30 certified_wheels=3/32 same_as_lex=False
+  order=seed:1: initially_eligible=370 (marks 10) queries=32 record_yes=0 non_target_no=30 first=(4, (367361, 367385)) marks_left_live=10 |E|=30 certified_wheels=0/32 same_as_lex=False
+  order=seed:2: initially_eligible=370 (marks 10) queries=31 record_yes=0 non_target_no=30 first=(4, (226801, 226816)) marks_left_live=10 |E|=30 certified_wheels=0/32 same_as_lex=False
+  order=seed:3: initially_eligible=370 (marks 10) queries=28 record_yes=1 non_target_no=27 first=(4, (408871, 408886)) marks_left_live=9 |E|=63 certified_wheels=0/32 same_as_lex=False
+  order=seed:4: initially_eligible=370 (marks 10) queries=31 record_yes=0 non_target_no=30 first=(4, (408871, 408872)) marks_left_live=10 |E|=30 certified_wheels=0/32 same_as_lex=False
+  order=seed:5: initially_eligible=370 (marks 10) queries=30 record_yes=0 non_target_no=30 first=(4, (522404, 522428)) marks_left_live=10 |E|=30 certified_wheels=0/32 same_as_lex=False
+  order=seed:6: initially_eligible=370 (marks 10) queries=29 record_yes=1 non_target_no=27 first=(4, (507341, 507343)) marks_left_live=9 |E|=63 certified_wheels=0/32 same_as_lex=False
+  order=seed:7: initially_eligible=370 (marks 10) queries=31 record_yes=0 non_target_no=30 first=(4, (430924, 430928)) marks_left_live=10 |E|=30 certified_wheels=0/32 same_as_lex=False
+  order=seed:8: initially_eligible=370 (marks 10) queries=32 record_yes=0 non_target_no=30 first=(4, (400621, 400649)) marks_left_live=10 |E|=30 certified_wheels=0/32 same_as_lex=False
+  order=seed:9: initially_eligible=370 (marks 10) queries=29 record_yes=1 non_target_no=27 first=(4, (471311, 471319)) marks_left_live=9 |E|=63 certified_wheels=0/32 same_as_lex=False
+  order=seed:10: initially_eligible=370 (marks 10) queries=28 record_yes=1 non_target_no=27 first=(4, (507340, 507371)) marks_left_live=9 |E|=63 certified_wheels=0/32 same_as_lex=False
+dummy L=6 table=final g=4 pools=1 T=576 w=564 h=12 initial_quads=4686901
+  order=lex: initially_eligible=5770 (marks 10) queries=10 record_yes=10 non_target_no=0 first=(4, (1, 2)) marks_left_live=0 |E|=5760 certified_wheels=564/564 same_as_lex=True
+  order=revlex: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (15703333, 15703349)) marks_left_live=10 |E|=50 certified_wheels=5/564 same_as_lex=False
+  order=seed:1: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (5295592, 5295593)) marks_left_live=10 |E|=50 certified_wheels=0/564 same_as_lex=False
+  order=seed:2: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (3836072, 3836074)) marks_left_live=10 |E|=50 certified_wheels=0/564 same_as_lex=False
+  order=seed:3: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (7158013, 7158029)) marks_left_live=10 |E|=50 certified_wheels=0/564 same_as_lex=False
+  order=seed:4: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (7140170, 7140172)) marks_left_live=10 |E|=50 certified_wheels=0/564 same_as_lex=False
+  order=seed:5: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (14247199, 14247230)) marks_left_live=10 |E|=50 certified_wheels=0/564 same_as_lex=False
+  order=seed:6: initially_eligible=5770 (marks 10) queries=46 record_yes=1 non_target_no=45 first=(4, (13329982, 13329983)) marks_left_live=9 |E|=621 certified_wheels=0/564 same_as_lex=False
+  order=seed:7: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (8745913, 8745944)) marks_left_live=10 |E|=50 certified_wheels=0/564 same_as_lex=False
+  order=seed:8: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (6957413, 6957421)) marks_left_live=10 |E|=50 certified_wheels=0/564 same_as_lex=False
+  order=seed:9: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (11287711, 11287742)) marks_left_live=10 |E|=50 certified_wheels=0/564 same_as_lex=False
+  order=seed:10: initially_eligible=5770 (marks 10) queries=50 record_yes=0 non_target_no=50 first=(4, (13313980, 13313981)) marks_left_live=10 |E|=50 certified_wheels=0/564 same_as_lex=False
+helper L=6 table=ordinary g=2 pools=1 T=36 K=3 helpers/record=5 w=31 p=31 Y=31 wheel_block=58684 region=1054888 pool_width=2168461 max_site=2168462 |U|=306 initial_quads=11834
+  max initial loads: record_region=20 two_positions=21 wheel_edge=33 wheel_nonedge=32 wheel-region=3 (<T=36; records =T)
+  order=lex: queries=10 first=(4737, 4738) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=revlex: queries=10 first=(1050122, 1050138) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:1: queries=10 first=(118779, 118783) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:2: queries=10 first=(4737, 4738) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:3: queries=10 first=(194807, 194815) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:4: queries=10 first=(194807, 194815) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:5: queries=10 first=(1050122, 1050138) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:6: queries=10 first=(1050122, 1050138) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:7: queries=10 first=(498919, 498950) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:8: queries=10 first=(194807, 194815) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:9: queries=10 first=(784024, 784052) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  order=seed:10: queries=10 first=(1050122, 1050138) |E|=360 t=31 edge_free=5675 max_end_vertex_load=144<V=216 same_as_lex=True
+  all 12 orders give the same edge set, live set and t=31=k(T-2K+1)
+helper L=8 table=ordinary g=2 pools=1 T=64 K=3 helpers/record=5 w=59 p=59 Y=59 wheel_block=215680 region=1054888 pool_width=2325457 max_site=2325458 |U|=474 initial_quads=35698
+  max initial loads: record_region=20 two_positions=21 wheel_edge=61 wheel_nonedge=60 wheel-region=2 (<T=64; records =T)
+  order=lex: queries=10 first=(4737, 4738) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=revlex: queries=10 first=(1050122, 1050138) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:1: queries=10 first=(118779, 118783) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:2: queries=10 first=(4737, 4738) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:3: queries=10 first=(194807, 194815) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:4: queries=10 first=(194807, 194815) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:5: queries=10 first=(1050122, 1050138) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:6: queries=10 first=(1050122, 1050138) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:7: queries=10 first=(498919, 498950) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:8: queries=10 first=(194807, 194815) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:9: queries=10 first=(784024, 784052) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:10: queries=10 first=(1050122, 1050138) |E|=640 t=59 edge_free=16684 max_end_vertex_load=269<V=512 same_as_lex=True
+  all 12 orders give the same edge set, live set and t=59=k(T-2K+1)
+helper L=8 table=ordinary g=2 pools=2 T=64 K=3 helpers/record=5 w=59 p=59 Y=59 wheel_block=215680 region=1054888 pool_width=2325457 max_site=59486173728317 |U|=948 initial_quads=71396
+  max initial loads: record_region=20 two_positions=21 wheel_edge=61 wheel_nonedge=60 wheel-region=2 (<T=64; records =T)
+  order=lex: queries=20 first=(11013421185, 11015746654) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=revlex: queries=20 first=(56520388787669, 56520425995557) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:1: queries=20 first=(1027617774694, 1027652656729) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:2: queries=20 first=(55213610468, 55218261406) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:3: queries=20 first=(1823221181788, 1823286294920) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:4: queries=20 first=(1823221181788, 1823286294920) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:5: queries=20 first=(56520388787669, 56520425995557) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:6: queries=20 first=(56431987496767, 56432043308599) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:7: queries=20 first=(54089353287864, 54089355613357) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:8: queries=20 first=(1823221181788, 1823286294920) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:9: queries=20 first=(55105968133237, 55106003015632) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  order=seed:10: queries=20 first=(56431987496767, 56432043308599) |E|=1280 t=118 edge_free=33368 max_end_vertex_load=269<V=512 same_as_lex=True
+  all 12 orders give the same edge set, live set and t=118=k(T-2K+1)
+helper L=6 table=final g=4 pools=1 T=576 K=7 helpers/record=13 w=563 p=569 Y=285 wheel_block=10110964 region=6510760 pool_width=26732689 max_site=26732690 |U|=3658 initial_quads=4718977
+  max initial loads: record_region=31 two_positions=31 wheel_edge=569 wheel_nonedge=568 wheel-region=4 (<T=576; records =T)
+  order=lex: queries=10 first=(29313, 29314) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=revlex: queries=10 first=(6481418, 6481434) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:1: queries=10 first=(733179, 733183) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:2: queries=10 first=(29313, 29314) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:3: queries=10 first=(1202423, 1202431) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:4: queries=10 first=(1202423, 1202431) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:5: queries=10 first=(6481418, 6481434) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:6: queries=10 first=(6481418, 6481434) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:7: queries=10 first=(3079399, 3079430) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:8: queries=10 first=(1202423, 1202431) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:9: queries=10 first=(4839064, 4839092) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  order=seed:10: queries=10 first=(6481418, 6481434) |E|=5760 t=563 edge_free=3119167 max_end_vertex_load=4691<V=221184 same_as_lex=True
+  all 12 orders give the same edge set, live set and t=563=k(T-2K+1)
+helper L=7 table=final g=4 pools=1 T=784 K=7 helpers/record=13 w=771 p=773 Y=387 wheel_block=18798034 region=6510760 pool_width=44106829 max_site=44106830 |U|=4906 initial_quads=8844336
+  max initial loads: record_region=31 two_positions=31 wheel_edge=777 wheel_nonedge=776 wheel-region=5 (<T=784; records =T)
+  order=lex: queries=10 first=(29313, 29314) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=revlex: queries=10 first=(6481418, 6481434) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:1: queries=10 first=(733179, 733183) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:2: queries=10 first=(29313, 29314) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:3: queries=10 first=(1202423, 1202431) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:4: queries=10 first=(1202423, 1202431) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:5: queries=10 first=(6481418, 6481434) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:6: queries=10 first=(6481418, 6481434) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:7: queries=10 first=(3079399, 3079430) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:8: queries=10 first=(1202423, 1202431) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:9: queries=10 first=(4839064, 4839092) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  order=seed:10: queries=10 first=(6481418, 6481434) |E|=7840 t=771 edge_free=5854140 max_end_vertex_load=6514<V=351232 same_as_lex=True
+  all 12 orders give the same edge set, live set and t=771=k(T-2K+1)
+Every helper-layout order gives the same graph; dummy-layout differences are listed above.
