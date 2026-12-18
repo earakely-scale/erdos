@@ -1,0 +1,25 @@
+L=6 table=ordinary pools=1 T=36 V=216 compression=2 p=97 Y=97 K=3 h=4 t=32 U=272 F=20 r=10
+  positions: max=8779 r+=4<=2K r-=2<=K centre3AP=1<=K-1 end3AP=2 progressions=7 pool_width=553108 max_site=553109 density_max_site=266774
+  initial_quads=10826 max_undesignated_pair_load=33<T wheel_nonedge_load=33<=w-1+2(K-1)=35 two_position_load=12<=7K-2=19 edge_free=3955<=Q4=8707129344 max_end_vertex_load=133<V paper_vertex_bound=1872>=V
+L=8 table=ordinary pools=1 T=64 V=512 compression=2 p=127 Y=127 K=3 h=4 t=60 U=440 F=20 r=10
+  positions: max=15067 r+=4<=2K r-=2<=K centre3AP=1<=K-1 end3AP=2 progressions=8 pool_width=949252 max_site=949253 density_max_site=728942
+  initial_quads=34080 max_undesignated_pair_load=61<T wheel_nonedge_load=61<=w-1+2(K-1)=63 two_position_load=12<=7K-2=19 edge_free=12921<=Q4=206158430208 max_end_vertex_load=208<V paper_vertex_bound=2544>=V
+L=12 table=ordinary pools=1 T=144 V=1728 compression=3 p=239 Y=160 K=5 h=8 t=136 U=976 F=20 r=10
+  positions: max=37465 r+=6<=2K r-=3<=K centre3AP=2<=K-1 end3AP=3 progressions=51 pool_width=2360326 max_site=2360327 density_max_site=3027686
+  initial_quads=220051 max_undesignated_pair_load=138<T wheel_nonedge_load=138<=w-1+2(K-1)=143 two_position_load=18<=7K-2=33 edge_free=112813<=Q4=17832200896512 max_end_vertex_load=727<V paper_vertex_bound=10226>=V
+L=16 table=ordinary pools=1 T=256 V=4096 compression=4 p=383 Y=192 K=7 h=12 t=244 U=1704 F=20 r=10
+  positions: max=73345 r+=8<=2K r-=4<=K centre3AP=2<=K-1 end3AP=5 progressions=133 pool_width=4620766 max_site=4620767 density_max_site=8982950
+  initial_quads=873131 max_undesignated_pair_load=247<T wheel_nonedge_load=247<=w-1+2(K-1)=255 two_position_load=25<=7K-2=47 edge_free=533818<=Q4=422212465065984 max_end_vertex_load=1779<V paper_vertex_bound=25188>=V
+L=8 table=ordinary pools=2 T=64 V=512 compression=2 p=127 Y=127 K=3 h=4 t=120 U=880 F=40 r=20
+  positions: max=15067 r+=4<=2K r-=2<=K centre3AP=1<=K-1 end3AP=2 progressions=8 pool_width=949252 max_site=9911966930498 density_max_site=89680094
+  initial_quads=68160 max_undesignated_pair_load=61<T wheel_nonedge_load=61<=w-1+2(K-1)=63 two_position_load=12<=7K-2=19 edge_free=25842<=Q4=206158430208 max_end_vertex_load=208<V paper_vertex_bound=2544>=V
+L=6 table=final pools=1 T=576 V=221184 compression=4 p=709 Y=355 K=7 h=12 t=564 U=3624 F=20 r=10
+  positions: max=249259 r+=8<=2K r-=4<=K centre3AP=3<=K-1 end3AP=4 progressions=263 pool_width=15703348 max_site=15703349 density_max_site=43268054
+  initial_quads=4686901 max_undesignated_pair_load=567<T wheel_nonedge_load=567<=w-1+2(K-1)=575 two_position_load=26<=7K-2=47 edge_free=2990541<=Q4=8707129344 max_end_vertex_load=4283<V paper_vertex_bound=46948<V
+L=6 table=final pools=1 T=576 V=221184 compression=8 p=853 Y=214 K=15 h=28 t=548 U=3848 F=20 r=10
+  positions: max=181294 r+=14<=2K r-=8<=K centre3AP=4<=K-1 end3AP=7 progressions=718 pool_width=11421553 max_site=11421554 density_max_site=43268054
+  initial_quads=7534767 max_undesignated_pair_load=554<T wheel_nonedge_load=554<=w-1+2(K-1)=575 two_position_load=45<=7K-2=103 edge_free=5813868<=Q4=8707129344 max_end_vertex_load=7517<V paper_vertex_bound=130188<V
+L=7 table=final pools=1 T=784 V=351232 compression=4 p=911 Y=456 K=7 h=12 t=772 U=4872 F=20 r=10
+  positions: max=414961 r+=8<=2K r-=4<=K centre3AP=3<=K-1 end3AP=5 progressions=335 pool_width=26142574 max_site=26142575 density_max_site=79635686
+  initial_quads=8811437 max_undesignated_pair_load=775<T wheel_nonedge_load=775<=w-1+2(K-1)=783 two_position_load=26<=7K-2=47 edge_free=5681602<=Q4=47455841832 max_end_vertex_load=6031<V paper_vertex_bound=61092<V
+All pair loads, edge origins, atom certificates and end loads verified.
