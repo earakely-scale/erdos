@@ -1,0 +1,19 @@
+# Part 4 (negative controls), see TWO_SUMS.md section 8 item 4
+control M3 = W5, (b) witness: sites (5, 1, 6, 4, 2, 3), sums (9, 7), differences (2, 1); x satisfies every clique and odd-hole row, w.x = 7 > alpha_w = 6: NOT h-perfect, as expected
+control M1, (b_s1) witness: sites (6, 5, 3, 1, 4, 2), sums (7,), differences (2, 1); x satisfies every clique and odd-hole row, w.x = 7 > alpha_w = 6: NOT h-perfect, as expected
+# Part 3 (holonomy of simple cycles of full support graphs)
+N=9: 1799 simple cycles in the full support graphs (all d <= 8); holonomy counts [(('half-turn', 0), 215), (('half-turn', 1), 376), (('translation', 0, 0), 667), (('translation', 1, 0), 191), (('translation', 1, 1), 350)]; no translation by 2T or more
+N=12: 10525 simple cycles in the full support graphs (all d <= 11); holonomy counts [(('half-turn', 0), 1475), (('half-turn', 1), 2016), (('translation', 0, 0), 3945), (('translation', 1, 0), 1244), (('translation', 1, 1), 1845)]; no translation by 2T or more
+N=16: 85644 simple cycles in the full support graphs (all d <= 15); holonomy counts [(('half-turn', 0), 14022), (('half-turn', 1), 16718), (('translation', 0, 0), 28339), (('translation', 1, 0), 10679), (('translation', 1, 1), 15886)]; no translation by 2T or more
+N=20: 673360 simple cycles in the full support graphs (all d <= 19); holonomy counts [(('half-turn', 0), 121518), (('half-turn', 1), 140118), (('translation', 0, 0), 194551), (('translation', 1, 0), 86190), (('translation', 1, 1), 130983)]; no translation by 2T or more
+# Part 1 (every edge subset)
+N=9: 504 parameter triples (d<=8 or none), 220 distinct support graphs up to isomorphism
+N=9: 3497 nonempty subgraphs up to isomorphism, 186 atom classes on >=2 vertices, by order [(2, 1), (3, 1), (4, 1), (5, 3), (6, 6), (7, 14), (8, 39), (9, 121)]
+N=9: exact cube clipping recovered exactly the 9350 stable-set indicators of these atom classes; every edge subset is h-perfect
+N=10: 720 parameter triples (d<=9 or none), 344 distinct support graphs up to isomorphism
+N=10: 13651 nonempty subgraphs up to isomorphism, 579 atom classes on >=2 vertices, by order [(2, 1), (3, 1), (4, 1), (5, 3), (6, 6), (7, 14), (8, 39), (9, 124), (10, 390)]
+N=10: exact cube clipping recovered exactly the 46890 stable-set indicators of these atom classes; every edge subset is h-perfect
+# Part 2 (full support graphs, hence all induced subgraphs)
+full support graphs on N=11: 507 classes, 92 atom classes, max atom order 11, 7850 stable-set indicators recovered; all h-perfect (so is every induced subgraph)
+full support graphs on N=12: 687 classes, 109 atom classes, max atom order 12, 14327 stable-set indicators recovered; all h-perfect (so is every induced subgraph)
+All checks passed.
