@@ -572,6 +572,7 @@ import ErdosSwarm.Erdos530Bertrand
 import ErdosSwarm.Erdos530Liminf
 import ErdosSwarm.Erdos530Restriction
 import ErdosSwarm.Erdos530Parabola
+import ErdosSwarm.Erdos530QuadPos
 import ErdosSwarm.Erdos530Projection
 import ErdosSwarm.Erdos530ConditionalProjection
 import ErdosSwarm.Erdos530KernelDifferences
