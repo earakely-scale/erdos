@@ -1,0 +1,69 @@
+PART 1: bad pairs by kind:class, seed 1, h=3, density4_random grid T*2^i
+L=6 k=1 T=36 w=33
+  P=576 P/T=16: bad=45 [load>=T:wheel_same_position=45] max: mark=36 region=23 wheel_same_position=37 wheel_two_positions=30 wheel-region=4 | centres_with_2a>=4: 3 | wheel_same extra-load histogram {0:495}
+  P=1152 P/T=32: bad=15 [load>=T:wheel_same_position=15] max: mark=36 region=21 wheel_same_position=37 wheel_two_positions=32 wheel-region=3 | centres_with_2a>=4: 1 | wheel_same extra-load histogram {0:495}
+  P=2304 P/T=64: bad=15 [load>=T:wheel_same_position=15] max: mark=36 region=20 wheel_same_position=37 wheel_two_positions=23 wheel-region=3 | centres_with_2a>=4: 1 | wheel_same extra-load histogram {0:495}
+  P=4608 P/T=128: bad=0 [none] max: mark=36 region=21 wheel_same_position=33 wheel_two_positions=22 wheel-region=3 | centres_with_2a>=4: 0 | wheel_same extra-load histogram {0:495}
+  accepted-by-loads P=4608
+L=6 k=2 T=36 w=33
+  P=576 P/T=16: bad=170 [load>=T:wheel_same_position=124 load>=T:wheel_two_positions=45 mark!=T:mark=1] max: mark=37 region=24 wheel_same_position=39 wheel_two_positions=42 wheel-region=4 cross-pool=6 | centres_with_2a>=4: 8 | wheel_same extra-load histogram {0:891 1:99}
+  P=1152 P/T=32: bad=59 [load>=T:region=20 load>=T:wheel_same_position=15 load>=T:wheel_two_positions=24] max: mark=36 region=43 wheel_same_position=37 wheel_two_positions=43 wheel-region=4 cross-pool=4 | centres_with_2a>=4: 1 | wheel_same extra-load histogram {0:990}
+  P=2304 P/T=64: bad=6 [load>=T:wheel_same_position=4 mark!=T:mark=2] max: mark=37 region=22 wheel_same_position=36 wheel_two_positions=35 wheel-region=4 cross-pool=5 | centres_with_2a>=4: 0 | wheel_same extra-load histogram {0:858 1:132}
+  P=4608 P/T=128: bad=0 [none] max: mark=36 region=20 wheel_same_position=35 wheel_two_positions=23 wheel-region=6 cross-pool=3 | centres_with_2a>=4: 0 | wheel_same extra-load histogram {0:990}
+  accepted-by-loads P=4608
+L=8 k=1 T=64 w=61
+  P=1024 P/T=16: bad=255 [load>=T:wheel_same_position=255] max: mark=64 region=26 wheel_same_position=67 wheel_two_positions=57 wheel-region=3 | centres_with_2a>=4: 17 | wheel_same extra-load histogram {0:915}
+  P=2048 P/T=32: bad=60 [load>=T:wheel_same_position=60] max: mark=64 region=31 wheel_same_position=67 wheel_two_positions=37 wheel-region=4 | centres_with_2a>=4: 4 | wheel_same extra-load histogram {0:915}
+  P=4096 P/T=64: bad=60 [load>=T:wheel_same_position=60] max: mark=64 region=21 wheel_same_position=67 wheel_two_positions=30 wheel-region=3 | centres_with_2a>=4: 4 | wheel_same extra-load histogram {0:915}
+  P=8192 P/T=128: bad=0 [none] max: mark=64 region=20 wheel_same_position=63 wheel_two_positions=24 wheel-region=4 | centres_with_2a>=4: 0 | wheel_same extra-load histogram {0:915}
+  accepted-by-loads P=8192
+L=8 k=2 T=64 w=61
+  P=1024 P/T=16: bad=666 [load>=T:wheel_same_position=633 load>=T:wheel_two_positions=30 mark!=T:mark=3] max: mark=69 region=42 wheel_same_position=72 wheel_two_positions=71 wheel-region=5 cross-pool=11 | centres_with_2a>=4: 23 | wheel_same extra-load histogram {0:1464 5:366}
+  P=2048 P/T=32: bad=318 [load>=T:wheel_same_position=306 load>=T:wheel_two_positions=9 mark!=T:mark=3] max: mark=67 region=25 wheel_same_position=72 wheel_two_positions=69 wheel-region=4 cross-pool=6 | centres_with_2a>=4: 9 | wheel_same extra-load histogram {0:1647 3:183}
+  P=4096 P/T=64: bad=30 [load>=T:wheel_same_position=30] max: mark=64 region=26 wheel_same_position=65 wheel_two_positions=30 wheel-region=4 cross-pool=6 | centres_with_2a>=4: 2 | wheel_same extra-load histogram {0:1830}
+  P=8192 P/T=128: bad=30 [load>=T:wheel_same_position=30] max: mark=64 region=23 wheel_same_position=65 wheel_two_positions=23 wheel-region=7 cross-pool=4 | centres_with_2a>=4: 2 | wheel_same extra-load histogram {0:1830}
+  P=16384 P/T=256: bad=10 [load>=T:wheel_same_position=8 mark!=T:mark=2] max: mark=65 region=23 wheel_same_position=64 wheel_two_positions=63 wheel-region=6 cross-pool=4 | centres_with_2a>=4: 0 | wheel_same extra-load histogram {0:1586 1:244}
+  P=32768 P/T=512: bad=72 [load>=T:wheel_same_position=64 load>=T:wheel_two_positions=6 mark!=T:mark=2] max: mark=70 region=39 wheel_same_position=69 wheel_two_positions=67 wheel-region=12 cross-pool=2 | centres_with_2a>=4: 0 | wheel_same extra-load histogram {0:1647 1:122 6:61}
+  P=65536 P/T=1024: bad=0 [none] max: mark=64 region=19 wheel_same_position=63 wheel_two_positions=17 wheel-region=6 cross-pool=2 | centres_with_2a>=4: 0 | wheel_same extra-load histogram {0:1830}
+  accepted-by-loads P=65536
+L=10 k=1 T=100 w=97
+  P=1600 P/T=16: bad=720 [load>=T:wheel_same_position=720] max: mark=100 region=37 wheel_same_position=111 wheel_two_positions=75 wheel-region=4 | centres_with_2a>=4: 48 | wheel_same extra-load histogram {0:1455}
+  P=3200 P/T=32: bad=300 [load>=T:wheel_same_position=300] max: mark=100 region=37 wheel_same_position=109 wheel_two_positions=55 wheel-region=5 | centres_with_2a>=4: 20 | wheel_same extra-load histogram {0:1455}
+  P=6400 P/T=64: bad=45 [load>=T:wheel_same_position=45] max: mark=100 region=20 wheel_same_position=101 wheel_two_positions=42 wheel-region=4 | centres_with_2a>=4: 3 | wheel_same extra-load histogram {0:1455}
+  P=12800 P/T=128: bad=0 [none] max: mark=100 region=21 wheel_same_position=99 wheel_two_positions=30 wheel-region=5 | centres_with_2a>=4: 0 | wheel_same extra-load histogram {0:1455}
+  accepted-by-loads P=12800
+L=10 k=2 T=100 w=97
+  P=1600 P/T=16: bad=1664 [load>=T:wheel_same_position=1619 load>=T:wheel_two_positions=42 mark!=T:mark=3] max: mark=106 region=61 wheel_same_position=115 wheel_two_positions=108 wheel-region=6 cross-pool=13 | centres_with_2a>=4: 79 | wheel_same extra-load histogram {0:2231 6:679}
+  P=3200 P/T=32: bad=663 [load>=T:wheel_same_position=660 mark!=T:mark=3] max: mark=101 region=31 wheel_same_position=106 wheel_two_positions=99 wheel-region=5 cross-pool=10 | centres_with_2a>=4: 37 | wheel_same extra-load histogram {0:2619 1:291}
+  P=6400 P/T=64: bad=165 [load>=T:wheel_same_position=156 load>=T:wheel_two_positions=6 mark!=T:mark=3] max: mark=102 region=37 wheel_same_position=103 wheel_two_positions=100 wheel-region=12 cross-pool=9 | centres_with_2a>=4: 4 | wheel_same extra-load histogram {0:2522 2:388}
+  P=12800 P/T=128: bad=45 [load>=T:wheel_same_position=45] max: mark=100 region=21 wheel_same_position=101 wheel_two_positions=31 wheel-region=13 cross-pool=5 | centres_with_2a>=4: 3 | wheel_same extra-load histogram {0:2910}
+  P=25600 P/T=256: bad=30 [load>=T:wheel_same_position=30] max: mark=100 region=21 wheel_same_position=101 wheel_two_positions=23 wheel-region=7 cross-pool=4 | centres_with_2a>=4: 2 | wheel_same extra-load histogram {0:2910}
+  P=51200 P/T=512: bad=0 [none] max: mark=100 region=23 wheel_same_position=99 wheel_two_positions=21 wheel-region=7 cross-pool=3 | centres_with_2a>=4: 0 | wheel_same extra-load histogram {0:2910}
+  accepted-by-loads P=51200
+PART 2: k=1, h=3, seeds 1..5, sqrt(2) grid (density4_seeds.grid)
+  L=6 seed=1: P*=1629 P*/T=45.2 P_all=1629 (trail P:bad/wheel_same 576:45/45 814:15/15 1152:15/15 1629:0/0)
+  L=6 seed=2: P*=814 P*/T=22.6 P_all=1629 (trail P:bad/wheel_same 576:30/30 814:12/0 1152:15/15 1629:0/0)
+  L=6 seed=3: P*=1629 P*/T=45.2 P_all=1629 (trail P:bad/wheel_same 576:105/105 814:15/15 1152:15/15 1629:0/0)
+  L=6 seed=4: P*=1629 P*/T=45.2 P_all=1629 (trail P:bad/wheel_same 576:15/15 814:45/45 1152:15/15 1629:0/0)
+  L=6 seed=5: P*=2304 P*/T=64.0 P_all=2304 (trail P:bad/wheel_same 576:63/45 814:30/30 1152:21/15 1629:15/15 2304:0/0)
+  L=6 T=36 w=33: P* over seeds [1629, 814, 1629, 1629, 2304], P_all [1629, 1629, 1629, 1629, 2304]; w^(5/2)/4=1564; first-moment E(P) on grid 576:3.6 814:1.8 1152:0.897 1629:0.448 2304:0.224 3258:0.112 4608:0.0559 6516:0.028 9216:0.014 13033:0.00699 18432:0.00349 26066:0.00175 36864:0.000873 52133:0.000437 73728:0.000218; least grid P with E<=1/2: 1629
+  L=8 seed=1: P*=5792 P*/T=90.5 P_all=5792 (trail P:bad/wheel_same 1024:255/255 1448:60/60 2048:60/60 2896:60/60 4096:60/60 5792:0/0)
+  L=8 seed=2: P*=5792 P*/T=90.5 P_all=5792 (trail P:bad/wheel_same 1024:210/210 1448:135/135 2048:60/60 2896:30/30 4096:30/30 5792:0/0)
+  L=8 seed=3: P*=5792 P*/T=90.5 P_all=5792 (trail P:bad/wheel_same 1024:150/150 1448:90/90 2048:135/135 2896:15/15 4096:30/30 5792:0/0)
+  L=8 seed=4: P*=11585 P*/T=181.0 P_all=11585 (trail P:bad/wheel_same 1024:225/225 1448:105/105 2048:60/60 2896:60/60 4096:30/30 5792:15/15 8192:15/15 11585:0/0)
+  L=8 seed=5: P*=5792 P*/T=90.5 P_all=5792 (trail P:bad/wheel_same 1024:180/180 1448:105/105 2048:150/150 2896:60/60 4096:15/15 5792:0/0)
+  L=8 T=64 w=61: P* over seeds [5792, 5792, 5792, 11585, 5792], P_all [5792, 5792, 5792, 11585, 5792]; w^(5/2)/4=7265; first-moment E(P) on grid 1024:28.5 1448:14.2 2048:7.11 2896:3.55 4096:1.77 5792:0.887 8192:0.443 11585:0.222 16384:0.111 23170:0.0554 32768:0.0277 46340:0.0139 65536:0.00693 92681:0.00346 131072:0.00173; least grid P with E<=1/2: 8192
+  L=10 seed=1: P*=12800 P*/T=128.0 P_all=12800 (trail P:bad/wheel_same 1600:720/720 2262:360/360 3200:300/300 4525:165/165 6400:45/45 9050:90/90 12800:0/0)
+  L=10 seed=2: P*=12800 P*/T=128.0 P_all=12800 (trail P:bad/wheel_same 1600:540/540 2262:495/495 3200:270/270 4525:225/225 6400:120/120 9050:90/90 12800:0/0)
+  L=10 seed=3: P*=36203 P*/T=362.0 P_all=36203 (trail P:bad/wheel_same 1600:525/525 2262:330/330 3200:135/135 4525:180/180 6400:120/120 9050:15/15 12800:30/30 18101:30/30 25600:15/15 36203:0/0)
+  L=10 seed=4: P*=12800 P*/T=128.0 P_all=12800 (trail P:bad/wheel_same 1600:435/435 2262:480/480 3200:300/300 4525:180/180 6400:135/135 9050:30/30 12800:0/0)
+  L=10 seed=5: P*=12800 P*/T=128.0 P_all=12800 (trail P:bad/wheel_same 1600:465/465 2262:330/330 3200:270/270 4525:105/105 6400:90/90 9050:60/60 12800:0/0)
+  L=10 T=100 w=97: P* over seeds [12800, 12800, 36203, 12800, 12800], P_all [12800, 12800, 36203, 12800, 12800]; w^(5/2)/4=23167; first-moment E(P) on grid 1600:126 2262:63.1 3200:31.5 4525:15.8 6400:7.87 9050:3.94 12800:1.97 18101:0.984 25600:0.492 36203:0.246 51200:0.123 72407:0.0615 102400:0.0307 144815:0.0154 204800:0.00768; least grid P with E<=1/2: 25600
+PART 3: #centres with a(p)>=2 in 2000 uniform w-subsets of range(P), Random(7)
+  w=33 P=1629: mean=0.390 Pr(0)=0.679 first-moment bound E=0.448
+  w=33 P=2304: mean=0.187 Pr(0)=0.829 first-moment bound E=0.224
+  w=61 P=5792: mean=0.765 Pr(0)=0.468 first-moment bound E=0.887
+  w=61 P=8192: mean=0.406 Pr(0)=0.666 first-moment bound E=0.443
+  w=97 P=9050: mean=3.130 Pr(0)=0.045 first-moment bound E=3.936
+  w=97 P=12800: mean=1.684 Pr(0)=0.195 first-moment bound E=1.967
+  w=97 P=25600: mean=0.452 Pr(0)=0.635 first-moment bound E=0.492

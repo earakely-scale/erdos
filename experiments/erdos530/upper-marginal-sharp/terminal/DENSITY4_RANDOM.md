@@ -61,7 +61,7 @@ Write $\mathrm{width}_j\approx(2S_j+1)P$ when the wheel block dominates, which h
 
 - **Whether the ratio is flat in $L$.** The $k=4$ column falls at $L=10$, and a finer $P$ grid or several layout seeds per row would be needed to tell a trend from draw noise.
 - **The final table** ($L=4,5,6$, $k\in\{1,2\}$). At $L=4$, $k=1$ the search needed $P=2^{18}$ at $h=3$ for the initial loads. There the lex replay failed the marks-only or certificate test, with end vertex loads 805 and 694, far below $V=65536$. It then moved to $h=4$ and had not finished after 5 minutes. The final table's larger $T$ against the same 10 marks seems to need far larger $P$; this was not pursued. A single DENSITY2_TIES final pool at $L=6$ already has 4.7M four-sets. Nothing here is claimed about the final table.
-- **A proof that $P=O(T)$ and $S=O(k)$ suffice for all $k$**, which would turn the heuristic into a bound $t=\Theta((MV)^{1/3})$ for this layout. [DENSITY4_PROOF](DENSITY4_PROOF.md) proves $S\le150k$ for greedy rulers and shows that the cross-pool load carries a $\ln k$ factor in this layout.
+- **A proof that $P=O(T)$ and $S=O(k)$ suffice for all $k$**, which would turn the heuristic into a bound $t=\Theta((MV)^{1/3})$ for this layout. [DENSITY4_PROOF](DENSITY4_PROOF.md) proves $S\le150k$ for greedy rulers and shows that the cross-pool load carries a $\ln k$ factor in this layout. [DENSITY4_WHEEL](DENSITY4_WHEEL.md) shows that the rejections come from wheel rows centred on two 3-APs of the random positions, so here $P^*$ grows like $w^{5/2}$ (upper bound proved by a first moment, lower side [heuristic]), not like $O(T)$.
 
 ## Reproducing
 
