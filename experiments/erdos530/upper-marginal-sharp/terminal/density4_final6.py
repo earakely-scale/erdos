@@ -6,6 +6,7 @@ per-order assertion of density4_random.replay under lex, revlex and seed:1-5.
 
   python3 -IB density4_final6.py > density4_final6.log        # exponents 20 21 22 23
   python3 -IB density4_final6.py E1 [E2 ...]                  # other exponents
+  python3 -IB density4_final6.py --k 2 [E1 ...]               # row k=2 (P6h)
 """
 from pathlib import Path
 import sys
@@ -18,7 +19,10 @@ from density4_random import make_host, BlockRefiner, initial_loads
 LEVEL, K, HH, SEED = 6, 1, 3, 1
 
 if __name__ == "__main__":
-    exps = tuple(int(e) for e in sys.argv[1:]) or (20, 21, 22, 23)
+    args = sys.argv[1:]
+    if args[:1] == ["--k"]:
+        K, args = int(args[1]), args[2:]
+    exps = tuple(int(e) for e in args) or (20, 21, 22, 23)
     final_probe(level=LEVEL, k=K, hh=HH, seed=SEED, exps=exps)
     for e in exps:
         H = make_host(LEVEL, "final", K, HH, 1 << e, SEED)
