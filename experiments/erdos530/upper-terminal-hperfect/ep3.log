@@ -1,0 +1,39 @@
+# EP3 (t-b343b50bea): are EP2's odd-K4 atoms non-h-perfect?  tau_nhp vs tau_family in EP2's hosts
+Certificate per member: stable heavy set Z, x = 1/3 + [v in Z]/3, w = sum of tight rows (integers),
+w.x > alpha_w with alpha_w exact (cover.alpha_dp).  All four faces are tight at x.
+
+## Part 0: controls on small abstract K4 subdivisions (lengths of 01,02,03,12,13,23)
+lens (1, 1, 3, 3, 1, 1): n=8 type=all-odd certificate=yes (w.x=12 > alpha_w=11); realize.clip: 4 fractional vertices of H(G)
+lens (2, 2, 1, 1, 2, 2): n=8 type=C4 certificate=none; realize.clip: 0 fractional vertices of H(G)
+lens (2, 2, 3, 3, 2, 2): n=12 type=C4 certificate=yes (w.x=20 > alpha_w=19); realize.clip: 4 fractional vertices of H(G)
+lens (2, 2, 2, 3, 3, 3): n=13 type=star certificate=yes (w.x=22 > alpha_w=21); realize.clip: 9 fractional vertices of H(G)
+lens (3, 3, 3, 3, 3, 3): n=16 type=all-odd certificate=yes (w.x=28 > alpha_w=27)
+G?LTMO is h-perfect (clip: H(G) integral), so the certificate search correctly finds nothing there.
+
+## Part 1: EP2's host families
+k=L=3: n=161 B=119; routed H-edge paths have odd length >= 5; members 7 (parity types {'C4': 3, 'star': 4}; holes re-checked: True)
+    certified non-h-perfect: 7 of 7;  no certificate: 0
+    tau_family = 1 (tau_f 1.0000), tau_nhp = 1 (tau_f 1.0000), nu_nhp = 1
+    hitting set of the certified members (sites): [8988]
+    column family (EP3.md section 3): 3 members, all certified non-h-perfect, 3 of them also in EP2's family; tau_col = 1 (tau_f 1.0000), nu_col = 1; hitting set (sites): [8988]
+k=L=5: n=487 B=137; routed H-edge paths have odd length >= 5; members 170 (parity types {'C4': 62, 'all-odd': 24, 'star': 84}; holes re-checked: True)
+    certified non-h-perfect: 170 of 170;  no certificate: 0
+    tau_family = 2 (tau_f 1.6000), tau_nhp = 2 (tau_f 1.6000), nu_nhp = 1
+    hitting set of the certified members (sites): [9118, 13098]
+    column family (EP3.md section 3): 20 members, all certified non-h-perfect, 20 of them also in EP2's family; tau_col = 2 (tau_f 1.6000), nu_col = 1; hitting set (sites): [11571, 13098]
+k=L=7: n=989 B=155; routed H-edge paths have odd length >= 5; members 1183 (parity types {'C4': 423, 'all-odd': 176, 'star': 584}; holes re-checked: False)
+    certified non-h-perfect: 1183 of 1183;  no certificate: 0
+    tau_family = 3 (tau_f 2.2245), tau_nhp = 3 (tau_f 2.2245), nu_nhp = 1
+    hitting set of the certified members (sites): [14513, 15908, 17615]
+    column family (EP3.md section 3): 63 members, all certified non-h-perfect, 63 of them also in EP2's family; tau_col = 3 (tau_f 2.2245), nu_col = 1; hitting set (sites): [14513, 15882, 17615]
+k=L=9: n=1667 B=173; routed H-edge paths have odd length >= 5; members 4764 (parity types {'C4': 1704, 'all-odd': 700, 'star': 2360}; holes re-checked: False)
+    certified non-h-perfect: 4764 of 4764;  no certificate: 0
+    tau_family = 4 (tau_f 2.8532), tau_nhp = 4 (tau_f 2.8532), nu_nhp = 1
+    hitting set of the certified members (sites): [14604, 19319, 20876, 22758]
+    column family (EP3.md section 3): 144 members, all certified non-h-perfect, 144 of them also in EP2's family; tau_col = 4 (tau_f 2.8532), nu_col = 1; hitting set (sites): [17745, 19302, 20859, 22758]
+
+## Summary: k, members, certified non-h-perfect, tau_family, tau_nhp, (k-1)/2
+k=3: 7 members, 7 certified, tau_family=1, tau_nhp=1, (k-1)/2=1
+k=5: 170 members, 170 certified, tau_family=2, tau_nhp=2, (k-1)/2=2
+k=7: 1183 members, 1183 certified, tau_family=3, tau_nhp=3, (k-1)/2=3
+k=9: 4764 members, 4764 certified, tau_family=4, tau_nhp=4, (k-1)/2=4
