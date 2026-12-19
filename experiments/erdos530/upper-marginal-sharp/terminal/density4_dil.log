@@ -1,0 +1,44 @@
+p=31 g=2 Y=31 positions=31 sites=186 W0=58684 pairs P=17205 hbar=P/W0=0.2932 S=200000 trials/seed=100000 seeds=[1, 2, 3, 4, 5]
+family all: |F|=200000 theta=|F|/S=1.0000 predicted mean=0.1033
+  seed 1: mean=    0.2886 ratio=  2.794 nonzero=1737/100000 q50=0 q90=0 q99=2 q999=24 max=2766
+  seed 2: mean=    0.3451 ratio=  3.340 nonzero=1755/100000 q50=0 q90=0 q99=2 q999=36 max=9732
+  seed 3: mean=    0.2814 ratio=  2.724 nonzero=1679/100000 q50=0 q90=0 q99=2 q999=18 max=2998
+  seed 4: mean=    0.1888 ratio=  1.827 nonzero=1757/100000 q50=0 q90=0 q99=2 q999=24 max=1202
+  seed 5: mean=    0.5048 ratio=  4.886 nonzero=1708/100000 q50=0 q90=0 q99=2 q999=30 max=9732
+  pooled: n=500000 mean=0.3218 ratio=3.114 q50=0 q99=2 q999=24 max=9732; nonzero: n=8636 median=2 q10=1 q90=12
+family rough62: |F|=26402 theta=|F|/S=0.1320 predicted mean=0.0140
+  seed 1: mean=    0.0335 ratio=  2.394 nonzero=223/100000 q50=0 q90=0 q99=0 q999=5 max=310
+  seed 2: mean=    0.0352 ratio=  2.517 nonzero=254/100000 q50=0 q90=0 q99=0 q999=5 max=309
+  seed 3: mean=    0.0362 ratio=  2.587 nonzero=264/100000 q50=0 q90=0 q99=0 q999=6 max=204
+  seed 4: mean=    0.0328 ratio=  2.341 nonzero=249/100000 q50=0 q90=0 q99=0 q999=4 max=327
+  seed 5: mean=    0.0303 ratio=  2.163 nonzero=254/100000 q50=0 q90=0 q99=0 q999=5 max=207
+  pooled: n=500000 mean=0.0336 ratio=2.400 q50=0 q99=0 q999=5 max=327; nonzero: n=1244 median=4 q10=1 q90=37
+family prime: |F|=15876 theta=|F|/S=0.0794 predicted mean=0.0000
+  seed 1: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  seed 2: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  seed 3: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  seed 4: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  seed 5: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  pooled: n=500000 mean=0.0000 ratio=nan q50=0 q99=0 q999=0 max=0; nonzero: none
+p=61 g=2 Y=61 positions=61 sites=366 W0=230674 pairs P=66795 hbar=P/W0=0.2896 S=800000 trials/seed=100000 seeds=[1, 2, 3, 4, 5]
+family all: |F|=800000 theta=|F|/S=1.0000 predicted mean=0.1114
+  seed 1: mean=    0.4397 ratio=  3.947 nonzero=1583/100000 q50=0 q90=0 q99=1 q999=24 max=10968
+  seed 2: mean=    0.3183 ratio=  2.858 nonzero=1594/100000 q50=0 q90=0 q99=1 q999=30 max=4394
+  seed 3: mean=    0.2889 ratio=  2.593 nonzero=1666/100000 q50=0 q90=0 q99=2 q999=23 max=11661
+  seed 4: mean=    0.2300 ratio=  2.065 nonzero=1606/100000 q50=0 q90=0 q99=1 q999=24 max=6744
+  seed 5: mean=    0.3105 ratio=  2.787 nonzero=1660/100000 q50=0 q90=0 q99=2 q999=24 max=6474
+  pooled: n=500000 mean=0.3175 ratio=2.850 q50=0 q99=1 q999=24 max=11661; nonzero: n=8109 median=2 q10=1 q90=12
+family rough62: |F|=105231 theta=|F|/S=0.1315 predicted mean=0.0160
+  seed 1: mean=    0.0631 ratio=  3.932 nonzero=273/100000 q50=0 q90=0 q99=0 q999=5 max=633
+  seed 2: mean=    0.0479 ratio=  2.985 nonzero=249/100000 q50=0 q90=0 q99=0 q999=4 max=508
+  seed 3: mean=    0.0357 ratio=  2.222 nonzero=230/100000 q50=0 q90=0 q99=0 q999=4 max=494
+  seed 4: mean=    0.0528 ratio=  3.288 nonzero=269/100000 q50=0 q90=0 q99=0 q999=5 max=774
+  seed 5: mean=    0.0464 ratio=  2.889 nonzero=247/100000 q50=0 q90=0 q99=0 q999=4 max=897
+  pooled: n=500000 mean=0.0492 ratio=3.063 q50=0 q99=0 q999=5 max=897; nonzero: n=1268 median=4 q10=1 q90=22
+family prime: |F|=57176 theta=|F|/S=0.0715 predicted mean=0.0000
+  seed 1: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  seed 2: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  seed 3: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  seed 4: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  seed 5: mean=    0.0000 ratio=    nan nonzero=0/100000 q50=0 q90=0 q99=0 q999=0 max=0
+  pooled: n=500000 mean=0.0000 ratio=nan q50=0 q99=0 q999=0 max=0; nonzero: none
