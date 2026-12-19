@@ -1,0 +1,17 @@
+  200 sets, 34130 dirs, maxd 19, cpu 51s
+  400 sets, 57501 dirs, maxd 19, cpu 68s
+  600 sets, 86481 dirs, maxd 19, cpu 95s
+  800 sets, 115520 dirs, maxd 19, cpu 115s
+  1000 sets, 143018 dirs, maxd 19, cpu 156s
+  1200 sets, 177138 dirs, maxd 19, cpu 187s
+  1400 sets, 219723 dirs, maxd 19, cpu 225s
+  1600 sets, 250303 dirs, maxd 19, cpu 254s
+  1800 sets, 291994 dirs, maxd 19, cpu 309s
+  2000 sets, 335117 dirs, maxd 19, cpu 338s
+  2200 sets, 359824 dirs, maxd 19, cpu 351s
+  2400 sets, 390277 dirs, maxd 19, cpu 371s
+  2600 sets, 415065 dirs, maxd 19, cpu 384s
+  2800 sets, 437717 dirs, maxd 19, cpu 393s
+  3000 sets, 473224 dirs, maxd 19, cpu 415s
+  3200 sets, 497523 dirs, maxd 19, cpu 423s
+cpu 425.0s
