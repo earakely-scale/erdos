@@ -1,0 +1,19 @@
+n=6: 112 connected core graphs up to isomorphism
+n=6 family A m=2: pairs 477  (G',G) HH 369 HN 97 NH 0 NN 11
+n=6 family A m=3: pairs 477  (G',G) HH 432 HN 0 NH 0 NN 45
+n=6 family A m=4: pairs 477  (G',G) HH 369 HN 0 NH 0 NN 108
+n=6 family A m=5: pairs 477  (G',G) HH 432 HN 0 NH 0 NN 45
+n=6 family A m=6: pairs 477  (G',G) HH 369 HN 0 NH 0 NN 108
+n=6 family C1 m=2: pairs 3587  (G',G) HH 2672 HN 489 NH 0 NN 426
+n=6 family C1 m=3: pairs 3587  (G',G) HH 3010 HN 0 NH 0 NN 577
+n=6 family C1 m=4: pairs 3587  (G',G) HH 2672 HN 0 NH 0 NN 915
+n=6 family C1 m=5: pairs 3587  (G',G) HH 3010 HN 0 NH 0 NN 577
+n=6 family C1 m=6: pairs 3587  (G',G) HH 2672 HN 0 NH 0 NN 915
+n=7: 853 connected core graphs up to isomorphism
+n=7 family A m=2: pairs 5879  (G',G) HH 3834 HN 1493 NH 0 NN 552
+n=7 family A m=3: pairs 5879  (G',G) HH 4628 HN 0 NH 0 NN 1251
+n=7 family A m=4: pairs 5879  (G',G) HH 3834 HN 0 NH 0 NN 2045
+n=7 family A m=5: pairs 5879  (G',G) HH 4628 HN 0 NH 0 NN 1251
+n=7 family A m=6: pairs 5879  (G',G) HH 3834 HN 0 NH 0 NN 2045
+forward failures (G' h-perfect, G not) by m: {2: 2079, 3: 0, 4: 0, 5: 0, 6: 0}
+converse failures (G h-perfect, G' not): 0
