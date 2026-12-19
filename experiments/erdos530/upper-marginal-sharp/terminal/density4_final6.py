@@ -1,0 +1,34 @@
+"""DENSITY4 final-table row L=6, k=1 (Erdős #530, BOUND part P6f).
+
+Reuses density4_seeds unchanged: final_probe at level 6 (h=3, layout seed 1) for the given
+P = 2^e, then, at the first e whose initial loads pass, density4_seeds.verify, i.e. every
+per-order assertion of density4_random.replay under lex, revlex and seed:1-5.
+
+  python3 -IB density4_final6.py > density4_final6.log        # exponents 20 21 22 23
+  python3 -IB density4_final6.py E1 [E2 ...]                  # other exponents
+"""
+from pathlib import Path
+import sys
+import time
+if not __debug__: raise RuntimeError("run with assertions enabled")
+sys.path[:0] = [str(Path(__file__).resolve().parent)]
+from density4_seeds import final_probe, verify
+from density4_random import make_host, BlockRefiner, initial_loads
+
+LEVEL, K, HH, SEED = 6, 1, 3, 1
+
+if __name__ == "__main__":
+    exps = tuple(int(e) for e in sys.argv[1:]) or (20, 21, 22, 23)
+    final_probe(level=LEVEL, k=K, hh=HH, seed=SEED, exps=exps)
+    for e in exps:
+        H = make_host(LEVEL, "final", K, HH, 1 << e, SEED)
+        ref = BlockRefiner(H, LEVEL, "final")
+        if initial_loads(ref, H)[0]:
+            continue
+        t0 = time.time()
+        print(f"verify P=2^{e} (first exponent with bad_pairs=0):", flush=True)
+        t, M, ratio = verify(LEVEL, "final", K, H, ref, sys.stdout)
+        print(f"  RESULT L={LEVEL} final k={K} hh={HH} seed={SEED} P=2^{e}: t={t} M={M} "
+              f"t/(MV)^(1/3)={ratio:.4f}", flush=True)
+        print(f"    verify {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
+        break
