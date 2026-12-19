@@ -52,3 +52,50 @@ Same builder, probe and verifier, with $k=2$ pools (`density4_final6.py --k 2`; 
 **[open]** Seeds 2–5 at $k=2$, a factor-$\sqrt2$ grid between $2^{21}$ and $2^{22}$, and $L\ge8$ were not run.
 
 **Reproducing.** `python3 -IB density4_final6.py --k 2 > density4_final6_k2.log` (exponents 20–23). **Runtime: 14 min 05 s wall, peak RSS 7.7 GB** (`/usr/bin/time -v`). That figure was measured with a second copy running at the same time on a 4-core host; a single run should take less wall time. The second copy's output was byte-identical (sha256 `2f63fcf0…9bb7`). density4_final6.log ($k=1$) is unchanged.
+
+## P6g: layout seeds 2–5 at $L=6$, and the row $L=8$, $k=1$
+
+Same builder and probe, unchanged, driven by `density4_final_k1.py` (new). Its `row` mode calls `density4_final6.row`, P6f's probe/first-passing-exponent/verify loop moved unchanged into a function (density4_final6.py's own CLI now calls the same function), with the level, the layout seed and the exponents as arguments. Its `measure` mode imports `make_host`, `BlockRefiner`, `initial_loads` and `thresholds` from density4_random.py. The seed-1 $L=6$ row was not rerun through it. Nothing is claimed about the asymptotics or about P6 as a whole.
+
+### Seeds 1–5 at $L=6$, $k=1$, $h=3$ (grid $P=2^{20},\dots,2^{23}$)
+
+**[exact computation]** For each seed, $P$ is the smallest grid exponent with bad pairs $=0$. At that $P$ the lex replay has rule counts $\{4{:}\,10\}$ (exactly the marks) and no rule-1 query, $573/573$ hubs are alive and $573/573$ wheels are certified, and `density4_seeds.verify` passes every per-order assertion under all seven orders. Seed 1 is P6f's row above. $V=221184$, $t=w=573$.
+
+| seed | bad pairs at $2^{20},2^{21},2^{22},2^{23}$ | $P$ | $M$ | max end load | $t/(MV)^{1/3}$ |
+|---|---|---|---|---|---|
+| 1 | 45, 15, 0, 0 | $2^{22}$ | 460,797,596 | 1474 | 0.0123 |
+| 2 | 15, 15, 0, 0 | $2^{22}$ | 495,272,693 | 1452 | 0.0120 |
+| 3 | 30, 15, 0, 0 | $2^{22}$ | 457,174,157 | 1467 | 0.0123 |
+| 4 | 30, 0, 0, 0 | $2^{21}$ | 263,109,455 | 1672 | 0.0148 |
+| 5 | 15, 15, 0, 0 | $2^{22}$ | 494,760,619 | 1474 | 0.0120 |
+
+So over seeds 1–5 the ratio has **min 0.0120, median 0.0123, max 0.0148**. The spread is set almost entirely by which grid exponent first passes: $M$ roughly halves from $2^{22}$ to $2^{21}$. Seed 4 is the only seed that passes at $2^{21}$. The bad counts are multiples of 15, i.e. whole rows of 15 bad pairs, and the max "wheel same position" load is 577 or 579 where a seed fails and 575 where it passes. That fits P6e's identity for the binding class, but this note does not check it. At every passing exponent (all seeds, $2^{22}$ and $2^{23}$ included) the lex replay certifies all 573 wheels.
+
+### $L=8$, $k=1$ ($T_1=8$, $T=1024$, $V=524288$, $w=1021$)
+
+**Measured first [exact computation for the counts; times are this host's].** `measure 8 1 E` builds the host and the initial loads only, one exponent per process. Run 3 at a time on a 4-CPU host:
+
+| $P$ | $\lvert U\rvert$ | four-sets | bad pairs | build + loads | peak RSS |
+|---|---|---|---|---|---|
+| $2^{23}$ | 6206 | 8,538,006 | 0 | 2 min 16 s | 5.3 GB |
+| $2^{24}$ | 6206 | 8,169,764 | 0 | 2 min 17 s | 5.2 GB |
+| $2^{25}$ | 6206 | 8,006,924 | 0 | 2 min 9 s | 5.2 GB |
+
+Extrapolation: four-sets fall slowly as $P$ grows and are $3.37$, $3.27$, $3.23\times$ the $L=6$ seed-1 count at the same $P$ ($2^{23},2^{24},2^{25}$; the $L=6$ counts 2,531,287, 2,501,934, 2,481,289 are from `measure 6 1 E`, in `density4_final_k1_L6_measure.log`). Build time is about $4\times$ the $L=6$ build, and peak RSS about $2.8\times$ the $L=6$ single-exponent peak (1.9 GB). The full $L=6$ row peaked at $2\times$ its build. That gives an expected $\approx 10$ GB for the full $L=8$ row, above the task's ~8 GB guide. The time stays well under 40 min, and the host had 19 GB free, so the seed-1 row was run. Its measured peak is below.
+
+**Seed-1 row (supplemental: over the ~8 GB guide, not part of the reproduction requirement) [exact computation].** `row 8 1 20 21 22 23` gives bad pairs 465, 150, 0, 0 at $P=2^{20},\dots,2^{23}$. So the first passing exponent is $2^{22}$, the same as at $L=6$, with $P/T=2^{12}$. At $2^{22}$ the lex replay has rule counts $\{4{:}\,10\}$ (exactly the marks) and no rule-1 query. **$1021/1021$ hubs are alive and $1021/1021$ wheels are certified.** The max end vertex load is 3437 against $V=524288$, and edge-free four-sets number 4,049,106. At $2^{23}$ the replay is the same, with max end load 2811. `density4_seeds.verify` at $2^{22}$ passes every per-order assertion under all seven orders, with $\lvert E\rvert=10240$ and the same final $(E,U,t)$. Here $t=1021$ and $M=427{,}573{,}486$, so $t/(MV)^{1/3}=0.0168$. **Cost:** 22 min 57 s wall, run alone, at a **peak RSS of 11.7 GB** (`/usr/bin/time -v`). That is above the task's ~8 GB guide, which this run exceeded knowingly because the host had the memory. A reviewer needs about 12 GB free to rerun it.
+
+**[heuristic]** One seed per level says nothing about a trend in $L$: the $L=8$ value 0.0168 sits above all five $L=6$ seeds (0.0120–0.0148), and the passing exponent did not move from $L=6$ to $L=8$, although $w$ grew $1.78\times$.
+
+### [open]
+
+- Seeds 2–5 at $L=8$ were not run (about 23 min and 12 GB each). Neither was $L\ge10$. Extrapolating the measured growth, $L=10$ would be roughly $4\times$ the $L=8$ build, over the 40 min / 8 GB guide; that is a guess from two levels, not a measurement.
+- No factor-$\sqrt2$ grid between $2^{21}$ and $2^{22}$ was run, at either level. Since the spread across seeds comes from the grid step, a finer grid would likely narrow it.
+
+## Reproducing (P6g)
+
+From this directory (stdout only; times go to stderr):
+
+- `for s in 2 3 4 5; do python3 -IB density4_final_k1.py row 6 $s 20 21 22 23; done > x.log && cmp x.log density4_final_k1_L6.log` takes about 6 min wall per seed alone (9 min each when all four ran in parallel), with a peak RSS of 3.7 GB per seed.
+- **$L=8$ (the reproduction requirement):** `for e in 23 24 25; do python3 -IB density4_final_k1.py measure 8 1 $e; done > x.log && cmp x.log density4_final_k1_L8_measure.log` takes about 2 min and 5.3 GB per exponent, and `for e in 23 24 25; do python3 -IB density4_final_k1.py measure 6 1 $e; done > y.log && cmp y.log density4_final_k1_L6_measure.log` about 30 s and 1.9 GB per exponent. These give the three measurements and the ratios behind the $\approx 10$ GB extrapolation, which stays under the task's stop line.
+- **Supplemental, not required (over the ~8 GB guide):** `python3 -IB density4_final_k1.py row 8 1 20 21 22 23 > x.log && cmp x.log density4_final_k1_L8.log` needs about 12 GB free (time and RSS in the $L=8$ section above).

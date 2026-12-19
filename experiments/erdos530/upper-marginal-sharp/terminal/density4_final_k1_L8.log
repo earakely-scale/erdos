@@ -1,0 +1,10 @@
+final-table probe L=8 k=1 hh=3 seed=1: T1=8 T=1024 V=524288 w=1021
+  P=2^20: |U|=6206 four-sets=13293568 bad_pairs=465 max_loads={'region': 27, 'wheel same position': 1027, 'wheel two positions': 42, 'wheel-region': 3}
+  P=2^21: |U|=6206 four-sets=10675733 bad_pairs=150 max_loads={'region': 19, 'wheel same position': 1025, 'wheel two positions': 36, 'wheel-region': 3}
+  P=2^22: |U|=6206 four-sets=9268415 bad_pairs=0 max_loads={'region': 19, 'wheel same position': 1023, 'wheel two positions': 36, 'wheel-region': 3}
+    lex: rule counts {4: 10}; rule-4 queries = marks: True; rule-1 queries on hubs 0, on rims 0, other 0; hubs alive 1021/1021; wheels certified 1021/1021; max end vertex load 3437 (V=524288); edge_free=4049106
+  P=2^23: |U|=6206 four-sets=8538006 bad_pairs=0 max_loads={'region': 19, 'wheel same position': 1023, 'wheel two positions': 30, 'wheel-region': 3}
+    lex: rule counts {4: 10}; rule-4 queries = marks: True; rule-1 queries on hubs 0, on rims 0, other 0; hubs alive 1021/1021; wheels certified 1021/1021; max end vertex load 2811 (V=524288); edge_free=3319276
+verify P=2^22 (first exponent with bad_pairs=0):
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=10240 edge_free=4049106 max_end_vertex_load=3437<V=524288, same final (E,U,t)
+  RESULT L=8 final k=1 hh=3 seed=1 P=2^22: t=1021 M=427573486 t/(MV)^(1/3)=0.0168
