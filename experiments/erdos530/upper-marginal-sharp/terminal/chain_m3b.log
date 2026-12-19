@@ -1,0 +1,5 @@
+n=6: 112 connected core graphs up to isomorphism
+family C2 (exactly two other edges subdivided once), 12491 (H, e, S) triples, one pair per m
+n=6 family C2 m=2: pairs 12491  (G',G) HH 8980 HN 1139 NH 0 NN 2372
+n=6 family C2 m=3: pairs 12491  (G',G) HH 9824 HN 0 NH 0 NN 2667
+forward failures (G' h-perfect, G not) by m: {2: 1139, 3: 0}
