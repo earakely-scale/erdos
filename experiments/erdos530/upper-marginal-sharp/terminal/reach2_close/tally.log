@@ -1,0 +1,17 @@
+M=600 row=1 seed=17 target=[29, 31, 32, 37, 41, 257, 357, 382, 432] L1=5 table1=final L=5 table2=ordinary: atoms ['19/33'] -> h-perfect
+M=600 row=1 seed=17 target=[29, 31, 32, 37, 41, 257, 357, 382, 432] L1=6 table1=final L=5 table2=final: atoms ['24/29'] -> h-perfect
+M=600 row=1 seed=17 target=[29, 31, 32, 37, 41, 257, 357, 382, 432] L1=6 table1=final L=5 table2=ordinary: atoms ['19/33'] -> h-perfect
+M=600 row=1 seed=17 target=[29, 31, 32, 37, 41, 257, 357, 382, 432] L1=6 table1=ordinary L=5 table2=ordinary: atoms ['25/44'] -> undecided
+M=600 row=10 seed=433 target=[32, 254, 256, 257, 262, 266, 357, 382, 432] L1=5 table1=final L=5 table2=ordinary: atoms ['19/33'] -> h-perfect
+M=600 row=10 seed=433 target=[32, 254, 256, 257, 262, 266, 357, 382, 432] L1=6 table1=ordinary L=5 table2=ordinary: atoms ['25/44'] -> undecided
+M=600 row=11 seed=69 target=[32, 257, 279, 281, 287, 291, 357, 382, 432] L1=3 table1=final L=6 table2=ordinary: atoms ['30/41'] -> undecided
+M=600 row=13 seed=69 target=[32, 257, 329, 331, 337, 341, 357, 382, 432] L1=6 table1=final L=4 table2=final: atoms ['79/84'] -> h-perfect
+M=600 row=14 seed=293 target=[32, 257, 354, 356, 357, 362, 366, 382, 432] L1=5 table1=final L=5 table2=ordinary: atoms ['19/33'] -> h-perfect
+M=600 row=14 seed=293 target=[32, 257, 354, 356, 357, 362, 366, 382, 432] L1=6 table1=final L=4 table2=final: atoms ['66/71'] -> NOT
+M=600 row=14 seed=293 target=[32, 257, 354, 356, 357, 362, 366, 382, 432] L1=6 table1=final L=5 table2=ordinary: atoms ['19/33'] -> h-perfect
+M=600 row=14 seed=293 target=[32, 257, 354, 356, 357, 362, 366, 382, 432] L1=6 table1=ordinary L=5 table2=ordinary: atoms ['24/41'] -> undecided
+M=600 row=16 seed=1 target=[32, 257, 357, 382, 404, 406, 412, 416, 432] L1=6 table1=final L=4 table2=final: atoms ['139/153'] -> undecided
+M=600 row=23 seed=336 target=[32, 257, 357, 382, 432, 579, 581, 587, 591] L1=6 table1=ordinary L=5 table2=ordinary: atoms ['24/30'] -> h-perfect
+formerly undecided graphs (a)+(b): 14 {'h-perfect': 8, 'NOT': 1, 'undecided': 5}
+NOTE: REACH2_OPEN.md counted 13 undecided graphs (9 from (a)); the logs give 14 distinct undecided graph headers
+updated totals (REACH2_OPEN baseline 1430/57, plus this file): 1438 h-perfect, 58 NOT, 5 undecided
