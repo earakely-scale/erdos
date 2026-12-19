@@ -1,0 +1,5 @@
+final-table probe L=4 k=1 hh=3 seed=1: T1=4 T=256 V=65536 w=253
+  P=2^16: |U|=1598 four-sets=800566 bad_pairs=105 max_loads={'region': 20, 'wheel same position': 257, 'wheel two positions': 36, 'wheel-region': 4}
+  P=2^17: |U|=1598 four-sets=648130 bad_pairs=15 max_loads={'region': 21, 'wheel same position': 257, 'wheel two positions': 30, 'wheel-region': 3}
+  P=2^18: |U|=1598 four-sets=562696 bad_pairs=0 max_loads={'region': 19, 'wheel same position': 255, 'wheel two positions': 30, 'wheel-region': 2}
+    lex: rule counts {1: 253, 4: 9}; rule-4 queries = marks: False; rule-1 queries on hubs 253, on rims 0, other 0; hubs alive 0/253; wheels certified 0/253; max end vertex load 805 (V=65536); edge_free=214798

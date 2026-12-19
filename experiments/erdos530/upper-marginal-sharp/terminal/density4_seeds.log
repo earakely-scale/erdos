@@ -1,0 +1,519 @@
+seeds L=6 table=ordinary k=2 layout_seed=1
+  hh=3 j=0 P=576: load:170
+  hh=3 j=1 P=814: load:125
+  hh=3 j=2 P=1152: load:59
+  hh=3 j=3 P=1629: load:15
+  hh=3 j=4 P=2304: load:6
+  hh=3 j=5 P=3258: pass
+  chosen: hh=3 j=5 P=3258 S=63 R=4112419 |U|=556 initial_quads=24270
+  max initial loads: cross-pool=4 region=22 wheel_same_position=35 wheel_two_positions=23 wheel-region=4 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=720 edge_free=11374 max_end_vertex_load=165<V=216, same final (E,U,t)
+  RESULT L=6 k=2 seed=1: hh=3 P=3258 t=66 M=22618305 t/(MV)^(1/3)=0.0389
+  (coarse) hh=3 j=6 P=4608: pass
+  coarse grid (density4_random.search): hh=3 P=4608 t=66 M=18574243 ratio=0.0415 = DENSITY4_RANDOM table
+seeds L=6 table=ordinary k=2 layout_seed=2
+  hh=3 j=0 P=576: load:316
+  hh=3 j=1 P=814: load:15
+  hh=3 j=2 P=1152: load:30
+  hh=3 j=3 P=1629: load:12
+  hh=3 j=4 P=2304: lex(maxload=214)
+  hh=3 j=5 P=3258: pass
+  chosen: hh=3 j=5 P=3258 S=60 R=3648325 |U|=556 initial_quads=25094
+  max initial loads: cross-pool=3 region=25 wheel_same_position=35 wheel_two_positions=25 wheel-region=4 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=720 edge_free=12061 max_end_vertex_load=175<V=216, same final (E,U,t)
+  RESULT L=6 k=2 seed=2: hh=3 P=3258 t=66 M=20065788 t/(MV)^(1/3)=0.0405
+seeds L=6 table=ordinary k=2 layout_seed=3
+  hh=3 j=0 P=576: load:119
+  hh=3 j=1 P=814: load:150
+  hh=3 j=2 P=1152: load:38
+  hh=3 j=3 P=1629: load:55
+  hh=3 j=4 P=2304: load:15
+  hh=3 j=5 P=3258: pass
+  chosen: hh=3 j=5 P=3258 S=63 R=3904793 |U|=556 initial_quads=24213
+  max initial loads: cross-pool=3 region=20 wheel_same_position=35 wheel_two_positions=23 wheel-region=4 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=720 edge_free=11440 max_end_vertex_load=198<V=216, same final (E,U,t)
+  RESULT L=6 k=2 seed=3: hh=3 P=3258 t=66 M=21476362 t/(MV)^(1/3)=0.0396
+seeds L=6 table=ordinary k=2 layout_seed=4
+  hh=3 j=0 P=576: load:82
+  hh=3 j=1 P=814: load:79
+  hh=3 j=2 P=1152: load:66
+  hh=3 j=3 P=1629: load:47
+  hh=3 j=4 P=2304: load:12
+  hh=3 j=5 P=3258: load:12
+  hh=3 j=6 P=4608: pass
+  chosen: hh=3 j=6 P=4608 S=61 R=4359855 |U|=556 initial_quads=22862
+  max initial loads: cross-pool=4 region=20 wheel_same_position=35 wheel_two_positions=21 wheel-region=6 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=720 edge_free=10001 max_end_vertex_load=145<V=216, same final (E,U,t)
+  RESULT L=6 k=2 seed=4: hh=3 P=4608 t=66 M=23979203 t/(MV)^(1/3)=0.0381
+seeds L=6 table=ordinary k=2 layout_seed=5
+  hh=3 j=0 P=576: load:122
+  hh=3 j=1 P=814: load:167
+  hh=3 j=2 P=1152: load:76
+  hh=3 j=3 P=1629: load:176
+  hh=3 j=4 P=2304: load:5
+  hh=3 j=5 P=3258: load:16
+  hh=3 j=6 P=4608: load:16
+  hh=3 j=7 P=6516: load:17
+  hh=3 j=8 P=9216: pass
+  chosen: hh=3 j=8 P=9216 S=67 R=6776489 |U|=556 initial_quads=21135
+  max initial loads: cross-pool=3 region=20 wheel_same_position=33 wheel_two_positions=21 wheel-region=6 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=720 edge_free=8454 max_end_vertex_load=121<V=216, same final (E,U,t)
+  RESULT L=6 k=2 seed=5: hh=3 P=9216 t=66 M=37270690 t/(MV)^(1/3)=0.0329
+seeds L=6 table=ordinary k=4 layout_seed=1
+  hh=3 j=0 P=576: load:781
+  hh=3 j=1 P=814: load:419
+  hh=3 j=2 P=1152: load:420
+  hh=3 j=3 P=1629: load:45
+  hh=3 j=4 P=2304: load:59
+  hh=3 j=5 P=3258: load:46
+  hh=3 j=6 P=4608: load:12
+  hh=3 j=7 P=6516: pass
+  chosen: hh=3 j=7 P=6516 S=170 R=12410729 |U|=1112 initial_quads=45528
+  max initial loads: cross-pool=3 region=23 wheel_same_position=35 wheel_two_positions=23 wheel-region=7 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1440 edge_free=19638 max_end_vertex_load=147<V=216, same final (E,U,t)
+  RESULT L=6 k=4 seed=1: hh=3 P=6516 t=132 M=428170151 t/(MV)^(1/3)=0.0292
+  (coarse) hh=3 j=8 P=9216: pass
+  coarse grid (density4_random.search): hh=3 P=9216 t=132 M=657487718 ratio=0.0253 = DENSITY4_RANDOM table
+seeds L=6 table=ordinary k=4 layout_seed=2
+  hh=3 j=0 P=576: load:651
+  hh=3 j=1 P=814: load:701
+  hh=3 j=2 P=1152: load:83
+  hh=3 j=3 P=1629: load:23
+  hh=3 j=4 P=2304: load:5
+  hh=3 j=5 P=3258: load:56
+  hh=3 j=6 P=4608: load:35
+  hh=3 j=7 P=6516: load:2
+  hh=3 j=8 P=9216: load:15
+  hh=3 j=9 P=13033: load:10
+  hh=3 j=10 P=18432: pass
+  chosen: hh=3 j=10 P=18432 S=166 R=26970281 |U|=1112 initial_quads=40283
+  max initial loads: cross-pool=2 region=23 wheel_same_position=35 wheel_two_positions=21 wheel-region=6 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1440 edge_free=15030 max_end_vertex_load=109<V=216, same final (E,U,t)
+  RESULT L=6 k=4 seed=2: hh=3 P=18432 t=132 M=930474695 t/(MV)^(1/3)=0.0225
+seeds L=6 table=ordinary k=4 layout_seed=3
+  hh=3 j=0 P=576: load:535
+  hh=3 j=1 P=814: load:370
+  hh=3 j=2 P=1152: load:206
+  hh=3 j=3 P=1629: load:102
+  hh=3 j=4 P=2304: load:39
+  hh=3 j=5 P=3258: pass
+  chosen: hh=3 j=5 P=3258 S=150 R=9583143 |U|=1112 initial_quads=50768
+  max initial loads: cross-pool=3 region=23 wheel_same_position=35 wheel_two_positions=21 wheel-region=7 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1440 edge_free=24606 max_end_vertex_load=192<V=216, same final (E,U,t)
+  RESULT L=6 k=4 seed=3: hh=3 P=3258 t=132 M=330618434 t/(MV)^(1/3)=0.0318
+seeds L=6 table=ordinary k=4 layout_seed=4
+  hh=3 j=0 P=576: load:1306
+  hh=3 j=1 P=814: load:147
+  hh=3 j=2 P=1152: load:64
+  hh=3 j=3 P=1629: load:15
+  hh=3 j=4 P=2304: load:60
+  hh=3 j=5 P=3258: load:4
+  hh=3 j=6 P=4608: load:20
+  hh=3 j=7 P=6516: pass
+  chosen: hh=3 j=7 P=6516 S=152 R=11867939 |U|=1112 initial_quads=45342
+  max initial loads: cross-pool=3 region=21 wheel_same_position=35 wheel_two_positions=21 wheel-region=6 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1440 edge_free=19494 max_end_vertex_load=173<V=216, same final (E,U,t)
+  RESULT L=6 k=4 seed=4: hh=3 P=6516 t=132 M=409443896 t/(MV)^(1/3)=0.0296
+seeds L=6 table=ordinary k=4 layout_seed=5
+  hh=3 j=0 P=576: load:568
+  hh=3 j=1 P=814: load:229
+  hh=3 j=2 P=1152: load:82
+  hh=3 j=3 P=1629: load:108
+  hh=3 j=4 P=2304: load:45
+  hh=3 j=5 P=3258: load:20
+  hh=3 j=6 P=4608: load:6
+  hh=3 j=7 P=6516: load:3
+  hh=3 j=8 P=9216: pass
+  chosen: hh=3 j=8 P=9216 S=164 R=16256161 |U|=1112 initial_quads=43031
+  max initial loads: cross-pool=3 region=20 wheel_same_position=35 wheel_two_positions=21 wheel-region=7 (<T=36; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1440 edge_free=17524 max_end_vertex_load=132<V=216, same final (E,U,t)
+  RESULT L=6 k=4 seed=5: hh=3 P=9216 t=132 M=560837555 t/(MV)^(1/3)=0.0267
+seeds L=8 table=ordinary k=2 layout_seed=1
+  hh=3 j=0 P=1024: load:666
+  hh=3 j=1 P=1448: load:322
+  hh=3 j=2 P=2048: load:318
+  hh=3 j=3 P=2896: load:83
+  hh=3 j=4 P=4096: load:30
+  hh=3 j=5 P=5792: pass
+  chosen: hh=3 j=5 P=5792 S=68 R=4881953 |U|=892 initial_quads=95516
+  max initial loads: cross-pool=5 region=21 wheel_same_position=63 wheel_two_positions=29 wheel-region=13 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1280 edge_free=55124 max_end_vertex_load=446<V=512, same final (E,U,t)
+  RESULT L=8 k=2 seed=1: hh=3 P=5792 t=122 M=26850742 t/(MV)^(1/3)=0.0509
+  (coarse) hh=3 j=6 P=8192: load:30
+  (coarse) hh=3 j=8 P=16384: load:10
+  (coarse) hh=3 j=10 P=32768: load:72
+  (coarse) hh=3 j=12 P=65536: pass
+  coarse grid (density4_random.search): hh=3 P=65536 t=122 M=167475006 ratio=0.0277 = DENSITY4_RANDOM table
+seeds L=8 table=ordinary k=2 layout_seed=2
+  hh=3 j=0 P=1024: load:616
+  hh=3 j=1 P=1448: load:513
+  hh=3 j=2 P=2048: load:315
+  hh=3 j=3 P=2896: load:93
+  hh=3 j=4 P=4096: load:129
+  hh=3 j=5 P=5792: load:243
+  hh=3 j=6 P=8192: load:30
+  hh=3 j=7 P=11585: load:15
+  hh=3 j=8 P=16384: load:30
+  hh=3 j=9 P=23170: pass
+  chosen: hh=3 j=9 P=23170 S=63 R=13186417 |U|=892 initial_quads=66596
+  max initial loads: cross-pool=3 region=20 wheel_same_position=63 wheel_two_positions=21 wheel-region=7 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1280 edge_free=27023 max_end_vertex_load=214<V=512, same final (E,U,t)
+  RESULT L=8 k=2 seed=2: hh=3 P=23170 t=122 M=72525294 t/(MV)^(1/3)=0.0366
+seeds L=8 table=ordinary k=2 layout_seed=3
+  hh=3 j=0 P=1024: load:473
+  hh=3 j=1 P=1448: load:284
+  hh=3 j=2 P=2048: load:288
+  hh=3 j=3 P=2896: load:87
+  hh=3 j=4 P=4096: load:164
+  hh=3 j=5 P=5792: pass
+  chosen: hh=3 j=5 P=5792 S=59 R=4512871 |U|=892 initial_quads=96198
+  max initial loads: cross-pool=6 region=33 wheel_same_position=63 wheel_two_positions=31 wheel-region=13 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1280 edge_free=55398 max_end_vertex_load=417<V=512, same final (E,U,t)
+  RESULT L=8 k=2 seed=3: hh=3 P=5792 t=122 M=24820791 t/(MV)^(1/3)=0.0523
+seeds L=8 table=ordinary k=2 layout_seed=4
+  hh=3 j=0 P=1024: load:554
+  hh=3 j=1 P=1448: load:410
+  hh=3 j=2 P=2048: load:404
+  hh=3 j=3 P=2896: load:187
+  hh=3 j=4 P=4096: load:75
+  hh=3 j=5 P=5792: pass
+  chosen: hh=3 j=5 P=5792 S=71 R=4883823 |U|=892 initial_quads=94291
+  max initial loads: cross-pool=4 region=21 wheel_same_position=63 wheel_two_positions=30 wheel-region=18 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1280 edge_free=53735 max_end_vertex_load=425<V=512, same final (E,U,t)
+  RESULT L=8 k=2 seed=4: hh=3 P=5792 t=122 M=26861027 t/(MV)^(1/3)=0.0509
+seeds L=8 table=ordinary k=2 layout_seed=5
+  hh=3 j=0 P=1024: load:423
+  hh=3 j=1 P=1448: load:399
+  hh=3 j=2 P=2048: load:345
+  hh=3 j=3 P=2896: load:120
+  hh=3 j=4 P=4096: load:45
+  hh=3 j=5 P=5792: load:15
+  hh=3 j=6 P=8192: load:15
+  hh=3 j=7 P=11585: load:12
+  hh=3 j=8 P=16384: load:4
+  hh=3 j=9 P=23170: pass
+  chosen: hh=3 j=9 P=23170 S=55 R=11513373 |U|=892 initial_quads=67992
+  max initial loads: cross-pool=3 region=20 wheel_same_position=63 wheel_two_positions=21 wheel-region=6 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=1280 edge_free=28436 max_end_vertex_load=237<V=512, same final (E,U,t)
+  RESULT L=8 k=2 seed=5: hh=3 P=23170 t=122 M=63323552 t/(MV)^(1/3)=0.0383
+seeds L=8 table=ordinary k=4 layout_seed=1
+  hh=3 j=0 P=1024: load:1948
+  hh=3 j=1 P=1448: load:1707
+  hh=3 j=2 P=2048: load:935
+  hh=3 j=3 P=2896: load:746
+  hh=3 j=4 P=4096: load:540
+  hh=3 j=5 P=5792: load:85
+  hh=3 j=6 P=8192: load:290
+  hh=3 j=7 P=11585: load:63
+  hh=3 j=8 P=16384: load:130
+  hh=3 j=9 P=23170: pass
+  chosen: hh=3 j=9 P=23170 S=196 R=40325145 |U|=1784 initial_quads=142603
+  max initial loads: cross-pool=3 region=25 wheel_same_position=63 wheel_two_positions=23 wheel-region=18 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2560 edge_free=63078 max_end_vertex_load=265<V=512, same final (E,U,t)
+  RESULT L=8 k=4 seed=1: hh=3 P=23170 t=244 M=1391217503 t/(MV)^(1/3)=0.0273
+  (coarse) hh=3 j=10 P=32768: pass
+  coarse grid (density4_random.search): hh=3 P=32768 t=244 M=1806499592 ratio=0.0250 = DENSITY4_RANDOM table
+seeds L=8 table=ordinary k=4 layout_seed=2
+  hh=3 j=0 P=1024: load:1549
+  hh=3 j=1 P=1448: load:1637
+  hh=3 j=2 P=2048: load:763
+  hh=3 j=3 P=2896: load:766
+  hh=3 j=4 P=4096: load:154
+  hh=3 j=5 P=5792: load:132
+  hh=3 j=6 P=8192: load:60
+  hh=3 j=7 P=11585: load:62
+  hh=3 j=8 P=16384: load:30
+  hh=3 j=9 P=23170: load:28
+  hh=3 j=10 P=32768: pass
+  chosen: hh=3 j=10 P=32768 S=167 R=46671035 |U|=1784 initial_quads=132744
+  max initial loads: cross-pool=3 region=21 wheel_same_position=63 wheel_two_positions=22 wheel-region=7 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2560 edge_free=53461 max_end_vertex_load=241<V=512, same final (E,U,t)
+  RESULT L=8 k=4 seed=2: hh=3 P=32768 t=244 M=1610150708 t/(MV)^(1/3)=0.0260
+seeds L=8 table=ordinary k=4 layout_seed=3
+  hh=3 j=0 P=1024: load:2128
+  hh=3 j=1 P=1448: load:874
+  hh=3 j=2 P=2048: load:967
+  hh=3 j=3 P=2896: load:590
+  hh=3 j=4 P=4096: load:303
+  hh=3 j=5 P=5792: load:191
+  hh=3 j=6 P=8192: load:45
+  hh=3 j=7 P=11585: pass
+  chosen: hh=3 j=7 P=11585 S=169 R=18927351 |U|=1784 initial_quads=163315
+  max initial loads: cross-pool=4 region=21 wheel_same_position=63 wheel_two_positions=24 wheel-region=12 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2560 edge_free=83026 max_end_vertex_load=340<V=512, same final (E,U,t)
+  RESULT L=8 k=4 seed=3: hh=3 P=11585 t=244 M=652993610 t/(MV)^(1/3)=0.0352
+seeds L=8 table=ordinary k=4 layout_seed=4
+  hh=3 j=0 P=1024: load:1698
+  hh=3 j=1 P=1448: load:1714
+  hh=3 j=2 P=2048: load:479
+  hh=3 j=3 P=2896: load:980
+  hh=3 j=4 P=4096: load:111
+  hh=3 j=5 P=5792: load:103
+  hh=3 j=6 P=8192: load:30
+  hh=3 j=7 P=11585: load:30
+  hh=3 j=8 P=16384: load:17
+  hh=3 j=9 P=23170: pass
+  chosen: hh=3 j=9 P=23170 S=181 R=37529085 |U|=1784 initial_quads=139843
+  max initial loads: cross-pool=3 region=20 wheel_same_position=63 wheel_two_positions=23 wheel-region=12 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2560 edge_free=60368 max_end_vertex_load=239<V=512, same final (E,U,t)
+  RESULT L=8 k=4 seed=4: hh=3 P=23170 t=244 M=1294753433 t/(MV)^(1/3)=0.0280
+seeds L=8 table=ordinary k=4 layout_seed=5
+  hh=3 j=0 P=1024: load:1830
+  hh=3 j=1 P=1448: load:1492
+  hh=3 j=2 P=2048: load:1298
+  hh=3 j=3 P=2896: load:383
+  hh=3 j=4 P=4096: load:210
+  hh=3 j=5 P=5792: load:148
+  hh=3 j=6 P=8192: load:239
+  hh=3 j=7 P=11585: load:39
+  hh=3 j=8 P=16384: load:47
+  hh=3 j=9 P=23170: load:35
+  hh=3 j=10 P=32768: pass
+  chosen: hh=3 j=10 P=32768 S=164 R=46059069 |U|=1784 initial_quads=133753
+  max initial loads: cross-pool=3 region=25 wheel_same_position=63 wheel_two_positions=25 wheel-region=8 (<T=64; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2560 edge_free=54464 max_end_vertex_load=213<V=512, same final (E,U,t)
+  RESULT L=8 k=4 seed=5: hh=3 P=32768 t=244 M=1589037881 t/(MV)^(1/3)=0.0261
+seeds L=10 table=ordinary k=2 layout_seed=1
+  hh=3 j=0 P=1600: load:1664
+  hh=3 j=1 P=2262: load:1034
+  hh=3 j=2 P=3200: load:663
+  hh=3 j=3 P=4525: load:556
+  hh=3 j=4 P=6400: load:165
+  hh=3 j=5 P=9050: load:197
+  hh=3 j=6 P=12800: load:45
+  hh=3 j=7 P=18101: pass
+  chosen: hh=3 j=7 P=18101 S=63 R=10579243 |U|=1324 initial_quads=217846
+  max initial loads: cross-pool=5 region=20 wheel_same_position=99 wheel_two_positions=29 wheel-region=18 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2000 edge_free=119866 max_end_vertex_load=567<V=1000, same final (E,U,t)
+  RESULT L=10 k=2 seed=1: hh=3 P=18101 t=194 M=58185837 t/(MV)^(1/3)=0.0501
+  (coarse) hh=3 j=8 P=25600: load:30
+  (coarse) hh=3 j=10 P=51200: pass
+  coarse grid (density4_random.search): hh=3 P=51200 t=194 M=131923732 ratio=0.0381 = DENSITY4_RANDOM table
+seeds L=10 table=ordinary k=2 layout_seed=2
+  hh=3 j=0 P=1600: load:1311
+  hh=3 j=1 P=2262: load:1037
+  hh=3 j=2 P=3200: load:742
+  hh=3 j=3 P=4525: load:334
+  hh=3 j=4 P=6400: load:222
+  hh=3 j=5 P=9050: load:75
+  hh=3 j=6 P=12800: load:125
+  hh=3 j=7 P=18101: load:15
+  hh=3 j=8 P=25600: load:30
+  hh=3 j=9 P=36203: load:15
+  hh=3 j=10 P=51200: pass
+  chosen: hh=3 j=10 P=51200 S=63 R=27395731 |U|=1324 initial_quads=170912
+  max initial loads: cross-pool=4 region=23 wheel_same_position=99 wheel_two_positions=23 wheel-region=12 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2000 edge_free=73870 max_end_vertex_load=350<V=1000, same final (E,U,t)
+  RESULT L=10 k=2 seed=2: hh=3 P=51200 t=194 M=150676521 t/(MV)^(1/3)=0.0365
+seeds L=10 table=ordinary k=2 layout_seed=3
+  hh=3 j=0 P=1600: load:1543
+  hh=3 j=1 P=2262: load:1113
+  hh=3 j=2 P=3200: load:631
+  hh=3 j=3 P=4525: load:328
+  hh=3 j=4 P=6400: load:326
+  hh=3 j=5 P=9050: load:45
+  hh=3 j=6 P=12800: load:48
+  hh=3 j=7 P=18101: load:35
+  hh=3 j=8 P=25600: load:39
+  hh=3 j=9 P=36203: load:30
+  hh=3 j=10 P=51200: pass
+  chosen: hh=3 j=10 P=51200 S=54 R=22981879 |U|=1324 initial_quads=170254
+  max initial loads: cross-pool=4 region=20 wheel_same_position=99 wheel_two_positions=21 wheel-region=6 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2000 edge_free=73171 max_end_vertex_load=367<V=1000, same final (E,U,t)
+  RESULT L=10 k=2 seed=3: hh=3 P=51200 t=194 M=126400335 t/(MV)^(1/3)=0.0387
+seeds L=10 table=ordinary k=2 layout_seed=4
+  hh=3 j=0 P=1600: load:1220
+  hh=3 j=1 P=2262: load:980
+  hh=3 j=2 P=3200: load:656
+  hh=3 j=3 P=4525: load:725
+  hh=3 j=4 P=6400: load:520
+  hh=3 j=5 P=9050: load:45
+  hh=3 j=6 P=12800: load:15
+  hh=3 j=7 P=18101: load:15
+  hh=3 j=8 P=25600: pass
+  chosen: hh=3 j=8 P=25600 S=51 R=11685751 |U|=1324 initial_quads=200246
+  max initial loads: cross-pool=5 region=23 wheel_same_position=99 wheel_two_positions=25 wheel-region=8 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2000 edge_free=102400 max_end_vertex_load=491<V=1000, same final (E,U,t)
+  RESULT L=10 k=2 seed=4: hh=3 P=25600 t=194 M=64271631 t/(MV)^(1/3)=0.0484
+seeds L=10 table=ordinary k=2 layout_seed=5
+  hh=3 j=0 P=1600: load:1529
+  hh=3 j=1 P=2262: load:1165
+  hh=3 j=2 P=3200: load:653
+  hh=3 j=3 P=4525: load:402
+  hh=3 j=4 P=6400: load:350
+  hh=3 j=5 P=9050: load:90
+  hh=3 j=6 P=12800: load:64
+  hh=3 j=7 P=18101: pass
+  chosen: hh=3 j=7 P=18101 S=47 R=8018977 |U|=1324 initial_quads=220586
+  max initial loads: cross-pool=5 region=22 wheel_same_position=99 wheel_two_positions=30 wheel-region=6 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=2000 edge_free=122244 max_end_vertex_load=606<V=1000, same final (E,U,t)
+  RESULT L=10 k=2 seed=5: hh=3 P=18101 t=194 M=44104374 t/(MV)^(1/3)=0.0549
+seeds L=10 table=ordinary k=4 layout_seed=1
+  hh=3 j=0 P=1600: load:3586
+  hh=3 j=1 P=2262: load:2892
+  hh=3 j=2 P=3200: load:2413
+  hh=3 j=3 P=4525: load:833
+  hh=3 j=4 P=6400: load:1025
+  hh=3 j=5 P=9050: load:1097
+  hh=3 j=6 P=12800: load:183
+  hh=3 j=7 P=18101: load:136
+  hh=3 j=8 P=25600: load:15
+  hh=3 j=9 P=36203: load:74
+  hh=3 j=10 P=51200: load:19
+  hh=3 j=11 P=72407: pass
+  chosen: hh=3 j=11 P=72407 S=183 R=110330945 |U|=2648 initial_quads=333407
+  max initial loads: cross-pool=3 region=22 wheel_same_position=99 wheel_two_positions=23 wheel-region=12 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=4000 edge_free=139068 max_end_vertex_load=352<V=1000, same final (E,U,t)
+  RESULT L=10 k=4 seed=1: hh=3 P=72407 t=388 M=3806417603 t/(MV)^(1/3)=0.0248
+  (coarse) hh=3 j=12 P=102400: load:108
+  (coarse) hh=3 j=14 P=204800: pass
+  coarse grid (density4_random.search): hh=3 P=204800 t=388 M=10258329740 ratio=0.0179 = DENSITY4_RANDOM table
+seeds L=10 table=ordinary k=4 layout_seed=2
+  hh=3 j=0 P=1600: load:4903
+  hh=3 j=1 P=2262: load:3202
+  hh=3 j=2 P=3200: load:2101
+  hh=3 j=3 P=4525: load:1556
+  hh=3 j=4 P=6400: load:1123
+  hh=3 j=5 P=9050: load:642
+  hh=3 j=6 P=12800: load:235
+  hh=3 j=7 P=18101: load:471
+  hh=3 j=8 P=25600: load:28
+  hh=3 j=9 P=36203: load:30
+  hh=3 j=10 P=51200: load:17
+  hh=3 j=11 P=72407: load:6
+  hh=3 j=12 P=102400: load:4
+  hh=3 j=13 P=144815: pass
+  chosen: hh=3 j=13 P=144815 S=195 R=230232377 |U|=2648 initial_quads=311726
+  max initial loads: cross-pool=2 region=23 wheel_same_position=99 wheel_two_positions=23 wheel-region=12 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=4000 edge_free=118367 max_end_vertex_load=314<V=1000, same final (E,U,t)
+  RESULT L=10 k=4 seed=2: hh=3 P=144815 t=388 M=7943017007 t/(MV)^(1/3)=0.0194
+seeds L=10 table=ordinary k=4 layout_seed=3
+  hh=3 j=0 P=1600: load:3608
+  hh=3 j=1 P=2262: load:2478
+  hh=3 j=2 P=3200: load:2360
+  hh=3 j=3 P=4525: load:963
+  hh=3 j=4 P=6400: load:773
+  hh=3 j=5 P=9050: load:387
+  hh=3 j=6 P=12800: load:263
+  hh=3 j=7 P=18101: load:42
+  hh=3 j=8 P=25600: load:15
+  hh=3 j=9 P=36203: load:144
+  hh=3 j=10 P=51200: load:15
+  hh=3 j=11 P=72407: pass
+  chosen: hh=3 j=11 P=72407 S=170 R=101954597 |U|=2648 initial_quads=338901
+  max initial loads: cross-pool=4 region=25 wheel_same_position=99 wheel_two_positions=25 wheel-region=7 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=4000 edge_free=144759 max_end_vertex_load=349<V=1000, same final (E,U,t)
+  RESULT L=10 k=4 seed=3: hh=3 P=72407 t=388 M=3517433597 t/(MV)^(1/3)=0.0255
+seeds L=10 table=ordinary k=4 layout_seed=4
+  hh=3 j=0 P=1600: load:3795
+  hh=3 j=1 P=2262: load:2878
+  hh=3 j=2 P=3200: load:2989
+  hh=3 j=3 P=4525: load:1418
+  hh=3 j=4 P=6400: load:917
+  hh=3 j=5 P=9050: load:1009
+  hh=3 j=6 P=12800: load:249
+  hh=3 j=7 P=18101: load:97
+  hh=3 j=8 P=25600: load:151
+  hh=3 j=9 P=36203: load:45
+  hh=3 j=10 P=51200: load:8
+  hh=3 j=11 P=72407: pass
+  chosen: hh=3 j=11 P=72407 S=175 R=103687257 |U|=2648 initial_quads=336684
+  max initial loads: cross-pool=4 region=20 wheel_same_position=99 wheel_two_positions=23 wheel-region=12 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=4000 edge_free=142626 max_end_vertex_load=346<V=1000, same final (E,U,t)
+  RESULT L=10 k=4 seed=4: hh=3 P=72407 t=388 M=3577210367 t/(MV)^(1/3)=0.0254
+seeds L=10 table=ordinary k=4 layout_seed=5
+  hh=3 j=0 P=1600: load:3827
+  hh=3 j=1 P=2262: load:2871
+  hh=3 j=2 P=3200: load:1687
+  hh=3 j=3 P=4525: load:1179
+  hh=3 j=4 P=6400: load:1371
+  hh=3 j=5 P=9050: load:589
+  hh=3 j=6 P=12800: load:406
+  hh=3 j=7 P=18101: load:470
+  hh=3 j=8 P=25600: load:76
+  hh=3 j=9 P=36203: load:9
+  hh=3 j=10 P=51200: load:196
+  hh=3 j=11 P=72407: load:105
+  hh=3 j=12 P=102400: load:14
+  hh=3 j=13 P=144815: load:7
+  hh=3 j=14 P=204800: pass
+  chosen: hh=3 j=14 P=204800 S=141 R=233956419 |U|=2648 initial_quads=304885
+  max initial loads: cross-pool=3 region=21 wheel_same_position=99 wheel_two_positions=21 wheel-region=7 (<T=100; marks =T)
+  all 7 orders (lex, revlex, seed:1-5): marks-only queries, wheel_cert_ok, |E|=4000 edge_free=111698 max_end_vertex_load=270<V=1000, same final (E,U,t)
+  RESULT L=10 k=4 seed=5: hh=3 P=204800 t=388 M=8071496456 t/(MV)^(1/3)=0.0193
+SUMMARY t/(MV)^(1/3) over layout seeds 1-5 (fine grid, factor sqrt 2)
+  L=6 k=2: passing seeds 5/5  min=0.0329 median=0.0389 max=0.0405  chosen P/T: [90.5, 90.5, 90.5, 128.0, 256.0]
+    hh=3 P=576 (T*2^4): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=814 (T*2^4.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=1152 (T*2^5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=1629 (T*2^5.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=2304 (T*2^6): tried 5, failed 5 (load 4, lex 1), passed 0
+    hh=3 P=3258 (T*2^6.5): tried 5, failed 2 (load 2, lex 0), passed 3
+    hh=3 P=4608 (T*2^7): tried 3, failed 1 (load 1, lex 0), passed 2
+    hh=3 P=6516 (T*2^7.5): tried 1, failed 1 (load 1, lex 0), passed 0
+    hh=3 P=9216 (T*2^8): tried 1, failed 0 (load 0, lex 0), passed 1
+  L=6 k=4: passing seeds 5/5  min=0.0225 median=0.0292 max=0.0318  chosen P/T: [181.0, 512.0, 90.5, 181.0, 256.0]
+    hh=3 P=576 (T*2^4): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=814 (T*2^4.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=1152 (T*2^5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=1629 (T*2^5.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=2304 (T*2^6): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=3258 (T*2^6.5): tried 5, failed 4 (load 4, lex 0), passed 1
+    hh=3 P=4608 (T*2^7): tried 4, failed 4 (load 4, lex 0), passed 0
+    hh=3 P=6516 (T*2^7.5): tried 4, failed 2 (load 2, lex 0), passed 2
+    hh=3 P=9216 (T*2^8): tried 3, failed 1 (load 1, lex 0), passed 2
+    hh=3 P=13033 (T*2^8.5): tried 1, failed 1 (load 1, lex 0), passed 0
+    hh=3 P=18432 (T*2^9): tried 1, failed 0 (load 0, lex 0), passed 1
+  L=8 k=2: passing seeds 5/5  min=0.0366 median=0.0509 max=0.0523  chosen P/T: [90.5, 362.03125, 90.5, 90.5, 362.03125]
+    hh=3 P=1024 (T*2^4): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=1448 (T*2^4.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=2048 (T*2^5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=2896 (T*2^5.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=4096 (T*2^6): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=5792 (T*2^6.5): tried 5, failed 2 (load 2, lex 0), passed 3
+    hh=3 P=8192 (T*2^7): tried 3, failed 3 (load 3, lex 0), passed 0
+    hh=3 P=11585 (T*2^7.5): tried 2, failed 2 (load 2, lex 0), passed 0
+    hh=3 P=16384 (T*2^8): tried 3, failed 3 (load 3, lex 0), passed 0
+    hh=3 P=23170 (T*2^8.5): tried 2, failed 0 (load 0, lex 0), passed 2
+    hh=3 P=32768 (T*2^9): tried 1, failed 1 (load 1, lex 0), passed 0
+    hh=3 P=65536 (T*2^10): tried 1, failed 0 (load 0, lex 0), passed 1
+  L=8 k=4: passing seeds 5/5  min=0.0260 median=0.0273 max=0.0352  chosen P/T: [362.03125, 512.0, 181.015625, 362.03125, 512.0]
+    hh=3 P=1024 (T*2^4): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=1448 (T*2^4.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=2048 (T*2^5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=2896 (T*2^5.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=4096 (T*2^6): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=5792 (T*2^6.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=8192 (T*2^7): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=11585 (T*2^7.5): tried 5, failed 4 (load 4, lex 0), passed 1
+    hh=3 P=16384 (T*2^8): tried 4, failed 4 (load 4, lex 0), passed 0
+    hh=3 P=23170 (T*2^8.5): tried 4, failed 2 (load 2, lex 0), passed 2
+    hh=3 P=32768 (T*2^9): tried 3, failed 0 (load 0, lex 0), passed 3
+  L=10 k=2: passing seeds 5/5  min=0.0365 median=0.0484 max=0.0549  chosen P/T: [181.01, 512.0, 512.0, 256.0, 181.01]
+    hh=3 P=1600 (T*2^4): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=2262 (T*2^4.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=3200 (T*2^5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=4525 (T*2^5.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=6400 (T*2^6): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=9050 (T*2^6.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=12800 (T*2^7): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=18101 (T*2^7.5): tried 5, failed 3 (load 3, lex 0), passed 2
+    hh=3 P=25600 (T*2^8): tried 4, failed 3 (load 3, lex 0), passed 1
+    hh=3 P=36203 (T*2^8.5): tried 2, failed 2 (load 2, lex 0), passed 0
+    hh=3 P=51200 (T*2^9): tried 3, failed 0 (load 0, lex 0), passed 3
+  L=10 k=4: passing seeds 5/5  min=0.0193 median=0.0248 max=0.0255  chosen P/T: [724.07, 1448.15, 724.07, 724.07, 2048.0]
+    hh=3 P=1600 (T*2^4): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=2262 (T*2^4.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=3200 (T*2^5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=4525 (T*2^5.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=6400 (T*2^6): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=9050 (T*2^6.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=12800 (T*2^7): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=18101 (T*2^7.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=25600 (T*2^8): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=36203 (T*2^8.5): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=51200 (T*2^9): tried 5, failed 5 (load 5, lex 0), passed 0
+    hh=3 P=72407 (T*2^9.5): tried 5, failed 2 (load 2, lex 0), passed 3
+    hh=3 P=102400 (T*2^10): tried 3, failed 3 (load 3, lex 0), passed 0
+    hh=3 P=144815 (T*2^10.5): tried 2, failed 1 (load 1, lex 0), passed 1
+    hh=3 P=204800 (T*2^11): tried 2, failed 0 (load 0, lex 0), passed 2
