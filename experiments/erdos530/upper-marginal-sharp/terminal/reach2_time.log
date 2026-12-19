@@ -1,0 +1,170 @@
+time row=0 L1=3 table=ordinary: second 75.4s, final 0.0s, maxrss 1563 MB
+time row=0 L1=6 table=final: second 44.6s, final 420.6s, maxrss 1564 MB
+time row=0 L1=6 table=ordinary: second 79.4s, final 0.2s, maxrss 1563 MB
+time row=0 L1=4 table=ordinary: second 80.9s, final 0.0s, maxrss 1563 MB
+time row=0 L1=3 table=final: second 79.8s, final 8.3s, maxrss 1564 MB
+time row=0 L1=5 table=ordinary: second 72.0s, final 0.0s, maxrss 1563 MB
+time row=0 L1=4 table=final: second 73.3s, final 64.6s, maxrss 1564 MB
+time row=23 L1=3 table=ordinary: second 74.6s, final 0.0s, maxrss 1563 MB
+time row=23 L1=3 table=final: second 73.8s, final 6.9s, maxrss 1564 MB
+time row=23 L1=6 table=ordinary: second 73.2s, final 0.1s, maxrss 1563 MB
+time row=0 L1=5 table=final: second 67.7s, final 172.8s, maxrss 1564 MB
+time row=23 L1=4 table=ordinary: second 70.1s, final 0.0s, maxrss 1563 MB
+time row=23 L1=4 table=final: second 68.0s, final 39.0s, maxrss 1564 MB
+time row=23 L1=5 table=ordinary: second 69.6s, final 0.0s, maxrss 1563 MB
+time row=1 L1=3 table=ordinary: second 67.7s, final 0.0s, maxrss 1563 MB
+time row=1 L1=3 table=final: second 67.2s, final 8.3s, maxrss 1564 MB
+time row=23 L1=6 table=ordinary: second 63.3s, final 0.1s, maxrss 1563 MB
+time row=23 L1=3 table=final: second 69.1s, final 7.4s, maxrss 1563 MB
+time row=23 L1=4 table=final: second 73.0s, final 46.5s, maxrss 1563 MB
+time row=23 L1=5 table=final: second 62.9s, final 183.7s, maxrss 1563 MB
+time row=1 L1=6 table=ordinary: second 70.7s, final 0.3s, maxrss 1563 MB
+time row=0 L1=6 table=final: second 40.7s, final 478.0s, maxrss 1563 MB
+time row=23 L1=6 table=final: second 44.7s, final 469.1s, maxrss 1563 MB
+time row=1 L1=4 table=ordinary: second 68.3s, final 0.0s, maxrss 1563 MB
+time row=1 L1=5 table=ordinary: second 66.2s, final 0.1s, maxrss 1563 MB
+time row=1 L1=4 table=final: second 66.8s, final 53.0s, maxrss 1564 MB
+time row=22 L1=3 table=ordinary: second 63.3s, final 0.0s, maxrss 1563 MB
+time row=22 L1=3 table=final: second 63.8s, final 7.0s, maxrss 1563 MB
+time row=1 L1=5 table=final: second 60.7s, final 154.2s, maxrss 1563 MB
+time row=22 L1=6 table=ordinary: second 68.2s, final 0.1s, maxrss 1563 MB
+time row=22 L1=4 table=ordinary: second 69.6s, final 0.0s, maxrss 1563 MB
+time row=1 L1=6 table=final: second 41.4s, final 443.3s, maxrss 1563 MB
+time row=22 L1=5 table=ordinary: second 69.3s, final 0.1s, maxrss 1563 MB
+time row=22 L1=4 table=final: second 68.7s, final 38.3s, maxrss 1563 MB
+time row=2 L1=3 table=ordinary: second 63.1s, final 0.0s, maxrss 1564 MB
+time row=2 L1=3 table=final: second 59.3s, final 6.7s, maxrss 1563 MB
+time row=2 L1=6 table=ordinary: second 69.8s, final 0.2s, maxrss 1563 MB
+time row=22 L1=5 table=final: second 60.2s, final 179.3s, maxrss 1563 MB
+time row=2 L1=4 table=ordinary: second 70.9s, final 0.0s, maxrss 1563 MB
+time row=2 L1=4 table=final: second 60.0s, final 51.0s, maxrss 1564 MB
+time row=22 L1=6 table=final: second 40.1s, final 451.4s, maxrss 1563 MB
+time row=2 L1=5 table=ordinary: second 71.2s, final 0.0s, maxrss 1563 MB
+time row=21 L1=3 table=ordinary: second 65.5s, final 0.0s, maxrss 1560 MB
+time row=2 L1=6 table=final: second 41.5s, final 461.9s, maxrss 1563 MB
+time row=21 L1=3 table=final: second 72.2s, final 8.5s, maxrss 1563 MB
+time row=21 L1=6 table=ordinary: second 71.2s, final 0.2s, maxrss 1563 MB
+time row=21 L1=4 table=ordinary: second 62.3s, final 0.0s, maxrss 1563 MB
+time row=2 L1=5 table=final: second 58.0s, final 178.5s, maxrss 1560 MB
+time row=21 L1=5 table=ordinary: second 70.3s, final 0.1s, maxrss 1563 MB
+time row=21 L1=4 table=final: second 72.2s, final 42.4s, maxrss 1563 MB
+time row=3 L1=3 table=ordinary: second 61.1s, final 0.0s, maxrss 1564 MB
+time row=3 L1=3 table=final: second 53.1s, final 6.1s, maxrss 1563 MB
+time row=3 L1=6 table=ordinary: second 67.5s, final 0.2s, maxrss 1563 MB
+time row=21 L1=5 table=final: second 54.7s, final 172.7s, maxrss 1563 MB
+time row=3 L1=4 table=ordinary: second 68.2s, final 0.0s, maxrss 1563 MB
+time row=21 L1=6 table=final: second 37.4s, final 420.7s, maxrss 1563 MB
+time row=3 L1=5 table=ordinary: second 71.6s, final 0.0s, maxrss 1563 MB
+time row=3 L1=4 table=final: second 71.7s, final 46.2s, maxrss 1563 MB
+time row=20 L1=3 table=ordinary: second 62.3s, final 0.0s, maxrss 1563 MB
+time row=20 L1=3 table=final: second 59.3s, final 8.6s, maxrss 1565 MB
+time row=3 L1=5 table=final: second 54.0s, final 184.8s, maxrss 1563 MB
+time row=20 L1=6 table=ordinary: second 73.3s, final 0.1s, maxrss 1563 MB
+time row=20 L1=4 table=ordinary: second 70.7s, final 0.0s, maxrss 1563 MB
+time row=3 L1=6 table=final: second 38.7s, final 449.0s, maxrss 1563 MB
+time row=20 L1=5 table=ordinary: second 70.1s, final 0.1s, maxrss 1563 MB
+time row=20 L1=4 table=final: second 69.1s, final 45.1s, maxrss 1563 MB
+time row=4 L1=3 table=ordinary: second 69.3s, final 0.0s, maxrss 1563 MB
+time row=4 L1=3 table=final: second 69.9s, final 6.5s, maxrss 1563 MB
+time row=20 L1=5 table=final: second 54.2s, final 177.9s, maxrss 1563 MB
+time row=4 L1=6 table=ordinary: second 69.7s, final 0.2s, maxrss 1563 MB
+time row=4 L1=4 table=ordinary: second 71.0s, final 0.0s, maxrss 1563 MB
+time row=20 L1=6 table=final: second 42.6s, final 460.2s, maxrss 1563 MB
+time row=4 L1=5 table=ordinary: second 55.6s, final 0.0s, maxrss 1563 MB
+time row=4 L1=4 table=final: second 65.1s, final 41.3s, maxrss 1563 MB
+time row=19 L1=3 table=ordinary: second 51.0s, final 0.0s, maxrss 1563 MB
+time row=19 L1=3 table=final: second 45.5s, final 5.1s, maxrss 1563 MB
+time row=19 L1=6 table=ordinary: second 43.2s, final 0.1s, maxrss 1564 MB
+time row=4 L1=5 table=final: second 44.9s, final 177.4s, maxrss 1563 MB
+time row=4 L1=6 table=final: second 40.9s, final 419.1s, maxrss 1563 MB
+time row=19 L1=4 table=ordinary: second 68.0s, final 0.0s, maxrss 1564 MB
+time row=19 L1=5 table=ordinary: second 62.9s, final 0.1s, maxrss 1564 MB
+time row=19 L1=4 table=final: second 45.0s, final 42.3s, maxrss 1563 MB
+time row=6 L1=3 table=ordinary: second 70.8s, final 0.0s, maxrss 1563 MB
+time row=6 L1=3 table=final: second 75.4s, final 8.9s, maxrss 1563 MB
+time row=6 L1=6 table=ordinary: second 75.5s, final 0.2s, maxrss 1563 MB
+time row=19 L1=5 table=final: second 58.2s, final 198.7s, maxrss 1563 MB
+time row=6 L1=4 table=ordinary: second 73.5s, final 0.0s, maxrss 1563 MB
+time row=6 L1=4 table=final: second 71.1s, final 37.1s, maxrss 1563 MB
+time row=6 L1=5 table=ordinary: second 68.2s, final 0.0s, maxrss 1563 MB
+time row=19 L1=6 table=final: second 42.2s, final 463.1s, maxrss 1563 MB
+time row=18 L1=3 table=ordinary: second 65.8s, final 0.0s, maxrss 1564 MB
+time row=18 L1=3 table=final: second 71.9s, final 6.3s, maxrss 1559 MB
+time row=18 L1=6 table=ordinary: second 69.9s, final 0.1s, maxrss 1564 MB
+time row=6 L1=6 table=final: second 44.1s, final 458.8s, maxrss 1563 MB
+time row=6 L1=5 table=final: second 58.2s, final 179.0s, maxrss 1563 MB
+time row=18 L1=4 table=ordinary: second 66.0s, final 0.0s, maxrss 1563 MB
+time row=18 L1=4 table=final: second 66.4s, final 44.1s, maxrss 1563 MB
+time row=18 L1=5 table=ordinary: second 65.7s, final 0.0s, maxrss 1565 MB
+time row=8 L1=3 table=ordinary: second 67.9s, final 0.0s, maxrss 1563 MB
+time row=8 L1=3 table=final: second 71.4s, final 8.1s, maxrss 1563 MB
+time row=18 L1=5 table=final: second 57.5s, final 175.7s, maxrss 1563 MB
+time row=8 L1=6 table=ordinary: second 69.4s, final 0.2s, maxrss 1563 MB
+time row=8 L1=4 table=ordinary: second 72.4s, final 0.0s, maxrss 1563 MB
+time row=18 L1=6 table=final: second 41.4s, final 455.0s, maxrss 1563 MB
+time row=8 L1=4 table=final: second 69.4s, final 28.4s, maxrss 1562 MB
+time row=8 L1=5 table=ordinary: second 63.5s, final 0.0s, maxrss 1563 MB
+time row=16 L1=3 table=ordinary: second 70.7s, final 0.0s, maxrss 1563 MB
+time row=16 L1=3 table=final: second 68.9s, final 6.7s, maxrss 1563 MB
+time row=8 L1=5 table=final: second 61.3s, final 148.2s, maxrss 1563 MB
+time row=16 L1=6 table=ordinary: second 70.5s, final 0.1s, maxrss 1563 MB
+time row=16 L1=4 table=ordinary: second 70.7s, final 0.0s, maxrss 1563 MB
+time row=16 L1=4 table=final: second 68.0s, final 41.9s, maxrss 1563 MB
+time row=16 L1=5 table=ordinary: second 68.1s, final 0.1s, maxrss 1563 MB
+time row=16 L1=6 table=final: second 39.7s, final 453.7s, maxrss 1563 MB
+time row=16 L1=5 table=final: second 58.7s, final 173.3s, maxrss 1563 MB
+time row=10 L1=3 table=ordinary: second 67.1s, final 0.0s, maxrss 1563 MB
+time row=10 L1=3 table=final: second 68.3s, final 5.1s, maxrss 1563 MB
+time row=10 L1=6 table=ordinary: second 68.0s, final 0.3s, maxrss 1563 MB
+time row=10 L1=4 table=ordinary: second 69.8s, final 0.0s, maxrss 1563 MB
+time row=10 L1=4 table=final: second 72.3s, final 24.8s, maxrss 1563 MB
+time row=10 L1=5 table=ordinary: second 63.9s, final 0.1s, maxrss 1563 MB
+time row=10 L1=5 table=final: second 53.0s, final 209.1s, maxrss 1563 MB
+time row=14 L1=3 table=ordinary: second 73.2s, final 0.0s, maxrss 1563 MB
+time row=14 L1=3 table=final: second 73.9s, final 1.5s, maxrss 1563 MB
+time row=14 L1=6 table=ordinary: second 69.1s, final 0.3s, maxrss 1563 MB
+time row=14 L1=6 table=final: second 38.7s, final 427.7s, maxrss 1563 MB
+time row=14 L1=4 table=ordinary: second 69.3s, final 0.0s, maxrss 1563 MB
+time row=14 L1=4 table=final: second 71.7s, final 47.5s, maxrss 1563 MB
+time row=14 L1=5 table=ordinary: second 71.0s, final 0.1s, maxrss 1563 MB
+time row=8 L1=6 table=final: second 42.5s, final 1357.4s, maxrss 1565 MB
+time row=14 L1=5 table=final: second 58.4s, final 186.4s, maxrss 1563 MB
+time row=11 L1=3 table=ordinary: second 68.6s, final 0.0s, maxrss 1563 MB
+time row=11 L1=6 table=ordinary: second 66.0s, final 0.2s, maxrss 1563 MB
+time row=11 L1=3 table=final: second 73.5s, final 6.8s, maxrss 1563 MB
+time row=11 L1=4 table=ordinary: second 69.9s, final 0.0s, maxrss 1562 MB
+time row=11 L1=6 table=final: second 42.9s, final 107.7s, maxrss 1563 MB
+time row=11 L1=4 table=final: second 67.1s, final 33.0s, maxrss 1563 MB
+time row=11 L1=5 table=ordinary: second 48.8s, final 0.0s, maxrss 1563 MB
+time row=13 L1=3 table=ordinary: second 40.7s, final 0.0s, maxrss 1563 MB
+time row=13 L1=3 table=final: second 43.0s, final 3.9s, maxrss 1563 MB
+time row=13 L1=6 table=ordinary: second 41.9s, final 0.1s, maxrss 1563 MB
+time row=11 L1=5 table=final: second 58.8s, final 170.0s, maxrss 1563 MB
+time row=13 L1=4 table=ordinary: second 65.0s, final 0.0s, maxrss 1563 MB
+time row=13 L1=4 table=final: second 65.7s, final 42.9s, maxrss 1563 MB
+time row=13 L1=5 table=ordinary: second 67.6s, final 0.0s, maxrss 1563 MB
+time row=13 L1=6 table=final: second 26.0s, final 415.5s, maxrss 1563 MB
+time row=12 L1=3 table=ordinary: second 68.0s, final 0.0s, maxrss 1563 MB
+time row=13 L1=5 table=final: second 57.3s, final 158.4s, maxrss 1563 MB
+time row=12 L1=3 table=final: second 57.0s, final 6.5s, maxrss 1563 MB
+time row=12 L1=6 table=ordinary: second 67.5s, final 0.1s, maxrss 1563 MB
+time row=12 L1=4 table=ordinary: second 67.0s, final 0.0s, maxrss 1563 MB
+time row=12 L1=4 table=final: second 67.2s, final 39.7s, maxrss 1563 MB
+time row=12 L1=5 table=ordinary: second 67.3s, final 0.0s, maxrss 1563 MB
+time row=12 L1=5 table=final: second 65.7s, final 141.5s, maxrss 1564 MB
+time row=12 L1=6 table=final part=0: second 45.2s, final 0.0s, maxrss 1564 MB
+time row=10 L1=6 table=final part=0: second 54.2s, final 0.0s, maxrss 1564 MB
+time row=10 L1=6 table=final part=1: second 53.5s, final 31.9s, maxrss 1564 MB
+time row=12 L1=6 table=final part=1: second 46.1s, final 47.1s, maxrss 1564 MB
+time row=10 L1=6 table=final part=2: second 54.0s, final 33.2s, maxrss 1564 MB
+time row=12 L1=6 table=final part=2: second 44.0s, final 45.8s, maxrss 1564 MB
+time row=10 L1=6 table=final part=3: second 52.0s, final 33.6s, maxrss 1565 MB
+time row=12 L1=6 table=final part=3: second 44.4s, final 45.2s, maxrss 1564 MB
+time row=10 L1=6 table=final part=4: second 54.4s, final 33.6s, maxrss 1564 MB
+time row=12 L1=6 table=final part=4: second 44.7s, final 47.8s, maxrss 1565 MB
+time row=10 L1=6 table=final part=5: second 52.6s, final 31.8s, maxrss 1564 MB
+time row=12 L1=6 table=final part=5: second 42.6s, final 46.2s, maxrss 1564 MB
+time row=10 L1=6 table=final part=6: second 54.1s, final 30.6s, maxrss 1565 MB
+time row=12 L1=6 table=final part=6: second 44.4s, final 43.4s, maxrss 1564 MB
+time row=10 L1=6 table=final part=7: second 51.6s, final 31.8s, maxrss 1565 MB
+time row=12 L1=6 table=final part=7: second 42.3s, final 45.6s, maxrss 1564 MB

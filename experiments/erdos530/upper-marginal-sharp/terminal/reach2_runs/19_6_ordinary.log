@@ -1,0 +1,27 @@
+job row=19 L1=6 table=ordinary: M=600 seed=336 target=[32, 257, 357, 382, 432, 479, 481, 487, 491]
+  second reduction: |C1|=484 four-sets=7200074 queries=2728 |F1|=9 |U1|=36 |E1|=66 |C2|=45 core in C2=0/9 marks recorded=4/4
+    core r=25 site 500: deleted rule 1 step 2431: queried, No
+    core r=21 site 496: deleted rule 1 step 2411: queried, No
+    core r= 1 site 476: deleted rule 1 step 2310: queried, No
+    core r= 5 site 480: deleted rule 1 step 2333: queried, No
+    core r=11 site 486: deleted rule 1 step 2363: queried, No
+    core r=13 site 488: deleted rule 1 step 2372: queried, No
+    core r=17 site 492: deleted rule 1 step 2390: queried, No
+    core r= 3 site 478: deleted rule 1 step 2324: queried, No
+    core r= 9 site 484: deleted rule 1 step 2351: queried, No
+    mark r= 4 site 479: F (rule 4 step 2326)
+    mark r= 6 site 481: F (rule 4 step 2326)
+    mark r=12 site 487: F (rule 4 step 2366)
+    mark r=16 site 491: F (rule 4 step 2366)
+  C2=[32, 257, 357, 382, 432, 479, 481, 487, 491, 551, 553, 557, 564, 566, 568, 570, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600]
+  final L=2 ordinary: four-sets=3036 queries=30 |F|=6 |U|=16 |E|=4 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=4 big=2 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=2 final: four-sets=3036 queries=0 |F|=0 |U|=45 |E|=0 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=0 big=0 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=3 ordinary: four-sets=3036 queries=23 |F|=6 |U|=20 |E|=10 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=4 big=5 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=3 final: four-sets=3036 queries=0 |F|=0 |U|=45 |E|=0 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=0 big=0 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=4 ordinary: four-sets=3036 queries=21 |F|=4 |U|=29 |E|=24 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=3 big=18 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=4 final: four-sets=3036 queries=0 |F|=0 |U|=45 |E|=0 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=0 big=0 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=5 ordinary: four-sets=3036 queries=11 |F|=4 |U|=34 |E|=44 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=3 big=16 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=5 final: four-sets=3036 queries=0 |F|=0 |U|=45 |E|=0 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=0 big=0 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=6 ordinary: four-sets=3036 queries=19 |F|=0 |U|=39 |E|=11 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=4 big=5 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=6 final: four-sets=3036 queries=0 |F|=0 |U|=45 |E|=0 core live=[] core deleted (r:rule@step)=[] verdict=h-perfect comps=0 big=0 holes={} obstructions={} atoms_open=[] delete=0..0
+end row=19 L1=6 table=ordinary

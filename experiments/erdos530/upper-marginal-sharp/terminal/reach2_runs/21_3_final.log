@@ -1,0 +1,30 @@
+job row=21 L1=3 table=final: M=600 seed=336 target=[32, 257, 357, 382, 432, 529, 531, 537, 541]
+  second reduction: |C1|=484 four-sets=7200074 queries=1437 |F1|=3 |U1|=128 |E1|=49 |C2|=131 core in C2=9/9 marks recorded=0/4
+    core r=25 site 550: U
+    core r=21 site 546: U
+    core r= 1 site 526: U
+    core r= 5 site 530: U
+    core r=11 site 536: U
+    core r=13 site 538: U
+    core r=17 site 542: U
+    core r= 3 site 528: U
+    core r= 9 site 534: U
+    mark r= 4 site 529: U
+    mark r= 6 site 531: U
+    mark r=12 site 537: U
+    mark r=16 site 541: U
+  C2=[32, 257, 357, 374, 375, 382, 424, 425, 432, 457, 459, 460, 461, 462, 464, 466, 467, 469, 471, 473, 474, 476, 478, 479, 480, 481, 483, 485, 486, 487, 488, 490, 492, 494, 495, 496, 497, 499, 501, 502, 505, 506, 507, 508, 509, 511, 513, 514, 515, 516, 518, 520, 521, 522, 523, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 572, 573, 574, 575, 576, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600]
+  final L=2 ordinary: four-sets=134952 queries=213 |F|=8 |U|=11 |E|=1 core live=[] core deleted (r:rule@step)=['25:1@201', '21:1@177', '1:1@124', '5:1@168', '11:1@134', '13:1@192', '17:1@195', '3:1@130', '9:1@174'] verdict=h-perfect comps=1 big=2 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=2 final: four-sets=134952 queries=188 |F|=5 |U|=39 |E|=1 core live=[5, 11] core deleted (r:rule@step)=['25:1@164', '21:1@162', '1:1@147', '13:1@158', '17:1@160', '3:1@153', '9:1@156'] verdict=h-perfect comps=1 big=2 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=3 ordinary: four-sets=134952 queries=231 |F|=8 |U|=20 |E|=12 core live=[] core deleted (r:rule@step)=['25:1@155', '21:1@153', '1:1@138', '5:1@167', '11:1@178', '13:1@149', '17:1@151', '3:1@144', '9:1@147'] verdict=h-perfect comps=5 big=5 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=3 final: four-sets=134952 queries=59 |F|=2 |U|=90 |E|=43 core live=[25, 5, 11, 17, 3, 9] core deleted (r:rule@step)=['21:1@42', '1:1@20', '13:1@40'] verdict=h-perfect comps=17 big=6 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=4 ordinary: four-sets=134952 queries=354 |F|=8 |U|=22 |E|=20 core live=[] core deleted (r:rule@step)=['25:1@244', '21:1@232', '1:1@190', '5:1@208', '11:1@220', '13:1@223', '17:1@226', '3:1@198', '9:1@203'] verdict=h-perfect comps=4 big=12 holes={5: 1} obstructions={} atoms_open=[] delete=0..0
+  final L=4 final: four-sets=134952 queries=0 |F|=0 |U|=131 |E|=0 core live=[25, 21, 1, 5, 11, 13, 17, 3, 9] core deleted (r:rule@step)=[] verdict=h-perfect comps=0 big=0 holes={} obstructions={} atoms_open=[] delete=0..0
+    S1 point on the live core (0 induced edges; S1 has 13): not certified
+  final L=5 ordinary: four-sets=134952 queries=386 |F|=8 |U|=29 |E|=32 core live=[] core deleted (r:rule@step)=['25:1@331', '21:1@284', '1:1@242', '5:1@259', '11:1@280', '13:1@294', '17:1@308', '3:1@252', '9:1@272'] verdict=h-perfect comps=4 big=14 holes={} obstructions={} atoms_open=[] delete=0..0
+  final L=5 final: four-sets=134952 queries=0 |F|=0 |U|=131 |E|=0 core live=[25, 21, 1, 5, 11, 13, 17, 3, 9] core deleted (r:rule@step)=[] verdict=h-perfect comps=0 big=0 holes={} obstructions={} atoms_open=[] delete=0..0
+    S1 point on the live core (0 induced edges; S1 has 13): not certified
+  final L=6 ordinary: four-sets=134952 queries=412 |F|=7 |U|=41 |E|=70 core live=[25, 13] core deleted (r:rule@step)=['21:1@373', '1:1@298', '5:1@318', '11:1@343', '17:1@364', '3:1@310', '9:1@333'] verdict=undecided comps=2 big=37 holes={4: 5, 5: 3, 6: 3, 7: 3, 8: 10, 9: 14, 10: 24, 11: 33, 12: 78, 13: 88} obstructions={} atoms_open=[(34, {5: 3, 7: 3, 9: 14, 11: 33, 13: 88, 15: 105, 17: 262, 19: 264, 21: 72}, 0)] delete=0..4
+  final L=6 final: four-sets=134952 queries=0 |F|=0 |U|=131 |E|=0 core live=[25, 21, 1, 5, 11, 13, 17, 3, 9] core deleted (r:rule@step)=[] verdict=h-perfect comps=0 big=0 holes={} obstructions={} atoms_open=[] delete=0..0
+    S1 point on the live core (0 induced edges; S1 has 13): not certified
+end row=21 L1=3 table=final
