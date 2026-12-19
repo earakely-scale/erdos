@@ -1,0 +1,163 @@
+random L=6 table=ordinary k=1 layout_seed=1: search
+  try hh=3 P=576: 45 pairs with wrong initial load
+  try hh=3 P=1152: 15 pairs with wrong initial load
+  try hh=3 P=2304: 15 pairs with wrong initial load
+  chosen: T=36 V=216 helpers/record=3 w=33 P=4608 S=30 R=2057413 max_site_M=1028707 |U|=278 initial_quads=11320
+  labels=[[0, 9, 10, 12, 25, 30]]
+  max initial loads: region=21 wheel_same_position=33 wheel_two_positions=22 wheel-region=3 (<T=36; marks =T)
+  order=lex: queries=10 |E|=360 t=33 edge_free=5041 max_end_vertex_load=139<V=216 same_as_lex=True
+  order=revlex: queries=10 |E|=360 t=33 edge_free=5041 max_end_vertex_load=139<V=216 same_as_lex=True
+  order=seed:1: queries=10 |E|=360 t=33 edge_free=5041 max_end_vertex_load=139<V=216 same_as_lex=True
+  order=seed:2: queries=10 |E|=360 t=33 edge_free=5041 max_end_vertex_load=139<V=216 same_as_lex=True
+  order=seed:3: queries=10 |E|=360 t=33 edge_free=5041 max_end_vertex_load=139<V=216 same_as_lex=True
+  order=seed:4: queries=10 |E|=360 t=33 edge_free=5041 max_end_vertex_load=139<V=216 same_as_lex=True
+  order=seed:5: queries=10 |E|=360 t=33 edge_free=5041 max_end_vertex_load=139<V=216 same_as_lex=True
+  RESULT L=6 table=ordinary k=1: t=33 M=1028707 t/(MV)^(1/3)=0.0545 | DENSITY2_TIES same L,k: t=31 M=2168462 ratio=0.0399
+random L=6 table=ordinary k=2 layout_seed=1: search
+  try hh=3 P=576: 170 pairs with wrong initial load
+  try hh=3 P=1152: 59 pairs with wrong initial load
+  try hh=3 P=2304: 6 pairs with wrong initial load
+  chosen: T=36 V=216 helpers/record=3 w=33 P=4608 S=54 R=3377135 max_site_M=18574243 |U|=556 initial_quads=23873
+  labels=[[0, 4, 10, 17, 26, 28], [0, 1, 15, 34, 46, 54]]
+  max initial loads: cross-pool=3 region=20 wheel_same_position=35 wheel_two_positions=23 wheel-region=6 (<T=36; marks =T)
+  order=lex: queries=20 |E|=720 t=66 edge_free=10939 max_end_vertex_load=159<V=216 same_as_lex=True
+  order=revlex: queries=20 |E|=720 t=66 edge_free=10939 max_end_vertex_load=159<V=216 same_as_lex=True
+  order=seed:1: queries=20 |E|=720 t=66 edge_free=10939 max_end_vertex_load=159<V=216 same_as_lex=True
+  order=seed:2: queries=20 |E|=720 t=66 edge_free=10939 max_end_vertex_load=159<V=216 same_as_lex=True
+  order=seed:3: queries=20 |E|=720 t=66 edge_free=10939 max_end_vertex_load=159<V=216 same_as_lex=True
+  order=seed:4: queries=20 |E|=720 t=66 edge_free=10939 max_end_vertex_load=159<V=216 same_as_lex=True
+  order=seed:5: queries=20 |E|=720 t=66 edge_free=10939 max_end_vertex_load=159<V=216 same_as_lex=True
+  RESULT L=6 table=ordinary k=2: t=66 M=18574243 t/(MV)^(1/3)=0.0415 | DENSITY2_TIES same L,k: t=62 M=51724978961299 ratio=0.0003
+random L=6 table=ordinary k=4 layout_seed=1: search
+  try hh=3 P=576: 781 pairs with wrong initial load
+  try hh=3 P=1152: 420 pairs with wrong initial load
+  try hh=3 P=2304: 59 pairs with wrong initial load
+  try hh=3 P=4608: 12 pairs with wrong initial load
+  chosen: T=36 V=216 helpers/record=3 w=33 P=9216 S=197 R=19057615 max_site_M=657487718 |U|=1112 initial_quads=43163
+  labels=[[0, 5, 15, 21, 24, 28], [0, 1, 18, 32, 40, 52], [0, 38, 49, 79, 104, 106], [0, 35, 72, 128, 154, 197]]
+  max initial loads: cross-pool=4 region=23 wheel_same_position=35 wheel_two_positions=21 wheel-region=12 (<T=36; marks =T)
+  order=lex: queries=40 |E|=1440 t=132 edge_free=17644 max_end_vertex_load=126<V=216 same_as_lex=True
+  order=revlex: queries=40 |E|=1440 t=132 edge_free=17644 max_end_vertex_load=126<V=216 same_as_lex=True
+  order=seed:1: queries=40 |E|=1440 t=132 edge_free=17644 max_end_vertex_load=126<V=216 same_as_lex=True
+  order=seed:2: queries=40 |E|=1440 t=132 edge_free=17644 max_end_vertex_load=126<V=216 same_as_lex=True
+  order=seed:3: queries=40 |E|=1440 t=132 edge_free=17644 max_end_vertex_load=126<V=216 same_as_lex=True
+  order=seed:4: queries=40 |E|=1440 t=132 edge_free=17644 max_end_vertex_load=126<V=216 same_as_lex=True
+  order=seed:5: queries=40 |E|=1440 t=132 edge_free=17644 max_end_vertex_load=126<V=216 same_as_lex=True
+  RESULT L=6 table=ordinary k=4: t=132 M=657487718 t/(MV)^(1/3)=0.0253 | DENSITY2_TIES same L,k: t=124 M=324459379440344 ratio=0.0003
+random L=6 table=ordinary k=8 layout_seed=1: search
+  try hh=3 P=576: 1881 pairs with wrong initial load
+  try hh=3 P=1152: 359 pairs with wrong initial load
+  try hh=3 P=2304: 285 pairs with wrong initial load
+  try hh=3 P=4608: 12 pairs with wrong initial load
+  chosen: T=36 V=216 helpers/record=3 w=33 P=9216 S=310 R=30716955 max_site_M=4899354323 |U|=2224 initial_quads=88458
+  labels=[[0, 6, 10, 13, 22, 24], [0, 5, 33, 52, 60, 75], [0, 17, 51, 76, 96, 97], [0, 31, 66, 92, 129, 165], [0, 43, 84, 162, 202, 231], [0, 44, 83, 151, 183, 240], [0, 48, 136, 192, 241, 308], [0, 71, 121, 179, 256, 310]]
+  max initial loads: cross-pool=3 region=25 wheel_same_position=35 wheel_two_positions=25 wheel-region=7 (<T=36; marks =T)
+  order=lex: queries=80 |E|=2880 t=264 edge_free=36615 max_end_vertex_load=150<V=216 same_as_lex=True
+  order=revlex: queries=80 |E|=2880 t=264 edge_free=36615 max_end_vertex_load=150<V=216 same_as_lex=True
+  order=seed:1: queries=80 |E|=2880 t=264 edge_free=36615 max_end_vertex_load=150<V=216 same_as_lex=True
+  order=seed:2: queries=80 |E|=2880 t=264 edge_free=36615 max_end_vertex_load=150<V=216 same_as_lex=True
+  order=seed:3: queries=80 |E|=2880 t=264 edge_free=36615 max_end_vertex_load=150<V=216 same_as_lex=True
+  order=seed:4: queries=80 |E|=2880 t=264 edge_free=36615 max_end_vertex_load=150<V=216 same_as_lex=True
+  order=seed:5: queries=80 |E|=2880 t=264 edge_free=36615 max_end_vertex_load=150<V=216 same_as_lex=True
+  RESULT L=6 table=ordinary k=8: t=264 M=4899354323 t/(MV)^(1/3)=0.0259 | DENSITY2_TIES same L,k: t=248 M=1500075578568023 ratio=0.0004
+random L=8 table=ordinary k=1 layout_seed=1: search
+  try hh=3 P=1024: 255 pairs with wrong initial load
+  try hh=3 P=2048: 60 pairs with wrong initial load
+  try hh=3 P=4096: 60 pairs with wrong initial load
+  chosen: T=64 V=512 helpers/record=3 w=61 P=8192 S=26 R=2429145 max_site_M=1214573 |U|=446 initial_quads=39205
+  labels=[[0, 3, 7, 15, 17, 26]]
+  max initial loads: region=20 wheel_same_position=63 wheel_two_positions=24 wheel-region=4 (<T=64; marks =T)
+  order=lex: queries=10 |E|=640 t=61 edge_free=19342 max_end_vertex_load=308<V=512 same_as_lex=True
+  order=revlex: queries=10 |E|=640 t=61 edge_free=19342 max_end_vertex_load=308<V=512 same_as_lex=True
+  order=seed:1: queries=10 |E|=640 t=61 edge_free=19342 max_end_vertex_load=308<V=512 same_as_lex=True
+  order=seed:2: queries=10 |E|=640 t=61 edge_free=19342 max_end_vertex_load=308<V=512 same_as_lex=True
+  order=seed:3: queries=10 |E|=640 t=61 edge_free=19342 max_end_vertex_load=308<V=512 same_as_lex=True
+  order=seed:4: queries=10 |E|=640 t=61 edge_free=19342 max_end_vertex_load=308<V=512 same_as_lex=True
+  order=seed:5: queries=10 |E|=640 t=61 edge_free=19342 max_end_vertex_load=308<V=512 same_as_lex=True
+  RESULT L=8 table=ordinary k=1: t=61 M=1214573 t/(MV)^(1/3)=0.0715 | DENSITY2_TIES same L,k: t=59 M=2325458 ratio=0.0557
+random L=8 table=ordinary k=2 layout_seed=1: search
+  try hh=3 P=1024: 666 pairs with wrong initial load
+  try hh=3 P=2048: 318 pairs with wrong initial load
+  try hh=3 P=4096: 30 pairs with wrong initial load
+  try hh=3 P=8192: 30 pairs with wrong initial load
+  try hh=3 P=16384: 10 pairs with wrong initial load
+  try hh=3 P=32768: 72 pairs with wrong initial load
+  chosen: T=64 V=512 helpers/record=3 w=61 P=65536 S=55 R=30450001 max_site_M=167475006 |U|=892 initial_quads=62819
+  labels=[[0, 1, 7, 17, 26, 28], [0, 3, 8, 23, 41, 55]]
+  max initial loads: cross-pool=2 region=19 wheel_same_position=63 wheel_two_positions=17 wheel-region=6 (<T=64; marks =T)
+  order=lex: queries=20 |E|=1280 t=122 edge_free=23532 max_end_vertex_load=193<V=512 same_as_lex=True
+  order=revlex: queries=20 |E|=1280 t=122 edge_free=23532 max_end_vertex_load=193<V=512 same_as_lex=True
+  order=seed:1: queries=20 |E|=1280 t=122 edge_free=23532 max_end_vertex_load=193<V=512 same_as_lex=True
+  order=seed:2: queries=20 |E|=1280 t=122 edge_free=23532 max_end_vertex_load=193<V=512 same_as_lex=True
+  order=seed:3: queries=20 |E|=1280 t=122 edge_free=23532 max_end_vertex_load=193<V=512 same_as_lex=True
+  order=seed:4: queries=20 |E|=1280 t=122 edge_free=23532 max_end_vertex_load=193<V=512 same_as_lex=True
+  order=seed:5: queries=20 |E|=1280 t=122 edge_free=23532 max_end_vertex_load=193<V=512 same_as_lex=True
+  RESULT L=8 table=ordinary k=2: t=122 M=167475006 t/(MV)^(1/3)=0.0277 | DENSITY2_TIES same L,k: t=118 M=59486173728317 ratio=0.0004
+random L=8 table=ordinary k=4 layout_seed=1: search
+  try hh=3 P=1024: 1948 pairs with wrong initial load
+  try hh=3 P=2048: 935 pairs with wrong initial load
+  try hh=3 P=4096: 540 pairs with wrong initial load
+  try hh=3 P=8192: 290 pairs with wrong initial load
+  try hh=3 P=16384: 130 pairs with wrong initial load
+  chosen: T=64 V=512 helpers/record=3 w=61 P=32768 S=181 R=52362307 max_site_M=1806499592 |U|=1784 initial_quads=133587
+  labels=[[0, 6, 7, 18, 26, 31], [0, 3, 36, 45, 66, 68], [0, 35, 50, 64, 91, 107], [0, 4, 58, 98, 147, 181]]
+  max initial loads: cross-pool=3 region=21 wheel_same_position=63 wheel_two_positions=21 wheel-region=7 (<T=64; marks =T)
+  order=lex: queries=40 |E|=2560 t=244 edge_free=54431 max_end_vertex_load=233<V=512 same_as_lex=True
+  order=revlex: queries=40 |E|=2560 t=244 edge_free=54431 max_end_vertex_load=233<V=512 same_as_lex=True
+  order=seed:1: queries=40 |E|=2560 t=244 edge_free=54431 max_end_vertex_load=233<V=512 same_as_lex=True
+  order=seed:2: queries=40 |E|=2560 t=244 edge_free=54431 max_end_vertex_load=233<V=512 same_as_lex=True
+  order=seed:3: queries=40 |E|=2560 t=244 edge_free=54431 max_end_vertex_load=233<V=512 same_as_lex=True
+  order=seed:4: queries=40 |E|=2560 t=244 edge_free=54431 max_end_vertex_load=233<V=512 same_as_lex=True
+  order=seed:5: queries=40 |E|=2560 t=244 edge_free=54431 max_end_vertex_load=233<V=512 same_as_lex=True
+  RESULT L=8 table=ordinary k=4: t=244 M=1806499592 t/(MV)^(1/3)=0.0250 | DENSITY2_TIES same L,k: t=236 M=373143432513398 ratio=0.0004
+random L=10 table=ordinary k=1 layout_seed=1: search
+  try hh=3 P=1600: 720 pairs with wrong initial load
+  try hh=3 P=3200: 300 pairs with wrong initial load
+  try hh=3 P=6400: 45 pairs with wrong initial load
+  chosen: T=100 V=1000 helpers/record=3 w=97 P=12800 S=30 R=3779021 max_site_M=1889511 |U|=662 initial_quads=111295
+  labels=[[0, 9, 23, 25, 29, 30]]
+  max initial loads: region=21 wheel_same_position=99 wheel_two_positions=30 wheel-region=5 (<T=100; marks =T)
+  order=lex: queries=10 |E|=1000 t=97 edge_free=62382 max_end_vertex_load=584<V=1000 same_as_lex=True
+  order=revlex: queries=10 |E|=1000 t=97 edge_free=62382 max_end_vertex_load=584<V=1000 same_as_lex=True
+  order=seed:1: queries=10 |E|=1000 t=97 edge_free=62382 max_end_vertex_load=584<V=1000 same_as_lex=True
+  order=seed:2: queries=10 |E|=1000 t=97 edge_free=62382 max_end_vertex_load=584<V=1000 same_as_lex=True
+  order=seed:3: queries=10 |E|=1000 t=97 edge_free=62382 max_end_vertex_load=584<V=1000 same_as_lex=True
+  order=seed:4: queries=10 |E|=1000 t=97 edge_free=62382 max_end_vertex_load=584<V=1000 same_as_lex=True
+  order=seed:5: queries=10 |E|=1000 t=97 edge_free=62382 max_end_vertex_load=584<V=1000 same_as_lex=True
+  RESULT L=10 table=ordinary k=1: t=97 M=1889511 t/(MV)^(1/3)=0.0785 | DENSITY2_TIES same L,k: t=95 M=2684810 ratio=0.0684
+random L=10 table=ordinary k=2 layout_seed=1: search
+  try hh=3 P=1600: 1664 pairs with wrong initial load
+  try hh=3 P=3200: 663 pairs with wrong initial load
+  try hh=3 P=6400: 165 pairs with wrong initial load
+  try hh=3 P=12800: 45 pairs with wrong initial load
+  try hh=3 P=25600: 30 pairs with wrong initial load
+  chosen: T=100 V=1000 helpers/record=3 w=97 P=51200 S=58 R=23986133 max_site_M=131923732 |U|=1324 initial_quads=173069
+  labels=[[0, 5, 17, 25, 27, 28], [0, 6, 19, 37, 51, 58]]
+  max initial loads: cross-pool=3 region=23 wheel_same_position=99 wheel_two_positions=21 wheel-region=7 (<T=100; marks =T)
+  order=lex: queries=20 |E|=2000 t=194 edge_free=75885 max_end_vertex_load=362<V=1000 same_as_lex=True
+  order=revlex: queries=20 |E|=2000 t=194 edge_free=75885 max_end_vertex_load=362<V=1000 same_as_lex=True
+  order=seed:1: queries=20 |E|=2000 t=194 edge_free=75885 max_end_vertex_load=362<V=1000 same_as_lex=True
+  order=seed:2: queries=20 |E|=2000 t=194 edge_free=75885 max_end_vertex_load=362<V=1000 same_as_lex=True
+  order=seed:3: queries=20 |E|=2000 t=194 edge_free=75885 max_end_vertex_load=362<V=1000 same_as_lex=True
+  order=seed:4: queries=20 |E|=2000 t=194 edge_free=75885 max_end_vertex_load=362<V=1000 same_as_lex=True
+  order=seed:5: queries=20 |E|=2000 t=194 edge_free=75885 max_end_vertex_load=362<V=1000 same_as_lex=True
+  RESULT L=10 table=ordinary k=2: t=194 M=131923732 t/(MV)^(1/3)=0.0381 | DENSITY2_TIES same L,k: t=190 M=79291019952469 ratio=0.0004
+random L=10 table=ordinary k=4 layout_seed=1: search
+  try hh=3 P=1600: 3586 pairs with wrong initial load
+  try hh=3 P=3200: 2413 pairs with wrong initial load
+  try hh=3 P=6400: 1025 pairs with wrong initial load
+  try hh=3 P=12800: 183 pairs with wrong initial load
+  try hh=3 P=25600: 15 pairs with wrong initial load
+  try hh=3 P=51200: 19 pairs with wrong initial load
+  try hh=3 P=102400: 108 pairs with wrong initial load
+  chosen: T=100 V=1000 helpers/record=3 w=97 P=204800 S=179 R=297342891 max_site_M=10258329740 |U|=2648 initial_quads=303500
+  labels=[[0, 1, 4, 13, 23, 28], [0, 7, 18, 32, 52, 58], [0, 39, 47, 83, 85, 116], [0, 29, 66, 120, 137, 179]]
+  max initial loads: cross-pool=3 region=24 wheel_same_position=99 wheel_two_positions=22 wheel-region=6 (<T=100; marks =T)
+  order=lex: queries=40 |E|=4000 t=388 edge_free=110363 max_end_vertex_load=274<V=1000 same_as_lex=True
+  order=revlex: queries=40 |E|=4000 t=388 edge_free=110363 max_end_vertex_load=274<V=1000 same_as_lex=True
+  order=seed:1: queries=40 |E|=4000 t=388 edge_free=110363 max_end_vertex_load=274<V=1000 same_as_lex=True
+  order=seed:2: queries=40 |E|=4000 t=388 edge_free=110363 max_end_vertex_load=274<V=1000 same_as_lex=True
+  order=seed:3: queries=40 |E|=4000 t=388 edge_free=110363 max_end_vertex_load=274<V=1000 same_as_lex=True
+  order=seed:4: queries=40 |E|=4000 t=388 edge_free=110363 max_end_vertex_load=274<V=1000 same_as_lex=True
+  order=seed:5: queries=40 |E|=4000 t=388 edge_free=110363 max_end_vertex_load=274<V=1000 same_as_lex=True
+  RESULT L=10 table=ordinary k=4: t=388 M=10258329740 t/(MV)^(1/3)=0.0179 | DENSITY2_TIES same L,k: t=380 M=497381317440188 ratio=0.0005
