@@ -1,0 +1,51 @@
+# Part 1 (probe: the 26 minimal graphs of realize.log under three modes)
+  M1 ELpw     n=6 m= 9: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+  M2 E`]o     n=6 m= 8: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+  M3 ELrw     n=6 m=10: 3 sums: no, 4 sums: no, 3 sums + 1 difference: no
+  M4 F@U^?    n=7 m= 9: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+  M5 FLvn_    n=7 m=14: 3 sums: no, 4 sums: no, 3 sums + 1 difference: no
+  M6 GKQHhs   n=8 m=12: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+  M7 GGaPqw   n=8 m=11: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+  M8 G_LT@{   n=8 m=12: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+  M9 GWDK_{   n=8 m=11: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+ M10 GAdd@{   n=8 m=12: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+ M11 GHQK_{   n=8 m=11: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+ M12 GGMU?{   n=8 m=11: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+ M13 G@Ue@{   n=8 m=12: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+ M14 G@UeB{   n=8 m=13: 3 sums: no, 4 sums: no, 3 sums + 1 difference: no
+ M15 GL?I[W   n=8 m=10: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+ M16 GKCiSK   n=8 m=10: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+ M17 GK?X]O   n=8 m=10: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+ M18 GAY`ks   n=8 m=12: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+ M19 G@UbKs   n=8 m=12: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+ M20 G@URLS   n=8 m=12: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+ M21 G@TctG   n=8 m=11: 3 sums: no, 4 sums: yes, 3 sums + 1 difference: yes
+ M22 G@TclO   n=8 m=11: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+ M23 G@Tc|W   n=8 m=13: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+ M24 G@Td]g   n=8 m=13: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+ M25 G@Umf?   n=8 m=12: 3 sums: no, 4 sums: no, 3 sums + 1 difference: yes
+ M26 G@UeF{   n=8 m=14: 3 sums: no, 4 sums: no, 3 sums + 1 difference: no
+realizable counts 3 sums 0, 4 sums 11, 3 sums + 1 difference 22
+four sums realize ['M1', 'M2', 'M4', 'M7', 'M9', 'M11', 'M12', 'M15', 'M16', 'M17', 'M21']; three sums + one difference miss ['M3', 'M5', 'M14', 'M26']
+# Part 2 (sharpness control: a four-sum realization that is not h-perfect)
+control M1 (ELpw) with four sums: sites (6, 5, 2, 3, 1, 4), sums (9, 7, 5, 6); x = ('2/3', '1/3', '1/3', '1/3', '1/3', '1/3') satisfies every clique and odd-hole row, w = (3, 3, 3, 3, 3, 3), w.x = 7 > alpha_w = 6: NOT h-perfect
+# Part 3 (honeycomb holonomy of every simple cycle of the full support graphs)
+N=10: 318 simple cycles in the full support graphs; holonomy counts [(('half-turn', 1), 146), (('translation', 0), 59), (('translation', 1), 113)]; odd cycles exactly the half-turns; no translation by 2T
+N=20: 12059 simple cycles in the full support graphs; holonomy counts [(('half-turn', 1), 4631), (('translation', 0), 3875), (('translation', 1), 3553)]; odd cycles exactly the half-turns; no translation by 2T
+N=30: 226206 simple cycles in the full support graphs; holonomy counts [(('half-turn', 1), 89378), (('translation', 0), 71060), (('translation', 1), 65768)]; odd cycles exactly the half-turns; no translation by 2T
+# Part 4 (every edge subset)
+N=9: 231 sum triples up to reflection, 111 distinct support graphs up to isomorphism
+N=9: 472 nonempty edge subsets up to isomorphism, 14 atom classes on >=2 vertices, by order [(2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 2), (8, 4), (9, 3)]
+N=9: exact cube clipping recovered exactly the 485 stable-set indicators of these atom classes; every edge subset is h-perfect
+N=10: 344 sum triples up to reflection, 160 distinct support graphs up to isomorphism
+N=10: 1136 nonempty edge subsets up to isomorphism, 27 atom classes on >=2 vertices, by order [(2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 2), (8, 4), (9, 6), (10, 10)]
+N=10: exact cube clipping recovered exactly the 1778 stable-set indicators of these atom classes; every edge subset is h-perfect
+N=11: 489 sum triples up to reflection, 239 distinct support graphs up to isomorphism
+N=11: 2624 nonempty edge subsets up to isomorphism, 43 atom classes on >=2 vertices, by order [(2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 2), (8, 4), (9, 6), (10, 13), (11, 13)]
+N=11: exact cube clipping recovered exactly the 4377 stable-set indicators of these atom classes; every edge subset is h-perfect
+N=12: 670 sum triples up to reflection, 328 distinct support graphs up to isomorphism
+N=12: 6562 nonempty edge subsets up to isomorphism, 80 atom classes on >=2 vertices, by order [(2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 2), (8, 4), (9, 6), (10, 13), (11, 20), (12, 30)]
+N=12: exact cube clipping recovered exactly the 13746 stable-set indicators of these atom classes; every edge subset is h-perfect
+# Part 5 (full support graphs, hence all induced subgraphs)
+full support graphs on N=13: 444 classes, 30 atom classes, max atom order 13, 4754 stable-set indicators recovered; all h-perfect (so is every induced subgraph)
+All checks passed.
