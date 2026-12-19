@@ -1,0 +1,117 @@
+## Step 1: M1..M26 from realize.census_minimal (asserted 26, 21 of them on 8 vertices)
+8-vertex graphs: 12346; h-perfect (no induced M_k) 9839; non-h-perfect 2507 (= REALIZE census, asserted); bases with Delta <= 6: 8933
+## Step 2: one-vertex extensions (new vertex of minimum degree, Delta <= 6)
+extensions passing: degree 266860, connected 264256, no induced M_k 203471, odd hole or antihole 47466; distinct up to isomorphism: 19608
+clipped 19608: h-perfect 19598, minimal non-h-perfect 10
+
+## Step 3: minimal non-h-perfect graphs on 9 vertices with Delta <= 6
+N1: g6 HoCihxY  m=16  degrees [2, 3, 3, 4, 4, 4, 4, 4, 4]  fractional vertices 1  edges [(0, 1), (0, 2), (1, 6), (1, 8), (2, 5), (2, 7), (3, 4), (3, 6), (3, 7), (3, 8), (4, 5), (4, 7), (4, 8), (5, 6), (5, 7), (6, 8)]
+    certificate x=(2/3,1/3,1/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+N2: g6 HHUKb\u  m=18  degrees [2, 4, 4, 4, 4, 4, 4, 5, 5]  fractional vertices 1  edges [(0, 5), (0, 6), (1, 2), (1, 4), (1, 7), (1, 8), (2, 3), (2, 7), (2, 8), (3, 4), (3, 6), (3, 8), (4, 5), (4, 7), (5, 7), (5, 8), (6, 7), (6, 8)]
+    certificate x=(2/3,1/3,1/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+N3: g6 H`CzSXr  m=17  degrees [2, 3, 4, 4, 4, 4, 4, 4, 5]  fractional vertices 1  edges [(0, 1), (0, 7), (1, 6), (1, 8), (2, 3), (2, 5), (2, 6), (2, 8), (3, 4), (3, 5), (3, 8), (4, 5), (4, 6), (4, 7), (5, 7), (6, 8), (7, 8)]
+    certificate x=(2/3,1/3,1/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+N4: g6 H`Cy\Pr  m=17  degrees [2, 3, 4, 4, 4, 4, 4, 4, 5]  fractional vertices 1  edges [(0, 1), (0, 7), (1, 6), (1, 8), (2, 3), (2, 5), (2, 7), (2, 8), (3, 4), (3, 5), (3, 8), (4, 5), (4, 6), (4, 7), (5, 6), (6, 8), (7, 8)]
+    certificate x=(2/3,1/3,1/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 3, 3)  w.x=10 > alpha_w=9
+N5: g6 H_Chziw  m=16  degrees [2, 2, 4, 4, 4, 4, 4, 4, 4]  fractional vertices 2  edges [(0, 1), (0, 8), (1, 7), (2, 5), (2, 6), (2, 7), (2, 8), (3, 4), (3, 6), (3, 7), (3, 8), (4, 5), (4, 6), (4, 8), (5, 6), (5, 7)]
+    certificate x=(1/3,2/3,1/3,1/3,1/3,1/3,1/3,1/3,1/3)  w=(3, 4, 3, 3, 3, 3, 3, 4, 3)  w.x=11 > alpha_w=10
+N6: g6 H?QHhrO  m=12  degrees [2, 2, 2, 3, 3, 3, 3, 3, 3]  fractional vertices 1  edges [(0, 5), (0, 8), (1, 4), (1, 8), (2, 6), (2, 7), (3, 6), (3, 7), (3, 8), (4, 5), (4, 7), (5, 6)]
+    certificate x=(1/3,1/3,2/3,1/3,1/3,1/3,1/3,1/3,2/3)  w=(3, 3, 3, 3, 3, 3, 3, 3, 6)  w.x=13 > alpha_w=12
+N7: g6 H?CifAM  m=12  degrees [2, 2, 2, 2, 3, 3, 3, 3, 4]  fractional vertices 1  edges [(0, 7), (0, 8), (1, 6), (1, 7), (2, 5), (2, 7), (3, 4), (3, 6), (4, 5), (4, 8), (5, 8), (6, 8)]
+    certificate x=(1/3,1/3,1/3,2/3,1/3,1/3,1/3,2/3,1/3)  w=(3, 3, 3, 3, 3, 3, 3, 6, 3)  w.x=13 > alpha_w=12
+N8: g6 H?KQKN_  m=11  degrees [2, 2, 2, 2, 2, 3, 3, 3, 3]  fractional vertices 2  edges [(0, 7), (0, 8), (1, 6), (1, 8), (2, 4), (2, 8), (3, 4), (3, 5), (5, 6), (5, 7), (6, 7)]
+    certificate x=(1/3,1/3,1/3,1/3,2/3,1/3,1/3,1/3,2/3)  w=(3, 3, 4, 3, 4, 3, 3, 3, 6)  w.x=14 > alpha_w=13
+N9: g6 H?Ca[j_  m=11  degrees [2, 2, 2, 2, 2, 3, 3, 3, 3]  fractional vertices 2  edges [(0, 7), (0, 8), (1, 6), (1, 8), (2, 5), (2, 8), (3, 4), (3, 7), (4, 6), (5, 6), (5, 7)]
+    certificate x=(1/3,1/3,1/3,1/3,2/3,1/3,1/3,1/3,2/3)  w=(3, 3, 3, 3, 4, 3, 4, 3, 6)  w.x=14 > alpha_w=13
+N10: g6 HLvnnv{  m=27  degrees [6, 6, 6, 6, 6, 6, 6, 6, 6]  fractional vertices 1  edges [(0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (0, 8), (1, 2), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (2, 3), (2, 5), (2, 6), (2, 7), (2, 8), (3, 4), (3, 6), (3, 7), (3, 8), (4, 5), (4, 7), (4, 8), (5, 6), (5, 8), (6, 7)]
+    certificate x=(1/4,1/4,1/4,1/4,1/4,1/4,1/4,1/4,1/4)  w=(4, 4, 4, 4, 4, 4, 4, 4, 4)  w.x=9 > alpha_w=8
+
+## Step 4: realizability
+N1 (HoCihxY):
+    a: realizable, labels used d1d2d3; sites [5, 1, 9, 4, 6, 7, 3, 8, 2], sums [], differences [4, 2, 1] (895 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [9, 1, 5, 7, 3, 4, 8, 6, 2], sums [10, 9], differences [4, 1] (4370 nodes to first witness)
+    b_s1: NOT realizable (exhaustive: 1864 search nodes, 7425 pruned)
+    b_d1: NOT realizable (exhaustive: 194 search nodes, 575 pruned)
+    one_pair: NOT realizable (exhaustive: 28 search nodes, 55 pruned)
+    two_lengths: NOT realizable (exhaustive: 73 search nodes, 214 pruned)
+N2 (HHUKb\u):
+    a: NOT realizable (exhaustive: 1174 search nodes, 5830 pruned)
+    b: realizable, labels used d1d2s1s2; sites [17, 11, 5, 9, 7, 1, 15, 13, 3], sums [18, 14], differences [2, 6] (2216 nodes to first witness)
+    b_s1: NOT realizable (exhaustive: 657 search nodes, 2602 pruned)
+    b_d1: NOT realizable (exhaustive: 92 search nodes, 269 pruned)
+    one_pair: NOT realizable (exhaustive: 23 search nodes, 45 pruned)
+    two_lengths: NOT realizable (exhaustive: 31 search nodes, 88 pruned)
+N3 (H`CzSXr):
+    a: NOT realizable (exhaustive: 1293 search nodes, 6423 pruned)
+    b: realizable, labels used d1d2s1s2; sites [17, 1, 11, 5, 9, 3, 7, 15, 13], sums [18, 14], differences [2, 6] (3298 nodes to first witness)
+    b_s1: NOT realizable (exhaustive: 845 search nodes, 3353 pruned)
+    b_d1: NOT realizable (exhaustive: 115 search nodes, 338 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 33 search nodes, 94 pruned)
+N4 (H`Cy\Pr):
+    a: NOT realizable (exhaustive: 907 search nodes, 4493 pruned)
+    b: realizable, labels used d1d2s1s2; sites [10, 1, 6, 5, 7, 4, 2, 8, 3], sums [11, 9], differences [2, 1] (3306 nodes to first witness)
+    b_s1: NOT realizable (exhaustive: 686 search nodes, 2717 pruned)
+    b_d1: NOT realizable (exhaustive: 106 search nodes, 311 pruned)
+    one_pair: NOT realizable (exhaustive: 24 search nodes, 47 pruned)
+    two_lengths: NOT realizable (exhaustive: 33 search nodes, 94 pruned)
+N5 (H_Chziw):
+    a: NOT realizable (exhaustive: 3120 search nodes, 15495 pruned)
+    b: realizable, labels used d1d2s1s2; sites [17, 1, 3, 13, 11, 7, 9, 5, 15], sums [18, 12], differences [2, 4] (6180 nodes to first witness)
+    b_s1: NOT realizable (exhaustive: 1631 search nodes, 6492 pruned)
+    b_d1: NOT realizable (exhaustive: 222 search nodes, 657 pruned)
+    one_pair: NOT realizable (exhaustive: 29 search nodes, 57 pruned)
+    two_lengths: NOT realizable (exhaustive: 94 search nodes, 276 pruned)
+N6 (H?QHhrO):
+    a: realizable, labels used d1d2d3; sites [7, 9, 1, 4, 5, 6, 2, 3, 8], sums [], differences [1, 4, 2] (35 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [5, 1, 13, 25, 9, 29, 21, 17, 33], sums [34, 38], differences [8, 4] (15 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [5, 9, 3, 17, 11, 13, 15, 1, 7], sums [18], differences [2, 10] (185 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 402 search nodes, 1199 pruned)
+    one_pair: NOT realizable (exhaustive: 28 search nodes, 55 pruned)
+    two_lengths: NOT realizable (exhaustive: 157 search nodes, 466 pruned)
+N7 (H?CifAM):
+    a: realizable, labels used d1d2d3; sites [5, 3, 9, 2, 7, 8, 1, 4, 6], sums [], differences [1, 5, 2] (46 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [11, 19, 5, 1, 3, 13, 17, 7, 15], sums [18, 26], differences [2, 10] (15 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [5, 19, 15, 1, 7, 9, 17, 13, 11], sums [18], differences [6, 2] (75 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 314 search nodes, 935 pruned)
+    one_pair: NOT realizable (exhaustive: 30 search nodes, 59 pruned)
+    two_lengths: NOT realizable (exhaustive: 145 search nodes, 430 pruned)
+N8 (H?KQKN_):
+    a: realizable, labels used d1d2d3; sites [4, 6, 10, 7, 9, 2, 1, 3, 5], sums [], differences [1, 2, 5] (27 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [13, 15, 1, 9, 17, 11, 7, 5, 3], sums [18, 16], differences [2, 8] (12 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [7, 5, 8, 1, 9, 2, 4, 3, 6], sums [10], differences [1, 2] (12 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 303 search nodes, 902 pruned)
+    one_pair: NOT realizable (exhaustive: 28 search nodes, 55 pruned)
+    two_lengths: NOT realizable (exhaustive: 100 search nodes, 295 pruned)
+N9 (H?Ca[j_):
+    a: realizable, labels used d1d2d3; sites [4, 6, 11, 2, 1, 9, 7, 3, 5], sums [], differences [1, 6, 2] (19 nodes to first witness)
+    b: realizable, labels used d1d2s1s2; sites [3, 5, 9, 1, 19, 11, 13, 17, 15], sums [20, 18], differences [6, 2] (14 nodes to first witness)
+    b_s1: realizable, labels used d1d2s1; sites [1, 5, 4, 10, 9, 6, 7, 8, 3], sums [9], differences [2, 1] (21 nodes to first witness)
+    b_d1: NOT realizable (exhaustive: 1026 search nodes, 3071 pruned)
+    one_pair: NOT realizable (exhaustive: 30 search nodes, 59 pruned)
+    two_lengths: NOT realizable (exhaustive: 512 search nodes, 1531 pruned)
+N10 (HLvnnv{):
+    a: NOT realizable (exhaustive: 192 search nodes, 935 pruned)
+    b: NOT realizable (exhaustive: 1420 search nodes, 7038 pruned)
+    b_s1: NOT realizable (exhaustive: 165 search nodes, 646 pruned)
+    b_d1: NOT realizable (exhaustive: 39 search nodes, 112 pruned)
+    one_pair: NOT realizable (exhaustive: 11 search nodes, 21 pruned)
+    two_lengths: NOT realizable (exhaustive: 18 search nodes, 50 pruned)
+
+## Controls
+complement of C9 is N10 in the list; NOT realizable in all six modes.
+W7 is M26 and NOT realizable in (a) and (b) (Delta = 7 also excludes it).
+W5 plus three isolated vertices contains M3 (= W5) and is excluded as non-minimal.
+
+## Summary
+N1 HoCihxY: (a) yes, (b) yes, b_s1 no, b_d1 no [needs both sums, needs both differences]
+N2 HHUKb\u: (a) no, (b) yes, b_s1 no, b_d1 no [needs both sums, needs both differences]
+N3 H`CzSXr: (a) no, (b) yes, b_s1 no, b_d1 no [needs both sums, needs both differences]
+N4 H`Cy\Pr: (a) no, (b) yes, b_s1 no, b_d1 no [needs both sums, needs both differences]
+N5 H_Chziw: (a) no, (b) yes, b_s1 no, b_d1 no [needs both sums, needs both differences]
+N6 H?QHhrO: (a) yes, (b) yes, b_s1 yes, b_d1 no [needs both differences]
+N7 H?CifAM: (a) yes, (b) yes, b_s1 yes, b_d1 no [needs both differences]
+N8 H?KQKN_: (a) yes, (b) yes, b_s1 yes, b_d1 no [needs both differences]
+N9 H?Ca[j_: (a) yes, (b) yes, b_s1 yes, b_d1 no [needs both differences]
+N10 HLvnnv{: (a) no, (b) no, b_s1 no, b_d1 no
+Totals: minimal 10; (a) yes 5; (b) yes 9; b_s1 yes 4; b_d1 yes 0
