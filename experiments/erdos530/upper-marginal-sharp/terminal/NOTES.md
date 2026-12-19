@@ -234,6 +234,7 @@ What the census shows **[exact computation, on these hosts and targets only]**:
 - Unconditional: **√(2/3) ≈ 0.8165, unchanged.** Nothing in this file proves (C_max), Lemma 1 at q/(2−q), or (C_Γ) on any graph not already covered.
 - (C_max) for all graphs ⇒ 1/√2 ≈ 0.7071 ([../NOTES.md §7](../NOTES.md)). By Corollary U, (C_max) for 𝒯 ⇔ (C_max) for all graphs.
 - (C_Γ) at constant κq(1 + o(1)) on terminal graphs, with κ < 2/3, gives √κ by the same chain. Lemma 2's proof uses Lemma 1 only through (C_Γ), as in §4.
+- If deleting εm vertices, chosen before retention, makes every terminal graph h-perfect, the coefficient is 1/√(2−q) + ε√q, hence 1/√2 as q → 0 [paper proof, conditional]. [CONDITIONAL.md](CONDITIONAL.md)
 
 ## 7. Next steps
 
