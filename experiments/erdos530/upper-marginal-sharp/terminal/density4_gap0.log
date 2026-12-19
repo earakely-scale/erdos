@@ -1,0 +1,67 @@
+DENSITY4_GAP0: the Δ = 0 cross-pool event (P6j)
+(a) brute force, P <= 20, all w, G <= 4, all B in [1,4]
+  checks=4200 failures=0; max Pr/bound over B = 1 = 1.0000
+(b) logged rows of density4_random.log
+L=6 k=1 T=36 w=33 P=4608 P/T=128  S_j=[30]
+  sum_j G_j=0 sum_j |B_j|=0  E[#gap events]=0.0000  bound |B|w(w-1)/P=0.0000  Pr[some min gap <= G_j]=0.0000  Thm2 bound=0.3438  B_j initial segments=True  exact Pr[event]=0.0000
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 22 vs w=33]
+L=6 k=2 T=36 w=33 P=4608 P/T=128  S_j=[28, 54]
+  pool 0: S=28 sigma=57 G_(j,j')[1:1] B_j=[1] |B_j|=1
+  sum_j G_j=1 sum_j |B_j|=1  E[#gap events]=0.2292  bound |B|w(w-1)/P=0.2292  Pr[some min gap <= G_j]=0.2061  Thm2 bound=0.8479  B_j initial segments=True  exact Pr[event]=0.2061
+  least P with Pr <= 1/4: exact 3703 (P/T=103), |B|-bound 4224 (P/T=117), min-gap G_j 3703 (P/T=103), Thm2 15629 (P/T=434)
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 23 vs w=33]
+  same (hh,P), layout seeds 2-5 (not searched or load-tested): gap events=[0, 2, 0, 1]
+L=6 k=4 T=36 w=33 P=9216 P/T=256  S_j=[28, 52, 106, 197]
+  pool 0: S=28 sigma=57 G_(j,j')[1:1 2:2 3:3] B_j=[1, 2, 3] |B_j|=3
+  pool 1: S=52 sigma=105 G_(j,j')[2:1 3:2] B_j=[1] |B_j|=1
+  pool 2: S=106 sigma=213 G_(j,j')[3:1] B_j=[] |B_j|=0
+  sum_j G_j=6 sum_j |B_j|=4  E[#gap events]=0.4583  bound |B|w(w-1)/P=0.4583  Pr[some min gap <= G_j]=0.4992  Thm2 bound=1.7967  B_j initial segments=True  exact Pr[event]=0.3694
+  least P with Pr <= 1/4: exact 14739 (P/T=409), |B|-bound 16896 (P/T=469), min-gap G_j 22078 (P/T=613), Thm2 66235 (P/T=1840)
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 21 vs w=33]
+  same (hh,P), layout seeds 2-5 (not searched or load-tested): gap events=[0, 1, 0, 0]
+L=6 k=8 T=36 w=33 P=9216 P/T=256  S_j=[24, 75, 97, 165, 231, 240, 308, 310]
+  pool 0: S=24 sigma=49 G_(j,j')[1:2 2:2 3:3 4:5 5:5 6:6 7:6] B_j=[1, 2, 3, 4, 5, 6] |B_j|=6
+  pool 1: S=75 sigma=151 G_(j,j')[2:1 3:1 4:2 5:2 6:2 7:2] B_j=[1, 2] |B_j|=2
+  pool 2: S=97 sigma=195 G_(j,j')[3:1 4:1 5:1 6:2 7:2] B_j=[1, 2] |B_j|=2
+  pool 3: S=165 sigma=331 G_(j,j')[4:1 5:1 6:1 7:1] B_j=[1] |B_j|=1
+  pool 4: S=231 sigma=463 G_(j,j')[5:1 6:1 7:1] B_j=[] |B_j|=0
+  pool 5: S=240 sigma=481 G_(j,j')[6:1 7:1] B_j=[1] |B_j|=1
+  pool 6: S=308 sigma=617 G_(j,j')[7:1] B_j=[] |B_j|=0
+  sum_j G_j=14 sum_j |B_j|=12  E[#gap events]=1.3748  bound |B|w(w-1)/P=1.3750  Pr[some min gap <= G_j]=0.8014  Thm2 bound=3.6764  B_j initial segments=True  exact Pr[event]=0.7501
+  least P with Pr <= 1/4: exact 44127 (P/T=1226), |B|-bound 50688 (P/T=1408), min-gap G_j 51461 (P/T=1429), Thm2 135526 (P/T=3765)
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 25 vs w=33]
+  same (hh,P), layout seeds 2-5 (not searched or load-tested): gap events=[0, 2, 1, 1]
+L=8 k=1 T=64 w=61 P=8192 P/T=128  S_j=[26]
+  sum_j G_j=0 sum_j |B_j|=0  E[#gap events]=0.0000  bound |B|w(w-1)/P=0.0000  Pr[some min gap <= G_j]=0.0000  Thm2 bound=0.6106  B_j initial segments=True  exact Pr[event]=0.0000
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 24 vs w=61]
+L=8 k=2 T=64 w=61 P=65536 P/T=1024  S_j=[28, 55]
+  pool 0: S=28 sigma=57 G_(j,j')[1:1] B_j=[1] |B_j|=1
+  sum_j G_j=1 sum_j |B_j|=1  E[#gap events]=0.0558  bound |B|w(w-1)/P=0.0558  Pr[some min gap <= G_j]=0.0544  Thm2 bound=0.2094  B_j initial segments=True  exact Pr[event]=0.0544
+  least P with Pr <= 1/4: exact 12783 (P/T=200), |B|-bound 14640 (P/T=229), min-gap G_j 12783 (P/T=200), Thm2 54900 (P/T=858)
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 17 vs w=61]
+  same (hh,P), layout seeds 2-5 (not searched or load-tested): gap events=[0, 0, 1, 0]
+L=8 k=4 T=64 w=61 P=32768 P/T=512  S_j=[31, 68, 107, 181]
+  pool 0: S=31 sigma=63 G_(j,j')[1:1 2:2 3:3] B_j=[1, 2, 3] |B_j|=3
+  pool 1: S=68 sigma=137 G_(j,j')[2:1 3:1] B_j=[1] |B_j|=1
+  pool 2: S=107 sigma=215 G_(j,j')[3:1] B_j=[1] |B_j|=1
+  sum_j G_j=5 sum_j |B_j|=5  E[#gap events]=0.5585  bound |B|w(w-1)/P=0.5585  Pr[some min gap <= G_j]=0.4289  Thm2 bound=1.6273  B_j initial segments=True  exact Pr[event]=0.4289
+  least P with Pr <= 1/4: exact 63708 (P/T=995), |B|-bound 73200 (P/T=1144), min-gap G_j 63708 (P/T=995), Thm2 213297 (P/T=3333)
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 21 vs w=61]
+  same (hh,P), layout seeds 2-5 (not searched or load-tested): gap events=[0, 1, 0, 0]
+L=10 k=1 T=100 w=97 P=12800 P/T=128  S_j=[30]
+  sum_j G_j=0 sum_j |B_j|=0  E[#gap events]=0.0000  bound |B|w(w-1)/P=0.0000  Pr[some min gap <= G_j]=0.0000  Thm2 bound=1.0913  B_j initial segments=True  exact Pr[event]=0.0000
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 30 vs w=97]
+L=10 k=2 T=100 w=97 P=51200 P/T=512  S_j=[28, 58]
+  pool 0: S=28 sigma=57 G_(j,j')[1:1] B_j=[1] |B_j|=1
+  sum_j G_j=1 sum_j |B_j|=1  E[#gap events]=0.1819  bound |B|w(w-1)/P=0.1819  Pr[some min gap <= G_j]=0.1666  Thm2 bound=0.7093  B_j initial segments=True  exact Pr[event]=0.1666
+  least P with Pr <= 1/4: exact 32466 (P/T=325), |B|-bound 37248 (P/T=372), min-gap G_j 32466 (P/T=325), Thm2 145268 (P/T=1453)
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 21 vs w=97]
+  same (hh,P), layout seeds 2-5 (not searched or load-tested): gap events=[0, 0, 0, 0]
+L=10 k=4 T=100 w=97 P=204800 P/T=2048  S_j=[28, 58, 116, 179]
+  pool 0: S=28 sigma=57 G_(j,j')[1:1 2:2 3:3] B_j=[1, 2] |B_j|=2
+  pool 1: S=58 sigma=117 G_(j,j')[2:1 3:2] B_j=[1] |B_j|=1
+  pool 2: S=116 sigma=233 G_(j,j')[3:1] B_j=[1] |B_j|=1
+  sum_j G_j=6 sum_j |B_j|=4  E[#gap events]=0.1819  bound |B|w(w-1)/P=0.1819  Pr[some min gap <= G_j]=0.2389  Thm2 bound=0.6561  B_j initial segments=True  exact Pr[event]=0.1664
+  least P with Pr <= 1/4: exact 129597 (P/T=1296), |B|-bound 148992 (P/T=1490), min-gap G_j 194375 (P/T=1944), Thm2 537510 (P/T=5375)
+  seeded layout (seed 1): gap events=0 affected (pair, j')=0  [logged max two-position load 22 vs w=97]
+  same (hh,P), layout seeds 2-5 (not searched or load-tested): gap events=[0, 0, 0, 0]
