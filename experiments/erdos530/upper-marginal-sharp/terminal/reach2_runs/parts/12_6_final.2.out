@@ -1,0 +1,1 @@
+  final L=2 final: four-sets=5002919 queries=765 |F|=7 |U|=67 |E|=2 core live=[5] core deleted (r:rule@step)=['25:1@597', '21:1@595', '1:1@582', '11:1@708', '13:1@591', '17:1@593', '3:1@588'] verdict=h-perfect comps=2 big=2 holes={} obstructions={} atoms_open=[] delete=0..0

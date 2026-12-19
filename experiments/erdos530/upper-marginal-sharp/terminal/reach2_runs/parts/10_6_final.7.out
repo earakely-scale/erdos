@@ -1,0 +1,1 @@
+  final L=5 ordinary: four-sets=3604100 queries=1734 |F|=9 |U|=28 |E|=45 core live=[] core deleted (r:rule@step)=['25:1@865', '21:1@849', '1:1@810', '5:1@824', '13:1@836', '17:1@849'] verdict=undecided comps=1 big=28 holes={4: 15, 5: 2, 6: 2, 7: 36, 8: 9, 9: 31, 10: 12, 11: 6, 12: 4} obstructions={} atoms_open=[(19, {5: 1, 7: 36, 9: 31, 11: 6}, 0)] delete=0..2
