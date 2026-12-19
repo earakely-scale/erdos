@@ -1,0 +1,8 @@
+L=6 ordinary pools=1 helpers=no W5: t=36 |U|=216 |F|=20 r=10 Delta=5 T4=36 kappa=30 K=1 max class=36 min slack=0 bound K(T4+2Delta)=46 9r^2(T4+2Delta)=41400
+L=7 ordinary pools=1 helpers=no W5: t=49 |U|=294 |F|=20 r=10 Delta=5 T4=49 kappa=30 K=1 max class=49 min slack=0 bound K(T4+2Delta)=59 9r^2(T4+2Delta)=53100
+L=6 ordinary pools=2 helpers=no W5: t=72 |U|=432 |F|=40 r=20 Delta=5 T4=36 kappa=60 K=2 max class=36 min slack=0 bound K(T4+2Delta)=92 9r^2(T4+2Delta)=165600
+L=6 ordinary pools=1 helpers=yes W5: t=35 |U|=230 |F|=20 r=10 Delta=5 T4=36 kappa=30 K=1 max class=35 min slack=0 bound K(T4+2Delta)=46 9r^2(T4+2Delta)=41400
+L=7 ordinary pools=1 helpers=yes W5: t=48 |U|=308 |F|=20 r=10 Delta=5 T4=49 kappa=30 K=1 max class=48 min slack=0 bound K(T4+2Delta)=59 9r^2(T4+2Delta)=53100
+L=6 ordinary pools=1 helpers=yes S1: t=35 |U|=341 |F|=26 r=13 Delta=4 T4=36 kappa=39 K=1 max class=35 min slack=0 bound K(T4+2Delta)=44 9r^2(T4+2Delta)=66924
+negative control: lowered cap n_j - 1 <= act + cross - 1 fails as expected
+ALL CHECKS PASSED
