@@ -144,6 +144,7 @@ import ErdosSwarm.Erdos1084Plane
 import ErdosSwarm.Erdos1085Lenz
 import ErdosSwarm.Erdos1085Grid
 import ErdosSwarm.Erdos1087Upper
+import ErdosSwarm.Erdos1087Small
 import ErdosSwarm.Erdos1082
 import ErdosSwarm.Erdos1Lb
 import ErdosSwarm.Erdos661Lenz
