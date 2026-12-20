@@ -1,0 +1,397 @@
+== DENSITY4_HDIST: H(pi) over every wheel pair of DENSITY4_RANDOM's chosen layouts (h=3, seed 1) ==
+theta = T/2; mubar = w(w-1)/P; b = min(1, Markov, optimised MGF per (h1,h6)); sums over all pairs of all pools
+
+-- L=6 k=2 T=36 w=33 P_meas=4608 labels match density4_random.log: True
+   wheel pairs: 39006 = k*C(6w,2); Delta=0 (pool,pair) incidences, excluded from H: 0
+   same-position pairs 990: mean H 0.1667, max H 1, fraction h6>0 0.000000
+     H histogram: 0:825 1:165
+     (h1,h6) counts: (0,0):825 (1,0):165
+   two-position  pairs 38016: mean H 0.4866, max H 6, fraction h6>0 0.013705
+     H histogram: 0:22121 1:15374 6:521
+     (h1,h6) counts: (0,0):22121 (0,1):521 (1,0):15374
+   pairs with h6>0: 521 (0.013357); max h6 on a pair: 1
+   realised cross-pool ww load L'(pi) at P_meas: max 18 at (pool, a, b, delta) = (1, 18135138, 18323979, 188841); pairs with L' >= theta: 1
+   union sum at P_meas: 39.8; share of it from pairs with h6=0: 2.479e-11; least P/T for the h6=0 pairs alone (fixed dist): 12.24
+   union sum on the grid P=T*2^i (layout rebuilt at each P): 576:276 1152:150 2304:73.2 4608:39.8 9216:14.1 18432:5.45 36864:2.21 73728:1.21 147456:0.274
+   P_sum/T (fixed dist) 2722 | P_grid/T 4096.0 | P_worst/T 4.869e+04 (Markov 7.667e+05, Chernoff 4.869e+04; = density4_tail.log) | P_worst,optMGF/T 4.868e+04 | P_meas/T 128
+   spot checks (ww_j'(delta) counted from the sites == m N(Delta), asserted):
+    pool 1 pair (18174813,18526556) delta=351743 h1=1 h6=0 H=1 | j'=0:(Delta=6171,e=-4,m=1,ww=0)
+    pool 0 pair (907296,912353) delta=5057 h1=0 h6=0 H=0 | j'=1:(Delta=46,e=43,m=0,ww=0)
+    pool 1 pair (18174828,18256469) delta=81641 h1=1 h6=0 H=1 | j'=0:(Delta=1432,e=17,m=1,ww=0)
+    pool 1 pair (18503013,18503058) delta=45 h1=0 h6=0 H=0 | j'=0:(Delta=1,e=-12,m=0,ww=0)
+    pool 1 pair (18265882,18372258) delta=106376 h1=0 h6=0 H=0 | j'=0:(Delta=1866,e=14,m=0,ww=0)
+    pool 1 pair (18151923,18265843) delta=113920 h1=0 h6=0 H=0 | j'=0:(Delta=1999,e=-23,m=0,ww=0)
+    pool 1 pair (18265843,18372246) delta=106403 h1=1 h6=0 H=1 | j'=0:(Delta=1867,e=-16,m=1,ww=0)
+    pool 0 pair (837392,842689) delta=5297 h1=0 h6=0 H=0 | j'=1:(Delta=49,e=-44,m=0,ww=0)
+    pool 0 pair (684176,924444) delta=240268 h1=0 h6=0 H=0 | j'=1:(Delta=2204,e=32,m=0,ww=0)
+    pool 0 pair (725383,883055) delta=157672 h1=0 h6=0 H=0 | j'=1:(Delta=1447,e=-51,m=0,ww=0)
+    pool 1 pair (18174814,18204297) delta=29483 h1=0 h6=0 H=0 | j'=0:(Delta=517,e=14,m=0,ww=0)
+    pool 0 pair (742312,742340) delta=28 h1=0 h6=0 H=0 | j'=1:(Delta=0,e=28,m=0,ww=0)
+    pool 0 pair (856825,937423) delta=80598 h1=0 h6=0 H=0 | j'=1:(Delta=739,e=47,m=0,ww=0)
+    pool 0 pair (879625,879642) delta=17 h1=0 h6=0 H=0 | j'=1:(Delta=0,e=17,m=0,ww=0)
+    pool 1 pair (18263540,18327140) delta=63600 h1=0 h6=0 H=0 | j'=0:(Delta=1116,e=-12,m=0,ww=0)
+    pool 1 pair (18174814,18250929) delta=76115 h1=0 h6=0 H=0 | j'=0:(Delta=1335,e=20,m=0,ww=0)
+    pool 0 pair (901741,921349) delta=19608 h1=1 h6=0 H=1 | j'=1:(Delta=180,e=-12,m=1,ww=0)
+    pool 1 pair (18160241,18323926) delta=163685 h1=0 h6=0 H=0 | j'=0:(Delta=2872,e=-19,m=0,ww=0)
+    pool 0 pair (924453,928712) delta=4259 h1=1 h6=0 H=1 | j'=1:(Delta=39,e=8,m=1,ww=0)
+    pool 0 pair (924427,928712) delta=4285 h1=1 h6=0 H=1 | j'=1:(Delta=39,e=34,m=1,ww=0)
+    pool 0 pair (726038,837416) delta=111378 h1=1 h6=0 H=1 | j'=1:(Delta=1022,e=-20,m=1,ww=0)
+    pool 0 pair (842699,851997) delta=9298 h1=1 h6=0 H=1 | j'=1:(Delta=85,e=33,m=1,ww=1)
+    pool 0 pair (842693,901769) delta=59076 h1=0 h6=0 H=0 | j'=1:(Delta=542,e=-2,m=0,ww=0)
+    pool 0 pair (856825,901767) delta=44942 h1=1 h6=0 H=1 | j'=1:(Delta=412,e=34,m=1,ww=0)
+    pool 0 pair (826290,942009) delta=115719 h1=1 h6=0 H=1 | j'=1:(Delta=1062,e=-39,m=1,ww=2)
+    pool 0 pair (788425,851984) delta=63559 h1=1 h6=0 H=1 | j'=1:(Delta=583,e=12,m=1,ww=1)
+    pool 1 pair (18242665,18503046) delta=260381 h1=0 h6=0 H=0 | j'=0:(Delta=4568,e=5,m=0,ww=0)
+    pool 0 pair (753387,760562) delta=7175 h1=1 h6=0 H=1 | j'=1:(Delta=66,e=-19,m=1,ww=1)
+    pool 1 pair (18135152,18260323) delta=125171 h1=0 h6=0 H=0 | j'=0:(Delta=2196,e=-1,m=0,ww=0)
+    pool 0 pair (684200,707723) delta=23523 h1=0 h6=0 H=0 | j'=1:(Delta=216,e=-21,m=0,ww=0)
+    pool 0 pair (902653,926597) delta=23944 h1=0 h6=0 H=0 | j'=1:(Delta=220,e=-36,m=0,ww=0)
+    pool 1 pair (18209366,18209400) delta=34 h1=0 h6=0 H=0 | j'=0:(Delta=1,e=-23,m=0,ww=0)
+    pool 0 pair (757103,764103) delta=7000 h1=0 h6=0 H=0 | j'=1:(Delta=64,e=24,m=0,ww=0)
+    pool 1 pair (18323925,18397827) delta=73902 h1=0 h6=0 H=0 | j'=0:(Delta=1297,e=-27,m=0,ww=0)
+    pool 1 pair (18242665,18250949) delta=8284 h1=0 h6=0 H=0 | j'=0:(Delta=145,e=19,m=0,ww=0)
+    pool 0 pair (753152,760569) delta=7417 h1=0 h6=0 H=0 | j'=1:(Delta=68,e=5,m=0,ww=0)
+    pool 0 pair (742316,757103) delta=14787 h1=0 h6=0 H=0 | j'=1:(Delta=136,e=-37,m=0,ww=0)
+    pool 1 pair (18151977,18260270) delta=108293 h1=1 h6=0 H=1 | j'=0:(Delta=1900,e=-7,m=1,ww=0)
+    pool 1 pair (18161767,18372246) delta=210479 h1=1 h6=0 H=1 | j'=0:(Delta=3693,e=-22,m=1,ww=0)
+    pool 0 pair (841623,921377) delta=79754 h1=1 h6=0 H=1 | j'=1:(Delta=732,e=-34,m=1,ww=0)
+
+-- L=6 k=4 T=36 w=33 P_meas=9216 labels match density4_random.log: True
+   wheel pairs: 78012 = k*C(6w,2); Delta=0 (pool,pair) incidences, excluded from H: 0
+   same-position pairs 1980: mean H 0.3833, max H 6, fraction h6>0 0.016667
+     H histogram: 0:1518 1:297 2:132 6:33
+     (h1,h6) counts: (0,0):1518 (0,1):33 (1,0):297 (2,0):132
+   two-position  pairs 76032: mean H 0.9507, max H 13, fraction h6>0 0.029987
+     H histogram: 0:28193 1:34612 2:10236 3:711 6:1337 7:790 8:84 12:54 13:15
+     (h1,h6) counts: (0,0):28193 (0,1):1337 (0,2):54 (1,0):34612 (1,1):790 (1,2):15 (2,0):10236 (2,1):84 (3,0):711
+   pairs with h6>0: 2313 (0.029649); max h6 on a pair: 2
+   realised cross-pool ww load L'(pi) at P_meas: max 12 at (pool, a, b, delta) = (2, 461525964, 461744794, 218830); pairs with L' >= theta: 0
+   union sum at P_meas: 77.54; share of it from pairs with h6=0: 2.969e-11; least P/T for the h6=0 pairs alone (fixed dist): 26.15
+   union sum on the grid P=T*2^i (layout rebuilt at each P): 576:1.5e+03 1152:606 2304:384 4608:206 9216:77.5 18432:30.9 36864:10.7 73728:3.14 147456:1.08 294912:0.373
+   P_sum/T (fixed dist) 7643 | P_grid/T 8192.0 | P_worst/T 2.319e+05 (Markov 4.6e+06, Chernoff 2.319e+05; = density4_tail.log) | P_worst,optMGF/T 2.318e+05 | P_meas/T 256
+   spot checks (ww_j'(delta) counted from the sites == m N(Delta), asserted):
+    pool 0 pair (1045006,1243029) delta=198023 h1=1 h6=0 H=1 | j'=1:(Delta=1886,e=-7,m=0,ww=0) j'=2:(Delta=930,e=-67,m=0,ww=0) j'=3:(Delta=501,e=128,m=1,ww=0)
+    pool 0 pair (1116261,1215555) delta=99294 h1=0 h6=0 H=0 | j'=1:(Delta=946,e=-36,m=0,ww=0) j'=2:(Delta=466,e=36,m=0,ww=0) j'=3:(Delta=251,e=149,m=0,ww=0)
+    pool 3 pair (654825651,655295468) delta=469817 h1=1 h6=0 H=1 | j'=0:(Delta=8242,e=23,m=1,ww=0) j'=1:(Delta=4474,e=47,m=0,ww=0) j'=2:(Delta=2206,e=-61,m=0,ww=0)
+    pool 2 pair (461526068,462235997) delta=709929 h1=1 h6=0 H=1 | j'=0:(Delta=12455,e=-6,m=1,ww=0) j'=1:(Delta=6761,e=24,m=0,ww=0) j'=3:(Delta=1797,e=114,m=0,ww=0)
+    pool 2 pair (461093440,462510286) delta=1416846 h1=1 h6=0 H=1 | j'=0:(Delta=24857,e=-3,m=1,ww=0) j'=1:(Delta=13494,e=-24,m=0,ww=0) j'=3:(Delta=3587,e=-19,m=0,ww=0)
+    pool 1 pair (211248360,212005095) delta=756735 h1=1 h6=0 H=1 | j'=0:(Delta=13276,e=3,m=1,ww=0) j'=2:(Delta=3553,e=-54,m=0,ww=0) j'=3:(Delta=1916,e=-85,m=0,ww=0)
+    pool 2 pair (460813091,460813159) delta=68 h1=0 h6=0 H=0 | j'=0:(Delta=1,e=11,m=0,ww=0) j'=1:(Delta=1,e=-37,m=0,ww=0) j'=3:(Delta=0,e=68,m=0,ww=0)
+    pool 1 pair (211262555,211892101) delta=629546 h1=1 h6=0 H=1 | j'=0:(Delta=11045,e=-19,m=1,ww=0) j'=2:(Delta=2956,e=-82,m=0,ww=0) j'=3:(Delta=1594,e=-84,m=0,ww=0)
+    pool 2 pair (461906808,462235999) delta=329191 h1=1 h6=0 H=1 | j'=0:(Delta=5775,e=16,m=1,ww=0) j'=1:(Delta=3135,e=16,m=0,ww=0) j'=3:(Delta=833,e=156,m=0,ww=0)
+    pool 2 pair (460741523,461526002) delta=784479 h1=0 h6=0 H=0 | j'=0:(Delta=13763,e=-12,m=0,ww=0) j'=1:(Delta=7471,e=24,m=0,ww=0) j'=3:(Delta=1986,e=9,m=0,ww=0)
+    pool 0 pair (900877,1178334) delta=277457 h1=0 h6=0 H=0 | j'=1:(Delta=2642,e=47,m=0,ww=0) j'=2:(Delta=1303,e=-82,m=0,ww=0) j'=3:(Delta=702,e=167,m=0,ww=0)
+    pool 0 pair (853315,1242083) delta=388768 h1=0 h6=0 H=0 | j'=1:(Delta=3703,e=-47,m=0,ww=0) j'=2:(Delta=1825,e=43,m=0,ww=0) j'=3:(Delta=984,e=88,m=0,ww=0)
+    pool 0 pair (1185817,1231987) delta=46170 h1=0 h6=0 H=0 | j'=1:(Delta=440,e=-30,m=0,ww=0) j'=2:(Delta=217,e=-51,m=0,ww=0) j'=3:(Delta=117,e=-45,m=0,ww=0)
+    pool 0 pair (853320,1129081) delta=275761 h1=1 h6=0 H=1 | j'=1:(Delta=2626,e=31,m=1,ww=0) j'=2:(Delta=1295,e=-74,m=0,ww=0) j'=3:(Delta=698,e=51,m=0,ww=0)
+    pool 0 pair (925083,1185811) delta=260728 h1=0 h6=0 H=0 | j'=1:(Delta=2483,e=13,m=0,ww=0) j'=2:(Delta=1224,e=16,m=0,ww=0) j'=3:(Delta=660,e=28,m=0,ww=0)
+    pool 3 pair (654221338,656340174) delta=2118836 h1=0 h6=0 H=0 | j'=0:(Delta=37173,e=-25,m=0,ww=0) j'=1:(Delta=20179,e=41,m=0,ww=0) j'=2:(Delta=9948,e=-88,m=0,ww=0)
+    pool 1 pair (211808535,212010995) delta=202460 h1=1 h6=0 H=1 | j'=0:(Delta=3552,e=-4,m=1,ww=0) j'=2:(Delta=951,e=-103,m=0,ww=0) j'=3:(Delta=513,e=-175,m=0,ww=0)
+    pool 2 pair (460730447,461906846) delta=1176399 h1=1 h6=0 H=1 | j'=0:(Delta=20639,e=-24,m=1,ww=0) j'=1:(Delta=11204,e=-21,m=0,ww=0) j'=3:(Delta=2978,e=89,m=0,ww=0)
+    pool 3 pair (655556366,656564603) delta=1008237 h1=1 h6=0 H=1 | j'=0:(Delta=17688,e=21,m=1,ww=0) j'=1:(Delta=9602,e=27,m=0,ww=0) j'=2:(Delta=4734,e=-105,m=0,ww=0)
+    pool 3 pair (656564441,657028659) delta=464218 h1=1 h6=0 H=1 | j'=0:(Delta=8144,e=10,m=1,ww=0) j'=1:(Delta=4421,e=13,m=0,ww=0) j'=2:(Delta=2179,e=91,m=0,ww=0)
+    pool 2 pair (461632355,462235893) delta=603538 h1=0 h6=0 H=0 | j'=0:(Delta=10588,e=22,m=0,ww=0) j'=1:(Delta=5748,e=-2,m=0,ww=0) j'=3:(Delta=1528,e=-22,m=0,ww=0)
+    pool 1 pair (211210358,211505513) delta=295155 h1=1 h6=0 H=1 | j'=0:(Delta=5178,e=9,m=1,ww=0) j'=2:(Delta=1386,e=-63,m=0,ww=0) j'=3:(Delta=747,e=90,m=0,ww=0)
+    pool 1 pair (211677390,211808555) delta=131165 h1=0 h6=0 H=0 | j'=0:(Delta=2301,e=8,m=0,ww=0) j'=2:(Delta=616,e=-43,m=0,ww=0) j'=3:(Delta=332,e=25,m=0,ww=0)
+    pool 3 pair (654221301,656127733) delta=1906432 h1=2 h6=0 H=2 | j'=0:(Delta=33446,e=10,m=1,ww=0) j'=1:(Delta=18156,e=52,m=1,ww=0) j'=2:(Delta=8950,e=82,m=0,ww=0)
+    pool 3 pair (654047071,654968283) delta=921212 h1=0 h6=0 H=0 | j'=0:(Delta=16162,e=-22,m=0,ww=0) j'=1:(Delta=8773,e=47,m=0,ww=0) j'=2:(Delta=4325,e=-13,m=0,ww=0)
+    pool 3 pair (654002471,657487556) delta=3485085 h1=1 h6=0 H=1 | j'=0:(Delta=61142,e=-9,m=1,ww=0) j'=1:(Delta=33191,e=30,m=0,ww=0) j'=2:(Delta=16362,e=-21,m=0,ww=0)
+    pool 2 pair (461526043,461695804) delta=169761 h1=1 h6=0 H=1 | j'=0:(Delta=2978,e=15,m=1,ww=0) j'=1:(Delta=1617,e=-24,m=0,ww=0) j'=3:(Delta=430,e=-89,m=0,ww=0)
+    pool 0 pair (1129102,1231971) delta=102869 h1=1 h6=0 H=1 | j'=1:(Delta=980,e=-31,m=1,ww=0) j'=2:(Delta=483,e=-10,m=0,ww=0) j'=3:(Delta=260,e=169,m=0,ww=0)
+    pool 1 pair (211207418,211677390) delta=469972 h1=1 h6=0 H=1 | j'=0:(Delta=8245,e=7,m=1,ww=0) j'=2:(Delta=2206,e=94,m=0,ww=0) j'=3:(Delta=1190,e=-78,m=0,ww=0)
+    pool 0 pair (925099,1185817) delta=260718 h1=0 h6=0 H=0 | j'=1:(Delta=2483,e=3,m=0,ww=0) j'=2:(Delta=1224,e=6,m=0,ww=0) j'=3:(Delta=660,e=18,m=0,ww=0)
+    pool 2 pair (462110755,462510343) delta=399588 h1=0 h6=0 H=0 | j'=0:(Delta=7010,e=18,m=0,ww=0) j'=1:(Delta=3806,e=-42,m=0,ww=0) j'=3:(Delta=1012,e=-152,m=0,ww=0)
+    pool 0 pair (1215550,1296267) delta=80717 h1=0 h6=0 H=0 | j'=1:(Delta=769,e=-28,m=0,ww=0) j'=2:(Delta=379,e=-10,m=0,ww=0) j'=3:(Delta=204,e=137,m=0,ww=0)
+    pool 1 pair (211315109,211505525) delta=190416 h1=2 h6=0 H=2 | j'=0:(Delta=3341,e=-21,m=1,ww=0) j'=2:(Delta=894,e=-6,m=0,ww=0) j'=3:(Delta=482,e=26,m=1,ww=0)
+    pool 2 pair (461695804,462235931) delta=540127 h1=2 h6=0 H=2 | j'=0:(Delta=9476,e=-5,m=1,ww=0) j'=1:(Delta=5144,e=7,m=0,ww=0) j'=3:(Delta=1367,e=162,m=1,ww=0)
+    pool 2 pair (460916396,461632289) delta=715893 h1=0 h6=0 H=0 | j'=0:(Delta=12560,e=-27,m=0,ww=0) j'=1:(Delta=6818,e=3,m=0,ww=0) j'=3:(Delta=1812,e=153,m=0,ww=0)
+    pool 0 pair (873736,1364569) delta=490833 h1=0 h6=0 H=0 | j'=1:(Delta=4675,e=-42,m=0,ww=0) j'=2:(Delta=2304,e=81,m=0,ww=0) j'=3:(Delta=1243,e=-152,m=0,ww=0)
+    pool 0 pair (873749,1318492) delta=444743 h1=0 h6=0 H=0 | j'=1:(Delta=4236,e=-37,m=0,ww=0) j'=2:(Delta=2088,e=-1,m=0,ww=0) j'=3:(Delta=1126,e=-27,m=0,ww=0)
+    pool 3 pair (656127571,656383963) delta=256392 h1=2 h6=0 H=2 | j'=0:(Delta=4498,e=6,m=1,ww=1) j'=1:(Delta=2442,e=-18,m=1,ww=0) j'=2:(Delta=1204,e=-60,m=0,ww=0)
+    pool 1 pair (211677390,211955753) delta=278363 h1=0 h6=0 H=0 | j'=0:(Delta=4884,e=-25,m=0,ww=0) j'=2:(Delta=1307,e=-28,m=0,ww=0) j'=3:(Delta=705,e=-112,m=0,ww=0)
+    pool 2 pair (461066815,461267382) delta=200567 h1=3 h6=0 H=3 | j'=0:(Delta=3519,e=-16,m=1,ww=0) j'=1:(Delta=1910,e=17,m=1,ww=0) j'=3:(Delta=508,e=-93,m=1,ww=0)
+
+-- L=6 k=8 T=36 w=33 P_meas=9216 labels match density4_random.log: True
+   wheel pairs: 156024 = k*C(6w,2); Delta=0 (pool,pair) incidences, excluded from H: 0
+   same-position pairs 3960: mean H 0.9500, max H 7, fraction h6>0 0.041667
+     H histogram: 0:1617 1:1782 2:297 3:99 6:66 7:99
+     (h1,h6) counts: (0,0):1617 (0,1):66 (1,0):1782 (1,1):99 (2,0):297 (3,0):99
+   two-position  pairs 152064: mean H 1.3495, max H 15, fraction h6>0 0.037359
+     H histogram: 0:34961 1:67184 2:34773 3:8398 4:986 5:79 6:2271 7:2429 8:771 9:131 10:17 12:36 13:20 14:6 15:2
+     (h1,h6) counts: (0,0):34961 (0,1):2269 (0,2):36 (1,0):67184 (1,1):2429 (1,2):20 (2,0):34773 (2,1):771 (2,2):6 (3,0):8398 (3,1):131 (3,2):2 (4,0):986 (4,1):17 (5,0):79 (6,0):2
+   pairs with h6>0: 5846 (0.037469); max h6 on a pair: 2
+   realised cross-pool ww load L'(pi) at P_meas: max 12 at (pool, a, b, delta) = (2, 1477552583, 1477690469, 137886); pairs with L' >= theta: 0
+   union sum at P_meas: 193.9; share of it from pairs with h6=0: 3.534e-10; least P/T for the h6=0 pairs alone (fixed dist): 38.56
+   union sum on the grid P=T*2^i (layout rebuilt at each P): 576:4.95e+03 1152:1.99e+03 2304:949 4608:842 9216:194 18432:89.2 36864:24.2 73728:9.6 147456:2.72 294912:1.05 589824:0.377
+   P_sum/T (fixed dist) 1.388e+04 | P_grid/T 16384.0 | P_worst/T 8.588e+05 (Markov 2.147e+07, Chernoff 8.588e+05; = density4_tail.log) | P_worst,optMGF/T 8.588e+05 | P_meas/T 256
+   spot checks (ww_j'(delta) counted from the sites == m N(Delta), asserted):
+    pool 7 pair (4894977826,4895120035) delta=142209 h1=2 h6=0 H=2 | j'=0:(Delta=2902,e=11,m=1,ww=0) j'=1:(Delta=942,e=-33,m=1,ww=0) j'=2:(Delta=729,e=54,m=0,ww=0) j'=3:(Delta=430,e=-121,m=0,ww=0) j'=4:(Delta=307,e=68,m=0,ww=0) j'=5:(Delta=296,e=-167,m=0,ww=0) j'=6:(Delta=230,e=299,m=0,ww=0)
+    pool 0 pair (912604,969756) delta=57152 h1=1 h6=0 H=1 | j'=1:(Delta=378,e=74,m=0,ww=0) j'=2:(Delta=293,e=17,m=1,ww=0) j'=3:(Delta=173,e=-111,m=0,ww=0) j'=4:(Delta=123,e=203,m=0,ww=0) j'=5:(Delta=119,e=-87,m=0,ww=0) j'=6:(Delta=93,e=-229,m=0,ww=0) j'=7:(Delta=92,e=20,m=0,ww=0)
+    pool 1 pair (709816645,709983830) delta=167185 h1=1 h6=0 H=1 | j'=0:(Delta=3412,e=-3,m=1,ww=1) j'=2:(Delta=857,e=70,m=0,ww=0) j'=3:(Delta=505,e=30,m=0,ww=0) j'=4:(Delta=361,e=42,m=0,ww=0) j'=5:(Delta=348,e=-203,m=0,ww=0) j'=6:(Delta=271,e=-22,m=0,ww=0) j'=7:(Delta=269,e=136,m=0,ww=0)
+    pool 6 pair (4158750145,4159066221) delta=316076 h1=1 h6=0 H=1 | j'=0:(Delta=6451,e=-23,m=0,ww=0) j'=1:(Delta=2093,e=33,m=1,ww=0) j'=2:(Delta=1621,e=-19,m=0,ww=0) j'=3:(Delta=955,e=-29,m=0,ww=0) j'=4:(Delta=683,e=-153,m=0,ww=0) j'=5:(Delta=657,e=59,m=0,ww=0) j'=7:(Delta=509,e=-13,m=0,ww=0)
+    pool 3 pair (2309885543,2309885580) delta=37 h1=1 h6=0 H=1 | j'=0:(Delta=1,e=-12,m=1,ww=0) j'=1:(Delta=0,e=37,m=0,ww=0) j'=2:(Delta=0,e=37,m=0,ww=0) j'=4:(Delta=0,e=37,m=0,ww=0) j'=5:(Delta=0,e=37,m=0,ww=0) j'=6:(Delta=0,e=37,m=0,ww=0) j'=7:(Delta=0,e=37,m=0,ww=0)
+    pool 0 pair (812123,998753) delta=186630 h1=1 h6=0 H=1 | j'=1:(Delta=1236,e=-6,m=0,ww=0) j'=2:(Delta=957,e=15,m=0,ww=0) j'=3:(Delta=564,e=-54,m=0,ww=0) j'=4:(Delta=403,e=41,m=1,ww=0) j'=5:(Delta=388,e=2,m=0,ww=0) j'=6:(Delta=302,e=296,m=0,ww=0) j'=7:(Delta=301,e=-291,m=0,ww=0)
+    pool 4 pair (2863769487,2866912913) delta=3143426 h1=1 h6=0 H=1 | j'=0:(Delta=64152,e=-22,m=1,ww=0) j'=1:(Delta=20817,e=59,m=0,ww=0) j'=2:(Delta=16120,e=26,m=0,ww=0) j'=3:(Delta=9497,e=-81,m=0,ww=0) j'=5:(Delta=6535,e=91,m=0,ww=0) j'=6:(Delta=5095,e=-189,m=0,ww=0) j'=7:(Delta=5062,e=-76,m=0,ww=0)
+    pool 3 pair (2310813740,2311058515) delta=244775 h1=0 h6=0 H=0 | j'=0:(Delta=4995,e=20,m=0,ww=0) j'=1:(Delta=1621,e=4,m=0,ww=0) j'=2:(Delta=1255,e=50,m=0,ww=0) j'=4:(Delta=529,e=-152,m=0,ww=0) j'=5:(Delta=509,e=-54,m=0,ww=0) j'=6:(Delta=397,e=-174,m=0,ww=0) j'=7:(Delta=394,e=101,m=0,ww=0)
+    pool 4 pair (2865603086,2866730491) delta=1127405 h1=1 h6=0 H=1 | j'=0:(Delta=23008,e=13,m=1,ww=0) j'=1:(Delta=7466,e=39,m=0,ww=0) j'=2:(Delta=5782,e=-85,m=0,ww=0) j'=3:(Delta=3406,e=19,m=0,ww=0) j'=5:(Delta=2344,e=-59,m=0,ww=0) j'=6:(Delta=1827,e=146,m=0,ww=0) j'=7:(Delta=1815,e=290,m=0,ww=0)
+    pool 1 pair (710175869,710175944) delta=75 h1=0 h6=0 H=0 | j'=0:(Delta=2,e=-23,m=0,ww=0) j'=2:(Delta=0,e=75,m=0,ww=0) j'=3:(Delta=0,e=75,m=0,ww=0) j'=4:(Delta=0,e=75,m=0,ww=0) j'=5:(Delta=0,e=75,m=0,ww=0) j'=6:(Delta=0,e=75,m=0,ww=0) j'=7:(Delta=0,e=75,m=0,ww=0)
+    pool 5 pair (3479647683,3480924396) delta=1276713 h1=2 h6=0 H=2 | j'=0:(Delta=26055,e=18,m=1,ww=0) j'=1:(Delta=8455,e=8,m=1,ww=0) j'=2:(Delta=6547,e=48,m=0,ww=0) j'=3:(Delta=3857,e=46,m=0,ww=0) j'=4:(Delta=2757,e=222,m=0,ww=0) j'=6:(Delta=2069,e=140,m=0,ww=0) j'=7:(Delta=2056,e=-63,m=0,ww=0)
+    pool 0 pair (883596,1137187) delta=253591 h1=0 h6=0 H=0 | j'=1:(Delta=1679,e=62,m=0,ww=0) j'=2:(Delta=1300,e=91,m=0,ww=0) j'=3:(Delta=766,e=45,m=0,ww=0) j'=4:(Delta=548,e=-133,m=0,ww=0) j'=5:(Delta=527,e=104,m=0,ww=0) j'=6:(Delta=411,e=4,m=0,ww=0) j'=7:(Delta=408,e=223,m=0,ww=0)
+    pool 6 pair (4157496882,4160183541) delta=2686659 h1=2 h6=0 H=2 | j'=0:(Delta=54830,e=-11,m=1,ww=0) j'=1:(Delta=17792,e=67,m=0,ww=0) j'=2:(Delta=13778,e=-51,m=1,ww=0) j'=3:(Delta=8117,e=-68,m=0,ww=0) j'=4:(Delta=5803,e=-130,m=0,ww=0) j'=5:(Delta=5586,e=-207,m=0,ww=0) j'=7:(Delta=4326,e=213,m=0,ww=0)
+    pool 1 pair (709402205,709672888) delta=270683 h1=1 h6=0 H=1 | j'=0:(Delta=5524,e=7,m=1,ww=0) j'=2:(Delta=1388,e=23,m=0,ww=0) j'=3:(Delta=818,e=-75,m=0,ww=0) j'=4:(Delta=585,e=-172,m=0,ww=0) j'=5:(Delta=563,e=-120,m=0,ww=0) j'=6:(Delta=439,e=-180,m=0,ww=0) j'=7:(Delta=436,e=-73,m=0,ww=0)
+    pool 3 pair (2308680409,2310991322) delta=2310913 h1=1 h6=0 H=1 | j'=0:(Delta=47161,e=24,m=1,ww=0) j'=1:(Delta=15304,e=9,m=0,ww=0) j'=2:(Delta=11851,e=-32,m=0,ww=0) j'=4:(Delta=4991,e=80,m=0,ww=0) j'=5:(Delta=4804,e=189,m=0,ww=0) j'=6:(Delta=3745,e=248,m=0,ww=0) j'=7:(Delta=3721,e=172,m=0,ww=0)
+    pool 5 pair (3482480969,3482689242) delta=208273 h1=0 h6=0 H=0 | j'=0:(Delta=4250,e=23,m=0,ww=0) j'=1:(Delta=1379,e=44,m=0,ww=0) j'=2:(Delta=1068,e=13,m=0,ww=0) j'=3:(Delta=629,e=74,m=0,ww=0) j'=4:(Delta=450,e=-77,m=0,ww=0) j'=6:(Delta=338,e=-273,m=0,ww=0) j'=7:(Delta=335,e=238,m=0,ww=0)
+    pool 2 pair (1477634229,1478967913) delta=1333684 h1=2 h6=0 H=2 | j'=0:(Delta=27218,e=2,m=1,ww=0) j'=1:(Delta=8832,e=52,m=1,ww=0) j'=3:(Delta=4029,e=85,m=0,ww=0) j'=4:(Delta=2881,e=-219,m=0,ww=0) j'=5:(Delta=2773,e=-129,m=0,ww=0) j'=6:(Delta=2162,e=-270,m=0,ww=0) j'=7:(Delta=2148,e=-224,m=0,ww=0)
+    pool 6 pair (4157575549,4158908626) delta=1333077 h1=0 h6=0 H=0 | j'=0:(Delta=27206,e=-17,m=0,ww=0) j'=1:(Delta=8828,e=49,m=0,ww=0) j'=2:(Delta=6836,e=57,m=0,ww=0) j'=3:(Delta=4027,e=140,m=0,ww=0) j'=4:(Delta=2879,e=100,m=0,ww=0) j'=5:(Delta=2771,e=226,m=0,ww=0) j'=7:(Delta=2147,e=-210,m=0,ww=0)
+    pool 6 pair (4158404625,4160728776) delta=2324151 h1=0 h6=0 H=0 | j'=0:(Delta=47432,e=-17,m=0,ww=0) j'=1:(Delta=15392,e=-41,m=0,ww=0) j'=2:(Delta=11919,e=-54,m=0,ww=0) j'=3:(Delta=7022,e=-131,m=0,ww=0) j'=4:(Delta=5020,e=-109,m=0,ww=0) j'=5:(Delta=4832,e=-41,m=0,ww=0) j'=7:(Delta=3743,e=-252,m=0,ww=0)
+    pool 6 pair (4158404537,4159266486) delta=861949 h1=1 h6=0 H=1 | j'=0:(Delta=17591,e=-10,m=1,ww=0) j'=1:(Delta=5708,e=41,m=0,ww=0) j'=2:(Delta=4420,e=49,m=0,ww=0) j'=3:(Delta=2604,e=25,m=0,ww=0) j'=4:(Delta=1862,e=-157,m=0,ww=0) j'=5:(Delta=1792,e=-3,m=0,ww=0) j'=7:(Delta=1388,e=1,m=0,ww=0)
+    pool 0 pair (804869,1138403) delta=333534 h1=0 h6=0 H=0 | j'=1:(Delta=2209,e=-25,m=0,ww=0) j'=2:(Delta=1710,e=84,m=0,ww=0) j'=3:(Delta=1008,e=-114,m=0,ww=0) j'=4:(Delta=720,e=174,m=0,ww=0) j'=5:(Delta=693,e=201,m=0,ww=0) j'=6:(Delta=541,e=-263,m=0,ww=0) j'=7:(Delta=537,e=57,m=0,ww=0)
+    pool 4 pair (2863825669,2865590044) delta=1764375 h1=1 h6=0 H=1 | j'=0:(Delta=36008,e=-17,m=0,ww=0) j'=1:(Delta=11685,e=-60,m=1,ww=0) j'=2:(Delta=9048,e=15,m=0,ww=0) j'=3:(Delta=5330,e=145,m=0,ww=0) j'=5:(Delta=3668,e=67,m=0,ww=0) j'=6:(Delta=2860,e=-245,m=0,ww=0) j'=7:(Delta=2841,e=114,m=0,ww=0)
+    pool 7 pair (4895120106,4896919814) delta=1799708 h1=2 h6=0 H=2 | j'=0:(Delta=36729,e=-13,m=1,ww=0) j'=1:(Delta=11919,e=-61,m=0,ww=0) j'=2:(Delta=9229,e=53,m=0,ww=0) j'=3:(Delta=5437,e=61,m=1,ww=0) j'=4:(Delta=3887,e=27,m=0,ww=0) j'=5:(Delta=3742,e=-194,m=0,ww=0) j'=6:(Delta=2917,e=-81,m=0,ww=0)
+    pool 0 pair (912608,1068712) delta=156104 h1=0 h6=0 H=0 | j'=1:(Delta=1034,e=-30,m=0,ww=0) j'=2:(Delta=801,e=-91,m=0,ww=0) j'=3:(Delta=472,e=-128,m=0,ww=0) j'=4:(Delta=337,e=73,m=0,ww=0) j'=5:(Delta=325,e=-221,m=0,ww=0) j'=6:(Delta=253,e=3,m=0,ww=0) j'=7:(Delta=251,e=233,m=0,ww=0)
+    pool 5 pair (3478906462,3480152772) delta=1246310 h1=0 h6=0 H=0 | j'=0:(Delta=25435,e=-5,m=0,ww=0) j'=1:(Delta=8254,e=-44,m=0,ww=0) j'=2:(Delta=6391,e=65,m=0,ww=0) j'=3:(Delta=3765,e=95,m=0,ww=0) j'=4:(Delta=2692,e=-86,m=0,ww=0) j'=6:(Delta=2020,e=-30,m=0,ww=0) j'=7:(Delta=2007,e=-37,m=0,ww=0)
+    pool 6 pair (4156651111,4156651283) delta=172 h1=1 h6=0 H=1 | j'=0:(Delta=4,e=-24,m=1,ww=0) j'=1:(Delta=1,e=21,m=0,ww=0) j'=2:(Delta=1,e=-23,m=0,ww=0) j'=3:(Delta=1,e=-159,m=0,ww=0) j'=4:(Delta=0,e=172,m=0,ww=0) j'=5:(Delta=0,e=172,m=0,ww=0) j'=7:(Delta=0,e=172,m=0,ww=0)
+    pool 2 pair (1477762132,1477910383) delta=148251 h1=1 h6=0 H=1 | j'=0:(Delta=3026,e=-23,m=0,ww=0) j'=1:(Delta=982,e=-31,m=0,ww=0) j'=3:(Delta=448,e=-37,m=1,ww=0) j'=4:(Delta=320,e=91,m=0,ww=0) j'=5:(Delta=308,e=103,m=0,ww=0) j'=6:(Delta=240,e=171,m=0,ww=0) j'=7:(Delta=239,e=-168,m=0,ww=0)
+    pool 1 pair (710030008,710102407) delta=72399 h1=0 h6=0 H=0 | j'=0:(Delta=1478,e=-23,m=0,ww=0) j'=2:(Delta=371,e=54,m=0,ww=0) j'=3:(Delta=219,e=-90,m=0,ww=0) j'=4:(Delta=156,e=171,m=0,ww=0) j'=5:(Delta=151,e=-232,m=0,ww=0) j'=6:(Delta=117,e=210,m=0,ww=0) j'=7:(Delta=117,e=-258,m=0,ww=0)
+    pool 3 pair (2308611524,2309852051) delta=1240527 h1=2 h6=0 H=2 | j'=0:(Delta=25317,e=-6,m=1,ww=0) j'=1:(Delta=8215,e=62,m=0,ww=0) j'=2:(Delta=6362,e=-63,m=0,ww=0) j'=4:(Delta=2679,e=150,m=0,ww=0) j'=5:(Delta=2579,e=28,m=0,ww=0) j'=6:(Delta=2011,e=-260,m=1,ww=1) j'=7:(Delta=1998,e=-231,m=0,ww=0)
+    pool 2 pair (1477562548,1478330653) delta=768105 h1=0 h6=0 H=0 | j'=0:(Delta=15676,e=-19,m=0,ww=0) j'=1:(Delta=5087,e=-32,m=0,ww=0) j'=3:(Delta=2321,e=-146,m=0,ww=0) j'=4:(Delta=1659,e=-12,m=0,ww=0) j'=5:(Delta=1597,e=-52,m=0,ww=0) j'=6:(Delta=1245,e=-60,m=0,ww=0) j'=7:(Delta=1237,e=-72,m=0,ww=0)
+    pool 1 pair (709402220,710175929) delta=773709 h1=1 h6=0 H=1 | j'=0:(Delta=15790,e=-1,m=0,ww=0) j'=2:(Delta=3968,e=-51,m=1,ww=0) j'=3:(Delta=2337,e=162,m=0,ww=0) j'=4:(Delta=1671,e=36,m=0,ww=0) j'=5:(Delta=1609,e=-220,m=0,ww=0) j'=6:(Delta=1254,e=-9,m=0,ww=0) j'=7:(Delta=1246,e=-57,m=0,ww=0)
+    pool 5 pair (3479647822,3480657498) delta=1009676 h1=2 h6=0 H=2 | j'=0:(Delta=20606,e=-18,m=1,ww=0) j'=1:(Delta=6687,e=-61,m=0,ww=0) j'=2:(Delta=5178,e=-34,m=1,ww=0) j'=3:(Delta=3050,e=126,m=0,ww=0) j'=4:(Delta=2181,e=-127,m=0,ww=0) j'=6:(Delta=1636,e=264,m=0,ww=0) j'=7:(Delta=1626,e=-70,m=0,ww=0)
+    pool 2 pair (1478275468,1478725508) delta=450040 h1=3 h6=0 H=3 | j'=0:(Delta=9184,e=24,m=1,ww=0) j'=1:(Delta=2980,e=60,m=1,ww=0) j'=3:(Delta=1360,e=-120,m=0,ww=0) j'=4:(Delta=972,e=4,m=0,ww=0) j'=5:(Delta=936,e=-176,m=0,ww=0) j'=6:(Delta=729,e=247,m=0,ww=0) j'=7:(Delta=725,e=-185,m=1,ww=0)
+    pool 5 pair (3479491839,3480657441) delta=1165602 h1=3 h6=0 H=3 | j'=0:(Delta=23788,e=-10,m=1,ww=0) j'=1:(Delta=7719,e=33,m=1,ww=1) j'=2:(Delta=5977,e=87,m=0,ww=0) j'=3:(Delta=3521,e=151,m=0,ww=0) j'=4:(Delta=2517,e=231,m=1,ww=0) j'=6:(Delta=1889,e=89,m=0,ww=0) j'=7:(Delta=1877,e=-15,m=0,ww=0)
+    pool 0 pair (777371,860076) delta=82705 h1=1 h6=0 H=1 | j'=1:(Delta=548,e=-43,m=0,ww=0) j'=2:(Delta=424,e=25,m=1,ww=0) j'=3:(Delta=250,e=-45,m=0,ww=0) j'=4:(Delta=179,e=-172,m=0,ww=0) j'=5:(Delta=172,e=-27,m=0,ww=0) j'=6:(Delta=134,e=27,m=0,ww=0) j'=7:(Delta=133,e=112,m=0,ww=0)
+    pool 7 pair (4896225486,4896764443) delta=538957 h1=1 h6=0 H=1 | j'=0:(Delta=10999,e=6,m=1,ww=0) j'=1:(Delta=3569,e=38,m=0,ww=0) j'=2:(Delta=2764,e=-23,m=0,ww=0) j'=3:(Delta=1628,e=89,m=0,ww=0) j'=4:(Delta=1164,e=25,m=0,ww=0) j'=5:(Delta=1120,e=237,m=0,ww=0) j'=6:(Delta=874,e=-301,m=0,ww=0)
+    pool 6 pair (4157497074,4160728864) delta=3231790 h1=0 h6=0 H=0 | j'=0:(Delta=65955,e=-5,m=0,ww=0) j'=1:(Delta=21403,e=-63,m=0,ww=0) j'=2:(Delta=16573,e=55,m=0,ww=0) j'=3:(Delta=9764,e=-94,m=0,ww=0) j'=4:(Delta=6980,e=50,m=0,ww=0) j'=5:(Delta=6719,e=-49,m=0,ww=0) j'=7:(Delta=5204,e=106,m=0,ww=0)
+    pool 5 pair (3480950668,3481259995) delta=309327 h1=2 h6=0 H=2 | j'=0:(Delta=6313,e=-10,m=1,ww=0) j'=1:(Delta=2049,e=-72,m=0,ww=0) j'=2:(Delta=1586,e=57,m=0,ww=0) j'=3:(Delta=935,e=-158,m=0,ww=0) j'=4:(Delta=668,e=43,m=1,ww=0) j'=6:(Delta=501,e=210,m=0,ww=0) j'=7:(Delta=498,e=69,m=0,ww=0)
+    pool 2 pair (1477737638,1478160763) delta=423125 h1=2 h6=0 H=2 | j'=0:(Delta=8635,e=10,m=1,ww=0) j'=1:(Delta=2802,e=23,m=1,ww=0) j'=3:(Delta=1278,e=107,m=0,ww=0) j'=4:(Delta=914,e=-57,m=0,ww=0) j'=5:(Delta=880,e=-155,m=0,ww=0) j'=6:(Delta=686,e=-137,m=0,ww=0) j'=7:(Delta=681,e=224,m=0,ww=0)
+    pool 7 pair (4895120156,4897407920) delta=2287764 h1=1 h6=0 H=1 | j'=0:(Delta=46689,e=3,m=1,ww=0) j'=1:(Delta=15151,e=-37,m=0,ww=0) j'=2:(Delta=11732,e=24,m=0,ww=0) j'=3:(Delta=6912,e=-108,m=0,ww=0) j'=4:(Delta=4941,e=81,m=0,ww=0) j'=5:(Delta=4756,e=128,m=0,ww=0) j'=6:(Delta=3708,e=-72,m=0,ww=0)
+
+-- L=8 k=2 T=64 w=61 P_meas=65536 labels match density4_random.log: True
+   wheel pairs: 133590 = k*C(6w,2); Delta=0 (pool,pair) incidences, excluded from H: 0
+   same-position pairs 1830: mean H 0.1667, max H 1, fraction h6>0 0.000000
+     H histogram: 0:1525 1:305
+     (h1,h6) counts: (0,0):1525 (1,0):305
+   two-position  pairs 131760: mean H 0.4869, max H 6, fraction h6>0 0.016022
+     H histogram: 0:78165 1:51484 6:2111
+     (h1,h6) counts: (0,0):78165 (0,1):2111 (1,0):51484
+   pairs with h6>0: 2111 (0.015802); max h6 on a pair: 1
+   realised cross-pool ww load L'(pi) at P_meas: max 12 at (pool, a, b, delta) = (0, 6221735, 6899501, 677766); pairs with L' >= theta: 0
+   union sum at P_meas: 0.1551; share of it from pairs with h6=0: 2.138e-32; least P/T for the h6=0 pairs alone (fixed dist): 7.995
+   union sum on the grid P=T*2^i (layout rebuilt at each P): 1024:1.29e+03 2048:495 4096:164 8192:24.9 16384:4.95 32768:0.73 65536:0.155
+   P_sum/T (fixed dist) 656.3 | P_grid/T 1024.0 | P_worst/T 3163 (Markov 2.873e+06, Chernoff 3163; = density4_tail.log) | P_worst,optMGF/T 3152 | P_meas/T 1024
+   spot checks (ww_j'(delta) counted from the sites == m N(Delta), asserted):
+    pool 0 pair (4383768,6221724) delta=1837956 h1=1 h6=0 H=1 | j'=1:(Delta=16558,e=18,m=1,ww=0)
+    pool 0 pair (5636438,6271247) delta=634809 h1=0 h6=1 H=6 | j'=1:(Delta=5719,e=0,m=6,ww=0)
+    pool 0 pair (4865190,6711420) delta=1846230 h1=1 h6=0 H=1 | j'=1:(Delta=16633,e=-33,m=1,ww=0)
+    pool 0 pair (4738061,5216798) delta=478737 h1=0 h6=0 H=0 | j'=1:(Delta=4313,e=-6,m=0,ww=0)
+    pool 0 pair (4812408,5106074) delta=293666 h1=0 h6=0 H=0 | j'=1:(Delta=2646,e=-40,m=0,ww=0)
+    pool 0 pair (4629155,7553513) delta=2924358 h1=0 h6=0 H=0 | j'=1:(Delta=26346,e=-48,m=0,ww=0)
+    pool 0 pair (5636459,6265597) delta=629138 h1=0 h6=0 H=0 | j'=1:(Delta=5668,e=-10,m=0,ww=0)
+    pool 0 pair (6271247,6271266) delta=19 h1=0 h6=0 H=0 | j'=1:(Delta=0,e=19,m=0,ww=0)
+    pool 0 pair (4812410,7130231) delta=2317821 h1=0 h6=0 H=0 | j'=1:(Delta=20881,e=30,m=0,ww=0)
+    pool 0 pair (6899520,7540943) delta=641423 h1=0 h6=0 H=0 | j'=1:(Delta=5779,e=-46,m=0,ww=0)
+    pool 0 pair (4812389,5186138) delta=373749 h1=0 h6=0 H=0 | j'=1:(Delta=3367,e=12,m=0,ww=0)
+    pool 0 pair (5165457,6711401) delta=1545944 h1=1 h6=0 H=1 | j'=1:(Delta=13927,e=47,m=1,ww=0)
+    pool 1 pair (161123998,165385046) delta=4261048 h1=0 h6=0 H=0 | j'=0:(Delta=74755,e=13,m=0,ww=0)
+    pool 0 pair (5586557,6433754) delta=847197 h1=0 h6=0 H=0 | j'=1:(Delta=7632,e=45,m=0,ww=0)
+    pool 0 pair (5586556,7127634) delta=1541078 h1=0 h6=0 H=0 | j'=1:(Delta=13884,e=-46,m=0,ww=0)
+    pool 0 pair (4383742,7094118) delta=2710376 h1=0 h6=0 H=0 | j'=1:(Delta=24418,e=-22,m=0,ww=0)
+    pool 1 pair (160658052,162241304) delta=1583252 h1=0 h6=0 H=0 | j'=0:(Delta=27776,e=20,m=0,ww=0)
+    pool 0 pair (5216823,7134759) delta=1917936 h1=1 h6=0 H=1 | j'=1:(Delta=17279,e=-33,m=1,ww=0)
+    pool 1 pair (163756474,164343682) delta=587208 h1=1 h6=0 H=1 | j'=0:(Delta=10302,e=-6,m=1,ww=0)
+    pool 1 pair (160318267,162195125) delta=1876858 h1=1 h6=0 H=1 | j'=0:(Delta=32927,e=19,m=1,ww=0)
+    pool 0 pair (5661974,7094109) delta=1432135 h1=0 h6=0 H=0 | j'=1:(Delta=12902,e=13,m=0,ww=0)
+    pool 0 pair (7054706,7130256) delta=75550 h1=1 h6=0 H=1 | j'=1:(Delta=681,e=-41,m=1,ww=0)
+    pool 1 pair (163258172,164964487) delta=1706315 h1=0 h6=0 H=0 | j'=0:(Delta=29935,e=20,m=0,ww=0)
+    pool 0 pair (6034716,6408211) delta=373495 h1=1 h6=0 H=1 | j'=1:(Delta=3365,e=-20,m=1,ww=0)
+    pool 0 pair (5222447,5661967) delta=439520 h1=0 h6=0 H=0 | j'=1:(Delta=3960,e=-40,m=0,ww=0)
+    pool 0 pair (4203990,5165441) delta=961451 h1=0 h6=0 H=0 | j'=1:(Delta=8662,e=-31,m=0,ww=0)
+    pool 1 pair (161173758,164343641) delta=3169883 h1=1 h6=0 H=1 | j'=0:(Delta=55612,e=-1,m=1,ww=0)
+    pool 0 pair (6389009,7254746) delta=865737 h1=0 h6=0 H=0 | j'=1:(Delta=7799,e=48,m=0,ww=0)
+    pool 0 pair (5347638,6899520) delta=1551882 h1=0 h6=0 H=0 | j'=1:(Delta=13981,e=-9,m=0,ww=0)
+    pool 0 pair (6433748,7094092) delta=660344 h1=1 h6=0 H=1 | j'=1:(Delta=5949,e=5,m=1,ww=0)
+    pool 1 pair (161438604,166685630) delta=5247026 h1=0 h6=0 H=0 | j'=0:(Delta=92053,e=5,m=0,ww=0)
+    pool 0 pair (5577293,7038306) delta=1461013 h1=0 h6=0 H=0 | j'=1:(Delta=13162,e=31,m=0,ww=0)
+    pool 0 pair (6271247,6447398) delta=176151 h1=0 h6=0 H=0 | j'=1:(Delta=1587,e=-6,m=0,ww=0)
+    pool 0 pair (6874602,7528506) delta=653904 h1=1 h6=0 H=1 | j'=1:(Delta=5891,e=3,m=1,ww=0)
+    pool 0 pair (7127615,7528517) delta=400902 h1=0 h6=0 H=0 | j'=1:(Delta=3612,e=-30,m=0,ww=0)
+    pool 0 pair (4383749,6447377) delta=2063628 h1=0 h6=0 H=0 | j'=1:(Delta=18591,e=27,m=0,ww=0)
+    pool 0 pair (5597927,7708616) delta=2110689 h1=0 h6=0 H=0 | j'=1:(Delta=19015,e=24,m=0,ww=0)
+    pool 0 pair (5216825,7134740) delta=1917915 h1=0 h6=0 H=0 | j'=1:(Delta=17279,e=-54,m=0,ww=0)
+    pool 0 pair (6271268,6422886) delta=151618 h1=1 h6=0 H=1 | j'=1:(Delta=1366,e=-8,m=1,ww=1)
+    pool 0 pair (6389019,7134761) delta=745742 h1=0 h6=0 H=0 | j'=1:(Delta=6718,e=44,m=0,ww=0)
+
+-- L=8 k=4 T=64 w=61 P_meas=32768 labels match density4_random.log: True
+   wheel pairs: 267180 = k*C(6w,2); Delta=0 (pool,pair) incidences, excluded from H: 0
+   same-position pairs 3660: mean H 0.4000, max H 6, fraction h6>0 0.016667
+     H histogram: 0:2562 1:976 2:61 6:61
+     (h1,h6) counts: (0,0):2562 (0,1):61 (1,0):976 (2,0):61
+   two-position  pairs 263520: mean H 0.8289, max H 13, fraction h6>0 0.023744
+     H histogram: 0:112083 1:114148 2:29000 3:2032 6:4078 7:1923 8:207 12:34 13:15
+     (h1,h6) counts: (0,0):112083 (0,1):4078 (0,2):34 (1,0):114148 (1,1):1923 (1,2):15 (2,0):29000 (2,1):207 (3,0):2032
+   pairs with h6>0: 6318 (0.023647); max h6 on a pair: 2
+   realised cross-pool ww load L'(pi) at P_meas: max 18 at (pool, a, b, delta) = (2, 1267411594, 1267870818, 459224); pairs with L' >= theta: 0
+   union sum at P_meas: 3.033; share of it from pairs with h6=0: 1.076e-22; least P/T for the h6=0 pairs alone (fixed dist): 18.43
+   union sum on the grid P=T*2^i (layout rebuilt at each P): 1024:5.03e+03 2048:3.02e+03 4096:558 8192:121 16384:19 32768:3.03 65536:1.11 131072:0.0769
+   P_sum/T (fixed dist) 1015 | P_grid/T 2048.0 | P_worst/T 1.231e+04 (Markov 1.724e+07, Chernoff 1.231e+04; = density4_tail.log) | P_worst,optMGF/T 1.227e+04 | P_meas/T 512
+   spot checks (ww_j'(delta) counted from the sites == m N(Delta), asserted):
+    pool 2 pair (1266133097,1267085152) delta=952055 h1=3 h6=0 H=3 | j'=0:(Delta=15112,e=-1,m=1,ww=1) j'=1:(Delta=6949,e=42,m=1,ww=0) j'=3:(Delta=2623,e=-94,m=1,ww=0)
+    pool 2 pair (1267026314,1267175508) delta=149194 h1=0 h6=0 H=0 | j'=0:(Delta=2368,e=10,m=0,ww=0) j'=1:(Delta=1089,e=1,m=0,ww=0) j'=3:(Delta=411,e=1,m=0,ww=0)
+    pool 2 pair (1265382102,1269577289) delta=4195187 h1=1 h6=0 H=1 | j'=0:(Delta=66590,e=17,m=0,ww=0) j'=1:(Delta=30622,e=-27,m=0,ww=0) j'=3:(Delta=11557,e=-4,m=1,ww=0)
+    pool 2 pair (1267131191,1269839317) delta=2708126 h1=1 h6=0 H=1 | j'=0:(Delta=42986,e=8,m=1,ww=0) j'=1:(Delta=19767,e=47,m=0,ww=0) j'=3:(Delta=7460,e=146,m=0,ww=0)
+    pool 2 pair (1266422952,1266422981) delta=29 h1=0 h6=0 H=0 | j'=0:(Delta=0,e=29,m=0,ww=0) j'=1:(Delta=0,e=29,m=0,ww=0) j'=3:(Delta=0,e=29,m=0,ww=0)
+    pool 2 pair (1265273204,1266692132) delta=1418928 h1=0 h6=0 H=0 | j'=0:(Delta=22523,e=-21,m=0,ww=0) j'=1:(Delta=10357,e=19,m=0,ww=0) j'=3:(Delta=3909,e=-39,m=0,ww=0)
+    pool 2 pair (1266647842,1268223162) delta=1575320 h1=1 h6=0 H=1 | j'=0:(Delta=25005,e=5,m=1,ww=0) j'=1:(Delta=11499,e=-43,m=0,ww=0) j'=3:(Delta=4340,e=-100,m=0,ww=0)
+    pool 1 pair (581626210,583681823) delta=2055613 h1=0 h6=0 H=0 | j'=0:(Delta=32629,e=-14,m=0,ww=0) j'=2:(Delta=9561,e=-2,m=0,ww=0) j'=3:(Delta=5663,e=-56,m=0,ww=0)
+    pool 3 pair (1797846678,1805333096) delta=7486418 h1=0 h6=0 H=0 | j'=0:(Delta=118832,e=2,m=0,ww=0) j'=1:(Delta=54645,e=53,m=0,ww=0) j'=2:(Delta=34821,e=-97,m=0,ww=0)
+    pool 0 pair (2550060,3013494) delta=463434 h1=0 h6=0 H=0 | j'=1:(Delta=3383,e=-37,m=0,ww=0) j'=2:(Delta=2156,e=-106,m=0,ww=0) j'=3:(Delta=1277,e=-117,m=0,ww=0)
+    pool 0 pair (2578000,3552799) delta=974799 h1=0 h6=0 H=0 | j'=1:(Delta=7115,e=44,m=0,ww=0) j'=2:(Delta=4534,e=-11,m=0,ww=0) j'=3:(Delta=2685,e=144,m=0,ww=0)
+    pool 0 pair (3323403,3713436) delta=390033 h1=0 h6=0 H=0 | j'=1:(Delta=2847,e=-6,m=0,ww=0) j'=2:(Delta=1814,e=23,m=0,ww=0) j'=3:(Delta=1074,e=171,m=0,ww=0)
+    pool 0 pair (2603743,3798853) delta=1195110 h1=0 h6=0 H=0 | j'=1:(Delta=8723,e=59,m=0,ww=0) j'=2:(Delta=5559,e=-75,m=0,ww=0) j'=3:(Delta=3292,e=114,m=0,ww=0)
+    pool 1 pair (583258356,583601646) delta=343290 h1=0 h6=0 H=0 | j'=0:(Delta=5449,e=3,m=0,ww=0) j'=2:(Delta=1597,e=-65,m=0,ww=0) j'=3:(Delta=946,e=-108,m=0,ww=0)
+    pool 3 pair (1798872153,1801958702) delta=3086549 h1=0 h6=0 H=0 | j'=0:(Delta=48993,e=-10,m=0,ww=0) j'=1:(Delta=22530,e=-61,m=0,ww=0) j'=2:(Delta=14356,e=9,m=0,ww=0)
+    pool 2 pair (1267411537,1268587787) delta=1176250 h1=1 h6=0 H=1 | j'=0:(Delta=18671,e=-23,m=0,ww=0) j'=1:(Delta=8586,e=-32,m=1,ww=0) j'=3:(Delta=3240,e=130,m=0,ww=0)
+    pool 0 pair (3099112,3131765) delta=32653 h1=1 h6=0 H=1 | j'=1:(Delta=238,e=47,m=0,ww=0) j'=2:(Delta=152,e=-27,m=1,ww=0) j'=3:(Delta=90,e=-17,m=0,ww=0)
+    pool 1 pair (583969866,585599252) delta=1629386 h1=0 h6=0 H=0 | j'=0:(Delta=25863,e=17,m=0,ww=0) j'=2:(Delta=7579,e=-99,m=0,ww=0) j'=3:(Delta=4489,e=-121,m=0,ww=0)
+    pool 1 pair (582113561,584886325) delta=2772764 h1=2 h6=0 H=2 | j'=0:(Delta=44012,e=8,m=1,ww=0) j'=2:(Delta=12897,e=-91,m=1,ww=0) j'=3:(Delta=7638,e=170,m=0,ww=0)
+    pool 1 pair (583942195,584572597) delta=630402 h1=1 h6=0 H=1 | j'=0:(Delta=10006,e=24,m=1,ww=0) j'=2:(Delta=2932,e=22,m=0,ww=0) j'=3:(Delta=1737,e=-129,m=0,ww=0)
+    pool 3 pair (1795060290,1806243863) delta=11183573 h1=0 h6=0 H=0 | j'=0:(Delta=177517,e=2,m=0,ww=0) j'=1:(Delta=81632,e=-11,m=0,ww=0) j'=2:(Delta=52017,e=-82,m=0,ww=0)
+    pool 1 pair (583687372,584974829) delta=1287457 h1=1 h6=0 H=1 | j'=0:(Delta=20436,e=-11,m=1,ww=0) j'=2:(Delta=5988,e=37,m=0,ww=0) j'=3:(Delta=3547,e=-104,m=0,ww=0)
+    pool 0 pair (4122546,4191425) delta=68879 h1=1 h6=0 H=1 | j'=1:(Delta=503,e=-32,m=1,ww=0) j'=2:(Delta=320,e=79,m=0,ww=0) j'=3:(Delta=190,e=-91,m=0,ww=0)
+    pool 2 pair (1267768236,1269839374) delta=2071138 h1=1 h6=0 H=1 | j'=0:(Delta=32875,e=13,m=1,ww=0) j'=1:(Delta=15118,e=-28,m=0,ww=0) j'=3:(Delta=5706,e=-140,m=0,ww=0)
+    pool 3 pair (1804834428,1806140502) delta=1306074 h1=0 h6=0 H=0 | j'=0:(Delta=20731,e=21,m=0,ww=0) j'=1:(Delta=9533,e=53,m=0,ww=0) j'=2:(Delta=6075,e=-51,m=0,ww=0)
+    pool 2 pair (1265382166,1268046231) delta=2664065 h1=0 h6=0 H=0 | j'=0:(Delta=42287,e=-16,m=0,ww=0) j'=1:(Delta=19446,e=-37,m=0,ww=0) j'=3:(Delta=7339,e=8,m=0,ww=0)
+    pool 0 pair (2856006,3368367) delta=512361 h1=1 h6=0 H=1 | j'=1:(Delta=3740,e=-19,m=0,ww=0) j'=2:(Delta=2383,e=16,m=1,ww=0) j'=3:(Delta=1411,e=168,m=0,ww=0)
+    pool 1 pair (582593704,584769875) delta=2176171 h1=1 h6=0 H=1 | j'=0:(Delta=34542,e=25,m=1,ww=0) j'=2:(Delta=10122,e=-59,m=0,ww=0) j'=3:(Delta=5995,e=-14,m=0,ww=0)
+    pool 0 pair (2550091,4219566) delta=1669475 h1=0 h6=1 H=6 | j'=1:(Delta=12186,e=-7,m=0,ww=0) j'=2:(Delta=7765,e=0,m=6,ww=0) j'=3:(Delta=4599,e=38,m=0,ww=0)
+    pool 1 pair (583072721,584396666) delta=1323945 h1=0 h6=1 H=6 | j'=0:(Delta=21015,e=0,m=6,ww=0) j'=2:(Delta=6158,e=-25,m=0,ww=0) j'=3:(Delta=3647,e=84,m=0,ww=0)
+    pool 0 pair (2975001,3736672) delta=761671 h1=0 h6=0 H=0 | j'=1:(Delta=5560,e=-49,m=0,ww=0) j'=2:(Delta=3543,e=-74,m=0,ww=0) j'=3:(Delta=2098,e=97,m=0,ww=0)
+    pool 3 pair (1795882082,1797846727) delta=1964645 h1=1 h6=0 H=1 | j'=0:(Delta=31185,e=-10,m=0,ww=0) j'=1:(Delta=14340,e=65,m=1,ww=0) j'=2:(Delta=9138,e=-25,m=0,ww=0)
+    pool 1 pair (584056655,584796971) delta=740316 h1=0 h6=0 H=0 | j'=0:(Delta=11751,e=3,m=0,ww=0) j'=2:(Delta=3443,e=71,m=0,ww=0) j'=3:(Delta=2039,e=159,m=0,ww=0)
+    pool 0 pair (2492315,3025969) delta=533654 h1=0 h6=0 H=0 | j'=1:(Delta=3895,e=39,m=0,ww=0) j'=2:(Delta=2482,e=24,m=0,ww=0) j'=3:(Delta=1470,e=44,m=0,ww=0)
+    pool 3 pair (1795042552,1797056790) delta=2014238 h1=0 h6=0 H=0 | j'=0:(Delta=31972,e=2,m=0,ww=0) j'=1:(Delta=14702,e=64,m=0,ww=0) j'=2:(Delta=9369,e=-97,m=0,ww=0)
+    pool 3 pair (1797186793,1801793483) delta=4606690 h1=1 h6=0 H=1 | j'=0:(Delta=73122,e=4,m=0,ww=0) j'=1:(Delta=33625,e=65,m=1,ww=0) j'=2:(Delta=21426,e=100,m=0,ww=0)
+    pool 0 pair (2694399,2948062) delta=253663 h1=0 h6=0 H=0 | j'=1:(Delta=1852,e=-61,m=0,ww=0) j'=2:(Delta=1180,e=-37,m=0,ww=0) j'=3:(Delta=699,e=-74,m=0,ww=0)
+    pool 3 pair (1806005368,1806005372) delta=4 h1=0 h6=0 H=0 | j'=0:(Delta=0,e=4,m=0,ww=0) j'=1:(Delta=0,e=4,m=0,ww=0) j'=2:(Delta=0,e=4,m=0,ww=0)
+    pool 2 pair (1267768222,1270936877) delta=3168655 h1=1 h6=0 H=1 | j'=0:(Delta=50296,e=7,m=1,ww=0) j'=1:(Delta=23129,e=-18,m=0,ww=0) j'=3:(Delta=8729,e=28,m=0,ww=0)
+    pool 2 pair (1268341197,1269674254) delta=1333057 h1=0 h6=0 H=0 | j'=0:(Delta=21160,e=-23,m=0,ww=0) j'=1:(Delta=9730,e=47,m=0,ww=0) j'=3:(Delta=3672,e=121,m=0,ww=0)
+
+-- L=10 k=2 T=100 w=97 P_meas=51200 labels match density4_random.log: True
+   wheel pairs: 338142 = k*C(6w,2); Delta=0 (pool,pair) incidences, excluded from H: 0
+   same-position pairs 2910: mean H 0.1667, max H 1, fraction h6>0 0.000000
+     H histogram: 0:2425 1:485
+     (h1,h6) counts: (0,0):2425 (1,0):485
+   two-position  pairs 335232: mean H 0.4744, max H 6, fraction h6>0 0.018214
+     H histogram: 0:206733 1:122393 6:6106
+     (h1,h6) counts: (0,0):206733 (0,1):6106 (1,0):122393
+   pairs with h6>0: 6106 (0.018058); max h6 on a pair: 1
+   realised cross-pool ww load L'(pi) at P_meas: max 18 at (pool, a, b, delta) = (1, 127227430, 127583851, 356421); pairs with L' >= theta: 0
+   union sum at P_meas: 0.04313; share of it from pairs with h6=0: 1.962e-44; least P/T for the h6=0 pairs alone (fixed dist): 6.142
+   union sum on the grid P=T*2^i (layout rebuilt at each P): 1600:3.12e+03 3200:776 6400:314 12800:6.83 25600:0.483
+   P_sum/T (fixed dist) 279.2 | P_grid/T 256.0 | P_worst/T 762 (Markov 7.57e+06, Chernoff 762; = density4_tail.log) | P_worst,optMGF/T 750.7 | P_meas/T 512
+   spot checks (ww_j'(delta) counted from the sites == m N(Delta), asserted):
+    pool 1 pair (128942668,131564184) delta=2621516 h1=1 h6=0 H=1 | j'=0:(Delta=45992,e=-28,m=1,ww=0)
+    pool 0 pair (3463333,6048853) delta=2585520 h1=0 h6=0 H=0 | j'=1:(Delta=22098,e=54,m=0,ww=0)
+    pool 0 pair (3816788,4575461) delta=758673 h1=1 h6=0 H=1 | j'=1:(Delta=6484,e=45,m=1,ww=0)
+    pool 1 pair (127268244,130874338) delta=3606094 h1=1 h6=0 H=1 | j'=0:(Delta=63265,e=-11,m=1,ww=0)
+    pool 0 pair (5230391,5540956) delta=310565 h1=0 h6=0 H=0 | j'=1:(Delta=2654,e=47,m=0,ww=0)
+    pool 1 pair (129816504,130907763) delta=1091259 h1=0 h6=0 H=0 | j'=0:(Delta=19145,e=-6,m=0,ww=0)
+    pool 1 pair (127888168,131419345) delta=3531177 h1=1 h6=0 H=1 | j'=0:(Delta=61950,e=27,m=1,ww=0)
+    pool 1 pair (128864943,130613280) delta=1748337 h1=0 h6=0 H=0 | j'=0:(Delta=30673,e=-24,m=0,ww=0)
+    pool 1 pair (130200439,130680118) delta=479679 h1=0 h6=0 H=0 | j'=0:(Delta=8415,e=24,m=0,ww=0)
+    pool 0 pair (4087632,6144586) delta=2056954 h1=0 h6=0 H=0 | j'=1:(Delta=17581,e=-23,m=0,ww=0)
+    pool 0 pair (3800543,5092334) delta=1291791 h1=1 h6=0 H=1 | j'=1:(Delta=11041,e=-6,m=1,ww=0)
+    pool 0 pair (3463331,3478485) delta=15154 h1=0 h6=0 H=0 | j'=1:(Delta=130,e=-56,m=0,ww=0)
+    pool 0 pair (4524480,4863254) delta=338774 h1=1 h6=0 H=1 | j'=1:(Delta=2896,e=-58,m=1,ww=0)
+    pool 1 pair (127512910,130577374) delta=3064464 h1=1 h6=0 H=1 | j'=0:(Delta=53763,e=-27,m=1,ww=0)
+    pool 1 pair (128088667,128987376) delta=898709 h1=1 h6=0 H=1 | j'=0:(Delta=15767,e=-10,m=1,ww=0)
+    pool 0 pair (3562285,5837837) delta=2275552 h1=1 h6=0 H=1 | j'=1:(Delta=19449,e=19,m=1,ww=0)
+    pool 1 pair (130328964,131923674) delta=1594710 h1=0 h6=0 H=0 | j'=0:(Delta=27977,e=21,m=0,ww=0)
+    pool 1 pair (127773573,129816541) delta=2042968 h1=0 h6=0 H=0 | j'=0:(Delta=35842,e=-26,m=0,ww=0)
+    pool 0 pair (3698513,6109935) delta=2411422 h1=1 h6=0 H=1 | j'=1:(Delta=20610,e=52,m=1,ww=0)
+    pool 0 pair (4206420,5540983) delta=1334563 h1=0 h6=0 H=0 | j'=1:(Delta=11407,e=-56,m=0,ww=0)
+    pool 0 pair (3777346,4865340) delta=1087994 h1=0 h6=0 H=0 | j'=1:(Delta=9299,e=11,m=0,ww=0)
+    pool 1 pair (127164354,131564152) delta=4399798 h1=1 h6=0 H=1 | j'=0:(Delta=77189,e=25,m=1,ww=0)
+    pool 1 pair (129503412,130523944) delta=1020532 h1=0 h6=0 H=0 | j'=0:(Delta=17904,e=4,m=0,ww=0)
+    pool 0 pair (5092336,5541326) delta=448990 h1=0 h6=0 H=0 | j'=1:(Delta=3838,e=-56,m=0,ww=0)
+    pool 1 pair (127888147,131546751) delta=3658604 h1=1 h6=0 H=1 | j'=0:(Delta=64186,e=2,m=1,ww=0)
+    pool 1 pair (130466827,130874320) delta=407493 h1=0 h6=1 H=6 | j'=0:(Delta=7149,e=0,m=6,ww=0)
+    pool 1 pair (128944639,130907814) delta=1963175 h1=0 h6=0 H=0 | j'=0:(Delta=34442,e=-19,m=0,ww=0)
+    pool 1 pair (126990778,130020259) delta=3029481 h1=1 h6=0 H=1 | j'=0:(Delta=53149,e=-12,m=1,ww=0)
+    pool 0 pair (4051972,5230363) delta=1178391 h1=0 h6=0 H=0 | j'=1:(Delta=10072,e=-33,m=0,ww=0)
+    pool 0 pair (3378917,3777344) delta=398427 h1=0 h6=0 H=0 | j'=1:(Delta=3405,e=42,m=0,ww=0)
+    pool 1 pair (128902987,129542761) delta=639774 h1=0 h6=0 H=0 | j'=0:(Delta=11224,e=6,m=0,ww=0)
+    pool 0 pair (3911502,5439912) delta=1528410 h1=1 h6=0 H=1 | j'=1:(Delta=13063,e=39,m=1,ww=0)
+    pool 0 pair (3579717,5381099) delta=1801382 h1=0 h6=0 H=0 | j'=1:(Delta=15396,e=50,m=0,ww=0)
+    pool 0 pair (3463333,5303750) delta=1840417 h1=1 h6=0 H=1 | j'=1:(Delta=15730,e=7,m=1,ww=0)
+    pool 0 pair (4206420,5303747) delta=1097327 h1=0 h6=0 H=0 | j'=1:(Delta=9379,e=-16,m=0,ww=0)
+    pool 1 pair (126584964,129824497) delta=3239533 h1=1 h6=0 H=1 | j'=0:(Delta=56834,e=-5,m=1,ww=0)
+    pool 0 pair (3422836,3947583) delta=524747 h1=0 h6=0 H=0 | j'=1:(Delta=4485,e=2,m=0,ww=0)
+    pool 0 pair (4895208,5384895) delta=489687 h1=0 h6=0 H=0 | j'=1:(Delta=4185,e=42,m=0,ww=0)
+    pool 0 pair (3919608,6010197) delta=2090589 h1=0 h6=0 H=0 | j'=1:(Delta=17868,e=33,m=0,ww=0)
+    pool 0 pair (3422861,5521945) delta=2099084 h1=1 h6=0 H=1 | j'=1:(Delta=17941,e=-13,m=1,ww=0)
+
+-- L=10 k=4 T=100 w=97 P_meas=204800 labels match density4_random.log: True
+   wheel pairs: 676284 = k*C(6w,2); Delta=0 (pool,pair) incidences, excluded from H: 0
+   same-position pairs 5820: mean H 0.4167, max H 2, fraction h6>0 0.000000
+     H histogram: 0:3783 1:1649 2:388
+     (h1,h6) counts: (0,0):3783 (1,0):1649 (2,0):388
+   two-position  pairs 670464: mean H 0.9025, max H 13, fraction h6>0 0.026063
+     H histogram: 0:257928 1:304434 2:84466 3:6162 6:10802 7:5853 8:598 12:191 13:30
+     (h1,h6) counts: (0,0):257928 (0,1):10802 (0,2):191 (1,0):304434 (1,1):5853 (1,2):30 (2,0):84466 (2,1):598 (3,0):6162
+   pairs with h6>0: 17474 (0.025838); max h6 on a pair: 2
+   realised cross-pool ww load L'(pi) at P_meas: max 12 at (pool, a, b, delta) = (0, 17441441, 19131389, 1689948); pairs with L' >= theta: 0
+   union sum at P_meas: 0.0005011; share of it from pairs with h6=0: 6.522e-47; least P/T for the h6=0 pairs alone (fixed dist): 15.41
+   union sum on the grid P=T*2^i (layout rebuilt at each P): 1600:1.21e+04 3200:3.48e+03 6400:433 12800:43.8 25600:2.17 51200:0.141
+   P_sum/T (fixed dist) 381.9 | P_grid/T 512.0 | P_worst/T 2700 (Markov 4.542e+07, Chernoff 2700; = density4_tail.log) | P_worst,optMGF/T 2666 | P_meas/T 2048
+   spot checks (ww_j'(delta) counted from the sites == m N(Delta), asserted):
+    pool 3 pair (10188374282,10232144221) delta=43769939 h1=1 h6=0 H=1 | j'=0:(Delta=767894,e=-19,m=1,ww=0) j'=1:(Delta=374102,e=5,m=0,ww=0) j'=2:(Delta=187854,e=-43,m=0,ww=0)
+    pool 3 pair (10188809211,10219136842) delta=30327631 h1=0 h6=0 H=0 | j'=0:(Delta=532064,e=-17,m=0,ww=0) j'=1:(Delta=259211,e=-56,m=0,ww=0) j'=2:(Delta=130162,e=-115,m=0,ww=0)
+    pool 2 pair (7208247100,7212319510) delta=4072410 h1=1 h6=0 H=1 | j'=0:(Delta=71446,e=-12,m=1,ww=0) j'=1:(Delta=34807,e=-9,m=0,ww=0) j'=3:(Delta=11344,e=-86,m=0,ww=0)
+    pool 1 pair (3300491072,3308564598) delta=8073526 h1=0 h6=0 H=0 | j'=0:(Delta=141641,e=-11,m=0,ww=0) j'=2:(Delta=34650,e=76,m=0,ww=0) j'=3:(Delta=22489,e=-25,m=0,ww=0)
+    pool 1 pair (3302017929,3313030079) delta=11012150 h1=1 h6=0 H=1 | j'=0:(Delta=193196,e=-22,m=1,ww=0) j'=2:(Delta=47262,e=104,m=0,ww=0) j'=3:(Delta=30675,e=-175,m=0,ww=0)
+    pool 1 pair (3297767695,3313859510) delta=16091815 h1=0 h6=0 H=0 | j'=0:(Delta=282313,e=-26,m=0,ww=0) j'=2:(Delta=69064,e=-97,m=0,ww=0) j'=3:(Delta=44824,e=-1,m=0,ww=0)
+    pool 1 pair (3295426993,3317688817) delta=22261824 h1=0 h6=0 H=0 | j'=0:(Delta=390558,e=18,m=0,ww=0) j'=2:(Delta=95544,e=72,m=0,ww=0) j'=3:(Delta=62011,e=-125,m=0,ww=0)
+    pool 3 pair (10194664889,10199121606) delta=4456717 h1=1 h6=0 H=1 | j'=0:(Delta=78188,e=1,m=1,ww=0) j'=1:(Delta=38092,e=-47,m=0,ww=0) j'=2:(Delta=19128,e=-107,m=0,ww=0)
+    pool 1 pair (3300742654,3313082787) delta=12340133 h1=0 h6=0 H=0 | j'=0:(Delta=216494,e=-25,m=0,ww=0) j'=2:(Delta=52962,e=-13,m=0,ww=0) j'=3:(Delta=34374,e=-133,m=0,ww=0)
+    pool 2 pair (7195224766,7214256589) delta=19031823 h1=1 h6=0 H=1 | j'=0:(Delta=333892,e=-21,m=0,ww=0) j'=1:(Delta=162665,e=18,m=1,ww=0) j'=3:(Delta=53013,e=156,m=0,ww=0)
+    pool 3 pair (10219136879,10229012573) delta=9875694 h1=1 h6=0 H=1 | j'=0:(Delta=173258,e=-12,m=1,ww=0) j'=1:(Delta=84408,e=-42,m=0,ww=0) j'=2:(Delta=42385,e=-11,m=0,ww=0)
+    pool 3 pair (10233910201,10252457427) delta=18547226 h1=1 h6=0 H=1 | j'=0:(Delta=325390,e=-4,m=1,ww=0) j'=1:(Delta=158523,e=35,m=0,ww=0) j'=2:(Delta=79602,e=-40,m=0,ww=0)
+    pool 3 pair (10226594816,10233237974) delta=6643158 h1=0 h6=0 H=0 | j'=0:(Delta=116547,e=-21,m=0,ww=0) j'=1:(Delta=56779,e=15,m=0,ww=0) j'=2:(Delta=28511,e=95,m=0,ww=0)
+    pool 0 pair (16027283,23091793) delta=7064510 h1=1 h6=0 H=1 | j'=1:(Delta=60380,e=50,m=0,ww=0) j'=2:(Delta=30320,e=-50,m=0,ww=0) j'=3:(Delta=19678,e=108,m=1,ww=0)
+    pool 1 pair (3298637916,3308564540) delta=9926624 h1=0 h6=0 H=0 | j'=0:(Delta=174151,e=17,m=0,ww=0) j'=2:(Delta=42604,e=-108,m=0,ww=0) j'=3:(Delta=27651,e=-85,m=0,ww=0)
+    pool 3 pair (10191577238,10258329590) delta=66752352 h1=0 h6=0 H=0 | j'=0:(Delta=1171094,e=-6,m=0,ww=0) j'=1:(Delta=570533,e=-9,m=0,ww=0) j'=2:(Delta=286491,e=-51,m=0,ww=0)
+    pool 1 pair (3307274673,3316507319) delta=9232646 h1=0 h6=0 H=0 | j'=0:(Delta=161976,e=14,m=0,ww=0) j'=2:(Delta=39625,e=21,m=0,ww=0) j'=3:(Delta=25718,e=-116,m=0,ww=0)
+    pool 2 pair (7190894461,7204343651) delta=13449190 h1=1 h6=0 H=1 | j'=0:(Delta=235951,e=-17,m=0,ww=0) j'=1:(Delta=114950,e=40,m=1,ww=0) j'=3:(Delta=37463,e=-27,m=0,ww=0)
+    pool 2 pair (7192958525,7213468466) delta=20509941 h1=1 h6=0 H=1 | j'=0:(Delta=359824,e=-27,m=1,ww=0) j'=1:(Delta=175299,e=-42,m=0,ww=0) j'=3:(Delta=57131,e=-88,m=0,ww=0)
+    pool 3 pair (10188374169,10209677910) delta=21303741 h1=2 h6=0 H=2 | j'=0:(Delta=373750,e=-9,m=1,ww=0) j'=1:(Delta=182083,e=30,m=0,ww=0) j'=2:(Delta=91432,e=85,m=1,ww=0)
+    pool 3 pair (10248334821,10248801701) delta=466880 h1=0 h6=0 H=0 | j'=0:(Delta=8191,e=-7,m=0,ww=0) j'=1:(Delta=3990,e=50,m=0,ww=0) j'=2:(Delta=2004,e=-52,m=0,ww=0)
+    pool 1 pair (3296091287,3317688817) delta=21597530 h1=0 h6=0 H=0 | j'=0:(Delta=378904,e=2,m=0,ww=0) j'=2:(Delta=92693,e=61,m=0,ww=0) j'=3:(Delta=60160,e=90,m=0,ww=0)
+    pool 3 pair (10199092886,10216476623) delta=17383737 h1=2 h6=0 H=2 | j'=0:(Delta=304978,e=-9,m=1,ww=0) j'=1:(Delta=148579,e=-6,m=1,ww=0) j'=2:(Delta=74608,e=73,m=0,ww=0)
+    pool 3 pair (10188374223,10257832412) delta=69458189 h1=0 h6=0 H=0 | j'=0:(Delta=1218565,e=-16,m=0,ww=0) j'=1:(Delta=593660,e=-31,m=0,ww=0) j'=2:(Delta=298104,e=-43,m=0,ww=0)
+    pool 2 pair (7194838136,7211974121) delta=17135985 h1=0 h6=0 H=0 | j'=0:(Delta=300631,e=18,m=0,ww=0) j'=1:(Delta=146461,e=48,m=0,ww=0) j'=3:(Delta=47733,e=-162,m=0,ww=0)
+    pool 2 pair (7185571540,7229664180) delta=44092640 h1=2 h6=0 H=2 | j'=0:(Delta=773555,e=5,m=1,ww=0) j'=1:(Delta=376860,e=20,m=1,ww=0) j'=3:(Delta=122821,e=-99,m=0,ww=0)
+    pool 3 pair (10206676670,10217557709) delta=10881039 h1=1 h6=0 H=1 | j'=0:(Delta=190895,e=24,m=1,ww=0) j'=1:(Delta=93000,e=39,m=0,ww=0) j'=2:(Delta=46700,e=-61,m=0,ww=0)
+    pool 0 pair (19069075,21046190) delta=1977115 h1=0 h6=0 H=0 | j'=1:(Delta=16898,e=49,m=0,ww=0) j'=2:(Delta=8485,e=110,m=0,ww=0) j'=3:(Delta=5507,e=102,m=0,ww=0)
+    pool 3 pair (10239974316,10248110387) delta=8136071 h1=1 h6=0 H=1 | j'=0:(Delta=142738,e=5,m=1,ww=0) j'=1:(Delta=69539,e=8,m=0,ww=0) j'=2:(Delta=34919,e=-56,m=0,ww=0)
+    pool 3 pair (10196536464,10205446886) delta=8910422 h1=1 h6=0 H=1 | j'=0:(Delta=156323,e=11,m=0,ww=0) j'=1:(Delta=76157,e=53,m=0,ww=0) j'=2:(Delta=38242,e=36,m=1,ww=0)
+    pool 1 pair (3297532525,3297756951) delta=224426 h1=1 h6=0 H=1 | j'=0:(Delta=3937,e=17,m=0,ww=0) j'=2:(Delta=963,e=47,m=1,ww=0) j'=3:(Delta=625,e=51,m=0,ww=0)
+    pool 0 pair (17454041,21594974) delta=4140933 h1=0 h6=0 H=0 | j'=1:(Delta=35393,e=-48,m=0,ww=0) j'=2:(Delta=17772,e=57,m=0,ww=0) j'=3:(Delta=11535,e=-132,m=0,ww=0)
+    pool 3 pair (10239776920,10257832412) delta=18055492 h1=2 h6=0 H=2 | j'=0:(Delta=316763,e=1,m=1,ww=0) j'=1:(Delta=154320,e=52,m=1,ww=0) j'=2:(Delta=77491,e=89,m=0,ww=0)
+    pool 2 pair (7187652455,7210980958) delta=23328503 h1=1 h6=0 H=1 | j'=0:(Delta=409272,e=-1,m=1,ww=0) j'=1:(Delta=199389,e=-10,m=0,ww=0) j'=3:(Delta=64982,e=-35,m=0,ww=0)
+    pool 2 pair (7212778942,7224346304) delta=11567362 h1=2 h6=0 H=2 | j'=0:(Delta=202936,e=10,m=1,ww=0) j'=1:(Delta=98866,e=40,m=1,ww=0) j'=3:(Delta=32221,e=23,m=0,ww=0)
+    pool 0 pair (12264770,21523666) delta=9258896 h1=0 h6=0 H=0 | j'=1:(Delta=79136,e=-16,m=0,ww=0) j'=2:(Delta=39738,e=-58,m=0,ww=0) j'=3:(Delta=25791,e=-73,m=0,ww=0)
+    pool 3 pair (10207468415,10224970629) delta=17502214 h1=2 h6=0 H=2 | j'=0:(Delta=307056,e=22,m=1,ww=0) j'=1:(Delta=149592,e=-50,m=0,ww=0) j'=2:(Delta=75117,e=-47,m=1,ww=0)
+    pool 0 pair (12271553,22606723) delta=10335170 h1=1 h6=0 H=1 | j'=1:(Delta=88335,e=-25,m=1,ww=0) j'=2:(Delta=44357,e=-11,m=0,ww=0) j'=3:(Delta=28789,e=-81,m=0,ww=0)
+    pool 2 pair (7198664112,7233142218) delta=34478106 h1=1 h6=0 H=1 | j'=0:(Delta=604879,e=3,m=1,ww=0) j'=1:(Delta=294685,e=-39,m=0,ww=0) j'=3:(Delta=96039,e=105,m=0,ww=0)
+    pool 3 pair (10221635214,10242731490) delta=21096276 h1=1 h6=0 H=1 | j'=0:(Delta=370110,e=6,m=0,ww=0) j'=1:(Delta=180310,e=6,m=1,ww=0) j'=2:(Delta=90542,e=-10,m=0,ww=0)
+
+== summary (P/T) ==
+  L   k  frac h6>0  P_sum,h6=0     P_sum  P_grid    P_worst  P_w,optMGF  P_meas
+  6   2   0.013357       12.24      2722  4096.0  4.869e+04   4.868e+04     128
+  6   4   0.029649       26.15      7643  8192.0  2.319e+05   2.318e+05     256
+  6   8   0.037469       38.56 1.388e+04 16384.0  8.588e+05   8.588e+05     256
+  8   2   0.015802       7.995     656.3  1024.0       3163        3152    1024
+  8   4   0.023647       18.43      1015  2048.0  1.231e+04   1.227e+04     512
+ 10   2   0.018058       6.142     279.2   256.0        762       750.7     512
+ 10   4   0.025838       15.41     381.9   512.0       2700        2666    2048
