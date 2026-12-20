@@ -2,6 +2,9 @@ import ErdosSwarm
 
 /-! Check the two constant values of the Erdős #270 series through the root import. -/
 
+example (f : ℕ → ℕ) : 0 ≤ Erdos270.series f :=
+  ErdosSwarm.Erdos270Small.series_nonneg f
+
 example : Erdos270.series (fun _ => 0) = 0 :=
   ErdosSwarm.Erdos270Small.series_zero
 

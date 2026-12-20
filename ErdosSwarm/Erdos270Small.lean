@@ -13,6 +13,10 @@ open scoped Topology
 
 namespace ErdosSwarm.Erdos270Small
 
+/-- The series is nonnegative for every input function. -/
+theorem series_nonneg (f : ℕ → ℕ) : 0 ≤ Erdos270.series f :=
+  tsum_nonneg fun _ => by positivity
+
 /-- At the constant zero function, the divergent sum of ones has total sum zero. -/
 theorem series_zero : Erdos270.series (fun _ => 0) = 0 := by
   simp [Erdos270.series]
