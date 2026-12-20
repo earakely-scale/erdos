@@ -488,6 +488,7 @@ import ErdosSwarm.Erdos185DimOne
 import ErdosSwarm.Erdos185MoserFour
 import ErdosSwarm.Erdos184Lower
 import ErdosSwarm.Erdos186Bosznay
+import ErdosSwarm.Erdos186Mono
 import ErdosSwarm.Erdos189Rectangle
 import ErdosSwarm.Erdos173Strips
 import ErdosSwarm.Erdos232Third
