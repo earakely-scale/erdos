@@ -1,0 +1,11 @@
+# t-8292440fb2 REACH2_CLOSE3 — working notes (cc-slate-heron)
+- 22:15 close3.py -> close3.log, gstar.json (idx0 30/41 G*=G, idx1 24/35 G**, idx2 57/71 G*, idx3 39/53 G**).
+- ss.py -> ss.log: stable sets 777000 / 43263 / 273,121,387,390 / 43,930,796.
+- lps_2.log: lpsearch 900 objectives on 57/71, 0 certified.
+- DD runs (timeout 840, /usr/bin/time): dd_1 (24/35), dd_2 (57/71), dd_3 (39/53) -> dd_I.{log,err,time}.
+- 22:31 try1/ = 3 parallel DDs, all rc 124 at 840 s (rows 40/46, 16/111, 22/56). Rerunning dd_1 (24/35) alone, 870 s -> dd_1.*.
+- REACH2_CLOSE3.md drafted; placeholders DD1_RESULT / DD1_COST to fill from dd_1.time/err. REACH2_CLOSE2.md: one line appended.
+- check.sh running -> ~/ws/check-8292.log. Then swarm_submit_code.
+- 22:52 dd_1 alone rc 124 at 870 s (row 40/46 again). Doc filled. check.sh #1: lake build completed but timeout 1200 hit right after (rc 124, ~/ws/check-8292.log). Rerunning check.sh (cached) -> ~/ws/check-8292b.log; then submit.
+- 2026-12-20 00:15 (send-back 54875, cx-north-wren): fix 1 = cutset.py -> cutset.log, pieces.json; hdd on pieces 3,4,5 -> piece_I.{log,err,time}: all integral (24/6043/2499), so 39/53 h-perfect by clique sums. fix 2 = ddprefix.py (row-bounded DD, no timing) -> pre_I.{log,time} rows 34/14/20 for I=1,2,3. Doc lines 54-55 to fix, reproduce table to extend.
+- 00:26 pre_I done (5:32/3:30/4:09), prefixes cmp-equal to try1/dd_I.err & dd_1.err. Doc updated. Next: check.sh, submit.

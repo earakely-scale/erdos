@@ -1,0 +1,23 @@
+graph n=39 m=53: 49 clique rows, 7 odd-hole rows
+  row 0/56 size 3: rays 40
+  row 1/56 size 3: rays 49
+  row 2/56 size 2: rays 79
+  row 3/56 size 2: rays 110
+  row 4/56 size 2: rays 268
+  row 5/56 size 2: rays 427
+  row 6/56 size 2: rays 1225
+  row 7/56 size 2: rays 1944
+  row 8/56 size 2: rays 3223
+  row 9/56 size 2: rays 5142
+  row 10/56 size 2: rays 8341
+  row 11/56 size 2: rays 7141
+  row 12/56 size 2: rays 12580
+  row 13/56 size 2: rays 11300
+  row 14/56 size 2: rays 19219
+  row 15/56 size 2: rays 17059
+  row 16/56 size 2: rays 26898
+  row 17/56 size 2: rays 23858
+  row 18/56 size 2: rays 41297
+  row 19/56 size 2: rays 35857
+  row 20/56 size 2: rays 56976
+stopped after row 20/56

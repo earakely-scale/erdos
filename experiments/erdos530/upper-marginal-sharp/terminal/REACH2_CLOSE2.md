@@ -45,6 +45,7 @@ cost is the pairwise adjacency test in `cone_rays`, run once per stable set. It 
    A Python recheck would then cover a random sample of the stable sets.
 2. For 30/41 and 139/153: the m = 3 forward chain direction (t-5bc711624e / t-0257279938). If it lands, H transfers
    back through more of the shortening steps, and the graphs to check get smaller.
+   Done in REACH2_CLOSE3.md (t-8292440fb2): 30/41 has no m ≥ 3 chain; 139/153 → 57/71; both still [open].
 3. Block 8: split the final refinement into checkpointed sub-blocks (`reach2_fast.py` would need a resume point inside
    the final stage. That is an edit of an accepted file, so it belongs in a separate task).
 

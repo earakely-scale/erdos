@@ -1,0 +1,12 @@
+graph 0: 30/41
+  piece 0: 30/41
+graph 1: 24/35
+  piece 1: 24/35
+graph 2: 57/71
+  piece 2: 57/71
+graph 3: 39/53
+  split 39 vertices on [491, 492] -> 24, 17
+    split 24 vertices on [558, 559] -> 7, 19
+  piece 3: 7/9
+  piece 4: 19/24
+  piece 5: 17/22

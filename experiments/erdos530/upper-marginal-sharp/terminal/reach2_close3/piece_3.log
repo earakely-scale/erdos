@@ -1,0 +1,4 @@
+graph n=7 m=9: 7 clique rows, 1 odd-hole rows
+vertices 24, fractional 0
+stable sets 24; equal: True
+-> h-perfect: complete vertex enumeration, all vertices integral [exact computation]
