@@ -79,3 +79,5 @@ The union bound is close to tight: the Monte Carlo in part 3 of the log (2000 un
 ## Reproducing
 
 `python3 density4_wheel_load.py > density4_wheel_load.log` (assertions on). **Runtime: 8 min 19 s wall on one core, peak RSS 352 MB.** Parts 1–2 alone took 3 min 53 s (`python3 density4_wheel_load.py part1`, `part2`, `part3` run one part). Two independent runs gave byte-identical logs (sha256 `06d4bc3a98b81d02…`); scripts/check.sh passes (rc 0). The script does not touch density4_random.py or its log.
+
+Sidon wheel positions are run in [DENSITY4_SIDON](DENSITY4_SIDON.md) (P6m).

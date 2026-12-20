@@ -1,0 +1,225 @@
+PART 1: P6a search + replay with Sidon positions, layout seed 1, grid T*2^i
+sidon L=6 k=1 T=36 w=33 w^2=1089
+random L=6 table=ordinary k=1 layout_seed=1: search
+  try hh=3 P=576 P/T=16: no Sidon w-set from the construction
+  chosen: T=36 V=216 helpers/record=3 w=33 P=1152 S=27 R=1601341 max_site_M=800671 |U|=278 initial_quads=9777
+  labels=[[0, 4, 10, 12, 26, 27]]
+  max initial loads: region=20 wheel_same_position=33 wheel_two_positions=21 wheel-region=4 (<T=36; marks =T)
+  order=lex: queries=10 |E|=360 t=33 edge_free=3364 max_end_vertex_load=85<V=216 same_as_lex=True
+  order=revlex: queries=10 |E|=360 t=33 edge_free=3364 max_end_vertex_load=85<V=216 same_as_lex=True
+  order=seed:1: queries=10 |E|=360 t=33 edge_free=3364 max_end_vertex_load=85<V=216 same_as_lex=True
+  order=seed:2: queries=10 |E|=360 t=33 edge_free=3364 max_end_vertex_load=85<V=216 same_as_lex=True
+  order=seed:3: queries=10 |E|=360 t=33 edge_free=3364 max_end_vertex_load=85<V=216 same_as_lex=True
+  order=seed:4: queries=10 |E|=360 t=33 edge_free=3364 max_end_vertex_load=85<V=216 same_as_lex=True
+  order=seed:5: queries=10 |E|=360 t=33 edge_free=3364 max_end_vertex_load=85<V=216 same_as_lex=True
+  RESULT L=6 table=ordinary k=1: t=33 M=800671 t/(MV)^(1/3)=0.0592 | DENSITY2_TIES same L,k: t=31 M=2168462 ratio=0.0399
+  P6a random-position P for L=6 k=1: 4608 (P/T=128)
+sidon L=6 k=2 T=36 w=33 w^2=1089
+random L=6 table=ordinary k=2 layout_seed=1: search
+  try hh=3 P=576 P/T=16: no Sidon w-set from the construction
+  try hh=3 P=1152 P/T=32: 1 pairs with wrong initial load [mark!=T:mark=1] max: mark=37 region=25 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=5 | marks (block 1 d=34 load=37: wheel_two(dq=1):1)
+  try hh=3 P=2304 P/T=64: 2 pairs with wrong initial load [mark!=T:mark=2] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=4 | marks (block 1 d=56 load=37: wheel_two(dq=1):1) (block 1 d=63 load=37: wheel_two(dq=1):1)
+  chosen: T=36 V=216 helpers/record=3 w=33 P=4608 S=54 R=2673649 max_site_M=14705070 |U|=556 initial_quads=24182
+  labels=[[0, 4, 10, 17, 26, 28], [0, 1, 15, 34, 46, 54]]
+  max initial loads: cross-pool=5 region=20 wheel_same_position=33 wheel_two_positions=21 wheel-region=4 (<T=36; marks =T)
+  order=lex: queries=20 |E|=720 t=66 edge_free=11124 max_end_vertex_load=142<V=216 same_as_lex=True
+  order=revlex: queries=20 |E|=720 t=66 edge_free=11124 max_end_vertex_load=142<V=216 same_as_lex=True
+  order=seed:1: queries=20 |E|=720 t=66 edge_free=11124 max_end_vertex_load=142<V=216 same_as_lex=True
+  order=seed:2: queries=20 |E|=720 t=66 edge_free=11124 max_end_vertex_load=142<V=216 same_as_lex=True
+  order=seed:3: queries=20 |E|=720 t=66 edge_free=11124 max_end_vertex_load=142<V=216 same_as_lex=True
+  order=seed:4: queries=20 |E|=720 t=66 edge_free=11124 max_end_vertex_load=142<V=216 same_as_lex=True
+  order=seed:5: queries=20 |E|=720 t=66 edge_free=11124 max_end_vertex_load=142<V=216 same_as_lex=True
+  RESULT L=6 table=ordinary k=2: t=66 M=14705070 t/(MV)^(1/3)=0.0449 | DENSITY2_TIES same L,k: t=62 M=51724978961299 ratio=0.0003
+  P6a random-position P for L=6 k=2: 4608 (P/T=128)
+sidon L=8 k=1 T=64 w=61 w^2=3721
+random L=8 table=ordinary k=1 layout_seed=1: search
+  try hh=3 P=1024 P/T=16: no Sidon w-set from the construction
+  try hh=3 P=2048 P/T=32: no Sidon w-set from the construction
+  chosen: T=64 V=512 helpers/record=3 w=61 P=4096 S=24 R=1733979 max_site_M=866990 |U|=446 initial_quads=30014
+  labels=[[0, 2, 5, 14, 18, 24]]
+  max initial loads: region=20 wheel_same_position=61 wheel_two_positions=21 wheel-region=4 (<T=64; marks =T)
+  order=lex: queries=10 |E|=640 t=61 edge_free=10143 max_end_vertex_load=141<V=512 same_as_lex=True
+  order=revlex: queries=10 |E|=640 t=61 edge_free=10143 max_end_vertex_load=141<V=512 same_as_lex=True
+  order=seed:1: queries=10 |E|=640 t=61 edge_free=10143 max_end_vertex_load=141<V=512 same_as_lex=True
+  order=seed:2: queries=10 |E|=640 t=61 edge_free=10143 max_end_vertex_load=141<V=512 same_as_lex=True
+  order=seed:3: queries=10 |E|=640 t=61 edge_free=10143 max_end_vertex_load=141<V=512 same_as_lex=True
+  order=seed:4: queries=10 |E|=640 t=61 edge_free=10143 max_end_vertex_load=141<V=512 same_as_lex=True
+  order=seed:5: queries=10 |E|=640 t=61 edge_free=10143 max_end_vertex_load=141<V=512 same_as_lex=True
+  RESULT L=8 table=ordinary k=1: t=61 M=866990 t/(MV)^(1/3)=0.0800 | DENSITY2_TIES same L,k: t=59 M=2325458 ratio=0.0557
+  P6a random-position P for L=8 k=1: 8192 (P/T=128)
+sidon L=8 k=2 T=64 w=61 w^2=3721
+random L=8 table=ordinary k=2 layout_seed=1: search
+  try hh=3 P=1024 P/T=16: no Sidon w-set from the construction
+  try hh=3 P=2048 P/T=32: no Sidon w-set from the construction
+  try hh=3 P=4096 P/T=64: 2 pairs with wrong initial load [mark!=T:mark=2] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=5 cross-pool=6 | marks (block 1 d=45 load=65: wheel_two(dq=1):1) (block 1 d=55 load=65: wheel_two(dq=1):1)
+  try hh=3 P=8192 P/T=128: 2 pairs with wrong initial load [mark!=T:mark=2] max: mark=65 region=24 wheel_same_position=62 wheel_two_positions=63 wheel-region=4 cross-pool=5 | marks (block 1 d=54 load=65: wheel_two(dq=1):1) (block 1 d=52 load=65: wheel_two(dq=1):1)
+  try hh=3 P=16384 P/T=256: 2 pairs with wrong initial load [mark!=T:mark=2] max: mark=65 region=25 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=5 | marks (block 1 d=46 load=65: wheel_two(dq=1):1) (block 1 d=52 load=65: wheel_two(dq=1):1)
+  try hh=3 P=32768 P/T=512: 69 pairs with wrong initial load [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=2] max: mark=70 region=40 wheel_same_position=67 wheel_two_positions=67 wheel-region=7 cross-pool=6 | marks (block 1 d=55 load=65: wheel_two(dq=1):1) (block 1 d=59 load=70: wheel_two(dq=1):6)
+  try hh=3 P=65536 P/T=1024: 4 pairs with wrong initial load [mark!=T:mark=4] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=5 cross-pool=6 | marks (block 1 d=41 load=65: wheel_two(dq=1):1) (block 1 d=55 load=65: wheel_two(dq=1):1) (block 1 d=47 load=65: wheel_two(dq=1):1) (block 1 d=32 load=65: wheel_two(dq=1):1)
+  try hh=3 P=131072 P/T=2048: 2 pairs with wrong initial load [mark!=T:mark=2] max: mark=65 region=22 wheel_same_position=62 wheel_two_positions=63 wheel-region=9 cross-pool=5 | marks (block 1 d=24 load=65: wheel_two(dq=1):1) (block 1 d=71 load=65: wheel_two(dq=2):1)
+  try hh=4 P=1024 P/T=16: no Sidon w-set from the construction
+  try hh=4 P=2048 P/T=32: no Sidon w-set from the construction
+  try hh=4 P=4096 P/T=64: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=65 region=21 wheel_same_position=61 wheel_two_positions=62 wheel-region=6 cross-pool=6 | marks (block 1 d=63 load=65: wheel_two(dq=1):1) (block 1 d=54 load=65: wheel_two(dq=1):1) (block 1 d=33 load=65: wheel_two(dq=1):1)
+  try hh=4 P=8192 P/T=128: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=65 region=24 wheel_same_position=61 wheel_two_positions=62 wheel-region=6 cross-pool=6 | marks (block 1 d=70 load=65: wheel_two(dq=1):1) (block 1 d=56 load=65: wheel_two(dq=1):1) (block 1 d=55 load=65: wheel_two(dq=1):1)
+  try hh=4 P=16384 P/T=256: 2 pairs with wrong initial load [mark!=T:mark=2] max: mark=65 region=21 wheel_same_position=61 wheel_two_positions=62 wheel-region=5 cross-pool=6 | marks (block 1 d=52 load=65: wheel_two(dq=1):1) (block 1 d=45 load=65: wheel_two(dq=1):1)
+  try hh=4 P=32768 P/T=512: 68 pairs with wrong initial load [load>=T:wheel_same_position=60 load>=T:wheel_two_positions=6 mark!=T:mark=2] max: mark=70 region=21 wheel_same_position=66 wheel_two_positions=66 wheel-region=5 cross-pool=5 | marks (block 1 d=59 load=70: wheel_two(dq=1):6) (block 1 d=44 load=65: wheel_two(dq=1):1)
+  try hh=4 P=65536 P/T=1024: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=65 region=21 wheel_same_position=61 wheel_two_positions=62 wheel-region=4 cross-pool=5 | marks (block 1 d=37 load=65: wheel_two(dq=1):1) (block 1 d=54 load=65: wheel_two(dq=1):1) (block 1 d=51 load=65: wheel_two(dq=1):1)
+  try hh=4 P=131072 P/T=2048: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=65 region=21 wheel_same_position=61 wheel_two_positions=62 wheel-region=6 cross-pool=6 | marks (block 1 d=56 load=65: wheel_two(dq=1):1) (block 1 d=63 load=65: wheel_two(dq=1):1) (block 1 d=53 load=65: wheel_two(dq=1):1)
+  try hh=5 P=1024 P/T=16: no Sidon w-set from the construction
+  try hh=5 P=2048 P/T=32: no Sidon w-set from the construction
+  try hh=5 P=4096 P/T=64: 5 pairs with wrong initial load [mark!=T:mark=5] max: mark=65 region=25 wheel_same_position=60 wheel_two_positions=61 wheel-region=7 cross-pool=5 | marks (block 1 d=39 load=65: wheel_two(dq=1):1) (block 1 d=67 load=65: wheel_two(dq=2):1) (block 1 d=62 load=65: wheel_two(dq=1):1) (block 1 d=51 load=65: wheel_two(dq=1):1) (block 1 d=28 load=65: wheel_two(dq=1):1)
+  try hh=5 P=8192 P/T=128: 68 pairs with wrong initial load [load>=T:wheel_same_position=59 load>=T:wheel_two_positions=6 mark!=T:mark=3] max: mark=70 region=27 wheel_same_position=65 wheel_two_positions=65 wheel-region=6 cross-pool=6 | marks (block 1 d=26 load=65: wheel_two(dq=1):1) (block 1 d=67 load=65: wheel_two(dq=1):1) (block 1 d=51 load=70: wheel_two(dq=1):6)
+  try hh=5 P=16384 P/T=256: 2 pairs with wrong initial load [mark!=T:mark=2] max: mark=65 region=26 wheel_same_position=60 wheel_two_positions=61 wheel-region=6 cross-pool=6 | marks (block 1 d=51 load=65: wheel_two(dq=1):1) (block 1 d=40 load=65: wheel_two(dq=1):1)
+  try hh=5 P=32768 P/T=512: 2 pairs with wrong initial load [mark!=T:mark=2] max: mark=65 region=25 wheel_same_position=60 wheel_two_positions=61 wheel-region=6 cross-pool=5 | marks (block 1 d=64 load=65: wheel_two(dq=1):1) (block 1 d=62 load=65: wheel_two(dq=1):1)
+  try hh=5 P=65536 P/T=1024: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=65 region=22 wheel_same_position=60 wheel_two_positions=61 wheel-region=3 cross-pool=6 | marks (block 1 d=29 load=65: wheel_two(dq=1):1) (block 1 d=54 load=65: wheel_two(dq=1):1) (block 1 d=56 load=65: wheel_two(dq=1):1)
+  try hh=5 P=131072 P/T=2048: 4 pairs with wrong initial load [mark!=T:mark=4] max: mark=65 region=25 wheel_same_position=60 wheel_two_positions=61 wheel-region=7 cross-pool=6 | marks (block 1 d=52 load=65: wheel_two(dq=1):1) (block 1 d=53 load=65: wheel_two(dq=1):1) (block 1 d=47 load=65: wheel_two(dq=1):1) (block 1 d=33 load=65: wheel_two(dq=1):1)
+  try hh=6 P=1024 P/T=16: no Sidon w-set from the construction
+  try hh=6 P=2048 P/T=32: no Sidon w-set from the construction
+  try hh=6 P=4096 P/T=64: 1 pairs with wrong initial load [mark!=T:mark=1] max: mark=65 region=27 wheel_same_position=59 wheel_two_positions=60 wheel-region=7 cross-pool=6 | marks (block 1 d=41 load=65: wheel_two(dq=1):1)
+  chosen: T=64 V=512 helpers/record=6 w=58 P=8192 S=68 R=9083147 max_site_M=49957309 |U|=976 initial_quads=76326
+  labels=[[0, 8, 15, 20, 26, 29], [0, 4, 31, 44, 66, 68]]
+  max initial loads: cross-pool=5 region=27 wheel_same_position=58 wheel_two_positions=25 wheel-region=8 (<T=64; marks =T)
+  order=lex: queries=20 |E|=1280 t=116 edge_free=38312 max_end_vertex_load=257<V=512 same_as_lex=True
+  order=revlex: queries=20 |E|=1280 t=116 edge_free=38312 max_end_vertex_load=257<V=512 same_as_lex=True
+  order=seed:1: queries=20 |E|=1280 t=116 edge_free=38312 max_end_vertex_load=257<V=512 same_as_lex=True
+  order=seed:2: queries=20 |E|=1280 t=116 edge_free=38312 max_end_vertex_load=257<V=512 same_as_lex=True
+  order=seed:3: queries=20 |E|=1280 t=116 edge_free=38312 max_end_vertex_load=257<V=512 same_as_lex=True
+  order=seed:4: queries=20 |E|=1280 t=116 edge_free=38312 max_end_vertex_load=257<V=512 same_as_lex=True
+  order=seed:5: queries=20 |E|=1280 t=116 edge_free=38312 max_end_vertex_load=257<V=512 same_as_lex=True
+  RESULT L=8 table=ordinary k=2: t=116 M=49957309 t/(MV)^(1/3)=0.0394 | DENSITY2_TIES same L,k: t=118 M=59486173728317 ratio=0.0004
+  P6a random-position P for L=8 k=2: 65536 (P/T=1024)
+sidon L=10 k=1 T=100 w=97 w^2=9409
+random L=10 table=ordinary k=1 layout_seed=1: search
+  try hh=3 P=1600 P/T=16: no Sidon w-set from the construction
+  try hh=3 P=3200 P/T=32: no Sidon w-set from the construction
+  try hh=3 P=6400 P/T=64: no Sidon w-set from the construction
+  chosen: T=100 V=1000 helpers/record=3 w=97 P=12800 S=30 R=2984313 max_site_M=1492157 |U|=662 initial_quads=73291
+  labels=[[0, 9, 23, 25, 29, 30]]
+  max initial loads: region=20 wheel_same_position=97 wheel_two_positions=21 wheel-region=4 (<T=100; marks =T)
+  order=lex: queries=10 |E|=1000 t=97 edge_free=24566 max_end_vertex_load=216<V=1000 same_as_lex=True
+  order=revlex: queries=10 |E|=1000 t=97 edge_free=24566 max_end_vertex_load=216<V=1000 same_as_lex=True
+  order=seed:1: queries=10 |E|=1000 t=97 edge_free=24566 max_end_vertex_load=216<V=1000 same_as_lex=True
+  order=seed:2: queries=10 |E|=1000 t=97 edge_free=24566 max_end_vertex_load=216<V=1000 same_as_lex=True
+  order=seed:3: queries=10 |E|=1000 t=97 edge_free=24566 max_end_vertex_load=216<V=1000 same_as_lex=True
+  order=seed:4: queries=10 |E|=1000 t=97 edge_free=24566 max_end_vertex_load=216<V=1000 same_as_lex=True
+  order=seed:5: queries=10 |E|=1000 t=97 edge_free=24566 max_end_vertex_load=216<V=1000 same_as_lex=True
+  RESULT L=10 table=ordinary k=1: t=97 M=1492157 t/(MV)^(1/3)=0.0849 | DENSITY2_TIES same L,k: t=95 M=2684810 ratio=0.0684
+  P6a random-position P for L=10 k=1: 12800 (P/T=128)
+sidon L=10 k=2 T=100 w=97 w^2=9409
+random L=10 table=ordinary k=2 layout_seed=1: search
+  try hh=3 P=1600 P/T=16: no Sidon w-set from the construction
+  try hh=3 P=3200 P/T=32: no Sidon w-set from the construction
+  try hh=3 P=6400 P/T=64: no Sidon w-set from the construction
+  try hh=3 P=12800 P/T=128: 4 pairs with wrong initial load [mark!=T:mark=4] max: mark=101 region=21 wheel_same_position=98 wheel_two_positions=99 wheel-region=8 cross-pool=6 | marks (block 1 d=59 load=101: wheel_two(dq=1):1) (block 1 d=70 load=101: wheel_two(dq=1):1) (block 1 d=60 load=101: wheel_two(dq=1):1) (block 1 d=53 load=101: wheel_two(dq=1):1)
+  try hh=3 P=25600 P/T=256: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=101 region=21 wheel_same_position=98 wheel_two_positions=99 wheel-region=7 cross-pool=6 | marks (block 1 d=49 load=101: wheel_two(dq=1):1) (block 1 d=60 load=101: wheel_two(dq=1):1) (block 1 d=58 load=101: wheel_two(dq=1):1)
+  try hh=3 P=51200 P/T=512: 2 pairs with wrong initial load [mark!=T:mark=2] max: mark=101 region=24 wheel_same_position=98 wheel_two_positions=99 wheel-region=7 cross-pool=6 | marks (block 1 d=58 load=101: wheel_two(dq=1):1) (block 1 d=52 load=101: wheel_two(dq=1):1)
+  try hh=3 P=102400 P/T=1024: 108 pairs with wrong initial load [load>=T:wheel_same_position=97 load>=T:wheel_two_positions=6 mark!=T:mark=5] max: mark=106 region=21 wheel_same_position=103 wheel_two_positions=103 wheel-region=8 cross-pool=6 | marks (block 1 d=45 load=106: wheel_two(dq=1):6) (block 1 d=70 load=101: wheel_two(dq=2):1) (block 1 d=61 load=101: wheel_two(dq=1):1) (block 1 d=49 load=101: wheel_two(dq=1):1) (block 1 d=25 load=101: wheel_two(dq=1):1)
+  try hh=3 P=204800 P/T=2048: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=101 region=26 wheel_same_position=98 wheel_two_positions=99 wheel-region=8 cross-pool=6 | marks (block 1 d=60 load=101: wheel_two(dq=1):1) (block 1 d=62 load=101: wheel_two(dq=1):1) (block 1 d=53 load=101: wheel_two(dq=1):1)
+  try hh=4 P=1600 P/T=16: no Sidon w-set from the construction
+  try hh=4 P=3200 P/T=32: no Sidon w-set from the construction
+  try hh=4 P=6400 P/T=64: no Sidon w-set from the construction
+  try hh=4 P=12800 P/T=128: 104 pairs with wrong initial load [load>=T:wheel_same_position=96 load>=T:wheel_two_positions=6 mark!=T:mark=2] max: mark=101 region=22 wheel_same_position=101 wheel_two_positions=101 wheel-region=9 cross-pool=6 | marks (block 1 d=66 load=101: wheel_two(dq=1):1) (block 1 d=70 load=101: wheel_two(dq=1):1)
+  try hh=4 P=25600 P/T=256: 1 pairs with wrong initial load [mark!=T:mark=1] max: mark=101 region=21 wheel_same_position=97 wheel_two_positions=98 wheel-region=8 cross-pool=6 | marks (block 1 d=40 load=101: wheel_two(dq=1):1)
+  try hh=4 P=51200 P/T=512: 6 pairs with wrong initial load [mark!=T:mark=6] max: mark=101 region=25 wheel_same_position=97 wheel_two_positions=98 wheel-region=9 cross-pool=7 | marks (block 1 d=30 load=101: wheel_two(dq=1):1) (block 1 d=61 load=101: wheel_two(dq=1):1) (block 1 d=71 load=101: wheel_two(dq=2):1) (block 1 d=65 load=101: wheel_two(dq=1):1) (block 1 d=48 load=101: wheel_two(dq=1):1) (block 1 d=40 load=101: wheel_two(dq=1):1)
+  try hh=4 P=102400 P/T=1024: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=101 region=21 wheel_same_position=97 wheel_two_positions=98 wheel-region=7 cross-pool=6 | marks (block 1 d=60 load=101: wheel_two(dq=1):1) (block 1 d=61 load=101: wheel_two(dq=1):1) (block 1 d=50 load=101: wheel_two(dq=1):1)
+  try hh=4 P=204800 P/T=2048: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=101 region=21 wheel_same_position=97 wheel_two_positions=98 wheel-region=8 cross-pool=6 | marks (block 1 d=54 load=101: wheel_two(dq=1):1) (block 1 d=55 load=101: wheel_two(dq=1):1) (block 1 d=48 load=101: wheel_two(dq=1):1)
+  try hh=5 P=1600 P/T=16: no Sidon w-set from the construction
+  try hh=5 P=3200 P/T=32: no Sidon w-set from the construction
+  try hh=5 P=6400 P/T=64: no Sidon w-set from the construction
+  try hh=5 P=12800 P/T=128: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=101 region=39 wheel_same_position=96 wheel_two_positions=97 wheel-region=6 cross-pool=7 | marks (block 1 d=58 load=101: wheel_two(dq=1):1) (block 1 d=57 load=101: wheel_two(dq=1):1) (block 1 d=30 load=101: wheel_two(dq=1):1)
+  try hh=5 P=25600 P/T=256: 3 pairs with wrong initial load [mark!=T:mark=3] max: mark=101 region=26 wheel_same_position=96 wheel_two_positions=97 wheel-region=7 cross-pool=6 | marks (block 1 d=53 load=101: wheel_two(dq=1):1) (block 1 d=59 load=101: wheel_two(dq=1):1) (block 1 d=56 load=101: wheel_two(dq=1):1)
+  chosen: T=100 V=1000 helpers/record=5 w=95 P=51200 S=68 R=9102353 max_site_M=50062942 |U|=1380 initial_quads=183919
+  labels=[[0, 15, 16, 19, 21, 28], [0, 14, 31, 39, 57, 68]]
+  max initial loads: cross-pool=5 region=22 wheel_same_position=95 wheel_two_positions=23 wheel-region=8 (<T=100; marks =T)
+  order=lex: queries=20 |E|=2000 t=190 edge_free=88180 max_end_vertex_load=371<V=1000 same_as_lex=True
+  order=revlex: queries=20 |E|=2000 t=190 edge_free=88180 max_end_vertex_load=371<V=1000 same_as_lex=True
+  order=seed:1: queries=20 |E|=2000 t=190 edge_free=88180 max_end_vertex_load=371<V=1000 same_as_lex=True
+  order=seed:2: queries=20 |E|=2000 t=190 edge_free=88180 max_end_vertex_load=371<V=1000 same_as_lex=True
+  order=seed:3: queries=20 |E|=2000 t=190 edge_free=88180 max_end_vertex_load=371<V=1000 same_as_lex=True
+  order=seed:4: queries=20 |E|=2000 t=190 edge_free=88180 max_end_vertex_load=371<V=1000 same_as_lex=True
+  order=seed:5: queries=20 |E|=2000 t=190 edge_free=88180 max_end_vertex_load=371<V=1000 same_as_lex=True
+  RESULT L=10 table=ordinary k=2: t=190 M=50062942 t/(MV)^(1/3)=0.0516 | DENSITY2_TIES same L,k: t=190 M=79291019952469 ratio=0.0004
+  P6a random-position P for L=10 k=2: 51200 (P/T=512)
+PART 2: sqrt(2) grid (density4_seeds.grid), h=3, Sidon positions
+  L=6 k=1 seed=1: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=1152 P_all/T=32.0 P_all/w^2=1.06 (trail P:bad 576:none 814:none 1152:0)
+  L=6 k=1 seed=2: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=1152 P_all/T=32.0 P_all/w^2=1.06 (trail P:bad 576:none 814:none 1152:0)
+  L=6 k=1 seed=3: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=1152 P_all/T=32.0 P_all/w^2=1.06 (trail P:bad 576:none 814:none 1152:0)
+  L=6 k=1 seed=4: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=1152 P_all/T=32.0 P_all/w^2=1.06 (trail P:bad 576:none 814:none 1152:0)
+  L=6 k=1 seed=5: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=1152 P_all/T=32.0 P_all/w^2=1.06 (trail P:bad 576:none 814:none 1152:0)
+  L=6 k=1 T=36 w=33: Sidon P* [1152, 1152, 1152, 1152, 1152], P_all [1152, 1152, 1152, 1152, 1152]; P6e random-position P* (k=1) [1629, 814, 1629, 1629, 2304]
+    L=6 k=2 seed=1 P=1152 P/T=32.0: bad=1 [mark!=T:mark=1] max: mark=37 region=25 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=5
+    L=6 k=2 seed=1 P=1629 P/T=45.2: bad=4 [mark!=T:mark=4] max: mark=37 region=22 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=4
+    L=6 k=2 seed=1 P=2304 P/T=64.0: bad=2 [mark!=T:mark=2] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=4
+    L=6 k=2 seed=1 P=3258 P/T=90.5: bad=2 [mark!=T:mark=2] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=3 cross-pool=5
+  L=6 k=2 seed=1: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=4608 P_all/T=128.0 P_all/w^2=4.23 (trail P:bad 576:none 814:none 1152:1 1629:4 2304:2 3258:2 4608:0)
+    L=6 k=2 seed=2 P=1152 P/T=32.0: bad=3 [mark!=T:mark=3] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=6
+    L=6 k=2 seed=2 P=1629 P/T=45.2: bad=3 [mark!=T:mark=3] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=3 cross-pool=5
+  L=6 k=2 seed=2: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=2304 P_all/T=64.0 P_all/w^2=2.12 (trail P:bad 576:none 814:none 1152:3 1629:3 2304:0)
+    L=6 k=2 seed=3 P=1152 P/T=32.0: bad=1 [mark!=T:mark=1] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=6
+    L=6 k=2 seed=3 P=1629 P/T=45.2: bad=41 [load>=T:region=40 load>=T:wheel_two_positions=1] max: mark=36 region=40 wheel_same_position=33 wheel_two_positions=41 wheel-region=4 cross-pool=5
+    L=6 k=2 seed=3 P=2304 P/T=64.0: bad=3 [mark!=T:mark=3] max: mark=37 region=25 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=5
+  L=6 k=2 seed=3: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=3258 P_all/T=90.5 P_all/w^2=2.99 (trail P:bad 576:none 814:none 1152:1 1629:41 2304:3 3258:0)
+    L=6 k=2 seed=4 P=1152 P/T=32.0: bad=3 [mark!=T:mark=3] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=5 cross-pool=6
+    L=6 k=2 seed=4 P=1629 P/T=45.2: bad=4 [mark!=T:mark=4] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=5 cross-pool=7
+    L=6 k=2 seed=4 P=2304 P/T=64.0: bad=3 [mark!=T:mark=3] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=5
+    L=6 k=2 seed=4 P=3258 P/T=90.5: bad=3 [mark!=T:mark=3] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=5 cross-pool=5
+    L=6 k=2 seed=4 P=4608 P/T=128.0: bad=2 [mark!=T:mark=2] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=3 cross-pool=4
+  L=6 k=2 seed=4: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=6516 P_all/T=181.0 P_all/w^2=5.98 (trail P:bad 576:none 814:none 1152:3 1629:4 2304:3 3258:3 4608:2 6516:0)
+    L=6 k=2 seed=5 P=1152 P/T=32.0: bad=1 [mark!=T:mark=1] max: mark=37 region=20 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=5
+    L=6 k=2 seed=5 P=1629 P/T=45.2: bad=4 [mark!=T:mark=4] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=4
+    L=6 k=2 seed=5 P=2304 P/T=64.0: bad=1 [mark!=T:mark=1] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=4
+    L=6 k=2 seed=5 P=3258 P/T=90.5: bad=5 [mark!=T:mark=5] max: mark=37 region=21 wheel_same_position=34 wheel_two_positions=35 wheel-region=4 cross-pool=5
+  L=6 k=2 seed=5: P*=1152 P*/T=32.0 P*/w^2=1.06 P_all=4608 P_all/T=128.0 P_all/w^2=4.23 (trail P:bad 576:none 814:none 1152:1 1629:4 2304:1 3258:5 4608:0)
+  L=6 k=2 T=36 w=33: Sidon P* [1152, 1152, 1152, 1152, 1152], P_all [4608, 2304, 3258, 6516, 4608]
+  L=8 k=1 seed=1: P*=4096 P*/T=64.0 P*/w^2=1.10 P_all=4096 P_all/T=64.0 P_all/w^2=1.10 (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:0)
+  L=8 k=1 seed=2: P*=4096 P*/T=64.0 P*/w^2=1.10 P_all=4096 P_all/T=64.0 P_all/w^2=1.10 (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:0)
+  L=8 k=1 seed=3: P*=4096 P*/T=64.0 P*/w^2=1.10 P_all=4096 P_all/T=64.0 P_all/w^2=1.10 (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:0)
+  L=8 k=1 seed=4: P*=4096 P*/T=64.0 P*/w^2=1.10 P_all=4096 P_all/T=64.0 P_all/w^2=1.10 (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:0)
+  L=8 k=1 seed=5: P*=4096 P*/T=64.0 P*/w^2=1.10 P_all=4096 P_all/T=64.0 P_all/w^2=1.10 (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:0)
+  L=8 k=1 T=64 w=61: Sidon P* [4096, 4096, 4096, 4096, 4096], P_all [4096, 4096, 4096, 4096, 4096]; P6e random-position P* (k=1) [5792, 5792, 5792, 11585, 5792]
+    L=8 k=2 seed=1 P=4096 P/T=64.0: bad=2 [mark!=T:mark=2] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=5 cross-pool=6
+    L=8 k=2 seed=1 P=5792 P/T=90.5: bad=4 [mark!=T:mark=4] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=5
+    L=8 k=2 seed=1 P=8192 P/T=128.0: bad=2 [mark!=T:mark=2] max: mark=65 region=24 wheel_same_position=62 wheel_two_positions=63 wheel-region=4 cross-pool=5
+    L=8 k=2 seed=1 P=11585 P/T=181.0: bad=2 [mark!=T:mark=2] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=4 cross-pool=6
+    L=8 k=2 seed=1 P=16384 P/T=256.0: bad=2 [mark!=T:mark=2] max: mark=65 region=25 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=5
+    L=8 k=2 seed=1 P=23170 P/T=362.0: bad=3 [mark!=T:mark=3] max: mark=65 region=22 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=5
+    L=8 k=2 seed=1 P=32768 P/T=512.0: bad=69 [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=2] max: mark=70 region=40 wheel_same_position=67 wheel_two_positions=67 wheel-region=7 cross-pool=6
+    L=8 k=2 seed=1 P=46340 P/T=724.1: bad=2 [mark!=T:mark=2] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=4 cross-pool=6
+    L=8 k=2 seed=1 P=65536 P/T=1024.0: bad=4 [mark!=T:mark=4] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=5 cross-pool=6
+    L=8 k=2 seed=1 P=92681 P/T=1448.1: bad=4 [mark!=T:mark=4] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=7 cross-pool=6
+    L=8 k=2 seed=1 P=131072 P/T=2048.0: bad=2 [mark!=T:mark=2] max: mark=65 region=22 wheel_same_position=62 wheel_two_positions=63 wheel-region=9 cross-pool=5
+  L=8 k=2 seed=1: P*=4096 P*/T=64.0 P*/w^2=1.10 P_all=none on the grid (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:2 5792:4 8192:2 11585:2 16384:2 23170:3 32768:69 46340:2 65536:4 92681:4 131072:2)
+    L=8 k=2 seed=2 P=4096 P/T=64.0: bad=3 [mark!=T:mark=3] max: mark=65 region=23 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=5
+    L=8 k=2 seed=2 P=5792 P/T=90.5: bad=70 [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=3] max: mark=70 region=21 wheel_same_position=67 wheel_two_positions=67 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=2 P=8192 P/T=128.0: bad=3 [mark!=T:mark=3] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=3 cross-pool=6
+    L=8 k=2 seed=2 P=11585 P/T=181.0: bad=4 [mark!=T:mark=4] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=7 cross-pool=5
+    L=8 k=2 seed=2 P=16384 P/T=256.0: bad=3 [mark!=T:mark=3] max: mark=65 region=23 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=7
+    L=8 k=2 seed=2 P=23170 P/T=362.0: bad=4 [mark!=T:mark=4] max: mark=65 region=20 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=7
+  L=8 k=2 seed=2: P*=4096 P*/T=64.0 P*/w^2=1.10 P_all=32768 P_all/T=512.0 P_all/w^2=8.81 (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:3 5792:70 8192:3 11585:4 16384:3 23170:4 32768:0)
+    L=8 k=2 seed=3 P=4096 P/T=64.0: bad=70 [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=3] max: mark=70 region=21 wheel_same_position=67 wheel_two_positions=67 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=3 P=5792 P/T=90.5: bad=69 [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=2] max: mark=70 region=21 wheel_same_position=67 wheel_two_positions=67 wheel-region=6 cross-pool=6
+  L=8 k=2 seed=3: P*=8192 P*/T=128.0 P*/w^2=2.20 P_all=8192 P_all/T=128.0 P_all/w^2=2.20 (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:70 5792:69 8192:0)
+    L=8 k=2 seed=4 P=4096 P/T=64.0: bad=3 [mark!=T:mark=3] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=7 cross-pool=6
+    L=8 k=2 seed=4 P=5792 P/T=90.5: bad=69 [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=2] max: mark=65 region=22 wheel_same_position=66 wheel_two_positions=66 wheel-region=7 cross-pool=5
+    L=8 k=2 seed=4 P=8192 P/T=128.0: bad=2 [mark!=T:mark=2] max: mark=65 region=20 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=4 P=11585 P/T=181.0: bad=3 [mark!=T:mark=3] max: mark=65 region=24 wheel_same_position=62 wheel_two_positions=63 wheel-region=4 cross-pool=5
+    L=8 k=2 seed=4 P=16384 P/T=256.0: bad=2 [mark!=T:mark=2] max: mark=65 region=23 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=4 P=23170 P/T=362.0: bad=4 [mark!=T:mark=4] max: mark=65 region=26 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=4 P=32768 P/T=512.0: bad=2 [mark!=T:mark=2] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=7 cross-pool=5
+    L=8 k=2 seed=4 P=46340 P/T=724.1: bad=3 [mark!=T:mark=3] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=4 P=65536 P/T=1024.0: bad=69 [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=2] max: mark=70 region=21 wheel_same_position=67 wheel_two_positions=67 wheel-region=6 cross-pool=7
+    L=8 k=2 seed=4 P=92681 P/T=1448.1: bad=3 [mark!=T:mark=3] max: mark=65 region=24 wheel_same_position=62 wheel_two_positions=63 wheel-region=7 cross-pool=5
+  L=8 k=2 seed=4: P*=4096 P*/T=64.0 P*/w^2=1.10 P_all=131072 P_all/T=2048.0 P_all/w^2=35.22 (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:3 5792:69 8192:2 11585:3 16384:2 23170:4 32768:2 46340:3 65536:69 92681:3 131072:0)
+    L=8 k=2 seed=5 P=4096 P/T=64.0: bad=69 [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=2] max: mark=70 region=21 wheel_same_position=67 wheel_two_positions=67 wheel-region=7 cross-pool=6
+    L=8 k=2 seed=5 P=5792 P/T=90.5: bad=70 [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=3] max: mark=70 region=21 wheel_same_position=67 wheel_two_positions=67 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=5 P=8192 P/T=128.0: bad=2 [mark!=T:mark=2] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=8 cross-pool=6
+    L=8 k=2 seed=5 P=11585 P/T=181.0: bad=2 [mark!=T:mark=2] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=5 P=16384 P/T=256.0: bad=71 [load>=T:wheel_same_position=61 load>=T:wheel_two_positions=6 mark!=T:mark=4] max: mark=65 region=21 wheel_same_position=66 wheel_two_positions=66 wheel-region=7 cross-pool=6
+    L=8 k=2 seed=5 P=23170 P/T=362.0: bad=3 [mark!=T:mark=3] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=5 cross-pool=6
+    L=8 k=2 seed=5 P=32768 P/T=512.0: bad=3 [mark!=T:mark=3] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=5 P=46340 P/T=724.1: bad=2 [mark!=T:mark=2] max: mark=65 region=23 wheel_same_position=62 wheel_two_positions=63 wheel-region=4 cross-pool=7
+    L=8 k=2 seed=5 P=65536 P/T=1024.0: bad=3 [mark!=T:mark=3] max: mark=65 region=25 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=7
+    L=8 k=2 seed=5 P=92681 P/T=1448.1: bad=4 [mark!=T:mark=4] max: mark=65 region=20 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=6
+    L=8 k=2 seed=5 P=131072 P/T=2048.0: bad=2 [mark!=T:mark=2] max: mark=65 region=21 wheel_same_position=62 wheel_two_positions=63 wheel-region=6 cross-pool=5
+  L=8 k=2 seed=5: P*=8192 P*/T=128.0 P*/w^2=2.20 P_all=none on the grid (trail P:bad 1024:none 1448:none 2048:none 2896:none 4096:69 5792:70 8192:2 11585:2 16384:71 23170:3 32768:3 46340:2 65536:3 92681:4 131072:2)
+  L=8 k=2 T=64 w=61: Sidon P* [4096, 4096, 8192, 4096, 8192], P_all [None, 32768, 8192, 131072, None]
