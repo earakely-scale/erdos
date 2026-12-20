@@ -1,0 +1,53 @@
+## run.sh 20000
+graph n=31 m=46: 31 clique rows, 24 odd-hole rows; start at row 0
+  row 0/55 size 2: rays 32 (0.0s)
+  row 1/55 size 3: rays 38 (0.0s)
+  row 2/55 size 2: rays 60 (0.0s)
+  row 3/55 size 2: rays 130 (0.0s)
+  row 4/55 size 2: rays 201 (0.0s)
+  row 5/55 size 2: rays 308 (0.0s)
+  row 6/55 size 2: rays 487 (0.0s)
+  row 7/55 size 2: rays 810 (0.0s)
+  row 8/55 size 2: rays 702 (0.0s)
+  row 9/55 size 3: rays 1564 (0.0s)
+  row 10/55 size 3: rays 3650 (0.1s)
+  row 11/55 size 3: rays 8904 (0.1s)
+  row 12/55 size 3: rays 12899 (0.2s)
+  row 13/55 size 3: rays 18154 (0.3s)
+  row 14/55 size 3: rays 25641 (0.5s)
+  row 15/55 size 3: rays 38456 (0.9s)
+  row 16/55 size 3: rays 57679 (1.5s)
+  row 17/55 size 2: rays 96126 (3.5s)
+    row stats: 20736 positive, 26568 negative, 48822 zero rays
+  row 18/55 partial: 19867 positive rays done, 0 new rays (866.7s)
+checkpoint red41.json.gz: rows done 18/55, rays 96126, sha256 9e9fd9b6446c3358dc3044accdcb0facc21ebeaf554d7fc08aad8cbea23536d8, 876.6s
+## run.sh 3000
+graph n=31 m=46: 31 clique rows, 24 odd-hole rows; start at row 18
+  row 18/55 size 3: rays 75390 (35.5s)
+  row 19/55 size 2: rays 125645 (7.0s)
+    row stats: 26544 positive, 35568 negative, 63533 zero rays
+  row 20/55 partial: 2130 positive rays done, 0 new rays (157.9s)
+checkpoint red41.json.gz: rows done 20/55, rays 125645, sha256 124ff53eb01c8298e0c01d657bc07f957a5e6e6d8dfcda0477c17012c35c38e5, 203.8s
+## run.sh 9000
+graph n=31 m=46: 31 clique rows, 24 odd-hole rows; start at row 20
+  (killed by timeout 900 at 15:00 wall, only 513 CPU-s: host load rose to ~51; no checkpoint written, ddck/red41.json.gz unchanged = 124ff53e…)
+## run.sh 20000
+graph n=31 m=46: 31 clique rows, 24 odd-hole rows; start at row 20
+    row stats: 26544 positive, 35568 negative, 63533 zero rays
+  row 20/55 partial: 9663 positive rays done, 0 new rays (655.6s)
+checkpoint red41.json.gz: rows done 20/55, rays 125645, sha256 915d8d2683271991588d97cb0d7cb8361a5f34128885354fe7e5f839ec186826, 659.5s
+## run.sh 20000
+graph n=31 m=46: 31 clique rows, 24 odd-hole rows; start at row 20
+    row stats: 26544 positive, 35568 negative, 63533 zero rays
+  row 20/55 partial: 15515 positive rays done, 0 new rays (657.7s)
+checkpoint red41.json.gz: rows done 20/55, rays 125645, sha256 dae44ce060b7a48596a911ba4b5fffe7578bdd3f9a799df0a6bd0681834f9aca, 661.2s
+## run.sh 20000
+graph n=31 m=46: 31 clique rows, 24 odd-hole rows; start at row 20
+    row stats: 26544 positive, 35568 negative, 63533 zero rays
+  row 20/55 partial: 19625 positive rays done, 0 new rays (652.2s)
+checkpoint red41.json.gz: rows done 20/55, rays 125645, sha256 34c5ab7222a719f94d6225548cf726e55cced2f923fe70151447794cdf012d52, 655.9s
+## run.sh 20000
+graph n=31 m=46: 31 clique rows, 24 odd-hole rows; start at row 20
+    row stats: 26544 positive, 35568 negative, 63533 zero rays
+  row 20/55 partial: 24367 positive rays done, 0 new rays (643.3s)
+checkpoint red41.json.gz: rows done 20/55, rays 125645, sha256 b9186d485477be88dad9ad879d8ad086a2307f49dad97cf7a1e5394aa36a115a, 647.4s

@@ -1,0 +1,146 @@
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 0
+  row 0/19 size 2: rays 14 (0.0s)
+  row 1/19 size 2: rays 15 (0.0s)
+  row 2/19 size 2: rays 23 (0.0s)
+checkpoint b.json.gz: rows done 3/19, rays 23, sha256 34f0b93c127efade14f292542b4f0594a69a5c87a33ca4d4771d5bcf49925329, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 3
+  row 3/19 size 2: rays 31 (0.0s)
+  row 4/19 size 2: rays 28 (0.0s)
+    row stats: 2 positive, 21 negative, 5 zero rays
+  row 5/19 partial: 1 positive rays done, 21 new rays (0.0s)
+checkpoint b.json.gz: rows done 5/19, rays 28, sha256 927435f2edd673a5ab4486b81aa2e087eb2f7b41e0d651c5d565b2cee665bde0, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 5
+  row 5/19 size 2: rays 68 (0.0s)
+    row stats: 6 positive, 30 negative, 32 zero rays
+  row 6/19 partial: 4 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 6/19, rays 68, sha256 9dec8dab3d650f36db871d66a64b4d19e733861fdba1fec941f052ad0929d2be, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 6
+  row 6/19 size 2: rays 62 (0.0s)
+  row 7/19 size 2: rays 96 (0.0s)
+    row stats: 13 positive, 36 negative, 47 zero rays
+  row 8/19 partial: 2 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 8/19, rays 96, sha256 70dfd7662c31f6d5197b8f9f4546281b7d4cbb01fc89a9c41566f83f0777f859, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 8
+    row stats: 13 positive, 36 negative, 47 zero rays
+  row 8/19 partial: 7 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 8/19, rays 96, sha256 69a6d447b5614d367109b44eaace3c19bc704f49d9c6bb37cf062f2fed16f411, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 8
+    row stats: 13 positive, 36 negative, 47 zero rays
+  row 8/19 partial: 12 positive rays done, 2 new rays (0.0s)
+checkpoint b.json.gz: rows done 8/19, rays 96, sha256 26717cfecc0d36da250cc2157f88f7d13f0797aed58227055cf8173735c1288d, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 8
+  row 8/19 size 2: rays 87 (0.0s)
+  row 9/19 size 7: rays 83 (0.0s)
+checkpoint b.json.gz: rows done 10/19, rays 83, sha256 b37db50f27006ca34a7e101360d59d67855feeb0d9921f6d677dd37ce024b33a, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 10
+  row 10/19 size 2: rays 140 (0.0s)
+    row stats: 16 positive, 55 negative, 69 zero rays
+  row 11/19 partial: 4 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 11/19, rays 140, sha256 f265eced88f1409973fd8b290ebc04dd4eda263e9839c3524981f3fc8162a4f5, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 11
+    row stats: 16 positive, 55 negative, 69 zero rays
+  row 11/19 partial: 9 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 11/19, rays 140, sha256 43abd07c2b69bdc68d3e7557163c3a00c3e59cef2febcef1060e0efd876296e4, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 11
+    row stats: 16 positive, 55 negative, 69 zero rays
+  row 11/19 partial: 14 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 11/19, rays 140, sha256 26c48956433a8a4c385adfad75b7b9d7e0751cbf1217fd8e5b1b52002599445b, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 11
+  row 11/19 size 2: rays 124 (0.0s)
+  row 12/19 size 2: rays 210 (0.0s)
+  row 13/19 size 2: rays 330 (0.0s)
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 1 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 f6622c074fa591c6cd726c82e9451aab2c749a9a601e882e73e96e0375d96242, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 6 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 f574444f0f02887bd7701600cc5aded7004e9ae439d8e196c0e2cd53a3e6d53c, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 11 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 d3bc6a007a56ca3f6fe36ddae89cc3c21de7e62e053ba1240f305c9b11d25ed5, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 16 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 912f3044c6291e9c73c5b033b636081817de3183d1b7c600a3afdff5d7dc5674, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 21 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 5c2fc0f61e84ff723d899efcbc973d061d3732be58eea11ac83f153b6b9833ff, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 26 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 26565aba1cebd2f5a8cdc23d6a5b52b0a2514380ffc9182c2036cf08e24d41e8, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 31 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 5b08d1767716448505e6b89ad83b11819fd647aeaab71e95f17337cd3ea75f14, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 36 positive rays done, 1 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 19d764b6d227032b3587ab3351234c7e1ff47ec2df28e8a5219520b72a6f33e3, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 41 positive rays done, 1 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 230a4c183b5696b5f13d8ad516eddd35229b2c389fa4a477e38eb23cb909e3d0, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+    row stats: 50 positive, 121 negative, 159 zero rays
+  row 14/19 partial: 46 positive rays done, 1 new rays (0.0s)
+checkpoint b.json.gz: rows done 14/19, rays 330, sha256 18755b0a764b3da2cfd152754ab60797f961d1f0952281dd677a10970d5d1282, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 14
+  row 14/19 size 2: rays 281 (0.0s)
+  row 15/19 size 11: rays 280 (0.0s)
+checkpoint b.json.gz: rows done 16/19, rays 280, sha256 922aaeedb874a8324229893cb1551b2bbb96431f3996ed57229c5b18e2bdac0a, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 16
+  row 16/19 size 2: rays 471 (0.0s)
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 4 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 a4aeabaaf5e2a046bfdd0592be6f05db4207d8cd2708fc4f0c691d787f3ad20e, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 9 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 11a946e8edc1740949902c49a8acbf25d1a66fa69249ad4aa47bc0d689b2b810, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 14 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 9f192a932f042493d0e0c61be080d7ac113af8ea10eef7279ef57d4e0a58422d, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 19 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 10bece44a513f4917cdc93dd8426c34ee628c23bb30404c69c79d0c620e10953, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 24 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 0627d26dd232aa74679b1b243828e0e61ea766a88dc3eb852a95a20b44324fdf, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 29 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 f2a9a744a8cef34e0061304f75c1973db70e0b8b79c49d54c6063317f1f4576b, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 34 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 3bb8081eadcbbdbc715fa52ab9fa37f025de7c471f5b10acede007c5fd782cfb, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 39 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 a06db7362fdcef100a132bc827177a7b77f5f4fd7120c8a07f48e1c2143e487f, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 44 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 35703244f0ffa9737235d924f6b1c8c6d351c0ceab1295608b1ab3a52a42616f, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 49 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 76e0bc1de044dfa29d7b70642e31185a877188a49796ccd8e734d2552a46cf69, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+    row stats: 58 positive, 184 negative, 229 zero rays
+  row 17/19 partial: 54 positive rays done, 0 new rays (0.0s)
+checkpoint b.json.gz: rows done 17/19, rays 471, sha256 a5d0d63c64af06fe86430a4a7a151ca80863ac54906b416f568077cde2de641e, 0.0s
+graph n=13 m=16: 16 clique rows, 3 odd-hole rows; start at row 17
+  row 17/19 size 2: rays 414 (0.0s)
+  row 18/19 size 11: rays 413 (0.0s)
+checkpoint b.json.gz: rows done 19/19, rays 413, sha256 590f08cbe6ca8316e1f9324053ef9dd8c2a208839ae2fd87f5fce0ee92557384, 0.0s
+vertices 413, fractional 0
+stable sets 413; equal: True
+-> h-perfect: complete vertex enumeration, all vertices integral [exact computation]

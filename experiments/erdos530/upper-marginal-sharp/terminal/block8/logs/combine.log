@@ -1,0 +1,12 @@
+block 0: identical to accepted ../reach2_runs/parts/10_6_final.0.out
+block 1: identical to accepted ../reach2_runs/parts/10_6_final.1.out
+block 2: identical to accepted ../reach2_runs/parts/10_6_final.2.out
+block 3: identical to accepted ../reach2_runs/parts/10_6_final.3.out
+block 4: identical to accepted ../reach2_runs/parts/10_6_final.4.out
+block 5: identical to accepted ../reach2_runs/parts/10_6_final.5.out
+block 6: identical to accepted ../reach2_runs/parts/10_6_final.6.out
+block 7: identical to accepted ../reach2_runs/parts/10_6_final.7.out
+block 8: new (no accepted block)
+block 9: new (no accepted block)
+block 10: new (no accepted block)
+joined 10_6_final.log sha256 b458b252ffd55a317236a767834fb034c23d5078a61492bea8d3d1429769a919

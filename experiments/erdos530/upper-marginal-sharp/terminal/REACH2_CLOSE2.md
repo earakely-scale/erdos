@@ -62,3 +62,5 @@ cost is the pairwise adjacency test in `cone_rays`, run once per stable set. It 
 
 The lpsearch logs are deterministic: the seeds are `random.Random("lpsearch-IDX")`. The `.time` files are GNU time output
 (wall s, peak RSS KB). The host was shared (load ~7 on 4 cores), so the timings are upper-bound-ish.
+
+Block 8 follow-up (t-5507072afd): `block8/BLOCK8.md`. Block 8 now runs in 60 s. It is undecided, with one open atom 41/56; 10/6/final is complete.

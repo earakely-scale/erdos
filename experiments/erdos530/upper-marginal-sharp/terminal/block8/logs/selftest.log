@@ -1,0 +1,1 @@
+selftest: odd_antiholes_conn == census.odd_antiholes (same list, same order) on 1012 (graph, k) cases, 1579 antiholes found in total
