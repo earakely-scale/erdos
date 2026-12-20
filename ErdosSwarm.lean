@@ -182,6 +182,7 @@ import ErdosSwarm.Statements.Erdos129
 import ErdosSwarm.Statements.Erdos84
 import ErdosSwarm.Erdos1088
 import ErdosSwarm.Erdos1094Small
+import ErdosSwarm.Erdos1094LargeK
 import ErdosSwarm.Erdos1094Largest
 import ErdosSwarm.Erdos1094Gap
 import ErdosSwarm.Erdos1093Small
