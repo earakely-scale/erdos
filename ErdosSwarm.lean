@@ -1221,6 +1221,7 @@ import ErdosSwarm.Erdos382Eighteen
 import ErdosSwarm.Erdos382Ramachandra
 import ErdosSwarm.Erdos382Twenty
 import ErdosSwarm.Erdos398Small
+import ErdosSwarm.Erdos398Pairs
 import ErdosSwarm.Erdos398NoSquare
 import ErdosSwarm.Erdos395Sharp
 import ErdosSwarm.Erdos493
