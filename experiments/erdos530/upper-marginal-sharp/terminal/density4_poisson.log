@@ -1,0 +1,17 @@
+DENSITY4_POISSON: factorial-moment bound E[(N)_m] <= mu^m
+LAMBDAS (report only) = (0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 3.0, 4.0)
+G3: Δ=1 distribution == Hypergeometric(P, w-1, w) at all P ≤ 60, all w: 37819 probabilities, exact
+joint_trunc == density4_tail.joint on all P ≤ 40, k ≤ 24: 17476 rows
+G1 (all P ≤ 60): points 70210, (F) checks 829277 (every 2 ≤ m ≤ max N, exact integers; m = 1 is the exact mean), 0 failures
+  max E[(N)_m]/mu^m over m ≥ 2: 0.983051 at (P,w,Δ,m)=(60, 60, 1, 2)
+  max float log-gap log E e^(λN) - mu(e^λ-1): -4.195e-10 at (P,w,Δ,λ)=(60, 2, 59, 0.05)  [561680 (point, λ) pairs]
+  G2 P=64: Δ in [1, 2, 3, 4, 5, 7, 8, 10, 12, 16, 21, 22, 31, 32, 33, 62, 63]
+  G2 P=100: Δ in [1, 2, 3, 4, 5, 7, 8, 10, 12, 16, 20, 25, 33, 34, 49, 50, 51, 98, 99]
+  G2 P=128: Δ in [1, 2, 3, 4, 5, 7, 8, 10, 16, 25, 32, 42, 43, 63, 64, 65, 126, 127]
+  G2 P=150: Δ in [1, 2, 3, 4, 5, 7, 8, 10, 16, 18, 30, 37, 50, 51, 74, 75, 76, 148, 149]
+  G2 P=200: Δ in [1, 2, 3, 4, 5, 7, 8, 10, 16, 25, 40, 50, 66, 67, 99, 100, 101, 198, 199]
+  G2 P=256: Δ in [1, 2, 3, 4, 5, 7, 8, 10, 16, 32, 51, 64, 85, 86, 127, 128, 129, 254, 255]
+G2 (P in (64, 100, 128, 150, 200, 256), w ≤ 24): points 2553, (F) checks 20997 (every 2 ≤ m ≤ max N, exact integers; m = 1 is the exact mean), 0 failures
+  max E[(N)_m]/mu^m over m ≥ 2: 0.931217 at (P,w,Δ,m)=(64, 24, 1, 2)
+  max float log-gap log E e^(λN) - mu(e^λ-1): -1.234e-12 at (P,w,Δ,λ)=(256, 2, 255, 0.05)  [20424 (point, λ) pairs]
+RESULT: (F) holds at every point checked, hence the Poisson MGF bound holds there for every λ ≥ 0 (Lemma 1).
