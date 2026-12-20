@@ -106,3 +106,5 @@ In the E-checks, $C(\delta)$ is 2–13 and the drawn wr is 1–3, against the bo
 Item 2 is addressed in [DENSITY4_STEPS](DENSITY4_STEPS.md): with distinct prime helper steps $s_j>\max(S_j,B_h)$, at most one pool has an s-family at any $\delta$, and B2 becomes $\sum_{j'\ne j}\mathrm{rr}_{j'}(\delta)\le20+2(h+1)N(\delta)$.
 
 [DENSITY4_RANDOM_WR](DENSITY4_RANDOM_WR.md) settles item 3: all 7 logged $k\ge2$ rows pass at their logged $(h,P)$ under the fixed $\omega$ with every DENSITY4_RANDOM assertion, $t$ unchanged, $M$ up by at most 6%, and $t/(MV)^{1/3}$ (from the integer $t$, $M$, $V$) down in every row, by at most $0.000728323$ (at most $1.9112\%$, both rounded up; the maximum is at $L=10$, $k=2$) [exact computation].
+
+[DENSITY4_NWR](DENSITY4_NWR.md) measures item 1 for greedy layouts up to $k=32$: $\max N(\delta)\le3$ and worst-case $\Sigma\mathrm{wr}\le20$ there, but the number of pools reaching one $\delta$ grows (11 at $k=32$), and no $k$-free bound is proved [exact computation; open].
