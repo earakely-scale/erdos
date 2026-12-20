@@ -1,0 +1,293 @@
+# H_j(delta) over every realizable wheel-pair delta (all pools j), layouts A and B
+# A: sigma_j = 2 S_j + 1 (current); B: sigma_j = distinct primes > 2 max S
+# t list for #(H>=t): [1, 2, 3, 4, 6, 7, 8, 12]; spot checks per row: 200 random + argmax
+A k= 2 P=  4608 S=   73 sig=[41,147] n=285664 maxH=6 (pool 1, e=0, Delta=147, delta=6027) maxc=1 maxh6=1 meanH=0.5614 meanH_w=0.5613 sum36/sig=1.1229 frac_h6>0=1.559e-02 gap0=8
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [138099, 4454, 4454, 4454, 4454, 0, 0, 0]
+    #(c>=t) t=1..5: [138099, 0, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4714 vs 4.869e+04  845.3 vs 3163  319.2 vs 762
+B k= 2 P=  4608 S=   73 sig=[149,151] n=285664 maxH=6 (pool 1, e=0, Delta=151, delta=22499) maxc=1 maxh6=1 meanH=0.2400 meanH_w=0.2398 sum36/sig=0.4800 frac_h6>0=6.662e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [59033, 1903, 1903, 1903, 1903, 0, 0, 0]
+    #(c>=t) t=1..5: [59033, 0, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2665 vs 4.869e+04  610.9 vs 3163  258 vs 762
+A k= 3 P=  4608 S=  118 sig=[41,237] n=428496 maxH=12 (pool 1, e=-1, Delta=1133, delta=46452) maxc=2 maxh6=2 meanH=0.8483 meanH_w=0.8552 sum36/sig=1.2748 frac_h6>0=2.355e-02 gap0=19
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [272637, 47616, 10092, 10092, 10092, 2599, 52, 52]
+    #(c>=t) t=1..5: [272637, 40123, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 8428 vs 1.276e+05  1187 vs 7365  405.3 vs 1680
+B k= 3 P=  4608 S=  118 sig=[239,251] n=428496 maxH=12 (pool 1, e=1, Delta=2531, delta=604910) maxc=2 maxh6=2 meanH=0.2957 meanH_w=0.2957 sum36/sig=0.4434 frac_h6>0=8.198e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [102132, 10086, 3513, 3513, 3513, 430, 5, 5]
+    #(c>=t) t=1..5: [102132, 7003, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4028 vs 1.276e+05  775.2 vs 7365  303.2 vs 1680
+A k= 4 P=  4608 S=  149 sig=[41,299] n=571328 maxH=13 (pool 1, e=2, Delta=2144, delta=87906) maxc=3 maxh6=2 meanH=1.0452 meanH_w=1.0503 sum36/sig=1.3952 frac_h6>0=2.888e-02 gap0=35
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [407743, 109059, 22952, 16501, 16501, 6584, 737, 137]
+    #(c>=t) t=1..5: [407743, 99142, 7088, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.167e+04 vs 2.319e+05  1431 vs 1.231e+04  461 vs 2700
+B k= 4 P=  4608 S=  149 sig=[307,317] n=571328 maxH=12 (pool 1, e=5, Delta=4122, delta=1265459) maxc=3 maxh6=2 meanH=0.3463 meanH_w=0.3461 sum36/sig=0.4616 frac_h6>0=9.586e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [154070, 20190, 6011, 5477, 5477, 1014, 60, 17]
+    #(c>=t) t=1..5: [154070, 15727, 577, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 5419 vs 2.319e+05  920 vs 1.231e+04  340.7 vs 2700
+A k= 6 P=  4608 S=  221 sig=[41,443] n=856992 maxH=18 (pool 6, e=-184, Delta=2150, delta=952266) maxc=5 maxh6=3 meanH=1.3043 meanH_w=1.3115 sum36/sig=1.5710 frac_h6>0=3.542e-02 gap0=66
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [677545, 257381, 66682, 33038, 30353, 16483, 3845, 373]
+    #(c>=t) t=1..5: [677545, 243511, 39951, 3044, 82]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.774e+04 vs 5.064e+05  1823 vs 2.388e+04  545.1 vs 4959
+B k= 6 P=  4608 S=  221 sig=[443,467] n=856992 maxH=13 (pool 2, e=34, Delta=3686, delta=1655048) maxc=5 maxh6=2 meanH=0.3941 meanH_w=0.3936 sum36/sig=0.4731 frac_h6>0=1.087e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [254038, 41378, 11573, 9420, 9319, 2249, 262, 41]
+    #(c>=t) t=1..5: [254038, 34308, 2479, 105, 6]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 7724 vs 5.064e+05  1127 vs 2.388e+04  390.5 vs 4959
+A k= 8 P=  4608 S=  319 sig=[41,639] n=1142656 maxH=19 (pool 8, e=-186, Delta=2396, delta=1530858) maxc=6 maxh6=3 meanH=1.4754 meanH_w=1.4839 sum36/sig=1.6920 frac_h6>0=3.986e-02 gap0=93
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [946809, 422554, 127575, 55541, 45555, 28168, 8883, 696]
+    #(c>=t) t=1..5: [946809, 405174, 90575, 11338, 772]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2.334e+04 vs 8.588e+05  2138 vs 3.724e+04  608.9 vs 7439
+B k= 8 P=  4608 S=  319 sig=[641,677] n=1142656 maxH=13 (pool 1, e=-1, Delta=694, delta=444853) maxc=5 maxh6=2 meanH=0.3837 meanH_w=0.3831 sum36/sig=0.4387 frac_h6>0=1.058e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [327532, 54905, 15744, 12279, 12093, 3102, 459, 59]
+    #(c>=t) t=1..5: [327532, 45914, 4061, 206, 6]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 9183 vs 8.588e+05  1244 vs 3.724e+04  417 vs 7439
+A k=12 P=  4608 S=  511 sig=[41,1023] n=1713984 maxH=19 (pool 8, e=-186, Delta=2396, delta=1530858) maxc=7 maxh6=3 meanH=1.6970 meanH_w=1.7070 sum36/sig=1.8561 frac_h6>0=4.577e-02 gap0=165
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [1485617, 778198, 279725, 113968, 78742, 54832, 22226, 1543]
+    #(c>=t) t=1..5: [1485617, 754578, 222917, 40466, 4807]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 3.38e+04 vs 1.768e+06  2646 vs 6.812e+04  705.1 vs 1.288e+04
+B k=12 P=  4608 S=  511 sig=[1031,1097] n=1713984 maxH=14 (pool 5, e=-36, Delta=1067, delta=1121381) maxc=5 maxh6=2 meanH=0.3717 meanH_w=0.3711 sum36/sig=0.4063 frac_h6>0=1.026e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [474957, 80359, 23171, 17970, 17584, 4390, 678, 80]
+    #(c>=t) t=1..5: [474957, 67165, 6206, 431, 24]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.178e+04 vs 1.768e+06  1432 vs 6.812e+04  456.7 vs 1.288e+04
+A k=16 P=  4608 S=  693 sig=[41,1387] n=2285312 maxH=20 (pool 11, e=94, Delta=2515, delta=2396889) maxc=8 maxh6=3 meanH=1.8448 meanH_w=1.8591 sum36/sig=1.9721 frac_h6>0=4.980e-02 gap0=242
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [2026148, 1154539, 459034, 187878, 115006, 84725, 38896, 2648]
+    #(c>=t) t=1..5: [2026148, 1125372, 383303, 84397, 12901]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4.385e+04 vs 2.921e+06  3078 vs 1.035e+05  783.3 vs 1.883e+04
+B k=16 P=  4608 S=  693 sig=[1399,1489] n=2285312 maxH=13 (pool 1, e=-20, Delta=3034, delta=4244546) maxc=5 maxh6=2 meanH=0.3726 meanH_w=0.3722 sum36/sig=0.3977 frac_h6>0=1.029e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [632726, 109133, 31136, 23941, 23517, 6128, 846, 110]
+    #(c>=t) t=1..5: [632726, 91744, 8383, 491, 24]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.433e+04 vs 2.921e+06  1600 vs 1.035e+05  491 vs 1.883e+04
+A k=24 P=  4608 S= 1028 sig=[41,2057] n=3427968 maxH=22 (pool 22, e=560, Delta=4249, delta=8009925) maxc=8 maxh6=3 meanH=2.0545 meanH_w=2.1030 sum36/sig=2.1383 frac_h6>0=5.544e-02 gap0=417
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [3113915, 1955297, 880188, 374017, 195184, 151832, 80676, 6595]
+    #(c>=t) t=1..5: [3113915, 1916486, 769296, 210938, 42001]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 6.622e+04 vs 5.87e+06  3965 vs 1.847e+05  953.7 vs 3.182e+04
+B k=24 P=  4608 S= 1028 sig=[2063,2243] n=3427968 maxH=15 (pool 4, e=-84, Delta=2075, delta=4322141) maxc=7 maxh6=2 meanH=0.3858 meanH_w=0.3851 sum36/sig=0.4027 frac_h6>0=1.063e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [974551, 174933, 49948, 37495, 36464, 9873, 1619, 178]
+    #(c>=t) t=1..5: [974551, 148356, 15013, 1224, 135]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.918e+04 vs 5.87e+06  1887 vs 1.847e+05  547.1 vs 3.182e+04
+A k=32 P=  4608 S= 1350 sig=[41,2701] n=4570624 maxH=26 (pool 26, e=897, Delta=4524, delta=10093941) maxc=9 maxh6=4 meanH=2.2100 meanH_w=2.3050 sum36/sig=2.2579 frac_h6>0=6.014e-02 gap0=613
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [4208111, 2796247, 1359708, 604369, 287524, 229671, 132814, 13646]
+    #(c>=t) t=1..5: [4208111, 2749132, 1215186, 379672, 87422]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 9.23e+04 vs 9.584e+06  4889 vs 2.773e+05  1125 vs 4.595e+04
+B k=32 P=  4608 S= 1350 sig=[2707,2953] n=4570624 maxH=13 (pool 1, e=1, Delta=2950, delta=7985651) maxc=10 maxh6=2 meanH=0.3955 meanH_w=0.3920 sum36/sig=0.4090 frac_h6>0=1.083e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [1325742, 244677, 70139, 51076, 49566, 13735, 2220, 156]
+    #(c>=t) t=1..5: [1325742, 208874, 22709, 1762, 198]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2.278e+04 vs 9.584e+06  2076 vs 2.773e+05  580 vs 4.595e+04
+A k= 2 P=  9216 S=   73 sig=[41,147] n=571360 maxH=6 (pool 1, e=0, Delta=147, delta=6027) maxc=1 maxh6=1 meanH=0.5614 meanH_w=0.5614 sum36/sig=1.1229 frac_h6>0=1.559e-02 gap0=8
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [276238, 8910, 8910, 8910, 8910, 0, 0, 0]
+    #(c>=t) t=1..5: [276238, 0, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4714 vs 4.869e+04  845.3 vs 3163  319.2 vs 762
+B k= 2 P=  9216 S=   73 sig=[149,151] n=571360 maxH=6 (pool 1, e=0, Delta=151, delta=22499) maxc=1 maxh6=1 meanH=0.2400 meanH_w=0.2399 sum36/sig=0.4800 frac_h6>0=6.668e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [118062, 3810, 3810, 3810, 3810, 0, 0, 0]
+    #(c>=t) t=1..5: [118062, 0, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2671 vs 4.869e+04  611.7 vs 3163  258.2 vs 762
+A k= 3 P=  9216 S=  118 sig=[41,237] n=857040 maxH=12 (pool 1, e=-1, Delta=1133, delta=46452) maxc=2 maxh6=2 meanH=0.8483 meanH_w=0.8553 sum36/sig=1.2748 frac_h6>0=2.356e-02 gap0=19
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [545237, 95331, 20190, 20190, 20190, 5205, 100, 100]
+    #(c>=t) t=1..5: [545237, 80346, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 8428 vs 1.276e+05  1187 vs 7365  405.1 vs 1680
+B k= 3 P=  9216 S=  118 sig=[239,251] n=857040 maxH=12 (pool 1, e=1, Delta=2531, delta=604910) maxc=2 maxh6=2 meanH=0.2957 meanH_w=0.2956 sum36/sig=0.4434 frac_h6>0=8.192e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [204344, 20050, 7021, 7021, 7021, 881, 12, 12]
+    #(c>=t) t=1..5: [204344, 13910, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4027 vs 1.276e+05  775.5 vs 7365  303.4 vs 1680
+A k= 4 P=  9216 S=  149 sig=[41,299] n=1142720 maxH=18 (pool 3, e=-75, Delta=7604, delta=1802073) maxc=3 maxh6=3 meanH=1.0452 meanH_w=1.0503 sum36/sig=1.3952 frac_h6>0=2.887e-02 gap0=35
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [815462, 218240, 45849, 32996, 32996, 13152, 1519, 269]
+    #(c>=t) t=1..5: [815462, 198396, 14170, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.167e+04 vs 2.319e+05  1431 vs 1.231e+04  461.1 vs 2700
+B k= 4 P=  9216 S=  149 sig=[307,317] n=1142720 maxH=13 (pool 2, e=-49, Delta=4694, delta=1459785) maxc=3 maxh6=2 meanH=0.3462 meanH_w=0.3461 sum36/sig=0.4616 frac_h6>0=9.581e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [308094, 40432, 11933, 10948, 10948, 2003, 135, 32]
+    #(c>=t) t=1..5: [308094, 31487, 1092, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 5429 vs 2.319e+05  920.8 vs 1.231e+04  340.8 vs 2700
+A k= 6 P=  9216 S=  221 sig=[41,443] n=1714080 maxH=19 (pool 4, e=-116, Delta=4933, delta=1474851) maxc=5 maxh6=3 meanH=1.3043 meanH_w=1.3116 sum36/sig=1.5710 frac_h6>0=3.541e-02 gap0=66
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [1355073, 514686, 133608, 66110, 60688, 32810, 7761, 771]
+    #(c>=t) t=1..5: [1355073, 486808, 80240, 6139, 145]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.774e+04 vs 5.064e+05  1825 vs 2.388e+04  546.6 vs 4959
+B k= 6 P=  9216 S=  221 sig=[443,467] n=1714080 maxH=13 (pool 1, e=1, Delta=7709, delta=3415088) maxc=5 maxh6=2 meanH=0.3942 meanH_w=0.3940 sum36/sig=0.4731 frac_h6>0=1.090e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [508472, 82746, 23084, 18879, 18675, 4393, 500, 79]
+    #(c>=t) t=1..5: [508472, 68464, 4844, 212, 6]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 7749 vs 5.064e+05  1129 vs 2.388e+04  390.7 vs 4959
+A k= 8 P=  9216 S=  319 sig=[41,639] n=2285440 maxH=20 (pool 8, e=-124, Delta=8499, delta=5430737) maxc=6 maxh6=3 meanH=1.4755 meanH_w=1.4840 sum36/sig=1.6920 frac_h6>0=3.985e-02 gap0=93
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [1893606, 845411, 255236, 110976, 91113, 56244, 17737, 1418]
+    #(c>=t) t=1..5: [1893606, 810573, 181214, 22565, 1593]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2.336e+04 vs 8.588e+05  2141 vs 3.724e+04  610.6 vs 7439
+B k= 8 P=  9216 S=  319 sig=[641,677] n=2285440 maxH=14 (pool 3, e=118, Delta=9168, delta=5931814) maxc=5 maxh6=2 meanH=0.3837 meanH_w=0.3833 sum36/sig=0.4387 frac_h6>0=1.059e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [655565, 109691, 31079, 24596, 24206, 6122, 795, 117]
+    #(c>=t) t=1..5: [655565, 91607, 7575, 438, 12]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 9217 vs 8.588e+05  1247 vs 3.724e+04  417.5 vs 7439
+A k=12 P=  9216 S=  511 sig=[41,1023] n=3428160 maxH=20 (pool 8, e=-124, Delta=8499, delta=5430737) maxc=7 maxh6=3 meanH=1.6971 meanH_w=1.7072 sum36/sig=1.8561 frac_h6>0=4.576e-02 gap0=165
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [2970818, 1556727, 559558, 228234, 157484, 109693, 44337, 3110]
+    #(c>=t) t=1..5: [2970818, 1509524, 445840, 81243, 9709]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 3.384e+04 vs 1.768e+06  2650 vs 6.812e+04  707 vs 1.288e+04
+B k=12 P=  9216 S=  511 sig=[1031,1097] n=3428160 maxH=14 (pool 5, e=-36, Delta=1067, delta=1121381) maxc=5 maxh6=2 meanH=0.3722 meanH_w=0.3716 sum36/sig=0.4063 frac_h6>0=1.027e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [951638, 160970, 46123, 35854, 35208, 8966, 1311, 162]
+    #(c>=t) t=1..5: [951638, 134728, 12109, 715, 42]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.179e+04 vs 1.768e+06  1433 vs 6.812e+04  456.9 vs 1.288e+04
+A k=16 P=  9216 S=  693 sig=[41,1387] n=4570880 maxH=21 (pool 8, e=-124, Delta=8499, delta=5430737) maxc=8 maxh6=3 meanH=1.8449 meanH_w=1.8596 sum36/sig=1.9721 frac_h6>0=4.979e-02 gap0=242
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [4051921, 2309756, 918183, 376090, 229995, 169419, 77619, 5371]
+    #(c>=t) t=1..5: [4051921, 2251423, 766530, 169285, 25789]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4.391e+04 vs 2.921e+06  3084 vs 1.035e+05  786.3 vs 1.883e+04
+B k=16 P=  9216 S=  693 sig=[1399,1489] n=4570880 maxH=14 (pool 4, e=54, Delta=7093, delta=10121765) maxc=5 maxh6=2 meanH=0.3725 meanH_w=0.3721 sum36/sig=0.3977 frac_h6>0=1.029e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [1265435, 217939, 62249, 47979, 47022, 12217, 1779, 218]
+    #(c>=t) t=1..5: [1265435, 183134, 16841, 1100, 70]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.433e+04 vs 2.921e+06  1600 vs 1.035e+05  490.9 vs 1.883e+04
+A k=24 P=  9216 S= 1028 sig=[41,2057] n=6856320 maxH=25 (pool 19, e=-162, Delta=5514, delta=8971116) maxc=8 maxh6=4 meanH=2.0548 meanH_w=2.1038 sum36/sig=2.1383 frac_h6>0=5.543e-02 gap0=417
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [6227563, 3910960, 1760481, 748225, 390465, 303931, 161568, 13417]
+    #(c>=t) t=1..5: [6227563, 3833650, 1538887, 422297, 83759]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 6.639e+04 vs 5.87e+06  3982 vs 1.847e+05  960.6 vs 3.182e+04
+B k=24 P=  9216 S= 1028 sig=[2063,2243] n=6856320 maxH=15 (pool 4, e=-84, Delta=2075, delta=4322141) maxc=7 maxh6=2 meanH=0.3854 meanH_w=0.3848 sum36/sig=0.4027 frac_h6>0=1.063e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [1948637, 349241, 99541, 74803, 72901, 19652, 3142, 332]
+    #(c>=t) t=1..5: [1948637, 296006, 29567, 2231, 166]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.917e+04 vs 5.87e+06  1886 vs 1.847e+05  546.4 vs 3.182e+04
+A k=32 P=  9216 S= 1350 sig=[41,2701] n=9141760 maxH=27 (pool 29, e=244, Delta=7459, delta=18341925) maxc=10 maxh6=4 meanH=2.2103 meanH_w=2.3064 sum36/sig=2.2579 frac_h6>0=6.014e-02 gap0=613
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [8415749, 5592917, 2719390, 1208370, 575336, 459496, 265786, 27667]
+    #(c>=t) t=1..5: [8415749, 5498896, 2430384, 759613, 175536]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 9.263e+04 vs 9.584e+06  4918 vs 2.773e+05  1136 vs 4.595e+04
+B k=32 P=  9216 S= 1350 sig=[2707,2953] n=9141760 maxH=14 (pool 3, e=43, Delta=8558, delta=23217897) maxc=10 maxh6=2 meanH=0.3959 meanH_w=0.3952 sum36/sig=0.4090 frac_h6>0=1.092e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [2652505, 488792, 140201, 102821, 99905, 27822, 4571, 474]
+    #(c>=t) t=1..5: [2652505, 416738, 44559, 3344, 326]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2.361e+04 vs 9.584e+06  2122 vs 2.773e+05  590.1 vs 4.595e+04
+A k= 2 P= 65536 S=   73 sig=[41,147] n=4063200 maxH=6 (pool 1, e=0, Delta=147, delta=6027) maxc=1 maxh6=1 meanH=0.5615 meanH_w=0.5615 sum36/sig=1.1229 frac_h6>0=1.560e-02 gap0=8
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [1964506, 63371, 63371, 63371, 63371, 0, 0, 0]
+    #(c>=t) t=1..5: [1964506, 0, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4717 vs 4.869e+04  845.6 vs 3163  319.3 vs 762
+B k= 2 P= 65536 S=   73 sig=[149,151] n=4063200 maxH=6 (pool 1, e=0, Delta=151, delta=22499) maxc=1 maxh6=1 meanH=0.2400 meanH_w=0.2400 sum36/sig=0.4800 frac_h6>0=6.667e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [839742, 27088, 27088, 27088, 27088, 0, 0, 0]
+    #(c>=t) t=1..5: [839742, 0, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2672 vs 4.869e+04  611.8 vs 3163  258.2 vs 762
+A k= 3 P= 65536 S=  118 sig=[41,237] n=6094800 maxH=12 (pool 1, e=0, Delta=11613, delta=476133) maxc=2 maxh6=2 meanH=0.8483 meanH_w=0.8554 sum36/sig=1.2748 frac_h6>0=2.356e-02 gap0=19
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [3877709, 677780, 143582, 143582, 143582, 37023, 730, 730]
+    #(c>=t) t=1..5: [3877709, 571221, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 8435 vs 1.276e+05  1188 vs 7365  405.8 vs 1680
+B k= 3 P= 65536 S=  118 sig=[239,251] n=6094800 maxH=12 (pool 1, e=0, Delta=60491, delta=14457349) maxc=2 maxh6=2 meanH=0.2956 meanH_w=0.2956 sum36/sig=0.4434 frac_h6>0=8.194e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [1452745, 142434, 49943, 49943, 49943, 6254, 101, 101]
+    #(c>=t) t=1..5: [1452745, 98745, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4035 vs 1.276e+05  776.8 vs 7365  304.1 vs 1680
+A k= 4 P= 65536 S=  149 sig=[41,299] n=8126400 maxH=18 (pool 3, e=-75, Delta=7604, delta=1802073) maxc=3 maxh6=3 meanH=1.0453 meanH_w=1.0505 sum36/sig=1.3952 frac_h6>0=2.888e-02 gap0=35
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [5799538, 1552090, 325909, 234711, 234711, 93295, 11178, 1922]
+    #(c>=t) t=1..5: [5799538, 1410674, 100869, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.168e+04 vs 2.319e+05  1433 vs 1.231e+04  462.3 vs 2700
+B k= 4 P= 65536 S=  149 sig=[307,317] n=8126400 maxH=13 (pool 1, e=-5, Delta=57852, delta=17760559) maxc=3 maxh6=2 meanH=0.3462 meanH_w=0.3462 sum36/sig=0.4616 frac_h6>0=9.586e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [2189280, 288577, 85223, 77901, 77901, 14522, 936, 234]
+    #(c>=t) t=1..5: [2189280, 225198, 8041, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 5435 vs 2.319e+05  921.5 vs 1.231e+04  341 vs 2700
+A k= 6 P= 65536 S=  221 sig=[41,443] n=12189600 maxH=19 (pool 1, e=-1, Delta=35972, delta=1474851) maxc=5 maxh6=3 meanH=1.3044 meanH_w=1.3119 sum36/sig=1.5710 frac_h6>0=3.540e-02 gap0=66
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [9636990, 3661216, 949094, 469586, 431550, 233307, 56058, 5574]
+    #(c>=t) t=1..5: [9636990, 3462973, 570397, 42869, 1212]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.778e+04 vs 5.064e+05  1831 vs 2.388e+04  549.3 vs 4959
+B k= 6 P= 65536 S=  221 sig=[443,467] n=12189600 maxH=13 (pool 1, e=1, Delta=7709, delta=3415088) maxc=5 maxh6=2 meanH=0.3943 meanH_w=0.3942 sum36/sig=0.4731 frac_h6>0=1.090e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [3614097, 589377, 164286, 134035, 132896, 32124, 3769, 593]
+    #(c>=t) t=1..5: [3614097, 488605, 34657, 1262, 24]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 7776 vs 5.064e+05  1132 vs 2.388e+04  391.5 vs 4959
+A k= 8 P= 65536 S=  319 sig=[41,639] n=16252800 maxH=20 (pool 2, e=-31, Delta=36944, delta=5430737) maxc=6 maxh6=3 meanH=1.4756 meanH_w=1.4844 sum36/sig=1.6920 frac_h6>0=3.984e-02 gap0=93
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [13466634, 6013520, 1814828, 787937, 647773, 400303, 126380, 10489]
+    #(c>=t) t=1..5: [13466634, 5766359, 1288761, 158812, 11355]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2.341e+04 vs 8.588e+05  2150 vs 3.724e+04  615 vs 7439
+B k= 8 P= 65536 S=  319 sig=[641,677] n=16252800 maxH=14 (pool 1, e=-3, Delta=52403, delta=33590320) maxc=5 maxh6=2 meanH=0.3838 meanH_w=0.3838 sum36/sig=0.4387 frac_h6>0=1.061e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [4667368, 779368, 219454, 174627, 172455, 43057, 5580, 817]
+    #(c>=t) t=1..5: [4667368, 649970, 51954, 2509, 123]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 9255 vs 8.588e+05  1249 vs 3.724e+04  417.9 vs 7439
+A k=12 P= 65536 S=  511 sig=[41,1023] n=24379200 maxH=21 (pool 10, e=-78, Delta=59865, delta=50466117) maxc=9 maxh6=3 meanH=1.6973 meanH_w=1.7079 sum36/sig=1.8561 frac_h6>0=4.574e-02 gap0=165
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [21127340, 11067393, 3977123, 1626036, 1119678, 781268, 315388, 23076]
+    #(c>=t) t=1..5: [21127340, 10733382, 3168894, 580765, 69771]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 3.394e+04 vs 1.768e+06  2665 vs 6.812e+04  714.1 vs 1.288e+04
+B k=12 P= 65536 S=  511 sig=[1031,1097] n=24379200 maxH=14 (pool 1, e=1, Delta=61431, delta=63335362) maxc=5 maxh6=2 meanH=0.3724 meanH_w=0.3724 sum36/sig=0.4063 frac_h6>0=1.030e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [6774154, 1143712, 326318, 255148, 250998, 63601, 9092, 1155]
+    #(c>=t) t=1..5: [6774154, 956315, 83558, 4720, 253]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.188e+04 vs 1.768e+06  1439 vs 6.812e+04  458.2 vs 1.288e+04
+A k=16 P= 65536 S=  693 sig=[41,1387] n=32505600 maxH=25 (pool 14, e=-372, Delta=49851, delta=60468891) maxc=9 maxh6=4 meanH=1.8451 meanH_w=1.8605 sum36/sig=1.9721 frac_h6>0=4.977e-02 gap0=242
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [28814770, 16424157, 6527151, 2675229, 1634433, 1207067, 552195, 39621]
+    #(c>=t) t=1..5: [28814770, 16012225, 5449345, 1205775, 183748]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4.408e+04 vs 2.921e+06  3106 vs 1.035e+05  795.8 vs 1.883e+04
+B k=16 P= 65536 S=  693 sig=[1399,1489] n=32505600 maxH=15 (pool 1, e=-7, Delta=42189, delta=59022404) maxc=6 maxh6=2 meanH=0.3728 meanH_w=0.3728 sum36/sig=0.3977 frac_h6>0=1.030e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [9011603, 1546317, 443187, 341502, 334944, 86526, 12539, 1621]
+    #(c>=t) t=1..5: [9011603, 1297913, 119549, 7519, 293]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.441e+04 vs 2.921e+06  1605 vs 1.035e+05  492.1 vs 1.883e+04
+A k=24 P= 65536 S= 1028 sig=[41,2057] n=48758400 maxH=33 (pool 15, e=258, Delta=56197, delta=74011707) maxc=10 maxh6=5 meanH=2.0551 meanH_w=2.1051 sum36/sig=2.1383 frac_h6>0=5.540e-02 gap0=417
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [44286382, 27813120, 12516245, 5322578, 2774444, 2162818, 1148057, 98129]
+    #(c>=t) t=1..5: [44286382, 27266496, 10941271, 3006944, 595269]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 6.672e+04 vs 5.87e+06  4020 vs 1.847e+05  977.3 vs 3.182e+04
+B k=24 P= 65536 S= 1028 sig=[2063,2243] n=48758400 maxH=15 (pool 4, e=-84, Delta=2075, delta=4322141) maxc=7 maxh6=2 meanH=0.3859 meanH_w=0.3857 sum36/sig=0.4027 frac_h6>0=1.066e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [13865610, 2488901, 710346, 533073, 519881, 140229, 22276, 2554]
+    #(c>=t) t=1..5: [13865610, 2109271, 210877, 15194, 940]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.931e+04 vs 5.87e+06  1894 vs 1.847e+05  548.2 vs 3.182e+04
+A k=32 P= 65536 S= 1350 sig=[41,2701] n=65011200 maxH=33 (pool 15, e=258, Delta=56197, delta=74011707) maxc=10 maxh6=5 meanH=2.2107 meanH_w=2.3081 sum36/sig=2.2579 frac_h6>0=6.010e-02 gap0=613
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [59846102, 39774987, 19345966, 8585615, 4089653, 3265098, 1888118, 199920]
+    #(c>=t) t=1..5: [59846102, 39107050, 17291405, 5400227, 1248704]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 9.317e+04 vs 9.584e+06  4976 vs 2.773e+05  1161 vs 4.595e+04
+B k=32 P= 65536 S= 1350 sig=[2707,2953] n=65011200 maxH=15 (pool 10, e=421, Delta=50855, delta=140716206) maxc=10 maxh6=2 meanH=0.3962 meanH_w=0.3960 sum36/sig=0.4090 frac_h6>0=1.094e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [18877686, 3480216, 992009, 732100, 711417, 198500, 32691, 3764]
+    #(c>=t) t=1..5: [18877686, 2967372, 310643, 23728, 1525]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2.379e+04 vs 9.584e+06  2132 vs 2.773e+05  592.6 vs 4.595e+04
+A k= 2 P=204800 S=   73 sig=[41,147] n=12697568 maxH=6 (pool 1, e=0, Delta=147, delta=6027) maxc=1 maxh6=1 meanH=0.5615 meanH_w=0.5615 sum36/sig=1.1229 frac_h6>0=1.560e-02 gap0=8
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [6139151, 198039, 198039, 198039, 198039, 0, 0, 0]
+    #(c>=t) t=1..5: [6139151, 0, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4717 vs 4.869e+04  845.6 vs 3163  319.3 vs 762
+B k= 2 P=204800 S=   73 sig=[149,151] n=12697568 maxH=6 (pool 1, e=0, Delta=151, delta=22499) maxc=1 maxh6=1 meanH=0.2400 meanH_w=0.2400 sum36/sig=0.4800 frac_h6>0=6.667e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [2624268, 84651, 84651, 84651, 84651, 0, 0, 0]
+    #(c>=t) t=1..5: [2624268, 0, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2672 vs 4.869e+04  611.8 vs 3163  258.2 vs 762
+A k= 3 P=204800 S=  118 sig=[41,237] n=19046352 maxH=12 (pool 1, e=0, Delta=11613, delta=476133) maxc=2 maxh6=2 meanH=0.8484 meanH_w=0.8554 sum36/sig=1.2748 frac_h6>0=2.356e-02 gap0=19
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [12117953, 2118102, 448710, 448710, 448710, 115690, 2284, 2284]
+    #(c>=t) t=1..5: [12117953, 1785082, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 8436 vs 1.276e+05  1188 vs 7365  405.8 vs 1680
+B k= 3 P=204800 S=  118 sig=[239,251] n=19046352 maxH=12 (pool 1, e=0, Delta=60491, delta=14457349) maxc=2 maxh6=2 meanH=0.2956 meanH_w=0.2956 sum36/sig=0.4434 frac_h6>0=8.195e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [4539899, 444997, 156079, 156079, 156079, 19564, 318, 318]
+    #(c>=t) t=1..5: [4539899, 308482, 0, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4035 vs 1.276e+05  776.8 vs 7365  304.1 vs 1680
+A k= 4 P=204800 S=  149 sig=[41,299] n=25395136 maxH=18 (pool 1, e=-3, Delta=84690, delta=3472287) maxc=3 maxh6=3 meanH=1.0453 meanH_w=1.0506 sum36/sig=1.3952 frac_h6>0=2.888e-02 gap0=35
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [18123639, 4850384, 1018544, 733500, 733500, 291541, 34918, 5997]
+    #(c>=t) t=1..5: [18123639, 4408425, 315252, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.168e+04 vs 2.319e+05  1434 vs 1.231e+04  462.5 vs 2700
+B k= 4 P=204800 S=  149 sig=[307,317] n=25395136 maxH=18 (pool 3, e=48, Delta=96697, delta=30266209) maxc=3 maxh6=3 meanH=0.3462 meanH_w=0.3462 sum36/sig=0.4616 frac_h6>0=9.585e-03 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [6843644, 900150, 266131, 243423, 243423, 45389, 2969, 781]
+    #(c>=t) t=1..5: [6843644, 702116, 24974, 0, 0]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 5439 vs 2.319e+05  922.5 vs 1.231e+04  341.7 vs 2700
+A k= 6 P=204800 S=  221 sig=[41,443] n=38092704 maxH=24 (pool 4, e=28, Delta=202237, delta=60468891) maxc=5 maxh6=4 meanH=1.3044 meanH_w=1.3119 sum36/sig=1.5710 frac_h6>0=3.540e-02 gap0=66
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [30116892, 11439995, 2966310, 1467472, 1348633, 728685, 175273, 17406]
+    #(c>=t) t=1..5: [30116892, 10820047, 1782954, 134190, 3879]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.778e+04 vs 5.064e+05  1831 vs 2.388e+04  549.7 vs 4959
+B k= 6 P=204800 S=  221 sig=[443,467] n=38092704 maxH=18 (pool 4, e=58, Delta=197181, delta=90900499) maxc=5 maxh6=3 meanH=0.3943 meanH_w=0.3943 sum36/sig=0.4731 frac_h6>0=1.091e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [11292527, 1844037, 512939, 418855, 415417, 100529, 11708, 1783]
+    #(c>=t) t=1..5: [11292527, 1529149, 107768, 3868, 54]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 7779 vs 5.064e+05  1132 vs 2.388e+04  391.5 vs 4959
+A k= 8 P=204800 S=  319 sig=[41,639] n=50790272 maxH=24 (pool 4, e=28, Delta=202237, delta=60468891) maxc=7 maxh6=4 meanH=1.4756 meanH_w=1.4845 sum36/sig=1.6920 frac_h6>0=3.984e-02 gap0=93
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [42083564, 18792050, 5672299, 2462734, 2024396, 1250904, 393997, 32807]
+    #(c>=t) t=1..5: [42083564, 18019587, 4027398, 497063, 34982]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2.342e+04 vs 8.588e+05  2151 vs 3.724e+04  615.8 vs 7439
+B k= 8 P=204800 S=  319 sig=[641,677] n=50790272 maxH=14 (pool 1, e=-1, Delta=173288, delta=111077607) maxc=6 maxh6=2 meanH=0.3838 meanH_w=0.3838 sum36/sig=0.4387 frac_h6>0=1.061e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [14588407, 2433085, 686836, 545970, 539094, 134315, 17292, 2417]
+    #(c>=t) t=1..5: [14588407, 2028307, 163128, 7835, 314]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 9257 vs 8.588e+05  1249 vs 3.724e+04  417.7 vs 7439
+A k=12 P=204800 S=  511 sig=[41,1023] n=76185408 maxH=24 (pool 4, e=28, Delta=202237, delta=60468891) maxc=9 maxh6=4 meanH=1.6973 meanH_w=1.7079 sum36/sig=1.8561 frac_h6>0=4.574e-02 gap0=165
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [66024461, 34584847, 12426402, 5082477, 3499292, 2441936, 984392, 72397]
+    #(c>=t) t=1..5: [66024461, 33541599, 9899455, 1816214, 218765]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 3.396e+04 vs 1.768e+06  2668 vs 6.812e+04  715.6 vs 1.288e+04
+B k=12 P=204800 S=  511 sig=[1031,1097] n=76185408 maxH=15 (pool 1, e=-6, Delta=90652, delta=93462206) maxc=6 maxh6=2 meanH=0.3725 meanH_w=0.3724 sum36/sig=0.4063 frac_h6>0=1.030e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [21166935, 3578325, 1020730, 798203, 784665, 197820, 27703, 3559]
+    #(c>=t) t=1..5: [21166935, 2991499, 261027, 15299, 723]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.189e+04 vs 1.768e+06  1439 vs 6.812e+04  458.1 vs 1.288e+04
+A k=16 P=204800 S=  693 sig=[41,1387] n=101580544 maxH=26 (pool 7, e=174, Delta=196311, delta=109345401) maxc=9 maxh6=4 meanH=1.8451 meanH_w=1.8605 sum36/sig=1.9721 frac_h6>0=4.976e-02 gap0=242
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [90048335, 51324692, 20392658, 8362453, 5107194, 3771631, 1726200, 124448]
+    #(c>=t) t=1..5: [90048335, 50037307, 17025584, 3770677, 574471]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 4.411e+04 vs 2.921e+06  3110 vs 1.035e+05  798.2 vs 1.883e+04
+B k=16 P=204800 S=  693 sig=[1399,1489] n=101580544 maxH=15 (pool 1, e=-7, Delta=42189, delta=59022404) maxc=6 maxh6=2 meanH=0.3729 meanH_w=0.3728 sum36/sig=0.3977 frac_h6>0=1.031e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [28157417, 4835417, 1386328, 1067686, 1047090, 270488, 39271, 4957]
+    #(c>=t) t=1..5: [28157417, 4058854, 374772, 23418, 978]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.442e+04 vs 2.921e+06  1605 vs 1.035e+05  492.1 vs 1.883e+04
+A k=24 P=204800 S= 1028 sig=[41,2057] n=152370816 maxH=33 (pool 9, e=-152, Delta=187150, delta=139052298) maxc=10 maxh6=5 meanH=2.0551 meanH_w=2.1052 sum36/sig=2.1383 frac_h6>0=5.539e-02 gap0=417
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [138399723, 86915992, 39105214, 16633019, 8669679, 6757988, 3585890, 307606]
+    #(c>=t) t=1..5: [138399723, 85208178, 34183169, 9397764, 1863455]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 6.678e+04 vs 5.87e+06  4030 vs 1.847e+05  982.6 vs 3.182e+04
+B k=24 P=204800 S= 1028 sig=[2063,2243] n=152370816 maxH=15 (pool 4, e=-84, Delta=2075, delta=4322141) maxc=7 maxh6=2 meanH=0.3859 meanH_w=0.3858 sum36/sig=0.4027 frac_h6>0=1.067e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [43339795, 7771965, 2220055, 1666640, 1625165, 437997, 68163, 7962]
+    #(c>=t) t=1..5: [43339795, 6584884, 657259, 47368, 2653]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 1.933e+04 vs 5.87e+06  1895 vs 1.847e+05  548.4 vs 3.182e+04
+A k=32 P=204800 S= 1350 sig=[41,2701] n=203161088 maxH=33 (pool 9, e=-152, Delta=187150, delta=139052298) maxc=10 maxh6=5 meanH=2.2108 meanH_w=2.3082 sum36/sig=2.2579 frac_h6>0=6.009e-02 gap0=613
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [187027968, 124295628, 60450197, 26825474, 12778360, 10200084, 5895148, 625074]
+    #(c>=t) t=1..5: [187027968, 122207155, 54027418, 16873963, 3909228]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 9.328e+04 vs 9.584e+06  4991 vs 2.773e+05  1169 vs 4.595e+04
+B k=32 P=204800 S= 1350 sig=[2707,2953] n=203161088 maxH=15 (pool 3, e=-50, Delta=86173, delta=233787299) maxc=10 maxh6=2 meanH=0.3962 meanH_w=0.3962 sum36/sig=0.4090 frac_h6>0=1.095e-02 gap0=0
+    #(H>=t) t=[1, 2, 3, 4, 6, 7, 8, 12]: [59004316, 10873532, 3098458, 2289143, 2224387, 618977, 100674, 11447]
+    #(c>=t) t=1..5: [59004316, 9268306, 966557, 74057, 4434]
+    P/T needed (union sum <= 1/2, (Delta,e) density of this row fixed) vs worst case, T=36,64,100: 2.383e+04 vs 9.584e+06  2134 vs 2.773e+05  592.6 vs 4.595e+04
+# layout B span factor max_k sigma_max/(2 S_k + 1) over k=1..200: 1.1177
+# at k=200: S=8669, sigma_max=19379, ratio 1.1177
