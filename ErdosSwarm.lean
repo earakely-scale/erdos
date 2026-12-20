@@ -484,6 +484,7 @@ import ErdosSwarm.Erdos233Lower
 import ErdosSwarm.Erdos213
 import ErdosSwarm.Erdos198
 import ErdosSwarm.Erdos185Moser
+import ErdosSwarm.Erdos185DimOne
 import ErdosSwarm.Erdos185MoserFour
 import ErdosSwarm.Erdos184Lower
 import ErdosSwarm.Erdos186Bosznay
