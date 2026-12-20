@@ -1,0 +1,101 @@
+steps L=6 table=ordinary k=2: logged hh=3 P=4608; host = density4_steps.restep of WR's layout (rulers, positions, steps, regions, omega, widths equal); steps old (S+1)=[29, 55] new (prime rule)=[37, 59]
+  | random L=6 table=ordinary k=2 layout_seed=1: search
+  |   chosen: T=36 V=216 helpers/record=3 w=33 P=4608 S=54 R=3981113 max_site_M=21890999 |U|=556 initial_quads=23752
+  |   labels=[[0, 4, 10, 17, 26, 28], [0, 1, 15, 34, 46, 54]]
+  |   max initial loads: cross-pool=3 region=20 wheel_same_position=35 wheel_two_positions=23 wheel-region=4 (<T=36; marks =T)
+  |   order=lex: queries=20 |E|=720 t=66 edge_free=10878 max_end_vertex_load=159<V=216 same_as_lex=True
+  |   order=revlex: queries=20 |E|=720 t=66 edge_free=10878 max_end_vertex_load=159<V=216 same_as_lex=True
+  |   order=seed:1: queries=20 |E|=720 t=66 edge_free=10878 max_end_vertex_load=159<V=216 same_as_lex=True
+  |   order=seed:2: queries=20 |E|=720 t=66 edge_free=10878 max_end_vertex_load=159<V=216 same_as_lex=True
+  |   order=seed:3: queries=20 |E|=720 t=66 edge_free=10878 max_end_vertex_load=159<V=216 same_as_lex=True
+  |   order=seed:4: queries=20 |E|=720 t=66 edge_free=10878 max_end_vertex_load=159<V=216 same_as_lex=True
+  |   order=seed:5: queries=20 |E|=720 t=66 edge_free=10878 max_end_vertex_load=159<V=216 same_as_lex=True
+  |   RESULT L=6 table=ordinary k=2: t=66 M=21890999 t/(MV)^(1/3)=0.0393 | DENSITY2_TIES same L,k: t=62 M=51724978961299 ratio=0.0003
+steps L=6 table=ordinary k=4: logged hh=3 P=9216; host = density4_steps.restep of WR's layout (rulers, positions, steps, regions, omega, widths equal); steps old (S+1)=[29, 53, 107, 198] new (prime rule)=[37, 53, 107, 199]
+  | random L=6 table=ordinary k=4 layout_seed=1: search
+  |   chosen: T=36 V=216 helpers/record=3 w=33 P=9216 S=197 R=19475651 max_site_M=671838860 |U|=1112 initial_quads=42975
+  |   labels=[[0, 5, 15, 21, 24, 28], [0, 1, 18, 32, 40, 52], [0, 38, 49, 79, 104, 106], [0, 35, 72, 128, 154, 197]]
+  |   max initial loads: cross-pool=3 region=23 wheel_same_position=35 wheel_two_positions=21 wheel-region=6 (<T=36; marks =T)
+  |   order=lex: queries=40 |E|=1440 t=132 edge_free=17444 max_end_vertex_load=125<V=216 same_as_lex=True
+  |   order=revlex: queries=40 |E|=1440 t=132 edge_free=17444 max_end_vertex_load=125<V=216 same_as_lex=True
+  |   order=seed:1: queries=40 |E|=1440 t=132 edge_free=17444 max_end_vertex_load=125<V=216 same_as_lex=True
+  |   order=seed:2: queries=40 |E|=1440 t=132 edge_free=17444 max_end_vertex_load=125<V=216 same_as_lex=True
+  |   order=seed:3: queries=40 |E|=1440 t=132 edge_free=17444 max_end_vertex_load=125<V=216 same_as_lex=True
+  |   order=seed:4: queries=40 |E|=1440 t=132 edge_free=17444 max_end_vertex_load=125<V=216 same_as_lex=True
+  |   order=seed:5: queries=40 |E|=1440 t=132 edge_free=17444 max_end_vertex_load=125<V=216 same_as_lex=True
+  |   RESULT L=6 table=ordinary k=4: t=132 M=671838860 t/(MV)^(1/3)=0.0251 | DENSITY2_TIES same L,k: t=124 M=324459379440344 ratio=0.0003
+steps L=6 table=ordinary k=8: logged hh=3 P=9216; host = density4_steps.restep of WR's layout (rulers, positions, steps, regions, omega, widths equal); steps old (S+1)=[25, 76, 98, 166, 232, 241, 309, 311] new (prime rule)=[37, 79, 101, 167, 233, 241, 311, 313]
+  | random L=6 table=ordinary k=8 layout_seed=1: search
+  |   chosen: T=36 V=216 helpers/record=3 w=33 P=9216 S=310 R=30881267 max_site_M=4925490672 |U|=2224 initial_quads=88546
+  |   labels=[[0, 6, 10, 13, 22, 24], [0, 5, 33, 52, 60, 75], [0, 17, 51, 76, 96, 97], [0, 31, 66, 92, 129, 165], [0, 43, 84, 162, 202, 231], [0, 44, 83, 151, 183, 240], [0, 48, 136, 192, 241, 308], [0, 71, 121, 179, 256, 310]]
+  |   max initial loads: cross-pool=3 region=25 wheel_same_position=35 wheel_two_positions=23 wheel-region=13 (<T=36; marks =T)
+  |   order=lex: queries=80 |E|=2880 t=264 edge_free=36825 max_end_vertex_load=151<V=216 same_as_lex=True
+  |   order=revlex: queries=80 |E|=2880 t=264 edge_free=36825 max_end_vertex_load=151<V=216 same_as_lex=True
+  |   order=seed:1: queries=80 |E|=2880 t=264 edge_free=36825 max_end_vertex_load=151<V=216 same_as_lex=True
+  |   order=seed:2: queries=80 |E|=2880 t=264 edge_free=36825 max_end_vertex_load=151<V=216 same_as_lex=True
+  |   order=seed:3: queries=80 |E|=2880 t=264 edge_free=36825 max_end_vertex_load=151<V=216 same_as_lex=True
+  |   order=seed:4: queries=80 |E|=2880 t=264 edge_free=36825 max_end_vertex_load=151<V=216 same_as_lex=True
+  |   order=seed:5: queries=80 |E|=2880 t=264 edge_free=36825 max_end_vertex_load=151<V=216 same_as_lex=True
+  |   RESULT L=6 table=ordinary k=8: t=264 M=4925490672 t/(MV)^(1/3)=0.0259 | DENSITY2_TIES same L,k: t=248 M=1500075578568023 ratio=0.0004
+steps L=8 table=ordinary k=2: logged hh=3 P=65536; host = density4_steps.restep of WR's layout (rulers, positions, steps, regions, omega, widths equal); steps old (S+1)=[29, 56] new (prime rule)=[37, 59]
+  | random L=8 table=ordinary k=2 layout_seed=1: search
+  |   chosen: T=64 V=512 helpers/record=3 w=61 P=65536 S=55 R=30570197 max_site_M=168116770 |U|=892 initial_quads=62759
+  |   labels=[[0, 1, 7, 17, 26, 28], [0, 3, 8, 23, 41, 55]]
+  |   max initial loads: cross-pool=2 region=19 wheel_same_position=63 wheel_two_positions=17 wheel-region=7 (<T=64; marks =T)
+  |   order=lex: queries=20 |E|=1280 t=122 edge_free=23513 max_end_vertex_load=193<V=512 same_as_lex=True
+  |   order=revlex: queries=20 |E|=1280 t=122 edge_free=23513 max_end_vertex_load=193<V=512 same_as_lex=True
+  |   order=seed:1: queries=20 |E|=1280 t=122 edge_free=23513 max_end_vertex_load=193<V=512 same_as_lex=True
+  |   order=seed:2: queries=20 |E|=1280 t=122 edge_free=23513 max_end_vertex_load=193<V=512 same_as_lex=True
+  |   order=seed:3: queries=20 |E|=1280 t=122 edge_free=23513 max_end_vertex_load=193<V=512 same_as_lex=True
+  |   order=seed:4: queries=20 |E|=1280 t=122 edge_free=23513 max_end_vertex_load=193<V=512 same_as_lex=True
+  |   order=seed:5: queries=20 |E|=1280 t=122 edge_free=23513 max_end_vertex_load=193<V=512 same_as_lex=True
+  |   RESULT L=8 table=ordinary k=2: t=122 M=168116770 t/(MV)^(1/3)=0.0276 | DENSITY2_TIES same L,k: t=118 M=59486173728317 ratio=0.0004
+steps L=8 table=ordinary k=4: logged hh=3 P=32768; host = density4_steps.restep of WR's layout (rulers, positions, steps, regions, omega, widths equal); steps old (S+1)=[32, 69, 108, 182] new (prime rule)=[37, 71, 109, 191]
+  | random L=8 table=ordinary k=4 layout_seed=1: search
+  |   chosen: T=64 V=512 helpers/record=3 w=61 P=32768 S=181 R=52609159 max_site_M=1815012719 |U|=1784 initial_quads=133554
+  |   labels=[[0, 6, 7, 18, 26, 31], [0, 3, 36, 45, 66, 68], [0, 35, 50, 64, 91, 107], [0, 4, 58, 98, 147, 181]]
+  |   max initial loads: cross-pool=3 region=23 wheel_same_position=63 wheel_two_positions=21 wheel-region=7 (<T=64; marks =T)
+  |   order=lex: queries=40 |E|=2560 t=244 edge_free=54534 max_end_vertex_load=236<V=512 same_as_lex=True
+  |   order=revlex: queries=40 |E|=2560 t=244 edge_free=54534 max_end_vertex_load=236<V=512 same_as_lex=True
+  |   order=seed:1: queries=40 |E|=2560 t=244 edge_free=54534 max_end_vertex_load=236<V=512 same_as_lex=True
+  |   order=seed:2: queries=40 |E|=2560 t=244 edge_free=54534 max_end_vertex_load=236<V=512 same_as_lex=True
+  |   order=seed:3: queries=40 |E|=2560 t=244 edge_free=54534 max_end_vertex_load=236<V=512 same_as_lex=True
+  |   order=seed:4: queries=40 |E|=2560 t=244 edge_free=54534 max_end_vertex_load=236<V=512 same_as_lex=True
+  |   order=seed:5: queries=40 |E|=2560 t=244 edge_free=54534 max_end_vertex_load=236<V=512 same_as_lex=True
+  |   RESULT L=8 table=ordinary k=4: t=244 M=1815012719 t/(MV)^(1/3)=0.0250 | DENSITY2_TIES same L,k: t=236 M=373143432513398 ratio=0.0004
+steps L=10 table=ordinary k=2: logged hh=3 P=51200; host = density4_steps.restep of WR's layout (rulers, positions, steps, regions, omega, widths equal); steps old (S+1)=[29, 59] new (prime rule)=[37, 59]
+  | random L=10 table=ordinary k=2 layout_seed=1: search
+  |   chosen: T=100 V=1000 helpers/record=3 w=97 P=51200 S=58 R=25467451 max_site_M=139696581 |U|=1324 initial_quads=172710
+  |   labels=[[0, 5, 17, 25, 27, 28], [0, 6, 19, 37, 51, 58]]
+  |   max initial loads: cross-pool=3 region=20 wheel_same_position=99 wheel_two_positions=21 wheel-region=7 (<T=100; marks =T)
+  |   order=lex: queries=20 |E|=2000 t=194 edge_free=75739 max_end_vertex_load=365<V=1000 same_as_lex=True
+  |   order=revlex: queries=20 |E|=2000 t=194 edge_free=75739 max_end_vertex_load=365<V=1000 same_as_lex=True
+  |   order=seed:1: queries=20 |E|=2000 t=194 edge_free=75739 max_end_vertex_load=365<V=1000 same_as_lex=True
+  |   order=seed:2: queries=20 |E|=2000 t=194 edge_free=75739 max_end_vertex_load=365<V=1000 same_as_lex=True
+  |   order=seed:3: queries=20 |E|=2000 t=194 edge_free=75739 max_end_vertex_load=365<V=1000 same_as_lex=True
+  |   order=seed:4: queries=20 |E|=2000 t=194 edge_free=75739 max_end_vertex_load=365<V=1000 same_as_lex=True
+  |   order=seed:5: queries=20 |E|=2000 t=194 edge_free=75739 max_end_vertex_load=365<V=1000 same_as_lex=True
+  |   RESULT L=10 table=ordinary k=2: t=194 M=139696581 t/(MV)^(1/3)=0.0374 | DENSITY2_TIES same L,k: t=190 M=79291019952469 ratio=0.0004
+steps L=10 table=ordinary k=4: logged hh=3 P=204800; host = density4_steps.restep of WR's layout (rulers, positions, steps, regions, omega, widths equal); steps old (S+1)=[29, 59, 117, 180] new (prime rule)=[37, 59, 127, 181]
+  | random L=10 table=ordinary k=4 layout_seed=1: search
+  |   chosen: T=100 V=1000 helpers/record=3 w=97 P=204800 S=179 R=297963207 max_site_M=10279357282 |U|=2648 initial_quads=303582
+  |   labels=[[0, 1, 4, 13, 23, 28], [0, 7, 18, 32, 52, 58], [0, 39, 47, 83, 85, 116], [0, 29, 66, 120, 137, 179]]
+  |   max initial loads: cross-pool=3 region=20 wheel_same_position=99 wheel_two_positions=21 wheel-region=12 (<T=100; marks =T)
+  |   order=lex: queries=40 |E|=4000 t=388 edge_free=110428 max_end_vertex_load=272<V=1000 same_as_lex=True
+  |   order=revlex: queries=40 |E|=4000 t=388 edge_free=110428 max_end_vertex_load=272<V=1000 same_as_lex=True
+  |   order=seed:1: queries=40 |E|=4000 t=388 edge_free=110428 max_end_vertex_load=272<V=1000 same_as_lex=True
+  |   order=seed:2: queries=40 |E|=4000 t=388 edge_free=110428 max_end_vertex_load=272<V=1000 same_as_lex=True
+  |   order=seed:3: queries=40 |E|=4000 t=388 edge_free=110428 max_end_vertex_load=272<V=1000 same_as_lex=True
+  |   order=seed:4: queries=40 |E|=4000 t=388 edge_free=110428 max_end_vertex_load=272<V=1000 same_as_lex=True
+  |   order=seed:5: queries=40 |E|=4000 t=388 edge_free=110428 max_end_vertex_load=272<V=1000 same_as_lex=True
+  |   RESULT L=10 table=ordinary k=4: t=388 M=10279357282 t/(MV)^(1/3)=0.0178 | DENSITY2_TIES same L,k: t=380 M=497381317440188 ratio=0.0005
+
+SUMMARY (old = density4_random_wr.log: WR omega, steps S+1; new = WR omega, STEPS prime steps; same seed and hh; ratio = t/(M*V)^(1/3) from the integers)
+L  k  hh  P_old  P_new  | t_old t_new | M_old         M_new         M_new/M_old | ratio_old  ratio_new  | edge_free old->new | max_end_vertex_load old->new | max initial loads old -> new | orders same_as_lex
+6  2  3   4608   4608   | 66    66    | 18625473      21890999      1.175326    | 0.041498   0.039322   | 10939->10878 | 159->159 | cross-pool=3->3 region=20->20 wheel-region=6->4 wheel_same_position=35->35 wheel_two_positions=23->23 | 7/7
+6  4  3   9216   9216   | 132   132   | 667228418     671838860     1.006910    | 0.025177   0.025119   | 17684->17444 | 130->125 | cross-pool=3->3 region=23->23 wheel-region=7->6 wheel_same_position=35->35 wheel_two_positions=21->21 | 7/7
+6  8  3   9216   9216   | 264   264   | 4944845678    4925490672    0.996086    | 0.025827   0.025860   | 36719->36825 | 153->151 | cross-pool=3->3 region=25->25 wheel-region=13->13 wheel_same_position=35->35 wheel_two_positions=25->23 | 7/7
+8  2  3   65536  65536  | 122   122   | 167880600     168116770     1.001407    | 0.027644   0.027631   | 23528->23513 | 193->193 | cross-pool=2->2 region=19->19 wheel-region=6->7 wheel_same_position=63->63 wheel_two_positions=17->17 | 7/7
+8  4  3   32768  32768  | 244   244   | 1806947171    1815012719    1.004464    | 0.025041   0.025004   | 54372->54534 | 233->236 | cross-pool=3->3 region=21->23 wheel-region=7->7 wheel_same_position=63->63 wheel_two_positions=21->21 | 7/7
+10 2  3   51200  51200  | 194   194   | 139786132     139696581     0.999359    | 0.037381   0.037389   | 75896->75739 | 362->365 | cross-pool=3->3 region=23->20 wheel-region=12->7 wheel_same_position=99->99 wheel_two_positions=21->21 | 7/7
+10 4  3   204800 204800 | 388   388   | 10309480060   10279357282   0.997078    | 0.017827   0.017845   | 110410->110428 | 275->272 | cross-pool=3->3 region=24->20 wheel-region=7->12 wheel_same_position=99->99 wheel_two_positions=22->21 | 7/7
