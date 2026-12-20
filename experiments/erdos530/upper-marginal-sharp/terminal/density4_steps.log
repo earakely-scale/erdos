@@ -1,0 +1,114 @@
+logged L=6 ordinary k=2: k=2 h=3 P=4608 B=[0, 11, 24, 34] S=[28, 54]
+  steps old (S+1)=[29, 55]
+  steps new (prime rule)=[37, 59]
+  30286 (delta, j') cases per layout: rr equals Lemma B1 in both, 0 failures; new layout: s-family sets pairwise disjoint, <= 1 s-family hit per drawn delta and sum rr <= 20 + 8N(delta) at every drawn delta
+  most pools sharing one s-family delta (all delta): old=1 new=1; most s-family hits at one drawn wheel-pair delta: old=1 new=1
+  pool 0 (S=28): max sum rr drawn 20 -> 20; realizable 20 -> 20; max sum wr drawn 0 -> 0; rho 342085 -> 475821 (x1.391); width 946798 -> 1214270 (x1.283)
+  pool 1 (S=54): max sum rr drawn 20 -> 4; realizable 20 -> 20; max sum wr drawn 1 -> 0; rho 595736 -> 744169 (x1.249); width 1693690 -> 1990556 (x1.175)
+  max over pools: sum rr drawn 20 -> 20; realizable 20 -> 20; sum wr drawn 1 -> 0
+  M (max occupied host site) 18625473 -> 21890999 (x1.1753); reserved endpoint 18630596 -> 21896122 (x1.1753); R fixed by pool 1 -> 1, max site in pool 1 -> 1
+logged L=6 ordinary k=4: k=4 h=3 P=9216 B=[0, 11, 24, 34] S=[28, 52, 106, 197]
+  steps old (S+1)=[29, 53, 107, 198]
+  steps new (prime rule)=[37, 53, 107, 199]
+  190737 (delta, j') cases per layout: rr equals Lemma B1 in both, 0 failures; new layout: s-family sets pairwise disjoint, <= 1 s-family hit per drawn delta and sum rr <= 20 + 8N(delta) at every drawn delta
+  most pools sharing one s-family delta (all delta): old=1 new=1; most s-family hits at one drawn wheel-pair delta: old=1 new=1
+  pool 0 (S=28): max sum rr drawn 20 -> 20; realizable 21 -> 21; max sum wr drawn 0 -> 0; rho 330082 -> 445287 (x1.349); width 1380649 -> 1495854 (x1.083)
+  pool 1 (S=52): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 1; rho 596009 -> 698391 (x1.172); width 2531264 -> 2633646 (x1.040)
+  pool 2 (S=106): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 1232877 -> 1277172 (x1.036); width 5158680 -> 5202975 (x1.009)
+  pool 3 (S=197): max sum rr drawn 2 -> 2; realizable 20 -> 21; max sum wr drawn 2 -> 2; rho 2390762 -> 2457580 (x1.028); width 9671007 -> 9737825 (x1.007)
+  max over pools: sum rr drawn 20 -> 20; realizable 21 -> 21; sum wr drawn 2 -> 2
+  M (max occupied host site) 667228418 -> 671838860 (x1.0069); reserved endpoint 667299518 -> 671909960 (x1.0069); R fixed by pool 3 -> 3, max site in pool 3 -> 3
+logged L=6 ordinary k=8: k=8 h=3 P=9216 B=[0, 11, 24, 34] S=[24, 75, 97, 165, 231, 240, 308, 310]
+  steps old (S+1)=[25, 76, 98, 166, 232, 241, 309, 311]
+  steps new (prime rule)=[37, 79, 101, 167, 233, 241, 311, 313]
+  889021 (delta, j') cases per layout: rr equals Lemma B1 in both, 0 failures; new layout: s-family sets pairwise disjoint, <= 1 s-family hit per drawn delta and sum rr <= 20 + 8N(delta) at every drawn delta
+  most pools sharing one s-family delta (all delta): old=1 new=1; most s-family hits at one drawn wheel-pair delta: old=1 new=1
+  pool 0 (S=24): max sum rr drawn 22 -> 21; realizable 22 -> 22; max sum wr drawn 0 -> 0; rho 301787 -> 429344 (x1.423); width 1204906 -> 1332463 (x1.106)
+  pool 1 (S=75): max sum rr drawn 20 -> 20; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 907125 -> 953312 (x1.051); width 3690206 -> 3736393 (x1.013)
+  pool 2 (S=97): max sum rr drawn 4 -> 20; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 1075078 -> 1079652 (x1.004); width 4669123 -> 4673697 (x1.001)
+  pool 3 (S=165): max sum rr drawn 20 -> 21; realizable 20 -> 21; max sum wr drawn 2 -> 2; rho 1981455 -> 1993219 (x1.006); width 8082116 -> 8093880 (x1.001)
+  pool 4 (S=231): max sum rr drawn 4 -> 20; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 2801312 -> 2941816 (x1.050); width 11334865 -> 11475369 (x1.012)
+  pool 5 (S=240): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 2909987 -> 3209300 (x1.103); width 11775298 -> 12074611 (x1.025)
+  pool 6 (S=308): max sum rr drawn 20 -> 4; realizable 20 -> 20; max sum wr drawn 3 -> 2; rho 3432600 -> 3754887 (x1.094); width 14804527 -> 15126814 (x1.022)
+  pool 7 (S=310): max sum rr drawn 4 -> 22; realizable 20 -> 22; max sum wr drawn 2 -> 2; rho 4055656 -> 3994982 (x0.985); width 15501307 -> 15440633 (x0.996)
+  max over pools: sum rr drawn 22 -> 22; realizable 22 -> 22; sum wr drawn 3 -> 2
+  M (max occupied host site) 4944845678 -> 4925490672 (x0.9961); reserved endpoint 4944917093 -> 4925562087 (x0.9961); R fixed by pool 7 -> 7, max site in pool 7 -> 7
+logged L=8 ordinary k=2: k=2 h=3 P=65536 B=[0, 11, 24, 34] S=[28, 55]
+  steps old (S+1)=[29, 56]
+  steps new (prime rule)=[37, 59]
+  110793 (delta, j') cases per layout: rr equals Lemma B1 in both, 0 failures; new layout: s-family sets pairwise disjoint, <= 1 s-family hit per drawn delta and sum rr <= 20 + 8N(delta) at every drawn delta
+  most pools sharing one s-family delta (all delta): old=1 new=1; most s-family hits at one drawn wheel-pair delta: old=0 new=0
+  pool 0 (S=28): max sum rr drawn 2 -> 4; realizable 20 -> 20; max sum wr drawn 0 -> 0; rho 378094 -> 394397 (x1.043); width 7849141 -> 7865444 (x1.002)
+  pool 1 (S=55): max sum rr drawn 2 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 714747 -> 736217 (x1.030); width 15263628 -> 15285098 (x1.001)
+  max over pools: sum rr drawn 2 -> 4; realizable 20 -> 20; sum wr drawn 2 -> 2
+  M (max occupied host site) 167880600 -> 168116770 (x1.0014); reserved endpoint 167899914 -> 168136084 (x1.0014); R fixed by pool 1 -> 1, max site in pool 1 -> 1
+logged L=8 ordinary k=4: k=4 h=3 P=32768 B=[0, 11, 24, 34] S=[31, 68, 107, 181]
+  steps old (S+1)=[32, 69, 108, 182]
+  steps new (prime rule)=[37, 71, 109, 191]
+  658527 (delta, j') cases per layout: rr equals Lemma B1 in both, 0 failures; new layout: s-family sets pairwise disjoint, <= 1 s-family hit per drawn delta and sum rr <= 20 + 8N(delta) at every drawn delta
+  most pools sharing one s-family delta (all delta): old=1 new=1; most s-family hits at one drawn wheel-pair delta: old=1 new=1
+  pool 0 (S=31): max sum rr drawn 4 -> 20; realizable 20 -> 21; max sum wr drawn 0 -> 0; rho 368652 -> 481477 (x1.306); width 4497357 -> 4610182 (x1.025)
+  pool 1 (S=68): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 823566 -> 935231 (x1.136); width 9801861 -> 9913526 (x1.011)
+  pool 2 (S=107): max sum rr drawn 20 -> 20; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 1244400 -> 1195600 (x0.961); width 15334425 -> 15285625 (x0.997)
+  pool 3 (S=181): max sum rr drawn 2 -> 2; realizable 4 -> 20; max sum wr drawn 3 -> 2; rho 2398482 -> 2515374 (x1.049); width 26187687 -> 26304579 (x1.004)
+  max over pools: sum rr drawn 20 -> 20; realizable 20 -> 21; sum wr drawn 3 -> 2
+  M (max occupied host site) 1806947171 -> 1815012719 (x1.0045); reserved endpoint 1806950438 -> 1815015986 (x1.0045); R fixed by pool 3 -> 3, max site in pool 3 -> 3
+logged L=10 ordinary k=2: k=2 h=3 P=51200 B=[0, 11, 24, 34] S=[28, 58]
+  steps old (S+1)=[29, 59]
+  steps new (prime rule)=[37, 59]
+  271497 (delta, j') cases per layout: rr equals Lemma B1 in both, 0 failures; new layout: s-family sets pairwise disjoint, <= 1 s-family hit per drawn delta and sum rr <= 20 + 8N(delta) at every drawn delta
+  most pools sharing one s-family delta (all delta): old=1 new=1; most s-family hits at one drawn wheel-pair delta: old=1 new=1
+  pool 0 (S=28): max sum rr drawn 20 -> 20; realizable 20 -> 20; max sum wr drawn 0 -> 0; rho 378094 -> 485999 (x1.285); width 6214837 -> 6322742 (x1.017)
+  pool 1 (S=58): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 3 -> 2; rho 761183 -> 753042 (x0.989); width 12741866 -> 12733725 (x0.999)
+  max over pools: sum rr drawn 20 -> 20; realizable 20 -> 20; sum wr drawn 3 -> 2
+  M (max occupied host site) 139786132 -> 139696581 (x0.9994); reserved endpoint 140160532 -> 140070981 (x0.9994); R fixed by pool 1 -> 1, max site in pool 1 -> 1
+logged L=10 ordinary k=4: k=4 h=3 P=204800 B=[0, 11, 24, 34] S=[28, 58, 116, 179]
+  steps old (S+1)=[29, 59, 117, 180]
+  steps new (prime rule)=[37, 59, 127, 181]
+  1708776 (delta, j') cases per layout: rr equals Lemma B1 in both, 0 failures; new layout: s-family sets pairwise disjoint, <= 1 s-family hit per drawn delta and sum rr <= 20 + 8N(delta) at every drawn delta
+  most pools sharing one s-family delta (all delta): old=1 new=1; most s-family hits at one drawn wheel-pair delta: old=1 new=1
+  pool 0 (S=28): max sum rr drawn 20 -> 20; realizable 20 -> 20; max sum wr drawn 0 -> 0; rho 366091 -> 445287 (x1.216); width 23713234 -> 23792430 (x1.003)
+  pool 1 (S=58): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 712337 -> 769324 (x1.080); width 48635420 -> 48692407 (x1.001)
+  pool 2 (S=116): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 1477267 -> 1619212 (x1.096); width 96913834 -> 97055779 (x1.001)
+  pool 3 (S=179): max sum rr drawn 2 -> 4; realizable 20 -> 4; max sum wr drawn 2 -> 2; rho 2372124 -> 1935562 (x0.816); width 149418165 -> 148981603 (x0.997)
+  max over pools: sum rr drawn 20 -> 20; realizable 20 -> 20; sum wr drawn 2 -> 2
+  M (max occupied host site) 10309480060 -> 10279357282 (x0.9971); reserved endpoint 10309853420 -> 10279730642 (x0.9971); R fixed by pool 3 -> 3, max site in pool 3 -> 3
+greedy L=6 ordinary k=8: k=8 h=3 P=9216 B=[0, 11, 24, 34] S=[20, 73, 118, 149, 190, 221, 278, 319]
+  steps old (S+1)=[21, 74, 119, 150, 191, 222, 279, 320]
+  steps new (prime rule)=[37, 79, 127, 151, 191, 223, 281, 331]
+  885549 (delta, j') cases per layout: rr equals Lemma B1 in both, 0 failures; new layout: s-family sets pairwise disjoint, <= 1 s-family hit per drawn delta and sum rr <= 20 + 8N(delta) at every drawn delta
+  most pools sharing one s-family delta (all delta): old=1 new=1; most s-family hits at one drawn wheel-pair delta: old=1 new=1
+  pool 0 (S=20): max sum rr drawn 20 -> 20; realizable 22 -> 22; max sum wr drawn 0 -> 0; rho 296942 -> 454033 (x1.529); width 1052613 -> 1285902 (x1.222)
+  pool 1 (S=73): max sum rr drawn 20 -> 20; realizable 22 -> 20; max sum wr drawn 2 -> 2; rho 873040 -> 909398 (x1.042); width 3582397 -> 3618755 (x1.010)
+  pool 2 (S=118): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 1403995 -> 1479510 (x1.054); width 5772142 -> 5847657 (x1.013)
+  pool 3 (S=149): max sum rr drawn 4 -> 4; realizable 22 -> 22; max sum wr drawn 2 -> 2; rho 1624871 -> 1614712 (x0.994); width 7135740 -> 7125581 (x0.999)
+  pool 4 (S=190): max sum rr drawn 5 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 2332594 -> 2464379 (x1.056); width 9354805 -> 9486590 (x1.014)
+  pool 5 (S=221): max sum rr drawn 4 -> 4; realizable 20 -> 22; max sum wr drawn 2 -> 2; rho 2527387 -> 2446294 (x0.968); width 10692320 -> 10611227 (x0.992)
+  pool 6 (S=278): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 3291835 -> 3159999 (x0.960); width 13557902 -> 13426066 (x0.990)
+  pool 7 (S=319): max sum rr drawn 4 -> 4; realizable 20 -> 4; max sum wr drawn 3 -> 2; rho 4040548 -> 4907912 (x1.215); width 15817957 -> 16685321 (x1.055)
+  max over pools: sum rr drawn 20 -> 20; realizable 22 -> 22; sum wr drawn 3 -> 2
+  M (max occupied host site) 5045758469 -> 5322447585 (x1.0548); reserved endpoint 5045928443 -> 5322617559 (x1.0548); R fixed by pool 7 -> 7, max site in pool 7 -> 7
+greedy L=6 ordinary k=16: k=16 h=3 P=9216 B=[0, 11, 24, 34] S=[20, 73, 118, 149, 190, 221, 278, 319, 371, 421, 476, 511, 544, 606, 658, 693]
+  steps old (S+1)=[21, 74, 119, 150, 191, 222, 279, 320, 372, 422, 477, 512, 545, 607, 659, 694]
+  steps new (prime rule)=[37, 79, 127, 151, 191, 223, 281, 331, 373, 431, 479, 521, 547, 607, 659, 701]
+  3789630 (delta, j') cases per layout: rr equals Lemma B1 in both, 0 failures; new layout: s-family sets pairwise disjoint, <= 1 s-family hit per drawn delta and sum rr <= 20 + 8N(delta) at every drawn delta
+  most pools sharing one s-family delta (all delta): old=1 new=1; most s-family hits at one drawn wheel-pair delta: old=1 new=1
+  pool 0 (S=20): max sum rr drawn 20 -> 20; realizable 22 -> 22; max sum wr drawn 0 -> 0; rho 241899 -> 383011 (x1.583); width 997570 -> 1143858 (x1.147)
+  pool 1 (S=73): max sum rr drawn 20 -> 20; realizable 22 -> 20; max sum wr drawn 2 -> 2; rho 883251 -> 865834 (x0.980); width 3592608 -> 3575191 (x0.995)
+  pool 2 (S=118): max sum rr drawn 4 -> 20; realizable 20 -> 21; max sum wr drawn 2 -> 1; rho 1502521 -> 1462001 (x0.973); width 5870668 -> 5830148 (x0.993)
+  pool 3 (S=149): max sum rr drawn 20 -> 20; realizable 22 -> 22; max sum wr drawn 2 -> 2; rho 1976754 -> 1823062 (x0.922); width 7487623 -> 7333931 (x0.979)
+  pool 4 (S=190): max sum rr drawn 4 -> 20; realizable 20 -> 20; max sum wr drawn 2 -> 3; rho 2517093 -> 2279880 (x0.906); width 9539304 -> 9302091 (x0.975)
+  pool 5 (S=221): max sum rr drawn 20 -> 22; realizable 20 -> 22; max sum wr drawn 3 -> 2; rho 2925642 -> 2600149 (x0.889); width 11090575 -> 10765082 (x0.971)
+  pool 6 (S=278): max sum rr drawn 20 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 3214833 -> 3237545 (x1.007); width 13480900 -> 13503612 (x1.002)
+  pool 7 (S=319): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 3 -> 2; rho 3908071 -> 4360052 (x1.116); width 15685480 -> 16137461 (x1.029)
+  pool 8 (S=371): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 4697152 -> 4915480 (x1.046); width 18391385 -> 18609713 (x1.012)
+  pool 9 (S=421): max sum rr drawn 4 -> 20; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 5037327 -> 5499957 (x1.092); width 20574660 -> 21037290 (x1.022)
+  pool 10 (S=476): max sum rr drawn 4 -> 4; realizable 20 -> 20; max sum wr drawn 2 -> 1; rho 6154637 -> 5849584 (x0.950); width 23719380 -> 23414327 (x0.987)
+  pool 11 (S=511): max sum rr drawn 4 -> 4; realizable 22 -> 20; max sum wr drawn 2 -> 2; rho 6111657 -> 6576928 (x1.076); width 24966570 -> 25431841 (x1.019)
+  pool 12 (S=544): max sum rr drawn 4 -> 20; realizable 20 -> 20; max sum wr drawn 2 -> 2; rho 7032041 -> 6831030 (x0.971); width 27103400 -> 26902389 (x0.993)
+  pool 13 (S=606): max sum rr drawn 4 -> 4; realizable 22 -> 4; max sum wr drawn 2 -> 2; rho 7999557 -> 7664497 (x0.958); width 30356360 -> 30021300 (x0.989)
+  pool 14 (S=658): max sum rr drawn 4 -> 4; realizable 4 -> 20; max sum wr drawn 2 -> 2; rho 6956986 -> 7866396 (x1.131); width 31230613 -> 32140023 (x1.029)
+  pool 15 (S=693): max sum rr drawn 20 -> 4; realizable 20 -> 4; max sum wr drawn 2 -> 2; rho 8954588 -> 8269816 (x0.924); width 34518385 -> 33833613 (x0.980)
+  max over pools: sum rr drawn 20 -> 22; realizable 22 -> 22; sum wr drawn 3 -> 3
+  M (max occupied host site) 35519331299 -> 34814700911 (x0.9802); reserved endpoint 35519418680 -> 34814788292 (x0.9802); R fixed by pool 15 -> 15, max site in pool 15 -> 15
+common-step example delta=6940 (greedy k=16): pools with an s-family there under the prime rule: []
