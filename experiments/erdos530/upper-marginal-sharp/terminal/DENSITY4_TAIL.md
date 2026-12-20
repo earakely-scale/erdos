@@ -78,3 +78,5 @@ and, if no wheel pair has a pool with $m_{j'}=6$ and $\Delta_{j'}\ge1$ (so $H=h_
 - [open] The Poisson($\mu$) MGF bound for $N(\Delta)$; a $k$-free $H$ or the distribution of $H(\pi)$; avoiding $m=6$ pools; $\Delta=0$, wr, rr and within-pool loads; $P=O(T)$.
 
 [DENSITY4_HDIST](DENSITY4_HDIST.md) computes the distribution of $H(\pi)$ over every wheel pair of DENSITY4_RANDOM's $k\ge2$ layouts (max $H$ 6, 13, 15 at $k=2,4,8$, below $6(k-1)$ for $k\ge4$; $h_6\ge1$ on 1.3–3.7% of pairs) and a [heuristic] realised-layout estimate of Theorem 3's sum form with the optimised MGF, which needs $P/T$ of 279–13,880 against the worst case's 762–858,800, almost all of it from the $h_6\ge1$ pairs.
+
+[DENSITY4_NOH6](DENSITY4_NOH6.md) answers the slot question for every wheel pair: slots $\sigma_j=(2S_{\max}+1)u_j$ ($u_j$ distinct primes $\ge w$), with pool $j$'s positions distinct mod every other $u_{j'}$, give $h_6=h_1=0$ and cross-pool ww load $0$ (proved on paper, checked exactly on DENSITY4_RANDOM's rows), at the cost of $M$ larger by $6.7$–$52\times$ there ($\Theta(T)$ heuristically).

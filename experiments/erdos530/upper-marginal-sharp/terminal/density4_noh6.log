@@ -1,0 +1,187 @@
+random L=6 table=ordinary k=2 layout_seed=1: search
+  try hh=3 P=576: 90 pairs with wrong initial load
+  try hh=3 P=1152: 15 pairs with wrong initial load
+  chosen: T=36 V=216 helpers/record=3 w=33 P=2304 S=63 R=49190147 max_site_M=270545809 |U|=556 initial_quads=24752
+  labels=[[0, 9, 11, 14, 29, 30], [0, 8, 12, 50, 56, 63]]
+  max initial loads: cross-pool=1 region=19 wheel_same_position=35 wheel_two_positions=30 wheel-region=2 (<T=36; marks =T)
+  order=lex: queries=20 |E|=720 t=66 edge_free=12092 max_end_vertex_load=190<V=216 same_as_lex=True
+  order=revlex: queries=20 |E|=720 t=66 edge_free=12092 max_end_vertex_load=190<V=216 same_as_lex=True
+  order=seed:1: queries=20 |E|=720 t=66 edge_free=12092 max_end_vertex_load=190<V=216 same_as_lex=True
+  order=seed:2: queries=20 |E|=720 t=66 edge_free=12092 max_end_vertex_load=190<V=216 same_as_lex=True
+  order=seed:3: queries=20 |E|=720 t=66 edge_free=12092 max_end_vertex_load=190<V=216 same_as_lex=True
+  order=seed:4: queries=20 |E|=720 t=66 edge_free=12092 max_end_vertex_load=190<V=216 same_as_lex=True
+  order=seed:5: queries=20 |E|=720 t=66 edge_free=12092 max_end_vertex_load=190<V=216 same_as_lex=True
+  RESULT L=6 table=ordinary k=2: t=66 M=270545809 t/(MV)^(1/3)=0.0170 | DENSITY2_TIES same L,k: t=62 M=51724978961299 ratio=0.0003
+  noh6 rule: c=127 u=[37, 41] (prime base 33, w=33) slots=[4699, 5207]
+  ASSERTED over all 39006 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0 (every site pair)
+  COMPARE L=6 k=2: P=2304 (random 4608) M=270545809 (random 18574243, x14.6) t=66 (random 66) ratio=0.0170 (random 0.0415, x0.410)
+  max initial loads: cross-pool=1 region=19 wheel_same_position=35 wheel_two_positions=30 wheel-region=2 | random: cross-pool=3 region=20 wheel_same_position=35 wheel_two_positions=23 wheel-region=6
+  FIXED P=4608 (density4_random's accepted P) L=6 k=2: noh6 rule c=109 u=[37, 41] (prime base 33) slots=[4033, 4469]
+    ASSERTED over all 39006 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0
+    ACCEPTED: initial loads pass, lex replay certified (max end vertex load 122<V=216)
+    max initial loads: cross-pool=1 region=19 wheel_same_position=35 wheel_two_positions=17 wheel-region=2 (T=36) | random: cross-pool=3 region=20 wheel_same_position=35 wheel_two_positions=23 wheel-region=6
+    M=423717575 (random 18574243, x22.8) t=66 (random 66) ratio=0.0146 (random 0.0415, x0.353)
+random L=6 table=ordinary k=4 layout_seed=1: search
+  try hh=3 P=576: 360 pairs with wrong initial load
+  try hh=3 P=1152: 45 pairs with wrong initial load
+  chosen: T=36 V=216 helpers/record=3 w=33 P=2304 S=145 R=127394063 max_site_M=4395095174 |U|=1112 initial_quads=48305
+  labels=[[0, 4, 13, 14, 16, 21], [0, 11, 26, 44, 63, 69], [0, 31, 55, 77, 109, 139], [0, 23, 57, 96, 116, 145]]
+  max initial loads: cross-pool=1 region=19 wheel_same_position=35 wheel_two_positions=30 wheel-region=2 (<T=36; marks =T)
+  order=lex: queries=40 |E|=1440 t=132 edge_free=23026 max_end_vertex_load=196<V=216 same_as_lex=True
+  order=revlex: queries=40 |E|=1440 t=132 edge_free=23026 max_end_vertex_load=196<V=216 same_as_lex=True
+  order=seed:1: queries=40 |E|=1440 t=132 edge_free=23026 max_end_vertex_load=196<V=216 same_as_lex=True
+  order=seed:2: queries=40 |E|=1440 t=132 edge_free=23026 max_end_vertex_load=196<V=216 same_as_lex=True
+  order=seed:3: queries=40 |E|=1440 t=132 edge_free=23026 max_end_vertex_load=196<V=216 same_as_lex=True
+  order=seed:4: queries=40 |E|=1440 t=132 edge_free=23026 max_end_vertex_load=196<V=216 same_as_lex=True
+  order=seed:5: queries=40 |E|=1440 t=132 edge_free=23026 max_end_vertex_load=196<V=216 same_as_lex=True
+  RESULT L=6 table=ordinary k=4: t=132 M=4395095174 t/(MV)^(1/3)=0.0134 | DENSITY2_TIES same L,k: t=124 M=324459379440344 ratio=0.0003
+  noh6 rule: c=291 u=[37, 41, 43, 47] (prime base 33, w=33) slots=[10767, 11931, 12513, 13677]
+  ASSERTED over all 78012 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0 (every site pair)
+  COMPARE L=6 k=4: P=2304 (random 9216) M=4395095174 (random 657487718, x6.7) t=132 (random 132) ratio=0.0134 (random 0.0253, x0.531)
+  max initial loads: cross-pool=1 region=19 wheel_same_position=35 wheel_two_positions=30 wheel-region=2 | random: cross-pool=4 region=23 wheel_same_position=35 wheel_two_positions=21 wheel-region=12
+  FIXED P=9216 (density4_random's accepted P) L=6 k=4: noh6 rule c=395 u=[37, 41, 43, 47] (prime base 33) slots=[14615, 16195, 16985, 18565]
+    ASSERTED over all 78012 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0
+    ACCEPTED: initial loads pass, lex replay certified (max end vertex load 108<V=216)
+    max initial loads: cross-pool=1 region=23 wheel_same_position=35 wheel_two_positions=17 wheel-region=2 (T=36) | random: cross-pool=4 region=23 wheel_same_position=35 wheel_two_positions=21 wheel-region=12
+    M=23668502648 (random 657487718, x36.0) t=132 (random 132) ratio=0.0077 (random 0.0253, x0.303)
+random L=6 table=ordinary k=8 layout_seed=1: search
+  try hh=3 P=576: 1239 pairs with wrong initial load
+  try hh=3 P=1152: 126 pairs with wrong initial load
+  try hh=3 P=2304: 100 pairs with wrong initial load
+  chosen: T=36 V=216 helpers/record=3 w=33 P=4608 S=341 R=922947065 max_site_M=147210056868 |U|=2224 initial_quads=88145
+  labels=[[0, 3, 7, 20, 26, 28], [0, 1, 16, 34, 43, 48], [0, 12, 22, 76, 87, 111], [0, 36, 77, 106, 156, 186], [0, 59, 98, 153, 184, 224], [0, 44, 81, 166, 211, 269], [0, 56, 134, 218, 275, 313], [0, 62, 144, 205, 268, 341]]
+  max initial loads: cross-pool=2 region=23 wheel_same_position=35 wheel_two_positions=25 wheel-region=6 (<T=36; marks =T)
+  order=lex: queries=80 |E|=2880 t=264 edge_free=37741 max_end_vertex_load=171<V=216 same_as_lex=True
+  order=revlex: queries=80 |E|=2880 t=264 edge_free=37741 max_end_vertex_load=171<V=216 same_as_lex=True
+  order=seed:1: queries=80 |E|=2880 t=264 edge_free=37741 max_end_vertex_load=171<V=216 same_as_lex=True
+  order=seed:2: queries=80 |E|=2880 t=264 edge_free=37741 max_end_vertex_load=171<V=216 same_as_lex=True
+  order=seed:3: queries=80 |E|=2880 t=264 edge_free=37741 max_end_vertex_load=171<V=216 same_as_lex=True
+  order=seed:4: queries=80 |E|=2880 t=264 edge_free=37741 max_end_vertex_load=171<V=216 same_as_lex=True
+  order=seed:5: queries=80 |E|=2880 t=264 edge_free=37741 max_end_vertex_load=171<V=216 same_as_lex=True
+  RESULT L=6 table=ordinary k=8: t=264 M=147210056868 t/(MV)^(1/3)=0.0083 | DENSITY2_TIES same L,k: t=248 M=1500075578568023 ratio=0.0004
+  noh6 rule: c=683 u=[43, 47, 53, 59, 61, 67, 71, 73] (prime base 42, w=33) slots=[29369, 32101, 36199, 40297, 41663, 45761, 48493, 49859]
+  ASSERTED over all 156024 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0 (every site pair)
+  COMPARE L=6 k=8: P=4608 (random 9216) M=147210056868 (random 4899354323, x30.0) t=264 (random 264) ratio=0.0083 (random 0.0259, x0.322)
+  max initial loads: cross-pool=2 region=23 wheel_same_position=35 wheel_two_positions=25 wheel-region=6 | random: cross-pool=3 region=25 wheel_same_position=35 wheel_two_positions=25 wheel-region=7
+  FIXED P=9216 (density4_random's accepted P) L=6 k=8: noh6 rule c=621 u=[43, 47, 53, 59, 61, 67, 71, 73] (prime base 42) slots=[26703, 29187, 32913, 36639, 37881, 41607, 44091, 45333]
+    ASSERTED over all 156024 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0
+    REJECTED: 15 pairs with wrong initial load ({'wheel_same_position': 15})
+    max initial loads: cross-pool=2 region=23 wheel_same_position=37 wheel_two_positions=22 wheel-region=2 (T=36) | random: cross-pool=3 region=25 wheel_same_position=35 wheel_two_positions=25 wheel-region=7
+    M=252769048343 (random 4899354323, x51.6) t=264 (random 264) ratio=0.0070 (random 0.0259, x0.269)
+random L=8 table=ordinary k=2 layout_seed=1: search
+  try hh=3 P=1024: 510 pairs with wrong initial load
+  try hh=3 P=2048: 165 pairs with wrong initial load
+  try hh=3 P=4096: 60 pairs with wrong initial load
+  try hh=3 P=8192: 30 pairs with wrong initial load
+  chosen: T=64 V=512 helpers/record=3 w=61 P=16384 S=52 R=460537187 max_site_M=2532954529 |U|=892 initial_quads=67021
+  labels=[[0, 1, 3, 13, 20, 29], [0, 4, 15, 38, 46, 52]]
+  max initial loads: cross-pool=1 region=23 wheel_same_position=63 wheel_two_positions=18 wheel-region=2 (<T=64; marks =T)
+  order=lex: queries=20 |E|=1280 t=122 edge_free=27844 max_end_vertex_load=263<V=512 same_as_lex=True
+  order=revlex: queries=20 |E|=1280 t=122 edge_free=27844 max_end_vertex_load=263<V=512 same_as_lex=True
+  order=seed:1: queries=20 |E|=1280 t=122 edge_free=27844 max_end_vertex_load=263<V=512 same_as_lex=True
+  order=seed:2: queries=20 |E|=1280 t=122 edge_free=27844 max_end_vertex_load=263<V=512 same_as_lex=True
+  order=seed:3: queries=20 |E|=1280 t=122 edge_free=27844 max_end_vertex_load=263<V=512 same_as_lex=True
+  order=seed:4: queries=20 |E|=1280 t=122 edge_free=27844 max_end_vertex_load=263<V=512 same_as_lex=True
+  order=seed:5: queries=20 |E|=1280 t=122 edge_free=27844 max_end_vertex_load=263<V=512 same_as_lex=True
+  RESULT L=8 table=ordinary k=2: t=122 M=2532954529 t/(MV)^(1/3)=0.0112 | DENSITY2_TIES same L,k: t=118 M=59486173728317 ratio=0.0004
+  noh6 rule: c=105 u=[61, 67] (prime base 61, w=61) slots=[6405, 7035]
+  ASSERTED over all 133590 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0 (every site pair)
+  COMPARE L=8 k=2: P=16384 (random 65536) M=2532954529 (random 167475006, x15.1) t=122 (random 122) ratio=0.0112 (random 0.0277, x0.404)
+  max initial loads: cross-pool=1 region=23 wheel_same_position=63 wheel_two_positions=18 wheel-region=2 | random: cross-pool=2 region=19 wheel_same_position=63 wheel_two_positions=17 wheel-region=6
+  FIXED P=65536 (density4_random's accepted P) L=8 k=2: noh6 rule c=111 u=[61, 67] (prime base 61) slots=[6771, 7437]
+    ASSERTED over all 133590 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0
+    ACCEPTED: initial loads pass, lex replay certified (max end vertex load 155<V=512)
+    max initial loads: cross-pool=1 region=19 wheel_same_position=63 wheel_two_positions=12 wheel-region=1 (T=64) | random: cross-pool=2 region=19 wheel_same_position=63 wheel_two_positions=17 wheel-region=6
+    M=10547550096 (random 167475006, x63.0) t=122 (random 122) ratio=0.0070 (random 0.0277, x0.251)
+random L=8 table=ordinary k=4 layout_seed=1: search
+  try hh=3 P=1024: 1050 pairs with wrong initial load
+  try hh=3 P=2048: 300 pairs with wrong initial load
+  try hh=3 P=4096: 30 pairs with wrong initial load
+  try hh=3 P=8192: 30 pairs with wrong initial load
+  chosen: T=64 V=512 helpers/record=3 w=61 P=16384 S=166 R=1550775037 max_site_M=53495301518 |U|=1784 initial_quads=136251
+  labels=[[0, 7, 19, 27, 29, 30], [0, 6, 21, 45, 49, 54], [0, 17, 59, 72, 90, 106], [0, 37, 75, 115, 141, 166]]
+  max initial loads: cross-pool=1 region=19 wheel_same_position=63 wheel_two_positions=23 wheel-region=2 (<T=64; marks =T)
+  order=lex: queries=40 |E|=2560 t=244 edge_free=57832 max_end_vertex_load=252<V=512 same_as_lex=True
+  order=revlex: queries=40 |E|=2560 t=244 edge_free=57832 max_end_vertex_load=252<V=512 same_as_lex=True
+  order=seed:1: queries=40 |E|=2560 t=244 edge_free=57832 max_end_vertex_load=252<V=512 same_as_lex=True
+  order=seed:2: queries=40 |E|=2560 t=244 edge_free=57832 max_end_vertex_load=252<V=512 same_as_lex=True
+  order=seed:3: queries=40 |E|=2560 t=244 edge_free=57832 max_end_vertex_load=252<V=512 same_as_lex=True
+  order=seed:4: queries=40 |E|=2560 t=244 edge_free=57832 max_end_vertex_load=252<V=512 same_as_lex=True
+  order=seed:5: queries=40 |E|=2560 t=244 edge_free=57832 max_end_vertex_load=252<V=512 same_as_lex=True
+  RESULT L=8 table=ordinary k=4: t=244 M=53495301518 t/(MV)^(1/3)=0.0081 | DENSITY2_TIES same L,k: t=236 M=373143432513398 ratio=0.0004
+  noh6 rule: c=333 u=[61, 67, 71, 73] (prime base 61, w=61) slots=[20313, 22311, 23643, 24309]
+  ASSERTED over all 267180 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0 (every site pair)
+  COMPARE L=8 k=4: P=16384 (random 32768) M=53495301518 (random 1806499592, x29.6) t=244 (random 244) ratio=0.0081 (random 0.0250, x0.324)
+  max initial loads: cross-pool=1 region=19 wheel_same_position=63 wheel_two_positions=23 wheel-region=2 | random: cross-pool=3 region=21 wheel_same_position=63 wheel_two_positions=21 wheel-region=7
+  FIXED P=32768 (density4_random's accepted P) L=8 k=4: noh6 rule c=363 u=[61, 67, 71, 73] (prime base 61) slots=[22143, 24321, 25773, 26499]
+    ASSERTED over all 267180 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0
+    ACCEPTED: initial loads pass, lex replay certified (max end vertex load 212<V=512)
+    max initial loads: cross-pool=1 region=21 wheel_same_position=63 wheel_two_positions=23 wheel-region=1 (T=64) | random: cross-pool=3 region=21 wheel_same_position=63 wheel_two_positions=21 wheel-region=7
+    M=119331682334 (random 1806499592, x66.1) t=244 (random 244) ratio=0.0062 (random 0.0250, x0.248)
+random L=10 table=ordinary k=2 layout_seed=1: search
+  try hh=3 P=1600: 1110 pairs with wrong initial load
+  try hh=3 P=3200: 435 pairs with wrong initial load
+  try hh=3 P=6400: 180 pairs with wrong initial load
+  try hh=3 P=12800: 45 pairs with wrong initial load
+  chosen: T=100 V=1000 helpers/record=3 w=97 P=25600 S=60 R=1245732885 max_site_M=6851530868 |U|=1324 initial_quads=180117
+  labels=[[0, 9, 12, 17, 30, 31], [0, 2, 25, 45, 49, 60]]
+  max initial loads: cross-pool=1 region=19 wheel_same_position=99 wheel_two_positions=24 wheel-region=2 (<T=100; marks =T)
+  order=lex: queries=20 |E|=2000 t=194 edge_free=83561 max_end_vertex_load=445<V=1000 same_as_lex=True
+  order=revlex: queries=20 |E|=2000 t=194 edge_free=83561 max_end_vertex_load=445<V=1000 same_as_lex=True
+  order=seed:1: queries=20 |E|=2000 t=194 edge_free=83561 max_end_vertex_load=445<V=1000 same_as_lex=True
+  order=seed:2: queries=20 |E|=2000 t=194 edge_free=83561 max_end_vertex_load=445<V=1000 same_as_lex=True
+  order=seed:3: queries=20 |E|=2000 t=194 edge_free=83561 max_end_vertex_load=445<V=1000 same_as_lex=True
+  order=seed:4: queries=20 |E|=2000 t=194 edge_free=83561 max_end_vertex_load=445<V=1000 same_as_lex=True
+  order=seed:5: queries=20 |E|=2000 t=194 edge_free=83561 max_end_vertex_load=445<V=1000 same_as_lex=True
+  RESULT L=10 table=ordinary k=2: t=194 M=6851530868 t/(MV)^(1/3)=0.0102 | DENSITY2_TIES same L,k: t=190 M=79291019952469 ratio=0.0004
+  noh6 rule: c=121 u=[97, 101] (prime base 97, w=97) slots=[11737, 12221]
+  ASSERTED over all 338142 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0 (every site pair)
+  COMPARE L=10 k=2: P=25600 (random 51200) M=6851530868 (random 131923732, x51.9) t=194 (random 194) ratio=0.0102 (random 0.0381, x0.268)
+  max initial loads: cross-pool=1 region=19 wheel_same_position=99 wheel_two_positions=24 wheel-region=2 | random: cross-pool=3 region=23 wheel_same_position=99 wheel_two_positions=21 wheel-region=7
+  FIXED P=51200 (density4_random's accepted P) L=10 k=2: noh6 rule c=117 u=[97, 101] (prime base 97) slots=[11349, 11817]
+    ASSERTED over all 338142 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0
+    REJECTED: 15 pairs with wrong initial load ({'wheel_same_position': 15})
+    max initial loads: cross-pool=3 region=23 wheel_same_position=101 wheel_two_positions=23 wheel-region=2 (T=100) | random: cross-pool=3 region=23 wheel_same_position=99 wheel_two_positions=21 wheel-region=7
+    M=13289926018 (random 131923732, x100.7) t=194 (random 194) ratio=0.0082 (random 0.0381, x0.215)
+random L=10 table=ordinary k=4 layout_seed=1: search
+  try hh=3 P=1600: 2400 pairs with wrong initial load
+  try hh=3 P=3200: 1050 pairs with wrong initial load
+  try hh=3 P=6400: 330 pairs with wrong initial load
+  try hh=3 P=12800: 120 pairs with wrong initial load
+  try hh=3 P=25600: 45 pairs with wrong initial load
+  chosen: T=100 V=1000 helpers/record=3 w=97 P=51200 S=156 R=6814624317 max_site_M=235104538937 |U|=2648 initial_quads=327433
+  labels=[[0, 6, 8, 15, 27, 28], [0, 5, 16, 30, 53, 56], [0, 24, 63, 81, 113, 117], [0, 35, 69, 110, 127, 156]]
+  max initial loads: cross-pool=2 region=21 wheel_same_position=99 wheel_two_positions=24 wheel-region=1 (<T=100; marks =T)
+  order=lex: queries=40 |E|=4000 t=388 edge_free=134552 max_end_vertex_load=335<V=1000 same_as_lex=True
+  order=revlex: queries=40 |E|=4000 t=388 edge_free=134552 max_end_vertex_load=335<V=1000 same_as_lex=True
+  order=seed:1: queries=40 |E|=4000 t=388 edge_free=134552 max_end_vertex_load=335<V=1000 same_as_lex=True
+  order=seed:2: queries=40 |E|=4000 t=388 edge_free=134552 max_end_vertex_load=335<V=1000 same_as_lex=True
+  order=seed:3: queries=40 |E|=4000 t=388 edge_free=134552 max_end_vertex_load=335<V=1000 same_as_lex=True
+  order=seed:4: queries=40 |E|=4000 t=388 edge_free=134552 max_end_vertex_load=335<V=1000 same_as_lex=True
+  order=seed:5: queries=40 |E|=4000 t=388 edge_free=134552 max_end_vertex_load=335<V=1000 same_as_lex=True
+  RESULT L=10 table=ordinary k=4: t=388 M=235104538937 t/(MV)^(1/3)=0.0063 | DENSITY2_TIES same L,k: t=380 M=497381317440188 ratio=0.0005
+  noh6 rule: c=313 u=[97, 101, 103, 107] (prime base 97, w=97) slots=[30361, 31613, 32239, 33491]
+  ASSERTED over all 676284 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0 (every site pair)
+  COMPARE L=10 k=4: P=51200 (random 204800) M=235104538937 (random 10258329740, x22.9) t=388 (random 388) ratio=0.0063 (random 0.0179, x0.351)
+  max initial loads: cross-pool=2 region=21 wheel_same_position=99 wheel_two_positions=24 wheel-region=1 | random: cross-pool=3 region=24 wheel_same_position=99 wheel_two_positions=22 wheel-region=6
+  FIXED P=204800 (density4_random's accepted P) L=10 k=4: noh6 rule c=359 u=[97, 101, 103, 107] (prime base 97) slots=[34823, 36259, 36977, 38413]
+    ASSERTED over all 676284 wheel pairs: h6=0, h1=0, Delta=0 events=0; realised cross-pool ww load max=0
+    ACCEPTED: initial loads pass, lex replay certified (max end vertex load 269<V=1000)
+    max initial loads: cross-pool=2 region=23 wheel_same_position=99 wheel_two_positions=17 wheel-region=2 (T=100) | random: cross-pool=3 region=24 wheel_same_position=99 wheel_two_positions=22 wheel-region=6
+    M=1056079298210 (random 10258329740, x102.9) t=388 (random 388) ratio=0.0038 (random 0.0179, x0.213)
+SUMMARY L k | P (random) | M/M_random | ratio (random) | u_min/w
+  6 2 | 2304 (4608) | 14.57 | 0.0170 (0.0415) | 37/33
+  6 4 | 2304 (9216) | 6.68 | 0.0134 (0.0253) | 37/33
+  6 8 | 4608 (9216) | 30.05 | 0.0083 (0.0259) | 43/33
+  8 2 | 16384 (65536) | 15.12 | 0.0112 (0.0277) | 61/61
+  8 4 | 16384 (32768) | 29.61 | 0.0081 (0.0250) | 61/61
+  10 2 | 25600 (51200) | 51.94 | 0.0102 (0.0381) | 97/97
+  10 4 | 51200 (204800) | 22.92 | 0.0063 (0.0179) | 97/97
+FIXED-P SUMMARY L k | P = random's P | accepted (bad pairs) | M/M_random | ratio (random)
+  6 2 | 4608 | yes (0) | 22.81 | 0.0146 (0.0415)
+  6 4 | 9216 | yes (0) | 36.00 | 0.0077 (0.0253)
+  6 8 | 9216 | no (15) | 51.59 | 0.0070 (0.0259)
+  8 2 | 65536 | yes (0) | 62.98 | 0.0070 (0.0277)
+  8 4 | 32768 | yes (0) | 66.06 | 0.0062 (0.0250)
+  10 2 | 51200 | no (15) | 100.74 | 0.0082 (0.0381)
+  10 4 | 204800 | yes (0) | 102.95 | 0.0038 (0.0179)
