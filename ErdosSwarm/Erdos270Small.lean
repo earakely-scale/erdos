@@ -21,6 +21,13 @@ theorem series_nonneg (f : ℕ → ℕ) : 0 ≤ Erdos270.series f :=
 theorem series_zero : Erdos270.series (fun _ => 0) = 0 := by
   simp [Erdos270.series]
 
+/-- At the constant one function, the harmonic tail diverges, so its total sum is zero. -/
+theorem series_one : Erdos270.series (fun _ => 1) = 0 := by
+  simp only [Erdos270.series, Icc_self, prod_singleton]
+  apply tsum_eq_zero_of_not_summable
+  exact (summable_nat_add_iff (f := fun n : ℕ => (n : ℝ)⁻¹) 2).not.2
+    Real.not_summable_natCast_inv
+
 /-- At the constant two function, the series sums to one half. -/
 theorem series_two : Erdos270.series (fun _ => 2) = 1 / 2 := by
   let a (n : ℕ) : ℝ := ((n + 2 : ℕ) : ℝ)⁻¹
