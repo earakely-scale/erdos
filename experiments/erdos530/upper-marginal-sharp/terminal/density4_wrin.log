@@ -1,0 +1,45 @@
+== Part 1: Proposition 1 against the within-pool four-set count (density4_random, unchanged)
+  L=6 k=1 P=576 seed=1 T=36 w=33: 15840 wheel-region pairs, 0 mismatches; max within-pool load 4, pairs with F=1: 1320, max c_q 2
+    load histogram: 0:12722 1:2848 2:255 3:14 4:1
+  L=6 k=1 P=4608 seed=1 T=36 w=33: 15840 wheel-region pairs, 0 mismatches; max within-pool load 3, pairs with F=1: 1320, max c_q 2
+    load histogram: 0:13746 1:2017 2:72 3:5
+  L=6 k=2 P=4608 seed=1 T=36 w=33: 31680 wheel-region pairs, 0 mismatches; max within-pool load 3, pairs with F=1: 2640, max c_q 2
+    load histogram: 0:27825 1:3655 2:195 3:5
+  L=6 k=4 P=9216 seed=1 T=36 w=33: 63360 wheel-region pairs, 0 mismatches; max within-pool load 3, pairs with F=1: 5280, max c_q 2
+    load histogram: 0:56707 1:6492 2:155 3:6
+  L=8 k=1 P=2048 seed=1 T=64 w=61: 29280 wheel-region pairs, 0 mismatches; max within-pool load 4, pairs with F=1: 2440, max c_q 2
+    load histogram: 0:23280 1:5376 2:594 3:28 4:2
+  L=8 k=2 P=65536 seed=1 T=64 w=61: 58560 wheel-region pairs, 0 mismatches; max within-pool load 3, pairs with F=1: 4880, max c_q 2
+    load histogram: 0:53154 1:5339 2:60 3:7
+  L=10 k=1 P=3200 seed=1 T=100 w=97: 46560 wheel-region pairs, 0 mismatches; max within-pool load 5, pairs with F=1: 3880, max c_q 2
+    load histogram: 0:35088 1:9881 2:1394 3:170 4:22 5:5
+  total 261120 pairs, 0 mismatches
+== Part 2: Lemma 2 checked on exact laws
+  (a) the 296 distinct (P, w, c-multiset) of Part 1, conditional on p in pos: 3522 tail checks, 0 failures; tightest bound/prob 2.0225
+  (b) exhaustive grid: n = P-1 <= 10 other points, every m = w-1, every multiset of nonzero weights from (1, 2, 3, 6, 12) (7997 multisets): 276442 tail checks, 0 failures; tightest bound/prob 1.1052 at n=10 m=9 weights=(1,) t=1
+== Part 3: union-bound P of Theorem 3 (h = 3, n_R = 80), formula only
+  theta = room for Y; the class needs F + Y + cross <= T - 1 with F <= 1
+  L=6 T=36 k=1: theta=T-2: P>=15674 (P/T=435.39); theta=T/2: P>=764457 (P/T=21234.92)
+  L=6 T=36 k=2: theta=T-2: P>=20018 (P/T=556.06); theta=T/2: P>=1213500 (P/T=33708.33)
+  L=6 T=36 k=4: theta=T-2: P>=25565 (P/T=710.14); theta=T/2: P>=1926310 (P/T=53508.61)
+  L=6 T=36 k=8: theta=T-2: P>=32651 (P/T=906.97); theta=T/2: P>=3057825 (P/T=84939.58)
+  L=8 T=64 k=1: theta=T-2: P>=3481 (P/T=54.39); theta=T/2: P>=49410 (P/T=772.03)
+  L=8 T=64 k=2: theta=T-2: P>=3980 (P/T=62.19); theta=T/2: P>=64077 (P/T=1001.20)
+  L=8 T=64 k=4: theta=T-2: P>=4551 (P/T=71.11); theta=T/2: P>=83097 (P/T=1298.39)
+  L=8 T=64 k=8: theta=T-2: P>=5205 (P/T=81.33); theta=T/2: P>=107763 (P/T=1683.80)
+  L=10 T=100 k=1: theta=T-2: P>=1709 (P/T=17.09); theta=T/2: P>=12849 (P/T=128.49)
+  L=10 T=100 k=2: theta=T-2: P>=1861 (P/T=18.61); theta=T/2: P>=15174 (P/T=151.74)
+  L=10 T=100 k=4: theta=T-2: P>=2025 (P/T=20.25); theta=T/2: P>=17921 (P/T=179.21)
+  L=10 T=100 k=8: theta=T-2: P>=2205 (P/T=22.05); theta=T/2: P>=21164 (P/T=211.64)
+  L=16 T=256 k=1: theta=T-2: P>=767 (P/T=3.00); theta=T/2: P>=2706 (P/T=10.57)
+  L=16 T=256 k=2: theta=T-2: P>=792 (P/T=3.09); theta=T/2: P>=2887 (P/T=11.28)
+  L=16 T=256 k=4: theta=T-2: P>=819 (P/T=3.20); theta=T/2: P>=3081 (P/T=12.04)
+  L=16 T=256 k=8: theta=T-2: P>=846 (P/T=3.30); theta=T/2: P>=3288 (P/T=12.84)
+  L=32 T=1024 k=1: theta=T-2: P>=1021 (P/T=1.00); theta=T/2: P>=1184 (P/T=1.16)
+  L=32 T=1024 k=2: theta=T-2: P>=1021 (P/T=1.00); theta=T/2: P>=1203 (P/T=1.17)
+  L=32 T=1024 k=4: theta=T-2: P>=1021 (P/T=1.00); theta=T/2: P>=1223 (P/T=1.19)
+  L=32 T=1024 k=8: theta=T-2: P>=1021 (P/T=1.00); theta=T/2: P>=1243 (P/T=1.21)
+  L=64 T=4096 k=1: theta=T-2: P>=4093 (P/T=1.00); theta=T/2: P>=4093 (P/T=1.00)
+  L=64 T=4096 k=2: theta=T-2: P>=4093 (P/T=1.00); theta=T/2: P>=4093 (P/T=1.00)
+  L=64 T=4096 k=4: theta=T-2: P>=4093 (P/T=1.00); theta=T/2: P>=4093 (P/T=1.00)
+  L=64 T=4096 k=8: theta=T-2: P>=4093 (P/T=1.00); theta=T/2: P>=4093 (P/T=1.00)
