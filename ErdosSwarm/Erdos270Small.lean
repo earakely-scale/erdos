@@ -34,4 +34,25 @@ theorem series_two : Erdos270.series (fun _ => 2) = 1 / 2 := by
   simp_rw [hterm, sum_range_sub']
   simpa [a, one_div] using (tendsto_const_nhds (x := a 0)).sub ha
 
+/-- At the constant three function, the series telescopes to one twelfth. -/
+theorem series_three : Erdos270.series (fun _ => 3) = 1 / 12 := by
+  let a (n : ℕ) : ℝ := (2 : ℝ)⁻¹ * ((n + 2 : ℕ) : ℝ)⁻¹ * ((n + 3 : ℕ) : ℝ)⁻¹
+  have hterm (n : ℕ) :
+      (∏ i ∈ Icc (n + 2) (n + 1 + 3), (i : ℝ))⁻¹ = a n - a (n + 1) := by
+    rw [prod_Icc_succ_top (a := n + 2) (b := n + 3) (by omega),
+      prod_Icc_succ_top (a := n + 2) (b := n + 2) (Nat.le_succ _), Icc_self, prod_singleton]
+    simp only [a, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
+    field_simp
+    ring
+  have hlim (k : ℕ) : Tendsto (fun n : ℕ => ((n + k : ℕ) : ℝ)⁻¹) atTop (𝓝 0) :=
+    (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat k)
+  have ha : Tendsto a atTop (𝓝 0) := by
+    simpa [a] using ((hlim 2).const_mul (2 : ℝ)⁻¹).mul (hlim 3)
+  unfold Erdos270.series
+  apply HasSum.tsum_eq
+  apply (hasSum_iff_tendsto_nat_of_nonneg (fun n => by positivity) _).2
+  simp_rw [hterm, sum_range_sub']
+  have hzero : a 0 = 1 / 12 := by norm_num [a]
+  simpa [sub_zero, hzero] using (tendsto_const_nhds (x := a 0)).sub ha
+
 end ErdosSwarm.Erdos270Small

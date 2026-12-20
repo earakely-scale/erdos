@@ -7,3 +7,6 @@ example : Erdos270.series (fun _ => 0) = 0 :=
 
 example : Erdos270.series (fun _ => 2) = 1 / 2 :=
   ErdosSwarm.Erdos270Small.series_two
+
+example : Erdos270.series (fun _ => 3) = 1 / 12 :=
+  ErdosSwarm.Erdos270Small.series_three
