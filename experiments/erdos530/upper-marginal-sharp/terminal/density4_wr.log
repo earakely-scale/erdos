@@ -1,0 +1,77 @@
+logged L=6 ordinary k=2: k=2 T=36 h=3 w=33 P=4608 n_R=80 S=[28, 54] rho=[342085, 595736]
+  checked 30286 distinct wheel-pair differences x 1 other pools = 30286 (delta, j') cases: wr and rr equal the formulas, 0 failures; max wr_j'=1 (<= 6n_R=480), max rr_j'=20
+  pool 0 (S=28): max sum_j' rr over drawn wheel pairs=20 (delta=605); over all realizable delta=20 (delta=605, 1 pools); max sum_j' wr over drawn pairs=0
+  pool 1 (S=54): max sum_j' rr over drawn wheel pairs=20 (delta=319); over all realizable delta=20 (delta=319, 1 pools); max sum_j' wr over drawn pairs=1
+  E wr check (pool 1 pair, pool 0 = j', delta=342805, drawn wr=1): C=2 (<= 6n_R=480), positions used=2, max c(p)=1; exact E=(w/P)C=0.01432, mean of 1000 draws=0.00800 (se 0.00282), bound 6n_Rw/P=3.43750; t=2: emp=0.000 bound=0.268; t=3: emp=0.000 bound=0.114; t=6: emp=0.000 bound=0.006
+logged L=6 ordinary k=4: k=4 T=36 h=3 w=33 P=9216 n_R=80 S=[28, 52, 106, 197] rho=[330082, 596009, 1232877, 2390762]
+  checked 63579 distinct wheel-pair differences x 3 other pools = 190737 (delta, j') cases: wr and rr equal the formulas, 0 failures; max wr_j'=2 (<= 6n_R=480), max rr_j'=20
+  pool 0 (S=28): max sum_j' rr over drawn wheel pairs=20 (delta=1070); over all realizable delta=21 (delta=3638, 2 pools); max sum_j' wr over drawn pairs=0
+  pool 1 (S=52): max sum_j' rr over drawn wheel pairs=4 (delta=245870); over all realizable delta=20 (delta=696, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 2 (S=106): max sum_j' rr over drawn wheel pairs=4 (delta=43878); over all realizable delta=20 (delta=319, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 3 (S=197): max sum_j' rr over drawn wheel pairs=2 (delta=3088); over all realizable delta=20 (delta=2568, 1 pools); max sum_j' wr over drawn pairs=2
+  E wr check (pool 1 pair, pool 0 = j', delta=613904, drawn wr=2): C=7 (<= 6n_R=480), positions used=5, max c(p)=2; exact E=(w/P)C=0.02507, mean of 1000 draws=0.02200 (se 0.00562), bound 6n_Rw/P=1.71875; t=2: emp=0.005 bound=0.323; t=3: emp=0.000 bound=0.150; t=6: emp=0.000 bound=0.011
+logged L=6 ordinary k=8: k=8 T=36 h=3 w=33 P=9216 n_R=80 S=[24, 75, 97, 165, 231, 240, 308, 310] rho=[301787, 907125, 1075078, 1981455, 2801312, 2909987, 3432600, 4055656]
+  checked 127003 distinct wheel-pair differences x 7 other pools = 889021 (delta, j') cases: wr and rr equal the formulas, 0 failures; max wr_j'=3 (<= 6n_R=480), max rr_j'=20
+  pool 0 (S=24): max sum_j' rr over drawn wheel pairs=22 (delta=7464); over all realizable delta=22 (delta=7464, 2 pools); max sum_j' wr over drawn pairs=0
+  pool 1 (S=75): max sum_j' rr over drawn wheel pairs=20 (delta=5568); over all realizable delta=20 (delta=250, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 2 (S=97): max sum_j' rr over drawn wheel pairs=4 (delta=1852); over all realizable delta=20 (delta=275, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 3 (S=165): max sum_j' rr over drawn wheel pairs=20 (delta=2254); over all realizable delta=20 (delta=760, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 4 (S=231): max sum_j' rr over drawn wheel pairs=4 (delta=1852); over all realizable delta=20 (delta=275, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 5 (S=240): max sum_j' rr over drawn wheel pairs=4 (delta=114535); over all realizable delta=20 (delta=1824, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 6 (S=308): max sum_j' rr over drawn wheel pairs=20 (delta=2352); over all realizable delta=20 (delta=2352, 1 pools); max sum_j' wr over drawn pairs=3
+  pool 7 (S=310): max sum_j' rr over drawn wheel pairs=4 (delta=13793); over all realizable delta=20 (delta=7888, 1 pools); max sum_j' wr over drawn pairs=2
+  E wr check (pool 6 pair, pool 0 = j', delta=857938, drawn wr=3): C=10 (<= 6n_R=480), positions used=10, max c(p)=1; exact E=(w/P)C=0.03581, mean of 1000 draws=0.04100 (se 0.00627), bound 6n_Rw/P=1.71875; t=2: emp=0.000 bound=0.363; t=3: emp=0.000 bound=0.179; t=6: emp=0.000 bound=0.016
+logged L=8 ordinary k=2: k=2 T=64 h=3 w=61 P=65536 n_R=80 S=[28, 55] rho=[378094, 714747]
+  checked 110793 distinct wheel-pair differences x 1 other pools = 110793 (delta, j') cases: wr and rr equal the formulas, 0 failures; max wr_j'=2 (<= 6n_R=480), max rr_j'=2
+  pool 0 (S=28): max sum_j' rr over drawn wheel pairs=2 (delta=35340); over all realizable delta=20 (delta=560, 1 pools); max sum_j' wr over drawn pairs=0
+  pool 1 (S=55): max sum_j' rr over drawn wheel pairs=2 (delta=34985); over all realizable delta=20 (delta=319, 1 pools); max sum_j' wr over drawn pairs=2
+  E wr check (pool 1 pair, pool 0 = j', delta=4226012, drawn wr=2): C=13 (<= 6n_R=480), positions used=12, max c(p)=2; exact E=(w/P)C=0.01210, mean of 1000 draws=0.01600 (se 0.00421), bound 6n_Rw/P=0.44678; t=2: emp=0.001 bound=0.254; t=3: emp=0.000 bound=0.104; t=6: emp=0.000 bound=0.005
+logged L=8 ordinary k=4: k=4 T=64 h=3 w=61 P=32768 n_R=80 S=[31, 68, 107, 181] rho=[368652, 823566, 1244400, 2398482]
+  checked 219509 distinct wheel-pair differences x 3 other pools = 658527 (delta, j') cases: wr and rr equal the formulas, 0 failures; max wr_j'=3 (<= 6n_R=480), max rr_j'=20
+  pool 0 (S=31): max sum_j' rr over drawn wheel pairs=4 (delta=142815); over all realizable delta=20 (delta=1404, 1 pools); max sum_j' wr over drawn pairs=0
+  pool 1 (S=68): max sum_j' rr over drawn wheel pairs=4 (delta=185430); over all realizable delta=20 (delta=1188, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 2 (S=107): max sum_j' rr over drawn wheel pairs=20 (delta=1656); over all realizable delta=20 (delta=416, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 3 (S=181): max sum_j' rr over drawn wheel pairs=2 (delta=64761); over all realizable delta=4 (delta=123640, 1 pools); max sum_j' wr over drawn pairs=3
+  E wr check (pool 3 pair, pool 1 = j', delta=7090381, drawn wr=3): C=5 (<= 6n_R=480), positions used=4, max c(p)=2; exact E=(w/P)C=0.00931, mean of 1000 draws=0.01400 (se 0.00445), bound 6n_Rw/P=0.89355; t=2: emp=0.003 bound=0.233; t=3: emp=0.000 bound=0.092; t=6: emp=0.000 bound=0.004
+logged L=10 ordinary k=2: k=2 T=100 h=3 w=97 P=51200 n_R=80 S=[28, 58] rho=[378094, 761183]
+  checked 271497 distinct wheel-pair differences x 1 other pools = 271497 (delta, j') cases: wr and rr equal the formulas, 0 failures; max wr_j'=3 (<= 6n_R=480), max rr_j'=20
+  pool 0 (S=28): max sum_j' rr over drawn wheel pairs=20 (delta=2006); over all realizable delta=20 (delta=590, 1 pools); max sum_j' wr over drawn pairs=0
+  pool 1 (S=58): max sum_j' rr over drawn wheel pairs=4 (delta=55992); over all realizable delta=20 (delta=319, 1 pools); max sum_j' wr over drawn pairs=3
+  E wr check (pool 1 pair, pool 0 = j', delta=3101585, drawn wr=3): C=11 (<= 6n_R=480), positions used=10, max c(p)=2; exact E=(w/P)C=0.02084, mean of 1000 draws=0.02400 (se 0.00543), bound 6n_Rw/P=0.90938; t=2: emp=0.003 bound=0.304; t=3: emp=0.000 bound=0.137; t=6: emp=0.000 bound=0.009
+logged L=10 ordinary k=4: k=4 T=100 h=3 w=97 P=204800 n_R=80 S=[28, 58, 116, 179] rho=[366091, 712337, 1477267, 2372124]
+  checked 569592 distinct wheel-pair differences x 3 other pools = 1708776 (delta, j') cases: wr and rr equal the formulas, 0 failures; max wr_j'=2 (<= 6n_R=480), max rr_j'=20
+  pool 0 (S=28): max sum_j' rr over drawn wheel pairs=20 (delta=1416); over all realizable delta=20 (delta=649, 1 pools); max sum_j' wr over drawn pairs=0
+  pool 1 (S=58): max sum_j' rr over drawn wheel pairs=4 (delta=120008); over all realizable delta=20 (delta=319, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 2 (S=116): max sum_j' rr over drawn wheel pairs=4 (delta=40698); over all realizable delta=20 (delta=1980, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 3 (S=179): max sum_j' rr over drawn wheel pairs=2 (delta=115448); over all realizable delta=20 (delta=986, 1 pools); max sum_j' wr over drawn pairs=2
+  E wr check (pool 1 pair, pool 0 = j', delta=17342402, drawn wr=2): C=10 (<= 6n_R=480), positions used=8, max c(p)=2; exact E=(w/P)C=0.00474, mean of 1000 draws=0.00300 (se 0.00173), bound 6n_Rw/P=0.22734; t=2: emp=0.000 bound=0.186; t=3: emp=0.000 bound=0.065; t=6: emp=0.000 bound=0.002
+greedy L=6 ordinary k=8: k=8 T=36 h=3 w=33 P=9216 n_R=80 S=[20, 73, 118, 149, 190, 221, 278, 319] rho=[296942, 873040, 1403995, 1624871, 2332594, 2527387, 3291835, 4040548]
+  checked 126507 distinct wheel-pair differences x 7 other pools = 885549 (delta, j') cases: wr and rr equal the formulas, 0 failures; max wr_j'=2 (<= 6n_R=480), max rr_j'=20
+  pool 0 (S=20): max sum_j' rr over drawn wheel pairs=20 (delta=1190); over all realizable delta=22 (delta=2220, 2 pools); max sum_j' wr over drawn pairs=0
+  pool 1 (S=73): max sum_j' rr over drawn wheel pairs=20 (delta=210); over all realizable delta=22 (delta=2220, 2 pools); max sum_j' wr over drawn pairs=2
+  pool 2 (S=118): max sum_j' rr over drawn wheel pairs=4 (delta=34764); over all realizable delta=20 (delta=210, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 3 (S=149): max sum_j' rr over drawn wheel pairs=4 (delta=214445); over all realizable delta=22 (delta=962, 2 pools); max sum_j' wr over drawn pairs=2
+  pool 4 (S=190): max sum_j' rr over drawn wheel pairs=5 (delta=307957); over all realizable delta=20 (delta=231, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 5 (S=221): max sum_j' rr over drawn wheel pairs=4 (delta=217292); over all realizable delta=20 (delta=1910, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 6 (S=278): max sum_j' rr over drawn wheel pairs=4 (delta=245080); over all realizable delta=20 (delta=504, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 7 (S=319): max sum_j' rr over drawn wheel pairs=4 (delta=316496); over all realizable delta=20 (delta=3069, 1 pools); max sum_j' wr over drawn pairs=3
+  E wr check (pool 1 pair, pool 0 = j', delta=500255, drawn wr=2): C=8 (<= 6n_R=480), positions used=7, max c(p)=2; exact E=(w/P)C=0.02865, mean of 1000 draws=0.02700 (se 0.00550), bound 6n_Rw/P=1.71875; t=2: emp=0.002 bound=0.337; t=3: emp=0.000 bound=0.160; t=6: emp=0.000 bound=0.013
+greedy L=6 ordinary k=16: k=16 T=36 h=3 w=33 P=9216 n_R=80 S=[20, 73, 118, 149, 190, 221, 278, 319, 371, 421, 476, 511, 544, 606, 658, 693] rho=[241899, 883251, 1502521, 1976754, 2517093, 2925642, 3214833, 3908071, 4697152, 5037327, 6154637, 6111657, 7032041, 7999557, 6956986, 8954588]
+  checked 252642 distinct wheel-pair differences x 15 other pools = 3789630 (delta, j') cases: wr and rr equal the formulas, 0 failures; max wr_j'=3 (<= 6n_R=480), max rr_j'=20
+  pool 0 (S=20): max sum_j' rr over drawn wheel pairs=20 (delta=740); over all realizable delta=22 (delta=2220, 2 pools); max sum_j' wr over drawn pairs=0
+  pool 1 (S=73): max sum_j' rr over drawn wheel pairs=20 (delta=3069); over all realizable delta=22 (delta=2220, 2 pools); max sum_j' wr over drawn pairs=2
+  pool 2 (S=118): max sum_j' rr over drawn wheel pairs=4 (delta=34764); over all realizable delta=20 (delta=210, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 3 (S=149): max sum_j' rr over drawn wheel pairs=20 (delta=4160); over all realizable delta=22 (delta=962, 2 pools); max sum_j' wr over drawn pairs=2
+  pool 4 (S=190): max sum_j' rr over drawn wheel pairs=4 (delta=82796); over all realizable delta=20 (delta=231, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 5 (S=221): max sum_j' rr over drawn wheel pairs=20 (delta=2790); over all realizable delta=20 (delta=1910, 1 pools); max sum_j' wr over drawn pairs=3
+  pool 6 (S=278): max sum_j' rr over drawn wheel pairs=20 (delta=1950); over all realizable delta=20 (delta=504, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 7 (S=319): max sum_j' rr over drawn wheel pairs=4 (delta=65684); over all realizable delta=20 (delta=3069, 1 pools); max sum_j' wr over drawn pairs=3
+  pool 8 (S=371): max sum_j' rr over drawn wheel pairs=4 (delta=8687); over all realizable delta=20 (delta=3200, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 9 (S=421): max sum_j' rr over drawn wheel pairs=4 (delta=20408); over all realizable delta=20 (delta=2442, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 10 (S=476): max sum_j' rr over drawn wheel pairs=4 (delta=1159708); over all realizable delta=20 (delta=3627, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 11 (S=511): max sum_j' rr over drawn wheel pairs=4 (delta=136159); over all realizable delta=22 (delta=10128, 2 pools); max sum_j' wr over drawn pairs=2
+  pool 12 (S=544): max sum_j' rr over drawn wheel pairs=4 (delta=618226); over all realizable delta=20 (delta=16656, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 13 (S=606): max sum_j' rr over drawn wheel pairs=4 (delta=6923); over all realizable delta=22 (delta=962, 2 pools); max sum_j' wr over drawn pairs=2
+  pool 14 (S=658): max sum_j' rr over drawn wheel pairs=4 (delta=69535); over all realizable delta=4 (delta=2892, 1 pools); max sum_j' wr over drawn pairs=2
+  pool 15 (S=693): max sum_j' rr over drawn wheel pairs=20 (delta=273); over all realizable delta=20 (delta=273, 1 pools); max sum_j' wr over drawn pairs=2
+  E wr check (pool 5 pair, pool 0 = j', delta=749245, drawn wr=3): C=10 (<= 6n_R=480), positions used=10, max c(p)=1; exact E=(w/P)C=0.03581, mean of 1000 draws=0.03000 (se 0.00540), bound 6n_Rw/P=1.71875; t=2: emp=0.000 bound=0.363; t=3: emp=0.000 bound=0.179; t=6: emp=0.000 bound=0.016
