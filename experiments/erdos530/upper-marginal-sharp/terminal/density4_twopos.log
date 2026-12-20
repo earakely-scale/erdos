@@ -1,0 +1,66 @@
+== Part 1: Proposition 1 against the four-set index (density4_random, unchanged)
+  L=6 k=1 P=576 seed=1 T=36 w=33: 19008 two-position wheel pairs checked; max load x=y 30, x!=y 26; max rr 20, max cross 0
+    load_in - rr histogram (x=y): 5:576 6:468 7:48 8:12 10:30 11:690 12:372 13:60 14:12 16:72 17:384 18:150 19:60 22:30 23:84 24:24 25:6 28:18 29:36 30:36
+    load_in - rr histogram (x!=y): 1:2790 2:3420 3:4560 4:2580 5:1260 6:540 7:510 8:180
+  L=6 k=1 P=1152 seed=1 T=36 w=33: 19008 two-position wheel pairs checked; max load x=y 32, x!=y 22; max rr 20, max cross 0
+    load_in - rr histogram (x=y): 5:1182 6:420 7:36 8:12 10:24 11:648 12:168 13:42 14:18 16:18 17:318 18:108 19:12 20:12 22:24 23:84 24:12 28:6 29:18 32:6
+    load_in - rr histogram (x!=y): 1:5790 2:3300 3:3690 4:1410 5:990 6:330 7:150 8:90 9:60 11:30
+  L=6 k=1 P=4608 seed=1 T=36 w=33: 19008 two-position wheel pairs checked; max load x=y 18, x!=y 22; max rr 20, max cross 0
+    load_in - rr histogram (x=y): 5:2304 6:246 7:12 11:558 12:24 13:6 17:12 18:6
+    load_in - rr histogram (x!=y): 1:11520 2:2790 3:1290 4:120 5:90 6:30
+  L=6 k=2 P=4608 seed=1 T=36 w=33: 38016 two-position wheel pairs checked; max load x=y 23, x!=y 21; max rr 4, max cross 20
+    load_in - rr histogram (x=y): 5:4956 6:468 10:36 11:714 12:42 16:12 17:54 18:6 23:48
+    load_in - rr histogram (x!=y): 1:24660 2:3870 3:2670 4:450 5:30
+  L=8 k=1 P=2048 seed=1 T=64 w=61: 65880 two-position wheel pairs checked; max load x=y 37, x!=y 28; max rr 20, max cross 0
+    load_in - rr histogram (x=y): 5:2172 6:1128 7:324 8:120 9:6 10:90 11:2148 12:1086 13:366 14:132 15:18 16:72 17:1206 18:492 19:186 20:42 22:84 23:504 24:198 25:84 26:12 27:6 28:24 29:228 30:66 31:36 32:6 34:6 35:84 36:42 37:12
+    load_in - rr histogram (x!=y): 1:10650 2:11100 3:12090 4:8400 5:5250 6:3390 7:1890 8:1440 9:420 10:210 11:30 12:30
+  L=8 k=1 P=8192 seed=1 T=64 w=61: 65880 two-position wheel pairs checked; max load x=y 24, x!=y 23; max rr 20, max cross 0
+    load_in - rr histogram (x=y): 5:7020 6:1056 7:84 8:24 11:1986 12:312 13:6 16:12 17:342 18:42 22:12 23:66 24:18
+    load_in - rr histogram (x!=y): 1:35040 2:9990 3:7050 4:1950 5:630 6:120 7:120
+  L=10 k=1 P=3200 seed=1 T=100 w=97: 167616 two-position wheel pairs checked; max load x=y 55, x!=y 26; max rr 20, max cross 0
+    load_in - rr histogram (x=y): 5:1596 6:1722 7:1020 8:342 9:132 10:102 11:2898 12:2514 13:1212 14:426 15:84 16:156 17:3030 18:2268 19:1158 20:402 21:90 22:210 23:2166 24:1578 25:714 26:138 27:60 28:126 29:1218 30:762 31:276 32:126 33:12 34:54 35:450 36:258 37:108 38:36 39:6 40:6 41:216 42:108 43:54 47:18 48:30 52:6 53:30 54:6 55:12
+    load_in - rr histogram (x!=y): 1:7950 2:14340 3:23460 4:23730 5:22890 6:16890 7:12570 8:7320 9:4830 10:2040 11:1770 12:870 13:570 14:180 15:240 16:30
+  total pairs 394416, formula mismatches 0
+== Part 2: exact tail check, every 3 <= P <= 12, 2 <= w <= P, every p < p'
+  Lemma 2 component MGF checks: 38880, 0 failures
+  Theorem 3 tail checks (integer theta >= 1, Pr > 0 or not): 53329, 0 failures
+  smallest bound/probability ratio where 0 < Pr < 1: 1.0040 at (P,w,p,p',class,theta) = (12, 7, 0, 1, 'x=y', 1)
+== Part 3: union-bound P for the two-position wheel class (one pool, h = 3)
+  E#bad <= C(w,2) (6 Pr[Z_same >= T - 5 - r0 - c0] + 30 Pr[Z_diff >= T - 1 - r0 - c0]) <= 1/2
+  r0 = budget for rr(delta) (DENSITY4_WR B1: <= 20), c0 = budget for the cross-pool term
+  | L | T | w | accepted P in DENSITY4_RANDOM (k = 1, 2, 4[, 8]) | P, r0=0 c0=0 | P, r0=20 c0=0 | P, r0=20 c0=T/2 |
+  | 4 | 16 | 13 | - | 1225660004329 (76603750270.6T) | - | - |
+  | 5 | 25 | 22 | - | 593065625 (23722625.0T) | - | - |
+  | 6 | 36 | 33 | 4608, 4608, 9216, 9216 | 14449411 (401372.5T) | - | - |
+  | 8 | 64 | 61 | 8192, 65536, 32768 | 451428 (7053.6T) | 15581349 (243458.6T) | - |
+  | 10 | 100 | 97 | 12800, 51200, 204800 | 100539 (1005.4T) | 384816 (3848.2T) | 41639881146 (416398811.5T) |
+  large T (r0 = 20, c0 = 0, theta = T - 25 and T - 21), P = A*T:
+    L=20 T=400: least P = 23568 = 58.92 T
+    L=40 T=1600: least P = 28183 = 17.61 T
+    L=80 T=6400: least P = 68083 = 10.64 T
+    L=160 T=25600: least P = 214082 = 8.36 T
+    P = 36T, T = 400: E#bad <= 4.420e+01
+    P = 36T, T = 1600: E#bad <= 2.351e-11
+    P = 36T, T = 6400: E#bad <= 4.252e-64
+    P = 100T, T = 400: E#bad <= 3.005e-03
+    P = 100T, T = 1600: E#bad <= 6.316e-29
+    P = 100T, T = 6400: E#bad <= 2.770e-135
+== Part 4: Theorem 4(b) constants (lambda = 1/36, P >= 36T, T >= 1000)
+  Pr[Z_same >= T-25] <= exp(0.704017 - 0.019420 T);  Pr[Z_diff >= T-21] <= exp(0.585747 - 0.026098 T)
+  g(T) = 0.019420 T - 0.704017 - ln(18 T^2): g increasing for T > 103.0, g(1000) = 2.0101 > ln 2
+  k pools: g'(T) >= 0.017420 for T >= 1000, so g(T) >= ln(2k) once T >= 1000 + ln(k)/0.0174 (<= 1000 + 58 ln k)
+    T=1000: numeric E#bad at P=36T 5.075e-05 <= closed form 1.340e-01
+    T=1600: numeric E#bad at P=36T 2.351e-11 <= closed form 2.984e-06
+    T=6400: numeric E#bad at P=36T 4.252e-64 <= closed form 1.569e-45
+== Part 5: simultaneous union bound over all k pools (within-pool loads only, h = 3, r0 = 20, c0 = 0)
+  k * C(w,2) (6 Pr[Z_same >= T - 25] + 30 Pr[Z_diff >= T - 21]) <= 1/2; least integer P on the lambda grid
+  L=8 T=64 k=1: least P = 15581349 (243458.6T); k * per-pool bound at the one-pool P=15581349: 0.50000
+  L=8 T=64 k=2: least P = 29543015 (461609.6T); k * per-pool bound at the one-pool P=15581349: 1.00000
+  L=8 T=64 k=4: least P = 56016390 (875256.1T); k * per-pool bound at the one-pool P=15581349: 2.00000
+  L=8 T=64 k=8: least P = 106211493 (1659554.6T); k * per-pool bound at the one-pool P=15581349: 4.00000
+  L=10 T=100 k=1: least P = 384816 (3848.2T); k * per-pool bound at the one-pool P=384816: 0.50000
+  L=10 T=100 k=2: least P = 536776 (5367.8T); k * per-pool bound at the one-pool P=384816: 1.00000
+  L=10 T=100 k=4: least P = 748647 (7486.5T); k * per-pool bound at the one-pool P=384816: 1.99999
+  L=10 T=100 k=8: least P = 1044191 (10441.9T); k * per-pool bound at the one-pool P=384816: 3.99998
+  T=1600: k=1: 17.61T, k=4: 18.48T, k=16: 19.36T, k=64: 20.26T
+  T=6400: k=1: 10.64T, k=4: 10.84T, k=16: 11.04T, k=64: 11.24T
