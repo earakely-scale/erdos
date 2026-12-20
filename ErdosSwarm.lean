@@ -1289,6 +1289,7 @@ import ErdosSwarm.Erdos677Small
 import ErdosSwarm.Erdos379
 import ErdosSwarm.Erdos727
 import ErdosSwarm.Erdos270Small
+import ErdosSwarm.Erdos270Bound
 import ErdosSwarm.Erdos270Linear
 import ErdosSwarm.Erdos270EveryValue
 import ErdosSwarm.Erdos270Rational
