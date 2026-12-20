@@ -1,0 +1,133 @@
+DENSITY4_SLOT: common slot sigma = 2*S_max+1 (P6q); per-pool-slot values from density4_random.log
+(a) fixed: the logged (h, P), layout seed 1
+L=6 k=1 h=3 P=4608 T=36 V=216 S_j=[30] sigma=61 per-pool sigma_j=[61]
+  per-pool slot (log): t=33 M=1028707 R=2057413 ratio=0.0545  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=- region=21 wheel_same_position=33 wheel_two_positions=22 wheel-region=3
+  common slot        : t=33 M=1028707 R=2057413 ratio=0.0545  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=- region=21 wheel_same_position=33 wheel_two_positions=22 wheel-region=3
+     M_common/M_pool=1.0000 ratio_common/ratio_pool=1.0000 initial_quads=11320 accepted=True
+L=6 k=2 h=3 P=4608 T=36 V=216 S_j=[28, 54] sigma=109 per-pool sigma_j=[57, 109]
+  per-pool slot (log): t=66 M=18574243 R=3377135 ratio=0.0415  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=3 region=20 wheel_same_position=35 wheel_two_positions=23 wheel-region=6
+  common slot        : t=66 M=18574243 R=3377135 ratio=0.0415  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=3 region=20 wheel_same_position=35 wheel_two_positions=23 wheel-region=3
+     M_common/M_pool=1.0000 ratio_common/ratio_pool=1.0000 initial_quads=24537 accepted=True
+L=6 k=4 h=3 P=9216 T=36 V=216 S_j=[28, 52, 106, 197] sigma=395 per-pool sigma_j=[57, 105, 213, 395]
+  per-pool slot (log): t=132 M=657487718 R=19057615 ratio=0.0253  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=4 region=23 wheel_same_position=35 wheel_two_positions=21 wheel-region=12
+  common slot        : t=132 M=657487718 R=19057615 ratio=0.0253  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=2 region=23 wheel_same_position=35 wheel_two_positions=24 wheel-region=2
+     M_common/M_pool=1.0000 ratio_common/ratio_pool=1.0000 initial_quads=49395 accepted=True
+L=6 k=8 h=3 P=9216 T=36 V=216 S_j=[24, 75, 97, 165, 231, 240, 308, 310] sigma=621 per-pool sigma_j=[49, 151, 195, 331, 463, 481, 617, 621]
+  per-pool slot (log): t=264 M=4899354323 R=30716955 ratio=0.0259  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=3 region=25 wheel_same_position=35 wheel_two_positions=25 wheel-region=7
+  common slot        : t=264 M=4899354323 R=30716955 ratio=0.0259  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=3 region=23 wheel_same_position=35 wheel_two_positions=29 wheel-region=3
+     M_common/M_pool=1.0000 ratio_common/ratio_pool=1.0000 initial_quads=122108 accepted=False (lex replay fails (max end vertex load 215, V=216))
+L=8 k=1 h=3 P=8192 T=64 V=512 S_j=[26] sigma=53 per-pool sigma_j=[53]
+  per-pool slot (log): t=61 M=1214573 R=2429145 ratio=0.0715  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=- region=20 wheel_same_position=63 wheel_two_positions=24 wheel-region=4
+  common slot        : t=61 M=1214573 R=2429145 ratio=0.0715  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=- region=20 wheel_same_position=63 wheel_two_positions=24 wheel-region=4
+     M_common/M_pool=1.0000 ratio_common/ratio_pool=1.0000 initial_quads=39205 accepted=True
+L=8 k=2 h=3 P=65536 T=64 V=512 S_j=[28, 55] sigma=111 per-pool sigma_j=[57, 111]
+  per-pool slot (log): t=122 M=167475006 R=30450001 ratio=0.0277  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=2 region=19 wheel_same_position=63 wheel_two_positions=17 wheel-region=6
+  common slot        : t=122 M=167475006 R=30450001 ratio=0.0277  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=2 region=19 wheel_same_position=63 wheel_two_positions=17 wheel-region=3
+     M_common/M_pool=1.0000 ratio_common/ratio_pool=1.0000 initial_quads=63938 accepted=True
+L=8 k=4 h=3 P=32768 T=64 V=512 S_j=[31, 68, 107, 181] sigma=363 per-pool sigma_j=[63, 137, 215, 363]
+  per-pool slot (log): t=244 M=1806499592 R=52362307 ratio=0.0250  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=3 region=21 wheel_same_position=63 wheel_two_positions=21 wheel-region=7
+  common slot        : t=244 M=1806499592 R=52362307 ratio=0.0250  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=3 region=21 wheel_same_position=63 wheel_two_positions=24 wheel-region=2
+     M_common/M_pool=1.0000 ratio_common/ratio_pool=1.0000 initial_quads=157341 accepted=True
+L=10 k=1 h=3 P=12800 T=100 V=1000 S_j=[30] sigma=61 per-pool sigma_j=[61]
+  per-pool slot (log): t=97 M=1889511 R=3779021 ratio=0.0785  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=- region=21 wheel_same_position=99 wheel_two_positions=30 wheel-region=5
+  common slot        : t=97 M=1889511 R=3779021 ratio=0.0785  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=- region=21 wheel_same_position=99 wheel_two_positions=30 wheel-region=5
+     M_common/M_pool=1.0000 ratio_common/ratio_pool=1.0000 initial_quads=111295 accepted=True
+L=10 k=2 h=3 P=51200 T=100 V=1000 S_j=[28, 58] sigma=117 per-pool sigma_j=[57, 117]
+  per-pool slot (log): t=194 M=131923732 R=23986133 ratio=0.0381  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=3 region=23 wheel_same_position=99 wheel_two_positions=21 wheel-region=7
+  common slot        : t=194 M=134138802 R=24429147 ratio=0.0379  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=4 region=23 wheel_same_position=99 wheel_two_positions=25 wheel-region=3
+     M_common/M_pool=1.0168 ratio_common/ratio_pool=0.9945 initial_quads=185178 accepted=True
+L=10 k=4 h=3 P=204800 T=100 V=1000 S_j=[28, 58, 116, 179] sigma=359 per-pool sigma_j=[57, 117, 233, 359]
+  per-pool slot (log): t=388 M=10258329740 R=297342891 ratio=0.0179  Δ=0 events (recounted) pos_pairs=0 incidences=0
+     loads: cross-pool=3 region=24 wheel_same_position=99 wheel_two_positions=22 wheel-region=6
+  common slot        : t=388 M=10258329740 R=297342891 ratio=0.0179  Δ=0 events pos_pairs=0 incidences=0 (asserted)
+     loads: cross-pool=3 region=23 wheel_same_position=99 wheel_two_positions=23 wheel-region=4
+     M_common/M_pool=1.0000 ratio_common/ratio_pool=1.0000 initial_quads=327441 accepted=True
+(b) search: density4_random.search with make_host -> common slot (same h and P grids)
+search L=6 k=1 (per-pool slot chose h=3 P=4608)
+  try hh=3 P=576: 45 pairs with wrong initial load
+  try hh=3 P=1152: 15 pairs with wrong initial load
+  try hh=3 P=2304: 15 pairs with wrong initial load
+  chosen h=3 P=4608 sigma=61 t=33 M=1028707 ratio=0.0545 (per-pool: P=4608 M=1028707 ratio=0.0545) P_common/P_pool=1 ratio_common/ratio_pool=1.0000
+     loads: cross-pool=- region=21 wheel_same_position=33 wheel_two_positions=22 wheel-region=3
+search L=6 k=2 (per-pool slot chose h=3 P=4608)
+  try hh=3 P=576: 894 pairs with wrong initial load
+  try hh=3 P=1152: 77 pairs with wrong initial load
+  try hh=3 P=2304: lex replay fails (max end vertex load 213, V=216)
+  chosen h=3 P=4608 sigma=109 t=66 M=18574243 ratio=0.0415 (per-pool: P=4608 M=18574243 ratio=0.0415) P_common/P_pool=1 ratio_common/ratio_pool=1.0000
+     loads: cross-pool=3 region=20 wheel_same_position=35 wheel_two_positions=23 wheel-region=3
+search L=6 k=4 (per-pool slot chose h=3 P=9216)
+  try hh=3 P=576: 5302 pairs with wrong initial load
+  try hh=3 P=1152: 1243 pairs with wrong initial load
+  try hh=3 P=2304: 15 pairs with wrong initial load
+  try hh=3 P=4608: lex replay fails (max end vertex load 210, V=216)
+  chosen h=3 P=9216 sigma=395 t=132 M=657487718 ratio=0.0253 (per-pool: P=9216 M=657487718 ratio=0.0253) P_common/P_pool=1 ratio_common/ratio_pool=1.0000
+     loads: cross-pool=2 region=23 wheel_same_position=35 wheel_two_positions=24 wheel-region=2
+search L=6 k=8 (per-pool slot chose h=3 P=9216)
+  try hh=3 P=576: 21889 pairs with wrong initial load
+  try hh=3 P=1152: 9739 pairs with wrong initial load
+  try hh=3 P=2304: 1712 pairs with wrong initial load
+  try hh=3 P=4608: 84 pairs with wrong initial load
+  try hh=3 P=9216: lex replay fails (max end vertex load 215, V=216)
+  chosen h=3 P=18432 sigma=667 t=264 M=9000554855 ratio=0.0212 (per-pool: P=9216 M=4899354323 ratio=0.0259) P_common/P_pool=2 ratio_common/ratio_pool=0.8165
+     loads: cross-pool=3 region=21 wheel_same_position=35 wheel_two_positions=23 wheel-region=3
+search L=8 k=1 (per-pool slot chose h=3 P=8192)
+  try hh=3 P=1024: 255 pairs with wrong initial load
+  try hh=3 P=2048: 60 pairs with wrong initial load
+  try hh=3 P=4096: 60 pairs with wrong initial load
+  chosen h=3 P=8192 sigma=53 t=61 M=1214573 ratio=0.0715 (per-pool: P=8192 M=1214573 ratio=0.0715) P_common/P_pool=1 ratio_common/ratio_pool=1.0000
+     loads: cross-pool=- region=20 wheel_same_position=63 wheel_two_positions=24 wheel-region=4
+search L=8 k=2 (per-pool slot chose h=3 P=65536)
+  try hh=3 P=1024: 789 pairs with wrong initial load
+  try hh=3 P=2048: 135 pairs with wrong initial load
+  try hh=3 P=4096: 30 pairs with wrong initial load
+  try hh=3 P=8192: 30 pairs with wrong initial load
+  chosen h=3 P=16384 sigma=105 t=122 M=43395919 ratio=0.0434 (per-pool: P=65536 M=167475006 ratio=0.0277) P_common/P_pool=0.25 ratio_common/ratio_pool=1.5686
+     loads: cross-pool=3 region=23 wheel_same_position=63 wheel_two_positions=23 wheel-region=4
+search L=8 k=4 (per-pool slot chose h=3 P=32768)
+  try hh=3 P=1024: 22177 pairs with wrong initial load
+  try hh=3 P=2048: 1658 pairs with wrong initial load
+  try hh=3 P=4096: 165 pairs with wrong initial load
+  try hh=3 P=8192: 60 pairs with wrong initial load
+  chosen h=3 P=16384 sigma=333 t=244 M=840139388 ratio=0.0323 (per-pool: P=32768 M=1806499592 ratio=0.0250) P_common/P_pool=0.5 ratio_common/ratio_pool=1.2907
+     loads: cross-pool=4 region=23 wheel_same_position=63 wheel_two_positions=35 wheel-region=3
+search L=10 k=1 (per-pool slot chose h=3 P=12800)
+  try hh=3 P=1600: 720 pairs with wrong initial load
+  try hh=3 P=3200: 300 pairs with wrong initial load
+  try hh=3 P=6400: 45 pairs with wrong initial load
+  chosen h=3 P=12800 sigma=61 t=97 M=1889511 ratio=0.0785 (per-pool: P=12800 M=1889511 ratio=0.0785) P_common/P_pool=1 ratio_common/ratio_pool=1.0000
+     loads: cross-pool=- region=21 wheel_same_position=99 wheel_two_positions=30 wheel-region=5
+search L=10 k=2 (per-pool slot chose h=3 P=51200)
+  try hh=3 P=1600: 2745 pairs with wrong initial load
+  try hh=3 P=3200: 555 pairs with wrong initial load
+  try hh=3 P=6400: 60 pairs with wrong initial load
+  try hh=3 P=12800: 45 pairs with wrong initial load
+  try hh=3 P=25600: 30 pairs with wrong initial load
+  chosen h=3 P=51200 sigma=117 t=194 M=134138802 ratio=0.0379 (per-pool: P=51200 M=131923732 ratio=0.0381) P_common/P_pool=1 ratio_common/ratio_pool=0.9945
+     loads: cross-pool=4 region=23 wheel_same_position=99 wheel_two_positions=25 wheel-region=3
+search L=10 k=4 (per-pool slot chose h=3 P=204800)
+  try hh=3 P=1600: 60003 pairs with wrong initial load
+  try hh=3 P=3200: 3714 pairs with wrong initial load
+  try hh=3 P=6400: 315 pairs with wrong initial load
+  try hh=3 P=12800: 15 pairs with wrong initial load
+  try hh=3 P=25600: 15 pairs with wrong initial load
+  try hh=3 P=51200: 15 pairs with wrong initial load
+  chosen h=3 P=102400 sigma=323 t=388 M=4684587227 ratio=0.0232 (per-pool: P=204800 M=10258329740 ratio=0.0179) P_common/P_pool=0.5 ratio_common/ratio_pool=1.2986
+     loads: cross-pool=3 region=21 wheel_same_position=99 wheel_two_positions=29 wheel-region=3

@@ -87,3 +87,5 @@ At $k=1$ there is no other pool and every quantity is 0. The last column uses th
 ## Reproducing
 
 `python3 -IB density4_gap0.py > density4_gap0.log` (assertions on; stdlib, plus imports of the sibling density4_random.py, unchanged). Wall time 4 min 20 s on one core, peak RSS 19.9 MB. Most of the time is the subset enumeration at $P\le20$ and rebuilding the layouts for seeds 2–5. Two runs gave byte-identical logs (sha256 `66aa1e17…`). No existing script or log changes.
+
+The common-slot layout of §3 is built and measured in [DENSITY4_SLOT](DENSITY4_SLOT.md).
