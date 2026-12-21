@@ -99,3 +99,35 @@ From this directory (stdout only; times go to stderr):
 - `for s in 2 3 4 5; do python3 -IB density4_final_k1.py row 6 $s 20 21 22 23; done > x.log && cmp x.log density4_final_k1_L6.log` takes about 6 min wall per seed alone (9 min each when all four ran in parallel), with a peak RSS of 3.7 GB per seed.
 - **$L=8$ (the reproduction requirement):** `for e in 23 24 25; do python3 -IB density4_final_k1.py measure 8 1 $e; done > x.log && cmp x.log density4_final_k1_L8_measure.log` takes about 2 min and 5.3 GB per exponent, and `for e in 23 24 25; do python3 -IB density4_final_k1.py measure 6 1 $e; done > y.log && cmp y.log density4_final_k1_L6_measure.log` about 30 s and 1.9 GB per exponent. These give the three measurements and the ratios behind the $\approx 10$ GB extrapolation, which stays under the task's stop line.
 - **Supplemental, not required (over the ~8 GB guide):** `python3 -IB density4_final_k1.py row 8 1 20 21 22 23 > x.log && cmp x.log density4_final_k1_L8.log` needs about 12 GB free (time and RSS in the $L=8$ section above).
+
+## P6ω: a $2^{1/4}$ grid between $2^{21}$ and $2^{22}$ at $L=6$, $k=1$, seeds 1–5
+
+Same builder, probe and `density4_seeds.verify`, unchanged. `density4_final_k1.py` gains a `rowP L SEED P1 [P2 …]` mode that passes $P$ to `make_host` as an integer. It prints the same probe and lex lines as `row`, with `P=<integer>` in place of `P=2^e`, and verifies at the smallest $P$ with bad pairs $=0$. `row` and `measure` are untouched. `row 6 2 20 21 22 23` was rerun after the change and is `cmp`-equal to the seed-2 section of `density4_final_k1_L6.log`. Seed 4 was rerun with `rowP 6 4 2097152 2965821` ($2^{21}$ and $2^{21.5}$): its $2^{21}$ probe and lex lines and its verify and RESULT lines match P6g's seed-4 lines at $2^{21}$ value for value.
+
+Grid points: $\mathrm{round}(2^{21.25})=2493948$, $\mathrm{round}(2^{21.5})=2965821$, $\mathrm{round}(2^{21.75})=3526975$. The search was adaptive, as the task asked. $2^{21.5}$ was run first for seeds 1, 2, 3, 5, and all four passed. Then $2^{21.25}$ was run. Seed 4 was also probed at $2^{21.5}$, as the task asks for every seed (added after north-wren's review 61146). $2^{21.75}$ was **not run** for any seed, because no seed needed it.
+
+**[exact computation]** The table gives bad pairs at each grid point; the $2^{21}$ column is P6g's (`density4_final_k1_L6.log`, `density4_final6.log`), not rerun except for seed 4. At each seed's first passing $P$ the lex replay has rule counts $\{4{:}\,10\}$ (exactly the marks) and no rule-1 query, $573/573$ hubs are alive and $573/573$ wheels are certified. `density4_seeds.verify` also passes every per-order assertion under all seven orders (lex, revlex, seed:1–5), with $\lvert E\rvert=5760$ and the same final $(E,U,t)$. $t=w=573$ and $V=221184$.
+
+| seed | bad pairs at $2^{21}$ / $2^{21.25}$ / $2^{21.5}$ | first passing $P$ | verify (7 orders) | $M$ | max end load | $t/(MV)^{1/3}$ | P6g ratio |
+|---|---|---|---|---|---|---|---|
+| 1 | 15 / 15 / 0 | 2965821 ($2^{21.5}$) | pass | 325,344,113 | 1540 | 0.0138 | 0.0123 |
+| 2 | 15 / 0 / 0 | 2493948 ($2^{21.25}$) | pass | 224,677,699 | 1606 | 0.0156 | 0.0120 |
+| 3 | 15 / 0 / 0 | 2493948 ($2^{21.25}$) | pass | 312,696,730 | 1639 | 0.0140 | 0.0123 |
+| 4 | 0 / – / 30 | 2097152 ($2^{21}$) | pass | 263,109,455 | 1672 | 0.0148 | 0.0148 |
+| 5 | 15 / 0 / 0 | 2493948 ($2^{21.25}$) | pass | 314,295,196 | 1617 | 0.0139 | 0.0120 |
+
+Seed 4 already passes at the bottom of the interval ($2^{21}$, P6g), so no grid point below it in $[2^{21},2^{22}]$ exists. Above it the probe is not monotone in $P$: at $2^{21.5}$ seed 4 **fails** with 30 bad pairs (2,668,943 four-sets), so its first passing $P$ stays $2^{21}$. Every other failing point has 15 bad pairs. All failing points have max "wheel same position" load 577, and every passing point has 575. The bad counts are multiples of 15.
+
+**Over seeds 1–5 on the $2^{1/4}$ grid the ratio has min 0.0138, median 0.0140, max 0.0156.** On P6g's factor-2 grid it was 0.0120 / 0.0123 / 0.0148. So the spread (max − min) narrows from 0.0028 to 0.0018, and min and median rise because four seeds now pass below $2^{22}$.
+
+**[heuristic]** The grid step does not explain all of the remaining spread. At the same $P=2493948$, seed 2 has $M=224{,}677{,}699$ ($M/P\approx 90$), but seeds 3 and 5 have $M\approx 3.13\times10^8$ ($M/P\approx 125$). So the layout's own $M/P$ varies by seed. The seed-2 maximum 0.0156 comes from its small $M$, not from a smaller $P$. Five seeds and one level say nothing about the limit. No statement here goes beyond the measured rows.
+
+**Cost (this host, 4 CPUs).** Alone, a single-point `rowP` (build + loads ≈ 78 s, lex ≈ 36 s, verify ≈ 248 s) took about 6 min wall, 4 seeds in parallel, at a peak RSS of 2.4 GB. The two-point rows below ran 5 at a time, alongside the `row 6 2` regression: 9:19–9:56 wall each at a peak RSS of 3.6–4.1 GB, because the first passing host is kept while the next is probed. Seed 4's first single-point run took 7:40 at 2.4 GB. Its two-point rerun ($2^{21}$, $2^{21.5}$), run alone, took 10:31 at 3.66 GB. The `row 6 2 20 21 22 23` regression took 15:04 at 3.7 GB under that load.
+
+### Reproducing (P6ω)
+
+From this directory (stdout only; times go to stderr):
+
+- Full grid log (seeds 1–5 in order): `(for s in 1 2 3; do python3 -IB density4_final_k1.py rowP 6 $s 2493948 2965821; done; python3 -IB density4_final_k1.py rowP 6 4 2097152 2965821; python3 -IB density4_final_k1.py rowP 6 5 2493948 2965821) > x.log && cmp x.log density4_final_k1_L6_grid.log`. Expect about 9 min and 4.1 GB per two-point seed alone.
+- One seed at the midpoint only, e.g. `python3 -IB density4_final_k1.py rowP 6 1 2965821 > y.log`: its 6 lines equal the seed-1 block of `density4_final_k1_L6_grid.log` without the $P=2493948$ probe line (about 6 min, 2.4 GB). For seeds 2, 3 and 5 the verify there is at 2965821 rather than 2493948, so only their probe line matches.
+- Regression: `python3 -IB density4_final_k1.py row 6 2 20 21 22 23 > z.log`, then `cmp` it with the seed-2 section (lines 1–10) of `density4_final_k1_L6.log`.
