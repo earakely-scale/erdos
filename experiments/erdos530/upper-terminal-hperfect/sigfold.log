@@ -1,0 +1,22 @@
+# SIGFOLD (t-f1749d3c8b): signature fold cover on terminal-graph replays
+
+## Part 1: DENSITY replays (atoms = the W5 components, asserted)
+| replay | U | atoms | nu | tau | signatures | max B_s/g_s | max w_(s,O) | sig cover | sum k*w | global B | global w | global cover |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L=6 ordinary, 1 pool, no helpers | 216 | 36 | 36 | 36 | 1 | 31 | 5 | 180 | 180 | 31 | 5 | 180 |
+| L=7 ordinary, 1 pool, no helpers | 294 | 49 | 49 | 49 | 1 | 31 | 5 | 245 | 245 | 31 | 5 | 245 |
+| L=6 ordinary, 2 pools, no helpers | 432 | 72 | 72 | 72 | 2 | 31 | 5 | 360 | 360 | 1023 | 6 | 396 |
+| L=6 ordinary, 1 pool, helpers | 230 | 35 | 35 | 35 | 1 | 31 | 5 | 175 | 175 | 554415 | 120 | 230 |
+| L=7 ordinary, 1 pool, helpers | 308 | 48 | 48 | 48 | 1 | 31 | 5 | 240 | 240 | 682935 | 114 | 308 |
+
+## Part 2: EP hosts (odd-K4 atoms up to the cap, ep.atoms_of) and EP2 Moebius hosts (ep2 family)
+| host | n | atoms | nu | tau | signatures | g values | max B_s/g_s | max w_(s,O) | sig cover | sum k*w | global B | global w | global cover |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EP [1,19] S=[14, 17] D=[5, 1] cap 14, all atoms | 19 | 60 | 1 | 3 | 1 | [1] | 5 | 10 | 10 | 10 | 5 | 10 | 10 |
+| EP [1,28] S=[23, 26] D=[8, 1] cap 10, all atoms | 28 | 320 | 2 | 4 | 2 | [1] | 8 | 16 | 26 | 48 | 8 | 16 | 24 |
+| EP2 M(3,3) S=[0, 5] D=[1, 119], family | 161 | 7 | 1 | 1 | 1 | [1] | 119 | 20 | 16 | 20 | 119 | 20 | 16 |
+| EP2 M(5,5) S=[0, 5] D=[1, 137], family | 487 | 170 | 1 | 2 | 1 | [1] | 137 | 46 | 31 | 46 | 137 | 46 | 31 |
+| EP2 M(7,7) S=[0, 5] D=[1, 155], family | 989 | 1183 | 1 | 3 | 1 | [1] | 155 | 43 | 42 | 43 | 155 | 43 | 42 |
+
+Every row: every atom is hit by the signature cover, |sig cover| <= sum k*w (asserted per orbit),
+tau <= |sig cover| (asserted in Part 2); every edge moves its class's fold by <= B_s (asserted).

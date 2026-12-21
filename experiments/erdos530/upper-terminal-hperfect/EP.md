@@ -82,6 +82,7 @@ Part 3 shifts the sites below $s_1/2$ by $+k$ and those above by $-k$, which kee
 
 - **A bound in $\nu$ and $\Delta$ alone [open].** The theorem's constant is $2B$, and $B$ can be as large as the site span. An Escher-wall-type obstruction would need $\nu$ bounded and $\tau\to\infty$ while $B\to\infty$. Locally, the bulk Cayley graph of §2(ii) looks like a 2-dimensional lattice (the $\pm d_1,\pm d_2$ moves) doubled by the rungs, so large walls are not excluded a priori. None of the hosts computed here comes close: the largest ratio found is $\tau/\nu=3$, at $\nu=1$.
 - **[conjectured]** At bounded atom size $s$, two-pair hosts satisfy $\tau\le 3\nu$. This is supported only by the rows above, under their caps.
+- [SIGFOLD.md](SIGFOLD.md) (P8b) folds each (T5) signature class in its own orbit, which gives $\tau_{\rm nhp}\le\sum_\sigma4\lceil B_\sigma/g_\sigma\rceil\nu_\sigma$; this equals $5\nu$ on DENSITY's replays and gains nothing on EP2's hosts.
 
 ## 5. What this means for P3
 
