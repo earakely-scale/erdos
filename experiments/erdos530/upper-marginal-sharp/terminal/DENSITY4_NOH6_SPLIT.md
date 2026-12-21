@@ -44,7 +44,7 @@ The checker calls the existing NOH6 host generator and checks its primes, slots 
 
 ## Scope [open]
 
-Whether terminal graphs can carry linearly many isolated non-h-perfect atoms (BOUND P6) remains open. The formula above concerns initial loads, before any replay.
+Whether terminal graphs can carry linearly many isolated non-h-perfect atoms (BOUND P6) remains open. The formula above concerns initial loads, before any replay. A [region construction that removes the cross-pool term](DENSITY4_NOH6_REGION.md) gives a uniform same-position load bound under the midpoint rule.
 
 ## Background [proved on paper in the cited sources]
 
