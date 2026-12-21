@@ -46,6 +46,8 @@ The checker calls the existing NOH6 host generator and checks its primes, slots 
 
 Whether terminal graphs can carry linearly many isolated non-h-perfect atoms (BOUND P6) remains open. The formula above concerns initial loads, before any replay. A [region construction that removes the cross-pool term](DENSITY4_NOH6_REGION.md) gives a uniform same-position load bound under the midpoint rule.
 
+[DENSITY4_NOH6_CROSS](DENSITY4_NOH6_CROSS.md) surveys how often the cross-pool term fires (only at $k=8$ among the seven rows) and gives it in closed form.
+
 ## Background [proved on paper in the cited sources]
 
 For Erdős #530, Phal–Gemini give an upper bound with coefficient strictly below one. On the lower-bound side, Bailleul–Riblet give the coefficient $1/(3\sqrt3)$. The earliest proof of $2/(3\sqrt3)$ found in the available sources is the 3 October 2026 sidon-palomar report. Park gives a later proof of that coefficient. [Phal–Gemini, main theorem](https://github.com/google-deepmind/formal-conjectures/pull/8984), [Bailleul–Riblet](https://arxiv.org/abs/2605.03181), [sidon-palomar, research report](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex), [Park](https://doi.org/10.5281/zenodo.24528338)

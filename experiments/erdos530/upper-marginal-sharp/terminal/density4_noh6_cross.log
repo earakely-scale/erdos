@@ -1,0 +1,234 @@
+DENSITY4_NOH6_CROSS: same-position pairs with sum_{i!=j} R_i(e) > 0, h=3, density4_random's P, seeds 1-30
+closed form R_i(e) = 2*#records_i*[e/(S_i+1) in diff(B)] + #{records d, (a,b) != (0,0): d+(S_i+1)(B_a+B_b) = e}, B = [0, 11, 24, 34] ASSERTED on every pair
+SPLIT witness reproduced: (6,8) P=4608 seed 7 NOH6 has 33 pairs with cross > 0, max cross 20, max load 55 (same-side 660, across 0)
+row L=6 k=2 P=4608
+  seed= 1 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 2 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed= 3 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 4 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 5 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 6 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 7 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 8 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 9 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=10 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=11 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=12 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=13 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed=14 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=15 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=16 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=17 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=18 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=19 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=20 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=21 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=22 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=23 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=24 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=25 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=26 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=27 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=28 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=29 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=30 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+row L=6 k=4 P=9216
+  seed= 1 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 2 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=3 max load=39 >=T | +mid: maxA=1 max load=35
+  seed= 3 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 4 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 5 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 6 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed= 7 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 8 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed= 9 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=10 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=11 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=12 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=13 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=14 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=15 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=16 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=17 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=18 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=19 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=20 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=21 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=22 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=23 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=24 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=25 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=26 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=27 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=28 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=29 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=30 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+row L=6 k=8 P=9216
+  seed= 1 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed= 2 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  INDEX CHECK NOH6 L=6 k=8 seed=3: formula == four-set index on all 3960 same-position pairs (33 with positive cross term)
+  INDEX CHECK NOH6+mid L=6 k=8 seed=3: formula == four-set index on all 3960 same-position pairs (33 with positive cross term)
+  seed= 3 T=36 w=33 | cross>0 pairs=33 max cross=20 (same-side 660, across 0) pools={7: 33} | NOH6: maxA=2 max load=55 >=T | +mid: maxA=1 max load=55 >=T
+  seed= 4 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed= 5 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed= 6 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  INDEX CHECK NOH6 L=6 k=8 seed=7: formula == four-set index on all 3960 same-position pairs (33 with positive cross term)
+  INDEX CHECK NOH6+mid L=6 k=8 seed=7: formula == four-set index on all 3960 same-position pairs (33 with positive cross term)
+  seed= 7 T=36 w=33 | cross>0 pairs=33 max cross=2 (same-side 0, across 66) pools={7: 33} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed= 8 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  INDEX CHECK NOH6 L=6 k=8 seed=9: formula == four-set index on all 3960 same-position pairs (33 with positive cross term)
+  INDEX CHECK NOH6+mid L=6 k=8 seed=9: formula == four-set index on all 3960 same-position pairs (33 with positive cross term)
+  seed= 9 T=36 w=33 | cross>0 pairs=33 max cross=2 (same-side 0, across 66) pools={7: 33} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed=10 T=36 w=33 | cross>0 pairs=33 max cross=2 (same-side 0, across 66) pools={7: 33} | NOH6: maxA=2 max load=39 >=T | +mid: maxA=1 max load=35
+  seed=11 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=12 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed=13 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=14 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=15 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=16 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=17 T=36 w=33 | cross>0 pairs=33 max cross=20 (same-side 660, across 0) pools={7: 33} | NOH6: maxA=2 max load=57 >=T | +mid: maxA=1 max load=53 >=T
+  seed=18 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=19 T=36 w=33 | cross>0 pairs=33 max cross=2 (same-side 0, across 66) pools={7: 33} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=37 >=T
+  seed=20 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=37 >=T | +mid: maxA=1 max load=35
+  seed=21 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=22 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=23 T=36 w=33 | cross>0 pairs=33 max cross=2 (same-side 0, across 66) pools={7: 33} | NOH6: maxA=1 max load=37 >=T | +mid: maxA=1 max load=37 >=T
+  seed=24 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=25 T=36 w=33 | cross>0 pairs=33 max cross=2 (same-side 0, across 66) pools={7: 33} | NOH6: maxA=1 max load=37 >=T | +mid: maxA=1 max load=37 >=T
+  seed=26 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=27 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=28 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+  seed=29 T=36 w=33 | cross>0 pairs=66 max cross=2 (same-side 0, across 132) pools={7: 66} | NOH6: maxA=1 max load=37 >=T | +mid: maxA=1 max load=37 >=T
+  seed=30 T=36 w=33 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=35 | +mid: maxA=1 max load=35
+row L=8 k=2 P=65536
+  seed= 1 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 2 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 3 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 4 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 5 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 6 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 7 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=65 >=T | +mid: maxA=1 max load=63
+  seed= 8 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 9 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=10 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=11 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=12 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=13 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=14 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=0 max load=61 | +mid: maxA=0 max load=61
+  seed=15 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=16 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=17 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=18 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=0 max load=61 | +mid: maxA=0 max load=61
+  seed=19 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=20 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=21 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=22 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=23 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=24 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=25 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=26 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=27 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=0 max load=61 | +mid: maxA=0 max load=61
+  seed=28 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=29 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=30 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+row L=8 k=4 P=32768
+  seed= 1 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 2 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 3 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 4 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 5 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=65 >=T | +mid: maxA=1 max load=63
+  seed= 6 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=65 >=T | +mid: maxA=1 max load=63
+  seed= 7 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 8 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed= 9 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=10 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=11 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=12 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=13 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=65 >=T | +mid: maxA=1 max load=63
+  seed=14 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=15 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=16 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=17 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=18 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=19 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=20 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=21 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=22 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=23 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=65 >=T | +mid: maxA=1 max load=63
+  seed=24 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=25 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=26 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=27 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=28 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=29 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+  seed=30 T=64 w=61 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=63 | +mid: maxA=1 max load=63
+row L=10 k=2 P=51200
+  seed= 1 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed= 2 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 3 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed= 4 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed= 5 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed= 6 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 7 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 8 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 9 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed=10 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=11 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed=12 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=13 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed=14 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=15 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=16 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=17 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed=18 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=19 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=20 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=21 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed=22 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed=23 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed=24 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=25 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=26 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=27 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed=28 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=2 max load=101 >=T | +mid: maxA=1 max load=99
+  seed=29 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=30 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+row L=10 k=4 P=204800
+  seed= 1 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 2 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 3 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 4 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 5 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 6 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 7 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 8 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed= 9 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=10 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=11 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=12 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=13 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=14 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=15 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=16 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=17 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=18 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=19 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=20 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=21 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=22 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=23 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=24 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=25 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=26 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=27 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=28 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=29 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+  seed=30 T=100 w=97 | cross>0 pairs=0 max cross=0 (same-side 0, across 0) pools={} | NOH6: maxA=1 max load=99 | +mid: maxA=1 max load=99
+SUMMARY L k | seeds with cross>0 | pairs with cross>0 (total over seeds) | max cross | NOH6 seeds max load>=T | +mid seeds max load>=T | +mid seeds >=T only via cross | +mid max load - T
+  6 2 | 0/30 | 0 | 0 | 3/30 | 0/30 | 0 | -1
+  6 4 | 0/30 | 0 | 0 | 3/30 | 0/30 | 0 | -1
+  6 8 | 9/30 | 330 | 20 | 13/30 | 6/30 | 6 | +19
+  8 2 | 0/30 | 0 | 0 | 1/30 | 0/30 | 0 | -1
+  8 4 | 0/30 | 0 | 0 | 4/30 | 0/30 | 0 | -1
+  10 2 | 0/30 | 0 | 0 | 13/30 | 0/30 | 0 | -1
+  10 4 | 0/30 | 0 | 0 | 0/30 | 0/30 | 0 | -1
