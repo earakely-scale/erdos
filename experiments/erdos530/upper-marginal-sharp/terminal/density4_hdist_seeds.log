@@ -1,0 +1,168 @@
+== DENSITY4_HDIST_SEEDS: h6 over every wheel pair of DENSITY4_SEEDS's chosen layouts, seeds 2-5 (h=3) ==
+h6(pi) = #{j' != j : Delta_j' >= 1, e_j' = 0}; pairs enumerated by density4_hdist.pair_stats
+
+-- L=6 k=2 seed=2 P=3258 T=36 w=33 S_j=[30, 60] slots=[61, 121] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 39006 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 39006: h6 histogram 0:38530 1:476; fraction h6>=1 0.012203
+   same-position pairs 990: h6 histogram 0:990; fraction h6>=1 0.000000
+    two-position pairs 38016: h6 histogram 0:37540 1:476; fraction h6>=1 0.012521
+   slots distinct: True; pairwise gcds of slots: 0:1:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.012329 (union-bound estimate of the h6>=1 fraction)
+   max h6 1; fraction h6>=1 0.012203; S_avg 45.00; fraction*S_avg/k 0.2746
+
+-- L=6 k=2 seed=3 P=3258 T=36 w=33 S_j=[30, 63] slots=[61, 127] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 39006 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 39006: h6 histogram 0:38504 1:502; fraction h6>=1 0.012870
+   same-position pairs 990: h6 histogram 0:990; fraction h6>=1 0.000000
+    two-position pairs 38016: h6 histogram 0:37514 1:502; fraction h6>=1 0.013205
+   slots distinct: True; pairwise gcds of slots: 0:1:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.012134 (union-bound estimate of the h6>=1 fraction)
+   max h6 1; fraction h6>=1 0.012870; S_avg 46.50; fraction*S_avg/k 0.2992
+
+-- L=6 k=2 seed=4 P=4608 T=36 w=33 S_j=[31, 61] slots=[63, 123] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 39006 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 39006: h6 histogram 0:38423 1:583; fraction h6>=1 0.014946
+   same-position pairs 990: h6 histogram 0:990; fraction h6>=1 0.000000
+    two-position pairs 38016: h6 histogram 0:37433 1:583; fraction h6>=1 0.015336
+   slots distinct: True; pairwise gcds of slots: 0:1:3
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.012002 (union-bound estimate of the h6>=1 fraction)
+   max h6 1; fraction h6>=1 0.014946; S_avg 46.00; fraction*S_avg/k 0.3438
+
+-- L=6 k=2 seed=5 P=9216 T=36 w=33 S_j=[23, 67] slots=[47, 135] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 39006 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 39006: h6 histogram 0:38465 1:541; fraction h6>=1 0.013870
+   same-position pairs 990: h6 histogram 0:990; fraction h6>=1 0.000000
+    two-position pairs 38016: h6 histogram 0:37475 1:541; fraction h6>=1 0.014231
+   slots distinct: True; pairwise gcds of slots: 0:1:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.014342 (union-bound estimate of the h6>=1 fraction)
+   max h6 1; fraction h6>=1 0.013870; S_avg 45.00; fraction*S_avg/k 0.3121
+
+-- L=6 k=4 seed=2 P=18432 T=36 w=33 S_j=[30, 53, 107, 166] slots=[61, 107, 215, 333] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 78012 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 78012: h6 histogram 0:76135 1:1864 2:13; fraction h6>=1 0.024060
+   same-position pairs 1980: h6 histogram 0:1947 1:33; fraction h6>=1 0.016667
+    two-position pairs 76032: h6 histogram 0:74188 1:1831 2:13; fraction h6>=1 0.024253
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:1 0:3:1 1:2:1 1:3:1 2:3:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.025045 (union-bound estimate of the h6>=1 fraction)
+   max h6 2; fraction h6>=1 0.024060; S_avg 89.00; fraction*S_avg/k 0.5353
+
+-- L=6 k=4 seed=3 P=3258 T=36 w=33 S_j=[26, 65, 117, 150] slots=[53, 131, 235, 301] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 78012 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 78012: h6 histogram 0:76112 1:1895 2:5; fraction h6>=1 0.024355
+   same-position pairs 1980: h6 histogram 0:1980; fraction h6>=1 0.000000
+    two-position pairs 76032: h6 histogram 0:74132 1:1895 2:5; fraction h6>=1 0.024989
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:1 0:3:1 1:2:1 1:3:1 2:3:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.025559 (union-bound estimate of the h6>=1 fraction)
+   max h6 2; fraction h6>=1 0.024355; S_avg 89.50; fraction*S_avg/k 0.5449
+
+-- L=6 k=4 seed=4 P=6516 T=36 w=33 S_j=[29, 61, 116, 152] slots=[59, 123, 233, 305] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 78012 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 78012: h6 histogram 0:76153 1:1846 2:13; fraction h6>=1 0.023830
+   same-position pairs 1980: h6 histogram 0:1980; fraction h6>=1 0.000000
+    two-position pairs 76032: h6 histogram 0:74173 1:1846 2:13; fraction h6>=1 0.024450
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:1 0:3:1 1:2:1 1:3:1 2:3:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.024487 (union-bound estimate of the h6>=1 fraction)
+   max h6 2; fraction h6>=1 0.023830; S_avg 89.50; fraction*S_avg/k 0.5332
+
+-- L=6 k=4 seed=5 P=9216 T=36 w=33 S_j=[31, 63, 107, 164] slots=[63, 127, 215, 329] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 78012 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 78012: h6 histogram 0:76044 1:1940 2:28; fraction h6>=1 0.025227
+   same-position pairs 1980: h6 histogram 0:1947 1:33; fraction h6>=1 0.016667
+    two-position pairs 76032: h6 histogram 0:74097 1:1907 2:28; fraction h6>=1 0.025450
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:1 0:3:7 1:2:1 1:3:1 2:3:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.023578 (union-bound estimate of the h6>=1 fraction)
+   max h6 2; fraction h6>=1 0.025227; S_avg 91.25; fraction*S_avg/k 0.5755
+
+-- L=8 k=2 seed=2 P=23170 T=64 w=61 S_j=[30, 63] slots=[61, 127] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 133590 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 133590: h6 histogram 0:132003 1:1587; fraction h6>=1 0.011880
+   same-position pairs 1830: h6 histogram 0:1830; fraction h6>=1 0.000000
+    two-position pairs 131760: h6 histogram 0:130173 1:1587; fraction h6>=1 0.012045
+   slots distinct: True; pairwise gcds of slots: 0:1:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.012134 (union-bound estimate of the h6>=1 fraction)
+   max h6 1; fraction h6>=1 0.011880; S_avg 46.50; fraction*S_avg/k 0.2762
+
+-- L=8 k=2 seed=3 P=5792 T=64 w=61 S_j=[23, 59] slots=[47, 119] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 133590 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 133590: h6 histogram 0:131543 1:2047; fraction h6>=1 0.015323
+   same-position pairs 1830: h6 histogram 0:1769 1:61; fraction h6>=1 0.033333
+    two-position pairs 131760: h6 histogram 0:129774 1:1986; fraction h6>=1 0.015073
+   slots distinct: True; pairwise gcds of slots: 0:1:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.014840 (union-bound estimate of the h6>=1 fraction)
+   max h6 1; fraction h6>=1 0.015323; S_avg 41.00; fraction*S_avg/k 0.3141
+
+-- L=8 k=2 seed=4 P=5792 T=64 w=61 S_j=[28, 71] slots=[57, 143] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 133590 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 133590: h6 histogram 0:131985 1:1605; fraction h6>=1 0.012014
+   same-position pairs 1830: h6 histogram 0:1769 1:61; fraction h6>=1 0.033333
+    two-position pairs 131760: h6 histogram 0:130216 1:1544; fraction h6>=1 0.011718
+   slots distinct: True; pairwise gcds of slots: 0:1:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.012268 (union-bound estimate of the h6>=1 fraction)
+   max h6 1; fraction h6>=1 0.012014; S_avg 49.50; fraction*S_avg/k 0.2974
+
+-- L=8 k=2 seed=5 P=23170 T=64 w=61 S_j=[31, 55] slots=[63, 111] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 133590 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 133590: h6 histogram 0:131655 1:1935; fraction h6>=1 0.014485
+   same-position pairs 1830: h6 histogram 0:1830; fraction h6>=1 0.000000
+    two-position pairs 131760: h6 histogram 0:129825 1:1935; fraction h6>=1 0.014686
+   slots distinct: True; pairwise gcds of slots: 0:1:3
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.012441 (union-bound estimate of the h6>=1 fraction)
+   max h6 1; fraction h6>=1 0.014485; S_avg 43.00; fraction*S_avg/k 0.3114
+
+-- L=8 k=4 seed=2 P=32768 T=64 w=61 S_j=[22, 78, 114, 167] slots=[45, 157, 229, 335] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 267180 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 267180: h6 histogram 0:259076 1:8002 2:102; fraction h6>=1 0.030332
+   same-position pairs 3660: h6 histogram 0:3660; fraction h6>=1 0.000000
+    two-position pairs 263520: h6 histogram 0:255416 1:8002 2:102; fraction h6>=1 0.030753
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:1 0:3:5 1:2:1 1:3:1 2:3:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.026958 (union-bound estimate of the h6>=1 fraction)
+   max h6 2; fraction h6>=1 0.030332; S_avg 95.25; fraction*S_avg/k 0.7223
+
+-- L=8 k=4 seed=3 P=11585 T=64 w=61 S_j=[31, 61, 107, 169] slots=[63, 123, 215, 339] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 267180 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 267180: h6 histogram 0:259709 1:7358 2:113; fraction h6>=1 0.027962
+   same-position pairs 3660: h6 histogram 0:3599 1:61; fraction h6>=1 0.016667
+    two-position pairs 263520: h6 histogram 0:256110 1:7297 2:113; fraction h6>=1 0.028119
+   slots distinct: True; pairwise gcds of slots: 0:1:3 0:2:1 0:3:3 1:2:1 1:3:3 2:3:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.023703 (union-bound estimate of the h6>=1 fraction)
+   max h6 2; fraction h6>=1 0.027962; S_avg 92.00; fraction*S_avg/k 0.6431
+
+-- L=8 k=4 seed=4 P=23170 T=64 w=61 S_j=[31, 53, 106, 181] slots=[63, 107, 213, 363] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 267180 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 267180: h6 histogram 0:258948 1:8126 2:105 3:1; fraction h6>=1 0.030811
+   same-position pairs 3660: h6 histogram 0:3538 1:122; fraction h6>=1 0.033333
+    two-position pairs 263520: h6 histogram 0:255410 1:8004 2:105 3:1; fraction h6>=1 0.030776
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:3 0:3:3 1:2:1 1:3:1 2:3:3
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.024501 (union-bound estimate of the h6>=1 fraction)
+   witness pairs with h6 >= 3 (from the wheel sites; each j' checked directly):
+    pool 3 sites (1290081260,1291038482) delta=957222 = 363*2637-9 h6=3 | j'=0:(slot=63,Delta=15194,N=0,ww=0) j'=1:(slot=107,Delta=8946,N=0,ww=0) j'=2:(slot=213,Delta=4494,N=0,ww=0)
+   max h6 3; fraction h6>=1 0.030811; S_avg 92.75; fraction*S_avg/k 0.7144
+
+-- L=8 k=4 seed=5 P=32768 T=64 w=61 S_j=[26, 58, 114, 164] slots=[53, 117, 229, 329] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 267180 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 267180: h6 histogram 0:260266 1:6874 2:40; fraction h6>=1 0.025878
+   same-position pairs 3660: h6 histogram 0:3599 1:61; fraction h6>=1 0.016667
+    two-position pairs 263520: h6 histogram 0:256667 1:6813 2:40; fraction h6>=1 0.026006
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:1 0:3:1 1:2:1 1:3:1 2:3:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.026116 (union-bound estimate of the h6>=1 fraction)
+   max h6 2; fraction h6>=1 0.025878; S_avg 90.50; fraction*S_avg/k 0.5855
+
+== summary ==
+  L   k seed      P max h6  #h6=2  frac h6>=1   S_avg frac*S_avg/k sum 1/slot
+  6   2    2   3258      1      0    0.012203   45.00       0.2746   0.012329
+  6   2    3   3258      1      0    0.012870   46.50       0.2992   0.012134
+  6   2    4   4608      1      0    0.014946   46.00       0.3438   0.012002
+  6   2    5   9216      1      0    0.013870   45.00       0.3121   0.014342
+  6   4    2  18432      2     13    0.024060   89.00       0.5353   0.025045
+  6   4    3   3258      2      5    0.024355   89.50       0.5449   0.025559
+  6   4    4   6516      2     13    0.023830   89.50       0.5332   0.024487
+  6   4    5   9216      2     28    0.025227   91.25       0.5755   0.023578
+  8   2    2  23170      1      0    0.011880   46.50       0.2762   0.012134
+  8   2    3   5792      1      0    0.015323   41.00       0.3141   0.014840
+  8   2    4   5792      1      0    0.012014   49.50       0.2974   0.012268
+  8   2    5  23170      1      0    0.014485   43.00       0.3114   0.012441
+  8   4    2  32768      2    102    0.030332   95.25       0.7223   0.026958
+  8   4    3  11585      2    113    0.027962   92.00       0.6431   0.023703
+  8   4    4  23170      3    105    0.030811   92.75       0.7144   0.024501
+  8   4    5  32768      2     40    0.025878   90.50       0.5855   0.026116
+overall max h6: 3; frac*S_avg/k range: 0.2746-0.7223

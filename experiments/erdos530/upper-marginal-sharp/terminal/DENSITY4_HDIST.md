@@ -76,3 +76,5 @@ The log's summary also has $P_{\rm sum}$ for the $h_6=0$ pairs alone (see below)
 - [proved on paper] Only the per-pool, per-pair bound $b$, which is DENSITY4_TAIL Lemma 3 with the general MGF.
 - [heuristic] Reading $\Sigma$ as the union bound for the realised layouts; the remark on where $\Sigma$'s mass sits.
 - [open] Any $k$-free or seed-free bound on $H$; $P=O(T)$; the other load classes.
+
+Follow-up: P6z ([DENSITY4_HDIST_SEEDS](DENSITY4_HDIST_SEEDS.md)) measures $h_6$ over layout seeds 2–5: $h_6\le2$ fails once ($h_6=3=k-1$ at $L=8$, $k=4$, seed 4), and $h_6$ is exactly the number of other slots dividing $\delta$.
