@@ -77,6 +77,6 @@ The full replay took 809.18 seconds and peaked at 321,588 KiB RSS. Its output ma
 
 ## Scope [open]
 
-A general criterion for the remaining initial pair loads and lex acceptance across seeds remains open. The BOUND P6 question asks whether terminal graphs can carry linearly many isolated non-h-perfect atoms. The same-position bound settles one of its initial-load conditions.
+A general criterion for the remaining initial pair loads and lex acceptance across seeds remains open. The BOUND P6 question asks whether terminal graphs can carry linearly many isolated non-h-perfect atoms. The same-position bound settles one of its initial-load conditions. For the forty seed-7 failures above, separating two pools' same-side helper distances gives a passing initial test at the same $M$ on seeds 1–10. [Pair list, proof and full initial replay](DENSITY4_NOH6_SEED7.md)
 
 **Background [proved on paper in the cited sources].** For the size of a guaranteed Sidon subset, Phal–Gemini give an upper coefficient below one. Bailleul–Riblet prove a lower coefficient of $1/(3\sqrt3)$. The earliest proof of $2/(3\sqrt3)$ in the available references is the October 2026 sidon-palomar report. Park also proves that lower bound. [Phal–Gemini](https://github.com/google-deepmind/formal-conjectures/pull/8984), [Bailleul–Riblet](https://arxiv.org/abs/2605.03181), [sidon-palomar](https://github.com/xinjiegit/sidon-palomar/blob/HEAD/docs/research-report.tex), [Park](https://doi.org/10.5281/zenodo.24528338)

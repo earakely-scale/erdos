@@ -1,0 +1,51 @@
+ordinary L=6 k=8 h=3 P=9216 w=33 T=36; zero-based pools and records
+seed=1 g=3 shared_d=[] shared_pairs=0 failures=0 groups=[] step_edits=[] new_failures=0 M=254960096747 new_M=254960096747
+seed=2 g=9 shared_d=[] shared_pairs=0 failures=0 groups=[] step_edits=[] new_failures=0 M=318666129656 new_M=318666129656
+seed=3 g=5 shared_d=[] shared_pairs=0 failures=0 groups=[] step_edits=[] new_failures=0 M=295575575917 new_M=295575575917
+seed=4 g=3 shared_d=[] shared_pairs=0 failures=0 groups=[] step_edits=[] new_failures=0 M=304262830823 new_M=304262830823
+seed=5 g=4 shared_d=[] shared_pairs=0 failures=0 groups=[] step_edits=[] new_failures=0 M=335485400190 new_M=335485400190
+seed=6 g=7 shared_d=[] shared_pairs=0 failures=0 groups=[] step_edits=[] new_failures=0 M=318705526156 new_M=318705526156
+  pool=1 rec=0 L B=(0,24) x=46569471486 y=46569474846 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=0 R B=(0,24) x=46569474857 y=46569478217 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=1 L B=(0,24) x=46569664666 y=46569668026 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=1 R B=(0,24) x=46569668031 y=46569671391 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=2 L B=(0,24) x=46569799892 y=46569803252 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=2 R B=(0,24) x=46569803278 y=46569806638 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=3 L B=(0,24) x=46569877164 y=46569880524 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=3 R B=(0,24) x=46569880531 y=46569883891 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=4 L B=(0,24) x=46569973754 y=46569977114 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=4 R B=(0,24) x=46569977163 y=46569980523 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=5 L B=(0,24) x=46570321478 y=46570324838 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=5 R B=(0,24) x=46570324907 y=46570328267 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=6 L B=(0,24) x=46570804428 y=46570807788 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=6 R B=(0,24) x=46570807846 y=46570811206 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=7 L B=(0,24) x=46571036244 y=46571039604 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=7 R B=(0,24) x=46571039657 y=46571043017 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=8 L B=(0,24) x=46571074880 y=46571078240 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=8 R B=(0,24) x=46571078267 y=46571081627 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=9 L B=(0,24) x=46571094198 y=46571097558 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=1 rec=9 R B=(0,24) x=46571097578 y=46571100938 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3360 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=0 L B=(24,34) x=151856904676 y=151856908036 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=0 R B=(24,34) x=151856924205 y=151856927565 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=1 L B=(24,34) x=151857182872 y=151857186232 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=1 R B=(24,34) x=151857202397 y=151857205757 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=2 L B=(24,34) x=151857739264 y=151857742624 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=2 R B=(24,34) x=151857758766 y=151857762126 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=3 L B=(24,34) x=151858481120 y=151858484480 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=3 R B=(24,34) x=151858500651 y=151858504011 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=4 L B=(24,34) x=151859269342 y=151859272702 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=4 R B=(24,34) x=151859288965 y=151859292325 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=5 L B=(24,34) x=151859501172 y=151859504532 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=5 R B=(24,34) x=151859520827 y=151859524187 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=6 L B=(24,34) x=151860382126 y=151860385486 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=6 R B=(24,34) x=151860401740 y=151860405100 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=7 L B=(24,34) x=151860706688 y=151860710048 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=7 R B=(24,34) x=151860726265 y=151860729625 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=8 L B=(24,34) x=151860753054 y=151860756414 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=8 R B=(24,34) x=151860772617 y=151860775977 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=9 L B=(24,34) x=151860892152 y=151860895512 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+  pool=3 rec=9 R B=(24,34) x=151860911672 y=151860915032 d=3360 own_rr=19 cross_rr=20 wr=0 ww=0 sum=0 load=39 T=36 new_d=3350 new_own_rr=19 new_cross_rr=0 new_load=19
+seed=7 g=2 shared_d=[3360] shared_pairs=40 failures=40 groups=[((1, 0, 24), 20), ((3, 24, 34), 20)] step_edits=[(3, 336, 335)] new_failures=0 M=322949017276 new_M=322949017276
+seed=8 g=4 shared_d=[] shared_pairs=0 failures=0 groups=[] step_edits=[] new_failures=0 M=314471999958 new_M=314471999958
+seed=9 g=2 shared_d=[] shared_pairs=0 failures=0 groups=[] step_edits=[] new_failures=0 M=297137728168 new_M=297137728168
+seed=10 g=2 shared_d=[] shared_pairs=0 failures=0 groups=[] step_edits=[] new_failures=0 M=322124634827 new_M=322124634827
