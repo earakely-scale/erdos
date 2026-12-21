@@ -1170,6 +1170,7 @@ import ErdosSwarm.Erdos290
 import ErdosSwarm.Erdos291Gcd
 import ErdosSwarm.Erdos295ExistsK
 import ErdosSwarm.Erdos302Cambie
+import ErdosSwarm.Erdos302Mono
 import ErdosSwarm.Erdos308Small
 import ErdosSwarm.Erdos292Egyptian
 import ErdosSwarm.Erdos1171MonoK
