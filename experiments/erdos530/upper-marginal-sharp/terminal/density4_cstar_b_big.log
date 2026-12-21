@@ -1,0 +1,8 @@
+# layout B (density4_hfree.layout): c* = max c_j(delta) over every realizable (j, e, Delta)
+# SPOT=200 random entries + both argmaxes per row re-checked by density4_hfree.direct; maxH asserted equal to density4_hfree_k.log on overlapping rows
+k= 48 P=  16638241 (sigma_min^2) S=2038 sig=[4079,4483] c*=15 (pool 1, e=-6, Delta=1, delta=4073) maxH=21 =HFREE_K maxh6=3
+    c* pool set (j', e', m): [(2, -18, 1), (4, -26, 1), (5, -38, 1), (7, -56, 1), (8, -60, 1), (9, -66, 1), (17, -146, 1), (18, -156, 1), (20, -168, 1), (34, -284, 1), (37, -318, 1), (38, -324, 1), (39, -336, 1), (41, -350, 1), (46, -390, 1)]
+    top of c histogram (c, count): [(12, 26), (13, 14), (14, 15), (15, 16)]
+k= 64 P=  30880249 (sigma_min^2) S=2774 sig=[5557,6101] c*=15 (pool 1, e=-4, Delta=1, delta=5553) maxH=21 =HFREE_K maxh6=3
+    c* pool set (j', e', m): [(2, -10, 1), (11, -98, 1), (12, -100, 1), (26, -226, 1), (27, -230, 1), (28, -238, 1), (29, -248, 1), (32, -268, 1), (34, -286, 1), (50, -428, 1), (52, -454, 1), (58, -500, 1), (60, -520, 1), (61, -526, 1), (62, -536, 1)]
+    top of c histogram (c, count): [(10, 44), (11, 12), (13, 42), (15, 16)]

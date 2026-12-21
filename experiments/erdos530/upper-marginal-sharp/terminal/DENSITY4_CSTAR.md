@@ -66,7 +66,7 @@ The slot factor columns give $\sigma_{\max}/(2S+1)$. At $k=128$, changing $d$ fr
 | 96 | 4175 | 26 | 0 | 0 | 9203 | 659 |
 | 128 | 5559 | 16 | 0 | 0 | 12347 | 907 |
 
-**[Open]** The growth of $c^*$ in the original layout B, the cost of controlling all gaps with slots of order $S$, and P6 remain open. This result bounds one wheel-pair load in the terminal-host construction. For background on the extremal function, the offline sources include Phal–Gemini's upper bound (Formal Conjectures PR 8984), Bailleul–Riblet's compression argument (arXiv:2605.03181), the October 2026 sidon-palomar report (the earliest proof of the $2/(3\sqrt3)$ lower coefficient located here), and Park's lower bound (doi:10.5281/zenodo.24528338).
+**[Open]** The growth of $c^*$ in the original layout B, the cost of controlling all gaps with slots of order $S$, and P6 remain open. [DENSITY4_CSTAR_B](DENSITY4_CSTAR_B.md) computes $c^*$ exactly in layout B and proves that, for fixed integer $t$ and $P\le\sigma_{\min}^t$, some reassignment of the same primes has $c^*=O((t+1)\log k/\log\log k)$, and that some reassignment has band mean $c\le2$, at a cost in $M$ of at most the factor $\sigma_{\max}/\sigma_{\min}$. This result bounds one wheel-pair load in the terminal-host construction. For background on the extremal function, the offline sources include Phal–Gemini's upper bound (Formal Conjectures PR 8984), Bailleul–Riblet's compression argument (arXiv:2605.03181), the October 2026 sidon-palomar report (the earliest proof of the $2/(3\sqrt3)$ lower coefficient located here), and Park's lower bound (doi:10.5281/zenodo.24528338).
 
 ## Reproduction
 

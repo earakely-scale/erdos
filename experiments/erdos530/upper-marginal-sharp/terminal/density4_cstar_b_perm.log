@@ -1,0 +1,23 @@
+# layout B primes, ruler j -> sigma_{pi(j)}; seed 0 = identity (layout B)
+# Delta = 1 band: max c, max H, mean c over the 31k band entries (exact, density4_hfree.direct)
+band k=  8 seed0: c=3 H=7 meanc=0.597  seed1: c=2 H=7 meanc=0.565  seed2: c=4 H=6 meanc=0.645  seed3: c=3 H=6 meanc=0.581
+band k= 16 seed0: c=4 H=7 meanc=0.673  seed1: c=3 H=8 meanc=0.629  seed2: c=3 H=8 meanc=0.581  seed3: c=4 H=8 meanc=0.641
+band k= 24 seed0: c=7 H=8 meanc=0.927  seed1: c=5 H=8 meanc=0.667  seed2: c=3 H=8 meanc=0.599  seed3: c=4 H=8 meanc=0.589
+band k= 32 seed0: c=10 H=10 meanc=1.202  seed1: c=5 H=8 meanc=0.679  seed2: c=4 H=9 meanc=0.690  seed3: c=4 H=8 meanc=0.712
+band k= 48 seed0: c=15 H=15 meanc=1.754  seed1: c=4 H=8 meanc=0.677  seed2: c=5 H=8 meanc=0.691  seed3: c=4 H=8 meanc=0.739
+band k= 64 seed0: c=15 H=15 meanc=1.622  seed1: c=6 H=11 meanc=0.680  seed2: c=5 H=10 meanc=0.762  seed3: c=4 H=9 meanc=0.717
+band k= 96 seed0: c=21 H=26 meanc=2.419  seed1: c=4 H=9 meanc=0.702  seed2: c=5 H=8 meanc=0.674  seed3: c=4 H=8 meanc=0.680
+band k=128 seed0: c=16 H=16 meanc=1.565  seed1: c=5 H=9 meanc=0.696  seed2: c=5 H=9 meanc=0.719  seed3: c=6 H=9 meanc=0.737
+band k=192 seed0: c=16 H=17 meanc=1.620  seed1: c=4 H=9 meanc=0.722  seed2: c=5 H=9 meanc=0.717  seed3: c=7 H=12 meanc=0.724
+band k=256 seed0: c=17 H=22 meanc=1.499  seed1: c=4 H=9 meanc=0.682  seed2: c=5 H=10 meanc=0.683  seed3: c=7 H=10 meanc=0.710
+band k=384 seed0: c=15 H=20 meanc=1.339  seed1: c=6 H=11 meanc=0.680  seed2: c=5 H=9 meanc=0.707  seed3: c=7 H=12 meanc=0.698
+band k=512 seed0: c=10 H=15 meanc=1.043  seed1: c=5 H=9 meanc=0.691  seed2: c=5 H=10 meanc=0.717  seed3: c=4 H=9 meanc=0.699
+# exact c* at P = sigma_min (t = 1), every realizable (j, e, Delta)
+t=1 k=  8 P=641 Prop.4 bound t+m=10 seed1: c*=4 maxH=12  seed2: c*=4 maxH=12
+t=1 k= 16 P=1399 Prop.4 bound t+m=11 seed1: c*=5 maxH=13  seed2: c*=5 maxH=13
+t=1 k= 24 P=2063 Prop.4 bound t+m=11 seed1: c*=5 maxH=13  seed2: c*=6 maxH=13
+t=1 k= 32 P=2707 Prop.4 bound t+m=11 seed1: c*=5 maxH=13  seed2: c*=5 maxH=13
+t=1 k= 48 P=4079 Prop.4 bound t+m=12 seed1: c*=5 maxH=15  seed2: c*=6 maxH=13
+t=1 k= 64 P=5557 Prop.4 bound t+m=12 seed1: c*=6 maxH=14  seed2: c*=6 maxH=14
+t=1 k= 96 P=8353 Prop.4 bound t+m=12 seed1: c*=6 maxH=14  seed2: c*=6 maxH=14
+t=1 k=128 P=11119 Prop.4 bound t+m=13 seed1: c*=7 maxH=14  seed2: c*=7 maxH=15
