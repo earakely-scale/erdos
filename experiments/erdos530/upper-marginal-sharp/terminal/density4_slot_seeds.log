@@ -1,0 +1,504 @@
+search L=6 k=1 seed=2 builder=common
+  try hh=3 P=576: 30 pairs with wrong initial load
+  try hh=3 P=1152: 15 pairs with wrong initial load
+  try hh=3 P=2304: 15 pairs with wrong initial load
+  chosen h=3 P=4608 M=902573 t=33 V=216 ratio=0.056911746
+search L=6 k=1 seed=2 builder=pool
+  try hh=3 P=576: 30 pairs with wrong initial load
+  try hh=3 P=1152: 15 pairs with wrong initial load
+  try hh=3 P=2304: 15 pairs with wrong initial load
+  chosen h=3 P=4608 M=902573 t=33 V=216 ratio=0.056911746
+search L=6 k=1 seed=3 builder=common
+  try hh=3 P=576: 105 pairs with wrong initial load
+  try hh=3 P=1152: 15 pairs with wrong initial load
+  chosen h=3 P=2304 M=729122 t=33 V=216 ratio=0.061107702
+search L=6 k=1 seed=3 builder=pool
+  try hh=3 P=576: 105 pairs with wrong initial load
+  try hh=3 P=1152: 15 pairs with wrong initial load
+  chosen h=3 P=2304 M=729122 t=33 V=216 ratio=0.061107702
+search L=6 k=1 seed=4 builder=common
+  try hh=3 P=576: 15 pairs with wrong initial load
+  try hh=3 P=1152: 15 pairs with wrong initial load
+  chosen h=3 P=2304 M=825038 t=33 V=216 ratio=0.058641451
+search L=6 k=1 seed=4 builder=pool
+  try hh=3 P=576: 15 pairs with wrong initial load
+  try hh=3 P=1152: 15 pairs with wrong initial load
+  chosen h=3 P=2304 M=825038 t=33 V=216 ratio=0.058641451
+search L=6 k=1 seed=5 builder=common
+  try hh=3 P=576: 63 pairs with wrong initial load
+  try hh=3 P=1152: 21 pairs with wrong initial load
+  chosen h=3 P=2304 M=878461 t=33 V=216 ratio=0.057427758
+search L=6 k=1 seed=5 builder=pool
+  try hh=3 P=576: 63 pairs with wrong initial load
+  try hh=3 P=1152: 21 pairs with wrong initial load
+  chosen h=3 P=2304 M=878461 t=33 V=216 ratio=0.057427758
+search L=6 k=2 seed=2 builder=common
+  try hh=3 P=576: 720 pairs with wrong initial load
+  try hh=3 P=1152: 72 pairs with wrong initial load
+  try hh=3 P=2304: lex replay fails (max end vertex load 211, V=216)
+  chosen h=3 P=4608 M=21308216 t=66 V=216 ratio=0.039677441
+search L=6 k=2 seed=2 builder=pool
+  try hh=3 P=576: 316 pairs with wrong initial load
+  try hh=3 P=1152: 30 pairs with wrong initial load
+  try hh=3 P=2304: lex replay fails (max end vertex load 214, V=216)
+  chosen h=3 P=4608 M=21308216 t=66 V=216 ratio=0.039677441
+search L=6 k=2 seed=3 builder=common
+  try hh=3 P=576: 603 pairs with wrong initial load
+  try hh=3 P=1152: 30 pairs with wrong initial load
+  try hh=3 P=2304: 15 pairs with wrong initial load
+  try hh=3 P=4608: 15 pairs with wrong initial load
+  chosen h=3 P=9216 M=33248265 t=66 V=216 ratio=0.034208683
+search L=6 k=2 seed=3 builder=pool
+  try hh=3 P=576: 119 pairs with wrong initial load
+  try hh=3 P=1152: 38 pairs with wrong initial load
+  try hh=3 P=2304: 15 pairs with wrong initial load
+  try hh=3 P=4608: 45 pairs with wrong initial load
+  chosen h=3 P=9216 M=33248265 t=66 V=216 ratio=0.034208683
+search L=6 k=2 seed=4 builder=common
+  try hh=3 P=576: 386 pairs with wrong initial load
+  try hh=3 P=1152: 120 pairs with wrong initial load
+  try hh=3 P=2304: lex replay fails (max end vertex load 215, V=216)
+  chosen h=3 P=4608 M=23979203 t=66 V=216 ratio=0.038145892
+search L=6 k=2 seed=4 builder=pool
+  try hh=3 P=576: 82 pairs with wrong initial load
+  try hh=3 P=1152: 66 pairs with wrong initial load
+  try hh=3 P=2304: 12 pairs with wrong initial load
+  chosen h=3 P=4608 M=23979203 t=66 V=216 ratio=0.038145892
+search L=6 k=2 seed=5 builder=common
+  try hh=3 P=576: 372 pairs with wrong initial load
+  try hh=3 P=1152: 84 pairs with wrong initial load
+  try hh=3 P=2304: lex replay fails (max end vertex load 215, V=216)
+  chosen h=3 P=4608 M=29271996 t=66 V=216 ratio=0.035692358
+search L=6 k=2 seed=5 builder=pool
+  try hh=3 P=576: 122 pairs with wrong initial load
+  try hh=3 P=1152: 76 pairs with wrong initial load
+  try hh=3 P=2304: 5 pairs with wrong initial load
+  try hh=3 P=4608: 16 pairs with wrong initial load
+  chosen h=3 P=9216 M=37270690 t=66 V=216 ratio=0.032930896
+search L=6 k=4 seed=2 builder=common
+  try hh=3 P=576: 5277 pairs with wrong initial load
+  try hh=3 P=1152: 1177 pairs with wrong initial load
+  try hh=3 P=2304: 60 pairs with wrong initial load
+  try hh=3 P=4608: lex replay fails (max end vertex load 212, V=216)
+  try hh=3 P=9216: 15 pairs with wrong initial load
+  chosen h=3 P=18432 M=930474695 t=132 V=216 ratio=0.022534841
+search L=6 k=4 seed=2 builder=pool
+  try hh=3 P=576: 651 pairs with wrong initial load
+  try hh=3 P=1152: 83 pairs with wrong initial load
+  try hh=3 P=2304: 5 pairs with wrong initial load
+  try hh=3 P=4608: 35 pairs with wrong initial load
+  try hh=3 P=9216: 15 pairs with wrong initial load
+  chosen h=3 P=18432 M=930474695 t=132 V=216 ratio=0.022534841
+search L=6 k=4 seed=3 builder=common
+  try hh=3 P=576: 5369 pairs with wrong initial load
+  try hh=3 P=1152: 1084 pairs with wrong initial load
+  try hh=3 P=2304: 81 pairs with wrong initial load
+  try hh=3 P=4608: lex replay fails (max end vertex load 210, V=216)
+  chosen h=3 P=9216 M=530525096 t=132 V=216 ratio=0.027176115
+search L=6 k=4 seed=3 builder=pool
+  try hh=3 P=576: 535 pairs with wrong initial load
+  try hh=3 P=1152: 206 pairs with wrong initial load
+  try hh=3 P=2304: 39 pairs with wrong initial load
+  try hh=3 P=4608: 9 pairs with wrong initial load
+  try hh=3 P=9216: 9 pairs with wrong initial load
+  chosen h=3 P=18432 M=1000756577 t=132 V=216 ratio=0.021994455
+search L=6 k=4 seed=4 builder=common
+  try hh=3 P=576: 5244 pairs with wrong initial load
+  try hh=3 P=1152: 558 pairs with wrong initial load
+  try hh=3 P=2304: 18 pairs with wrong initial load
+  try hh=3 P=4608: lex replay fails (max end vertex load 206, V=216)
+  chosen h=3 P=9216 M=511793045 t=132 V=216 ratio=0.027503706
+search L=6 k=4 seed=4 builder=pool
+  try hh=3 P=576: 1306 pairs with wrong initial load
+  try hh=3 P=1152: 64 pairs with wrong initial load
+  try hh=3 P=2304: 60 pairs with wrong initial load
+  try hh=3 P=4608: 20 pairs with wrong initial load
+  chosen h=3 P=9216 M=511793045 t=132 V=216 ratio=0.027503706
+search L=6 k=4 seed=5 builder=common
+  try hh=3 P=576: 5913 pairs with wrong initial load
+  try hh=3 P=1152: 1257 pairs with wrong initial load
+  try hh=3 P=2304: 93 pairs with wrong initial load
+  try hh=3 P=4608: lex replay fails (max end vertex load 205, V=216)
+  chosen h=3 P=9216 M=560837555 t=132 V=216 ratio=0.026677409
+search L=6 k=4 seed=5 builder=pool
+  try hh=3 P=576: 568 pairs with wrong initial load
+  try hh=3 P=1152: 82 pairs with wrong initial load
+  try hh=3 P=2304: 45 pairs with wrong initial load
+  try hh=3 P=4608: 6 pairs with wrong initial load
+  chosen h=3 P=9216 M=560837555 t=132 V=216 ratio=0.026677409
+search L=6 k=8 seed=2 builder=common
+  try hh=3 P=576: 21523 pairs with wrong initial load
+  try hh=3 P=1152: 10306 pairs with wrong initial load
+  try hh=3 P=2304: 1210 pairs with wrong initial load
+  try hh=3 P=4608: 138 pairs with wrong initial load
+  try hh=3 P=9216: lex replay fails (max end vertex load 215, V=216)
+  try hh=3 P=18432: 1 pairs with wrong initial load
+  try hh=3 P=36864: 1 pairs with wrong initial load
+  chosen h=3 P=73728 M=36506947176 t=264 V=216 ratio=0.013263582
+search L=6 k=8 seed=2 builder=pool
+  try hh=3 P=576: 1541 pairs with wrong initial load
+  try hh=3 P=1152: 584 pairs with wrong initial load
+  try hh=3 P=2304: 275 pairs with wrong initial load
+  try hh=3 P=4608: 29 pairs with wrong initial load
+  chosen h=3 P=9216 M=5782332606 t=264 V=216 ratio=0.024514234
+search L=6 k=8 seed=3 builder=common
+  try hh=3 P=576: 22218 pairs with wrong initial load
+  try hh=3 P=1152: 11082 pairs with wrong initial load
+  try hh=3 P=2304: 1538 pairs with wrong initial load
+  try hh=3 P=4608: 165 pairs with wrong initial load
+  try hh=3 P=9216: 54 pairs with wrong initial load
+  chosen h=3 P=18432 M=10874588302 t=264 V=216 ratio=0.019860114
+search L=6 k=8 seed=3 builder=pool
+  try hh=3 P=576: 1626 pairs with wrong initial load
+  try hh=3 P=1152: 683 pairs with wrong initial load
+  try hh=3 P=2304: 230 pairs with wrong initial load
+  try hh=3 P=4608: 42 pairs with wrong initial load
+  try hh=3 P=9216: 130 pairs with wrong initial load
+  try hh=3 P=18432: 2 pairs with wrong initial load
+  try hh=3 P=36864: 10 pairs with wrong initial load
+  chosen h=3 P=73728 M=34605396733 t=264 V=216 ratio=0.013502206
+search L=6 k=8 seed=4 builder=common
+  try hh=3 P=576: 21162 pairs with wrong initial load
+  try hh=3 P=1152: 10470 pairs with wrong initial load
+  try hh=3 P=2304: 1733 pairs with wrong initial load
+  try hh=3 P=4608: 90 pairs with wrong initial load
+  try hh=3 P=9216: lex replay fails (max end vertex load 214, V=216)
+  chosen h=3 P=18432 M=9682203205 t=264 V=216 ratio=0.020644036
+search L=6 k=8 seed=4 builder=pool
+  try hh=3 P=576: 2012 pairs with wrong initial load
+  try hh=3 P=1152: 664 pairs with wrong initial load
+  try hh=3 P=2304: 173 pairs with wrong initial load
+  try hh=3 P=4608: 15 pairs with wrong initial load
+  try hh=3 P=9216: 74 pairs with wrong initial load
+  chosen h=3 P=18432 M=9680835433 t=264 V=216 ratio=0.020645008
+search L=6 k=8 seed=5 builder=common
+  try hh=3 P=576: 21443 pairs with wrong initial load
+  try hh=3 P=1152: 11457 pairs with wrong initial load
+  try hh=3 P=2304: 1014 pairs with wrong initial load
+  try hh=3 P=4608: 203 pairs with wrong initial load
+  try hh=3 P=9216: lex replay fails (max end vertex load 212, V=216)
+  try hh=3 P=18432: 40 pairs with wrong initial load
+  chosen h=3 P=36864 M=17646073396 t=264 V=216 ratio=0.016900646
+search L=6 k=8 seed=5 builder=pool
+  try hh=3 P=576: 1409 pairs with wrong initial load
+  try hh=3 P=1152: 657 pairs with wrong initial load
+  try hh=3 P=2304: 225 pairs with wrong initial load
+  try hh=3 P=4608: 73 pairs with wrong initial load
+  try hh=3 P=9216: 48 pairs with wrong initial load
+  try hh=3 P=18432: 40 pairs with wrong initial load
+  chosen h=3 P=36864 M=17646073396 t=264 V=216 ratio=0.016900646
+search L=8 k=1 seed=2 builder=common
+  try hh=3 P=1024: 210 pairs with wrong initial load
+  try hh=3 P=2048: 60 pairs with wrong initial load
+  try hh=3 P=4096: 30 pairs with wrong initial load
+  chosen h=3 P=8192 M=1312703 t=61 V=512 ratio=0.069638759
+search L=8 k=1 seed=2 builder=pool
+  try hh=3 P=1024: 210 pairs with wrong initial load
+  try hh=3 P=2048: 60 pairs with wrong initial load
+  try hh=3 P=4096: 30 pairs with wrong initial load
+  chosen h=3 P=8192 M=1312703 t=61 V=512 ratio=0.069638759
+search L=8 k=1 seed=3 builder=common
+  try hh=3 P=1024: 150 pairs with wrong initial load
+  try hh=3 P=2048: 135 pairs with wrong initial load
+  try hh=3 P=4096: 30 pairs with wrong initial load
+  chosen h=3 P=8192 M=1393658 t=61 V=512 ratio=0.068263378
+search L=8 k=1 seed=3 builder=pool
+  try hh=3 P=1024: 150 pairs with wrong initial load
+  try hh=3 P=2048: 135 pairs with wrong initial load
+  try hh=3 P=4096: 30 pairs with wrong initial load
+  chosen h=3 P=8192 M=1393658 t=61 V=512 ratio=0.068263378
+search L=8 k=1 seed=4 builder=common
+  try hh=3 P=1024: 225 pairs with wrong initial load
+  try hh=3 P=2048: 60 pairs with wrong initial load
+  try hh=3 P=4096: 30 pairs with wrong initial load
+  try hh=3 P=8192: 15 pairs with wrong initial load
+  chosen h=3 P=16384 M=2450916 t=61 V=512 ratio=0.056554049
+search L=8 k=1 seed=4 builder=pool
+  try hh=3 P=1024: 225 pairs with wrong initial load
+  try hh=3 P=2048: 60 pairs with wrong initial load
+  try hh=3 P=4096: 30 pairs with wrong initial load
+  try hh=3 P=8192: 15 pairs with wrong initial load
+  chosen h=3 P=16384 M=2450916 t=61 V=512 ratio=0.056554049
+search L=8 k=1 seed=5 builder=common
+  try hh=3 P=1024: 180 pairs with wrong initial load
+  try hh=3 P=2048: 150 pairs with wrong initial load
+  try hh=3 P=4096: 15 pairs with wrong initial load
+  chosen h=3 P=8192 M=1325973 t=61 V=512 ratio=0.069405671
+search L=8 k=1 seed=5 builder=pool
+  try hh=3 P=1024: 180 pairs with wrong initial load
+  try hh=3 P=2048: 150 pairs with wrong initial load
+  try hh=3 P=4096: 15 pairs with wrong initial load
+  chosen h=3 P=8192 M=1325973 t=61 V=512 ratio=0.069405671
+search L=8 k=2 seed=2 builder=common
+  try hh=3 P=1024: 1200 pairs with wrong initial load
+  try hh=3 P=2048: 291 pairs with wrong initial load
+  try hh=3 P=4096: 105 pairs with wrong initial load
+  try hh=3 P=8192: 15 pairs with wrong initial load
+  try hh=3 P=16384: 30 pairs with wrong initial load
+  chosen h=3 P=32768 M=81925498 t=122 V=512 ratio=0.035112640
+search L=8 k=2 seed=2 builder=pool
+  try hh=3 P=1024: 616 pairs with wrong initial load
+  try hh=3 P=2048: 315 pairs with wrong initial load
+  try hh=3 P=4096: 129 pairs with wrong initial load
+  try hh=3 P=8192: 30 pairs with wrong initial load
+  try hh=3 P=16384: 30 pairs with wrong initial load
+  chosen h=3 P=32768 M=81925498 t=122 V=512 ratio=0.035112640
+search L=8 k=2 seed=3 builder=common
+  try hh=3 P=1024: 1890 pairs with wrong initial load
+  try hh=3 P=2048: 150 pairs with wrong initial load
+  try hh=3 P=4096: 60 pairs with wrong initial load
+  chosen h=3 P=8192 M=30872595 t=122 V=512 ratio=0.048612221
+search L=8 k=2 seed=3 builder=pool
+  try hh=3 P=1024: 473 pairs with wrong initial load
+  try hh=3 P=2048: 288 pairs with wrong initial load
+  try hh=3 P=4096: 164 pairs with wrong initial load
+  chosen h=3 P=8192 M=30872595 t=122 V=512 ratio=0.048612221
+search L=8 k=2 seed=4 builder=common
+  try hh=3 P=1024: 900 pairs with wrong initial load
+  try hh=3 P=2048: 150 pairs with wrong initial load
+  try hh=3 P=4096: 45 pairs with wrong initial load
+  try hh=3 P=8192: 30 pairs with wrong initial load
+  try hh=3 P=16384: 15 pairs with wrong initial load
+  chosen h=3 P=32768 M=96050510 t=122 V=512 ratio=0.033299416
+search L=8 k=2 seed=4 builder=pool
+  try hh=3 P=1024: 554 pairs with wrong initial load
+  try hh=3 P=2048: 404 pairs with wrong initial load
+  try hh=3 P=4096: 75 pairs with wrong initial load
+  try hh=3 P=8192: 66 pairs with wrong initial load
+  try hh=3 P=16384: 15 pairs with wrong initial load
+  chosen h=3 P=32768 M=96050510 t=122 V=512 ratio=0.033299416
+search L=8 k=2 seed=5 builder=common
+  try hh=3 P=1024: 1188 pairs with wrong initial load
+  try hh=3 P=2048: 195 pairs with wrong initial load
+  try hh=3 P=4096: 45 pairs with wrong initial load
+  try hh=3 P=8192: 15 pairs with wrong initial load
+  chosen h=3 P=16384 M=60493879 t=122 V=512 ratio=0.038847765
+search L=8 k=2 seed=5 builder=pool
+  try hh=3 P=1024: 423 pairs with wrong initial load
+  try hh=3 P=2048: 345 pairs with wrong initial load
+  try hh=3 P=4096: 45 pairs with wrong initial load
+  try hh=3 P=8192: 15 pairs with wrong initial load
+  try hh=3 P=16384: 4 pairs with wrong initial load
+  chosen h=3 P=32768 M=97517888 t=122 V=512 ratio=0.033131550
+search L=8 k=4 seed=2 builder=common
+  try hh=3 P=1024: 21708 pairs with wrong initial load
+  try hh=3 P=2048: 2448 pairs with wrong initial load
+  try hh=3 P=4096: 75 pairs with wrong initial load
+  try hh=3 P=8192: 30 pairs with wrong initial load
+  try hh=3 P=16384: 30 pairs with wrong initial load
+  chosen h=3 P=32768 M=1612041720 t=244 V=512 ratio=0.026012040
+search L=8 k=4 seed=2 builder=pool
+  try hh=3 P=1024: 1549 pairs with wrong initial load
+  try hh=3 P=2048: 763 pairs with wrong initial load
+  try hh=3 P=4096: 154 pairs with wrong initial load
+  try hh=3 P=8192: 60 pairs with wrong initial load
+  try hh=3 P=16384: 30 pairs with wrong initial load
+  chosen h=3 P=32768 M=1610150708 t=244 V=512 ratio=0.026022219
+search L=8 k=4 seed=3 builder=common
+  try hh=3 P=1024: 21518 pairs with wrong initial load
+  try hh=3 P=2048: 2246 pairs with wrong initial load
+  try hh=3 P=4096: 60 pairs with wrong initial load
+  try hh=3 P=8192: 45 pairs with wrong initial load
+  chosen h=3 P=16384 M=888879287 t=244 V=512 ratio=0.031721393
+search L=8 k=4 seed=3 builder=pool
+  try hh=3 P=1024: 2128 pairs with wrong initial load
+  try hh=3 P=2048: 967 pairs with wrong initial load
+  try hh=3 P=4096: 303 pairs with wrong initial load
+  try hh=3 P=8192: 45 pairs with wrong initial load
+  try hh=3 P=16384: 17 pairs with wrong initial load
+  try hh=3 P=32768: 2 pairs with wrong initial load
+  chosen h=3 P=65536 M=2979363593 t=244 V=512 ratio=0.021196232
+search L=8 k=4 seed=4 builder=common
+  try hh=3 P=1024: 22342 pairs with wrong initial load
+  try hh=3 P=2048: 1713 pairs with wrong initial load
+  try hh=3 P=4096: 60 pairs with wrong initial load
+  try hh=3 P=8192: 30 pairs with wrong initial load
+  try hh=3 P=16384: 15 pairs with wrong initial load
+  chosen h=3 P=32768 M=1553799788 t=244 V=512 ratio=0.026333070
+search L=8 k=4 seed=4 builder=pool
+  try hh=3 P=1024: 1698 pairs with wrong initial load
+  try hh=3 P=2048: 479 pairs with wrong initial load
+  try hh=3 P=4096: 111 pairs with wrong initial load
+  try hh=3 P=8192: 30 pairs with wrong initial load
+  try hh=3 P=16384: 17 pairs with wrong initial load
+  chosen h=3 P=32768 M=1553799788 t=244 V=512 ratio=0.026333070
+search L=8 k=4 seed=5 builder=common
+  try hh=3 P=1024: 22932 pairs with wrong initial load
+  try hh=3 P=2048: 2790 pairs with wrong initial load
+  try hh=3 P=4096: 210 pairs with wrong initial load
+  try hh=3 P=8192: 45 pairs with wrong initial load
+  chosen h=3 P=16384 M=982002446 t=244 V=512 ratio=0.030685202
+search L=8 k=4 seed=5 builder=pool
+  try hh=3 P=1024: 1830 pairs with wrong initial load
+  try hh=3 P=2048: 1298 pairs with wrong initial load
+  try hh=3 P=4096: 210 pairs with wrong initial load
+  try hh=3 P=8192: 239 pairs with wrong initial load
+  try hh=3 P=16384: 47 pairs with wrong initial load
+  chosen h=3 P=32768 M=1589037881 t=244 V=512 ratio=0.026136961
+search L=10 k=1 seed=2 builder=common
+  try hh=3 P=1600: 540 pairs with wrong initial load
+  try hh=3 P=3200: 270 pairs with wrong initial load
+  try hh=3 P=6400: 120 pairs with wrong initial load
+  chosen h=3 P=12800 M=1866179 t=97 V=1000 ratio=0.078786892
+search L=10 k=1 seed=2 builder=pool
+  try hh=3 P=1600: 540 pairs with wrong initial load
+  try hh=3 P=3200: 270 pairs with wrong initial load
+  try hh=3 P=6400: 120 pairs with wrong initial load
+  chosen h=3 P=12800 M=1866179 t=97 V=1000 ratio=0.078786892
+search L=10 k=1 seed=3 builder=common
+  try hh=3 P=1600: 525 pairs with wrong initial load
+  try hh=3 P=3200: 135 pairs with wrong initial load
+  try hh=3 P=6400: 120 pairs with wrong initial load
+  try hh=3 P=12800: 30 pairs with wrong initial load
+  try hh=3 P=25600: 15 pairs with wrong initial load
+  chosen h=3 P=51200 M=6793310 t=97 V=1000 ratio=0.051216660
+search L=10 k=1 seed=3 builder=pool
+  try hh=3 P=1600: 525 pairs with wrong initial load
+  try hh=3 P=3200: 135 pairs with wrong initial load
+  try hh=3 P=6400: 120 pairs with wrong initial load
+  try hh=3 P=12800: 30 pairs with wrong initial load
+  try hh=3 P=25600: 15 pairs with wrong initial load
+  chosen h=3 P=51200 M=6793310 t=97 V=1000 ratio=0.051216660
+search L=10 k=1 seed=4 builder=common
+  try hh=3 P=1600: 435 pairs with wrong initial load
+  try hh=3 P=3200: 300 pairs with wrong initial load
+  try hh=3 P=6400: 135 pairs with wrong initial load
+  chosen h=3 P=12800 M=1674099 t=97 V=1000 ratio=0.081691717
+search L=10 k=1 seed=4 builder=pool
+  try hh=3 P=1600: 435 pairs with wrong initial load
+  try hh=3 P=3200: 300 pairs with wrong initial load
+  try hh=3 P=6400: 135 pairs with wrong initial load
+  chosen h=3 P=12800 M=1674099 t=97 V=1000 ratio=0.081691717
+search L=10 k=1 seed=5 builder=common
+  try hh=3 P=1600: 465 pairs with wrong initial load
+  try hh=3 P=3200: 270 pairs with wrong initial load
+  try hh=3 P=6400: 90 pairs with wrong initial load
+  chosen h=3 P=12800 M=1659971 t=97 V=1000 ratio=0.081922821
+search L=10 k=1 seed=5 builder=pool
+  try hh=3 P=1600: 465 pairs with wrong initial load
+  try hh=3 P=3200: 270 pairs with wrong initial load
+  try hh=3 P=6400: 90 pairs with wrong initial load
+  chosen h=3 P=12800 M=1659971 t=97 V=1000 ratio=0.081922821
+search L=10 k=2 seed=2 builder=common
+  try hh=3 P=1600: 2559 pairs with wrong initial load
+  try hh=3 P=3200: 510 pairs with wrong initial load
+  try hh=3 P=6400: 180 pairs with wrong initial load
+  try hh=3 P=12800: 105 pairs with wrong initial load
+  try hh=3 P=25600: 30 pairs with wrong initial load
+  chosen h=3 P=51200 M=150676521 t=194 V=1000 ratio=0.036457471
+search L=10 k=2 seed=2 builder=pool
+  try hh=3 P=1600: 1311 pairs with wrong initial load
+  try hh=3 P=3200: 742 pairs with wrong initial load
+  try hh=3 P=6400: 222 pairs with wrong initial load
+  try hh=3 P=12800: 125 pairs with wrong initial load
+  try hh=3 P=25600: 30 pairs with wrong initial load
+  chosen h=3 P=51200 M=150676521 t=194 V=1000 ratio=0.036457471
+search L=10 k=2 seed=3 builder=common
+  try hh=3 P=1600: 2139 pairs with wrong initial load
+  try hh=3 P=3200: 540 pairs with wrong initial load
+  try hh=3 P=6400: 300 pairs with wrong initial load
+  try hh=3 P=12800: 30 pairs with wrong initial load
+  try hh=3 P=25600: 15 pairs with wrong initial load
+  chosen h=3 P=51200 M=126927095 t=194 V=1000 ratio=0.038602635
+search L=10 k=2 seed=3 builder=pool
+  try hh=3 P=1600: 1543 pairs with wrong initial load
+  try hh=3 P=3200: 631 pairs with wrong initial load
+  try hh=3 P=6400: 326 pairs with wrong initial load
+  try hh=3 P=12800: 48 pairs with wrong initial load
+  try hh=3 P=25600: 39 pairs with wrong initial load
+  chosen h=3 P=51200 M=126400335 t=194 V=1000 ratio=0.038656185
+search L=10 k=2 seed=4 builder=common
+  try hh=3 P=1600: 2406 pairs with wrong initial load
+  try hh=3 P=3200: 600 pairs with wrong initial load
+  try hh=3 P=6400: 210 pairs with wrong initial load
+  try hh=3 P=12800: 15 pairs with wrong initial load
+  chosen h=3 P=25600 M=64271631 t=194 V=1000 ratio=0.048431578
+search L=10 k=2 seed=4 builder=pool
+  try hh=3 P=1600: 1220 pairs with wrong initial load
+  try hh=3 P=3200: 656 pairs with wrong initial load
+  try hh=3 P=6400: 520 pairs with wrong initial load
+  try hh=3 P=12800: 15 pairs with wrong initial load
+  chosen h=3 P=25600 M=64271631 t=194 V=1000 ratio=0.048431578
+search L=10 k=2 seed=5 builder=common
+  try hh=3 P=1600: 1953 pairs with wrong initial load
+  try hh=3 P=3200: 405 pairs with wrong initial load
+  try hh=3 P=6400: 255 pairs with wrong initial load
+  try hh=3 P=12800: 15 pairs with wrong initial load
+  try hh=3 P=25600: 45 pairs with wrong initial load
+  try hh=3 P=51200: 15 pairs with wrong initial load
+  chosen h=3 P=102400 M=280205008 t=194 V=1000 ratio=0.029646705
+search L=10 k=2 seed=5 builder=pool
+  try hh=3 P=1600: 1529 pairs with wrong initial load
+  try hh=3 P=3200: 653 pairs with wrong initial load
+  try hh=3 P=6400: 350 pairs with wrong initial load
+  try hh=3 P=12800: 64 pairs with wrong initial load
+  try hh=3 P=25600: 45 pairs with wrong initial load
+  try hh=3 P=51200: 15 pairs with wrong initial load
+  chosen h=3 P=102400 M=280205008 t=194 V=1000 ratio=0.029646705
+search L=10 k=4 seed=2 builder=common
+  try hh=3 P=1600: 69014 pairs with wrong initial load
+  try hh=3 P=3200: 4073 pairs with wrong initial load
+  try hh=3 P=6400: 540 pairs with wrong initial load
+  try hh=3 P=12800: 105 pairs with wrong initial load
+  try hh=3 P=25600: 15 pairs with wrong initial load
+  chosen h=3 P=51200 M=2791505228 t=388 V=1000 ratio=0.027556173
+search L=10 k=4 seed=2 builder=pool
+  try hh=3 P=1600: 4903 pairs with wrong initial load
+  try hh=3 P=3200: 2101 pairs with wrong initial load
+  try hh=3 P=6400: 1123 pairs with wrong initial load
+  try hh=3 P=12800: 235 pairs with wrong initial load
+  try hh=3 P=25600: 28 pairs with wrong initial load
+  try hh=3 P=51200: 17 pairs with wrong initial load
+  try hh=3 P=102400: 4 pairs with wrong initial load
+  chosen h=3 P=204800 M=9911493581 t=388 V=1000 ratio=0.018062812
+search L=10 k=4 seed=3 builder=common
+  try hh=3 P=1600: 62979 pairs with wrong initial load
+  try hh=3 P=3200: 3828 pairs with wrong initial load
+  try hh=3 P=6400: 345 pairs with wrong initial load
+  try hh=3 P=12800: 90 pairs with wrong initial load
+  try hh=3 P=25600: 15 pairs with wrong initial load
+  try hh=3 P=51200: 15 pairs with wrong initial load
+  try hh=3 P=102400: 15 pairs with wrong initial load
+  chosen h=3 P=204800 M=8314667981 t=388 V=1000 ratio=0.019152116
+search L=10 k=4 seed=3 builder=pool
+  try hh=3 P=1600: 3608 pairs with wrong initial load
+  try hh=3 P=3200: 2360 pairs with wrong initial load
+  try hh=3 P=6400: 773 pairs with wrong initial load
+  try hh=3 P=12800: 263 pairs with wrong initial load
+  try hh=3 P=25600: 15 pairs with wrong initial load
+  try hh=3 P=51200: 15 pairs with wrong initial load
+  try hh=3 P=102400: 16 pairs with wrong initial load
+  chosen h=3 P=204800 M=8314667981 t=388 V=1000 ratio=0.019152116
+search L=10 k=4 seed=4 builder=common
+  try hh=3 P=1600: 61124 pairs with wrong initial load
+  try hh=3 P=3200: 3879 pairs with wrong initial load
+  try hh=3 P=6400: 360 pairs with wrong initial load
+  try hh=3 P=12800: 135 pairs with wrong initial load
+  try hh=3 P=25600: 30 pairs with wrong initial load
+  chosen h=3 P=51200 M=2356191128 t=388 V=1000 ratio=0.029158257
+search L=10 k=4 seed=4 builder=pool
+  try hh=3 P=1600: 3795 pairs with wrong initial load
+  try hh=3 P=3200: 2989 pairs with wrong initial load
+  try hh=3 P=6400: 917 pairs with wrong initial load
+  try hh=3 P=12800: 249 pairs with wrong initial load
+  try hh=3 P=25600: 151 pairs with wrong initial load
+  try hh=3 P=51200: 8 pairs with wrong initial load
+  try hh=3 P=102400: 4 pairs with wrong initial load
+  chosen h=3 P=204800 M=8874635825 t=388 V=1000 ratio=0.018740516
+search L=10 k=4 seed=5 builder=common
+  try hh=3 P=1600: 60454 pairs with wrong initial load
+  try hh=3 P=3200: 4365 pairs with wrong initial load
+  try hh=3 P=6400: 345 pairs with wrong initial load
+  try hh=3 P=12800: 135 pairs with wrong initial load
+  try hh=3 P=25600: 30 pairs with wrong initial load
+  try hh=3 P=51200: 15 pairs with wrong initial load
+  chosen h=3 P=102400 M=4657646246 t=388 V=1000 ratio=0.023233228
+search L=10 k=4 seed=5 builder=pool
+  try hh=3 P=1600: 3827 pairs with wrong initial load
+  try hh=3 P=3200: 1687 pairs with wrong initial load
+  try hh=3 P=6400: 1371 pairs with wrong initial load
+  try hh=3 P=12800: 406 pairs with wrong initial load
+  try hh=3 P=25600: 76 pairs with wrong initial load
+  try hh=3 P=51200: 196 pairs with wrong initial load
+  try hh=3 P=102400: 14 pairs with wrong initial load
+  chosen h=3 P=204800 M=8071496456 t=388 V=1000 ratio=0.019342549
