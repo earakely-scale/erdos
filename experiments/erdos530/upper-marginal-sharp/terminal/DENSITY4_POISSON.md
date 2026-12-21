@@ -9,7 +9,7 @@ hold, where $X$ is a uniform $w$-subset of $\{0,\dots,P-1\}$, $N(\Delta)=\#\{p:p
 - proves (F), and hence (Poi), for $\Delta=1$, for $\Delta\ge P/2$ and for $w\le3$ [proved on paper];
 - verifies (F) exactly at all 70,210 points with $P\le60$ and at the 2,553 points of grid G2 ($P\in\{64,100,128,150,200,256\}$, $2\le w\le24$, 17–19 listed values of $\Delta$ per $P$; see §4) [exact computation].
 
-The general case stays **[open]**, so Theorems 1 and 3 of DENSITY4_TAIL keep their exponents $t/2$ and $\theta/12$. Their doubled forms hold only where (Poi) is proved; see the last section.
+**Follow-up [proved on paper].** Balancing the residue-chain lengths and comparing with a uniformly cut path proves (F) and (Poi) for every $P,w,\Delta$. The doubled exponents therefore hold throughout Theorems 1 and 3 of DENSITY4_TAIL. The proof, complete grid through $P=80$ and updated 24-row table are in [DENSITY4_POISSON_GEN](DENSITY4_POISSON_GEN.md).
 
 **A warning on proof routes.** (Poi) is **false** for i.i.d. Bernoulli($q$) sites. Take one chain of three sites with $N=Y_0Y_1+Y_1Y_2$, so $\mu=2q^2$. Then $\operatorname{Var}N=2q^2-4q^4+2q^3$, which is larger than $\mu$ when $0<q<1/2$, and (Poi) fails at small $\lambda$ [proved on paper: (Poi) at second order in $\lambda$ is exactly $\operatorname{Var}N\le\mu$]. So any proof has to use the fixed size $|X|=w$. The global negative correlation of the fixed size must outweigh the positive correlation of the pairs $(p,p+\Delta)$ and $(p+\Delta,p+2\Delta)$, which share a site. Arguments that treat the residue chains as independent (Poisson sampling, or conditioning on the chain counts $k_c$ and then applying Jensen) lose exactly this.
 
@@ -73,11 +73,13 @@ which is Theorem 1 with $t/2\to t$. In Lemma 3/Theorem 3 the same substitution t
 
 - [proved on paper] These doubled bounds hold for $N(\Delta)$ with $\Delta=1$, with $\Delta\ge P/2$, or with $w\le3$.
 - [exact computation] They also hold at the 72,763 grid points above.
-- [open] They are **not** proved for Theorem 3 as used. Theorem 3 needs (Poi) for every pool $j'$ at its $\Delta_{j'}$, with $P$ in the thousands or more and $w$ up to $T$, which is outside both the proved ranges and the grid. So DENSITY4_TAIL's required-$P/T$ table is **not** recomputed here: the task asks for that only if (Poi) is proved. A conditional recomputation would only restate the table with $(36kw^2)^{12/\theta}$ replaced by $(36kw^2)^{6/\theta}$.
+- [proved on paper] The general comparison now covers every positive pool gap in Theorem 3. Its [updated table](density4_poisson_gen.log) gives integer sufficient pool sizes and their ratios to $T$.
 
 ## Claims
 
 - [proved on paper] Lemma 1 ((F) ⇒ (Poi) for all $\lambda\ge0$); Lemma 2 (one chain with $k\ge1$ sites is $\mathrm{HG}(L,k-1,k)$, and $A=0$ for $k=0$); Propositions 3–5 ((Poi) for $\Delta=1$, for $\Delta\ge P/2$, for $w\le3$); (Poi) fails for i.i.d. Bernoulli sites on a 3-chain with $0<q<1/2$.
 - [exact computation] (F), hence (Poi) for all $\lambda\ge0$, at every point of G1 ($P\le60$) and G2 ($P\le256$, $w\le24$); Lemma 2 at $\Delta=1$, $P\le60$.
 - [heuristic] The fixed size $w$ is what makes (Poi) true. This is supported by the Bernoulli failure and by the margin $1-\max\mathbb E[(N)_m]/\mu^m=1/59\approx0.0169$ on G1 (attained at $P=w=60$, $\Delta=1$, $m=2$; about $0.069$ on G2).
-- [open] (F) or (Poi) for general $2\le\Delta<P/2$ and $w\ge4$. A natural route is the conditional form: given the chain counts $k_c$ (multivariate hypergeometric), the chain counts $N_c$ are independent, with $N_c=0$ if $k_c=0$ and $N_c\sim\mathrm{HG}(L_c,k_c-1,k_c)$ if $k_c\ge1$; for $k_c\ge1$ and $a\le k_c-1$, $\mathbb E[(N_c)_a\mid k_c]=\frac{(k_c-1)_a(k_c)_a}{(L_c)_a}$, and for $a\ge1$ the moment is $0$ when $a>k_c-1$, in particular for every $a\ge1$ when $k_c=0$ (the order-zero moment is $1$ for every $k_c$). One would need the negative correlation of the $k_c$ to absorb the convexity in $k_c$. The doubled exponents of DENSITY4_TAIL Theorems 1/3 outside the proved ranges also remain open.
+- [proved on paper, follow-up] The [balanced-path comparison](DENSITY4_POISSON_GEN.md) extends Propositions 3–5 to every positive gap.
+
+The original suggested route used the conditional form: given the chain counts $k_c$ (multivariate hypergeometric), the chain counts $N_c$ are independent, with $N_c=0$ if $k_c=0$ and $N_c\sim\mathrm{HG}(L_c,k_c-1,k_c)$ if $k_c\ge1$; for $k_c\ge1$ and $a\le k_c-1$, $\mathbb E[(N_c)_a\mid k_c]=\frac{(k_c-1)_a(k_c)_a}{(L_c)_a}$, and for $a\ge1$ the moment is $0$ when $a>k_c-1$, in particular for every $a\ge1$ when $k_c=0$ (the order-zero moment is $1$ for every $k_c$). That approach would need the negative correlation of the $k_c$ to absorb the convexity in $k_c$.

@@ -1,5 +1,7 @@
 # DENSITY4_TAIL: a tail bound for $N(\Delta)$ and the union-bound $P$ (Erdős #530, BOUND part P6i)
 
+**Updated bound.** The Poisson MGF bound now holds for every positive gap in the uniform fixed-size model. The original two-family estimates below are followed by a stronger result with doubled tail exponents and a recomputed table. [Proof](DENSITY4_POISSON_GEN.md), [24-row table](density4_poisson_gen.log)
+
 This note handles item 3 of "What is missing" in [DENSITY4_PROOF](DENSITY4_PROOF.md). It proves a tail bound for the gap count of a uniform $w$-subset and turns it into a union bound for the cross-pool wheel–wheel load. It does **not** close P6 and does **not** prove $P=O(T)$. Under the worst-case $H$ the bound it gives is $P=O(kT)$ for fixed $k$ as $T\to\infty$, and far larger at the table's small $T$.
 
 **Out of scope, as the task asks:** the $\Delta=0$ event (DENSITY4_PROOF item 4: a pool $j'$ with $\delta\in\mathrm{diff}(D_{j'})$ adds exactly $w$), the wheel–region and region–region terms (item 2) and every within-pool load (Part 3). Theorem 3 bounds only $\sum_{j'\ne j,\ \Delta_{j'}\ge1}\mathrm{ww}_{j'}(\delta)$.
@@ -34,7 +36,7 @@ So $N(\Delta)$ is dominated, in the Chernoff sense, by twice a Poisson variable 
 - Theorem 1's first bound at every integer $t\ge\max(1,\mu)$: 374,594 checks, **0 failures**. At $t=\mu$ the bound is exactly 1. Over $t>\mu$ the smallest ratio bound/probability is $1.0172$, at $(P,w,\Delta,t)=(59,58,29,29)$;
 - Lemma 2 at $\lambda\in\{0.05,0.1,0.25,0.5,1,2\}$: 421,260 checks, **0 failures** (compared in logs, since the bound overflows a float at large $\lambda$).
 
-It also reports, without asserting, that the *independent-pairs* bound $\mathbb E e^{\lambda N}\le\exp(\mu(e^\lambda-1))$ (the Poisson($\mu$) MGF) held at all 421,260 points. **[open]** Whether that stronger bound holds in general. It would double the exponents below ($t/2\to t$, $\theta/12\to\theta/6$, $\theta/2\to\theta$). The NA route used here does not give it, because the pairs $(p,p+\Delta)$ and $(p+\Delta,p+2\Delta)$ share a site.
+It also reports, without asserting, that the *independent-pairs* bound $\mathbb E e^{\lambda N}\le\exp(\mu(e^\lambda-1))$ (the Poisson($\mu$) MGF) held at all 421,260 points. The follow-up proof establishes this stronger bound in general and doubles the exponents below ($t/2\to t$, $\theta/12\to\theta/6$, $\theta/2\to\theta$). The NA route used here does not give it, because the pairs $(p,p+\Delta)$ and $(p+\Delta,p+2\Delta)$ share a site.
 
 **Run:** `python3 -IB density4_tail.py > density4_tail.log`, 7.9 s wall on one core, peak RSS 12.7 MB. Two runs gave byte-identical logs. Timing and RSS go to stderr, not into the log.
 
@@ -75,10 +77,10 @@ and, if no wheel pair has a pool with $m_{j'}=6$ and $\Delta_{j'}\ge1$ (so $H=h_
 - [proved on paper] Lemmas 1–3, Theorems 1 and 3, under Lemma 5's independence model (a modelling assumption about the seeded script, as in DENSITY4_PROOF).
 - [exact computation] Theorem 1 and Lemma 2 at every point of the $P\le60$ grid; the required-$P$ table in [density4_tail.log](density4_tail.log).
 - [heuristic] The remark on same-position pairs.
-- [open] The Poisson($\mu$) MGF bound for $N(\Delta)$; a $k$-free $H$ or the distribution of $H(\pi)$; avoiding $m=6$ pools; $\Delta=0$, wr, rr and within-pool loads; $P=O(T)$.
+- [open] A $k$-free $H$ or the distribution of $H(\pi)$; avoiding $m=6$ pools; $\Delta=0$, wr, rr and within-pool loads; $P=O(T)$.
 
 [DENSITY4_HDIST](DENSITY4_HDIST.md) computes the distribution of $H(\pi)$ over every wheel pair of DENSITY4_RANDOM's $k\ge2$ layouts (max $H$ 6, 13, 15 at $k=2,4,8$, below $6(k-1)$ for $k\ge4$; $h_6\ge1$ on 1.3–3.7% of pairs) and a [heuristic] realised-layout estimate of Theorem 3's sum form with the optimised MGF, which needs $P/T$ of 279–13,880 against the worst case's 762–858,800, almost all of it from the $h_6\ge1$ pairs.
 
 [DENSITY4_NOH6](DENSITY4_NOH6.md) answers the slot question for every wheel pair: slots $\sigma_j=(2S_{\max}+1)u_j$ ($u_j$ distinct primes $\ge w$), with pool $j$'s positions distinct mod every other $u_{j'}$, give $h_6=h_1=0$ and cross-pool ww load $0$ (proved on paper, checked exactly on DENSITY4_RANDOM's rows), at the cost of $M$ larger by $6.7$–$52\times$ there ($\Theta(T)$ heuristically).
 
-[DENSITY4_POISSON](DENSITY4_POISSON.md) reduces the [open] Poisson($\mu$) bound to the factorial moments $\mathbb E[(N)_m]\le\mu^m$, proves it for $\Delta=1$, $\Delta\ge P/2$ and $w\le3$, and checks it exactly at every $P\le60$ point and on a sparse grid up to $P=256$; the general case stays [open].
+[DENSITY4_POISSON](DENSITY4_POISSON.md) reduces the Poisson($\mu$) bound to the factorial moments $\mathbb E[(N)_m]\le\mu^m$, proves it for $\Delta=1$, $\Delta\ge P/2$ and $w\le3$, and checks it exactly at every $P\le60$ point and on a sparse grid up to $P=256$; the [balanced-path comparison](DENSITY4_POISSON_GEN.md) proves the general case.
