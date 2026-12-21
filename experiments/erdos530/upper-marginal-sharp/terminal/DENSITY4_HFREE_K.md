@@ -86,6 +86,7 @@ What remains for a $k$-free $H^*$ is therefore a $k$-free $c^*$. DENSITY4_HFREE 
 - [exact computation] Every number in §1's table and the $B(k)$ list (density4_hfree_k.log); the hand spot check at $k=96$.
 - [heuristic] The centre-density $\lambda(k)$ reading and the expected $\log k$-type growth of $H^*$.
 - [open] A $k$-free (or $O(\log k)$) bound on $c^*$ or $H^*$ in layout B for $P\le\sigma_{\min}^t$; P6 itself.
+- [DENSITY4_CSTAR](DENSITY4_CSTAR.md) gives the exact maximum for scaled prime slots at every position budget and a bound independent of $k$ at fixed $t$.
 
 ## Reproducing
 

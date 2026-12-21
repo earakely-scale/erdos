@@ -1,0 +1,64 @@
+# B = accepted layout B. Columns d1,d2 use scaled primes.
+k=8 S=319 B_band_H=7
+  d=1 sigma_min=409599 sigma_max=432603 slot_factor=677 band_H=0
+  d=2 sigma_min=18531 sigma_max=37701 slot_factor=59 band_H=0
+  P=4608 B_H=13 d1_H=6 d2_H=12
+  P=9216 B_H=14 d1_H=6 d2_H=12
+  P=65536 B_H=14 d1_H=6 d2_H=18
+  P=204800 B_H=14 d1_H=6 d2_H=18
+  P=410881 B_H=18 d1_H=6 d2_H=18
+k=16 S=693 B_band_H=7
+  d=1 sigma_min=1940413 sigma_max=2065243 slot_factor=1489 band_H=0
+  d=2 sigma_min=56867 sigma_max=148409 slot_factor=107 band_H=0
+  P=4608 B_H=13 d1_H=6 d2_H=12
+  P=9216 B_H=14 d1_H=6 d2_H=12
+  P=65536 B_H=15 d1_H=6 d2_H=12
+  P=204800 B_H=15 d1_H=6 d2_H=18
+  P=1957201 B_H=18 d1_H=6 d2_H=18
+k=24 S=1028 B_band_H=8
+  d=1 sigma_min=4243591 sigma_max=4613851 slot_factor=2243 band_H=0
+  d=2 sigma_min=96679 sigma_max=335291 slot_factor=163 band_H=0
+  P=4608 B_H=15 d1_H=6 d2_H=12
+  P=9216 B_H=15 d1_H=6 d2_H=12
+  P=65536 B_H=15 d1_H=6 d2_H=12
+  P=204800 B_H=15 d1_H=6 d2_H=18
+  P=4255969 B_H=20 d1_H=6 d2_H=18
+k=32 S=1350 B_band_H=10
+  d=1 sigma_min=7311607 sigma_max=7976053 slot_factor=2953 band_H=0
+  d=2 sigma_min=143153 sigma_max=569911 slot_factor=211 band_H=0
+  P=4608 B_H=13 d1_H=6 d2_H=12
+  P=9216 B_H=14 d1_H=6 d2_H=12
+  P=65536 B_H=15 d1_H=6 d2_H=12
+  P=204800 B_H=15 d1_H=6 d2_H=18
+  P=7327849 B_H=20 d1_H=6 d2_H=18
+k=48 S=2038 B_band_H=15
+  d=1 sigma_min=16630083 sigma_max=18277191 slot_factor=4483 band_H=0
+  d=2 sigma_min=273159 sigma_max=1292409 slot_factor=317 band_H=0
+  P=4608 B_H=15 d1_H=6 d2_H=6
+  P=9216 B_H=15 d1_H=6 d2_H=12
+  P=65536 B_H=15 d1_H=6 d2_H=12
+  P=204800 B_H=16 d1_H=6 d2_H=12
+  P=16638241 B_H=21 d1_H=6 d2_H=18
+k=64 S=2774 B_band_H=15
+  d=1 sigma_min=30835793 sigma_max=33854449 slot_factor=6101 band_H=0
+  d=2 sigma_min=438371 sigma_max=2436011 slot_factor=439 band_H=0
+  P=4608 B_H=15 d1_H=0 d2_H=6
+  P=9216 B_H=15 d1_H=6 d2_H=12
+  P=65536 B_H=16 d1_H=6 d2_H=12
+  P=204800 B_H=16 d1_H=6 d2_H=12
+  P=30880249 B_H=21 d1_H=6 d2_H=18
+k=96 S=4175 B_band_H=26
+  d=1 sigma_min=69755903 sigma_max=76854253 slot_factor=9203 band_H=0
+  d=2 sigma_min=810047 sigma_max=5503309 slot_factor=659 band_H=0
+  P=4608 B_H=26 d1_H=0 d2_H=6
+  P=9216 B_H=26 d1_H=6 d2_H=6
+  P=65536 B_H=26 d1_H=6 d2_H=12
+  P=204800 B_H=26 d1_H=6 d2_H=12
+k=128 S=5559 B_band_H=16
+  d=1 sigma_min=123632161 sigma_max=137286293 slot_factor=12347 band_H=0
+  d=2 sigma_min=1189733 sigma_max=10084933 slot_factor=907 band_H=0
+  P=4608 B_H=16 d1_H=0 d2_H=6
+  P=9216 B_H=16 d1_H=0 d2_H=6
+  P=65536 B_H=16 d1_H=6 d2_H=12
+  P=204800 B_H=16 d1_H=6 d2_H=12
+# All source offsets and position differences checked on every row.
