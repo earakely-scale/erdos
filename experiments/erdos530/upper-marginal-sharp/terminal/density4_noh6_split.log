@@ -1,0 +1,9 @@
+L=6 ordinary k=8 h=3 P=4608 seed=7 w=33
+c=751 base=42 primes=[43, 47, 53, 59, 61, 67, 71, 73] slots=[32293, 35297, 39803, 44309, 45811, 50317, 53321, 54823]
+Same-position pairs checked=3960, with positive cross-pool load=33
+Wheel pool=5 p=249 D=[0, 63, 100, 159, 201, 300] index pair=(0, 5)
+Wheel sites=(113949655083, 113949655383), difference=300, A(p)=0, edge=1
+Within-pool load=33, cross-pool load=20, initial load=53
+Matching region sites=(62086, 62386), tags=('helper', 0, 0), ('helper', 0, 0)
+Region pool ruler=[0, 3, 18, 19, 25, 29]
+x+v = y+u = 113949717469
