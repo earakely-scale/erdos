@@ -1,0 +1,12 @@
+check_row on moved layouts: ordinary L=6 k=16 P=9216
+moved=True L=6 k=16 P=9216 seed=1 g=6 M0=3651655222163 M=3696568062338 old-cross-pairs=132 pairs=7920 max=35/36 accept(141/216)
+moved=False L=6 k=16 P=9216 seed=2 g=4 M0=3299168418746 M=3321533937488 old-cross-pairs=33 pairs=7920 max=35/36 accept(154/216)
+moved=False L=6 k=16 P=9216 seed=3 g=3 M0=3467198607422 M=3482834935388 old-cross-pairs=132 pairs=7920 max=35/36 accept(130/216)
+moved=False L=6 k=16 P=9216 seed=4 g=5 M0=3453308460557 M=3483153951113 old-cross-pairs=66 pairs=7920 max=35/36 accept(145/216)
+moved=True L=6 k=16 P=9216 seed=5 g=3 M0=3892660383728 M=3911246727098 old-cross-pairs=66 pairs=7920 max=35/36 accept(141/216)
+moved=True L=6 k=16 P=9216 seed=6 g=3 M0=3730545416987 M=3750912584801 old-cross-pairs=66 pairs=7920 max=35/36 accept(141/216)
+moved=False L=6 k=16 P=9216 seed=7 g=3 M0=3521879193128 M=3538950829050 old-cross-pairs=33 pairs=7920 max=35/36 accept(152/216)
+moved=True L=6 k=16 P=9216 seed=8 g=3 M0=3568004788961 M=3587449865759 old-cross-pairs=165 pairs=7920 max=35/36 accept(130/216)
+moved=False L=6 k=16 P=9216 seed=9 g=3 M0=4081199626970 M=4100769330074 old-cross-pairs=198 pairs=7920 max=35/36 accept(130/216)
+moved=False L=6 k=16 P=9216 seed=10 g=3 M0=3539612100287 M=3555589372997 old-cross-pairs=66 pairs=7920 max=35/36 accept(130/216)
+row L=6 k=16 P=9216 seeds=1..10 check_row_accepted=10/10 max_M'/M0=1.012299

@@ -57,3 +57,5 @@ So $g$ is unbounded along any family in which $S_{\min}$ is bounded. In particul
 ## Scope [open]
 
 At $P=9216$ the rule accepts 6/10 seeds. All four failures are initial-load failures on 40 non-mark pairs, outside the cross-pool region term that the stretch removes. north-wren's trace (thread post 60094; not in the log) puts all 40 in one class on each rejected seed: same-pool region–region pairs at load 39 against threshold 36. Whether some larger $P$ accepts at least 9 of 10 seeds at $k=16$ was not searched; one seed costs about four CPU-minutes. Seed-7 pairs at $k=8$ (P6λ) are not touched here.
+
+P6μ2 classifies all 160 failing pairs as shared helper distances between two pools (SEED7 type), and with P6λ's inward helper-offset rule all ten seeds are accepted at unchanged $M$. [HELOFF](DENSITY4_NOH6_HELOFF.md)
