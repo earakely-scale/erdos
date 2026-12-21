@@ -1,0 +1,108 @@
+== DENSITY4_HDIST_K8: k=8, L=6, layout seeds [1, 2, 3, 4, 5] (layouts from density4_hdist_k8_choose.log, seeds 3-5 from density4_hdist_k8_choose_s345.log) ==
+seed 1: P=9216; Lemma 1 per pair: 156024 wheel pairs, divisibility count == decompose count
+seed 1: per slot, observed rate of slot | delta over other pools' pairs, times slot: 49:2861/136521*49=1.027 151:829/136521*151=0.917 195:832/136521*195=1.188 331:404/136521*331=0.980 463:285/136521*463=0.967 481:311/136521*481=1.096 617:196/136521*617=0.886 621:192/136521*621=0.873
+seed 1: [heuristic] sum 1/slot 0.037319; gcd-corrected (Lemma 3) 0.039348; per pool #(j' : slot_j' | slot_j) [0, 0, 0, 0, 0, 0, 0, 0]
+seed 1: same-label two-position pairs, per pool (Lemma 3 lower bound, min h6): [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+seed 2: P=9216; Lemma 1 per pair: 156024 wheel pairs, divisibility count == decompose count
+seed 2: per slot, observed rate of slot | delta over other pools' pairs, times slot: 59:5167/136521*59=2.233 125:1158/136521*125=1.060 251:554/136521*251=1.019 299:435/136521*299=0.953 491:252/136521*491=0.906 555:278/136521*555=1.130 649:471/136521*649=2.239 723:179/136521*723=0.948
+seed 2: [heuristic] sum 1/slot 0.034160; gcd-corrected (Lemma 3) 0.056861; per pool #(j' : slot_j' | slot_j) [0, 0, 0, 0, 0, 0, 1, 0]
+seed 2: same-label two-position pairs, per pool (Lemma 3 lower bound, min h6): [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (1, 1), (0, 0)]
+seed 3: P=26066; Lemma 1 per pair: 156024 wheel pairs, divisibility count == decompose count
+seed 3: per slot, observed rate of slot | delta over other pools' pairs, times slot: 57:2583/136521*57=1.078 127:1147/136521*127=1.067 279:492/136521*279=1.005 343:400/136521*343=1.005 411:335/136521*411=1.009 493:253/136521*493=0.914 523:237/136521*523=0.908 613:242/136521*613=1.087
+seed 3: [heuristic] sum 1/slot 0.034932; gcd-corrected (Lemma 3) 0.036846; per pool #(j' : slot_j' | slot_j) [0, 0, 0, 0, 0, 0, 0, 0]
+seed 3: same-label two-position pairs, per pool (Lemma 3 lower bound, min h6): [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+seed 4: P=18432; Lemma 1 per pair: 156024 wheel pairs, divisibility count == decompose count
+seed 4: per slot, observed rate of slot | delta over other pools' pairs, times slot: 55:4296/136521*55=1.731 107:1240/136521*107=0.972 235:1282/136521*235=2.207 341:478/136521*341=1.194 425:433/136521*425=1.348 517:626/136521*517=2.371 701:206/136521*701=1.058 663:261/136521*663=1.268
+seed 4: [heuristic] sum 1/slot 0.036695; gcd-corrected (Lemma 3) 0.057117; per pool #(j' : slot_j' | slot_j) [0, 0, 0, 0, 0, 0, 0, 0]
+seed 4: same-label two-position pairs, per pool (Lemma 3 lower bound, min h6): [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+seed 5: P=26066; Lemma 1 per pair: 156024 wheel pairs, divisibility count == decompose count
+seed 5: per slot, observed rate of slot | delta over other pools' pairs, times slot: 59:2370/136521*59=1.024 123:5439/136521*123=4.900 205:4366/136521*205=6.556 365:441/136521*365=1.179 411:385/136521*411=1.159 551:253/136521*551=1.021 615:1816/136521*615=8.181 573:260/136521*573=1.091
+seed 5: [heuristic] sum 1/slot 0.035277; gcd-corrected (Lemma 3) 0.099224; per pool #(j' : slot_j' | slot_j) [0, 0, 0, 0, 0, 0, 2, 0]
+seed 5: same-label two-position pairs, per pool (Lemma 3 lower bound, min h6): [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (2, 2), (0, 0)]
+== DENSITY4_HDIST_SEEDS: h6 over every wheel pair of DENSITY4_SEEDS's chosen layouts, k=8 seeds 1-5 (h=3) ==
+h6(pi) = #{j' != j : Delta_j' >= 1, e_j' = 0}; pairs enumerated by density4_hdist.pair_stats
+
+-- L=6 k=8 seed=1 P=9216 T=36 w=33 S_j=[24, 75, 97, 165, 231, 240, 308, 310] slots=[49, 151, 195, 331, 463, 481, 617, 621] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 156024 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 156024: h6 histogram 0:150178 1:5782 2:64; fraction h6>=1 0.037469
+   same-position pairs 3960: h6 histogram 0:3795 1:165; fraction h6>=1 0.041667
+    two-position pairs 152064: h6 histogram 0:146383 1:5617 2:64; fraction h6>=1 0.037359
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:1 0:3:1 0:4:1 0:5:1 0:6:1 0:7:1 1:2:1 1:3:1 1:4:1 1:5:1 1:6:1 1:7:1 2:3:1 2:4:1 2:5:13 2:6:1 2:7:3 3:4:1 3:5:1 3:6:1 3:7:1 4:5:1 4:6:1 4:7:1 5:6:1 5:7:1 6:7:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.037319 (union-bound estimate of the h6>=1 fraction)
+   max h6 2; fraction h6>=1 0.037469; S_avg 181.25; fraction*S_avg/k 0.8489
+
+-- L=6 k=8 seed=2 P=9216 T=36 w=33 S_j=[29, 62, 125, 149, 245, 277, 324, 361] slots=[59, 125, 251, 299, 491, 555, 649, 723] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 156024 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 156024: h6 histogram 0:147858 1:7840 2:324 3:2; fraction h6>=1 0.052338
+   same-position pairs 3960: h6 histogram 0:3861 1:99; fraction h6>=1 0.025000
+    two-position pairs 152064: h6 histogram 0:143997 1:7741 2:324 3:2; fraction h6>=1 0.053050
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:1 0:3:1 0:4:1 0:5:1 0:6:59 0:7:1 1:2:1 1:3:1 1:4:1 1:5:5 1:6:1 1:7:1 2:3:1 2:4:1 2:5:1 2:6:1 2:7:1 3:4:1 3:5:1 3:6:1 3:7:1 4:5:1 4:6:1 4:7:1 5:6:1 5:7:3 6:7:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.034160 (union-bound estimate of the h6>=1 fraction)
+   witness pairs with h6 >= 3 (from the wheel sites; each j' checked directly):
+    pool 1 sites (835874873,836037772) delta=162899 = 125*1303+24 h6=3 | j'=0:(slot=59,Delta=2761,N=0,ww=0) j'=2:(slot=251,Delta=649,N=0,ww=0) j'=6:(slot=649,Delta=251,N=0,ww=0)
+    pool 7 sites (5780105685,5781241435) delta=1135750 = 723*1571-83 h6=3 | j'=0:(slot=59,Delta=19250,N=0,ww=0) j'=1:(slot=125,Delta=9086,N=0,ww=0) j'=6:(slot=649,Delta=1750,N=1,ww=6)
+   max h6 3; fraction h6>=1 0.052338; S_avg 196.50; fraction*S_avg/k 1.2856
+
+-- L=6 k=8 seed=3 P=26066 T=36 w=33 S_j=[28, 63, 139, 171, 205, 246, 261, 306] slots=[57, 127, 279, 343, 411, 493, 523, 613] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 156024 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 156024: h6 histogram 0:150444 1:5471 2:109; fraction h6>=1 0.035764
+   same-position pairs 3960: h6 histogram 0:3894 1:66; fraction h6>=1 0.016667
+    two-position pairs 152064: h6 histogram 0:146550 1:5405 2:109; fraction h6>=1 0.036261
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:3 0:3:1 0:4:3 0:5:1 0:6:1 0:7:1 1:2:1 1:3:1 1:4:1 1:5:1 1:6:1 1:7:1 2:3:1 2:4:3 2:5:1 2:6:1 2:7:1 3:4:1 3:5:1 3:6:1 3:7:1 4:5:1 4:6:1 4:7:1 5:6:1 5:7:1 6:7:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.034932 (union-bound estimate of the h6>=1 fraction)
+   max h6 2; fraction h6>=1 0.035764; S_avg 177.38; fraction*S_avg/k 0.7929
+
+-- L=6 k=8 seed=4 P=18432 T=36 w=33 S_j=[27, 53, 117, 170, 212, 258, 350, 331] slots=[55, 107, 235, 341, 425, 517, 701, 663] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 156024 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 156024: h6 histogram 0:148526 1:6302 2:1070 3:124 4:2; fraction h6>=1 0.048057
+   same-position pairs 3960: h6 histogram 0:3927 1:33; fraction h6>=1 0.008333
+    two-position pairs 152064: h6 histogram 0:144599 1:6269 2:1070 3:124 4:2; fraction h6>=1 0.049091
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:5 0:3:11 0:4:5 0:5:11 0:6:1 0:7:1 1:2:1 1:3:1 1:4:1 1:5:1 1:6:1 1:7:1 2:3:1 2:4:5 2:5:47 2:6:1 2:7:1 3:4:1 3:5:11 3:6:1 3:7:1 4:5:1 4:6:1 4:7:17 5:6:1 5:7:1 6:7:1
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.036695 (union-bound estimate of the h6>=1 fraction)
+   witness pairs with h6 >= 3 (from the wheel sites; each j' checked directly):
+    pool 0 sites (1968167,2288707) delta=320540 = 55*5828+0 h6=3 | j'=2:(slot=235,Delta=1364,N=0,ww=0) j'=3:(slot=341,Delta=940,N=0,ww=0) j'=5:(slot=517,Delta=620,N=0,ww=0)
+    pool 0 sites (1968168,2288708) delta=320540 = 55*5828+0 h6=3 | j'=2:(slot=235,Delta=1364,N=0,ww=0) j'=3:(slot=341,Delta=940,N=0,ww=0) j'=5:(slot=517,Delta=620,N=0,ww=0)
+    pool 0 sites (1968184,2288724) delta=320540 = 55*5828+0 h6=3 | j'=2:(slot=235,Delta=1364,N=0,ww=0) j'=3:(slot=341,Delta=940,N=0,ww=0) j'=5:(slot=517,Delta=620,N=0,ww=0)
+    pool 0 sites (1968186,2288726) delta=320540 = 55*5828+0 h6=3 | j'=2:(slot=235,Delta=1364,N=0,ww=0) j'=3:(slot=341,Delta=940,N=0,ww=0) j'=5:(slot=517,Delta=620,N=0,ww=0)
+    pool 0 sites (1968191,2288731) delta=320540 = 55*5828+0 h6=3 | j'=2:(slot=235,Delta=1364,N=0,ww=0) j'=3:(slot=341,Delta=940,N=0,ww=0) j'=5:(slot=517,Delta=620,N=0,ww=0)
+    pool 0 sites (1968194,2288734) delta=320540 = 55*5828+0 h6=3 | j'=2:(slot=235,Delta=1364,N=0,ww=0) j'=3:(slot=341,Delta=940,N=0,ww=0) j'=5:(slot=517,Delta=620,N=0,ww=0)
+    pool 1 sites (1399045224,1399264949) delta=219725 = 107*2054-53 h6=4 | j'=0:(slot=55,Delta=3995,N=0,ww=0) j'=2:(slot=235,Delta=935,N=0,ww=0) j'=4:(slot=425,Delta=517,N=0,ww=0) j'=5:(slot=517,Delta=425,N=0,ww=0)
+    pool 1 sites (1399252265,1400953195) delta=1700930 = 107*15897-49 h6=3 | j'=0:(slot=55,Delta=30926,N=0,ww=0) j'=2:(slot=235,Delta=7238,N=0,ww=0) j'=5:(slot=517,Delta=3290,N=0,ww=0)
+    pool 1 sites (1399252269,1401002314) delta=1750045 = 107*16356-47 h6=3 | j'=0:(slot=55,Delta=31819,N=0,ww=0) j'=2:(slot=235,Delta=7447,N=0,ww=0) j'=5:(slot=517,Delta=3385,N=0,ww=0)
+    pool 1 sites (1399371093,1399704558) delta=333465 = 107*3116+53 h6=3 | j'=0:(slot=55,Delta=6063,N=0,ww=0) j'=2:(slot=235,Delta=1419,N=0,ww=0) j'=5:(slot=517,Delta=645,N=0,ww=0)
+   max h6 4; fraction h6>=1 0.048057; S_avg 189.75; fraction*S_avg/k 1.1398
+
+-- L=6 k=8 seed=5 P=26066 T=36 w=33 S_j=[29, 61, 102, 182, 205, 275, 307, 286] slots=[59, 123, 205, 365, 411, 551, 615, 573] (P, S, R match density4_seeds.log: True)
+   wheel pairs: 156024 = k*C(6w,2); Delta=0 incidences (excluded): 0
+             all pairs 156024: h6 histogram 0:146150 1:4826 2:4642 3:404 4:2; fraction h6>=1 0.063285
+   same-position pairs 3960: h6 histogram 0:3861 1:99; fraction h6>=1 0.025000
+    two-position pairs 152064: h6 histogram 0:142289 1:4727 2:4642 3:404 4:2; fraction h6>=1 0.064282
+   slots distinct: True; pairwise gcds of slots: 0:1:1 0:2:1 0:3:1 0:4:1 0:5:1 0:6:1 0:7:1 1:2:41 1:3:1 1:4:3 1:5:1 1:6:123 1:7:3 2:3:5 2:4:1 2:5:1 2:6:205 2:7:1 3:4:1 3:5:1 3:6:5 3:7:1 4:5:1 4:6:3 4:7:3 5:6:1 5:7:1 6:7:3
+   [heuristic] mean_j sum_(j' != j) 1/slot_j' = 0.035277 (union-bound estimate of the h6>=1 fraction)
+   witness pairs with h6 >= 3 (from the wheel sites; each j' checked directly):
+    pool 0 sites (1833272,2745317) delta=912045 = 59*15458+23 h6=3 | j'=1:(slot=123,Delta=7415,N=0,ww=0) j'=2:(slot=205,Delta=4449,N=1,ww=6) j'=6:(slot=615,Delta=1483,N=0,ww=0)
+    pool 0 sites (1833273,2257623) delta=424350 = 59*7192+22 h6=3 | j'=1:(slot=123,Delta=3450,N=0,ww=0) j'=2:(slot=205,Delta=2070,N=0,ww=0) j'=6:(slot=615,Delta=690,N=0,ww=0)
+    pool 0 sites (1833288,2920608) delta=1087320 = 59*18429+9 h6=3 | j'=1:(slot=123,Delta=8840,N=0,ww=0) j'=2:(slot=205,Delta=5304,N=0,ww=0) j'=6:(slot=615,Delta=1768,N=0,ww=0)
+    pool 0 sites (1863775,1900675) delta=36900 = 59*625+25 h6=3 | j'=1:(slot=123,Delta=300,N=0,ww=0) j'=2:(slot=205,Delta=180,N=0,ww=0) j'=6:(slot=615,Delta=60,N=0,ww=0)
+    pool 0 sites (1863804,2053839) delta=190035 = 59*3221-4 h6=3 | j'=1:(slot=123,Delta=1545,N=0,ww=0) j'=2:(slot=205,Delta=927,N=0,ww=0) j'=6:(slot=615,Delta=309,N=0,ww=0)
+    pool 0 sites (1863804,3214959) delta=1351155 = 59*22901-4 h6=3 | j'=1:(slot=123,Delta=10985,N=0,ww=0) j'=2:(slot=205,Delta=6591,N=1,ww=6) j'=6:(slot=615,Delta=2197,N=0,ww=0)
+    pool 0 sites (1866571,1897936) delta=31365 = 59*532-23 h6=3 | j'=1:(slot=123,Delta=255,N=0,ww=0) j'=2:(slot=205,Delta=153,N=0,ww=0) j'=6:(slot=615,Delta=51,N=0,ww=0)
+    pool 0 sites (1866573,2135943) delta=269370 = 59*4566-24 h6=4 | j'=1:(slot=123,Delta=2190,N=0,ww=0) j'=2:(slot=205,Delta=1314,N=0,ww=0) j'=3:(slot=365,Delta=738,N=0,ww=0) j'=6:(slot=615,Delta=438,N=0,ww=0)
+    pool 0 sites (1866577,2963122) delta=1096545 = 59*18586-29 h6=3 | j'=1:(slot=123,Delta=8915,N=0,ww=0) j'=2:(slot=205,Delta=5349,N=0,ww=0) j'=6:(slot=615,Delta=1783,N=0,ww=0)
+    pool 0 sites (1897937,2135942) delta=238005 = 59*4034-1 h6=3 | j'=1:(slot=123,Delta=1935,N=0,ww=0) j'=2:(slot=205,Delta=1161,N=1,ww=6) j'=6:(slot=615,Delta=387,N=0,ww=0)
+   max h6 4; fraction h6>=1 0.063285; S_avg 180.88; fraction*S_avg/k 1.4308
+
+== summary ==
+  L   k seed      P max h6  #h6=2  frac h6>=1   S_avg frac*S_avg/k sum 1/slot
+  6   8    1   9216      2     64    0.037469  181.25       0.8489   0.037319
+  6   8    2   9216      3    324    0.052338  196.50       1.2856   0.034160
+  6   8    3  26066      2    109    0.035764  177.38       0.7929   0.034932
+  6   8    4  18432      4   1070    0.048057  189.75       1.1398   0.036695
+  6   8    5  26066      4   4642    0.063285  180.88       1.4308   0.035277
+overall max h6: 4; frac*S_avg/k range: 0.7929-1.4308
+
+== trend in k (L=6; k=2,4 rows are density4_hdist_seeds.log's seeds 2-5) ==
+  k rows max h6  mean frac mean S_avg mean sum1/slot frac/ln k
+  2    4      1   0.013472      45.62       0.012702  0.019436
+  4    4      2   0.024368      89.81       0.024667  0.017578
+  8    5      4   0.047383     185.15       0.035677  0.022786

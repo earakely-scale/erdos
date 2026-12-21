@@ -1,0 +1,22 @@
+seeds L=6 table=ordinary k=8 layout_seed=1
+  hh=3 j=0 P=576: load:1881
+  hh=3 j=1 P=814: load:940
+  hh=3 j=2 P=1152: load:359
+  hh=3 j=3 P=1629: load:214
+  hh=3 j=4 P=2304: load:285
+  hh=3 j=5 P=3258: load:116
+  hh=3 j=6 P=4608: load:12
+  hh=3 j=7 P=6516: load:18
+  hh=3 j=8 P=9216: pass
+  chosen: hh=3 j=8 P=9216 S=310 R=30716955 |U|=2224 initial_quads=88458
+seeds L=6 table=ordinary k=8 layout_seed=2
+  hh=3 j=0 P=576: load:1541
+  hh=3 j=1 P=814: load:1033
+  hh=3 j=2 P=1152: load:584
+  hh=3 j=3 P=1629: load:580
+  hh=3 j=4 P=2304: load:275
+  hh=3 j=5 P=3258: load:20
+  hh=3 j=6 P=4608: load:29
+  hh=3 j=7 P=6516: load:58
+  hh=3 j=8 P=9216: pass
+  chosen: hh=3 j=8 P=9216 S=361 R=36252869 |U|=2224 initial_quads=88304

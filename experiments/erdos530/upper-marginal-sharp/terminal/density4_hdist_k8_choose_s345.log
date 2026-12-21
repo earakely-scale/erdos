@@ -1,0 +1,41 @@
+seeds L=6 table=ordinary k=8 layout_seed=3
+  hh=3 j=0 P=576: load:1626
+  hh=3 j=1 P=814: load:1126
+  hh=3 j=2 P=1152: load:683
+  hh=3 j=3 P=1629: load:450
+  hh=3 j=4 P=2304: load:230
+  hh=3 j=5 P=3258: load:26
+  hh=3 j=6 P=4608: load:42
+  hh=3 j=7 P=6516: load:132
+  hh=3 j=8 P=9216: load:130
+  hh=3 j=9 P=13033: load:67
+  hh=3 j=10 P=18432: load:2
+  hh=3 j=11 P=26066: pass
+  chosen: hh=3 j=11 P=26066 S=306 R=71299233 |U|=2224 initial_quads=80002
+seeds L=6 table=ordinary k=8 layout_seed=4
+  hh=3 j=0 P=576: load:2012
+  hh=3 j=1 P=814: load:1447
+  hh=3 j=2 P=1152: load:664
+  hh=3 j=3 P=1629: load:179
+  hh=3 j=4 P=2304: load:173
+  hh=3 j=5 P=3258: load:94
+  hh=3 j=6 P=4608: load:15
+  hh=3 j=7 P=6516: load:89
+  hh=3 j=8 P=9216: load:74
+  hh=3 j=9 P=13033: load:40
+  hh=3 j=10 P=18432: pass
+  chosen: hh=3 j=10 P=18432 S=350 R=60711605 |U|=2224 initial_quads=82770
+seeds L=6 table=ordinary k=8 layout_seed=5
+  hh=3 j=0 P=576: load:1409
+  hh=3 j=1 P=814: load:681
+  hh=3 j=2 P=1152: load:657
+  hh=3 j=3 P=1629: load:161
+  hh=3 j=4 P=2304: load:225
+  hh=3 j=5 P=3258: load:19
+  hh=3 j=6 P=4608: load:73
+  hh=3 j=7 P=6516: load:57
+  hh=3 j=8 P=9216: load:48
+  hh=3 j=9 P=13033: load:10
+  hh=3 j=10 P=18432: load:40
+  hh=3 j=11 P=26066: pass
+  chosen: hh=3 j=11 P=26066 S=307 R=72117297 |U|=2224 initial_quads=80731

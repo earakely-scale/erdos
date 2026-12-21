@@ -66,3 +66,5 @@ Every wheel pair is enumerated by `pair_stats` (asserted count $k\binom{6w}{2}$)
 ## Reproducing
 
 `python3 -IB density4_hdist_seeds.py > density4_hdist_seeds.log`: 1 min 50 s wall on a shared host (load ≈ 13), peak RSS 23.5 MB. The layouts are seeded, so the run is deterministic; a second run of the final script was byte-identical to the committed log. The committed log has sha256 `f2634e6ac53e506f…`.
+
+Follow-up: P6κ ([DENSITY4_HDIST_K8](DENSITY4_HDIST_K8.md)) adds $k=8$ rows ($L=6$, seeds 1–5).
