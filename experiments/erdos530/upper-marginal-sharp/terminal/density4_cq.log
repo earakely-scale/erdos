@@ -1,0 +1,159 @@
+== Part 1: c_q <= 2 (Theorem 1) on every wheel-region pair; formula == direct count
+  WRIN host L=6 k=1 P=576 seed=1: 1 pools, 15840 wheel-region pairs, 35954 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:34396 2:1558
+    max_q c_q per pair:               0:1907 1:12467 2:1466
+  WRIN host L=6 k=1 P=4608 seed=1: 1 pools, 15840 wheel-region pairs, 109771 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:106950 2:2821
+    max_q c_q per pair:               0:12 1:13197 2:2631
+  WRIN host L=6 k=2 P=4608 seed=1: 2 pools, 31680 wheel-region pairs, 206439 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:201902 2:4537
+    max_q c_q per pair:               0:197 1:27149 2:4334
+  WRIN host L=6 k=4 P=9216 seed=1: 4 pools, 63360 wheel-region pairs, 375860 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:366502 2:9358
+    max_q c_q per pair:               0:3731 1:51281 2:8348
+  WRIN host L=8 k=1 P=2048 seed=1: 1 pools, 29280 wheel-region pairs, 153794 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:150426 2:3368
+    max_q c_q per pair:               0:439 1:25720 2:3121
+  WRIN host L=8 k=2 P=65536 seed=1: 2 pools, 58560 wheel-region pairs, 703560 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:688766 2:14794
+    max_q c_q per pair:               0:10 1:46002 2:12548
+  WRIN host L=10 k=1 P=3200 seed=1: 1 pools, 46560 wheel-region pairs, 302434 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:293890 2:8544
+    max_q c_q per pair:               0:359 1:38457 2:7744
+  greedy L=6 k=2 P=9216 seed=1: 2 pools, 31680 wheel-region pairs, 334401 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:327956 2:6445
+    max_q c_q per pair:               0:212 1:25927 2:5541
+  greedy L=6 k=3 P=9216 seed=1: 3 pools, 47520 wheel-region pairs, 350401 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:343002 2:7399
+    max_q c_q per pair:               0:1128 1:39250 2:7142
+  greedy L=6 k=4 P=9216 seed=1: 4 pools, 63360 wheel-region pairs, 403359 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:395384 2:7975
+    max_q c_q per pair:               0:3019 1:52933 2:7408
+  greedy L=6 k=5 P=9216 seed=1: 5 pools, 79200 wheel-region pairs, 421317 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:412234 2:9083
+    max_q c_q per pair:               0:6427 1:64696 2:8077
+  greedy L=6 k=6 P=9216 seed=1: 6 pools, 95040 wheel-region pairs, 462571 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:453112 2:9459
+    max_q c_q per pair:               0:8950 1:77138 2:8952
+  greedy L=6 k=7 P=9216 seed=1: 7 pools, 110880 wheel-region pairs, 454330 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:444952 2:9378
+    max_q c_q per pair:               0:15556 1:86320 2:9004
+  greedy L=6 k=8 P=9216 seed=1: 8 pools, 126720 wheel-region pairs, 480240 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:470170 2:10070
+    max_q c_q per pair:               0:20160 1:97227 2:9333
+  greedy L=6 k=9 P=9216 seed=1: 9 pools, 142560 wheel-region pairs, 498707 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:488006 2:10701
+    max_q c_q per pair:               0:28946 1:103831 2:9783
+  greedy L=6 k=10 P=9216 seed=1: 10 pools, 158400 wheel-region pairs, 523567 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:513290 2:10277
+    max_q c_q per pair:               0:36349 1:112550 2:9501
+  greedy L=6 k=11 P=9216 seed=1: 11 pools, 174240 wheel-region pairs, 496272 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:485730 2:10542
+    max_q c_q per pair:               0:48696 1:115394 2:10150
+  greedy L=6 k=12 P=9216 seed=1: 12 pools, 190080 wheel-region pairs, 536305 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:525258 2:11047
+    max_q c_q per pair:               0:56097 1:123899 2:10084
+  greedy L=6 k=13 P=9216 seed=1: 13 pools, 205920 wheel-region pairs, 547201 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:535920 2:11281
+    max_q c_q per pair:               0:65513 1:129945 2:10462
+  greedy L=6 k=14 P=9216 seed=1: 14 pools, 221760 wheel-region pairs, 551295 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:540022 2:11273
+    max_q c_q per pair:               0:73889 1:137563 2:10308
+  greedy L=6 k=15 P=9216 seed=1: 15 pools, 237600 wheel-region pairs, 575068 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:562086 2:12982
+    max_q c_q per pair:               0:84510 1:141672 2:11418
+  greedy L=6 k=16 P=9216 seed=1: 16 pools, 253440 wheel-region pairs, 564802 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:553456 2:11346
+    max_q c_q per pair:               0:93331 1:149154 2:10955
+  greedy L=6 k=8 P=9216 seed=2: 8 pools, 126720 wheel-region pairs, 474631 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:465586 2:9045
+    max_q c_q per pair:               0:22471 1:95626 2:8623
+  WRIN host L=6 k=4 P=9216 seed=2: 4 pools, 63360 wheel-region pairs, 341533 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:334680 2:6853
+    max_q c_q per pair:               0:3919 1:53092 2:6349
+  greedy L=6 k=8 P=9216 seed=3: 8 pools, 126720 wheel-region pairs, 483128 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:473844 2:9284
+    max_q c_q per pair:               0:20808 1:97358 2:8554
+  WRIN host L=6 k=4 P=9216 seed=3: 4 pools, 63360 wheel-region pairs, 345979 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:337976 2:8003
+    max_q c_q per pair:               0:3893 1:52190 2:7277
+  greedy L=6 k=8 P=9216 seed=4: 8 pools, 126720 wheel-region pairs, 507976 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:497636 2:10340
+    max_q c_q per pair:               0:21960 1:95748 2:9012
+  WRIN host L=6 k=4 P=9216 seed=4: 4 pools, 63360 wheel-region pairs, 348883 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:340564 2:8319
+    max_q c_q per pair:               0:2672 1:52871 2:7817
+  random h=1 S=12 P=512 T=40 k=2: 2 pools, 18720 wheel-region pairs, 48392 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:45734 2:2658
+    max_q c_q per pair:               0:3420 1:12954 2:2346
+  random h=1 S=31 P=512 T=40 k=2: 2 pools, 18720 wheel-region pairs, 31249 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:30278 2:971
+    max_q c_q per pair:               0:3742 1:14007 2:971
+  random h=1 S=60 P=512 T=40 k=2: 2 pools, 18720 wheel-region pairs, 29407 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:28074 2:1333
+    max_q c_q per pair:               0:4151 1:13245 2:1324
+  random h=2 S=12 P=512 T=40 k=2: 2 pools, 27360 wheel-region pairs, 62018 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:59860 2:2158
+    max_q c_q per pair:               0:6615 1:18658 2:2087
+  random h=2 S=31 P=512 T=40 k=2: 2 pools, 27360 wheel-region pairs, 51686 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:49984 2:1702
+    max_q c_q per pair:               0:6632 1:19058 2:1670
+  random h=2 S=60 P=512 T=40 k=2: 2 pools, 27360 wheel-region pairs, 36485 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:35130 2:1355
+    max_q c_q per pair:               0:8119 1:17886 2:1355
+  random h=4 S=12 P=512 T=40 k=2: 2 pools, 43200 wheel-region pairs, 109523 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:104138 2:5385
+    max_q c_q per pair:               0:11923 1:26649 2:4628
+  random h=4 S=31 P=512 T=40 k=2: 2 pools, 43200 wheel-region pairs, 79688 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:78110 2:1578
+    max_q c_q per pair:               0:10043 1:31579 2:1578
+  random h=4 S=60 P=512 T=40 k=2: 2 pools, 43200 wheel-region pairs, 50229 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:48610 2:1619
+    max_q c_q per pair:               0:13908 1:27673 2:1619
+  random h=6 S=12 P=512 T=40 k=2: 2 pools, 57120 wheel-region pairs, 141670 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:139356 2:2314
+    max_q c_q per pair:               0:12062 1:42806 2:2252
+  random h=6 S=31 P=512 T=40 k=2: 2 pools, 57120 wheel-region pairs, 116698 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:115058 2:1640
+    max_q c_q per pair:               0:9556 1:45939 2:1625
+  random h=6 S=60 P=512 T=40 k=2: 2 pools, 57120 wheel-region pairs, 74657 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:73238 2:1419
+    max_q c_q per pair:               0:14549 1:41152 2:1419
+  h=0 host L=6 k=1 P=576 seed=1: 1 pools, 4320 wheel-region pairs, 43587 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:36544 2:7043
+    max_q c_q per pair:               0:204 1:1459 2:2657
+  h=0 host L=8 k=1 P=2048 seed=1: 1 pools, 7680 wheel-region pairs, 84629 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:71042 2:13587
+    max_q c_q per pair:               0:265 1:2558 2:4857
+  h=0 host L=10 k=1 P=3200 seed=1: 1 pools, 12000 wheel-region pairs, 133562 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:112254 2:21308
+    max_q c_q per pair:               0:308 1:4101 2:7591
+  random h=0 S=12 P=512 T=40 k=2: 2 pools, 9600 wheel-region pairs, 96888 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:81212 2:15676
+    max_q c_q per pair:               0:598 1:3080 2:5922
+  random h=0 S=31 P=512 T=40 k=2: 2 pools, 9600 wheel-region pairs, 97759 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:81816 2:15943
+    max_q c_q per pair:               0:638 1:2997 2:5965
+  random h=0 S=60 P=512 T=40 k=2: 2 pools, 9600 wheel-region pairs, 97770 in-range nonzero c_q; max c_q 2
+    c_q histogram (pair, in-range q): 1:81676 2:16094
+    max_q c_q per pair:               0:715 1:2917 2:5968
+  total 3461760 pairs; largest c_q at any q (in range or not) 2
+== Part 2: WRIN Part 3's union-bound P/T with c = 2 (Theorem 1) next to c = 12 (h = 3, n_R = 80)
+  L=6 T=36 k=1: theta=T-2: c=12 P/T=435.39, c=2 P/T=20.69; theta=T/2: c=12 P/T=21234.92, c=2 P/T=67.11
+  L=6 T=36 k=8: theta=T-2: c=12 P/T=906.97, c=2 P/T=23.39; theta=T/2: c=12 P/T=84939.58, c=2 P/T=84.56
+  L=8 T=64 k=1: theta=T-2: c=12 P/T=54.39, c=2 P/T=9.28; theta=T/2: c=12 P/T=772.03, c=2 P/T=25.02
+  L=8 T=64 k=8: theta=T-2: c=12 P/T=81.33, c=2 P/T=9.92; theta=T/2: c=12 P/T=1683.80, c=2 P/T=28.48
+  L=10 T=100 k=1: theta=T-2: c=12 P/T=17.09, c=2 P/T=5.33; theta=T/2: c=12 P/T=128.49, c=2 P/T=13.05
+  L=10 T=100 k=8: theta=T-2: c=12 P/T=22.05, c=2 P/T=5.56; theta=T/2: c=12 P/T=211.64, c=2 P/T=14.18
+  L=16 T=256 k=1: theta=T-2: c=12 P/T=3.00, c=2 P/T=1.84; theta=T/2: c=12 P/T=10.57, c=2 P/T=4.02
+  L=16 T=256 k=8: theta=T-2: c=12 P/T=3.30, c=2 P/T=1.87; theta=T/2: c=12 P/T=12.84, c=2 P/T=4.15
+  L=32 T=1024 k=1: theta=T-2: c=12 P/T=1.00, c=2 P/T=1.00; theta=T/2: c=12 P/T=1.16, c=2 P/T=1.00
+  L=32 T=1024 k=8: theta=T-2: c=12 P/T=1.00, c=2 P/T=1.00; theta=T/2: c=12 P/T=1.21, c=2 P/T=1.00
+  L=64 T=4096 k=1: theta=T-2: c=12 P/T=1.00, c=2 P/T=1.00; theta=T/2: c=12 P/T=1.00, c=2 P/T=1.00
+  L=64 T=4096 k=8: theta=T-2: c=12 P/T=1.00, c=2 P/T=1.00; theta=T/2: c=12 P/T=1.00, c=2 P/T=1.00
+  least T with every P >= w admissible (real theta = T/2, P = w worst, mu_bar = 2(n_R-1));
+  search starts at T = 5 (w >= 2): T = 4 gives w = 1, a one-site pool with Y = 0 for every P, excluded
+    k=1: c=12: T>=1149, c=2: T>=913
+    k=8: c=12: T>=1188, c=2: T>=920
+    k=1048576: c=12: T>=1392, c=2: T>=964
+    k=1099511627776: c=12: T>=1608, c=2: T>=1013

@@ -32,6 +32,8 @@ with $g=|r'-r|$ throughout ($c_q$ is defined for every integer $q$, but $q\in\ma
 
 **[exact computation]** On every checked host the largest $c_q$ is **2**, not 12. Whether $c_q\le2$ holds in general is **[open]** (it would need the region's difference structure in windows of width $\sigma$).
 
+**Update (P6α):** $c_q\le2$ is now proved for every pool `make_pool` builds (every $h\ge0$), and this table is recomputed with $c=2$: see [DENSITY4_CQ](DENSITY4_CQ.md).
+
 ## 2. Tail and union bound
 
 **Model.** $\mathrm{pos}$ is a uniform $w$-subset of $\{0..P-1\}$ (as `rng.sample` draws it), independent of $D$ and $\mathrm{Reg}$. In the seeded script the region is drawn after the positions from the same stream, so this independence is a modelling assumption, as in DENSITY4_PROOF Lemma 5. $\omega$ plays no role (Proposition 1), so the $\omega$–$\max\mathrm{pos}$ dependence that DENSITY4_WR had to remove does not arise here. Conditional on $p\in\mathrm{pos}$, $\mathrm{pos}\setminus\{p\}$ is a uniform $(w-1)$-subset of the other $P-1$ points.
