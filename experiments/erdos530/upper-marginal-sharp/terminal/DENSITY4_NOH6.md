@@ -123,3 +123,4 @@ The trade-off, then, is that this rule removes the term that dominated Theorem 3
 - [exact computation] On all 7 rows, at the searched $P$ and at density4_random's $P$: every wheel pair has $h_6=h_1=0$ and no $\Delta=0$ event, and the realised cross-pool ww load is $0$. The searched layouts pass density4_random's search and replay; at density4_random's $P$, 5 rows are accepted and $(6,8)$, $(10,2)$ are rejected (15 same-position pairs each). The $P$, $M$, ratio and load tables.
 - [heuristic] The cost is $\Theta(T)$ in $M$ (a power of $T$ in the ratio) asymptotically.
 - [open] A cheaper rule with slots $O(w+S)$; $P=O(T)$; the $\Delta=0$, wr, rr and within-pool loads in general (this note only checks them on these layouts).
+- [DENSITY4_CHEAP](DENSITY4_CHEAP.md) gives exact fixed-ruler slot minima at $(L,k)=(6,2),(6,4)$ and a cheaper general rule for $h_6=0$.
