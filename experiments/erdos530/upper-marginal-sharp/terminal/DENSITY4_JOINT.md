@@ -200,6 +200,8 @@ The WRIN grid uses $L=6,8,10,16,32,64$, $k=1,2,4,8$. TAIL uses $L=4,6,8,10,16,32
 
 **[open]** Sharper thresholds for full acceptance by the terminal construction, which also checks pairs with only region endpoints and the subsequent refinement, are outside these initial-load certificates. The table gives no estimate of the median threshold over seeds.
 
+Seed survey (P6χ2): [DENSITY4_JOINT_SEEDS](DENSITY4_JOINT_SEEDS.md) measures (8) and the least passing grid $P$ over seeds 1–10.
+
 ## Reproduction
 
 Run these commands from this directory with Python 3 and assertions enabled.
