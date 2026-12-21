@@ -1,0 +1,72 @@
+logged L=6 ordinary k=2: k=2 P=4608 B_h=34 X=54 (15k=30) s*=59 p_(pi(X)+k)=61 RS bound n(ln n+lnln n)=71.1
+  s*/(X+1)=1.072727  F_ub=1.8893  max_j s_j/(S_j+1)=1.2759  s_j/(S_j+1) of the R-fixing pool 1: 1.0727
+  alpha* old=85 new=93; R-fixing pool: rho=744169 Wmax=502217
+  occupied M 18625473 -> 21890999 (x1.1753); reserved 18630596 -> 21896122 (x1.1753); R fixed by pool 1 -> 1
+  bound Mb old=25408389 (M/Mb=0.7330)  new=27869045 (M/Mb=0.7855); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.042065
+logged L=6 ordinary k=4: k=4 P=9216 B_h=34 X=197 (15k=60) s*=199 p_(pi(X)+k)=227 RS bound n(ln n+lnln n)=263.8
+  s*/(X+1)=1.005051  F_ub=1.7916  max_j s_j/(S_j+1)=1.2759  s_j/(S_j+1) of the R-fixing pool 3: 1.0051
+  alpha* old=87 new=95; R-fixing pool: rho=2457580 Wmax=3640122
+  occupied M 667228418 -> 671838860 (x1.0069); reserved 667299518 -> 671909960 (x1.0069); R fixed by pool 3 -> 3
+  bound Mb old=834174776 (M/Mb=0.7999)  new=866141096 (M/Mb=0.7757); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.002085
+logged L=6 ordinary k=8: k=8 P=9216 B_h=34 X=310 (15k=120) s*=313 p_(pi(X)+k)=353 RS bound n(ln n+lnln n)=433.5
+  s*/(X+1)=1.006431  F_ub=1.8304  max_j s_j/(S_j+1)=1.4800  s_j/(S_j+1) of the R-fixing pool 7: 1.0064
+  alpha* old=94 new=96; R-fixing pool: rho=3994982 Wmax=5722825
+  occupied M 4944845678 -> 4925490672 (x0.9961); reserved 4944917093 -> 4925562087 (x0.9961); R fixed by pool 7 -> 7
+  bound Mb old=6252560617 (M/Mb=0.7909)  new=6324155701 (M/Mb=0.7788); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.002669
+logged L=8 ordinary k=2: k=2 P=65536 B_h=34 X=55 (15k=30) s*=59 p_(pi(X)+k)=61 RS bound n(ln n+lnln n)=76.5
+  s*/(X+1)=1.053571  F_ub=1.8860  max_j s_j/(S_j+1)=1.2759  s_j/(S_j+1) of the R-fixing pool 1: 1.0536
+  alpha* old=94 new=90; R-fixing pool: rho=736217 Wmax=7274440
+  occupied M 167880600 -> 168116770 (x1.0014); reserved 167899914 -> 168136084 (x1.0014); R fixed by pool 1 -> 1
+  bound Mb old=176188359 (M/Mb=0.9528)  new=176325199 (M/Mb=0.9534); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.004654
+logged L=8 ordinary k=4: k=4 P=32768 B_h=34 X=181 (15k=60) s*=191 p_(pi(X)+k)=199 RS bound n(ln n+lnln n)=244.3
+  s*/(X+1)=1.049451  F_ub=1.8043  max_j s_j/(S_j+1)=1.1562  s_j/(S_j+1) of the R-fixing pool 3: 1.0495
+  alpha* old=95 new=95; R-fixing pool: rho=2515374 Wmax=11894602
+  occupied M 1806947171 -> 1815012719 (x1.0045); reserved 1806950438 -> 1815015986 (x1.0045); R fixed by pool 3 -> 3
+  bound Mb old=1974203816 (M/Mb=0.9153)  new=1990419368 (M/Mb=0.9119); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.008214
+logged L=10 ordinary k=2: k=2 P=51200 B_h=34 X=58 (15k=30) s*=59 p_(pi(X)+k)=61 RS bound n(ln n+lnln n)=76.5
+  s*/(X+1)=1.000000  F_ub=1.8765  max_j s_j/(S_j+1)=1.2759  s_j/(S_j+1) of the R-fixing pool 1: 1.0000
+  alpha* old=94 new=95; R-fixing pool: rho=753042 Wmax=5990341
+  occupied M 139786132 -> 139696581 (x0.9994); reserved 140160532 -> 140070981 (x0.9994); R fixed by pool 1 -> 1
+  bound Mb old=148803507 (M/Mb=0.9394)  new=148982609 (M/Mb=0.9377); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.000000
+logged L=10 ordinary k=4: k=4 P=204800 B_h=34 X=179 (15k=60) s*=181 p_(pi(X)+k)=197 RS bound n(ln n+lnln n)=244.3
+  s*/(X+1)=1.005556  F_ub=1.8061  max_j s_j/(S_j+1)=1.2759  s_j/(S_j+1) of the R-fixing pool 3: 1.0056
+  alpha* old=95 new=94; R-fixing pool: rho=1935562 Wmax=73523020
+  occupied M 10309480060 -> 10279357282 (x0.9971); reserved 10309853420 -> 10279730642 (x0.9971); R fixed by pool 3 -> 3
+  bound Mb old=10475268776 (M/Mb=0.9842)  new=10473623954 (M/Mb=0.9815); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.000170
+greedy L=6 ordinary k=2: k=2 P=9216 B_h=34 X=73 (15k=30) s*=79 p_(pi(X)+k)=83 RS bound n(ln n+lnln n)=98.4
+  s*/(X+1)=1.067568  F_ub=1.8385  max_j s_j/(S_j+1)=1.7619  s_j/(S_j+1) of the R-fixing pool 1: 1.0676
+  alpha* old=95 new=95; R-fixing pool: rho=942071 Wmax=1354678
+  occupied M 40493568 -> 40129699 (x0.9910); reserved 40529583 -> 40165714 (x0.9910); R fixed by pool 1 -> 1
+  bound Mb old=51370193 (M/Mb=0.7883)  new=52806353 (M/Mb=0.7599); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.027957
+greedy L=6 ordinary k=4: k=4 P=9216 B_h=34 X=149 (15k=60) s*=151 p_(pi(X)+k)=167 RS bound n(ln n+lnln n)=206.0
+  s*/(X+1)=1.006667  F_ub=1.8365  max_j s_j/(S_j+1)=1.7619  s_j/(S_j+1) of the R-fixing pool 3: 1.0067
+  alpha* old=95 new=93; R-fixing pool: rho=1843897 Wmax=2755434
+  occupied M 516550342 -> 507383209 (x0.9823); reserved 516646022 -> 507478889 (x0.9823); R fixed by pool 3 -> 3
+  bound Mb old=654491048 (M/Mb=0.7892)  new=650542316 (M/Mb=0.7799); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.002719
+greedy L=6 ordinary k=8: k=8 P=9216 B_h=34 X=319 (15k=120) s*=331 p_(pi(X)+k)=373 RS bound n(ln n+lnln n)=447.6
+  s*/(X+1)=1.034375  F_ub=1.8249  max_j s_j/(S_j+1)=1.7619  s_j/(S_j+1) of the R-fixing pool 7: 1.0344
+  alpha* old=102 new=107; R-fixing pool: rho=4907912 Wmax=5888704
+  occupied M 5045758469 -> 5322447585 (x1.0548); reserved 5045928443 -> 5322617559 (x1.0548); R fixed by pool 7 -> 7
+  bound Mb old=6659062317 (M/Mb=0.7577)  new=6903009911 (M/Mb=0.7710); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.015159
+greedy L=6 ordinary k=16: k=16 P=9216 B_h=34 X=693 (15k=240) s*=701 p_(pi(X)+k)=811 RS bound n(ln n+lnln n)=977.7
+  s*/(X+1)=1.010086  F_ub=1.8098  max_j s_j/(S_j+1)=1.7619  s_j/(S_j+1) of the R-fixing pool 15: 1.0101
+  alpha* old=95 new=95; R-fixing pool: rho=8269816 Wmax=12781898
+  occupied M 35519331299 -> 34814700911 (x0.9802); reserved 35519418680 -> 34814788292 (x0.9802); R fixed by pool 15 -> 15
+  bound Mb old=45227860808 (M/Mb=0.7853)  new=45415945544 (M/Mb=0.7666); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.004159
+greedy L=6 ordinary k=32: k=32 P=9216 B_h=34 X=1350 (15k=480) s*=1361 p_(pi(X)+k)=1579 RS bound n(ln n+lnln n)=1951.2
+  s*/(X+1)=1.007402  F_ub=1.8167  max_j s_j/(S_j+1)=1.7619  s_j/(S_j+1) of the R-fixing pool 31: 1.0074
+  alpha* old=100 new=103; R-fixing pool: rho=16620034 Wmax=24891065
+  occupied M 306332128210 -> 309500074741 (x1.0103); reserved 306332546865 -> 309500493396 (x1.0103); R fixed by pool 31 -> 31
+  bound Mb old=407581646058 (M/Mb=0.7516)  new=414114046880 (M/Mb=0.7474); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.003194
+greedy L=6 ordinary k=64: k=64 P=9216 B_h=34 X=2774 (15k=960) s*=2777 p_(pi(X)+k)=3319 RS bound n(ln n+lnln n)=4048.4
+  s*/(X+1)=1.000721  F_ub=1.8135  max_j s_j/(S_j+1)=1.7619  s_j/(S_j+1) of the R-fixing pool 63: 1.0007
+  alpha* old=103 new=103; R-fixing pool: rho=36214384 Wmax=51136809
+  occupied M 2342366187938 -> 2342801022506 (x1.0002); reserved 2342366720642 -> 2342801555210 (x1.0002); R fixed by pool 63 -> 63
+  bound Mb old=3077753142896 (M/Mb=0.7611)  new=3078710239088 (M/Mb=0.7610); Mb(s*,a)/Mb(X+1,a) at a=alpha*_new: 1.000311
+greedy summary: k, X, s*, M old, M new, M new/(k^3 P)
+  2 73 79 40493568 40129699 544.3
+  4 149 151 516550342 507383209 860.2
+  8 319 331 5045758469 5322447585 1128.0
+  16 693 701 35519331299 34814700911 922.3
+  32 1350 1361 306332128210 309500074741 1024.9
+  64 2774 2777 2342366187938 2342801022506 969.7
