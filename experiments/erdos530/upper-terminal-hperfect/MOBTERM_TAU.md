@@ -71,7 +71,7 @@ More generally the argument gives $\tau_{\rm nhp}(G)\le\max(0,{\rm oct}(G)-1)$ f
 - Square two-pair hosts of EP4 ($M(k,k)$, $\Delta=4$, $B=13k$), every odd $k\ge3$: $\tau_{\rm nhp}\ge(k-1)/2$, $\nu_{\rm nhp}=1$ [paper proof, cited: EP4 §4 and EP3C §4]. On these hosts (triangle-free, since every path has length $\ge5$) the upper bound above applies, so $(k-1)/2\le\tau_{\rm nhp}\le k-1$ and $\tau_{\rm nhp}/\nu_{\rm nhp}=\Theta(k)$.
 
 Consequences:
-- **MOBTERM's "$c\ge3$" [unchanged].** That bound comes from the $k=7$ row ($\tau_{\rm family}=3$). The k=3 row now gives exactly $\tau_{\rm nhp}/\nu_{\rm nhp}=2$, which does not improve it. On the full $k=7$ host only $3\le\tau_{\rm nhp}\le6$ is known; the exact value is **[open]**.
+- **MOBTERM's "$c\ge3$" [unchanged].** That bound comes from the $k=7$ row ($\tau_{\rm family}=3$). The k=3 row now gives exactly $\tau_{\rm nhp}/\nu_{\rm nhp}=2$, which does not improve it. On the full $k=7$ host only $3\le\tau_{\rm nhp}\le6$ is known; the exact value is **[open]**. Update ([MOBTERM_TAU2.md](MOBTERM_TAU2.md), P9k): $\tau_{\rm nhp}=4$ exactly at $k=5$ and $5\le\tau_{\rm nhp}\le6$ at $k=7$, so $c\ge5$ [exact computation].
 - **Möbius hosts cannot certify more than $c\ge k-1$ at level $k$** [paper proof]: on any triangle-free host above, $\tau_{\rm nhp}/\nu_{\rm nhp}\le k-1$. At $k=3$ the family undercounts the full host by exactly a factor 2.
 - **Asymptotics [open, unchanged].** Whether the EP4 square hosts (or any all-$k$ family with $\tau_{\rm nhp}\to\infty$) arise as terminal graphs stays open (EP2 §6, MOBTERM §4). This note does not decide whether a universal factor must grow with the window, or whether a $\nu$/signature-only $o(m)$ criterion fails.
 
