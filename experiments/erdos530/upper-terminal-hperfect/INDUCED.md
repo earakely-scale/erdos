@@ -47,8 +47,7 @@ Node counts are in the log: each "no" took at most 1066 nodes and each first wit
 | undecided at 8000 nodes | none | F(3,9), F(3,11), F(3,13), F(3,15), all realizable by $A_4..A_7$; **F(5,13)** stays undecided |
 | not realizable | none | none |
 
-So every F(a,b) with $n\le20$ is realizable induced in mode (b). In mode (a), every member except F(5,13) is realizable, and F(5,13)
-is undecided. **[conjectured]** Every F(a,b) is realizable induced in both modes.
+So every F(a,b) with $n\le20$ is realizable induced in mode (b). In mode (a), F(5,13) was the only member left undecided by this search and the explicit families below. The subsequent construction covers every odd $3\le a\le b$ in mode (a). [Three-length proof](INDUCED5.md)
 
 ## The explicit families
 
@@ -95,5 +94,5 @@ This list of edges is exactly the $2m+1+4+3$ edges of F(3,2m+1). For $m=1$, chec
   $K_4$'s), in the induced setting. The other uses terminal-graph structure that neither model encodes. The latter would have
   to rule out configurations like $B_m$, which uses two sums that differ by 3 and the length 1, with every site in
   $[1,9m+2]$. **[remark]**
-- **[open]** Whether F(5,13), and F(a,b) with $a\ge5$ generally, is realizable induced with three lengths. The two-pair
-  question is settled for $n\le20$ by computation and for $a=3$ by $B_m$.
+- **[paper proof and exact computation]** Three lengths realize F(5,13) and every F(a,b) for odd $3\le a\le b$. [Construction and no-chord proof](INDUCED5.md)
+- **[open]** The two-pair question beyond the cases covered here ($n\le20$ by computation and $a=3$ by $B_m$).
