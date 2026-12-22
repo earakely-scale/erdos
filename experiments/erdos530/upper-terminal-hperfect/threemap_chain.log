@@ -1,0 +1,10 @@
+F_TTR(g=1): input=2397 quads=243833 max_pair=800 max_vertex=2254
+  ordinary: rule4_no=(-1, 1) F1=0 handoff=2397
+  final: rule4_yes=[('R', 0), ('T', 2), ('T', 1)] F=6 U=2391 E=1201 component=6v/9e alpha=2 x(V)=7/3
+F_TTT(g=1,k=4): input=2397 quads=241380 max_pair=402 max_vertex=1482
+  ordinary: rule4_no=None F1=0 handoff=2397
+  final: rule4_yes=[('T', 5), ('T', 4), ('T', 1)] F=6 U=2391 E=1200 component=6v/8e alpha=2 x(V)=7/3
+F_TTT(g=1,k=6): input=2395 quads=241381 max_pair=403 max_vertex=1483
+  ordinary: rule4_no=None F1=0 handoff=2395
+  final: rule4_yes=[('T', 7), ('T', 6), ('T', 1)] F=6 U=2389 E=1200 component=8v/10e alpha=3 x(V)=10/3
+All three two-stage replays passed.
