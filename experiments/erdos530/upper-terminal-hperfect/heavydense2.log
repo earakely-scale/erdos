@@ -1,0 +1,20 @@
+# HEAVYDENSE2 replay: p, t, n, |X|, M, m, t/m, t/n^2, Xsidon, D_sidon, strays(per base choice)
+p=17 V=62 sum_deg=640 coll_pairs=942 n0=72 n0(n0-1)=5112 K_geom=246 K_ret>1=192 chosen=13 n_final=48
+p=17 L=3 L^3=27 comparison max loads vs L^3: bose:0<L^3 arith:9<L^3 rand:0<L^3 sidon:1<L^3
+p=17 t=13 n=48 |X|=78 M=5155386 t/m=0.0057 t/n^2=0.0056 Xsidon=True Dsidon=True bose:strays=0,max=0 arith:strays=62,max=9 rand:strays=0,max=0 sidon:strays=1,max=1
+p=19 V=90 sum_deg=1166 coll_pairs=1590 n0=84 n0(n0-1)=6972 K_geom=310 K_ret>1=282 chosen=17 n_final=61
+p=19 L=3 L^3=27 comparison max loads vs L^3: bose:0<L^3 arith:27>=L^3 rand:1<L^3 sidon:1<L^3
+p=19 t=17 n=61 |X|=102 M=8041979 t/m=0.0060 t/n^2=0.0046 Xsidon=True Dsidon=True bose:strays=0,max=0 arith:strays=134,max=27 rand:strays=1,max=1 sidon:strays=5,max=1
+p=23 V=177 sum_deg=3370 coll_pairs=4258 n0=108 n0(n0-1)=11556 K_geom=410 K_ret>1=410 chosen=24 n_final=82
+p=23 L=3 L^3=27 comparison max loads vs L^3: bose:0<L^3 arith:19<L^3 rand:0<L^3 sidon:2<L^3
+p=23 t=24 n=82 |X|=144 M=17325077 t/m=0.0058 t/n^2=0.0036 Xsidon=True Dsidon=True bose:strays=0,max=0 arith:strays=197,max=19 rand:strays=0,max=0 sidon:strays=3,max=2
+p=29 V=367 sum_deg=9374 coll_pairs=11260 n0=144 n0(n0-1)=20592 K_geom=582 K_ret>1=582 chosen=43 n_final=123
+p=29 L=4 L^3=64 comparison max loads vs L^3: bose:0<L^3 arith:44<L^3 rand:1<L^3 sidon:3<L^3
+p=29 t=43 n=123 |X|=258 M=43502635 t/m=0.0065 t/n^2=0.0028 Xsidon=True Dsidon=True bose:strays=0,max=0 arith:strays=761,max=44 rand:strays=2,max=1 sidon:strays=24,max=3
+p=31 V=442 sum_deg=12122 coll_pairs=14406 n0=156 n0(n0-1)=24180 K_geom=646 K_ret>1=646 chosen=51 n_final=138
+p=31 L=4 L^3=64 comparison max loads vs L^3: bose:0<L^3 arith:38<L^3 rand:2<L^3 sidon:3<L^3
+p=31 t=51 n=138 |X|=306 M=56862402 t/m=0.0068 t/n^2=0.0027 Xsidon=True Dsidon=True bose:strays=0,max=0 arith:strays=929,max=38 rand:strays=7,max=2 sidon:strays=38,max=3
+p=37 V=725 sum_deg=22796 coll_pairs=26354 n0=192 n0(n0-1)=36672 K_geom=826 K_ret>1=826 chosen=77 n_final=172
+p=37 L=4 L^3=64 comparison max loads vs L^3: bose:0<L^3 arith:110>=L^3 rand:2<L^3 sidon:5<L^3
+p=37 t=77 n=172 |X|=462 M=116083529 t/m=0.0071 t/n^2=0.0026 Xsidon=True Dsidon=True bose:strays=0,max=0 arith:strays=2927,max=110 rand:strays=14,max=2 sidon:strays=95,max=5
+ALL_OK
