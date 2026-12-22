@@ -1,0 +1,9 @@
+Difference formula agrees with all directly enumerated gaps at steps 1, 2, 3, 7.
+Rich-label control: 401 rich sum or gap classes, 42 charged, 299828 distinct edge-free four-sets in the other classes.
+full fixture table=ordinary L=6 periods=50 input=212 live=54 rule1=143 rule4=936 rule5=15 core_edges=20 core_load=44..99 certified_core_wheels=2 wheel_certificate=12/5>2
+full fixture table=final L=6 periods=590 input=2372 live=559 rule1=1813 rule4=11119 rule5=0 core_edges=20 core_load=584..1179 certified_core_wheels=2 wheel_certificate=12/5>2
+Residue-8 removal: exactly the spoke of difference 5 mod 10 disappears on both wheels.
+p=50021 M=160134428224 L=6 T4_ordinary=36 T4_final=576 step=41 helpers=189764 target=5002 wheels=2501 edge_load=576..23120 nonedge_load=0 bitset_blocks=8 deletion/m>=2501/400168
+  previous L1=26: full progression of length 23616 excluded
+p=250007 M=4000224003136 L=7 T4_ordinary=49 T4_final=784 step=79 helpers=497780 target=25000 wheels=12500 edge_load=784..59934 nonedge_load=0 bitset_blocks=8 deletion/m>=3125/500014
+  previous L1=38: full progression of length 61936 excluded
