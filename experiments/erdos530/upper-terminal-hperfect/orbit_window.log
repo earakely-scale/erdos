@@ -1,0 +1,9 @@
+[exact computation] Ordinary last-refinement replays; EP rows are host families.
+W5 L=8 pools=1 helpers=0: U=384 family=64 N=1 w*=5 nu=64 N*w*nu=320 geom<=31 pair<=97 combined<=31
+W5 L=7 pools=2 helpers=1: U=616 family=96 N=2 w*=5 nu=96 N*w*nu=960 geom<=31 pair<=87 combined<=31
+S1 L=7 pools=1 helpers=1: U=458 family=192 N=4 w*=8 nu=48 N*w*nu=1536 geom<=252 pair<=241 combined<=241
+EP [1,37] cap=10: U=37 family=171 N=2 w*=22 nu=2 N*w*nu=88 geom<=22 pair<=44 combined<=22
+EP [1,46] cap=10: U=46 family=171 N=2 w*=28 nu=2 N*w*nu=112 geom<=28 pair<=54 combined<=28
+EP2 M(9,9) family: U=1667 family=4764 N=1 w*=94 nu=1 N*w*nu=94 geom<=346 pair<=802 combined<=346
+padded W5 L=6: U=1038 family=1 N=1 w*=862 nu=1 N*w*nu=862 geom<=2115832430623 pair<=19731023 combined<=1038
+  T=36 p=52489 stride=318 padding=332 initial_four_sets=26497 actual_greedy_window=862 tau=1

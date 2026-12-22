@@ -92,6 +92,8 @@ In terms of the terminal parameters:
 - DENSITY-type block layouts have $N$ = number of pools and $w^*=5$ (§3), so $\tau_{\rm nhp}\le5\nu_{\rm nhp}$ there, and P1's $o(m)$ bound on $\nu$ transfers to $\tau$.
 - **[open]** No bound on $N$ or on $w^*$ for general terminal graphs is proved here. Note that $w^*\le\max_r|U\cap(r-B_\sigma,r]|$ is a local density of $U$ at the atom's own scale $B_\sigma$, and $|U|\le24m$ (T0) bounds only its average. A host with $\Theta(m)$ disjoint atoms of distinct signatures whose orbit windows all hold $\Theta(m^{c})$ sites would defeat the bound. EP2 shows that such windows are forced once atoms are "Möbius-like".
 
+[ORBIT_WINDOW](ORBIT_WINDOW.md) proves $w^*=O(L(1+\sqrt{\max_\sigma B_\sigma/g_\sigma}))$ for terminal runs and constructs one with $N=\nu_{\rm nhp}=\tau_{\rm nhp}=1$, $\Delta=5$ and $w^*=\Theta(m)$ [paper proof].
+
 ## Reproduce
 
 ```
