@@ -1,0 +1,14 @@
+Excluded positive D for the eight recorded sites: [1, 252, 253, 254, 282, 283, 287, 288, 331, 336]
+k=3 L=8 |X|=161 pads=3929 |C|=8028 sum/diff maxima=30/100 pair bound=130 < 1024, vertex bound=6933 < 524288
+  all U four-sets=2137260: X=47822, mixed=159509, pads=1929929; edge-free touching pads=0
+  refiner: four Yes queries, zero deletions, 4096 edges (167 on X), isolated dummy
+k=5 L=8 |X|=487 pads=3589 |C|=7674 sum/diff maxima=97/296 pair bound=393 < 1024, vertex bound=63666 < 524288
+  all U four-sets=3117638: X=1073686, mixed=416357, pads=1627595; edge-free touching pads=0
+  refiner: four Yes queries, zero deletions, 4096 edges (507 on X), isolated dummy
+k=7 L=8 |X|=989 pads=3065 |C|=7128 sum/diff maxima=201/638 pair bound=839 < 1024, vertex bound=276310 < 524288
+  all U four-sets=11098741: X=9217469, mixed=627049, pads=1254223; edge-free touching pads=0
+  refiner: four Yes queries, zero deletions, 4096 edges (1031 on X), isolated dummy
+k=9 L=10 |X|=1667 pads=4661 |C|=10998 sum/diff maxima=339/1140 pair bound=1479 < 1600, vertex bound=821338 < 1024000
+  all U four-sets=44832897: X=40322307, mixed=1568241, pads=2942349; edge-free touching pads=0
+  query certificate: four Yes queries, zero deletions, 6400 edges (1739 on X), isolated dummy
+ALL CHECKS PASSED
