@@ -1,0 +1,27 @@
+# MOBTERM (t-3fe087a5bd): EP2's Moebius hosts as terminal graphs of the accepted refiner
+k=3 table=final L=7 (T1..T5=7,14,392,784,351232) M=L^16 m=L^8:
+    |X|=161 |C|=6108 additive 4-sets of C=1450705; recorded pairs F=[-11077643523543, -11077643523424, -8308232642449, -8308232642448, -5538821761607, -2769410880800, 2769410880800, 5538821761612] (centred; the run is on C + 11077643523544)
+    X-pairs per relation (R0,Rdelta,T1,TD)=[21, 23, 23, 100], pads=[763, 761, 761, 684]; run: 4 rule-4 'Yes', 0 removals, 5 steps; |U|=6100
+    terminal: |E|=3136 = 167 (G[X], equal to EP2's host graph) + 2969 pad K2s; Delta=4 < L; edge-free 4-sets=218806 <= Q4=47455841832; max pair load 116 < T4, max vertex load 1663 < T5
+    EP2 family in the terminal graph: 7 atoms; tau_family=1 (tau_f=1.0000), nu_family=1 (nu_nhp <= 1, EP2 s2); one signature [('R', 0), ('R', 5), ('T', 1), ('T', 119)], g=1, B_sigma=119
+k=5 table=final L=7 (T1..T5=7,14,392,784,351232) M=L^16 m=L^8:
+    |X|=487 |C|=5754 additive 4-sets of C=2397245; recorded pairs F=[-11077643523543, -11077643523406, -8308232642449, -8308232642448, -5538821761607, -2769410880800, 2769410880800, 5538821761612] (centred; the run is on C + 11077643523544)
+    X-pairs per relation (R0,Rdelta,T1,TD)=[79, 77, 55, 296], pads=[705, 707, 729, 488]; run: 4 rule-4 'Yes', 0 removals, 5 steps; |U|=5746
+    terminal: |E|=3136 = 507 (G[X], equal to EP2's host graph) + 2629 pad K2s; Delta=4 < L; edge-free 4-sets=1158994 <= Q4=47455841832; max pair load 380 < T4, max vertex load 15829 < T5
+    EP2 family in the terminal graph: 170 atoms; tau_family=2 (tau_f=1.6000), nu_family=1 (nu_nhp <= 1, EP2 s2); one signature [('R', 0), ('R', 5), ('T', 1), ('T', 137)], g=1, B_sigma=137
+k=3 table=ordinary L=12 (T1..T5=12,12,144,144,1728) M=L^16 m=L^8:
+    |X|=161 |C|=988 additive 4-sets of C=87966; recorded pairs F=[-61628086298345815, -61628086298345696, -46221064723759153, -46221064723759152, -30814043149172743, -15407021574586368, 15407021574586368, 30814043149172748] (centred; the run is on C + 61628086298345816)
+    X-pairs per relation (R0,Rdelta,T1,TD)=[21, 23, 23, 100], pads=[123, 121, 121, 44]; run: 4 rule-4 'Yes', 0 removals, 5 steps; |U|=980
+    terminal: |E|=576 = 167 (G[X], equal to EP2's host graph) + 409 pad K2s; Delta=4 < L; edge-free 4-sets=45501 <= Q4=17832200896512; max pair load 116 < T4, max vertex load 1663 < T5
+    EP2 family in the terminal graph: 7 atoms; tau_family=1 (tau_f=1.0000), nu_family=1 (nu_nhp <= 1, EP2 s2); one signature [('R', 0), ('R', 5), ('T', 1), ('T', 119)], g=1, B_sigma=119
+k=5 table=ordinary L=26 (T1..T5=26,26,676,676,17576) M=L^16 m=L^8:
+    |X|=487 |C|=4890 additive 4-sets of C=2037396; recorded pairs F=[-14536247633142958020267, -14536247633142958020130, -10902185724857218514992, -10902185724857218514991, -7268123816571479009969, -3634061908285739504981, 3634061908285739504981, 7268123816571479009974] (centred; the run is on C + 14536247633142958020268)
+    X-pairs per relation (R0,Rdelta,T1,TD)=[79, 77, 55, 296], pads=[597, 599, 621, 380]; run: 4 rule-4 'Yes', 0 removals, 5 steps; |U|=4882
+    terminal: |E|=2704 = 507 (G[X], equal to EP2's host graph) + 2197 pad K2s; Delta=4 < L; edge-free 4-sets=1114742 <= Q4=88088267687706624; max pair load 380 < T4, max vertex load 15829 < T5
+    EP2 family in the terminal graph: 170 atoms; tau_family=2 (tau_f=1.6000), nu_family=1 (nu_nhp <= 1, EP2 s2); one signature [('R', 0), ('R', 5), ('T', 1), ('T', 137)], g=1, B_sigma=137
+k=7 table=final L=8 (T1..T5=8,16,512,1024,524288) M=L^16 m=L^8:
+    |X|=989 |C|=7128 additive 4-sets of C=11303171; recorded pairs F=[-93824992237227, -93824992237072, -70368744177712, -70368744177711, -46912496118449, -23456248059221, 23456248059221, 46912496118454] (centred; the run is on C + 93824992237228)
+    X-pairs per relation (R0,Rdelta,T1,TD)=[159, 153, 113, 606], pads=[865, 871, 911, 418]; run: 4 rule-4 'Yes', 0 removals, 5 steps; |U|=7120
+    terminal: |E|=4096 = 1031 (G[X], equal to EP2's host graph) + 3065 pad K2s; Delta=4 < L; edge-free 4-sets=9174094 <= Q4=206158430208; max pair load 815 < T4, max vertex load 68425 < T5
+    EP2 family in the terminal graph: 1183 atoms; tau_family=3 (tau_f=2.2245), nu_family=1 (nu_nhp <= 1, EP2 s2); one signature [('R', 0), ('R', 5), ('T', 1), ('T', 155)], g=1, B_sigma=155
+ALL CHECKS PASSED

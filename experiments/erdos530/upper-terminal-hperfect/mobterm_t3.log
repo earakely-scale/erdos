@@ -1,0 +1,7 @@
+# MOBTERM part 2: (T2'), (T3), (T4) on mobterm.py's terminal graphs
+k=3 final L=7: |U|=6100; max non-edge sum mult 30, max non-edge diff mult 96; 2*30+1 and 96 <= J=588; C(|U|,2)=18601950 <= V=4Q4=189823367328; |U|^2=37210000 <= D, <= 1040 w^25
+k=5 final L=7: |U|=5746; max non-edge sum mult 97, max non-edge diff mult 292; 2*97+1 and 292 <= J=588; C(|U|,2)=16505385 <= V=4Q4=189823367328; |U|^2=33016516 <= D, <= 1040 w^25
+k=3 ordinary L=12: |U|=980; max non-edge sum mult 30, max non-edge diff mult 96; 2*30+1 and 96 <= J=1728; C(|U|,2)=479710 <= V=4Q4=71328803586048; |U|^2=960400 <= D, <= 1040 w^25
+k=5 ordinary L=26: |U|=4882; max non-edge sum mult 97, max non-edge diff mult 292; 2*97+1 and 292 <= J=8112; C(|U|,2)=11914521 <= V=4Q4=352353070750826496; |U|^2=23833924 <= D, <= 1040 w^25
+k=7 final L=8: |U|=7120; max non-edge sum mult 201, max non-edge diff mult 638; 2*201+1 and 638 <= J=768; C(|U|,2)=25343640 <= V=4Q4=824633720832; |U|^2=50694400 <= D, <= 1040 w^25
+ALL CHECKS PASSED

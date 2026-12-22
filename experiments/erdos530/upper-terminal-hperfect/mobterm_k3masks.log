@@ -1,0 +1,10 @@
+witness 0: mask 73f8, 106 vertices, type all-odd, w.x=208 = alpha_w+1=207+1, omits base vertex 0
+witness 1: mask 6de6, 128 vertices, type all-odd, w.x=252 = alpha_w+1=251+1, omits base vertex 1
+witness 2: mask 6f17, 108 vertices, type C4, w.x=212 = alpha_w+1=211+1, omits base vertex 2
+witness 3: mask 3c7d, 114 vertices, type all-odd, w.x=224 = alpha_w+1=223+1, omits base vertex 3
+witness 4: mask 726f, 114 vertices, type C4, w.x=224 = alpha_w+1=223+1, omits base vertex 4
+witness 5: mask 4adf, 114 vertices, type all-odd, w.x=224 = alpha_w+1=223+1, omits base vertex 5
+witness 6: mask 49bf, 108 vertices, type all-odd, w.x=212 = alpha_w+1=211+1, omits base vertex 6
+witness 7: mask 16df, 114 vertices, type all-odd, w.x=224 = alpha_w+1=223+1, omits base vertex 7
+witness 8: mask 2d7b, 106 vertices, type all-odd, w.x=208 = alpha_w+1=207+1, omits base vertex 8
+intersection of the nine witnesses: empty, so tau_nhp(G[X]) >= 2 while tau_family = 1

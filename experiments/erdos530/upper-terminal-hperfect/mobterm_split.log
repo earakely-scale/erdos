@@ -1,0 +1,7 @@
+# MOBTERM split of U's edge-free four-sets: X-only / pad-only / mixed
+k=3 table=final L=7: edge-free 4-sets of U=218806 = X-only 41509 + pad-only 177297 + mixed 0; max pair/vertex load U=(116, 1663) = X-only=(116, 1663); pad-only=(3, 585)
+k=5 table=final L=7: edge-free 4-sets of U=1158994 = X-only 1015498 + pad-only 143496 + mixed 0; max pair/vertex load U=(380, 15829) = X-only=(380, 15829); pad-only=(3, 520)
+k=3 table=ordinary L=12: edge-free 4-sets of U=45501 = X-only 41509 + pad-only 3992 + mixed 0; max pair/vertex load U=(116, 1663) = X-only=(116, 1663); pad-only=(3, 86)
+k=5 table=ordinary L=26: edge-free 4-sets of U=1114742 = X-only 1015498 + pad-only 99244 + mixed 0; max pair/vertex load U=(380, 15829) = X-only=(380, 15829); pad-only=(3, 438)
+k=7 table=final L=8: edge-free 4-sets of U=9174094 = X-only 8974176 + pad-only 199918 + mixed 0; max pair/vertex load U=(815, 68425) = X-only=(815, 68425); pad-only=(3, 625)
+ALL CHECKS PASSED
