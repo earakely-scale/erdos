@@ -25,8 +25,8 @@ So the obstruction of P6c Part 2 is exactly the $T_1\le5$ one. Once $T_1=6>5$, t
 
 ## [open]
 
-- Final-table rows at $L\ge8$, $k>1$ and other layout seeds were not run. The ratio's behaviour along the final table is untouched.
-- Exponents between $2^{21}$ and $2^{22}$ (a factor-$\sqrt2$ grid as in P6c) were not scanned, so $0.0123$ need not be the best ratio for this seed.
+- Later sections give the $L=6$ seed comparisons at $k=1,2$ and the $L=8$ seed-1 row at $k=1$. The ratio's asymptotic behaviour along the final table remains open.
+- P6ω below gives the finer-grid comparison for this seed at $k=1$.
 
 ## Reproducing
 
@@ -49,9 +49,35 @@ Same builder, probe and verifier, with $k=2$ pools (`density4_final6.py --k 2`; 
 - **[exact computation]** The $P=2^{22}$ layout passes every per-order assertion of `density4_random.replay` (via `density4_seeds.verify`) under all seven orders (lex, revlex, seed:1–5), with the same final $(E,U,t)$, $|E|=11520$.
 - **[exact computation]** $t=1146$, $M=12{,}394{,}995{,}817$, so $t/(MV)^{1/3}=0.0082$. For comparison only: the $k=1$ row above gives $0.0123$, and the ordinary-table $L=6$, $k=2$ row in DENSITY4_SEEDS.md has median $0.0389$ over five seeds (range $0.0329$–$0.0405$). Doubling $k$ doubles $t$, but $M$ grows by a factor of about $26.9$. The ratio therefore falls by $(2^3/26.9)^{1/3}\approx0.67$ **[arithmetic on these two rows]**. No trend in $k$ or $L$ is claimed from them.
 
-**[open]** Seeds 2–5 at $k=2$, a factor-$\sqrt2$ grid between $2^{21}$ and $2^{22}$, and $L\ge8$ were not run.
+**[open]** At $k=2$, the factor-$\sqrt2$ grid between $2^{21}$ and $2^{22}$ and levels $L\ge8$ remain to be tested.
 
 **Reproducing.** `python3 -IB density4_final6.py --k 2 > density4_final6_k2.log` (exponents 20–23). **Runtime: 14 min 05 s wall, peak RSS 7.7 GB** (`/usr/bin/time -v`). That figure was measured with a second copy running at the same time on a 4-core host; a single run should take less wall time. The second copy's output was byte-identical (sha256 `2f63fcf0…9bb7`). density4_final6.log ($k=1$) is unchanged.
+
+### Layout seeds 1–5 at $L=6$, $k=2$ (P6ω2)
+
+**[exact computation]** Each row scans $P=2^{20},2^{21},2^{22},2^{23}$ with $h=3$. The first passing $P$ is the smallest of those four values with zero bad pairs. At that $P$ the lex replay queried exactly the 20 marks under rule 4, all 1,146 hubs survived, and all 1,146 wheels were certified. For each seed the seven query orders (lex, reverse lex, and order seeds 1–5) gave the same final $(E,U,t)$, with $|E|=11{,}520$, $t=1{,}146$ and $V=221{,}184$.
+
+Each host has 7,036 vertices, above the verifier's 1,400-vertex cutoff for a brute-force cross-check. The four-set counts use the block index justified by [DENSITY3, Lemma 1](DENSITY3.md).
+
+| Layout seed | Bad pairs at the four grid points | First passing $P$ | $M$ | $t/(MV)^{1/3}$ | Wall (min:sec) | Peak RSS (GB) |
+|---|---|---|---:|---:|---:|---:|
+| 1 | 135, 30, 0, 0 | $2^{22}$ | 12,394,995,817 | 0.0082 | 14:05 | 7.7 |
+| 2 | 30, 120, 0, 0 | $2^{22}$ | 9,673,133,278 | 0.0089 | 12:23.88 | 7.90 |
+| 3 | 167, 30, 15, 0 | $2^{23}$ | 22,271,619,651 | 0.0067 | 12:39.53 | 7.94 |
+| 4 | 177, 30, 0, 0 | $2^{22}$ | 13,153,218,689 | 0.0080 | 11:02.57 | 7.93 |
+| 5 | 30, 15, 0, 15 | $2^{22}$ | 9,667,385,998 | 0.0089 | 11:49.67 | 7.94 |
+
+**[arithmetic on the five seeds]** At $k=2$ the minimum, median and maximum ratios are **0.0067, 0.0082 and 0.0089**. At $k=1$ on the same grid they are **0.0120, 0.0123 and 0.0148** (P6g). Seed 3 moved from $2^{22}$ to $2^{23}$ and seed 4 from $2^{21}$ to $2^{22}$. The other three seeds first passed at $2^{22}$ for both pool counts. Seed 5 passed at $2^{22}$ and had 15 bad pairs at $2^{23}$, so increasing $P$ by one grid step can lose the initial-load condition. The dependence on $k$ beyond these two values remains open.
+
+**Measurement.** The preliminary seed-2 probe (`python3 -IB density4_final_k1.py --k 2 measure 6 2 22`) found 5,362,467 four-sets and zero bad pairs in 1 min 31 s with a peak RSS of 3.81 GB. A second run gave byte-identical stdout. Seed 1's time and memory are from P6h above. Seeds 2–5 ran one at a time. Their wall times and peak RSS (decimal GB) come from GNU time for the entire row, including verification.
+
+To reproduce seed 2 from this directory, run the commands below. Set `seed` to 3, 4 or 5 to compare another row. Timing goes to stderr.
+
+```sh
+seed=2
+/usr/bin/time -v python3 -IB density4_final_k1.py --k 2 row 6 "$seed" 20 21 22 23 > replay.log
+cmp replay.log "density4_final_k2_seed${seed}.log"
+```
 
 ## P6g: layout seeds 2–5 at $L=6$, and the row $L=8$, $k=1$
 
@@ -90,7 +116,7 @@ Extrapolation: four-sets fall slowly as $P$ grows and are $3.37$, $3.27$, $3.23\
 ### [open]
 
 - Seeds 2–5 at $L=8$ were not run (about 23 min and 12 GB each). Neither was $L\ge10$. Extrapolating the measured growth, $L=10$ would be roughly $4\times$ the $L=8$ build, over the 40 min / 8 GB guide; that is a guess from two levels, not a measurement.
-- No factor-$\sqrt2$ grid between $2^{21}$ and $2^{22}$ was run, at either level. Since the spread across seeds comes from the grid step, a finer grid would likely narrow it.
+- P6ω below includes the midpoint $2^{21.5}$ at $L=6$. A finer grid at $L=8$ remains open.
 
 ## Reproducing (P6g)
 
