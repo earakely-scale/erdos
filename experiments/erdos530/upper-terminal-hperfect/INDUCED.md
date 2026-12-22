@@ -95,4 +95,4 @@ This list of edges is exactly the $2m+1+4+3$ edges of F(3,2m+1). For $m=1$, chec
   to rule out configurations like $B_m$, which uses two sums that differ by 3 and the length 1, with every site in
   $[1,9m+2]$. **[remark]**
 - **[paper proof and exact computation]** Three lengths realize F(5,13) and every F(a,b) for odd $3\le a\le b$. [Construction and no-chord proof](INDUCED5.md)
-- **[open]** The two-pair question beyond the cases covered here ($n\le20$ by computation and $a=3$ by $B_m$).
+- **[paper proof]** Two sums and two lengths induce every $F(a,b)$ for odd $5\le a\le b$, extending $B_m$ to all odd $3\le a\le b$. [Construction and no-chord proof](INDUCED_B.md)

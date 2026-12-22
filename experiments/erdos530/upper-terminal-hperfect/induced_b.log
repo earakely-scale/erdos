@@ -1,0 +1,4 @@
+F(5,15) sites [72, 40, 35, 77, 73, 74, 75, 76, 3, 4, 5, 107, 10, 102, 15, 97, 20, 92, 25, 87, 30, 82]
+sums [112, 117], lengths [37, 1], edges 24
+All 496 odd pairs 5 <= a <= b <= 65 passed full induced edge equality.
+All 32 boundary cases a = 3 matched family_b and passed full induced edge equality.
