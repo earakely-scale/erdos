@@ -1,0 +1,42 @@
+## k = L = 3: n = 161, 15 witnesses (7 family, 8 new from the MOBTERM masks)
+  closure paths per witness: min 2, max 3; every closure path met is contained whole
+  section-2 cover y = 1/2 on [-7894, 6709, 6727] (total 3/2) covers every witness
+  packing LP (HiGHS, numerical) 1.125000; exact feasible packing sum = 9/8 = 1.125000, support 9 witnesses, all certified by ep3.check_atom_full
+  covering LP (HiGHS, numerical) 1.125000; exact feasible cover sum = 9/8 = 1.125000
+  => tau_f(witness family) = 9/8 exactly (LP duality)
+  => 9/8 <= tau*_nhp(G[X]) <= 3/2
+  packing support (weight: size): 1/8:128, 1/8:106, 1/8:114, 1/8:108, 1/8:114, 1/8:108, 1/8:106, 1/8:114, 1/8:114
+  cover support (site: weight): 6828:1/8, 6837:1/8, 6846:1/8, 7899:1/8, 7908:1/8, 7917:1/8, 8970:1/8, 8979:1/8, 8988:1/8
+  exhaustive k=3: 63 odd-K4 subdivisions of G[X] (all lifts of K4-subdivision subgraphs of H, 2..3 closure paths each), 63 certified non-h-perfect by ep3.check_atom_full
+  exact packing LP over the 63 certified: 9/8 = 1.125000
+  exact covering LP over all 63 odd-K4 subdivisions: 9/8 = 1.125000  (support: 6828:1/8, 6837:1/8, 6846:1/8, 7899:1/8, 7908:1/8, 7917:1/8, 8970:1/8, 8979:1/8, 8988:1/8)
+  => 9/8 <= tau*_nhp(G[X]) <= 9/8
+
+## k = L = 5: n = 487, 170 witnesses (170 family)
+  closure paths per witness: min 2, max 2; every closure path met is contained whole
+  section-2 cover y = 1/2 on [-9123, -9082, -7890, -7849, 10321] (total 5/2) covers every witness
+  packing LP (HiGHS, numerical) 1.600000; exact feasible packing sum = 8/5 = 1.600000, support 5 witnesses, all certified by ep3.check_atom_full
+  covering LP (HiGHS, numerical) 1.600000; exact feasible cover sum = 8/5 = 1.600000
+  => tau_f(witness family) = 8/5 exactly (LP duality)
+  => 8/5 <= tau*_nhp(G[X]) <= 5/2
+  packing support (weight: size): 1/5:232, 1/5:232, 2/5:232, 1/5:232, 3/5:158
+  cover support (site: weight): -13098:3/5, 9087:1/5, 9096:1/5, 9114:1/5, 11571:1/5, 11589:1/5
+
+## k = L = 7: n = 989, 1183 witnesses (1183 family)
+  closure paths per witness: min 2, max 2; every closure path met is contained whole
+  section-2 cover y = 1/2 on [-10270, -8934, -8875, 10328, 11671, 11723, 13066] (total 7/2) covers every witness
+  packing LP (HiGHS, numerical) 2.224490; exact feasible packing sum = 109/49 = 2.224490, support 11 witnesses, all certified by ep3.check_atom_full
+  covering LP (HiGHS, numerical) 2.224490; exact feasible cover sum = 109/49 = 2.224490
+  => tau_f(witness family) = 109/49 exactly (LP duality)
+  => 109/49 <= tau*_nhp(G[X]) <= 7/2
+  packing support (weight: size): 2/7:334, 1/7:334, 1/7:334, 2/7:334, 1/7:334, 10/49:264, 10/49:264, 5/49:264, 5/49:264, 5/49:264, 25/49:218
+  cover support (site: weight): -17615:25/49, 10293:5/49, 10302:5/49, 10320:5/49, 11679:1/7, 11688:1/7, 11706:1/7, 11724:1/7, 14460:1/7, 14487:1/7, 14505:1/7, 15855:5/49, 15864:5/49, 15891:5/49, 15909:5/49
+
+## EP4 hosts (ep4.build): column-member incidence, uniform fractional packing
+  k=3: n=219, 3 column members, max site incidence 3 <= C(k,2)+m(k-1) = 5; uniform packing 1 >= mk/(k+2m) = 3/5 = 0.6000; k/2 = 3/2
+  k=5: n=641, 20 column members, max site incidence 14 <= C(k,2)+m(k-1) = 18; uniform packing 10/7 >= mk/(k+2m) = 10/9 = 1.1111; k/2 = 5/2
+  k=7: n=1283, 63 column members, max site incidence 33 <= C(k,2)+m(k-1) = 39; uniform packing 21/11 >= mk/(k+2m) = 21/13 = 1.6154; k/2 = 7/2
+  k=9: n=2145, 144 column members, max site incidence 60 <= C(k,2)+m(k-1) = 68; uniform packing 12/5 >= mk/(k+2m) = 36/17 = 2.1176; k/2 = 9/2
+  k=11: n=3227, 275 column members, max site incidence 95 <= C(k,2)+m(k-1) = 105; uniform packing 55/19 >= mk/(k+2m) = 55/21 = 2.6190; k/2 = 11/2
+  k=13: n=4529, 468 column members, max site incidence 138 <= C(k,2)+m(k-1) = 150; uniform packing 78/23 >= mk/(k+2m) = 78/25 = 3.1200; k/2 = 13/2
+  k=15: n=6051, 735 column members, max site incidence 189 <= C(k,2)+m(k-1) = 203; uniform packing 35/9 >= mk/(k+2m) = 105/29 = 3.6207; k/2 = 15/2
