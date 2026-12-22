@@ -1,0 +1,24 @@
+constants: c0=0.48318644<0.484 kappa=5.8701 kappa_ord=0.5824 kappa'=5.9306 kappa'_ord=0.9959
+p= 7 n= 42 t= 49 u=arith  Delta=    48 Q=141367 M=6820958: |X|=294 P=1764 U=82 E2=54964 quads=12740 (no in-wheel pair 12508) avg load=170.177 max load=249 L2 bound=55.537 L3 bound=9.379
+p= 7 n= 42 t= 49 u=rand4  Delta=   195 Q=141367 M=27601907: |X|=294 P=1764 U=346 E2=12540 quads=2643 (no in-wheel pair 2572) avg load=34.993 max load=62 L2 bound=6.295 L3 n/a
+p= 7 n= 42 t= 49 u=randsq Delta=  1179 Q=141367 M=166707035: |X|=294 P=1764 U=1160 E2=3540 quads=434 (no in-wheel pair 419) avg load=5.701 max load=14 L2 bound=0.000 L3 n/a
+p= 7 n= 42 t= 49 u=sidon  Delta=  4778 Q=141367 M=675486868: |X|=294 P=1764 U=1764 E2=1764 quads=0 (no in-wheel pair 0) avg load=0.000 max load=0 L2 bound=0.000 L3 n/a
+p=11 n= 66 t=121 u=arith  Delta=   120 Q=348823 M=41945966: |X|=726 P=7260 U=170 E2=498868 quads=118782 (no in-wheel pair 118214) avg load=651.317 max load=973 L2 bound=198.529 L3 bound=22.877
+p=11 n= 66 t=121 u=rand4  Delta=   482 Q=348823 M=168219892: |X|=726 P=7260 U=900 E2=91636 quads=20733 (no in-wheel pair 20546) avg load=113.201 max load=257 L2 bound=25.333 L3 n/a
+p=11 n= 66 t=121 u=randsq Delta=  7153 Q=348823 M=2495218125: |X|=726 P=7260 U=5214 E2=12668 quads=1330 (no in-wheel pair 1315) avg load=7.245 max load=23 L2 bound=0.000 L3 n/a
+p=11 n= 66 t=121 u=sidon  Delta= 45906 Q=348823 M=16013155844: |X|=726 P=7260 U=7260 E2=7260 quads=0 (no in-wheel pair 0) avg load=0.000 max load=0 L2 bound=0.000 L3 n/a
+p=13 n= 78 t=169 u=arith  Delta=   168 Q=487111 M=81956426: |X|=1014 P=12168 U=214 E2=1138912 quads=273284 (no in-wheel pair 272468) avg load=1074.824 max load=1839 L2 bound=323.159 L3 bound=31.876
+p=13 n= 78 t=169 u=rand4  Delta=   673 Q=487111 M=327947481: |X|=1014 P=12168 U=1280 E2=193324 quads=44633 (no in-wheel pair 44367) avg load=175.018 max load=455 L2 bound=39.038 L3 n/a
+p=13 n= 78 t=169 u=randsq Delta= 13864 Q=487111 M=6753428682: |X|=1014 P=12168 U=8936 E2=20612 quads=2079 (no in-wheel pair 2069) avg load=8.162 max load=30 L2 bound=0.000 L3 n/a
+p=13 n= 78 t=169 u=sidon  Delta=111836 Q=487111 M=54476667574: |X|=1014 P=12168 U=12168 E2=12168 quads=0 (no in-wheel pair 0) avg load=0.000 max load=0 L2 bound=0.000 L3 n/a
+p=17 n=102 t=289 u=arith  Delta=   288 Q=832807 M=240056618: |X|=1734 P=27744 U=302 E2=4307200 quads=1043836 (no in-wheel pair 1042372) avg load=2404.549 max load=3724 L2 bound=710.940 L3 bound=54.376
+p=17 n=102 t=289 u=rand4  Delta=  1135 Q=832807 M=945444147: |X|=1734 P=27744 U=2138 E2=636684 quads=150157 (no in-wheel pair 149669) avg load=345.257 max load=945 L2 bound=79.813 L3 bound=13.798
+p=17 n=102 t=289 u=randsq Delta= 41351 Q=832807 M=34437610459: |X|=1734 P=27744 U=21514 E2=43820 quads=3974 (no in-wheel pair 3963) avg load=9.142 max load=34 L2 bound=0.000 L3 n/a
+p=17 n=102 t=289 u=sidon  Delta=458425 Q=832807 M=381779757177: |X|=1734 P=27744 U=27744 E2=27744 quads=0 (no in-wheel pair 0) avg load=0.000 max load=0 L2 bound=0.000 L3 n/a
+disjoint lines p= 7: n=42 t=7 M=35348 t/m=0.0372: X Sidon incl. doubles (P=U=0, no four-sets)
+disjoint lines p=11: n=66 t=11 M=87216 t/m=0.0372: X Sidon incl. doubles (P=U=0, no four-sets)
+disjoint lines p=13: n=78 t=13 M=121790 t/m=0.0373: X Sidon incl. doubles (P=U=0, no four-sets)
+disjoint lines p=17: n=102 t=17 M=208218 t/m=0.0373: X Sidon incl. doubles (P=U=0, no four-sets)
+disjoint lines p=31: n=186 t=31 M=707276 t/m=0.0369: X Sidon incl. doubles (P=U=0, no four-sets)
+disjoint lines p=61: n=366 t=61 M=2679566 t/m=0.0373: X Sidon incl. doubles (P=U=0, no four-sets)
+all rows asserted: (L1) (L2) on 16 rows, (L3) on 5 rows
