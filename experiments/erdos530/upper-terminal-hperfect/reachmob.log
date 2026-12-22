@@ -1,0 +1,13 @@
+published k=3 M=33232930569601 sites=6108 core=161 core_edges=167
+  ordinary level=49: queries=0 F=0 U=6108 edges=0 degree=0 input_quads=1450705 nonedge_sum/diff=785/785 J=7203
+  final level=7: queries=4 F=8 U=6100 edges=3136 degree=4 input_quads=1450705 nonedge_sum/diff=30/96 J=588
+published k=5 M=33232930569601 sites=5754 core=487 core_edges=507
+  ordinary level=49: queries=0 F=0 U=5754 edges=0 degree=0 input_quads=2397245 nonedge_sum/diff=785/785 J=7203
+  final level=7: queries=4 F=8 U=5746 edges=3136 degree=4 input_quads=2397245 nonedge_sum/diff=97/292 J=588
+active k=3 M=208827064576 sites=5244 core=161 core_edges=167
+  ordinary level=26: queries=4 F=8 U=5236 edges=2704 degree=4 input_quads=957460 nonedge_sum/diff=30/96 J=2028
+  final level=6: queries=4 F=8 U=5236 edges=2704 degree=4 input_quads=957460 nonedge_sum/diff=30/96 J=312
+active k=5 M=208827064576 sites=4890 core=487 core_edges=507
+  ordinary level=26: queries=4 F=8 U=4882 edges=2704 degree=4 input_quads=1937838 nonedge_sum/diff=97/292 J=2028
+  final level=6: queries=4 F=8 U=4882 edges=2704 degree=4 input_quads=1937838 nonedge_sum/diff=97/292 J=312
+ALL CHECKS PASSED
