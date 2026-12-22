@@ -195,7 +195,13 @@ most six sites.
 **[open]** Reachability of this host from $[M]$ through the preceding
 reductions is a separate question. The example prevents a general
 $o(m)$ estimate for the raw product at the last refinement. The deletion
-number itself equals one here.
+number itself equals one here. [ORBIT_REACH](ORBIT_REACH.md) extends
+BOUND §4 to all widths. It gives $w^*=o(m)$ on full-chain outputs only when
+every $B_\sigma=o(m^{7/4})$, so it is vacuous at this host's
+$B_\sigma\approx3M/4$, and the failing step is the edge term of BOUND (1)
+[paper proof]. Any realization must carry all but $O(m^{7/8})$ middle unit
+pairs as edges of the preceding output. One unit record Yes supplies
+such a matching, so reachability stays **[open]**.
 
 ## Larger replays [exact computation]
 

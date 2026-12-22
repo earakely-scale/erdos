@@ -1,0 +1,11 @@
+Part A: (R1)-(R3) integer checks
+BOUND prime row p=50021: m=400168 l=26 u_max[m:15917 floor(m^1.5):398779 M/64:1253588 3M/4+31:8684725 M:10028246] W*=254907576 m^2/(225l)=27373406 m^2/l=6159016470 B_orbit=120100821199 B/W*=471 u_max(B)>=4m:True
+BOUND prime row p=250007: m=2000056 l=38 u_max[m:42935 floor(m^1.5):1609775 M/64:7566718 3M/4+31:52422970 M:60532812] W*=4366474227 m^2/(225l)=467862456 m^2/l=105269052714 B_orbit=3000168002383 B/W*=687 u_max(B)>=4m:True
+ORBIT_WINDOW L=6: m=1679616 l=36 u_max[m:38302 floor(m^1.5):1374692 M/64:6185692 3M/4+31:42855021 M:49484697] W*=3249660558 m^2/(225l)=348285173 m^2/l=78364164096 B_orbit=2115832430623 B/W*=651 u_max(B)>=4m:True
+ORBIT_WINDOW L=7: m=5764801 l=49 u_max[m:82692 floor(m^1.5):4041592 M/64:24753643 3M/4+31:171496990 M:198027634] W*=28161383481 m^2/(225l)=3014324768 m^2/l=678223072849 B_orbit=24924697927231 B/W*=885 u_max(B)>=4m:True
+ORBIT_WINDOW L=8: m=16777216 l=64 u_max[m:161100 floor(m^1.5):10287636 M/64:82298549 3M/4+31:570178929 M:658385860] W*=182768056013 m^2/(225l)=19546873382 m^2/l=4398046511104 B_orbit=211106232533023 B/W*=1155 u_max(B)>=4m:True
+Part B: ORBIT_WINDOW L=6 host under the preceding refinement
+band L=6: P=166 four-sets=13695=C(P,2) span=16524588064 edge_free_with_unit_matching=0 l=36
+preceding l=36: terminal at once, record=0 edges=0 output=host |host|=1058 four-sets=26497
+control l'=14: one rule-4 Yes on unit mark (1, 2); record=2 sites, edges=202 all of gap 1, including all 166 middle pairs; live=host minus the 2 recorded sites, live+record=host
+all assertions passed
