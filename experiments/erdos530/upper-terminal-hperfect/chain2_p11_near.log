@@ -1,0 +1,6 @@
+p=11 n=66 span(D')=87205 (<= 21 n^2) groups kept 121/121 after 0 alteration rounds, |I|=242, |C|=5456 core=3146 helpers=2310 max(C)=25272906214830 stage1 ordinary l=14 stage2 ordinary L=6 T4=36
+kinds {4: 1210, 2: 105875, 0: 1276275}; max load of a core-touching pair other than wheel edges/boosters: 35 (< T4=36)
+four-sets 1383360: all-core 1210, mixed 105875, all-helper 1276275; max pair load 65 (< l^2=196), max vertex load 2320 (< l^3=2744); max mixed-pair load 5, max core vertex load 180
+stage 1: 1 step, U1 = C, F1 empty, no edges
+stage 2: 8605 steps, |U2|=3732, F2 empty, 1660 edges all 4no; 121/121 kept wheels induced W5 and isolated
+published counts asserted
