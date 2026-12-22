@@ -1,0 +1,40 @@
+test_small: 390 repaired sets checked Sidon by brute force (ell = 3, 4, 5); ALL OK
+== active row k=3, M=208827064576, m=456976, ceil(4m/5)=365581, marks [1, 120, 17402255676, 17402255677, 34804511099, 52206766487, 87011277249, 104413532642]
+  stage 1 p=456959 g=19: primitive h 228478, h with >=3 marks 31, >=4 0, max 3 (h=g^371)
+  stage 1 p=456949 g=7: primitive h 152280, h with >=3 marks 15, >=4 0, max 3 (h=g^8099)
+  stage 1 p=456923 g=2: primitive h 228460, h with >=3 marks 21, >=4 0, max 3 (h=g^17315)
+  stage 1 over the 60 largest primes p <= m (down to 456151): max marks in one image 3, images with >=4 marks 0
+  stage 2 p=456959 a=371, extra marks 1:
+p=456959 n=208811070722 M=208827064576 h=g^371 lam=14760 d=16055: marks in the image [34804511099, 87011277249, 104413532642]
+extra marks added: [1]; marks not added in this sub-run: [120, 17402255676, 17402255677, 52206766487]
+disjoint conflicts (lower bound on deletions from this image) 83221; slack |A|+extra-ceil(4m/5) = 91378; deletion-only repair of this lifted image cannot reach ceil(4m/5): False; elements with a second lift in [1,M]: 35
+one-extra-mark conflicts per extra mark: {1: 228056}
+distinct conflicts 114028, removed 86020 (core-site hits 0); |I| = 370939 vs ceil(4m/5) = 365581; density |I|/m = 0.8117; meets (H1) size: True
+  stage 2 p=456959 a=371, extra marks 2:
+p=456959 n=208811070722 M=208827064576 h=g^371 lam=14760 d=16055: marks in the image [34804511099, 87011277249, 104413532642]
+extra marks added: [1, 120]; marks not added in this sub-run: [17402255676, 17402255677, 52206766487]
+disjoint conflicts (lower bound on deletions from this image) 92799; slack |A|+extra-ceil(4m/5) = 91379; deletion-only repair of this lifted image cannot reach ceil(4m/5): True; elements with a second lift in [1,M]: 35
+one-extra-mark conflicts per extra mark: {1: 228056, 120: 228354}
+distinct conflicts 228206, removed 130761 (core-site hits 0); |I| = 326199 vs ceil(4m/5) = 365581; density |I|/m = 0.7138; meets (H1) size: False
+== published row k=3, M=33232930569601, m=5764801, ceil(4m/5)=4611841, marks [1, 120, 2769410881095, 2769410881096, 5538821761937, 8308232642744, 13847054404344, 16616465285156]
+  stage 1 p=5764799 g=17: primitive h 2660664, h with >=3 marks 30, >=4 0, max 3 (h=g^231071)
+  stage 1 p=5764793 g=3: primitive h 2592000, h with >=3 marks 36, >=4 0, max 3 (h=g^17315)
+  stage 1 p=5764783 g=3: primitive h 1915392, h with >=3 marks 17, >=4 0, max 3 (h=g^285821)
+  stage 1 over the 3 largest primes p <= m (down to 5764783): max marks in one image 3, images with >=4 marks 0
+  stage 2 p=5764799 a=231071, extra marks 1:
+p=5764799 n=33232901745602 M=33232930569601 h=g^231071 lam=5685078 d=858684: marks in the image [2769410881096, 5538821761937, 16616465285156]
+extra marks added: [1]; marks not added in this sub-run: [120, 2769410881095, 8308232642744, 13847054404344]
+disjoint conflicts (lower bound on deletions from this image) 1052097; slack |A|+extra-ceil(4m/5) = 1152958; deletion-only repair of this lifted image cannot reach ceil(4m/5): False; elements with a second lift in [1,M]: 6
+one-extra-mark conflicts per extra mark: {1: 2881545}
+distinct conflicts 1440773, removed 1087260 (core-site hits 0); |I| = 4677539 vs ceil(4m/5) = 4611841; density |I|/m = 0.8114; meets (H1) size: True
+  stage 2 p=5764799 a=231071, extra marks 2:
+p=5764799 n=33232901745602 M=33232930569601 h=g^231071 lam=5685078 d=858684: marks in the image [2769410881096, 5538821761937, 16616465285156]
+extra marks added: [1, 120]; marks not added in this sub-run: [2769410881095, 8308232642744, 13847054404344]
+disjoint conflicts (lower bound on deletions from this image) 1171345; slack |A|+extra-ceil(4m/5) = 1152959; deletion-only repair of this lifted image cannot reach ceil(4m/5): True; elements with a second lift in [1,M]: 6
+one-extra-mark conflicts per extra mark: {1: 2881545, 120: 2881087}
+distinct conflicts 2881318, removed 1650084 (core-site hits 0); |I| = 4114716 vs ceil(4m/5) = 4611841; density |I|/m = 0.7138; meets (H1) size: False
+ALL CHECKS PASSED
+
+real	2m22.521s
+user	2m16.324s
+sys	0m6.305s
