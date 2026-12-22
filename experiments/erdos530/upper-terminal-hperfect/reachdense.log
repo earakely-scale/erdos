@@ -1,0 +1,17 @@
+formula for psi matches brute force on Erdos-Turan sets p = 5, 7, 13 (every x off I)
+  mark pair (1,120): 676 additive four-sets inside the host alone, ordinary T4=676
+active k=3 M=208827064576 m=456976 (ell,L)=(26,6) |I_ET|=p=323123 density p/m=0.7071 |host & I_ET|=1 |C|=|host u I_ET|=328366
+  psi on the 161 core sites: min=36073 median=39314 max=39875
+  psi on 1000 random sites of [1,M] off I_ET: min=20917 median=52813 max=90905
+  ordinary: T1=26 T3=676 T5=17576 |F|<=151553 survival allowance T5+15|F|+3T1-4=2290945; core sites with psi above it: 0; above T5 alone: 161
+  ordinary: local records r_x needed for a core site to survive: min=1229 max=1482
+  final: T1=6 T3=288 T5=221184 |F|<=656732 survival allowance T5+15|F|+3T1-4=10072178; core sites with psi above it: 0; above T5 alone: 0
+  final: local records r_x needed for a core site to survive: min=0 max=0
+published k=3 M=33232930569601 m=5764801 (ell,L)=(49,7) |I_ET|=p=4076299 density p/m=0.7071 |host & I_ET|=1 |C|=|host u I_ET|=4082406
+  psi on the 161 core sites: min=534627 median=539103 max=540427
+  psi on 1000 random sites of [1,M] off I_ET: min=256999 median=660266 max=1145848
+  ordinary: T1=49 T3=2401 T5=117649 |F|<=999772 survival allowance T5+15|F|+3T1-4=15114372; core sites with psi above it: 0; above T5 alone: 161
+  ordinary: local records r_x needed for a core site to survive: min=27789 max=28176
+  final: T1=7 T3=392 T5=351232 |F|<=6998410 survival allowance T5+15|F|+3T1-4=105327399; core sites with psi above it: 0; above T5 alone: 161
+  final: local records r_x needed for a core site to survive: min=12226 max=12612
+ALL CHECKS PASSED
