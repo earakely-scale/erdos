@@ -97,18 +97,18 @@ private lemma sum_sq_sub_difference {ι : Type*} (s : Finset ι) (f : ι → ℝ
       Finset.sum_congr rfl fun _ _ => by ring
     _ = _ := by rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
 
-/-- If the sum of squared distances to the set is the same at every vertex, the points
-lie on a circle centered at the arithmetic mean of their coordinates. -/
-theorem cospherical_of_sum_sq_dist_eq {A : Finset ℝ²}
-    (h : ∀ p ∈ A, ∀ q ∈ A, (∑ z ∈ A, dist p z ^ 2) = ∑ z ∈ A, dist q z ^ 2) :
-    Cospherical (A : Set ℝ²) := by
+/-- Points of `B` with equal squared-distance sums to `A` lie on a circle about
+the centroid of `A`. -/
+theorem cospherical_subset_of_sum_sq_dist_eq {A B : Finset ℝ²} (hBA : B ⊆ A)
+    (h : ∀ p ∈ B, ∀ q ∈ B, (∑ z ∈ A, dist p z ^ 2) = ∑ z ∈ A, dist q z ^ 2) :
+    Cospherical (B : Set ℝ²) := by
   classical
-  rcases A.eq_empty_or_nonempty with rfl | hne
+  rcases B.eq_empty_or_nonempty with rfl | hne
   · exact ⟨0, 0, by simp⟩
   obtain ⟨q, hq⟩ := hne
   let mean (i : Fin 2) := (∑ z ∈ A, z i) / A.card
   let c : ℝ² := !₂[mean 0, mean 1]
-  have hk : (A.card : ℝ) ≠ 0 := by exact_mod_cast (Finset.card_ne_zero.mpr ⟨q, hq⟩)
+  have hk : (A.card : ℝ) ≠ 0 := by exact_mod_cast (Finset.card_ne_zero.mpr ⟨q, hBA hq⟩)
   have hm (i : Fin 2) : (A.card : ℝ) * mean i = ∑ z ∈ A, z i := by
     dsimp [mean]
     field_simp
@@ -122,6 +122,13 @@ theorem cospherical_of_sum_sq_dist_eq {A : Finset ℝ²}
   simp only [dist_sq_eq, c, Matrix.cons_val_zero, Matrix.cons_val_one]
   apply mul_left_cancel₀ hk
   linear_combination hrow - hx - hy
+
+/-- If the sum of squared distances to the set is the same at every vertex, the points
+lie on a circle centered at the arithmetic mean of their coordinates. -/
+theorem cospherical_of_sum_sq_dist_eq {A : Finset ℝ²}
+    (h : ∀ p ∈ A, ∀ q ∈ A, (∑ z ∈ A, dist p z ^ 2) = ∑ z ∈ A, dist q z ^ 2) :
+    Cospherical (A : Set ℝ²) :=
+  cospherical_subset_of_sum_sq_dist_eq (Finset.Subset.refl _) h
 
 private lemma ratio_le_one_of_distanceSet_eq {A B : Finset ℝ²} (f : ℝ² ≃ᵈ ℝ²)
     (hf : f '' (A : Set ℝ²) = B) (hD : distanceSet A = distanceSet B)
@@ -177,20 +184,40 @@ private lemma pairSum_erase {A : Finset ℝ²} {p : ℝ²} (hp : p ∈ A) :
     Finset.sum_congr rfl fun q _ => by rw [dist_comm q p]]
   ring
 
+/-- If deleting any point of `B` preserves the full distance set of `A` and yields
+mutually similar erasures, then the deleted points are cospherical. -/
+theorem cospherical_subset_of_similar_erasures {A B : Finset ℝ²} (hBA : B ⊆ A)
+    (hc : 3 ≤ A.card) (hD : ∀ p ∈ B, distanceSet (A.erase p) = distanceSet A)
+    (hall : ∀ p ∈ B, ∀ q ∈ B, DilationEquivSimilar (A.erase p) (A.erase q)) :
+    Cospherical (B : Set ℝ²) := by
+  classical
+  apply cospherical_subset_of_sum_sq_dist_eq hBA
+  intro p hp q hq
+  have hsize : 1 < (A.erase p).card := by rw [Finset.card_erase_of_mem (hBA hp)]; omega
+  obtain ⟨u, v, hu, hv, huv⟩ := Finset.one_lt_card_iff.mp hsize
+  have hd := pairSum_eq_of_similar (hall p hp q hq) ((hD p hp).trans (hD q hq).symm)
+    ⟨_, dist_mem_distanceSet hu hv huv⟩
+  linarith [pairSum_erase (hBA hp), pairSum_erase (hBA hq)]
+
+/-- At most `2 * distinctDistances A + 1` points can give mutually similar
+one-point erasures retaining all the distances of `A`. -/
+theorem card_le_of_similar_erasures {A B : Finset ℝ²} (hBA : B ⊆ A)
+    (hc : 3 ≤ A.card) (hD : ∀ p ∈ B, distanceSet (A.erase p) = distanceSet A)
+    (hall : ∀ p ∈ B, ∀ q ∈ B, DilationEquivSimilar (A.erase p) (A.erase q)) :
+    B.card ≤ 2 * distinctDistances A + 1 := by
+  have hcircle := cospherical_subset_of_similar_erasures hBA hc hD hall
+  have hmono : distinctDistances B ≤ distinctDistances A :=
+    Finset.card_le_card (Finset.image_subset_image (Finset.offDiag_mono hBA))
+  have hcard := card_le_two_mul_distinctDistances_add_one_of_cospherical hcircle
+  omega
+
 /-- If every deletion retains all distances and the deletions are mutually similar,
 the original planar set lies on a circle. -/
 theorem cospherical_of_similar_erasures {A : Finset ℝ²} (hc : 3 ≤ A.card)
     (hD : ∀ p ∈ A, distanceSet (A.erase p) = distanceSet A)
     (hall : ∀ p ∈ A, ∀ q ∈ A, DilationEquivSimilar (A.erase p) (A.erase q)) :
-    Cospherical (A : Set ℝ²) := by
-  classical
-  apply cospherical_of_sum_sq_dist_eq
-  intro p hp q hq
-  have hsize : 1 < (A.erase p).card := by rw [Finset.card_erase_of_mem hp]; omega
-  obtain ⟨u, v, hu, hv, huv⟩ := Finset.one_lt_card_iff.mp hsize
-  have hd := pairSum_eq_of_similar (hall p hp q hq) ((hD p hp).trans (hD q hq).symm)
-    ⟨_, dist_mem_distanceSet hu hv huv⟩
-  linarith [pairSum_erase hp, pairSum_erase hq]
+    Cospherical (A : Set ℝ²) :=
+  cospherical_subset_of_similar_erasures (Finset.Subset.refl _) hc hD hall
 
 /-- Every optimal set at the upper end of this plateau has two non-similar deletions. -/
 theorem exists_nonsimilar_erasures_of_plateau {n : ℕ} (hn : 2 ≤ n) {A : Finset ℝ²}
