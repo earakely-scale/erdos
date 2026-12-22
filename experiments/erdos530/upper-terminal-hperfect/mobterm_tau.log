@@ -1,0 +1,16 @@
+G[X] = embed_mobius(3,3,9,5,5,30,5): 161 vertices, 167 edges, 15 routed paths (3 closure)
+every routed path has odd length [5, 9, 23, 29, 31]; path interiors have degree 2; E(G[X]) = union of path edges; G[X] triangle-free
+G[X] itself bipartite: False
+witness 0: mask 73f8, 106 vertices, all-odd, w.x = 208 = alpha_w + 1
+witness 1: mask 6de6, 128 vertices, all-odd, w.x = 252 = alpha_w + 1
+witness 2: mask 6f17, 108 vertices, C4, w.x = 212 = alpha_w + 1
+witness 3: mask 3c7d, 114 vertices, all-odd, w.x = 224 = alpha_w + 1
+witness 4: mask 726f, 114 vertices, C4, w.x = 224 = alpha_w + 1
+witness 5: mask 4adf, 114 vertices, all-odd, w.x = 224 = alpha_w + 1
+witness 6: mask 49bf, 108 vertices, all-odd, w.x = 212 = alpha_w + 1
+witness 7: mask 16df, 114 vertices, all-odd, w.x = 224 = alpha_w + 1
+witness 8: mask 2d7b, 106 vertices, all-odd, w.x = 208 = alpha_w + 1
+lower bound: no vertex lies in all nine witnesses; exact min hitting set of the nine = 2
+upper bound hypotheses: for all 2116 sets S = {interior of closure path a, interior of closure path b} (all three pairs {a,b}), S hits all nine witnesses, G[X]-S is not bipartite, and G[X]-S-v is bipartite for every interior vertex v of the third closure path
+example S = {6709, 6727} (sites; first interior vertices of closure paths (0, 8), (2, 6))
+tau_nhp(G[X]) = 2 at k=3 (upper bound: MOBTERM_TAU.md section 2 [paper proof] on these hypotheses)
