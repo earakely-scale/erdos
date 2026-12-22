@@ -1,0 +1,15 @@
+EP3C: w.x > alpha_w on every triangle-free odd-K4 subdivision with all path lengths <= 7
+path order: 01 02 03 12 13 23
+
+type      certified  exception
+all-odd        3861          0
+star           6804          0
+C4             3645        243
+total certified 14310; exceptions 243 (C4 with both matching paths of length 1)
+alpha_w re-checked by brute force on 1603 cases with n <= 16
+
+gap w.x - alpha_w (section-1 Z, certify's Z, same B?): count
+  C4       1 1 True : 3645
+  all-odd  1 1 True : 3861
+  star     1 1 True : 6804
+asserted: every gap is exactly 1; every Z has exactly one light edge per path

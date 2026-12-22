@@ -47,7 +47,7 @@ So $x\in H(G[U])$ for every triangle-free odd-$K_4$ except the C4 type in which 
 - A path has a "gap" (an edge with both ends outside $S$) exactly when both of its ends are outside $S$.
 - Every face needs exactly one gap. But a face avoiding $S$'s branch vertex, or any face if $S$ has none, has three gaps. That is a contradiction.
 
-For the star and C4 types, $w\cdot x>\alpha_w$ is [exact computation], per member, by `cover.alpha_dp`. This agrees with the Barahona–Mahjoub / Gerards–Shepherd description of t-perfect $K_4$ subdivisions, but that theorem is recalled here, not re-derived. h-perfect = t-perfect on triangle-free graphs.
+For the star and C4 types, $w\cdot x>\alpha_w$ is [exact computation], per member, by `cover.alpha_dp`. This agrees with the Barahona–Mahjoub / Gerards–Shepherd description of t-perfect $K_4$ subdivisions, but that theorem is recalled here, not re-derived. h-perfect = t-perfect on triangle-free graphs. [EP3C.md](EP3C.md) now proves $\alpha_w=w\cdot x-1$ on paper for all three types and checks it exactly for all path lengths $\le9$.
 
 ## 2. Results [exact computation]
 
