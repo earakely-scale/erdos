@@ -13,18 +13,18 @@ Labels: **[paper proof]**, **[exact computation]**, **[cited]**, **[open]**.
 
 | $k$ | $\nu_{\rm nhp}$ | $\tau^*_{\rm nhp}(G[X])$ | $\tau_{\rm nhp}(G[X])$ |
 |---|---|---|---|
-| 3 | 1 | **$=9/8$** [exact computation, §3] | $=2$ (P9i, t-66e68d8b38, pending review) |
-| 5 | 1 | $8/5\le\tau^*\le5/2$ | $\ge2$ (EP2) |
-| 7 | 1 | $109/49\approx2.224\le\tau^*\le7/2$ | $\ge3$ (EP2/MOBTERM) |
+| 3 | 1 | **$=9/8$** [exact computation, §3] | $=2$ (P9i, [MOBTERM_TAU](MOBTERM_TAU.md)) |
+| 5 | 1 | **$=7/4$** ([FRACCOVER2](FRACCOVER2.md)) | $\ge2$ (EP2) |
+| 7 | 1 | **$=267/112$** ([FRACCOVER2](FRACCOVER2.md)) | $\ge3$ (EP2/MOBTERM) |
 | every odd $k\ge3$, EP4 hosts | 1 | $\frac{k(k-1)}{2(2k-1)}\le\tau^*\le k/2$ [paper proof, §§2, 4] | $\ge(k-1)/2$ (EP3 §3 + EP4 §4 + EP3C) |
 
-- Rows $k=3,5,7$ are EP2's searched hosts `ep2.embed_mobius(k,k,9,5,5,30,5)` (the hosts MOBTERM uses). Their lower bounds are [exact computation]: fractional packings of certified witnesses, verified in exact rationals (§3).
+- Rows $k=3,5,7$ are EP2's searched hosts `ep2.embed_mobius(k,k,9,5,5,30,5)` (the hosts MOBTERM uses). The equalities combine exact fractional packings of certified witnesses with covers of every non-h-perfect induced subgraph (§3 for $k=3$, [FRACCOVER2](FRACCOVER2.md) for $k=5,7$).
 - The last row is EP4's explicit two-pair hosts (sums $\{0,5\}$, lengths $\{1,13k\}$), one for every odd $k$. These are different graphs from EP2's searched placements and from MOBTERM's terminal instances. Whether they arise as terminal graphs is **[open]** (EP2 §6).
 - $\nu_{\rm nhp}\le1$ is EP2 §2 [paper proof, cited]; it needs only an induced odd subdivision of $M(k,k)$, so it covers both host families (EP4 §4). It is $\ge1$ because certified witnesses exist.
 
 **What this says about route (b).** A fractional or half-integral cover beats the integral one at small $k$: $\tau^*=9/8$ against $\tau=2$ at $k=3$. It also comes with a half-integral cover of size $k/2$ for every odd $k$.
 - It does **not** give $\tau^*=O(\nu)$. On EP4's hosts $\nu_{\rm nhp}=1$ while $\tau^*_{\rm nhp}\ge k(k-1)/(2(2k-1))\sim k/4$ [paper proof, §4]. So $\tau^*_{\rm nhp}=\Theta(k)$ with $\nu_{\rm nhp}=1$, and route (b) fails on these two-pair hosts for unbounded $k$.
-- For **terminal** graphs the data say less. MOBTERM's $k=7$ terminal row only forces $c^*\ge109/49$ in a fractional analogue $\tau^*\le c^*\nu$ (§4).
+- For **terminal** graphs the data say less. MOBTERM's $k=7$ terminal row forces $c^*\ge267/112$ in a fractional analogue $\tau^*\le c^*\nu$ ([FRACCOVER2 §2](FRACCOVER2.md)).
 
 ## 2. Upper bound $\tau^*_{\rm nhp}\le k/2$, half-integral, every odd $k$ [paper proof]
 
@@ -64,7 +64,7 @@ For $k=3,5,7$ (the EP2 Part 2 / MOBTERM hosts, $n=161,487,989$) the script:
 | 5 | 170 (family) | $8/5$ | 5 witnesses |
 | 7 | 1183 (family) | $109/49$ | 11 witnesses |
 
-The witness families at $k=5,7$ are not exhaustive. So $8/5$ and $109/49$ are lower bounds for $\tau^*_{\rm nhp}$, and $k/2$ (§2) is the upper bound. The cover found by the LP covers the family only, not necessarily all atoms.
+The witness families at $k=5,7$ are not exhaustive. So $8/5$ and $109/49$ are lower bounds for $\tau^*_{\rm nhp}$, and $k/2$ (§2) is the upper bound. The cover found by this LP is certified only on the family. The full-host equalities in §1 use the larger packings and the short-face cover check of [FRACCOVER2](FRACCOVER2.md).
 
 - **Criterion-3 assertions.** At $k=3$ a missing certificate on any of the 63 fails the run, and both counts are asserted to be 63. The exact values $9/8$ ($k=3$, family and exhaustive), $8/5$, $109/49$ are asserted, with packing = cover. The HiGHS decimals in the log are labelled numerical; only the `Fraction` values are exact.
 
@@ -82,7 +82,7 @@ Runtime: 12.8 s wall for $k=3,5,7$ plus the EP4 incidence check (shared 4-core h
 **Consequences.**
 - **COVER §5 route (b) on these hosts [answered].** The fractional cover avoids the integral gap at $k=3$ ($9/8$ vs $2$) and has a half-integral cover of size $k/2$ for every $k$. That matches the integral lower bound $(k-1)/2$ up to $+1/2$ and halves P9i's integral upper bound $k-1$. But it does **not** give a constant: on EP4's two-pair hosts $\tau^*_{\rm nhp}=\Theta(k)$ while $\nu_{\rm nhp}=1$.
 - **EP2's searched hosts ($k=3,5,7$).** The values in §3 are exact for the witness families. EP2's Part 1 log gives the family's $\tau_f$ in $H$ itself as $1,\ 1.6,\ 2.2245,\ 2.8532,\ 3.4834,\ 4.1143$ for $k=3,\dots,13$. Those are HiGHS values, **numerical** only, not exactly verified here; only $k\le7$ is exact (§3).
-- **Terminal graphs and MOBTERM's $c\ge3$ [unchanged].** MOBTERM's bound is an integral statement from $\tau_{\rm family}=3$ at $k=7$. In a fractional analogue $\tau^*\le c^*\nu$ on terminal graphs, the $k=7$ terminal row only forces $c^*\ge109/49$ [exact computation, on MOBTERM's terminal $k=7$ row via MOBTERM §4's pads/dummy remark: pads are $K_2$ and the dummy is isolated, so they carry no atom]. The linear bound above is for EP4's hosts, which are not known to be terminal graphs, so it says nothing more about $c^*$.
+- **Terminal graphs and MOBTERM's $c\ge3$ [unchanged].** MOBTERM's bound is an integral statement from $\tau_{\rm family}=3$ at $k=7$. In a fractional analogue $\tau^*\le c^*\nu$ on terminal graphs, the $k=7$ terminal row forces $c^*\ge267/112$ by the full-host equality. The cover extends by zero on the disjoint pads and dummy, and the packing stays in $G[X]$ ([FRACCOVER2 §2](FRACCOVER2.md)). The linear bound above is for EP4's hosts, which are not known to be terminal graphs, so it says nothing more about $c^*$.
 - Not claimed: anything about terminal graphs beyond these hosts, or about general $o(m)$ criteria.
 
 ## Reproduce
