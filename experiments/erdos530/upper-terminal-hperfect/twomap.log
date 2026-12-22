@@ -1,0 +1,42 @@
+TWOMAP: D0=7, N0=9
+regression (TR d=s=1, coincident edge, root 0, n0=3): 3 distinct sets, no repeats
+signature T = {T_d1, T_d2}, d1 < d2 <= D0, connected U with min U = 0, |U| <= N0
+  T d=(1,2): connected sets 511, new candidate atoms 1
+  T d=(1,3): connected sets 3375, new candidate atoms 0
+  T d=(1,4): connected sets 7726, new candidate atoms 13
+  T d=(1,5): connected sets 11222, new candidate atoms 0
+  T d=(1,6): connected sets 13022, new candidate atoms 9
+  T d=(1,7): connected sets 13594, new candidate atoms 0
+  T d=(2,3): connected sets 5581, new candidate atoms 17
+  T d=(2,4): connected sets 511, new candidate atoms 0
+  T d=(2,5): connected sets 12174, new candidate atoms 16
+  T d=(2,6): connected sets 3375, new candidate atoms 0
+  T d=(2,7): connected sets 13670, new candidate atoms 3
+  T d=(3,4): connected sets 11492, new candidate atoms 32
+  T d=(3,5): connected sets 13098, new candidate atoms 0
+  T d=(3,6): connected sets 511, new candidate atoms 0
+  T d=(3,7): connected sets 13702, new candidate atoms 0
+  T d=(4,5): connected sets 13590, new candidate atoms 13
+  T d=(4,6): connected sets 5581, new candidate atoms 0
+  T d=(4,7): connected sets 13702, new candidate atoms 0
+  T d=(5,6): connected sets 13702, new candidate atoms 0
+  T d=(5,7): connected sets 13702, new candidate atoms 0
+  T d=(6,7): connected sets 13702, new candidate atoms 0
+T total: 197543 connected sets, 104 distinct candidate atoms tested; among the tested candidates odd-K4 found 0, non-h-perfect 0
+signature TR = {T_d, R_s}, d <= D0, s in {0,1}, connected U inside [-W, W], W = N0*D0 + D0 + 1, |U| <= N0
+  TR d=1,s=0: connected sets 33485, new candidate atoms 1
+  TR d=1,s=1: connected sets 33389, new candidate atoms 0
+  TR d=2,s=0: connected sets 31055, new candidate atoms 0
+  TR d=2,s=1: connected sets 33389, new candidate atoms 0
+  TR d=3,s=0: connected sets 31055, new candidate atoms 0
+  TR d=3,s=1: connected sets 30959, new candidate atoms 0
+  TR d=4,s=0: connected sets 28625, new candidate atoms 0
+  TR d=4,s=1: connected sets 30959, new candidate atoms 0
+  TR d=5,s=0: connected sets 28625, new candidate atoms 0
+  TR d=5,s=1: connected sets 28529, new candidate atoms 0
+  TR d=6,s=0: connected sets 26195, new candidate atoms 0
+  TR d=6,s=1: connected sets 28529, new candidate atoms 0
+  TR d=7,s=0: connected sets 26195, new candidate atoms 0
+  TR d=7,s=1: connected sets 26099, new candidate atoms 0
+TR total: 417088 connected sets, 1 distinct candidate atoms tested; among the tested candidates odd-K4 found 0, non-h-perfect 0
+RESULT: no tested candidate atom (non-bipartite, no clique cutset) is non-h-perfect or contains an odd-K4, in either two-map signature in this range
