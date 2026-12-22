@@ -1,0 +1,16 @@
+host            L table    k t s rho rectangles N D collisions representations live killed
+DENSITY         6 ordinary 1 36 36 1 0 630 630 0 0 0 0
+DENSITY         6 ordinary 2 72 71 36/71 0 1260 1260 0 0 0 0
+DENSITY         6 final    1 576 576 1 0 165600 165600 0 0 0 0
+DENSITY helpers 6 ordinary 1 35 35 1 0 595 595 0 0 0 0
+DENSITY2        6 ordinary 1 32 32 1 0 496 469 24 864 792 0
+DENSITY2        8 ordinary 1 60 60 1 0 1770 1693 74 2664 2442 0
+DENSITY2        8 ordinary 2 120 119 60/119 0 3540 3386 148 5328 4884 0
+DENSITY2        6 final    1 564 564 1 0 158766 111109 55314 1991304 1825362 0
+DENSITY2_TIES   6 ordinary 1 31 31 1 0 465 426 38 1368 1254 0
+DENSITY2_TIES   8 ordinary 2 118 117 59/117 0 3422 3064 348 12528 11484 0
+DENSITY2_TIES   6 final    1 563 563 1 0 158203 101043 69230 2492280 2284590 0
+shared columns  6 ordinary 3 14 6 7/9 12 26 15 12 432 430 2
+full layout L=6 ordinary: elementary kT=1296, shared-offset cap=3328/3
+full layout L=6 final: elementary kT=331776, shared-offset cap=910024/3
+All eleven DENSITY3 rows and the shared-column control passed.
