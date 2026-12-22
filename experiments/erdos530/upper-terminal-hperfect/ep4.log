@@ -1,0 +1,21 @@
+# EP4 (t-6aa6d6c2b4): explicit induced odd subdivisions of M(k,k) in two-pair hosts, all formulas
+# s=5 g=2 h=6 delta=5; X0=h k+3, Y0=g k+1, D=(h+s+g)k+5-s=13k+0, F0=3D; n=(55k^2-18k-3)/2
+k  n      D=B   bridges(crossing+extra)  closure lengths min..max  Delta  checks
+3  219    39    3+2                     53..57                   4      fast+ep2.check_embedding
+5  641    65    10+3                     89..95                   4      fast+ep2.check_embedding
+7  1283   91    21+4                     125..133                  4      fast+ep2.check_embedding
+9  2145   117   36+5                     161..171                  4      fast+ep2.check_embedding
+11 3227   143   55+6                     197..209                  4      fast
+13 4529   169   78+7                     233..247                  4      fast
+15 6051   195   105+8                     269..285                  4      fast
+17 7793   221   136+9                     305..323                  4      fast
+19 9755   247   171+10                    341..361                  4      fast
+21 11937  273   210+11                    377..399                  4      fast
+23 14339  299   253+12                    413..437                  4      fast
+25 16961  325   300+13                    449..475                  4      fast
+
+control k=5: one crossing bridge replaced by the straight row -> fast_check / ep2.check_embedding: rejected / rejected
+control k=7: one crossing bridge replaced by the straight row -> fast_check / ep2.check_embedding: rejected / rejected
+
+Every row: G[X] equals the routed odd subdivision of M(k,k) (recomputed from the sites), Delta(G[X]) = 4,
+signed colouring holds, the k x k grid is subdivided; n, D, lengths and bridge counts match the closed forms.

@@ -93,7 +93,7 @@ Hence $\tau_{\rm col}\ge(k-1)/2$, and so $\tau_{\rm family}\ge\tau_{\rm col}\ge(
 
 EP2 §4 conjectures that there is no $f$ with $\tau\le f(\nu,\Delta)$ on two-pair hosts. **The conclusion survives when restricted to non-h-perfect atoms**, which is the family BOUND actually needs.
 - For $k\le9$: $\nu_{\rm nhp}=1$ and $\tau_{\rm nhp}\ge(k-1)/2$ at $\Delta=4$ [exact computation + EP2 §2 paper proof].
-- For all odd $k$: the claim reduces to EP2 §5 item 1 (the embedding) plus the paper step $w\cdot x>\alpha_w$ for long C4-type odd-$K_4$s. Until both are done it remains **[conjectured]**.
+- For all odd $k$: the claim reduces to EP2 §5 item 1 (the embedding) plus the paper step $w\cdot x>\alpha_w$ for long C4-type odd-$K_4$s. Until both are done it remains **[conjectured]**. [EP4.md](EP4.md) (P9d) now proves the embedding for all odd $k$ (with $B=13k$) and lifts §3's count to the host, so the claim is conditional only on P9c (t-4043da80f3).
 
 EP2 §6's reading is unchanged: these hosts have $\tau\le k=O(\sqrt n)$, so they do not threaten an $o(n)$ deletion set. What they show is that any bound for terminal graphs must use the scale ($B$, or the window count $w$), not just $\nu$ and $\Delta$.
 

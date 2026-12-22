@@ -66,7 +66,7 @@ Inside $H$ alone (Part 1 of the log) the same family gives $\tau_{\rm family}=(k
 
 ## 5. What is missing
 
-1. **Embedding for all $k$** [open on paper; computed for $k\le9$]. A paper version of the routing, i.e. an explicit placement of the $\delta$-jump crossings for the $k$ closure paths, would make the family infinite. The router's cost grows quickly with $k$: $k=9$ takes 67 s.
+1. **Embedding for all $k$** [open on paper; computed for $k\le9$]. A paper version of the routing, i.e. an explicit placement of the $\delta$-jump crossings for the $k$ closure paths, would make the family infinite. The router's cost grows quickly with $k$: $k=9$ takes 67 s. [EP4.md](EP4.md) (P9d) now gives such an explicit placement for every odd $k$, with $B=D=13k$ and a case-by-case no-chord proof, checked exactly for $k\le25$.
 2. **$\tau_{\rm family}\ge(k-1)/2$ for all $k$** [open on paper; exact for $k\le13$ in $H$ and $k\le9$ in the hosts]. A natural route: if $|Z|<(k-1)/2$, some row-pair loop $A$ avoids $Z$. One then needs two $Z$-free disjoint chords of the right parity outside $A$, using $Z$-free columns and the middle row.
 
 Whether the atoms used are **non-h-perfect** is not checked, so $\tau$ for the family of minimal non-h-perfect subgraphs in these hosts stays **[open]**. $\nu_{\rm nhp}\le1$ does hold (§2).
