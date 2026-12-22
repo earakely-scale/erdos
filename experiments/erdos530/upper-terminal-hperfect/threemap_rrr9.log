@@ -1,0 +1,136 @@
+THREEMAP: D=5, N0=9, types=RRR
+certificate check W5: alpha, x(V) = (2, Fraction(11, 5))
+paper family F_TTT (THREEMAP §2.1): sigma = {T_g, T_gk, T_g(k+1)}, U = g*[0, k+1], k even; each row also asserts every one-vertex deletion is almost bipartite
+  g=1 k=4: alpha=2, x(V)=7/3
+  g=1 k=6: alpha=3, x(V)=10/3
+  g=1 k=8: alpha=4, x(V)=13/3
+  g=1 k=10: alpha=5, x(V)=16/3
+  g=1 k=12: alpha=6, x(V)=19/3
+  g=1 k=14: alpha=7, x(V)=22/3
+  g=1 k=16: alpha=8, x(V)=25/3
+  g=1 k=18: alpha=9, x(V)=28/3
+  g=1 k=20: alpha=10, x(V)=31/3
+  g=2 k=4: alpha=2, x(V)=7/3
+  g=2 k=6: alpha=3, x(V)=10/3
+  g=2 k=8: alpha=4, x(V)=13/3
+  g=2 k=10: alpha=5, x(V)=16/3
+  g=2 k=12: alpha=6, x(V)=19/3
+  g=2 k=14: alpha=7, x(V)=22/3
+  g=2 k=16: alpha=8, x(V)=25/3
+  g=2 k=18: alpha=9, x(V)=28/3
+  g=2 k=20: alpha=10, x(V)=31/3
+  g=3 k=4: alpha=2, x(V)=7/3
+  g=3 k=6: alpha=3, x(V)=10/3
+  g=3 k=8: alpha=4, x(V)=13/3
+  g=3 k=10: alpha=5, x(V)=16/3
+  g=3 k=12: alpha=6, x(V)=19/3
+  g=3 k=14: alpha=7, x(V)=22/3
+  g=3 k=16: alpha=8, x(V)=25/3
+  g=3 k=18: alpha=9, x(V)=28/3
+  g=3 k=20: alpha=10, x(V)=31/3
+paper family F_TTR (THREEMAP §2.2): sigma = {T_g, T_2g, R_0}, U = g*{-3,-1,0,1,2,3}; each row also asserts every one-vertex deletion is almost bipartite
+  g=1: alpha=2, x(V)=7/3
+  g=2: alpha=2, x(V)=7/3
+  g=3: alpha=2, x(V)=7/3
+  g=4: alpha=2, x(V)=7/3
+  g=5: alpha=2, x(V)=7/3
+  g=6: alpha=2, x(V)=7/3
+  g=7: alpha=2, x(V)=7/3
+  g=8: alpha=2, x(V)=7/3
+  g=9: alpha=2, x(V)=7/3
+  g=10: alpha=2, x(V)=7/3
+  RRR s=(0,1,2): connected sets 827, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,1,3): connected sets 4456, new candidates 4 (almost bipartite 4), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,1,4): connected sets 7718, new candidates 8 (almost bipartite 8), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,1,5): connected sets 11827, new candidates 3 (almost bipartite 3), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,1,6): connected sets 15212, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,1,7): connected sets 19742, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,1,8): connected sets 23273, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,1,9): connected sets 27825, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,1,10): connected sets 31358, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,2,3): connected sets 4786, new candidates 5 (almost bipartite 5), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,2,4): connected sets 1100, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,2,5): connected sets 11285, new candidates 4 (almost bipartite 4), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,2,6): connected sets 5951, new candidates 3 (almost bipartite 3), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,2,7): connected sets 19012, new candidates 2 (almost bipartite 2), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,2,8): connected sets 12559, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,2,9): connected sets 27012, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,2,10): connected sets 19635, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,3,4): connected sets 8371, new candidates 4 (almost bipartite 4), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,3,5): connected sets 11282, new candidates 2 (almost bipartite 2), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,3,6): connected sets 3759, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,3,7): connected sets 17755, new candidates 2 (almost bipartite 2), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,3,8): connected sets 21185, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,3,9): connected sets 21046, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,3,10): connected sets 29095, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,4,5): connected sets 12532, new candidates 2 (almost bipartite 2), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,4,6): connected sets 6389, new candidates 2 (almost bipartite 2), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,4,7): connected sets 18490, new candidates 2 (almost bipartite 2), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,4,8): connected sets 4032, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,4,9): connected sets 25191, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,4,10): connected sets 17848, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,5,6): connected sets 15907, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,5,7): connected sets 18959, new candidates 1 (almost bipartite 1), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,5,8): connected sets 21869, new candidates 1 (almost bipartite 1), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,5,9): connected sets 25139, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,5,10): connected sets 6691, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,6,7): connected sets 20483, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,6,8): connected sets 13212, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,6,9): connected sets 21376, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,6,10): connected sets 18532, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,7,8): connected sets 23969, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,7,9): connected sets 26965, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,7,10): connected sets 29779, new candidates 1 (almost bipartite 1), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,8,9): connected sets 28567, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,8,10): connected sets 20329, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(0,9,10): connected sets 32054, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,2,3): connected sets 775, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,2,4): connected sets 3543, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,2,5): connected sets 7688, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,2,6): connected sets 10726, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,2,7): connected sets 15168, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,2,8): connected sets 18676, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,2,9): connected sets 23227, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,2,10): connected sets 26760, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,2,11): connected sets 31312, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,3,4): connected sets 3651, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,3,5): connected sets 3434, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,3,6): connected sets 9481, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,3,7): connected sets 18638, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,3,8): connected sets 17158, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,3,9): connected sets 32277, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,3,10): connected sets 25159, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,3,11): connected sets 40902, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,4,5): connected sets 7688, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,4,6): connected sets 10168, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,4,7): connected sets 3707, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,4,8): connected sets 16689, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,4,9): connected sets 21133, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,4,10): connected sets 20133, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,4,11): connected sets 29043, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,5,6): connected sets 10715, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,5,7): connected sets 18638, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,5,8): connected sets 16638, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,5,9): connected sets 6366, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,5,10): connected sets 23338, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,5,11): connected sets 38983, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,6,7): connected sets 15168, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,6,8): connected sets 17895, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,6,9): connected sets 21133, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,6,10): connected sets 24074, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,6,11): connected sets 6639, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,7,8): connected sets 18631, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,7,9): connected sets 32277, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,7,10): connected sets 20241, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,7,11): connected sets 38983, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,8,9): connected sets 23227, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,8,10): connected sets 25900, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,8,11): connected sets 29043, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,9,10): connected sets 26714, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,9,11): connected sets 40902, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+  RRR s=(1,10,11): connected sets 31312, new candidates 0 (almost bipartite 0), non-h-perfect 0 (+0 realizing an earlier hit)
+RRR total: 1648337 connected sets, 46 distinct candidates, 0 non-h-perfect (0 minimal)
+RRR parameter tuples realizing a non-h-perfect graph: none
+SUMMARY (type, connected sets, distinct candidates, non-h-perfect, minimal):
+  RRR 1648337 46 0 0
+published census asserted

@@ -1,0 +1,82 @@
+# THREEMAP §4 (t-176a3b09c8): F_TTT / F_TTR atoms as induced components of terminal graphs
+F_TTR(g=1) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[-3, -1, 0, 1, 2, 3] |C|=147 additive 4-sets of C=1063; F=6 sites; X-pairs per map [4, 4, 2], pads [21, 22, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=141; terminal |E|=76 = 9 (G[X] = G_sigma(X)) + 67 pad K2s; Delta=4 < 5
+    edge-free 4-sets=44 <= Q4=1171875000; max pair load 3 < T4, max vertex load 13 < T5
+    terminal G[X]: alpha=2, certificate x(V)=7/3 > alpha (not h-perfect); edge witnesses per map {'R0': 2, 'T1': 4, 'T2': 3}; signature ['R0', 'T1', 'T2']
+F_TTR(g=2) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[-6, -2, 0, 2, 4, 6] |C|=147 additive 4-sets of C=1063; F=6 sites; X-pairs per map [4, 4, 2], pads [21, 22, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=141; terminal |E|=76 = 9 (G[X] = G_sigma(X)) + 67 pad K2s; Delta=4 < 5
+    edge-free 4-sets=44 <= Q4=1171875000; max pair load 3 < T4, max vertex load 13 < T5
+    terminal G[X]: alpha=2, certificate x(V)=7/3 > alpha (not h-perfect); edge witnesses per map {'R0': 2, 'T2': 4, 'T4': 3}; signature ['R0', 'T2', 'T4']
+F_TTR(g=3) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[-9, -3, 0, 3, 6, 9] |C|=147 additive 4-sets of C=1063; F=6 sites; X-pairs per map [4, 4, 2], pads [21, 22, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=141; terminal |E|=76 = 9 (G[X] = G_sigma(X)) + 67 pad K2s; Delta=4 < 5
+    edge-free 4-sets=44 <= Q4=1171875000; max pair load 3 < T4, max vertex load 13 < T5
+    terminal G[X]: alpha=2, certificate x(V)=7/3 > alpha (not h-perfect); edge witnesses per map {'R0': 2, 'T3': 4, 'T6': 3}; signature ['R0', 'T3', 'T6']
+F_TTT(g=1,k=4) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[0, 1, 2, 3, 4, 5] |C|=147 additive 4-sets of C=1013; F=6 sites; X-pairs per map [5, 2, 1], pads [20, 23, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=141; terminal |E|=75 = 8 (G[X] = G_sigma(X)) + 67 pad K2s; Delta=3 < 5
+    edge-free 4-sets=42 <= Q4=1171875000; max pair load 3 < T4, max vertex load 16 < T5
+    terminal G[X]: alpha=2, certificate x(V)=7/3 > alpha (not h-perfect); edge witnesses per map {'T1': 5, 'T4': 2, 'T5': 1}; signature ['T1', 'T4', 'T5']
+F_TTT(g=1,k=6) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[0, 1, 2, 3, 4, 5, 6, 7] |C|=145 additive 4-sets of C=1013; F=6 sites; X-pairs per map [7, 2, 1], pads [18, 23, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=139; terminal |E|=75 = 10 (G[X] = G_sigma(X)) + 65 pad K2s; Delta=3 < 5
+    edge-free 4-sets=38 <= Q4=1171875000; max pair load 2 < T4, max vertex load 13 < T5
+    terminal G[X]: alpha=3, certificate x(V)=10/3 > alpha (not h-perfect); edge witnesses per map {'T1': 7, 'T6': 2, 'T7': 1}; signature ['T1', 'T6', 'T7']
+F_TTT(g=1,k=8) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] |C|=143 additive 4-sets of C=1028; F=6 sites; X-pairs per map [9, 2, 1], pads [16, 23, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=137; terminal |E|=75 = 12 (G[X] = G_sigma(X)) + 63 pad K2s; Delta=3 < 5
+    edge-free 4-sets=47 <= Q4=1171875000; max pair load 3 < T4, max vertex load 16 < T5
+    terminal G[X]: alpha=4, certificate x(V)=13/3 > alpha (not h-perfect); edge witnesses per map {'T1': 9, 'T8': 2, 'T9': 1}; signature ['T1', 'T8', 'T9']
+F_TTT(g=1,k=20) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] |C|=131 additive 4-sets of C=1512; F=6 sites; X-pairs per map [21, 2, 1], pads [4, 23, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=125; terminal |E|=75 = 24 (G[X] = G_sigma(X)) + 51 pad K2s; Delta=3 < 5
+    edge-free 4-sets=452 <= Q4=1171875000; max pair load 20 < T4, max vertex load 85 < T5
+    terminal G[X]: alpha=10, certificate x(V)=31/3 > alpha (not h-perfect); edge witnesses per map {'T1': 21, 'T20': 2, 'T21': 1}; signature ['T1', 'T20', 'T21']
+F_TTT(g=2,k=4) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[0, 2, 4, 6, 8, 10] |C|=147 additive 4-sets of C=1013; F=6 sites; X-pairs per map [5, 2, 1], pads [20, 23, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=141; terminal |E|=75 = 8 (G[X] = G_sigma(X)) + 67 pad K2s; Delta=3 < 5
+    edge-free 4-sets=42 <= Q4=1171875000; max pair load 3 < T4, max vertex load 16 < T5
+    terminal G[X]: alpha=2, certificate x(V)=7/3 > alpha (not h-perfect); edge witnesses per map {'T10': 1, 'T2': 5, 'T8': 2}; signature ['T10', 'T2', 'T8']
+F_TTT(g=2,k=6) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[0, 2, 4, 6, 8, 10, 12, 14] |C|=145 additive 4-sets of C=1013; F=6 sites; X-pairs per map [7, 2, 1], pads [18, 23, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=139; terminal |E|=75 = 10 (G[X] = G_sigma(X)) + 65 pad K2s; Delta=3 < 5
+    edge-free 4-sets=38 <= Q4=1171875000; max pair load 2 < T4, max vertex load 13 < T5
+    terminal G[X]: alpha=3, certificate x(V)=10/3 > alpha (not h-perfect); edge witnesses per map {'T12': 2, 'T14': 1, 'T2': 7}; signature ['T12', 'T14', 'T2']
+F_TTT(g=2,k=8) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[0, 2, 4, 6, 8, 10, 12, 14, 16, 18] |C|=143 additive 4-sets of C=1028; F=6 sites; X-pairs per map [9, 2, 1], pads [16, 23, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=137; terminal |E|=75 = 12 (G[X] = G_sigma(X)) + 63 pad K2s; Delta=3 < 5
+    edge-free 4-sets=47 <= Q4=1171875000; max pair load 3 < T4, max vertex load 16 < T5
+    terminal G[X]: alpha=4, certificate x(V)=13/3 > alpha (not h-perfect); edge witnesses per map {'T16': 2, 'T18': 1, 'T2': 9}; signature ['T16', 'T18', 'T2']
+F_TTT(g=2,k=20) table=ordinary L=5 (T1..T5=5,5,25,25,125) M=L^16:
+    X=[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42] |C|=131 additive 4-sets of C=1511; F=6 sites; X-pairs per map [21, 2, 1], pads [4, 23, 24]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=125; terminal |E|=75 = 24 (G[X] = G_sigma(X)) + 51 pad K2s; Delta=3 < 5
+    edge-free 4-sets=452 <= Q4=1171875000; max pair load 20 < T4, max vertex load 85 < T5
+    terminal G[X]: alpha=10, certificate x(V)=31/3 > alpha (not h-perfect); edge witnesses per map {'T2': 21, 'T40': 2, 'T42': 1}; signature ['T2', 'T40', 'T42']
+F_TTR(g=1) table=ordinary L=8 (T1..T5=8,8,64,64,512) M=L^16:
+    X=[-3, -1, 0, 1, 2, 3] |C|=381 additive 4-sets of C=6544; F=6 sites; X-pairs per map [4, 4, 2], pads [60, 61, 63]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=375; terminal |E|=193 = 9 (G[X] = G_sigma(X)) + 184 pad K2s; Delta=4 < 8
+    edge-free 4-sets=182 <= Q4=206158430208; max pair load 3 < T4, max vertex load 45 < T5
+    terminal G[X]: alpha=2, certificate x(V)=7/3 > alpha (not h-perfect); edge witnesses per map {'R0': 2, 'T1': 4, 'T2': 3}; signature ['R0', 'T1', 'T2']
+F_TTT(g=1,k=4) table=ordinary L=8 (T1..T5=8,8,64,64,512) M=L^16:
+    X=[0, 1, 2, 3, 4, 5] |C|=381 additive 4-sets of C=6360; F=6 sites; X-pairs per map [5, 2, 1], pads [59, 62, 63]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=375; terminal |E|=192 = 8 (G[X] = G_sigma(X)) + 184 pad K2s; Delta=3 < 8
+    edge-free 4-sets=124 <= Q4=206158430208; max pair load 3 < T4, max vertex load 45 < T5
+    terminal G[X]: alpha=2, certificate x(V)=7/3 > alpha (not h-perfect); edge witnesses per map {'T1': 5, 'T4': 2, 'T5': 1}; signature ['T1', 'T4', 'T5']
+F_TTR(g=1) table=final L=5 (T1..T5=5,10,200,400,128000) M=L^16:
+    X=[-3, -1, 0, 1, 2, 3] |C|=2397 additive 4-sets of C=243833; F=6 sites; X-pairs per map [4, 4, 2], pads [396, 397, 399]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=2391; terminal |E|=1201 = 9 (G[X] = G_sigma(X)) + 1192 pad K2s; Delta=4 < 5
+    edge-free 4-sets=2439 <= Q4=1171875000; max pair load 3 < T4, max vertex load 303 < T5
+    terminal G[X]: alpha=2, certificate x(V)=7/3 > alpha (not h-perfect); edge witnesses per map {'R0': 2, 'T1': 4, 'T2': 3}; signature ['R0', 'T1', 'T2']
+F_TTT(g=1,k=4) table=final L=5 (T1..T5=5,10,200,400,128000) M=L^16:
+    X=[0, 1, 2, 3, 4, 5] |C|=2397 additive 4-sets of C=241380; F=6 sites; X-pairs per map [5, 2, 1], pads [395, 398, 399]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=2391; terminal |E|=1200 = 8 (G[X] = G_sigma(X)) + 1192 pad K2s; Delta=3 < 5
+    edge-free 4-sets=784 <= Q4=1171875000; max pair load 3 < T4, max vertex load 283 < T5
+    terminal G[X]: alpha=2, certificate x(V)=7/3 > alpha (not h-perfect); edge witnesses per map {'T1': 5, 'T4': 2, 'T5': 1}; signature ['T1', 'T4', 'T5']
+F_TTT(g=1,k=6) table=final L=5 (T1..T5=5,10,200,400,128000) M=L^16:
+    X=[0, 1, 2, 3, 4, 5, 6, 7] |C|=2395 additive 4-sets of C=241381; F=6 sites; X-pairs per map [7, 2, 1], pads [393, 398, 399]
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=2389; terminal |E|=1200 = 10 (G[X] = G_sigma(X)) + 1190 pad K2s; Delta=3 < 5
+    edge-free 4-sets=781 <= Q4=1171875000; max pair load 3 < T4, max vertex load 281 < T5
+    terminal G[X]: alpha=3, certificate x(V)=10/3 > alpha (not h-perfect); edge witnesses per map {'T1': 7, 'T6': 2, 'T7': 1}; signature ['T1', 'T6', 'T7']
+ALL CHECKS PASSED
