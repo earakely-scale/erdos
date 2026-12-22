@@ -81,4 +81,5 @@ The full run takes 12–28 min wall with 4 workers, depending on host load. The 
 - [exact computation] The survey table and the index cross-checks.
 - [heuristic] Growth with $k$.
 - [open] Rows with $k>8$, and whether the term can be avoided without REGION's construction.
+  The [sixteen-pool follow-up](DENSITY4_NOH6_CROSS_K.md) finds a positive term on all 30 seeds at $(L,k,P)=(6,16,9216)$.
 - Nothing here closes BOUND P6 (t-c96b0227a8). P6 is about linearly many isolated non-h-perfect atoms in terminal graphs, and this note concerns initial loads only.
