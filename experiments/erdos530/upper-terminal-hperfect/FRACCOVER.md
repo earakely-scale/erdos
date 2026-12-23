@@ -16,15 +16,16 @@ Labels: **[paper proof]**, **[exact computation]**, **[cited]**, **[open]**.
 | 3 | 1 | **$=9/8$** [exact computation, §3] | $=2$ (P9i, [MOBTERM_TAU](MOBTERM_TAU.md)) |
 | 5 | 1 | **$=7/4$** ([FRACCOVER2](FRACCOVER2.md)) | $\ge2$ (EP2) |
 | 7 | 1 | **$=267/112$** ([FRACCOVER2](FRACCOVER2.md)) | $\ge3$ (EP2/MOBTERM) |
+| 9 | 1 | **$=4889/1620$** ([FRACCOVER3](FRACCOVER3.md)) | $\ge4$ (MOBTERM_LK §5) |
 | every odd $k\ge3$, EP4 hosts | 1 | $\frac{k(k-1)}{2(2k-1)}\le\tau^*\le k/2$ [paper proof, §§2, 4] | $\ge(k-1)/2$ (EP3 §3 + EP4 §4 + EP3C) |
 
-- Rows $k=3,5,7$ are EP2's searched hosts `ep2.embed_mobius(k,k,9,5,5,30,5)` (the hosts MOBTERM uses). The equalities combine exact fractional packings of certified witnesses with covers of every non-h-perfect induced subgraph (§3 for $k=3$, [FRACCOVER2](FRACCOVER2.md) for $k=5,7$).
+- Rows $k=3,5,7,9$ are EP2's searched hosts `ep2.embed_mobius(k,k,9,5,5,30,5)` (the hosts MOBTERM uses). The equalities combine exact fractional packings of certified witnesses with covers of every non-h-perfect induced subgraph (§3 for $k=3$, [FRACCOVER2](FRACCOVER2.md) for $k=5,7$, [FRACCOVER3](FRACCOVER3.md) for $k=9$).
 - The last row is EP4's explicit two-pair hosts (sums $\{0,5\}$, lengths $\{1,13k\}$), one for every odd $k$. These are different graphs from EP2's searched placements and from MOBTERM's terminal instances. Whether they arise as terminal graphs is **[open]** (EP2 §6).
 - $\nu_{\rm nhp}\le1$ is EP2 §2 [paper proof, cited]; it needs only an induced odd subdivision of $M(k,k)$, so it covers both host families (EP4 §4). It is $\ge1$ because certified witnesses exist.
 
 **What this says about route (b).** A fractional or half-integral cover beats the integral one at small $k$: $\tau^*=9/8$ against $\tau=2$ at $k=3$. It also comes with a half-integral cover of size $k/2$ for every odd $k$.
 - It does **not** give $\tau^*=O(\nu)$. On EP4's hosts $\nu_{\rm nhp}=1$ while $\tau^*_{\rm nhp}\ge k(k-1)/(2(2k-1))\sim k/4$ [paper proof, §4]. So $\tau^*_{\rm nhp}=\Theta(k)$ with $\nu_{\rm nhp}=1$, and route (b) fails on these two-pair hosts for unbounded $k$.
-- For **terminal** graphs the data say less. MOBTERM's $k=7$ terminal row forces $c^*\ge267/112$ in a fractional analogue $\tau^*\le c^*\nu$ ([FRACCOVER2 §2](FRACCOVER2.md)).
+- For **terminal** graphs the data say less. MOBTERM's $k=7$ terminal row forces $c^*\ge267/112$ in a fractional analogue $\tau^*\le c^*\nu$ ([FRACCOVER2 §2](FRACCOVER2.md)). MOBTERM_LK's $k=9$ terminal row raises this to $c^*\ge4889/1620>3$ ([FRACCOVER3 §3](FRACCOVER3.md)).
 
 ## 2. Upper bound $\tau^*_{\rm nhp}\le k/2$, half-integral, every odd $k$ [paper proof]
 

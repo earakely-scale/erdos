@@ -1,0 +1,29 @@
+closed-form layer equations, positivity and total checked for odd 3 <= k <= 25
+k=3, host sites=161, grid vertices=9, routed edges=15
+  grid layer weights=[1, 1], denominator=8, interior weight=0
+  face-cost cutoff=4, light odd cycles=1, cycle/centre pairs=6
+  least relaxed face + three-arm cost=8, cover total=9/8
+  family sizes=[3, 6], family masses=3/8, 3/4
+  certified induced witnesses=9, maximum site load=1, packing total=9/8
+  tau*_nhp=9/8
+k=5, host sites=487, grid vertices=25, routed edges=45
+  grid layer weights=[3, 5, 5], denominator=60, interior weight=0
+  face-cost cutoff=34, light odd cycles=11, cycle/centre pairs=180
+  least relaxed face + three-arm cost=60, cover total=7/4
+  family sizes=[10, 10, 10], family masses=1, 1/4, 1/2
+  certified induced witnesses=30, maximum site load=1, packing total=7/4
+  tau*_nhp=7/4
+k=7, host sites=989, grid vertices=49, routed edges=91
+  grid layer weights=[25, 35, 49, 49], denominator=784, interior weight=0
+  face-cost cutoff=440, light odd cycles=99, cycle/centre pairs=3598
+  least relaxed face + three-arm cost=784, cover total=267/112
+  family sizes=[21, 21, 21, 14], family masses=1, 5/7, 25/112, 25/56
+  certified induced witnesses=77, maximum site load=1, packing total=267/112
+  tau*_nhp=267/112
+k=9, host sites=1667, grid vertices=81, routed edges=153
+  grid layer weights=[343, 441, 567, 729, 729], denominator=14580, interior weight=0
+  face-cost cutoff=8018, light odd cycles=415, cycle/centre pairs=26856
+  least relaxed face + three-arm cost=14580, cover total=4889/1620
+  family sizes=[36, 36, 36, 36, 18], family masses=1, 7/9, 49/81, 343/1620, 343/810
+  certified induced witnesses=162, maximum site load=1, packing total=4889/1620
+  tau*_nhp=4889/1620
