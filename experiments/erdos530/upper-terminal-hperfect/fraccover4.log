@@ -1,0 +1,9 @@
+closed-form layer equations, positivity and total checked for odd 3 <= k <= 25
+k=11: closed form 38881/10648 = 3.651484
+k=11, host sites=2473, grid vertices=121, routed edges=231
+  grid layer weights=[6561, 8019, 9801, 11979, 14641, 14641], denominator=351384, interior weight=0
+  face-cost cutoff=190332, light odd cycles=1739, cycle/centre pairs=175274
+  least relaxed face + three-arm cost=351384, cover total=38881/10648
+  family sizes=[55, 55, 55, 55, 55, 22], family masses=1, 9/11, 81/121, 729/1331, 2187/10648, 2187/5324
+  certified induced witnesses=297, maximum site load=1, packing total=38881/10648
+  tau*_nhp=38881/10648
