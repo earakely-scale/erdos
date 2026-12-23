@@ -1,0 +1,48 @@
+# SIGFOLD4 (t-7783dad228): G_h (h five-wheels glued at a rim vertex) on Sidon sites
+
+## Part 1: exact replays (unchanged reach_fastrefine.refine)
+
+Columns as in sigfold2.log: live sites, max degree, atoms, max atom size a, signatures N,
+local multiplicity mu, nu, tau (exact MILP), sum_sigma nu_sigma, w*, sum w_s nu_s,
+w*(1+a(mu-1))nu, N w* nu.
+
+| row | U | Delta | atoms | a | N | mu | nu | tau | sum nu_s | w* | sum w_s nu_s | w*(1+a(mu-1))nu | N w* nu |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| h=2 L=7 ordinary, 1 pool | 539 | 6 | 98 | 6 | 2 | 2 | 49 | 49 | 98 | 10 | 784 | 3430 | 980 |
+| h=3 L=12 ordinary, 1 pool | 2304 | 9 | 432 | 6 | 3 | 3 | 144 | 144 | 432 | 15 | 4608 | 28080 | 6480 |
+| h=3 L=12 ordinary, 2 pools | 4608 | 9 | 864 | 6 | 6 | 3 | 288 | 288 | 864 | 15 | 9216 | 56160 | 25920 |
+
+Asserted on every row above: output = the k*T copies (terminal, own rule-4 Yes witness
+per edge), max degree 3h < L, (T0)-(T2) and rule-5 bounds as in density.replay; each copy
+has exactly h atoms (census.atoms), all W5, pairwise meeting only in the glue vertex, with
+pairwise disjoint 10-element signatures; N = h*k and mu = h; SIGFOLD2 chain.
+
+Control rows, h = h_max(L) + 1 (asserted: the output is not the clean copies):
+
+| h=2 L=6 ordinary, 1 pool (control) | 3h=6 vs L=6; (5h-3)(T-1)=245 vs V=216 | steps=72 | record=40 (marks 40) | live=345 of 396 copy sites | intact copies=0 of 36 | max deg=4 |
+| h=4 L=12 ordinary, 1 pool (control) | 3h=12 vs L=12; (5h-3)(T-1)=2431 vs V=1728 | steps=639 | record=82 (marks 80) | live=2426 of 3024 copy sites | intact copies=0 of 144 | max deg=4 |
+
+## Part 2: h_max(L), Sidon span and pool count k(L) with max site <= M = L^16
+
+| L | table | h_max | 3h<L | (5h-3)(T-1) < V | p | span D0 | k(L) | max site / L^16 | t=kT | mu=h |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 6 | ordinary | 1 | True | True | 7 | 74 | 39 | 0.966 | 1404 | 1 |
+| 6 | final | 1 | True | True | 7 | 74 | 7 | 0.798 | 4032 | 1 |
+| 7 | ordinary | 2 | True | True | 11 | 221 | 33 | 0.981 | 1617 | 2 |
+| 7 | final | 2 | True | True | 11 | 221 | 6 | 0.689 | 4704 | 2 |
+| 8 | ordinary | 2 | True | True | 11 | 221 | 59 | 0.993 | 3776 | 2 |
+| 8 | final | 2 | True | True | 11 | 221 | 11 | 0.92 | 11264 | 2 |
+| 12 | ordinary | 3 | True | True | 17 | 514 | 179 | 0.989 | 25776 | 3 |
+| 12 | final | 3 | True | True | 17 | 514 | 32 | 0.991 | 73728 | 3 |
+| 17 | ordinary | 4 | True | True | 23 | 929 | 507 | 1 | 146523 | 4 |
+| 17 | final | 5 | True | True | 29 | 1466 | 64 | 0.997 | 295936 | 5 |
+| 25 | ordinary | 5 | True | True | 29 | 1466 | 1811 | 0.999 | 1131875 | 5 |
+| 25 | final | 8 | True | True | 41 | 3281 | 174 | 0.985 | 1740000 | 8 |
+| 50 | ordinary | 10 | True | True | 53 | 5309 | 12603 | 1 | 31507500 | 10 |
+| 50 | final | 16 | True | True | 83 | 13289 | 1102 | 0.998 | 44080000 | 16 |
+| 100 | ordinary | 20 | True | True | 101 | 20201 | 83815 | 1 | 838150000 | 20 |
+| 100 | final | 33 | True | True | 167 | 55114 | 6841 | 1 | 1094560000 | 33 |
+
+Asserted: h_max is the largest h with 3h < L and (5h-3)(T-1) < V; the offsets are Sidon
+with span < 2p(5h+1) <= 4(5h+1)^2; k(L) is the largest pool count whose exact max site
+(same formula as make_host) is <= L^16, and (T0), (T2) hold for it in closed form.

@@ -57,6 +57,7 @@ These are the first terminal rows with $\mu>1$ (compare sigfold2.log, where only
 ## 4. What is still [open]
 
 - **$\mu\to\infty$.** With DENSITY's sites $2^i-1$, gluing $h$ wheels needs block span $\approx2^{5h}$. The host must fit in $[1,M]$ with $M=m^2=L^{16}$, so $h=O(\log L)=O(\log m)$ at best. Rule 5 also needs $(5h-3)(T-1)<$ the vertex cutoff ($L^3$ in the ordinary table with $T=L^2$, i.e. $h<L/5$), and (T1) needs $3h<L$. Whether $h=\Theta(\log m)$ can be made terminal by a direct argument is not checked here. A Sidon set of sites in place of $2^i-1$ would give span $O(h^2)$ and remove the exponential. Distinct lengths are all DENSITY uses, so $h$ up to about $L/5$ looks possible, but this is not proved here.
+  **Update (P8k): [SIGFOLD4](SIGFOLD4.md) proves Sidon sites give $\mu=h_{\max}(L)=\Theta(L)\to\infty$ on terminal hosts [paper proof + exact computation].**
 - **Overlap with a large window.** On every DENSITY-type layout $w^*\le$ component size. A non-$o(m)$ sum needs overlapping atoms of distinct signatures, each in an orbit window of size $\omega(1)$, so a component of unbounded size. ORBIT_WINDOW's large-window host has $N=\mu=1$, and its reachability is P8h. Combining the two is the remaining route. It is not attempted here (no overlap with P8h).
 - **Part (b)**, a bound $\mu=O(1)$ under (T0)–(T5), is **false** for every fixed constant by §2. A bound $\mu=O(\log m)$ or $\mu=o(L)$ is [open].
 
