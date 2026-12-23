@@ -1,0 +1,78 @@
+== active row k=3, M=208827064576, m=456976, ceil(4m/5)=365581, marks [1, 120, 17402255676, 17402255677, 34804511099, 52206766487, 87011277249, 104413532642]
+p=367853 (p/m=0.8050) n/M=0.6480 h=g^1: marks in image [1, 120], extra 6; double-lift elements 199248 (0.5417); slack 2277
+   t=(y+s-s1-s2)/n distribution over the mod-n conflicts: {-1: 485607, 0: 1490285, 1: 231208}
+   forced conflicts per extra mark (count, disjoint): [(167, 167), (179, 179), (2659, 2659), (8338, 8238), (25825, 20010), (28920, 21087)]
+   all extra marks: forced 66088, disjoint lower bound 29109 vs slack 2277: NO lift-or-delete repair of this image
+p=374719 (p/m=0.8200) n/M=0.6724 h=g^1: marks in image [1, 120], extra 6; double-lift elements 182940 (0.4882); slack 9143
+   t=(y+s-s1-s2)/n distribution over the mod-n conflicts: {-1: 507469, 0: 1521691, 1: 219136}
+   forced conflicts per extra mark (count, disjoint): [(2053, 2053), (2069, 2069), (6889, 6887), (14791, 14094), (33795, 25095), (36615, 25961)]
+   all extra marks: forced 96212, disjoint lower bound 35985 vs slack 9143: NO lift-or-delete repair of this image
+p=388403 (p/m=0.8499) n/M=0.7224 h=g^1: marks in image [1, 120], extra 6; double-lift elements 148803 (0.3831); slack 22827
+   t=(y+s-s1-s2)/n distribution over the mod-n conflicts: {-1: 555738, 0: 1578450, 1: 196212}
+   forced conflicts per extra mark (count, disjoint): [(11687, 11672), (11446, 11432), (20776, 19836), (32544, 27873), (53045, 36496), (55667, 37018)]
+   all extra marks: forced 185165, disjoint lower bound 50993 vs slack 22827: NO lift-or-delete repair of this image
+p=402137 (p/m=0.8800) n/M=0.7744 h=g^1: marks in image [1, 120], extra 6; double-lift elements 117251 (0.2916); slack 36561
+   t=(y+s-s1-s2)/n distribution over the mod-n conflicts: {-1: 605361, 0: 1630531, 1: 176912}
+   forced conflicts per extra mark (count, disjoint): [(27552, 26276), (27625, 26290), (40257, 34839), (54571, 42091), (73302, 47760), (75330, 47677)]
+   all extra marks: forced 298637, disjoint lower bound 65006 vs slack 36561: NO lift-or-delete repair of this image
+p=411259 (p/m=0.9000) n/M=0.8099 h=g^1: marks in image [1, 120], extra 6; double-lift elements 96657 (0.2350); slack 45683
+   t=(y+s-s1-s2)/n distribution over the mod-n conflicts: {-1: 636687, 0: 1665506, 1: 165343}
+   forced conflicts per extra mark (count, disjoint): [(41298, 37121), (41266, 37163), (55667, 44903), (70566, 51114), (87981, 55286), (90224, 55215)]
+   all extra marks: forced 387002, disjoint lower bound 73892 vs slack 45683: NO lift-or-delete repair of this image
+p=434117 (p/m=0.9500) n/M=0.9025 h=g^1: marks in image [1, 120], extra 6; double-lift elements 47150 (0.1086); slack 68541
+   t=(y+s-s1-s2)/n distribution over the mod-n conflicts: {-1: 721091, 0: 1742323, 1: 141270}
+   forced conflicts per extra mark (count, disjoint): [(83099, 63817), (83137, 63836), (99850, 69567), (112539, 72615), (127644, 74488), (129175, 74356)]
+   all extra marks: forced 635444, disjoint lower bound 96528 vs slack 68541: NO lift-or-delete repair of this image
+p=456959 (p/m=1.0000) n/M=0.9999 h=g^1: marks in image [1, 120], extra 6; double-lift elements 34 (0.0001); slack 91383
+   t=(y+s-s1-s2)/n distribution over the mod-n conflicts: {-1: 805770, 0: 1815571, 1: 120395}
+   forced conflicts per extra mark (count, disjoint): [(131736, 88601), (131714, 88414), (145979, 91537), (157123, 92646), (169770, 93391), (171291, 93335)]
+   all extra marks: forced 907613, disjoint lower bound 117954 vs slack 91383: NO lift-or-delete repair of this image
+summary (p, disjoint forced, slack, cheapest single extra mark):
+   (367853, 29109, 2277, 167)
+   (374719, 35985, 9143, 2053)
+   (388403, 50993, 22827, 11432)
+   (402137, 65006, 36561, 26276)
+   (411259, 73892, 45683, 37121)
+   (434117, 96528, 68541, 63817)
+   (456959, 117954, 91383, 88414)
+level-2 bound, image through the two largest marks (h = g), extra marks by index into the sorted marks:
+   p=367853 extra (0, 1): 3062 sets, disjoint 2774 vs slack 2273: excluded
+   p=367853 extra (0, 1, 2): 10025 sets, disjoint 7612 vs slack 2274: excluded
+   p=367853 extra (0, 1, 2, 3): 16948 sets, disjoint 10447 vs slack 2275: excluded
+   p=367853 extra (0, 1, 2, 3, 4): 30439 sets, disjoint 15019 vs slack 2276: excluded
+   p=367853 extra (0, 1, 2, 3, 4, 5): 46771 sets, disjoint 19464 vs slack 2277: excluded
+   p=374719 extra (0, 1): 9717 sets, disjoint 7554 vs slack 9139: not excluded
+   p=374719 extra (0, 1, 2): 22978 sets, disjoint 14016 vs slack 9140: excluded
+   p=374719 extra (0, 1, 2, 3): 36344 sets, disjoint 17613 vs slack 9141: excluded
+   p=374719 extra (0, 1, 2, 3, 4): 57655 sets, disjoint 22497 vs slack 9142: excluded
+   p=374719 extra (0, 1, 2, 3, 4, 5): 82907 sets, disjoint 27393 vs slack 9143: excluded
+   p=388403 extra (0, 1): 34952 sets, disjoint 21342 vs slack 22823: not excluded
+   p=388403 extra (0, 1, 2): 65363 sets, disjoint 29084 vs slack 22824: excluded
+   p=388403 extra (0, 1, 2, 3): 95741 sets, disjoint 33270 vs slack 22825: excluded
+   p=388403 extra (0, 1, 2, 3, 4): 136294 sets, disjoint 38577 vs slack 22826: excluded
+   p=388403 extra (0, 1, 2, 3, 4, 5): 183379 sets, disjoint 43566 vs slack 22827: excluded
+   p=402137 extra (0, 1): 71344 sets, disjoint 37171 vs slack 36557: excluded
+   p=402137 extra (0, 1, 2): 122023 sets, disjoint 45113 vs slack 36558: excluded
+   p=402137 extra (0, 1, 2, 3): 173158 sets, disjoint 49696 vs slack 36559: excluded
+   p=402137 extra (0, 1, 2, 3, 4): 235574 sets, disjoint 54592 vs slack 36560: excluded
+   p=402137 extra (0, 1, 2, 3, 4, 5): 306278 sets, disjoint 59501 vs slack 36561: excluded
+   p=411259 extra (0, 1): 98060 sets, disjoint 47411 vs slack 45679: excluded
+   p=411259 extra (0, 1, 2): 163678 sets, disjoint 55534 vs slack 45680: excluded
+   p=411259 extra (0, 1, 2, 3): 229098 sets, disjoint 60285 vs slack 45681: excluded
+   p=411259 extra (0, 1, 2, 3, 4): 306981 sets, disjoint 65184 vs slack 45682: excluded
+   p=411259 extra (0, 1, 2, 3, 4, 5): 393887 sets, disjoint 69589 vs slack 45683: excluded
+   p=434117 extra (0, 1): 166359 sets, disjoint 70969 vs slack 68537: excluded
+   p=434117 extra (0, 1, 2): 266577 sets, disjoint 79477 vs slack 68538: excluded
+   p=434117 extra (0, 1, 2, 3): 366806 sets, disjoint 84949 vs slack 68539: excluded
+   p=434117 extra (0, 1, 2, 3, 4): 480165 sets, disjoint 89327 vs slack 68540: excluded
+   p=434117 extra (0, 1, 2, 3, 4, 5): 603470 sets, disjoint 93289 vs slack 68541: excluded
+   p=456959 extra (0, 1): 228219 sets, disjoint 92790 vs slack 91379: excluded
+   p=456959 extra (0, 1, 2): 359975 sets, disjoint 101500 vs slack 91380: excluded
+   p=456959 extra (0, 1, 2, 3): 491601 sets, disjoint 107094 vs slack 91381: excluded
+   p=456959 extra (0, 1, 2, 3, 4): 637499 sets, disjoint 111934 vs slack 91382: excluded
+   p=456959 extra (0, 1, 2, 3, 4, 5): 794387 sets, disjoint 115659 vs slack 91383: excluded
+level-2 bound, three-mark images (found by scanning h = g^a in increasing a), extra marks 0 and 1:
+   p=374719 h=g^44471 image holds marks (3, 5, 6): 9787 sets, disjoint 7557 vs slack 9139: not excluded
+   p=374719 h=g^89323 image holds marks (4, 6, 7): 9716 sets, disjoint 7610 vs slack 9139: not excluded
+   p=388403 h=g^13261 image holds marks (5, 6, 7): 35313 sets, disjoint 21559 vs slack 22823: not excluded
+ALL CHECKS PASSED

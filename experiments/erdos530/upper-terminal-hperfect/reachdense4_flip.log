@@ -1,0 +1,28 @@
+p 367853 inside [87011277249, 104413532642] extra [1, 120] slack 2273
+round 0 conflicts 184088 flips 102793
+round 1 conflicts 90407 flips 60316
+round 2 conflicts 77962 flips 50932
+round 3 conflicts 67660 flips 45273
+round 4 conflicts 63406 flips 42153
+round 5 conflicts 58763 flips 39522
+round 6 conflicts 56488 flips 37861
+round 7 conflicts 54118 flips 36363
+round 8 conflicts 52567 flips 35404
+round 9 conflicts 51057 flips 34474
+round 10 conflicts 49880 flips 33813
+round 11 conflicts 49001 flips 33211
+round 12 conflicts 48371 flips 32671
+round 13 conflicts 47786 flips 32361
+round 14 conflicts 47032 flips 31929
+round 15 conflicts 46598 flips 31433
+round 16 conflicts 46247 flips 31326
+round 17 conflicts 45591 flips 31072
+round 18 conflicts 45591 flips 30816
+round 19 conflicts 45037 flips 30696
+round 20 conflicts 45103 flips 30483
+round 21 conflicts 44748 flips 30294
+round 22 conflicts 44694 flips 30282
+round 23 conflicts 44547 flips 30269
+round 24 conflicts 44492 flips 30155
+best conflicts 44492 packing 29419 deleted 31595 |I| 336259 need 365581 ok False
+ALL CHECKS PASSED
