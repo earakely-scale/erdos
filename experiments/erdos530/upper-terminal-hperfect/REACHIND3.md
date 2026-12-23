@@ -73,7 +73,7 @@ Every row is idle, so the refiner's end loads are the initial loads in the last 
 
 ## 4. Scope and what stays open
 
-- **[open]** $F(a,b)$ final hosts at levels $4\le L\le10$ other than the two rows. Criterion (2) is explicit and cheap to check per pair, needing only $n$, $R$ and $\Delta$, but no sweep over all such pairs is done here. At $L\le5$, $D_c\ge L^4$ is possible, so $Q\neq\varnothing$; REACHIND2's lemma would then also need (G0).
+- **[open]** $F(a,b)$ final hosts at levels $4\le L\le10$ other than the two rows. Criterion (2) is explicit and cheap to check per pair, needing only $n$, $R$ and $\Delta$, but no sweep over all such pairs is done here. At $L\le5$, $D_c\ge L^4$ is possible, so $Q\neq\varnothing$; REACHIND2's lemma would then also need (G0). **Update (P5i):** [REACHIND5.md](REACHIND5.md) sweeps every such pair (complete finite set, [paper proof] + [exact computation]): no pair has $L(a,b)\le5$; (2) holds on 85,921 of the 86,842 hosts; 921 INDUCED5 hosts at $L(a,b)=8$ fail clause 2 (Q empty) and stay [open], each passing (2) at $L=9,10$.
 - Full-chain reachability from $[1,M]$ (P8h's kind) is out of scope, as in the task. The (T0)–(T5) checks on the final output are INDUCED_TERM2's.
 
 ## Reproduce

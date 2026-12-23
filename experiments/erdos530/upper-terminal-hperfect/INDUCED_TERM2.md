@@ -96,7 +96,7 @@ Every row passes every assertion. On each row the end loads stay well below the 
 
 ## 6. Scope and what stays open
 
-- **Reachability [open].** Out of scope, as in the task: whether the preceding stages produce these final-refinement inputs, or full-chain reachability from $[1,M]$ (P8h's kind of question). **Update (P5g):** [REACHIND3.md](REACHIND3.md) shows the preceding ordinary stage (at $\ell=L^2$, $M=L^{16}$) is idle and passes $C$ on unchanged: [paper proof] for every final-table host at $L\ge11$ (any core, via REACHIND2's lemma with no stray four-sets), [exact computation] on all eight rows here; other $F(a,b)$ hosts at $L\le10$ stay [open]. Full-chain reachability stays [open].
+- **Reachability [open].** Out of scope, as in the task: whether the preceding stages produce these final-refinement inputs, or full-chain reachability from $[1,M]$ (P8h's kind of question). **Update (P5g):** [REACHIND3.md](REACHIND3.md) shows the preceding ordinary stage (at $\ell=L^2$, $M=L^{16}$) is idle and passes $C$ on unchanged: [paper proof] for every final-table host at $L\ge11$ (any core, via REACHIND2's lemma with no stray four-sets), [exact computation] on all eight rows here; other $F(a,b)$ hosts at $L\le10$: **update (P5i)** [REACHIND5.md](REACHIND5.md) sweeps them all; criterion (2) holds on all but 921 INDUCED5 level-8 hosts, which stay [open]. Full-chain reachability stays [open].
 - **Levels.** $L(a,b)$ is the least level for *this* construction under (1). It is not claimed minimal for the refiner. INDUCED_TERM's rows use a different host.
 - **Option (b)** does not arise: no pair fails.
 
