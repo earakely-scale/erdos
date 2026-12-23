@@ -39,7 +39,7 @@ On the active inputs, the ordinary stage answers one rule-4 "Yes" per label and 
 ## 3. Scope and what stays open
 
 - **Not re-checked here.** (T2′), (T3) beyond the nonedge multiplicity budget, and (T4) are not re-checked. REACHMOB re-checks these on its own rows. Terminality (no eligible rule) is asserted directly.
-- **No general lemma [open].** Option (b) is not given: a proof that the ordinary stage preserves every MOBTERM-style padded input. REACHMOB's sufficient size condition ($n\le L^3$ makes the ordinary stage idle) does not cover these rows, since $|C|\ge4{,}039>7^3$. The published rows are idle by the measured loads above, not by that lemma.
+- **No general lemma [open].** Option (b) is not given: a proof that the ordinary stage preserves every MOBTERM-style padded input. REACHMOB's sufficient size condition ($n\le L^3$ makes the ordinary stage idle) does not cover these rows, since $|C|\ge4{,}039>7^3$. The published rows are idle by the measured loads above, not by that lemma. **Update (P5f):** [REACHIND2.md](REACHIND2.md) proves the ordinary-stage lemma under a structural hypothesis (S) and explicit load bounds, and checks both on these four rows; (S1\*) stays [open] for general $7^i$ hosts.
 - **Full-chain reachability [open].** Reachability from $[1,M]$ (P8h's kind of question) is out of scope, as in REACHMOB's [open] line. The rows above have $|C|<\lceil4m/5\rceil$, so a density-$4/5$ target does not fit inside them.
 - **Other pairs.** Only $F(5,15)$ and $F(5,13)$ are replayed. P5d (all odd $a\le b$ at a level $L(a,b)$) is a separate task.
 

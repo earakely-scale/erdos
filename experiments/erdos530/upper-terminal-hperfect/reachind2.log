@@ -1,0 +1,18 @@
+# REACHIND2 (t-999a81f094): the ordinary-stage lemma checked on REACHIND's four rows
+published INDUCED_B F(5,15) M=33232930569601 sites=6257
+  ell=49 T4/T5=2401/117649 n=22 Delta=3 R=8+14=22 x=[8, 7, 7, 3] single=[8, 6, 7, 2] m=[776, 778, 777, 782] D=[784, 785, 784, 785]
+  four-sets=1232765 stray=168 (max 2 per pair, 103 per vertex; surviving the Q-queries: 2 per pair, 103 per vertex) (S1*)-(S4) hold; initial max pair/vertex load=1569/3170 within the section-2 bounds
+  Q=0 of 4 labels; P*=1584 < 2401, V*=3365 < 117649; refiner: steps=1 F=0 edges=0 end pair/vertex load=1569/3170 <= P*/V*
+published INDUCED5 F(5,13) M=33232930569601 sites=4687
+  ell=49 T4/T5=2401/117649 n=20 Delta=3 R=5+10=15 x=[8, 4, 10] single=[8, 4, 10] m=[776, 780, 774] D=[784, 784, 784]
+  four-sets=923918 stray=725 (max 3 per pair, 507 per vertex; surviving the Q-queries: 3 per pair, 507 per vertex) (S1*)-(S4) hold; initial max pair/vertex load=785/2359 within the section-2 bounds
+  Q=0 of 3 labels; P*=797 < 2401, V*=2922 < 117649; refiner: steps=1 F=0 edges=0 end pair/vertex load=785/2359 <= P*/V*
+active INDUCED_B F(5,15) M=208827064576 sites=5393
+  ell=26 T4/T5=676/17576 n=22 Delta=3 R=8+14=22 x=[8, 7, 7, 3] single=[8, 6, 7, 2] m=[668, 670, 669, 674] D=[676, 677, 676, 677]
+  four-sets=916807 stray=2 (max 2 per pair, 2 per vertex; surviving the Q-queries: 0 per pair, 0 per vertex) (S1*)-(S4) hold; initial max pair/vertex load=1353/2738 within the section-2 bounds
+  Q=4 of 4 labels; P*=20 < 676, V*=140 < 17576; refiner: steps=5 F=8 edges=2705 end pair/vertex load=10/30 <= P*/V*
+active INDUCED5 F(5,13) M=208827064576 sites=4039
+  ell=26 T4/T5=676/17576 n=20 Delta=3 R=5+10=15 x=[8, 4, 10] single=[8, 4, 10] m=[668, 672, 666] D=[676, 676, 676]
+  four-sets=686511 stray=0 (max 0 per pair, 0 per vertex; surviving the Q-queries: 0 per pair, 0 per vertex) (S1*)-(S4) hold; initial max pair/vertex load=677/2035 within the section-2 bounds
+  Q=3 of 3 labels; P*=13 < 676, V*=82 < 17576; refiner: steps=4 F=6 edges=2028 end pair/vertex load=5/13 <= P*/V*
+ALL CHECKS PASSED
