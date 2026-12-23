@@ -101,7 +101,7 @@ So the host does **not** survive in the REACHIND shape. Its edges are no longer 
 ## 4. Scope and what stays open
 
 - Proved for all cores: (S1\*) under (H) + (Z-free) + down-closed $Q$. For the $7^i$ hosts, REACHIND2's lemma therefore reduces to (Z-free), down-closure of $Q$, and the load bounds (G0)–(G3).
-- **[open]** A paper proof of (Z-free) for INDUCED_TERM's pad layouts on general cores. The script checks it on the two rows. It fails exactly when a pad site plus a core site, or two sites of different pads, have a label's sum or length.
+- **[open]** A paper proof of (Z-free) for INDUCED_TERM's pad layouts on general cores. The script checks it on the two rows. It fails exactly when a pad site plus a core site, or two sites of different pads, have a label's sum or length. **Settled in [REACHIND6.md](REACHIND6.md) (P5j):** (Z-free) is proved on paper for both layouts on every core with $\max|x|\le4\max X+2V$ (build) or spacing$\cdot(h+1)>R_X+S+D$ (active), and checked exactly on 2 rows, 89 sweep cores and 6 seeded random cores.
 - **[open]** Non-down-closed $Q$: (S1\*) is the finite pattern check of §2, and it can fail, as (b) shows. No condition on $X$ alone excluding all type-(D) strays is given beyond avoiding the single-deep $z$-values of §2 and the label-only relations.
 - Not re-checked: INDUCED5 rows. REACHIND2 already found no stray through a whole recorded pair there (0 strays on the active row). Also not re-checked: (T0)–(T5) on outputs.
 
