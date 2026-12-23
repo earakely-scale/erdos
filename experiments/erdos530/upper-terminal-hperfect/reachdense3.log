@@ -1,0 +1,26 @@
+
+A Singer q=3 N=13: |S0|=4 perfect difference set; distinct images 52 = N*phi(N)/3; all identity lifts Sidon in Z; max marks = max collinear (z^y) over generators z: 40 random Y OK
+A Bose q=3 N=8: |B|=3 Sidon mod N; distinct images 16 = N*phi(N)/2; all identity lifts Sidon in Z; max marks = max on an affine line off 0 (z^y): 40 random Y OK
+
+A Singer q=5 N=31: |S0|=6 perfect difference set; distinct images 310 = N*phi(N)/3; all identity lifts Sidon in Z; max marks = max collinear (z^y) over generators z: 40 random Y OK
+A Bose q=5 N=24: |B|=5 Sidon mod N; distinct images 96 = N*phi(N)/2; all identity lifts Sidon in Z; max marks = max on an affine line off 0 (z^y): 40 random Y OK
+
+A Singer q=7 N=57: |S0|=8 perfect difference set; distinct images 684 = N*phi(N)/3; all identity lifts Sidon in Z; max marks = max collinear (z^y) over generators z: 40 random Y OK
+A Bose q=7 N=48: |B|=7 Sidon mod N; distinct images 384 = N*phi(N)/2; all identity lifts Sidon in Z; max marks = max on an affine line off 0 (z^y): 40 random Y OK
+B active row: m=456976 M=208827064576 ceil(4m/5)=365581 |X|=161
+  Ruzsa, three largest p [456959, 456949, 456923]: expected images with a given-size mark set, k=3: [28.0, 18.7, 28.0] (REACHDENSE2 observed roots with >=3 marks: see reachdense2.log); k=4: ['7.66e-05', '5.11e-05', '7.66e-05']
+  Singer: 7035 primes q in [365747, 456959]; expected images holding k marks, summed over q: k=3: 4.167e+10, k=4: 1.267e+05, k=5: 0.2474, k=6: 3.032e-07; per q at k=4: 18
+  Bose:   7035 primes q in [365747, 456959]; expected images holding k marks, summed over q: k=3: 2.169e+10, k=4: 6.591e+04, k=5: 0.1287, k=6: 1.578e-07; per q at k=4: 9.37
+  Singer with q >= 0.99m (335 primes, room for one deletion repair at the measured ~0.19m cost): expected 4-mark images summed over q: 6015
+  exhaustive search cost per q: Singer ~ (q+1)^2 = 2.09e+11 ordered pairs (s,s'), Bose ~ q^2 = 2.09e+11
+B published row: m=5764801 M=33232930569601 ceil(4m/5)=4611841 |X|=161
+  Ruzsa, three largest p [5764799, 5764793, 5764783]: expected images with a given-size mark set, k=3: [25.8, 25.2, 18.6] (REACHDENSE2 observed roots with >=3 marks: see reachdense2.log); k=4: ['5.60e-06', '5.46e-06', '4.03e-06']
+  Singer: 74527 primes q in [4612001, 5764799]; expected images holding k marks, summed over q: k=3: 5.574e+12, k=4: 1.343e+06, k=5: 0.2081, k=6: 2.022e-08; per q at k=4: 18
+  Bose:   74526 primes q in [4612009, 5764799]; expected images holding k marks, summed over q: k=3: 2.896e+12, k=4: 6.979e+05, k=5: 0.1081, k=6: 1.051e-08; per q at k=4: 9.36
+  Singer with q >= 0.99m (3698 primes, room for one deletion repair at the measured ~0.19m cost): expected 4-mark images summed over q: 6.681e+04
+  exhaustive search cost per q: Singer ~ (q+1)^2 = 3.32e+13 ordered pairs (s,s'), Bose ~ q^2 = 3.32e+13
+ALL CHECKS PASSED
+
+real	1m21.324s
+user	1m20.659s
+sys	0m0.307s
