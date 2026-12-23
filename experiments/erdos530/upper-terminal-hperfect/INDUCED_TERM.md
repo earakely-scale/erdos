@@ -43,7 +43,7 @@ The log prints all $X$-pairs per label ($8,7,7,3$ for INDUCED_B), including the 
 - **Not re-checked here.** (T2′), (T3) and (T4) are what the chain derives for its outputs. MOBTERM re-checks them on its rows, in `mobterm_t3.py`. This note does not re-check them on these outputs. Terminality, meaning no rule is eligible, is asserted directly.
 - **Levels.** $L=7$ (final) and $L=12$ (ordinary) are MOBTERM's levels for its $k=3$ rows. They are not claimed to be minimal.
 - **All pairs [open].** The exact rows cover odd $5\le a\le b\le21$ under the ordinary table at $L=12$, plus $F(5,15)$ and $F(5,13)$ under the final table. End loads grow slowly with $a+b$: the largest pair load is 24 and the largest vertex load is 143 at $(21,21)$. A proof for all $(a,b)$ at some level $L(a,b)$ is not given. MOBTERM_LK's translated pads are the likely route.
-- **Reachability [open].** Out of scope: the preceding ordinary stage (as in [REACHMOB.md](REACHMOB.md)) and full-chain reachability from $[1,M]$ (P8h's kind of question).
+- **Reachability [open].** Out of scope: the preceding ordinary stage (as in [REACHMOB.md](REACHMOB.md)) and full-chain reachability from $[1,M]$ (P8h's kind of question). *Update (P5e):* [REACHIND.md](REACHIND.md) settles the preceding ordinary stage for $F(5,15)$ and $F(5,13)$ [exact computation]: both a published-input row and a both-stages-active row keep $G[X]=F(a,b)$ as a component. Full-chain reachability stays [open].
 
 ## Reproduce
 
