@@ -1,0 +1,22 @@
+# SIGFOLD2 (t-f0618aa37e): signature count N vs local signature multiplicity mu
+
+Columns: live sites, max degree, atoms, max atom size a, signatures N, local multiplicity mu,
+nu, tau (exact MILP over the family), sum_sigma nu_sigma, w* = max orbit window,
+sum_sigma w_sigma nu_sigma (>= |signature cover| >= tau), the local bound w*(1+a(mu-1))nu,
+and SIGFOLD's product N w* nu.
+
+| row | U | Delta | atoms | a | N | mu | nu | tau | sum nu_s | w* | sum w_s nu_s | w*(1+a(mu-1))nu | N w* nu |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DENSITY L=6 ordinary, 1 pool | 216 | 5 | 36 | 6 | 1 | 1 | 36 | 36 | 36 | 5 | 180 | 180 | 180 |
+| DENSITY L=6 ordinary, 2 pools | 432 | 5 | 72 | 6 | 2 | 1 | 72 | 72 | 72 | 5 | 360 | 360 | 720 |
+| DENSITY L=6 ordinary, 3 pools | 648 | 5 | 108 | 6 | 3 | 1 | 108 | 108 | 108 | 5 | 540 | 540 | 1620 |
+| DENSITY L=6 ordinary, 4 pools | 864 | 5 | 144 | 6 | 4 | 1 | 144 | 144 | 144 | 5 | 720 | 720 | 2880 |
+| DENSITY L=7 ordinary, 1 pool | 294 | 5 | 49 | 6 | 1 | 1 | 49 | 49 | 49 | 5 | 245 | 245 | 245 |
+| DENSITY L=7 ordinary, 2 pools | 588 | 5 | 98 | 6 | 2 | 1 | 98 | 98 | 98 | 5 | 490 | 490 | 980 |
+| EP [1,19] cap 14, all odd-K4 atoms | 19 | 6 | 60 | 12 | 1 | 1 | 1 | 3 | 1 | 10 | 10 | 10 | 10 |
+| EP [1,28] cap 10, all odd-K4 atoms | 28 | 6 | 320 | 10 | 2 | 2 | 2 | 4 | 3 | 16 | 48 | 352 | 64 |
+| EP2 M(3,3), family | 161 | 4 | 7 | 119 | 1 | 1 | 1 | 1 | 1 | 20 | 20 | 20 | 20 |
+| EP2 M(5,5), family | 487 | 4 | 170 | 262 | 1 | 1 | 1 | 2 | 1 | 46 | 46 | 46 | 46 |
+
+Asserted on every row: tau <= |signature cover| <= sum w_s nu_s <= w* sum nu_s,
+nu <= sum nu_s <= (1 + a(mu-1)) nu.  DENSITY rows: N = number of pools and mu = 1 (asserted).
