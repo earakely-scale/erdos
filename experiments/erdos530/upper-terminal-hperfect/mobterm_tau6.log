@@ -1,0 +1,17 @@
+selftest: exact search == brute force on 300 random graphs, 46 with an odd K4
+Lemma F families verified by ep2.verify_k4 inside their frames, k=3..25: 14196 odd-face K4s
+k=3: sets T of k-2 sites 9; not covered by Lemma F 4; not covered by Lemma F after any automorphism 0
+k=5: sets T of k-2 sites 2300; not covered by Lemma F 1112; not covered by Lemma F after any automorphism 360
+k=7: sets T of k-2 sites 1906884; not covered by Lemma F 819764; not covered by Lemma F after any automorphism 217728
+k=3: frames 9, with an odd-face K4 5, without 4; max search nodes 46
+  NO odd K4 in frame rows (0,1) cols (0,1)
+  NO odd K4 in frame rows (0,1) cols (1,2)
+  NO odd K4 in frame rows (1,2) cols (0,1)
+  NO odd K4 in frame rows (1,2) cols (1,2)
+  failing frames with columns (0,k-1): 0; with mirror rows r1+r2=k-1: 0
+k=5: frames 100, with an odd-face K4 40, without 60; max search nodes 483
+  failing frames with columns (0,k-1): 0; with mirror rows r1+r2=k-1: 0
+k=7: frames 441, with an odd-face K4 141, without 300; max search nodes 3122
+  failing frames with columns (0,k-1): 0; with mirror rows r1+r2=k-1: 0
+k=9: frames 1296, with an odd-face K4 344, without 952; max search nodes 28106
+  failing frames with columns (0,k-1): 0; with mirror rows r1+r2=k-1: 0

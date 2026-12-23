@@ -37,12 +37,12 @@ So **no 9 H-sites meet every witness**, hence $\tau_{\rm nhp}\ge10$. With §1, $
 
 ## 3. Consequences
 
-- **MOBTERM's universal factor.** If MOBTERM_LK's construction is run at $k=11$ with this core (as at $k=9$, MOBTERM_TAU4 §3), its terminal graph has $\tau_{\rm nhp}=10$ and $\nu_{\rm nhp}=1$, so a universal $c$ with $\tau_{\rm nhp}\le c\,\nu_{\rm nhp}$ on terminal graphs would need $c\ge10$. This is **[open]** here: the $k=11$ terminal graph is not built or checked in this task.
+- **MOBTERM's universal factor [paper proof + cited exact].** MOBTERM_LK's construction at $k=11$ with this core is built and checked in [MOBTERM_LK2](MOBTERM_LK2.md) (P9x). Its terminal graph has $\tau_{\rm nhp}=10$ and $\nu_{\rm nhp}=1$ (component argument: [MOBTERM_TAU6 §4](MOBTERM_TAU6.md)), so a universal $c$ with $\tau_{\rm nhp}\le c\,\nu_{\rm nhp}$ on terminal graphs needs $c\ge10$.
 - **$\tau_{\rm nhp}=k-1=2\tau_{\rm family}$ at $k=3,\dots,11$** [exact computation]: the family undercounts by exactly 2 (EP3: $\tau_{\rm family}=(k-1)/2$).
 
 ## 4. [open]
 
-- **All odd $k$ [open].** Unchanged from MOBTERM_TAU4 §4: a paper proof that every $k-2$ H-sites leave an odd-face $K_4$ in $H-T$.
+- **All odd $k$ [open].** Unchanged from MOBTERM_TAU4 §4: a paper proof that every $k-2$ H-sites leave an odd-face $K_4$ in $H-T$. **Update (P9ac):** [MOBTERM_TAU6](MOBTERM_TAU6.md) proves it when $T$ misses a mirror row pair or both boundary columns (all of $k=3$ up to Aut). The rest is its Lemma M° [open].
 - **$k=13$ by this script [open].** Not run. $169>128$ sites need wider masks, and the search grew from about $10^6$ nodes ($k=9$) to $4\cdot10^8$ ($k=11$, all cases).
 
 ## Reproduce
