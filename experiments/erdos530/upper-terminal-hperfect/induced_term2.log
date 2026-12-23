@@ -1,0 +1,26 @@
+# INDUCED_TERM2 (t-cfe2458a53): separated construction at L(a,b), new pairs with a + b > 42
+INDUCED_B F(21,23) [sum 716, sum 737, len 1, len 233] table=ordinary: L(a,b)=9 (T1,T4,T5=9,81,729); n=46 W=695 R=35 Delta=3
+    |C|=609 additive 4-sets of C=14575; single-label X-pairs=[12, 10, 23, 2] pads=[69, 71, 58, 79]; max competing record load=2
+    run: 4 rule-4 'Yes' (label 4 first), 0 removals, 5 steps; |E|=325 = 48 (G[X]=F(21,23)) + 277 pad K2s; edge-free 4-sets=957 all inside X; max pair load 26 <= R=35 < T4, max vertex load 147 <= (n-1)R/3 < T5
+INDUCED_B F(25,27) [sum 1002, sum 1027, len 1, len 327] table=ordinary: L(a,b)=9 (T1,T4,T5=9,81,729); n=54 W=977 R=41 Delta=3
+    |C|=601 additive 4-sets of C=15399; single-label X-pairs=[14, 12, 27, 2] pads=[67, 69, 54, 79]; max competing record load=2
+    run: 4 rule-4 'Yes' (label 4 first), 0 removals, 5 steps; |E|=325 = 56 (G[X]=F(25,27)) + 269 pad K2s; edge-free 4-sets=1699 all inside X; max pair load 32 <= R=41 < T4, max vertex load 218 <= (n-1)R/3 < T5
+INDUCED_B F(31,41) [sum 1893, sum 1924, len 1, len 622] table=ordinary: L(a,b)=12 (T1,T4,T5=12,144,1728); n=74 W=1862 R=61 Delta=3
+    |C|=1085 additive 4-sets of C=47725; single-label X-pairs=[21, 19, 33, 2] pads=[123, 125, 111, 142]; max competing record load=2
+    run: 4 rule-4 'Yes' (label 4 first), 0 removals, 5 steps; |E|=577 = 76 (G[X]=F(31,41)) + 501 pad K2s; edge-free 4-sets=5130 all inside X; max pair load 49 <= R=61 < T4, max vertex load 453 <= (n-1)R/3 < T5
+INDUCED5 F(21,23) [len 1, len 4, len 13] table=ordinary: L(a,b)=9 (T1,T4,T5=9,81,729); n=46 W=240 R=48 Delta=3
+    |C|=443 additive 4-sets of C=11451; single-label X-pairs=[8, 4, 36] pads=[73, 77, 45]; max competing record load=2
+    run: 3 rule-4 'Yes' (label 3 first), 0 removals, 4 steps; |E|=243 = 48 (G[X]=F(21,23)) + 195 pad K2s; edge-free 4-sets=1431 all inside X; max pair load 28 <= R=48 < T4, max vertex load 158 <= (n-1)R/3 < T5
+INDUCED5 F(27,29) [len 1, len 4, len 13] table=ordinary: L(a,b)=11 (T1,T4,T5=11,121,1331); n=58 W=318 R=63 Delta=3
+    |C|=671 additive 4-sets of C=25745; single-label X-pairs=[8, 4, 48] pads=[113, 117, 73]; max competing record load=2
+    run: 3 rule-4 'Yes' (label 3 first), 0 removals, 4 steps; |E|=363 = 60 (G[X]=F(27,29)) + 303 pad K2s; edge-free 4-sets=3497 all inside X; max pair load 42 <= R=63 < T4, max vertex load 300 <= (n-1)R/3 < T5
+INDUCED5 F(33,45) [len 1, len 4, len 13] table=ordinary: L(a,b)=14 (T1,T4,T5=14,196,2744); n=80 W=461 R=91 Delta=3
+    |C|=1099 additive 4-sets of C=69280; single-label X-pairs=[8, 4, 70] pads=[188, 192, 126]; max competing record load=2
+    run: 3 rule-4 'Yes' (label 3 first), 0 removals, 4 steps; |E|=588 = 82 (G[X]=F(33,45)) + 506 pad K2s; edge-free 4-sets=11127 all inside X; max pair load 68 <= R=91 < T4, max vertex load 721 <= (n-1)R/3 < T5
+INDUCED_B F(21,23) [sum 716, sum 737, len 1, len 233] table=final: L(a,b)=9 (T1,T4,T5=9,1296,746496); n=46 W=695 R=35 Delta=3
+    |C|=10329 additive 4-sets of C=3365545; single-label X-pairs=[12, 10, 23, 2] pads=[1284, 1286, 1273, 1294]; max competing record load=2
+    run: 4 rule-4 'Yes' (label 4 first), 0 removals, 5 steps; |E|=5185 = 48 (G[X]=F(21,23)) + 5137 pad K2s; edge-free 4-sets=957 all inside X; max pair load 26 <= R=35 < T4, max vertex load 147 <= (n-1)R/3 < T5
+INDUCED5 F(21,23) [len 1, len 4, len 13] table=final: L(a,b)=7 (T1,T4,T5=7,784,351232); n=46 W=240 R=48 Delta=3
+    |C|=4661 additive 4-sets of C=924648; single-label X-pairs=[8, 4, 36] pads=[776, 780, 748]; max competing record load=2
+    run: 3 rule-4 'Yes' (label 3 first), 0 removals, 4 steps; |E|=2352 = 48 (G[X]=F(21,23)) + 2304 pad K2s; edge-free 4-sets=1431 all inside X; max pair load 28 <= R=48 < T4, max vertex load 158 <= (n-1)R/3 < T5
+ALL CHECKS PASSED
