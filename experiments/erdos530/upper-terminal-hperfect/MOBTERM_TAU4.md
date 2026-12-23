@@ -35,7 +35,7 @@ This is MOBTERM_TAU3 §2's method, with its functions imported, not copied:
 ## 4. [open]
 
 - **All odd $k$ [open].** A paper proof of $\tau_{\rm nhp}\ge k-1$ would need: every set $T$ of $k-2$ H-sites leaves an odd-face $K_4$ in $H-T$. The witnesses would then be certified on paper by EP3 §1 and the domination above. A first attempt fails. It used two free columns $c<d$ with two straight inner row crossings and two straight outer crossings through closure edges (interleaving gives the matching parity pattern, so all four faces are odd). This family misses an odd $K_4$ for 9 of 9 sets $T$ at $k=3$ and 550 of 2,300 at $k=5$, so crossings must bend. Not committed; it is in the drafts.
-- **$k=11$ by this script.** Not run. The branch-and-bound grew from 21,086 nodes ($k=7$) to 6.5M nodes ($k=9$). At $k=11$, depth 9 over 121 sites, it would likely need orbit pruning under the 22 automorphisms.
+- **$k=11$ by this script.** Not run. The branch-and-bound grew from 21,086 nodes ($k=7$) to 6.5M nodes ($k=9$). At $k=11$, depth 9 over 121 sites, it would likely need orbit pruning under the 22 automorphisms. **Update (P9w):** done in [MOBTERM_TAU5.md](MOBTERM_TAU5.md): $\tau_{\rm nhp}=10$ at $k=11$ [exact computation], with a C branch and bound split by the 6 Aut-orbits of H-sites.
 
 ## Reproduce
 
