@@ -1,0 +1,2 @@
+1085 witnesses: K4 subdivisions of H with four odd faces in G, inducing exactly their subdivision in G[X], ep3 certificates re-run
+all 1906884 5-sets of H-sites miss some witness => tau_nhp >= 6 (interior vertices of a routed path are dominated by its ends, mobterm_tau2.md section 2)
