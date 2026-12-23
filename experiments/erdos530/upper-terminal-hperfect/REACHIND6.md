@@ -129,7 +129,7 @@ In the control, $B_0=213$ and the core site $x=13-B_0-7=-207$ lies at distance 7
 
 - **Proved:** (Z-free) for both INDUCED_TERM-style pad layouts on every core meeting (Hb) (resp. (Ha)), for every distinct label set with values $\ge1$. Every published and sweep core meets it.
 - **Not covered:** label sets with a sum value $\le0$, which needs a core with negative sites. The lemma's bounds use $s\ge1$. Re-deriving (C1) with $S=\max|s|$ is routine, but it is not done or checked here.
-- **[open], unchanged:** non-down-closed $Q$ (REACHIND4 §4 item 2), full-chain reachability (P8h), and the load bounds (G0)–(G3) on general cores.
+- **[open], unchanged:** non-down-closed $Q$ (REACHIND4 §4 item 2), full-chain reachability (P8h), and the load bounds (G0)–(G3) on general cores. → Addressed in [REACHIND9.md](REACHIND9.md) (P5m): (a) [paper proof] for the build layout (Theorem 1, explicit core/label inequalities); for the active layout an exact reduction to $\pm1$ near-relations among the Erdős–Turán pad indices, whose general bound stays [open].
 
 ## Reproduce
 

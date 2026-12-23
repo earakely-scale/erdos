@@ -1,0 +1,30 @@
+# REACHIND9 (t-9b3d27cc30): (G0)-(G3) for INDUCED_TERM's 7^i pad layouts from core/label parameters
+1. REACHIND2's four rows: Theorem 1 bounds, then reachind2.check_row unchanged
+  published INDUCED_B F(5,15): K=4 n=22 R=22 Delta=3 N=3113 mu=1 Dmax=785 Q=0/4 beta=897 hi-lo=117 Grec<=803<2401 P*<=1582+60=1642<2401 V*<=3262+74928=78190<117649
+  ell=49 T4/T5=2401/117649 n=22 Delta=3 R=8+14=22 x=[8, 7, 7, 3] single=[8, 6, 7, 2] m=[776, 778, 777, 782] D=[784, 785, 784, 785]
+  four-sets=1232765 stray=168 (max 2 per pair, 103 per vertex; surviving the Q-queries: 2 per pair, 103 per vertex) (S1*)-(S4) hold; initial max pair/vertex load=1569/3170 within the section-2 bounds
+  Q=0 of 4 labels; P*=1584 < 2401, V*=3365 < 117649; refiner: steps=1 F=0 edges=0 end pair/vertex load=1569/3170 <= P*/V*
+   measured sigma 2/103 <= 60/74928; P*=1584 <= 1642, V*=3365 <= 78190
+  published INDUCED5 F(5,13): K=3 n=20 R=15 Delta=3 N=2330 mu=0 Dmax=784 Q=0/3 beta=337 hi-lo=71 Grec<=796<2401 P*<=794+60=854<2401 V*<=2415+56028=58443<117649
+  ell=49 T4/T5=2401/117649 n=20 Delta=3 R=5+10=15 x=[8, 4, 10] single=[8, 4, 10] m=[776, 780, 774] D=[784, 784, 784]
+  four-sets=923918 stray=725 (max 3 per pair, 507 per vertex; surviving the Q-queries: 3 per pair, 507 per vertex) (S1*)-(S4) hold; initial max pair/vertex load=785/2359 within the section-2 bounds
+  Q=0 of 3 labels; P*=797 < 2401, V*=2922 < 117649; refiner: steps=1 F=0 edges=0 end pair/vertex load=785/2359 <= P*/V*
+   measured sigma 3/507 <= 60/56028; P*=797 <= 854, V*=2922 <= 58443
+  active INDUCED_B F(5,15): K=4 n=22 R=22 Delta=3 N=2681 mu=1 Dmax=677 Q=4/4 beta=149 hi-lo=117 Grec<=21<676 gap=2773 P*<=20+sigma_P^P V*<=140+sigma_V^P
+  ell=26 T4/T5=676/17576 n=22 Delta=3 R=8+14=22 x=[8, 7, 7, 3] single=[8, 6, 7, 2] m=[668, 670, 669, 674] D=[676, 677, 676, 677]
+  four-sets=916807 stray=2 (max 2 per pair, 2 per vertex; surviving the Q-queries: 0 per pair, 0 per vertex) (S1*)-(S4) hold; initial max pair/vertex load=1353/2738 within the section-2 bounds
+  Q=4 of 4 labels; P*=20 < 676, V*=140 < 17576; refiner: steps=5 F=8 edges=2705 end pair/vertex load=10/30 <= P*/V*
+   measured sigma_P^P=0, sigma_V^P=0: P*=20 = 20+0, V*=140 = 140+0
+  active INDUCED5 F(5,13): K=3 n=20 R=15 Delta=3 N=2006 mu=0 Dmax=676 Q=3/3 beta=149 hi-lo=71 Grec<=15<676 gap=2089 P*<=13+sigma_P^P V*<=82+sigma_V^P
+  ell=26 T4/T5=676/17576 n=20 Delta=3 R=5+10=15 x=[8, 4, 10] single=[8, 4, 10] m=[668, 672, 666] D=[676, 676, 676]
+  four-sets=686511 stray=0 (max 0 per pair, 0 per vertex; surviving the Q-queries: 0 per pair, 0 per vertex) (S1*)-(S4) hold; initial max pair/vertex load=677/2035 within the section-2 bounds
+  Q=3 of 3 labels; P*=13 < 676, V*=82 < 17576; refiner: steps=4 F=6 edges=2028 end pair/vertex load=5/13 <= P*/V*
+   measured sigma_P^P=0, sigma_V^P=0: P*=13 = 13+0, V*=82 = 82+0
+2. sweep cores, odd 5 <= a <= b <= 21, induced_term.build at final T4, ordinary table at l = 49
+  INDUCED_B F(5,5): K=4 n=12 R=10 Delta=3 N=3123 mu=1 Dmax=785 Q=0/4 beta=297 hi-lo=42 Grec<=803<2401 P*<=1575+60=1635<2401 V*<=3161+75168=78329<117649
+  INDUCED_B F(5,21): K=4 n=28 R=31 Delta=3 N=3107 mu=1 Dmax=785 Q=0/4 beta=1257 hi-lo=162 Grec<=803<2401 P*<=1588+60=1648<2401 V*<=3377+74784=78161<117649
+  INDUCED5 F(5,21): K=3 n=28 R=27 Delta=3 N=2322 mu=0 Dmax=784 Q=0/3 beta=545 hi-lo=123 Grec<=796<2401 P*<=806+60=866<2401 V*<=2550+55836=58386<117649
+  INDUCED_B F(21,21): K=4 n=44 R=34 Delta=3 N=3091 mu=1 Dmax=785 Q=0/4 beta=5225 hi-lo=674 Grec<=803<2401 P*<=1591+60=1651<2401 V*<=3574+74400=77974<117649
+  INDUCED5 F(21,21): K=3 n=44 R=45 Delta=3 N=2306 mu=0 Dmax=784 Q=0/3 beta=961 hi-lo=227 Grec<=796<2401 P*<=824+60=884<2401 V*<=2925+55452=58377<117649
+   89 sweep cores: (H), (C3), (Q-idle), (G1), (Grec), (G2), (G3) all hold; largest P*_bd=1651 < 2401, largest V*_bd=78329 < 117649
+ALL CHECKS PASSED
