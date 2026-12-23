@@ -1,0 +1,19 @@
+Excluded positive D for the eight recorded sites: [1, 252, 253, 254, 282, 283, 287, 288, 331, 336]
+k=11 D=191 |X|=2473 sum/diff maxima=505/1776 R=2281 (n-1)R/3=1879544
+level tests (1): L T4 T5 R<T4 (n-1)R<3T5 4H<A
+  7 784 351232 False False False
+  8 1024 524288 False False True
+  9 1296 746496 False False True
+  10 1600 1024000 False False True
+  11 1936 1362944 False False True
+  12 2304 1769472 True False True
+  13 2704 2249728 True True True
+  14 3136 2809856 True True True
+  15 3600 3456000 True True True
+  16 4096 4194304 True True True
+chosen L=13 B=115141 pad pairs=8233 per class {('R', 0): 2279, ('R', 5): 2279, ('T', 1): 2504, ('T', 191): 1171}, X edges per class {('R', 0): 425, ('R', 5): 425, ('T', 1): 200, ('T', 191): 1533}, |C|=18948, shift=221805536394393624
+pair bound=2281 < T4=2704, vertex bound=1879544 < T5=2249728
+  all U four-sets=145971849: X=132728403, mixed=4233093, pads=9010353; edge-free touching pads=0
+  query certificate: four Yes queries, zero deletions, 10816 edges (2583 on X), isolated dummy
+remark L=12: R=2281 < T4=2304; (n-1)R/3=1879544 >= T5=1769472; exact max four-sets on X through one site=420057, through one pair=2269
+ALL CHECKS PASSED
