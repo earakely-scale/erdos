@@ -1,0 +1,20 @@
+# REACHIND4 (t-198427c65c): (S1*) on INDUCED_TERM's 7^i hosts; down-closed Q, and a non-down-closed Q
+published INDUCED_B F(5,15) labels=[('R', 112), ('R', 117), ('T', 1), ('T', 37)] sites=6257
+  A=2769410880800 B=17413199720 4B<A; (Z) pairs: none (X u P pairs of each label's value = its [784, 785, 784, 785] completions)
+  stray four-sets containing a whole recorded pair: 2, all type (D):
+    rec(c_1) [R 112] + sites of index [2] + core (40,): 1
+    rec(c_1) [R 112] + sites of index [2] + core (77,): 1
+active INDUCED_B F(5,15) labels=[('R', 112), ('R', 117), ('T', 1), ('T', 37)] sites=5393
+  A=17402255381 B=4285507658 4B<A; (Z) pairs: none (X u P pairs of each label's value = its [676, 677, 676, 677] completions)
+  stray four-sets containing a whole recorded pair: 2, all type (D):
+    rec(c_1) [R 112] + sites of index [2] + core (40,): 1
+    rec(c_1) [R 112] + sites of index [2] + core (77,): 1
+active INDUCED_B, pads of c_1 cut (Q = c_2..c_4, down-closed, mixed) sites=4507
+  ell=26 T4/T5=676/17576 n=22 Delta=3 R=8+14=22 x=[8, 7, 7, 3] single=[8, 6, 7, 2] m=[225, 670, 669, 674] D=[233, 677, 676, 677]
+  four-sets=715242 stray=2 (max 2 per pair, 2 per vertex; surviving the Q-queries: 0 per pair, 0 per vertex) (S1*)-(S4) hold; initial max pair/vertex load=1353/2295 within the section-2 bounds
+  Q=3 of 4 labels; P*=246 < 676, V*=366 < 17576; refiner: steps=4 F=6 edges=2029 end pair/vertex load=238/266 <= P*/V*
+active INDUCED_B, pads of c_2..c_4 cut (Q = c_1, not down-closed) sites=2717
+  ordinary: steps=2 F=rec(c_1) edges=678 = 676 completions of c_1 + 2 stray edges {f_2, 77} and {40, g_2} (unshifted {-34804510811, 77}, {40, 34804510928}), both tagged 4yes by rec(c_1); recorded sites f_2, g_2 of c_2 now have degree 1, 1
+  final table (L=6, T=(6, 12, 288, 576, 221184)) on F u U = C: steps=2 recorded pairs queried=[1] F=2 removed=0 edges=678 tags={'4yes': 678}
+  final-stage edges that are neither G[X] edges nor pads: [[-34804510811, 77], [40, 34804510928]]
+ALL CHECKS PASSED

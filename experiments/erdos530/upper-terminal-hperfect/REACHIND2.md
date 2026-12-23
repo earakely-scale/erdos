@@ -117,7 +117,7 @@ The script finds two kinds of stray four-set.
 ## 5. Scope and what stays open
 
 - **Where (S) is proved.** For INDUCED_TERM2's hosts (submitted P5d, base-5 recorded digits and MOBTERM_LK-translated pads, under $4(H+\Lambda)<A$), that note's Lemmas 1–4 give (S2), (S4) and (S1\*) with **no** stray four-sets at all. On those hosts the lemma reduces to the load hypotheses (G0)–(G3), with $\sigma_P=\sigma_V=0$. Its Lemmas do not depend on the threshold table. This relies on P5d's lemmas, which are submitted but not yet accepted.
-- **[open]** For INDUCED_TERM's $7^i$ hosts, no paper proof of (S1\*) is given for general cores. Stray three-record four-sets exist as soon as some $s+2\cdot7^i-7^{2i}$ (or a similar combination) lies in $X$. (S1\*) then holds only if the labels involved are both in $Q$ or both outside it. The same holds for mixed inputs ($\varnothing\ne Q\ne$ all labels) of the $7^i$ type.
+- **[open]** For INDUCED_TERM's $7^i$ hosts, no paper proof of (S1\*) is given for general cores. Stray three-record four-sets exist as soon as some $s+2\cdot7^i-7^{2i}$ (or a similar combination) lies in $X$. (S1\*) then holds only if the labels involved are both in $Q$ or both outside it. The same holds for mixed inputs ($\varnothing\ne Q\ne$ all labels) of the $7^i$ type. → Addressed in [REACHIND4.md](REACHIND4.md) (P5h): (S1\*) holds for every depth-down-closed $Q$ on every core under scale separation and a checkable no-(Z)-pair condition [paper proof]; a non-down-closed $Q$ breaks it on active INDUCED_B [exact computation].
 - Not re-checked: (T0)–(T5) on the outputs (REACHIND does this on the same rows) and the final stage. Reachability from $[1,M]$ is out of scope (P8h's kind).
 
 ## Reproduce
