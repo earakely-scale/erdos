@@ -1,0 +1,18 @@
+# SIGFOLD3 (t-0cc24cd6cd): DENSITY layout of two five-wheels glued at a rim vertex
+
+Columns as in sigfold2.log: live sites, max degree, atoms, max atom size a, signatures N,
+local multiplicity mu, nu, tau (exact MILP), sum_sigma nu_sigma, w*, sum w_s nu_s,
+w*(1+a(mu-1))nu, N w* nu.
+
+| row | U | Delta | atoms | a | N | mu | nu | tau | sum nu_s | w* | sum w_s nu_s | w*(1+a(mu-1))nu | N w* nu |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| G=W5vW5 L=7 ordinary, 1 pool | 539 | 6 | 98 | 6 | 2 | 2 | 49 | 49 | 98 | 10 | 735 | 3430 | 980 |
+| G=W5vW5 L=7 ordinary, 2 pools | 1078 | 6 | 196 | 6 | 4 | 2 | 98 | 98 | 196 | 10 | 1470 | 6860 | 3920 |
+| G=W5vW5 L=8 ordinary, 1 pool | 704 | 6 | 128 | 6 | 2 | 2 | 64 | 64 | 128 | 10 | 960 | 4480 | 1280 |
+| G=W5vW5 L=8 ordinary, 2 pools | 1408 | 6 | 256 | 6 | 4 | 2 | 128 | 128 | 256 | 10 | 1920 | 8960 | 5120 |
+
+Asserted on every row: output = the k*T copies (terminal, rule-4 Yes witness per edge),
+max degree 6 < L, (T0)-(T2) and rule-5 bounds as in density.replay; each copy has exactly
+two atoms (census.atoms), both W5, with disjoint 10-element signatures, meeting in one
+vertex; N = 2k, mu = 2; SIGFOLD2 chain tau <= |cover| <= sum w_s nu_s <= w* sum nu_s and
+nu <= sum nu_s <= (1 + a(mu-1)) nu.

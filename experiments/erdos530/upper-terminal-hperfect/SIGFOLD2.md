@@ -70,7 +70,7 @@ The DENSITY rows show $N$ growing with the pool count while $\Sigma w_\sigma\nu_
 ## 4. What is still [open]
 
 - **$w^*$.** ORBIT_WINDOW gives a last-refinement output with $N=\mu=\nu=1$ and $w^*=\Theta(m)$. Whether a full chain from $[M]$ reaches it is P8h ([ORBIT_REACH](ORBIT_REACH.md) §3). A bound $w^*=o(m/\nu_{\rm nhp})$ on full-chain outputs would close the $\mu=1$ case.
-- **$a\mu$ on terminal graphs.** No terminal host is known with $\mu\ge2$, i.e. with atoms of distinct signatures sharing a vertex. A terminal host with $\Theta(m^{c})$ such overlaps, each atom with a large window, is the remaining route to a sum $\sum_\sigma w_\sigma\nu_\sigma$ that is not $o(m)$. DENSITY-type layouts cannot give one, since there $\mu=1$ and $w^*\le6$.
+- **$a\mu$ on terminal graphs.** No terminal host is known with $\mu\ge2$, i.e. with atoms of distinct signatures sharing a vertex. A terminal host with $\Theta(m^{c})$ such overlaps, each atom with a large window, is the remaining route to a sum $\sum_\sigma w_\sigma\nu_\sigma$ that is not $o(m)$. DENSITY-type layouts cannot give one, since there $\mu=1$ and $w^*\le6$. *(Update, P8j: [SIGFOLD3](SIGFOLD3.md) gives terminal hosts with $\mu=2$, in fact $\mu=h$ for any fixed $h$, from DENSITY's fixed-graph layout of $h$ five-wheels glued at a rim vertex. There $\sum_\sigma w_\sigma\nu_\sigma=O(m^{3/4})$.)*
 - **The construction asked for in P8i** ($\Theta(m^{c})$ disjoint atoms of distinct signatures, each with a large orbit window) is not given here. §1 gives the distinct signatures with $w^*\le6$, and ORBIT_WINDOW gives the large window with $N=1$. Combining them needs ORBIT_WINDOW's middle-pair matching once per pool, and that host's reachability is exactly P8h.
 
 ## Reproduce
