@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """HEAVYDENSE2 (Erdos #530, P1i): dense wheel packings (t >= n^2/400, t >= m/200 at the
-computed sizes p=17..37 only; Theta(n^2)=Theta(m) for all large p is CONDITIONAL on the [open] K=O(p) step of §3) with general
+computed sizes p=17..37 only; Theta(n^2)=Theta(m) for all large p follows from K<=30(p+1), proved in HEAVYDENSE3_K.md) with general
 (non-Q-separated) distinct bases, Sidon-including-doubles D', and NO additive four-set in X at all.
 Construction (HEAVYDENSE2.md §2): F_{q^2}, q=p^2 (so F_{p^4}); l0 = theta+F_q is a Bose Sidon set mod N=q^2-1.
 Wheels = points P of pi = F_p+F_p*theta (P != 0) on 6 distinct pencil lines; columns = F_q-lines through
