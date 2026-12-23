@@ -1,0 +1,31 @@
+p= 7 n=42 t=7 u=log   Delta=329 M=46545085: |X|=42 P=0 U=0 E2=0 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00600 t/m^(19/24)=0.00646
+p= 7 n=42 t=7 u=arith Delta=6 M=874433: |X|=42 P=0 U=0 E2=0 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.02940 t/m^(19/24)=0.03113
+p= 7 n=42 t=7 u=rand  Delta=211 M=29996035: |X|=42 P=0 U=0 E2=0 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00715 t/m^(19/24)=0.00768
+p= 7 n=42 t=7 u=sidon Delta=30 M=4267241: |X|=42 P=0 U=0 E2=0 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.01560 t/m^(19/24)=0.01662
+  field F_7^3 = F_7[T]/(T^3-0T-2); class L asserted; zero strays asserted
+p=13 n=78 t=26 u=log   Delta=1904 M=927576589: |X|=156 P=156 U=156 E2=156 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00673 t/m^(19/24)=0.00733
+p=13 n=78 t=26 u=arith Delta=25 M=12267993: |X|=156 P=156 U=46 E2=680 quads=131 strays=131 avg stray load=3.359 max=5 | t/m^(4/5)=0.03797 t/m^(19/24)=0.04064
+p=13 n=78 t=26 u=rand  Delta=1884 M=927062451: |X|=156 P=156 U=152 E2=164 quads=2 strays=2 avg stray load=0.051 max=1 | t/m^(4/5)=0.00673 t/m^(19/24)=0.00734
+p=13 n=78 t=26 u=sidon Delta=915 M=445796783: |X|=156 P=156 U=156 E2=156 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00902 t/m^(19/24)=0.00980
+  field F_13^3 = F_13[T]/(T^3-0T-2); class L asserted; zero strays asserted
+p=19 n=114 t=57 u=log   Delta=6797 M=7825551464: |X|=342 P=684 U=684 E2=684 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00629 t/m^(19/24)=0.00691
+p=19 n=114 t=57 u=arith Delta=56 M=64734924: |X|=342 P=684 U=112 E2=5496 quads=1197 strays=1186 avg stray load=13.871 max=22 | t/m^(4/5)=0.04280 t/m^(19/24)=0.04613
+p=19 n=114 t=57 u=rand  Delta=6776 M=7821009339: |X|=342 P=684 U=658 E2=736 quads=13 strays=12 avg stray load=0.140 max=2 | t/m^(4/5)=0.00629 t/m^(19/24)=0.00691
+p=19 n=114 t=57 u=sidon Delta=6800 M=7829068404: |X|=342 P=684 U=684 E2=684 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00629 t/m^(19/24)=0.00691
+  field F_19^3 = F_19[T]/(T^3-0T-2); class L asserted; zero strays asserted
+p=31 n=186 t=155 u=log   Delta=29524 M=83523238763: |X|=930 P=3720 U=3720 E2=3720 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00663 t/m^(19/24)=0.00736
+p=31 n=186 t=155 u=arith Delta=154 M=436283155: |X|=930 P=3720 U=300 E2=62248 quads=14590 strays=14501 avg stray load=62.370 max=95 | t/m^(4/5)=0.05425 t/m^(19/24)=0.05894
+p=31 n=186 t=155 u=rand  Delta=28870 M=82870018792: |X|=930 P=3720 U=3582 E2=3996 quads=69 strays=68 avg stray load=0.292 max=3 | t/m^(4/5)=0.00665 t/m^(19/24)=0.00739
+p=31 n=186 t=155 u=sidon Delta=89606 M=253494470471: |X|=930 P=3720 U=3720 E2=3720 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00425 t/m^(19/24)=0.00475
+  field F_31^3 = F_31[T]/(T^3-0T-3); class L asserted; zero strays asserted
+p=37 n=222 t=222 u=log   Delta=50626 M=199653937831: |X|=1332 P=6660 U=6660 E2=6660 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00670 t/m^(19/24)=0.00747
+p=37 n=222 t=222 u=arith Delta=221 M=872462181: |X|=1332 P=6660 U=434 E2=135408 quads=31641 strays=31486 avg stray load=94.553 max=126 | t/m^(4/5)=0.05889 t/m^(19/24)=0.06417
+p=37 n=222 t=222 u=rand  Delta=49787 M=198833718520: |X|=1332 P=6660 U=6370 E2=7264 quads=151 strays=149 avg stray load=0.447 max=4 | t/m^(4/5)=0.00671 t/m^(19/24)=0.00748
+p=37 n=222 t=222 u=sidon Delta=229162 M=903744107648: |X|=1332 P=6660 U=6660 E2=6660 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00366 t/m^(19/24)=0.00411
+  field F_37^3 = F_37[T]/(T^3-0T-2); class L asserted; zero strays asserted
+p=43 n=258 t=301 u=log   Delta=78918 M=426927982527: |X|=1806 P=10836 U=10836 E2=10836 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00671 t/m^(19/24)=0.00750
+p=43 n=258 t=301 u=arith Delta=300 M=1624242241: |X|=1806 P=10836 U=588 E2=262188 quads=62462 strays=62253 avg stray load=137.880 max=192 | t/m^(4/5)=0.06227 t/m^(19/24)=0.06803
+p=43 n=258 t=301 u=rand  Delta=78187 M=423168269414: |X|=1806 P=10836 U=10368 E2=11804 quads=242 strays=241 avg stray load=0.534 max=4 | t/m^(4/5)=0.00673 t/m^(19/24)=0.00752
+p=43 n=258 t=301 u=sidon Delta=524306 M=2836366224747: |X|=1806 P=10836 U=10836 E2=10836 quads=0 strays=0 avg stray load=0.000 max=0 | t/m^(4/5)=0.00314 t/m^(19/24)=0.00354
+  field F_43^3 = F_43[T]/(T^3-0T-3); class L asserted; zero strays asserted
+all rows asserted: 24 rows, zero strays on 6 construction rows
