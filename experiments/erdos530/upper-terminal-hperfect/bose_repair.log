@@ -1,0 +1,36 @@
+## witness 1
+q=388961 c=71223066263 v=108613497350: |I|=388961, marks inside [17402255676, 17402255677, 34804511099, 52206766487]; core-site hits 0; ceil(4m/5)=365581; deletion slack for one extra mark = q+1-1-ceil(4m/5)-hits = 23380 (0.0512 m)
+  add y=1: conflicts 97245 (y+s=s1+s2: 97245, 2y=s1+s2: 0); disjoint packing 70674 = 0.1547 m; greedy deletions 73294; slack 23380; greedy |I| = 315668 (0.6908 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=120: conflicts 97061 (y+s=s1+s2: 97061, 2y=s1+s2: 0); disjoint packing 70551 = 0.1544 m; greedy deletions 73210; slack 23380; greedy |I| = 315752 (0.6910 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=87011277249: conflicts 144728 (y+s=s1+s2: 144728, 2y=s1+s2: 0); disjoint packing 78562 = 0.1719 m; greedy deletions 95182; slack 23380; greedy |I| = 293780 (0.6429 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=104413532642: conflicts 138729 (y+s=s1+s2: 138729, 2y=s1+s2: 0); disjoint packing 78405 = 0.1716 m; greedy deletions 92425; slack 23380; greedy |I| = 296537 (0.6489 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+## witness 2
+q=388961 c=138469713937 v=47994339049: |I|=388961, marks inside [17402255676, 17402255677, 34804511099, 52206766487]; core-site hits 0; ceil(4m/5)=365581; deletion slack for one extra mark = q+1-1-ceil(4m/5)-hits = 23380 (0.0512 m)
+  add y=1: conflicts 97248 (y+s=s1+s2: 97248, 2y=s1+s2: 0); disjoint packing 70809 = 0.1550 m; greedy deletions 73402; slack 23380; greedy |I| = 315560 (0.6905 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=120: conflicts 97333 (y+s=s1+s2: 97333, 2y=s1+s2: 0); disjoint packing 70805 = 0.1549 m; greedy deletions 73443; slack 23380; greedy |I| = 315519 (0.6904 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=87011277249: conflicts 144556 (y+s=s1+s2: 144556, 2y=s1+s2: 0); disjoint packing 78442 = 0.1717 m; greedy deletions 95083; slack 23380; greedy |I| = 293879 (0.6431 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=104413532642: conflicts 138962 (y+s=s1+s2: 138962, 2y=s1+s2: 0); disjoint packing 78692 = 0.1722 m; greedy deletions 92624; slack 23380; greedy |I| = 296338 (0.6485 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+## witness 3
+q=388961 c=146194848497 v=123639668809: |I|=388961, marks inside [17402255676, 17402255677, 34804511099, 52206766487]; core-site hits 0; ceil(4m/5)=365581; deletion slack for one extra mark = q+1-1-ceil(4m/5)-hits = 23380 (0.0512 m)
+  add y=1: conflicts 97248 (y+s=s1+s2: 97248, 2y=s1+s2: 0); disjoint packing 70809 = 0.1550 m; greedy deletions 73403; slack 23380; greedy |I| = 315559 (0.6905 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=120: conflicts 97333 (y+s=s1+s2: 97333, 2y=s1+s2: 0); disjoint packing 70806 = 0.1549 m; greedy deletions 73442; slack 23380; greedy |I| = 315520 (0.6905 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=87011277249: conflicts 144556 (y+s=s1+s2: 144556, 2y=s1+s2: 0); disjoint packing 78466 = 0.1717 m; greedy deletions 95093; slack 23380; greedy |I| = 293869 (0.6431 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=104413532642: conflicts 138962 (y+s=s1+s2: 138962, 2y=s1+s2: 0); disjoint packing 78670 = 0.1722 m; greedy deletions 92618; slack 23380; greedy |I| = 296344 (0.6485 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+## witness 4
+q=388961 c=16776851393 v=26100155733: |I|=388961, marks inside [1, 120, 87011277249, 104413532642]; core-site hits 0; ceil(4m/5)=365581; deletion slack for one extra mark = q+1-1-ceil(4m/5)-hits = 23380 (0.0512 m)
+  add y=17402255676: conflicts 117111 (y+s=s1+s2: 117111, 2y=s1+s2: 0); disjoint packing 75681 = 0.1656 m; greedy deletions 82244; slack 23380; greedy |I| = 306718 (0.6712 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=17402255677: conflicts 117240 (y+s=s1+s2: 117240, 2y=s1+s2: 0); disjoint packing 75804 = 0.1659 m; greedy deletions 82373; slack 23380; greedy |I| = 306589 (0.6709 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=34804511099: conflicts 131723 (y+s=s1+s2: 131723, 2y=s1+s2: 0); disjoint packing 77895 = 0.1705 m; greedy deletions 88991; slack 23380; greedy |I| = 299971 (0.6564 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=52206766487: conflicts 141161 (y+s=s1+s2: 141161, 2y=s1+s2: 0); disjoint packing 78677 = 0.1722 m; greedy deletions 93656; slack 23380; greedy |I| = 295306 (0.6462 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+## witness 5
+q=388961 c=924726107 v=28213288494: |I|=388961, marks inside [17402255676, 52206766487, 87011277249, 104413532642]; core-site hits 0; ceil(4m/5)=365581; deletion slack for one extra mark = q+1-1-ceil(4m/5)-hits = 23380 (0.0512 m)
+  add y=1: conflicts 97176 (y+s=s1+s2: 97176, 2y=s1+s2: 0); disjoint packing 70721 = 0.1548 m; greedy deletions 73336; slack 23380; greedy |I| = 315626 (0.6907 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=120: conflicts 97167 (y+s=s1+s2: 97167, 2y=s1+s2: 0); disjoint packing 70697 = 0.1547 m; greedy deletions 73290; slack 23380; greedy |I| = 315672 (0.6908 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=17402255677: conflicts 117093 (y+s=s1+s2: 117093, 2y=s1+s2: 0); disjoint packing 75683 = 0.1656 m; greedy deletions 82240; slack 23380; greedy |I| = 306722 (0.6712 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=34804511099: conflicts 131691 (y+s=s1+s2: 131690, 2y=s1+s2: 1); disjoint packing 78046 = 0.1708 m; greedy deletions 89030; slack 23380; greedy |I| = 299932 (0.6563 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+## witness 6
+q=388961 c=24584372473 v=4733980929: |I|=388961, marks inside [1, 17402255676, 17402255677, 34804511099]; core-site hits 0; ceil(4m/5)=365581; deletion slack for one extra mark = q+1-1-ceil(4m/5)-hits = 23380 (0.0512 m)
+  add y=120: conflicts 97197 (y+s=s1+s2: 97197, 2y=s1+s2: 0); disjoint packing 70608 = 0.1545 m; greedy deletions 73261; slack 23380; greedy |I| = 315701 (0.6908 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=52206766487: conflicts 140927 (y+s=s1+s2: 140926, 2y=s1+s2: 1); disjoint packing 78635 = 0.1721 m; greedy deletions 93524; slack 23380; greedy |I| = 295438 (0.6465 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=87011277249: conflicts 145042 (y+s=s1+s2: 145042, 2y=s1+s2: 0); disjoint packing 78531 = 0.1718 m; greedy deletions 95457; slack 23380; greedy |I| = 293505 (0.6423 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=104413532642: conflicts 138647 (y+s=s1+s2: 138647, 2y=s1+s2: 0); disjoint packing 78468 = 0.1717 m; greedy deletions 92332; slack 23380; greedy |I| = 296630 (0.6491 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)

@@ -1,0 +1,31 @@
+q=388961 N=151290659520 t^2=1*t+19 primes: 2^6 3^4 5^1 7^4 11^1 13^1 17^1
+|B|=388961 min=1 max=151290303517 hash=16440698509613666981
+chunk i in [0,4096): pairs 1593180160, 3 marks 3605, >=4 marks 0, max 3
+chunk i in [4096,8192): pairs 1593180160, 3 marks 3674, >=4 marks 0, max 3
+chunk i in [8192,12288): pairs 1593180160, 3 marks 3611, >=4 marks 0, max 3
+chunk i in [12288,16384): pairs 1593180160, 3 marks 3629, >=4 marks 0, max 3
+chunk i in [16384,20480): pairs 1593180160, 3 marks 3574, >=4 marks 0, max 3
+chunk i in [20480,24576): pairs 1593180160, 3 marks 3749, >=4 marks 0, max 3
+WITNESS marks=4 s=9982061292 s'=1972890253 u=83346825857 c=16776851393 v=26100155733 marks_in: 0 1 6 7
+chunk i in [24576,28672): pairs 1593180160, 3 marks 3667, >=4 marks 1, max 4
+chunk i in [28672,32768): pairs 1593180160, 3 marks 3658, >=4 marks 0, max 3
+chunk i in [32768,36864): pairs 1593180160, 3 marks 3632, >=4 marks 0, max 3
+chunk i in [36864,40960): pairs 1593180160, 3 marks 3638, >=4 marks 0, max 3
+chunk i in [40960,45056): pairs 1593180160, 3 marks 3670, >=4 marks 0, max 3
+chunk i in [45056,49152): pairs 1593180160, 3 marks 3759, >=4 marks 0, max 3
+chunk i in [49152,53248): pairs 1593180160, 3 marks 3647, >=4 marks 0, max 3
+chunk i in [196608,200704): pairs 1593180160, 3 marks 3822, >=4 marks 0, max 3
+chunk i in [200704,204800): pairs 1593180160, 3 marks 3772, >=4 marks 0, max 3
+chunk i in [204800,208896): pairs 1593180160, 3 marks 3773, >=4 marks 0, max 3
+chunk i in [208896,212992): pairs 1593180160, 3 marks 3694, >=4 marks 0, max 3
+chunk i in [212992,217088): pairs 1593180160, 3 marks 3624, >=4 marks 0, max 3
+chunk i in [217088,221184): pairs 1593180160, 3 marks 3745, >=4 marks 0, max 3
+chunk i in [221184,225280): pairs 1593180160, 3 marks 3657, >=4 marks 0, max 3
+chunk i in [225280,229376): pairs 1593180160, 3 marks 3770, >=4 marks 0, max 3
+WITNESS marks=4 s=90677788905 s'=133092703324 u=27563050643 c=924726107 v=28213288494 marks_in: 2 5 6 7
+chunk i in [229376,233472): pairs 1593180160, 3 marks 3654, >=4 marks 1, max 4
+chunk i in [233472,237568): pairs 1593180160, 3 marks 3723, >=4 marks 0, max 3
+chunk i in [237568,241664): pairs 1593180160, 3 marks 3762, >=4 marks 0, max 3
+chunk i in [241664,245760): pairs 1593180160, 3 marks 3745, >=4 marks 0, max 3
+chunk i in [245760,249856): pairs 1593180160, 3 marks 3814, >=4 marks 0, max 3
+SUMMARY pair (6,7): 26 chunk lines, rows i covered [0,53248) U [196608,249856) = 106496 of q=388961 (0.2738); pairs 41422684160 = (q-1)*106496; 3 marks 96068; >=4 marks 2; max 4 [PARTIAL scan]

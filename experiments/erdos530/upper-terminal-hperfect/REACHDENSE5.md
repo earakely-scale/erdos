@@ -35,7 +35,7 @@ In REACHDENSE3's random-mark model, the expected number of pairs $(c,v)$ whose i
 
 ## 5. What stays open [open]
 
-- **4-mark images at $q=388961$ avoiding $y_1$ or $y_3$.** A 4-subset of the 8 marks need not contain a unit-difference pair, so this scan does not settle (a)/(b) for the whole $q$. Fixing a non-unit pair $(y_a,y_b)$ with $g=\gcd(y_b-y_a,N)>1$ makes $(c,v)\mapsto(s,s')$ $g$-to-one and needs a different parametrisation (open).
+- **4-mark images at $q=388961$ avoiding $y_1$ or $y_3$.** A 4-subset of the 8 marks need not contain a unit-difference pair, so this scan does not settle (a)/(b) for the whole $q$. Fixing a non-unit pair $(y_a,y_b)$ with $g=\gcd(y_b-y_a,N)>1$ makes $(c,v)\mapsto(s,s')$ $g$-to-one and needs a different parametrisation (open).  *Follow-up in [REACHDENSE7](REACHDENSE7.md): 4-mark images exist at this $q$ (5 distinct, through $(2,3)$ and $(6,7)$, partial scans); `bosescan_g.c` handles non-unit pairs (validated, not run); the one-mark deletion repair fails on all of them.*
 - **Other $q$, and Singer images.** The C code is specific to Bose ($\mathbb F_{q^2}$ logs). Scanning the pairs $(2,3)$ and $(6,7)$ at this $q$ reuses `bosescan.c` unchanged (pass `2 3` or `6 7`), at the same cost (about 105 core-minutes per pair; open, not run).
 - The one-mark repair of REACHDENSE3 §3.3 and the ψ comparison still need a witness.
 
