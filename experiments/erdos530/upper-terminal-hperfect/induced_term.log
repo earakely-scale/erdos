@@ -1,0 +1,33 @@
+# INDUCED_TERM (t-27b9863d2e): F(a,b) placements as terminal components of the accepted refiner
+INDUCED_B F(5,15) labels [sum 112, sum 117, len 1, len 37] table=final L=7 (T1..T5=7,14,392,784,351232):
+    |X|=22 |C|=6257 additive 4-sets of C=1232765; X-pairs per label=[8, 7, 7, 3], pads=[776, 778, 777, 782]
+    recorded pairs (own coordinates): [(-2769410880807, 2769410880919), (-5538821761649, 5538821761766), (-8308232642743, -8308232642742), (-11077643525601, -11077643525564)]; run on C + 11077643525602
+    run: 4 rule-4 'Yes', 0 removals, 5 steps; |U|=6249
+    terminal: |E|=3137 = 24 (G[X] = F(5,15), one component, 1 edge(s) with two labels) + 3113 pad K2s; Delta=3 < T1; edge-free 4-sets=275 <= Q4=47455841832; max pair load 10 < T4, max vertex load 130 < T5
+INDUCED_B F(5,15) labels [sum 112, sum 117, len 1, len 37] table=ordinary L=12 (T1..T5=12,12,144,144,1728):
+    |X|=22 |C|=1137 additive 4-sets of C=42232; X-pairs per label=[8, 7, 7, 3], pads=[136, 138, 137, 142]
+    recorded pairs (own coordinates): [(-15407021574586375, 15407021574586487), (-30814043149172785, 30814043149172902), (-46221064723759447, -46221064723759446), (-61628086298347873, -61628086298347836)]; run on C + 61628086298347874
+    run: 4 rule-4 'Yes', 0 removals, 5 steps; |U|=1129
+    terminal: |E|=577 = 24 (G[X] = F(5,15), one component, 1 edge(s) with two labels) + 553 pad K2s; Delta=3 < T1; edge-free 4-sets=142 <= Q4=17832200896512; max pair load 10 < T4, max vertex load 47 < T5
+INDUCED5 F(5,13) labels [len 1, len 4, len 13] table=final L=7 (T1..T5=7,14,392,784,351232):
+    |X|=20 |C|=4687 additive 4-sets of C=923918; X-pairs per label=[8, 4, 10], pads=[776, 780, 774]
+    recorded pairs (own coordinates): [(-2769410880807, -2769410880806), (-5538821761649, -5538821761645), (-8308232642743, -8308232642730)]; run on C + 8308232642744
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=4681
+    terminal: |E|=2352 = 22 (G[X] = F(5,13), one component, 0 edge(s) with two labels) + 2330 pad K2s; Delta=3 < T1; edge-free 4-sets=765 <= Q4=47455841832; max pair load 5 < T4, max vertex load 514 < T5
+INDUCED5 F(5,13) labels [len 1, len 4, len 13] table=ordinary L=12 (T1..T5=12,12,144,144,1728):
+    |X|=20 |C|=847 additive 4-sets of C=31494; X-pairs per label=[8, 4, 10], pads=[136, 140, 134]
+    recorded pairs (own coordinates): [(-15407021574586375, -15407021574586374), (-30814043149172785, -30814043149172781), (-46221064723759447, -46221064723759434)]; run on C + 46221064723759448
+    run: 3 rule-4 'Yes', 0 removals, 4 steps; |U|=841
+    terminal: |E|=432 = 22 (G[X] = F(5,13), one component, 0 edge(s) with two labels) + 410 pad K2s; Delta=3 < T1; edge-free 4-sets=181 <= Q4=17832200896512; max pair load 5 < T4, max vertex load 104 < T5
+# sweep: ordinary table, L = 12, odd 5 <= a <= b <= 21 (|C|, max pair / vertex load at the end)
+    (5,5) B 1147 4/27; (5,7) B 1145 4/28 5 853 3/98; (5,9) B 1143 4/32 5 851 4/100; (5,11) B 1141 6/34 5 849 4/102; (5,13) B 1139 8/40 5 847 5/104; (5,15) B 1137 10/47 5 845 6/94; (5,17) B 1135 12/55 5 843 8/96; (5,19) B 1133 15/65 5 841 10/98; (5,21) B 1131 17/78 5 839 12/100
+    (7,7) B 1143 6/30 5 851 4/99; (7,9) B 1141 6/33 5 849 4/100; (7,11) B 1139 7/36 5 847 5/103; (7,13) B 1137 9/42 5 845 6/94; (7,15) B 1135 11/49 5 843 7/96; (7,17) B 1133 13/57 5 841 9/99; (7,19) B 1131 15/69 5 839 11/101; (7,21) B 1129 17/80 5 837 13/112
+    (9,9) B 1139 8/35 5 847 5/101; (9,11) B 1137 8/38 5 845 6/91; (9,13) B 1135 10/44 5 843 8/95; (9,15) B 1133 12/51 5 841 10/98; (9,17) B 1131 14/60 5 839 12/101; (9,19) B 1129 16/71 5 837 14/112; (9,21) B 1127 18/82 5 835 16/115
+    (11,11) B 1135 10/40 5 843 8/92; (11,13) B 1133 11/46 5 841 10/95; (11,15) B 1131 13/53 5 839 12/99; (11,17) B 1129 15/62 5 837 14/111; (11,19) B 1127 17/73 5 835 16/114; (11,21) B 1125 19/74 5 833 18/112
+    (13,13) B 1131 12/48 5 839 12/96; (13,15) B 1129 14/55 5 837 13/107; (13,17) B 1127 16/64 5 835 15/112; (13,19) B 1125 18/68 5 833 17/110; (13,21) B 1123 20/81 5 831 19/114
+    (15,15) B 1127 15/57 5 835 15/108; (15,17) B 1125 17/67 5 833 17/106; (15,19) B 1123 19/78 5 831 19/111; (15,21) B 1121 21/91 5 829 21/116
+    (17,17) B 1123 18/79 5 831 19/107; (17,19) B 1121 20/90 5 829 20/111; (17,21) B 1119 22/103 5 827 22/117
+    (19,19) B 1119 21/104 5 827 22/112; (19,21) B 1117 23/117 5 825 24/121
+    (21,21) B 1115 24/133 5 823 26/143
+sweep: all 45 INDUCED_B pairs and 44 INDUCED5 pairs (b >= 7) passed every assertion
+ALL CHECKS PASSED
