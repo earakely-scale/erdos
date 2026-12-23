@@ -37,7 +37,7 @@ With `--cert` it also re-runs the ep3 certificates. It then re-checks the hittin
 
 - **MOBTERM's universal factor.** MOBTERM's $k=7$ final-table terminal graph contains this $G[X]$ as a union of components, with only pad $K_2$'s and a dummy besides (MOBTERM_TAU2 §3). So it has $\tau_{\rm nhp}=6$ and $\nu_{\rm nhp}=1$ (EP2 §2 [cited]). Any universal $c$ with $\tau_{\rm nhp}\le c\,\nu_{\rm nhp}$ on terminal graphs must be **at least 6** (was 5) [exact computation].
 - **The family undercounts by exactly 2** at $k=3,5,7$: $\tau_{\rm nhp}=k-1=2\tau_{\rm family}$.
-- **[open, unchanged]** Whether $\tau_{\rm nhp}=k-1$ on the full square host for every odd $k$. At $k=9$, $\binom{81}{7}\approx3.5\cdot10^9$ 7-sets make this bitmask re-proof too slow without using symmetry more. Also open: the fractional $\tau^*$ (P9l), out of scope here.
+- **[open, unchanged]** Whether $\tau_{\rm nhp}=k-1$ on the full square host for every odd $k$. At $k=9$, $\binom{81}{7}\approx3.5\cdot10^9$ 7-sets make this bitmask re-proof too slow without using symmetry more. Also open: the fractional $\tau^*$ (P9l), out of scope here. → $k=9$: $\tau_{\rm nhp}=8$ in [MOBTERM_TAU4.md](MOBTERM_TAU4.md) (P9u); all odd $k$ still open.
 
 ## Reproduce
 
