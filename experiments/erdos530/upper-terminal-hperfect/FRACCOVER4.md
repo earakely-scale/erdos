@@ -37,7 +37,7 @@ The script also asserts, before $k=11$, that `closed_form(k)` equals the proved 
 ## 3. Consequences and scope
 
 - **Host only.** The value is for the host $G$ itself. FRACCOVER3 §3 transfers its $k=9$ value to MOBTERM_LK §5's $k=9$ terminal graph. No $k=11$ terminal graph is built or checked here. **[open]** If one with this 2,473-site core, all other components single edges or vertices, and $\nu_{\rm nhp}=1$ is supplied, the same zero-extension argument gives $c^*\ge38881/10648>3.65$.
-- **[open]** For odd $k\ge13$ the closed form is still a conjecture. What is missing is a paper proof of FRACCOVER2 §1's cover inequality for these weights at every odd $k$ (no light odd face plus three parity arms below $D$), together with the packing for every $k$ via EP3's column-family placement. The rows $k=3,\ldots,11$ and the algebra to $k=25$ support it but prove neither side in general.
+- **[open]** For odd $k\ge13$ the closed form is still a conjecture. What is missing is a paper proof of FRACCOVER2 §1's cover inequality for these weights at every odd $k$ (no light odd face plus three parity arms below $D$), together with the packing for every $k$ via EP3's column-family placement. The rows $k=3,\ldots,11$ and the algebra to $k=25$ support it but prove neither side in general. **Update:** [FRACCOVER5](FRACCOVER5.md) proves the packing side on paper for every odd $k$, using EP4's host, which exists for all odd $k$. It also settles $k=13$ exactly; EP2's router has no $k=13$ host. Only the cover inequality for $k\ge15$ is still [open], and FRACCOVER5 §3 states it as a single lemma.
 - Not re-checked: integral $\tau_{\rm nhp}$ at $k=11$, EP4's hosts.
 
 ## Reproduce
