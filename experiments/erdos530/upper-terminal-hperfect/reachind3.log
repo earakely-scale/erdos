@@ -1,0 +1,26 @@
+# REACHIND3 (t-79346db55d): ordinary stage at ell = L^2 before INDUCED_TERM2's hosts (M = L^16)
+INDUCED_B F(21,23) [sum 716, sum 737, len 1, len 233] INDUCED_TERM2 table=ordinary L=9: ordinary stage at ell=L^2=81 (T1,T4,T5=81,6561,531441); |C|=609 n=46 R=35
+    four-sets=14575: N1=326 N2=12745 N3=1504 stray=0; D_c=[81, 82, 81, 82] (Q empty); P*=185 < 6561, V*=797.0 < 531441; initial max pair/vertex load 163/489
+    refine: idle, 1 step, F=E={}, U=C: the final refinement receives C unchanged
+INDUCED_B F(25,27) [sum 1002, sum 1027, len 1, len 327] INDUCED_TERM2 table=ordinary L=9: ordinary stage at ell=L^2=81 (T1,T4,T5=81,6561,531441); |C|=601 n=54 R=41
+    four-sets=15399: N1=326 N2=12599 N3=2474 stray=0; D_c=[81, 82, 81, 82] (Q empty); P*=189 < 6561, V*=987.0 < 531441; initial max pair/vertex load 163/564
+    refine: idle, 1 step, F=E={}, U=C: the final refinement receives C unchanged
+INDUCED_B F(31,41) [sum 1893, sum 1924, len 1, len 622] INDUCED_TERM2 table=ordinary L=12: ordinary stage at ell=L^2=144 (T1,T4,T5=144,20736,2985984); |C|=1085 n=74 R=61
+    four-sets=47725: N1=578 N2=40541 N3=6606 stray=0; D_c=[144, 145, 144, 145] (Q empty); P*=328 < 20736, V*=1971.7 < 2985984; initial max pair/vertex load 289/1061
+    refine: idle, 1 step, F=E={}, U=C: the final refinement receives C unchanged
+INDUCED5 F(21,23) [len 1, len 4, len 13] INDUCED_TERM2 table=ordinary L=9: ordinary stage at ell=L^2=81 (T1,T4,T5=81,6561,531441); |C|=443 n=46 R=48
+    four-sets=11451: N1=243 N2=9056 N3=2152 stray=0; D_c=[81, 81, 81] (Q empty); P*=124 < 6561, V*=888.0 < 531441; initial max pair/vertex load 92/384
+    refine: idle, 1 step, F=E={}, U=C: the final refinement receives C unchanged
+INDUCED5 F(27,29) [len 1, len 4, len 13] INDUCED_TERM2 table=ordinary L=11: ordinary stage at ell=L^2=121 (T1,T4,T5=121,14641,1771561); |C|=671 n=58 R=63
+    four-sets=25745: N1=363 N2=20618 N3=4764 stray=0; D_c=[121, 121, 121] (Q empty); P*=179 < 14641, V*=1465.0 < 1771561; initial max pair/vertex load 135/612
+    refine: idle, 1 step, F=E={}, U=C: the final refinement receives C unchanged
+INDUCED5 F(33,45) [len 1, len 4, len 13] INDUCED_TERM2 table=ordinary L=14: ordinary stage at ell=L^2=196 (T1,T4,T5=196,38416,7529536); |C|=1099 n=80 R=91
+    four-sets=69280: N1=588 N2=54881 N3=13811 stray=0; D_c=[196, 196, 196] (Q empty); P*=282 < 38416, V*=2852.7 < 7529536; initial max pair/vertex load 211/1135
+    refine: idle, 1 step, F=E={}, U=C: the final refinement receives C unchanged
+INDUCED_B F(21,23) [sum 716, sum 737, len 1, len 233] INDUCED_TERM2 table=final L=9: ordinary stage at ell=L^2=81 (T1,T4,T5=81,6561,531441); |C|=10329 n=46 R=35
+    four-sets=3365545: N1=5186 N2=3358855 N3=1504 stray=0; D_c=[1296, 1297, 1296, 1297] (Q empty); P*=2615 < 6561, V*=5657.0 < 531441; initial max pair/vertex load 2593/5349
+    refine: idle, 1 step, F=E={}, U=C: the final refinement receives C unchanged
+INDUCED5 F(21,23) [len 1, len 4, len 13] INDUCED_TERM2 table=final L=7: ordinary stage at ell=L^2=49 (T1,T4,T5=49,2401,117649); |C|=4661 n=46 R=48
+    four-sets=924648: N1=2352 N2=920144 N3=2152 stray=0; D_c=[784, 784, 784] (Q empty); P*=827 < 2401, V*=2997.0 < 117649; initial max pair/vertex load 795/2493
+    refine: idle, 1 step, F=E={}, U=C: the final refinement receives C unchanged
+ALL CHECKS PASSED
