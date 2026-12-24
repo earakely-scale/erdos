@@ -150,7 +150,7 @@ On the active rows (C3-act) reads $hi-lo=117$ (resp. 71) $<149$, with gaps $g=27
 ## 6. Scope and what stays open
 
 - **Proved:** Theorem 1 covers the build/idle layout on every core meeting (Hb), (C3) and (I1)–(I4). Lemma 1 shows that both INDUCED_TERM layouts give $Q\in\{\varnothing,\text{all}\}$, so they never need a mixed $Q$. Lemma 5 reduces the active layout's (G2)/(G3) exactly to the count of $\pm1$ near-relations among the Erdős–Turán indices.
-- **[open]:** a paper bound for that count (§4). See [REACHIND10.md](REACHIND10.md): it is closed when $\beta\notin|\Lambda|$, which covers the rows and all 41 in-scope sweep cores; it stays open only for cores with $\beta\in|\Lambda|$ at small $\ell$. Layouts with $T_4^{\rm lay}$ strictly between the two cases are not covered. Non-down-closed $Q$ (P5l), INDUCED5 level-8 hosts (P5k) and reachability (P8h) are out of scope.
+- **[open]:** a paper bound for that count (§4). See [REACHIND10.md](REACHIND10.md): it is closed when $\beta\notin|\Lambda|$, which covers the rows and all 41 in-scope sweep cores; it stays open only for cores with $\beta\in|\Lambda|$ at small $\ell$. Layouts with $T_4^{\rm lay}$ strictly between the two cases are not covered. → Answered in [REACHIND12.md](REACHIND12.md) (P5q): $Q(T)$ exactly (Lemma A), (G0) fails throughout the mixed range, and a greedy reduction (Theorem B) gives the queried set; on all tested cores the mixed range is empty or $\{\ell^2-1\}$, where the run is not REACHIND-shaped [exact computation]. Non-down-closed $Q$ (P5l), INDUCED5 level-8 hosts (P5k) and reachability (P8h) are out of scope.
 
 ## Reproduce
 

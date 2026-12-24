@@ -1,0 +1,42 @@
+# REACHIND12 (t-929c32b2a5): active pad layout at intermediate T4^lay, l = 26 (ordinary T4 = 676)
+1. Lemma A: D_c, single_c + m_c and Q(T) on the two active rows and the in-scope sweep cores
+  active INDUCED_B F(5,15): x=[8, 7, 7, 3] mu=[0, 1, 0, 1] T=674: Q={} (idle, down-closed); T=675: Q=[2, 4] (mixed, NOT down-closed); T=676: Q=[1, 2, 3, 4] (active, down-closed)
+  active INDUCED5 F(5,13): x=[8, 4, 10] mu=[0, 0, 0] T=675: Q={} (idle, down-closed); T=676: Q=[1, 2, 3] (active, down-closed)
+  INDUCED_B F(5,5): x=[3, 2, 7, 3] mu=[0, 1, 0, 1] T=674: Q={} (idle, down-closed); T=675: Q=[2, 4] (mixed, NOT down-closed); T=676: Q=[1, 2, 3, 4] (active, down-closed)
+  INDUCED_B F(5,7): x=[4, 3, 7, 3] mu=[0, 1, 0, 1] T=674: Q={} (idle, down-closed); T=675: Q=[2, 4] (mixed, NOT down-closed); T=676: Q=[1, 2, 3, 4] (active, down-closed)
+  INDUCED5 F(5,7): x=[8, 4, 4] mu=[0, 0, 0] T=675: Q={} (idle, down-closed); T=676: Q=[1, 2, 3] (active, down-closed)
+   mu vectors (depth order c_1..c_K): {(0, 0, 0): 29, (0, 1, 0, 1): 14}
+   mixed (core, T) pairs: 14; down-closed among them: 0; distinct (T, Q): [(675, (2, 4))]
+2. exact runs at the intermediate T (refiner unchanged, ordinary table, l = 26)
+    refiner: steps=6 queries=914101 |F|=4 removed outside F=0 [] edge tags={'4no': 3, '4yes': 1353}
+    edge ['X:77', 'rec(c2)'] tag=4yes
+    edge ['X:20', 'X:97'] tag=4no
+    edge ['X:25', 'X:92'] tag=4no
+    edge ['X:30', 'X:87'] tag=4no
+    edge ['X:40', 'rec(c2)'] tag=4yes
+    (NQ*) FAILS: Q*=[4, 1]; R=22; P** - sigma_P = 690 >= 676: (G2*) FAILS
+  active INDUCED_B F(5,15) T=675: x=[8, 7, 7, 3] mu=[0, 1, 0, 1] m=[667, 669, 668, 673] D=[675, 676, 675, 676] R-strays through rec=[2, 0, 0, 0] initial rec loads=[677, 676, 675, 676]
+    Q(T)=[2, 4] -> greedy prediction = refiner queries [4, 1] (steps=6); edges=1356 (= completions of the queried labels: False); edges on recorded sites: 2; end loads pair/vertex=675/1354 (< 676/17576: True); live rec loads of unqueried labels={2: 672, 3: 675}
+    refiner: steps=3 queries=913955 |F|=2 removed outside F=0 [] edge tags={'4no': 1, '4yes': 676}
+    edge ['X:10', 'X:32'] tag=4no
+    (NQ*) holds: Q*=[4]; R=10; P** - sigma_P = 683 >= 676: (G2*) FAILS
+  INDUCED_B F(5,5) T=675: x=[3, 2, 7, 3] mu=[0, 1, 0, 1] m=[672, 674, 668, 673] D=[675, 676, 675, 676] R-strays through rec=[0, 0, 0, 0] initial rec loads=[675, 676, 675, 676]
+    Q(T)=[2, 4] -> greedy prediction = refiner queries [4] (steps=3); edges=677 (= completions of the queried labels: False); edges on recorded sites: 0; end loads pair/vertex=675/1352 (< 676/17576: True); live rec loads of unqueried labels={1: 675, 2: 674, 3: 675}
+    refiner: steps=4 queries=913970 |F|=2 removed outside F=0 [] edge tags={'4no': 2, '4yes': 676}
+    edge ['X:14', 'X:58'] tag=4no
+    edge ['X:46', 'X:47'] tag=4no
+    (NQ*) holds: Q*=[4]; R=13; P** - sigma_P = 685 >= 676: (G2*) FAILS
+  INDUCED_B F(7,7) T=675: x=[4, 3, 9, 3] mu=[0, 1, 0, 1] m=[671, 673, 666, 673] D=[675, 676, 675, 676] R-strays through rec=[0, 0, 0, 0] initial rec loads=[675, 676, 675, 676]
+    Q(T)=[2, 4] -> greedy prediction = refiner queries [4] (steps=4); edges=678 (= completions of the queried labels: False); edges on recorded sites: 0; end loads pair/vertex=675/1355 (< 676/17576: True); live rec loads of unqueried labels={1: 674, 2: 675, 3: 674}
+3. constructed variant: active INDUCED_B F(5,15) with labels reordered to depth order (c1, c3, c2, c4),
+   so that mu = (0,0,1,1) is non-decreasing and Q(675) = {c3', c4'} is down-closed (Lemma A.3)
+  reordered INDUCED_B F(5,15): x=[8, 7, 7, 3] mu=[0, 0, 1, 1] T=674: Q={} (idle, down-closed); T=675: Q=[3, 4] (mixed, down-closed); T=676: Q=[1, 2, 3, 4] (active, down-closed)
+    refiner: steps=6 queries=914100 |F|=4 removed outside F=0 [] edge tags={'4no': 3, '4yes': 1352}
+    edge ['X:77', 'rec(c2)'] tag=4yes
+    edge ['X:20', 'X:97'] tag=4no
+    edge ['X:25', 'X:92'] tag=4no
+    edge ['X:30', 'X:87'] tag=4no
+    (NQ*) FAILS: Q*=[4, 1]; R=22; P** - sigma_P = 690 >= 676: (G2*) FAILS
+  reordered INDUCED_B F(5,15) T=675: x=[8, 7, 7, 3] mu=[0, 0, 1, 1] m=[667, 668, 669, 673] D=[675, 675, 676, 676] R-strays through rec=[1, 0, 0, 0] initial rec loads=[676, 675, 676, 676]
+    Q(T)=[3, 4] -> greedy prediction = refiner queries [4, 1] (steps=6); edges=1355 (= completions of the queried labels: False); edges on recorded sites: 1; end loads pair/vertex=675/1354 (< 676/17576: True); live rec loads of unqueried labels={2: 674, 3: 672}
+ALL CHECKS PASSED
