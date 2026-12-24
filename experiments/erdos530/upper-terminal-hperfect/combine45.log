@@ -1,0 +1,13 @@
+q=388961 N=151290659520 t^2=1*t+19 primes: 2^6 3^4 5^1 7^4 11^1 13^1 17^1
+|B|=388961 min=1 max=151290303517 hash=16440698509613666981
+pair (4,5) d=17402255388 g=252
+same-residue ordered pairs (s,s') total 600165280, lifts per pair 252
+chunks 95 rows covered 388961 of q = 388961
+union [0,388961)
+FULL [0,q) covered
+pairs 600165280 (header total 600165280, equal: True); 3 marks 349524; >=4 marks 4; max 4
+WITNESS marks=4 c=138469713937 v=47994339049 marks_in: 2 3 4 5  from bosescan_45_143360.log
+WITNESS marks=4 c=146194848497 v=123639668809 marks_in: 2 3 4 5  from bosescan_45_163840.log
+WITNESS marks=4 c=11121356023 v=32968167590 marks_in: 2 3 4 5  from bosescan_45_176128.log
+WITNESS marks=4 c=71223066263 v=108613497350 marks_in: 2 3 4 5  from bosescan_45_294912.log
+distinct WITNESS (c,v): 4
