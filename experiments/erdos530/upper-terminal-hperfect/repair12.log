@@ -1,0 +1,5 @@
+q=388961 c=36192295189 v=63248520137: |I|=388961, marks inside [120, 17402255676, 52206766487, 104413532642]; core-site hits 0; ceil(4m/5)=365581; deletion slack for one extra mark = q+1-1-ceil(4m/5)-hits = 23380 (0.0512 m)
+  add y=1: conflicts 97145 (y+s=s1+s2: 97145, 2y=s1+s2: 0); disjoint packing 70570 = 0.1544 m; greedy deletions 73335; slack 23380; greedy |I| = 315627 (0.6907 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=17402255677: conflicts 117112 (y+s=s1+s2: 117112, 2y=s1+s2: 0); disjoint packing 75587 = 0.1654 m; greedy deletions 82177; slack 23380; greedy |I| = 306785 (0.6713 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=34804511099: conflicts 131653 (y+s=s1+s2: 131653, 2y=s1+s2: 0); disjoint packing 78069 = 0.1708 m; greedy deletions 89071; slack 23380; greedy |I| = 299891 (0.6563 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=87011277249: conflicts 144926 (y+s=s1+s2: 144926, 2y=s1+s2: 0); disjoint packing 78402 = 0.1716 m; greedy deletions 95330; slack 23380; greedy |I| = 293632 (0.6426 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
