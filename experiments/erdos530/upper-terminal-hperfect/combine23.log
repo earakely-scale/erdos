@@ -1,0 +1,11 @@
+chunks 95 rows covered 388961 of q = 388961
+union [0,388961)
+FULL [0,q) covered
+pairs 151290270560 = (q-1)*rows: True; 3 marks 351920; >=4 marks 6; max 4
+WITNESS marks=4 c=71223066263 v=108613497350 marks_in: 2 3 4 5  from bosescan_23.log 
+WITNESS marks=4 c=138469713937 v=47994339049 marks_in: 2 3 4 5  from bosescan_23.log 
+WITNESS marks=4 c=146194848497 v=123639668809 marks_in: 2 3 4 5  from bosescan_23.log 
+WITNESS marks=4 c=24584372473 v=4733980929 marks_in: 0 2 3 4  from bosescan_23.log [in the unfinished chunk after the last chunk of p23_s0.log; not counted below]
+WITNESS marks=4 c=11121356023 v=32968167590 marks_in: 2 3 4 5  from bosescan_23_p8_245760.log 
+WITNESS marks=4 c=35966508953 v=80379310689 marks_in: 0 2 3 4  from bosescan_23_p8_315392.log 
+distinct WITNESS (c,v): 6

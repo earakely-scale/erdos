@@ -1,0 +1,18 @@
+q=388961 N=151290659520 t^2=1*t+19 primes: 2^6 3^4 5^1 7^4 11^1 13^1 17^1
+|B|=388961 min=1 max=151290303517 hash=16440698509613666981
+chunk i in [315392,319488): pairs 1593180160, 3 marks 3700, >=4 marks 0, max 3
+WITNESS marks=4 s=125333982099 s'=62505182396 u=88461859817 c=35966508953 v=80379310689 marks_in: 0 2 3 4
+chunk i in [319488,323584): pairs 1593180160, 3 marks 3606, >=4 marks 1, max 4
+chunk i in [323584,327680): pairs 1593180160, 3 marks 3838, >=4 marks 0, max 3
+chunk i in [327680,331776): pairs 1593180160, 3 marks 3754, >=4 marks 0, max 3
+chunk i in [331776,335872): pairs 1593180160, 3 marks 3668, >=4 marks 0, max 3
+chunk i in [335872,339968): pairs 1593180160, 3 marks 3579, >=4 marks 0, max 3
+chunk i in [339968,344064): pairs 1593180160, 3 marks 3613, >=4 marks 0, max 3
+chunk i in [344064,348160): pairs 1593180160, 3 marks 3692, >=4 marks 0, max 3
+chunk i in [348160,352256): pairs 1593180160, 3 marks 3664, >=4 marks 0, max 3
+chunk i in [352256,356352): pairs 1593180160, 3 marks 3670, >=4 marks 0, max 3
+chunk i in [356352,360448): pairs 1593180160, 3 marks 3762, >=4 marks 0, max 3
+chunk i in [360448,364544): pairs 1593180160, 3 marks 3636, >=4 marks 0, max 3
+chunk i in [364544,368640): pairs 1593180160, 3 marks 3724, >=4 marks 0, max 3
+chunk i in [368640,372736): pairs 1593180160, 3 marks 3670, >=4 marks 0, max 3
+chunk i in [372736,376832): pairs 1593180160, 3 marks 3750, >=4 marks 0, max 3
