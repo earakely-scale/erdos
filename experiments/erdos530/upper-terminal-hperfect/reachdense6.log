@@ -1,0 +1,10 @@
+== active row k=3, m=456976, ceil(4m/5)=365581; extra marks [1, 120]
+p=374719 h=g^44471 marks (3, 5, 6): conflicts with <=2 doubles 280593; cores {'F': 113, 'U': 0, 'L2': 19269, 'B': 39549}
+   greedy disjoint packing: level<=2 cores 11199; all cores 15939 (each brute-force checked) vs slack 9139: EXCLUDED
+   LP over 44754 distinct cores 18110.00 (18110 cores used, each brute-force checked); verified fractional packing 18110000000/1000000 -> deletions >= 18110 vs slack 9139: EXCLUDED
+p=374719 h=g^89323 marks (4, 6, 7): conflicts with <=2 doubles 281340; cores {'F': 115, 'U': 0, 'L2': 19262, 'B': 40148}
+   greedy disjoint packing: level<=2 cores 11279; all cores 16079 (each brute-force checked) vs slack 9139: EXCLUDED
+   LP over 45406 distinct cores 18308.00 (18308 cores used, each brute-force checked); verified fractional packing 18308000000/1000000 -> deletions >= 18308 vs slack 9139: EXCLUDED
+p=388403 h=g^13261 marks (5, 6, 7): conflicts with <=2 doubles 286532; cores {'F': 10387, 'U': 0, 'L2': 49907, 'B': 62593}
+   greedy disjoint packing: level<=2 cores 26226; all cores 28856 (each brute-force checked) vs slack 22823: EXCLUDED
+ALL CHECKS PASSED
