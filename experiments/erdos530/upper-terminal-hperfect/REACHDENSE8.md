@@ -61,7 +61,7 @@ Every WITNESS line of the pair, deduplicated by $(c,v)$:
   - [Update (P9aj): $(0,5)$ is complete in [REACHDENSE11](REACHDENSE11.md): max 4 marks, 2 new 4-mark images (marks $y_0,y_3,y_5,y_6$), both beyond deletion repair.]
   - [Update (P9ak): $(1,2)$ is complete in [REACHDENSE12](REACHDENSE12.md): max 4 marks, one new 4-mark image (marks 1 2 5 7), not repairable to 5 by deletion.]
   - [Update (P9am): $(4,5)$ is complete in [REACHDENSE13](REACHDENSE13.md): max 4 marks, no new image (only images #0 and #1). With $(0,5)$ (REACHDENSE11), all seven cover pairs are scanned.]
-- So whether any Bose image at this $q$ holds 5 marks stays open. Pairs $(1,3)$ and $(2,3)$ are now complete, with none.
+- So whether any Bose image at this $q$ holds 5 marks stays open. Pairs $(1,3)$ and $(2,3)$ are now complete, with none. [Update (P9ap): aggregated in [REACHDENSE14](REACHDENSE14.md): all seven pair scans are complete with max 4, so no Bose image at $q=388961$ holds $\ge5$ marks; there are exactly 9 distinct 4-mark images, and deletion repair fails on all of them.]
 
 ## Reproduce (from this folder)
 

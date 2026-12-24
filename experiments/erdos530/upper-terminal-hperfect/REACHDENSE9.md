@@ -60,7 +60,7 @@ The marks of the new image are $\{y_3,y_4,y_6,y_7\}$ = `17402255677 34804511099 
 ## 3. Still open [open]
 
 - The non-unit pairs $(0,4),(0,5),(1,2),(4,5)$ (REACHDENSE7 §6), about 10 core-hours each with `bosescan_g`.
-- So whether any Bose image at this $q$ holds 5 marks stays open. The unit pairs $(1,3)$, $(2,3)$ and $(6,7)$ are now complete, with none.
+- So whether any Bose image at this $q$ holds 5 marks stays open. The unit pairs $(1,3)$, $(2,3)$ and $(6,7)$ are now complete, with none. [Update (P9ap): aggregated in [REACHDENSE14](REACHDENSE14.md): all seven pair scans are complete with max 4, so no Bose image at $q=388961$ holds $\ge5$ marks; there are exactly 9 distinct 4-mark images, and deletion repair fails on all of them.]
 - The near-progression structure of the marks (every 4-mark image found so far uses marks close to small multiples of $y_2$) is [heuristic], not tested.
 
 ## Reproduce (from this folder)

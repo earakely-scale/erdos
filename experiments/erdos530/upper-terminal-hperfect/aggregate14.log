@@ -1,0 +1,46 @@
+== (1) cover ==
+q=388961 N=151290659520
+unit pairs: [(1, 3), (2, 3), (6, 7)]
+scanned non-unit pairs and g: (0,4):14 (0,5):98 (1,2):84 (4,5):252
+every one of the 70 4-subsets of the 8 marks contains a scanned pair: True
+largest mark set containing no scanned pair: 3 marks
+4-subsets with no unit pair: 32 (each meets one of the 4 non-unit pairs)
+
+== (2) per-pair scans ==
+pair (1,3) g=1   files   1 chunks 95 rows [0,388961) exactly; pairs 151290270560 = q(q-1); 3 marks 351170; >=4 marks 0; max 3; unfinished-chunk WITNESS lines 0 (all re-found)
+pair (2,3) g=1   files   9 chunks 95 rows [0,388961) exactly; pairs 151290270560 = q(q-1); 3 marks 351920; >=4 marks 6; max 4; unfinished-chunk WITNESS lines 1 (all re-found)
+pair (6,7) g=1   files   9 chunks 95 rows [0,388961) exactly; pairs 151290270560 = q(q-1); 3 marks 353206; >=4 marks 6; max 4; unfinished-chunk WITNESS lines 1 (all re-found)
+pair (0,4) g=14  files  20 chunks 95 rows [0,388961) exactly; pairs 10806086720 = header total; 3 marks 350510; >=4 marks 2; max 4; unfinished-chunk WITNESS lines 1 (all re-found)
+pair (0,5) g=98  files  20 chunks 95 rows [0,388961) exactly; pairs 1543393280 = header total; 3 marks 342184; >=4 marks 4; max 4; unfinished-chunk WITNESS lines 0 (all re-found)
+pair (1,2) g=84  files  95 chunks 95 rows [0,388961) exactly; pairs 1800884800 = header total; 3 marks 348082; >=4 marks 2; max 4; unfinished-chunk WITNESS lines 0 (all re-found)
+pair (4,5) g=252 files  95 chunks 95 rows [0,388961) exactly; pairs 600165280 = header total; 3 marks 349524; >=4 marks 4; max 4; unfinished-chunk WITNESS lines 0 (all re-found)
+all 7 pairs: rows [0,q) covered, pair totals match, max <= 4
+
+== (3) distinct 4-mark (c,v) and images ==
+distinct (c,v) over all pairs: 18
+Frobenius classes {(c,v),(qc,v+N/2)}: 9, each with both members found
+residue-set hashes in images*.log give the same 9 images: True
+image marks 0 1 6 7  hash f17cad1c88105d3b  (c,v) (16776851393,26100155733) (72168256033,101745485493)  found by every scanned pair it contains: (6,7)
+image marks 0 2 3 4  hash 99fe2cdc1dac7fe1  (c,v) (24584372473,4733980929) (35966508953,80379310689)  found by every scanned pair it contains: (2,3) (0,4)
+image marks 0 3 5 6  hash 174b4f45a8f0e4f3  (c,v) (48869017019,40155972358) (134557293979,115801302118)  found by every scanned pair it contains: (0,5)
+image marks 0 3 5 6  hash 24cec5b5c803ebb5  (c,v) (58911964219,40155972358) (124514346779,115801302118)  found by every scanned pair it contains: (0,5)
+image marks 1 2 5 7  hash 77fa5dfe2394ff84  (c,v) (36192295189,63248520137) (98041991669,138893849897)  found by every scanned pair it contains: (1,2)
+image marks 2 3 4 5  hash f7ca5e4401006378  (c,v) (11121356023,32968167590) (71223066263,108613497350)  found by every scanned pair it contains: (2,3) (4,5)
+image marks 2 3 4 5  hash 175626a6c4971862  (c,v) (138469713937,47994339049) (146194848497,123639668809)  found by every scanned pair it contains: (2,3) (4,5)
+image marks 2 5 6 7  hash 02b1e23c49c76880  (c,v) (924726107,28213288494) (64493625787,103858618254)  found by every scanned pair it contains: (6,7)
+image marks 3 4 6 7  hash a7c69eab55437236  (c,v) (63144248711,84110235742) (124456402471,8464905982)  found by every scanned pair it contains: (6,7)
+pair (1,3): 0 (c,v), 0 images
+pair (2,3): 6 (c,v), 3 images
+pair (6,7): 6 (c,v), 3 images
+pair (0,4): 2 (c,v), 1 images
+pair (0,5): 4 (c,v), 2 images
+pair (1,2): 2 (c,v), 1 images
+pair (4,5): 4 (c,v), 2 images
+
+== (4) random-mark prediction (REACHDENSE5 section 4) ==
+phi(N)/N = 0.180525, q^2/N = 1.000000000
+per pair: expected 4-mark (c,v) 2.708; observed (1,3):0 (2,3):6 (6,7):6 (0,4):2 (0,5):4 (1,2):2 (4,5):4
+all 8 marks: expected 4-mark (c,v) 12.637 = 6.318 images; observed 18 (c,v) = 9 images
+Poisson(6.318) P(>= 9 images) = 0.187
+one fixed 4-subset: expected 0.0903 images; {2,3,4,5} holds 2, P(Poisson >= 2) = 0.0038
+expected 5-mark (c,v) at this q: 2.6e-05; observed 0

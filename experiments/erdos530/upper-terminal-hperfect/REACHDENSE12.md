@@ -40,7 +40,7 @@ Each chunk costs about 80 s on one idle core. At host load ≈ 7–12 it took �
 
 ## 3. Still open [open]
 
-- The non-unit pairs $(0,5)$ (P9aj) and $(4,5)$. Until both are scanned, whether any Bose image at this $q$ holds 5 marks stays open. Pairs $(1,3)$, $(2,3)$, $(6,7)$, $(0,4)$ and $(1,2)$ are complete, and none of them gives 5 marks.
+- The non-unit pairs $(0,5)$ (P9aj) and $(4,5)$. Until both are scanned, whether any Bose image at this $q$ holds 5 marks stays open. Pairs $(1,3)$, $(2,3)$, $(6,7)$, $(0,4)$ and $(1,2)$ are complete, and none of them gives 5 marks. [Update (P9ap): aggregated in [REACHDENSE14](REACHDENSE14.md): all seven pair scans are complete with max 4, so no Bose image at $q=388961$ holds $\ge5$ marks; there are exactly 9 distinct 4-mark images, and deletion repair fails on all of them.]
 
 ## Reproduce (from this folder)
 

@@ -46,7 +46,7 @@ By REACHDENSE7 §1 (`cover_check`), every image with $\ge5$ marks holds both mar
 - $(6,7)$ ([REACHDENSE9](REACHDENSE9.md)), $(0,4)$ ([REACHDENSE10](REACHDENSE10.md)) and $(1,2)$ ([REACHDENSE12](REACHDENSE12.md));
 - $(4,5)$, this note.
 
-Every one of them has max 4 marks. The only scan left is $(0,5)$, which is REACHDENSE11 (P9aj, t-9d164c7fce, submitted with max 4 and under review at the time of writing). Once it lands, **no Bose–Chowla image $cB+v$ at $q=388961$ holds $\ge5$ of the 8 marks** [exact computation, conditional on REACHDENSE11]. Until then this stays **[open]** for that one pair.
+Every one of them has max 4 marks. The only scan left is $(0,5)$, which is REACHDENSE11 (P9aj, t-9d164c7fce, submitted with max 4 and under review at the time of writing). Once it lands, **no Bose–Chowla image $cB+v$ at $q=388961$ holds $\ge5$ of the 8 marks** [exact computation, conditional on REACHDENSE11]. Until then this stays **[open]** for that one pair. [Update (P9ap): aggregated in [REACHDENSE14](REACHDENSE14.md): all seven pair scans are complete with max 4, so no Bose image at $q=388961$ holds $\ge5$ marks; there are exactly 9 distinct 4-mark images, and deletion repair fails on all of them.]
 
 ## Reproduce (from this folder)
 

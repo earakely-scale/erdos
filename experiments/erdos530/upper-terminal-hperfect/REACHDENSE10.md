@@ -59,7 +59,7 @@ Every WITNESS line of the pair, deduplicated by $(c,v)$:
 ## 3. Still open [open]
 
 - The non-unit pairs $(0,5),(1,2),(4,5)$ ($g=98,84,252$; REACHDENSE7 §1), about 10 core-hours each by the rate above. Pair $(0,4)$ is now done, as are the unit pairs $(1,3)$ (REACHDENSE5) and $(2,3)$ (REACHDENSE8). The unit pair $(6,7)$ is done in REACHDENSE9 (P9af, pending review at the time of writing).
-- So whether any Bose image at this $q$ holds $\ge5$ marks is still open, pending those three pairs. By REACHDENSE7 §1, an image with $\ge5$ marks contains a 4-subset that meets one of the seven pairs.
+- So whether any Bose image at this $q$ holds $\ge5$ marks is still open, pending those three pairs. By REACHDENSE7 §1, an image with $\ge5$ marks contains a 4-subset that meets one of the seven pairs. [Update (P9ap): aggregated in [REACHDENSE14](REACHDENSE14.md): all seven pair scans are complete with max 4, so no Bose image at $q=388961$ holds $\ge5$ marks; there are exactly 9 distinct 4-mark images, and deletion repair fails on all of them.]
 
 ## Reproduce (from this folder)
 
