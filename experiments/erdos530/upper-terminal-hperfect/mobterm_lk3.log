@@ -1,0 +1,11 @@
+Excluded positive D for the eight recorded sites: [1, 252, 253, 254, 282, 283, 287, 288, 331, 336]
+k=11 L=12 n=2473 D=191 B=115141 T1..T5=12,24,1152,2304,1769472 A=15407021574586368 4H=81089839923596
+pad pairs=6633 per class {('R', 0): 1879, ('R', 5): 1879, ('T', 1): 2104, ('T', 191): 771}, X edges per class {('R', 0): 425, ('R', 5): 425, ('T', 1): 200, ('T', 191): 1533}, |C|=15748, shift=61628086298345816, dummy=123256172596690600
+  all U four-sets=141966249: X=132728403, mixed=3199893, pads=6037953; edge-free touching pads=0
+  query certificate: four Yes queries in lexicographic order, each inserting exactly its class of 2304 edges; no four-set with a recorded site left
+exact loads on X: max four-sets through one pair=2269 < T4=2304, through one site=420057 < T5=1769472
+  terminal graph: 9216 edges = 2583 induced four-relation edges on X + 6633 disjoint pad edges; isolated dummy; max degree 4
+(T3): J=1728; all pairs r_s=505, r_d=1776 at d=1719=9D (r_d+1 > J); next nonedge difference multiplicity 1562 at d=382; at d=9D a matching of 1028 edges in G[V(P)] gives seed multiplicity <= 1776-514=1262; so every independent seed has difference multiplicity <= 1563 <= J; N_U=15740 <= 130L^2=18720
+  [MILP remark] exact max over independent S of difference-9D pairs inside S: 840
+L<=11: 395 pairs of X lie in >= T4(11)=1936 four-sets on X; the most edge-free is (18808, 20527), difference 9D, in 2260 edge-free four-sets on X (max over pairs of all four-sets: 2269)
+ALL CHECKS PASSED

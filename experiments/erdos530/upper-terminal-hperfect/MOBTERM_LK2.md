@@ -57,7 +57,7 @@ The script also asserts that the edges on $X$ number 10,816 − 8,233. It checks
 
 ## 4. Scope
 
-- **Smaller levels [exact computation, remark].** $L\le11$ fails $R<T_4$. With exact loads instead of $R$, the largest number of four-sets on $X$ through one pair is $2269>1936=T_4(11)$. This counts all four-sets, not only edge-free ones, so the rule-(1) route cannot reach $L\le11$. At $L=12$, only the sufficient vertex test fails. The exact maximum number of four-sets on $X$ through one site is $420{,}057$, far below $T_5(12)=1{,}769{,}472$, and the exact pair maximum 2269 is below $T_4(12)=2304$. **[open]** So the $L=12$ host very likely also works, but it was not built or checked. MOBTERM_LK's rule picks $L=13$.
+- **Smaller levels [exact computation, remark].** $L\le11$ fails $R<T_4$. With exact loads instead of $R$, the largest number of four-sets on $X$ through one pair is $2269>1936=T_4(11)$. This counts all four-sets, not only edge-free ones, so the rule-(1) route cannot reach $L\le11$. At $L=12$, only the sufficient vertex test fails. The exact maximum number of four-sets on $X$ through one site is $420{,}057$, far below $T_5(12)=1{,}769{,}472$, and the exact pair maximum 2269 is below $T_4(12)=2304$. The $L=12$ host was later built and checked: it works, and no $L\le11$ host with $G[X]$ induced and no stored triples does ([MOBTERM_LK3](MOBTERM_LK3.md), P9ad). MOBTERM_LK's rule picks $L=13$.
 - **[open]** As at $k\le9$, the question of whether the earlier covering stages supply this final-refinement input stays open ([MOBTERM_LK §5](MOBTERM_LK.md)). So does the closed form of $\tau^*_{\rm nhp}$ for $k\ge13$ ([FRACCOVER4 §3](FRACCOVER4.md)).
 - No Lean changes.
 
