@@ -1,0 +1,3 @@
+k=15: layer weights=[4826809, 5569395, 6426225, 7414875, 8555625, 9871875, 11390625, 11390625], D=364500000, face-cost cutoff=193640624
+  light odd cycles=15451 in 271 orbits, cycle/centre pairs=3045150
+  least relaxed face + three-arm cost=364500000 = D: cover inequality holds at k=15

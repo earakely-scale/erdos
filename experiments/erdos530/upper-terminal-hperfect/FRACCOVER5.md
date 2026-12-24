@@ -96,6 +96,8 @@ The cycle count grows by about $4\times$ per step and the pair count by about $6
 
 The weights $w_d$ grow geometrically by the factor $k/(k-2)$ towards the middle, which is exactly the ratio that makes the column profiles tight. This was not attempted on paper in this task.
 
+**Update (P9ab, t-2346465d87):** [FRACCOVER6](FRACCOVER6.md) reduces the check by the order-$4k$ symmetry group of $H$. It reruns $k\le13$ in about 1 min and adds $k=15$ as an exact row: the minimum is $D$. Odd $k\ge17$ stays [open].
+
 ## Reproduce
 
 From this folder, with EP3's existing Python dependencies (scipy):

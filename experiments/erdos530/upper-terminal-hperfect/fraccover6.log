@@ -1,0 +1,18 @@
+k=3: layer weights=[1, 1], D=8, face-cost cutoff=4
+  light odd cycles=1 in 1 orbits, cycle/centre pairs=6 (= fraccover3 enumeration) (= FRACCOVER3-5 log)
+  least relaxed face + three-arm cost=8 = D: cover inequality holds at k=3
+k=5: layer weights=[3, 5, 5], D=60, face-cost cutoff=34
+  light odd cycles=11 in 2 orbits, cycle/centre pairs=180 (= fraccover3 enumeration) (= FRACCOVER3-5 log)
+  least relaxed face + three-arm cost=60 = D: cover inequality holds at k=5
+k=7: layer weights=[25, 35, 49, 49], D=784, face-cost cutoff=440
+  light odd cycles=99 in 6 orbits, cycle/centre pairs=3598 (= fraccover3 enumeration) (= FRACCOVER3-5 log)
+  least relaxed face + three-arm cost=784 = D: cover inequality holds at k=7
+k=9: layer weights=[343, 441, 567, 729, 729], D=14580, face-cost cutoff=8018
+  light odd cycles=415 in 15 orbits, cycle/centre pairs=26856 (= fraccover3 enumeration) (= FRACCOVER3-5 log)
+  least relaxed face + three-arm cost=14580 = D: cover inequality holds at k=9
+k=11: layer weights=[6561, 8019, 9801, 11979, 14641, 14641], D=351384, face-cost cutoff=190332
+  light odd cycles=1739 in 45 orbits, cycle/centre pairs=175274 (= fraccover3 enumeration) (= FRACCOVER3-5 log)
+  least relaxed face + three-arm cost=351384 = D: cover inequality holds at k=11
+k=13: layer weights=[161051, 190333, 224939, 265837, 314171, 371293, 371293], D=10396204, face-cost cutoff=5569394
+  light odd cycles=5253 in 110 orbits, cycle/centre pairs=761852 (= FRACCOVER3-5 log)
+  least relaxed face + three-arm cost=10396204 = D: cover inequality holds at k=13
