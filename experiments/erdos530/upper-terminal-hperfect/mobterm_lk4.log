@@ -1,0 +1,4 @@
+k=11 n=2473 D=191 |E(G[X])|=2583
+L=11: T2=22 T3=968 T4=1936; 395 pairs in >= T4 four-sets on X, 347 of them in >= T4 edge-free four-sets (largest excess 325, total excess 32731); pool 657345 four-sets
+  greedy: 14503 edge-free triples on X; checker: max per vertex 395 < T3=968, max per pair 21 < T2=22, max live edge-free four-sets through a pair 1935 < T4=1936; mobterm_lk4_triples_L11.txt sha256 0ec48b9064f48449807a8f68c78db6f84ef800d93ed79d58f3272adb104dfea5
+ALL CHECKS PASSED
