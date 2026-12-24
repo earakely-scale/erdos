@@ -1,0 +1,23 @@
+psi routine matches brute force for Bose q = 5, 7, 11 and Singer q = 5, 7 (identity + 3 random images each, every x in [1, 3N+2] off I); sets equal reachdense3.primitive_field's; brute force matches reachdense.ErdosTuran.psi at p = 7
+L=6 m=1679616 M=2821109907456 ell=36 middle sites=332 P=166; ordinary T5=46656, final T5=221184
+middle band [705277476864, 721802064928] width 16524588064 (width/M=0.00586)
+bose q=1679609 N=2821086392880=2^4*3*5*7*89*337*55987 red=[15, 1] image c=1 v=0: |I|=1679609 |I|/m=1.00000 max I=2821084967695
+  shift t=0: middle sites in I=0; psi over the other 332: min=576893 max=580134 mean=578601.6 min/m=0.3435; above ordinary T5: 332; above final T5: 332; psi mod N in [839803, 839804]; psi/psi_modN in [0.6869, 0.6908]
+  shift t=176315206660: middle sites in I=0; psi over the other 332: min=599414 max=602724 mean=601152.5 min/m=0.3569; above ordinary T5: 332; above final T5: 332; psi mod N in [839803, 839804]; psi/psi_modN in [0.7138, 0.7177]
+  shift t=352630413320: middle sites in I=0; psi over the other 332: min=616116 max=618273 mean=617187.4 min/m=0.3668; above ordinary T5: 332; above final T5: 332; psi mod N in [839803, 839804]; psi/psi_modN in [0.7336, 0.7362]
+  shift t=528945619980: middle sites in I=0; psi over the other 332: min=625614 max=627554 mean=626644.1 min/m=0.3725; above ordinary T5: 332; above final T5: 332; psi mod N in [839803, 839804]; psi/psi_modN in [0.7450, 0.7473]
+  shift t=705260826640: middle sites in I=0; psi over the other 332: min=628512 max=630651 mean=629599.3 min/m=0.3742; above ordinary T5: 332; above final T5: 332; psi mod N in [839803, 839804]; psi/psi_modN in [0.7484, 0.7510]
+bose q=1679609 N=2821086392880=2^4*3*5*7*89*337*55987 red=[15, 1] image c=1446882981431 v=2451610226899: |I|=1679609 |I|/m=1.00000 max I=2821085973541
+  shift t=0: middle sites in I=0; psi over the other 332: min=576864 max=579992 mean=578437.4 min/m=0.3434; above ordinary T5: 332; above final T5: 332; psi mod N in [839803, 839804]; psi/psi_modN in [0.6869, 0.6906]
+  shift t=176315206660: middle sites in I=0; psi over the other 332: min=599322 max=602223 mean=600992.5 min/m=0.3568; above ordinary T5: 332; above final T5: 332; psi mod N in [839803, 839804]; psi/psi_modN in [0.7136, 0.7171]
+singer q=1679479 N=2820651390921=3*7*13*337*2281*13441 red=[2, 22, 0] image c=1 v=0: |I|=1679480 |I|/m=0.99992 max I=2820651390921
+  shift t=0: middle sites in I=0; psi over the other 332: min=576610 max=579882 mean=578319.2 min/m=0.3433; above ordinary T5: 332; above final T5: 332; psi mod N in [839739, 839740]; psi/psi_modN in [0.6867, 0.6906]
+  shift t=176315206660: middle sites in I=0; psi over the other 332: min=599572 max=602381 mean=600885.1 min/m=0.3570; above ordinary T5: 332; above final T5: 332; psi mod N in [839739, 839740]; psi/psi_modN in [0.7140, 0.7173]
+  shift t=352630413320: middle sites in I=0; psi over the other 332: min=615860 max=618583 mean=616939.7 min/m=0.3667; above ordinary T5: 332; above final T5: 332; psi mod N in [839739, 839740]; psi/psi_modN in [0.7334, 0.7366]
+  shift t=528945619980: middle sites in I=0; psi over the other 332: min=625179 max=627640 mean=626464.6 min/m=0.3722; above ordinary T5: 332; above final T5: 332; psi mod N in [839739, 839740]; psi/psi_modN in [0.7445, 0.7474]
+  shift t=705260826640: middle sites in I=0; psi over the other 332: min=628280 max=630411 mean=629395.6 min/m=0.3741; above ordinary T5: 332; above final T5: 332; psi mod N in [839739, 839740]; psi/psi_modN in [0.7482, 0.7507]
+singer q=1679479 N=2820651390921=3*7*13*337*2281*13441 red=[2, 22, 0] image c=987131849842 v=2670573416778: |I|=1679480 |I|/m=0.99992 max I=2820650671889
+  shift t=0: middle sites in I=0; psi over the other 332: min=576681 max=579654 mean=578196.3 min/m=0.3433; above ordinary T5: 332; above final T5: 332; psi mod N in [839739, 839740]; psi/psi_modN in [0.6867, 0.6903]
+  shift t=176315206660: middle sites in I=0; psi over the other 332: min=599422 max=602288 mean=600921.5 min/m=0.3569; above ordinary T5: 332; above final T5: 332; psi mod N in [839739, 839740]; psi/psi_modN in [0.7138, 0.7172]
+overall min psi = 576610 = 0.3433 m over 14 (target, shift) rows
+ALL CHECKS PASSED

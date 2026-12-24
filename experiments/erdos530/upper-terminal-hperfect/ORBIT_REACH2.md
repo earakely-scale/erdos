@@ -59,6 +59,8 @@ All such $x$ lie in an interval of length $<3M$. So the mean of $\psi_I$ over th
 
 The Bose–Chowla, Singer and Ruzsa images of [REACHDENSE3](REACHDENSE3.md)–[REACHDENSE8](REACHDENSE8.md) are the natural candidates for $I$. The only loads measured so far are against the Erdős–Turán set $I_{ET}$ (REACHDENSE §2 for the Möbius core, §3 here for the middle band). They are $\Theta(m)$ at every tested site.
 
+- **Follow-up (P8o):** [ORBIT_REACH3](ORBIT_REACH3.md) measures the loads against Bose–Chowla and Singer targets at $L=6$. They are $\Theta(m)$ at every middle site and above both stages' $T_5$. It also proves the mod-$N$ Bose load exactly. The integer-lift lower bound and the general-$I$ case of (Q) stay [open].
+
 ## 3. Loads at the $L=6$ row [exact computation]
 
 [orbit_reach2.py](orbit_reach2.py) imports `orbit_reach.orbit_host` (the host of ORBIT_REACH §4 Part B), `reachdense.ErdosTuran`/`brute_check` and `reach_fastrefine.thresholds`, all unchanged. The $\psi$ formula is first re-asserted against brute force for $p=5,7,13$. The script takes $I_{ET}=\{2pk+(k^2\bmod p)+1\}$ with $p=1{,}187{,}657$, the largest prime with $2p^2\le M$. As in REACHDENSE, $I_{ET}$ does not hold the host's marks. It only illustrates the load sizes a dense target imposes. The row has $m=6^8=1{,}679{,}616$, $\ell=36$, $P=166$, and $\lceil4m/5\rceil=1{,}343{,}693>|I_{ET}|$.
