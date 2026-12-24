@@ -97,6 +97,8 @@ So among the three copies $x-N,x,x+N$, one carries load $\ge(q-3)/6$. This bound
 
 **Where a proof of $\psi_I(x)=\Omega(m)$ breaks [open].** The ratio above is the joint distribution of $(\log(t+\gamma),\log(t+g),\log(t+h))/N$ along the curve $\{(\gamma,g,h):(t+g)(t+h)=t^z(t+\gamma)\}$. Proving it would make $\psi^{\mathbb Z}(x)\ge\psi^{(N)}(x)\min f-o(q)\ge q/4-o(q)$ for every $x\in[1,N]$, since $f\ge1/2$ on $[0,1]$. A natural route is Erdős–Turán–Koksma with multiplicative characters of $\mathbb F_{q^2}^*$ and Weil bounds on that curve, but nondegeneracy of the character products on the curve has not been checked, so this step is **[open]**. Sites with $x>N$ are covered by the same formula with $f$ on $[1,2]$, which tends to 0 only as $x\to2N$. That is far outside the host band, since $x\le M\approx N$.
 
+**Update (P8q).** [ORBIT_REACH4](ORBIT_REACH4.md) closes this step for the Bose–Chowla family, every affine image included: $|\psi_I(x)-f(x/N)\psi^{(N)}(x)|=O(q^{3/4}\log q)$ at every $x\in[1,N]\setminus I$ [paper proof].
+
 For a **general** Sidon $I$ with $|I|\ge cm$, no pointwise lower bound is known here. The mean-load identity of ORBIT_REACH2 §1 cannot exclude $\Theta(m)$ low-load sites. So (Q), and with it answer (b) for ORBIT_WINDOW's host, stays **[open]**. The Ruzsa images of REACHDENSE2 were not measured.
 
 ## Reproduce
