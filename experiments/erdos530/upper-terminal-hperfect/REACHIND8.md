@@ -75,7 +75,7 @@ In cases (2a), (2b) and (3a) the only deep index is $2i$.
 
 **Corollary.** The deep index in (N1) is always $2i$. So if $Q\ni c_i$ implies $c_{2i}\in Q$ whenever $2i\le K$, and (N2) holds, then (S1\*) holds on **every** core $X$. In particular this covers every $Q\subseteq\{c_i: 2i>K\}$ when (N2) holds. $\square$
 
-Relations (N2) are not excluded here by a size argument. [open] Whether a base other than 7, or a shift, always kills them is not settled. This is route (b), not attempted. On the row below they are checked exactly, and none holds.
+Relations (N2) are not excluded here by a size argument. [open] Whether a base other than 7, or a shift, always kills them is not settled. This is route (b), not attempted. On the row below they are checked exactly, and none holds. **Settled in [REACHIND_N2.md](REACHIND_N2.md) (P5o):** every (N2) relation is a Sidon violation of the recorded set, which both builders assert away, so (N2) is vacuous on every built row; also $b(b-1)^2>2M$ kills it by size.
 
 ## 3. Exact computation [exact computation]
 
@@ -105,7 +105,7 @@ On the three passing rows, `check_row` asserts that the refiner's edge set is ex
 - **[paper proof]** (S1\*) for any $Q$ $\iff$ $(N_Q)$, under (H) and (Z-free), on every core.
 - **[exact computation]** One INDUCED_B active row, all 16 $Q$, and 3 non-down-closed $Q$ through `check_row`.
 - **[open]**
-  - A size or base condition that kills all of (N2) uniformly (route (b)).
+  - ~~A size or base condition that kills all of (N2) uniformly (route (b)).~~ Done in [REACHIND_N2.md](REACHIND_N2.md).
   - Whether non-down-closed $Q$ are reached from $[M]$ (P8h).
   - INDUCED5 hosts (P5k).
   - The published (non-active) row and the other INDUCED_TERM rows were not rerun here. REACHIND4 found the same two patterns on the published row.
