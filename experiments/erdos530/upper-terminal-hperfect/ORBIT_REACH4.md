@@ -142,6 +142,7 @@ The bound is $4+3/\sqrt q$. In every run, the only residue where the $q$ frequen
   - the true error order: the data suggest $O(\sqrt q)$ up to logarithms, while the argument gives $q^{3/4}\log q$ (the $K$-box smoothing loses the square root);
   - sites $x\in(N,M]$, where the same proof applies with $f$ on $[1,2]$ but was not written out;
   - Singer targets, where the analogous curve lives in $\mathbb F_{q^3}$ and was **not** checked here.
+  - **Update (P8r).** [ORBIT_REACH5](ORBIT_REACH5.md) settles the Singer item: Theorem A$_S$ gives $\psi_I(x)\ge q/4-O(q^{3/4}\log q)$ at every $x\in[1,N]\setminus I$ for every lifted affine Singer image, with no degenerate frequency [paper proof].
 - Out of scope, as in the task: general Sidon $I$, Ruzsa images, the full chain.
 
 ## Reproduce
