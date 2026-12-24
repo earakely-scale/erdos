@@ -1,0 +1,14 @@
+image c=24584372473 v=4733980929: marks [0, 2, 3, 4]; core-site hits 0; double residues 147296 (0.3787), of them upper lift in X 0, free 147292; slack q+1-ceil(4m/5)-hits = 23381
+  y=120: start holding 97197, slack 23381
+    pass 1: flips 55747, holding 36638, lifted 55747
+    pass 2: flips 414, holding 36224, lifted 56161
+    pass 3: flips 0, holding 36224, lifted 56161
+    walk 200000: holding 25433, best 25433
+    walk 400000: holding 24788, best 24788
+    walk 600000: holding 24343, best 24343
+    walk 800000: holding 24075, best 24075
+    walk 1000000: holding 23933, best 23933
+    after walk: holding 23933
+    wrote the witness: 366251 integers, max 208826621319, sha256 3ac727f6db826b856c25dc89f2a81f73dda36e811f7ba924c9c4692809300f1e
+    greedy deletions 22711 vs slack 23381: |I| = 366251 -> WITNESS CANDIDATE
+  add y1=120: mod-N conflicts 194482 (2y: 1); t0 counts {-1: 97285, 0: 97197}; level-1 forced 5593, packing 5593; level-2 sets 12816; packing(level 1+2) 16692 = 0.71 x slack -> 5 marks by re-lifting undecided
