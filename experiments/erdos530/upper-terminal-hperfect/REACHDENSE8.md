@@ -58,6 +58,7 @@ Every WITNESS line of the pair, deduplicated by $(c,v)$:
 - Pair $(6,7)$: 72.6 % of rows (REACHDENSE7 §6), about 4.5 core-hours at the rate above. [Update (P9af): complete in [REACHDENSE9](REACHDENSE9.md), max 4 marks.]
 - The non-unit pairs $(0,4),(0,5),(1,2),(4,5)$ (REACHDENSE7 §6), about 10 core-hours each.
   - [Update (P9ah): $(0,4)$ is complete in [REACHDENSE10](REACHDENSE10.md): max 4 marks, no new image.]
+  - [Update (P9aj): $(0,5)$ is complete in [REACHDENSE11](REACHDENSE11.md): max 4 marks, 2 new 4-mark images (marks $y_0,y_3,y_5,y_6$), both beyond deletion repair.]
   - [Update (P9ak): $(1,2)$ is complete in [REACHDENSE12](REACHDENSE12.md): max 4 marks, one new 4-mark image (marks 1 2 5 7), not repairable to 5 by deletion.]
 - So whether any Bose image at this $q$ holds 5 marks stays open. Pairs $(1,3)$ and $(2,3)$ are now complete, with none.
 
