@@ -1,0 +1,10 @@
+H = G[X] + S: |X| = 2473, |E(G[X])| = 2583, |S| = 187 (SHA-256 ok), |E(H)| = 2770, triangles 30, max degree 8
+  S touches 205 vertices; S-sites span rows 2..7, columns 3..7
+A. clean witness W_F (Lemma F(ii), rows 0,10, columns 0,10): 544 vertices, 40 H-sites; no S edge inside, H[W_F] is exactly an odd-face K4 subdivision; ep3.certify: w.x = 1084 > alpha_w = 1083
+B/C. 1 pairwise disjoint non-h-perfect induced subgraphs of H, all disjoint from W_F, each certified by census.check_point (w = 1, x rational):
+  atom 0: 14 vertices, 20 edges (12 from S), sum x = 19/3 > alpha = 6, denominators [3]; vertices [15370, 15561, 16898, 17089, 17280, 17471, 17662, 18044, 18426, 18617, 18808, 18999, 20145, 20527]
+     x = ['1/3', '2/3', '2/3', '1/3', '1/3', '2/3', '1/3', '2/3', '1/3', '1/3', '1/3', '1/3', '1/3', '2/3']
+     degrees in H[A]: [2, 2, 2, 2, 2, 2, 2, 2, 3, 4, 4, 4, 4, 5]
+  => nu_nhp(H) >= 2  (W_F and the atoms are pairwise disjoint induced non-h-perfect subgraphs)
+D. a vertex cover C of S with |C| = 87 (checked): tau_nhp(H) <= 10 + 87 = 97; tau_nhp(H) >= nu_nhp(H) >= 2
+ALL CHECKS PASSED
