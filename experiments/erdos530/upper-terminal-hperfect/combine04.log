@@ -1,0 +1,9 @@
+residue classes mod 14 of B: 0:27782 1:27783 2:27783 3:27783 4:27783 5:27783 6:27783 7:27783 8:27783 9:27783 10:27783 11:27783 12:27783 13:27783
+same-residue ordered pairs total 10806086720 (header agrees), lifts 14
+chunks 95 rows covered 388961 of q = 388961 ; every chunk pair count recounted OK
+union [0,388961)
+FULL [0,q) covered
+pairs 10806086720 = total: True; 3 marks 350510; >=4 marks 2; max 4
+WITNESS marks=4 c=35966508953 v=80379310689 marks_in: 0 2 3 4  from bosescan_04_p10_36864.log 
+WITNESS marks=4 c=24584372473 v=4733980929 marks_in: 0 2 3 4  from bosescan_04_p10_380928.log 
+distinct WITNESS (c,v): 2

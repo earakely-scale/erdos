@@ -1,0 +1,8 @@
+q=388961 N=151290659520 t^2=1*t+19 primes: 2^6 3^4 5^1 7^4 11^1 13^1 17^1
+|B|=388961 min=1 max=151290303517 hash=16440698509613666981
+pair (0,4) d=34804511098 g=14
+same-residue ordered pairs (s,s') total 10806086720, lifts per pair 14
+chunk i in [380928,385024): pairs 113794765, 3 marks 3611, >=4 marks 0, max 3
+WITNESS marks=4 s=151245415744 s'=76768310090 u=27470987017 c=24584372473 v=4733980929 marks_in: 0 2 3 4
+chunk i in [385024,388961): pairs 109377457, 3 marks 3686, >=4 marks 1, max 4
+slice i in [380928,388961): pairs scanned 223172222, images with 3 marks 7297, with >=4 marks 1, max marks 4
