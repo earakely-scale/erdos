@@ -81,7 +81,7 @@ These match §2: $h_{\max}=\lfloor(L+3)/5\rfloor$ (ordinary), $\lfloor(L-1)/3\rf
 
 ## 4. What is still [open]
 
-- **An upper bound on $\mu$.** On terminal outputs $\mu\ge h_{\max}(L)=\Theta(L)$ is now attained, and SIGFOLD2 gives $\mu\le\sum_{j\le a}(e\Delta)^j$, which is polynomial in $L$ for bounded atom size $a$. Whether $\mu=O(L)$ holds on all terminal outputs is not settled. In glued layouts the glue degree $3h<L$ is what stops $h$, but atoms can also share vertices through larger clique cutsets.
+- **An upper bound on $\mu$.** On terminal outputs $\mu\ge h_{\max}(L)=\Theta(L)$ is now attained, and SIGFOLD2 gives $\mu\le\sum_{j\le a}(e\Delta)^j$, which is polynomial in $L$ for bounded atom size $a$. Whether $\mu=O(L)$ holds on all terminal outputs is not settled. In glued layouts the glue degree $3h<L$ is what stops $h$, but atoms can also share vertices through larger clique cutsets. *(Update, P8l: [SIGFOLD5](SIGFOLD5.md) answers this negatively. The blown-up five-wheel $B_t$ in this layout is terminal for $t\le\lfloor(L-1)/5\rfloor$ and has $t^5$ distinct-signature $W_5$'s through each hub, so $\mu\ge\lfloor(L-1)/5\rfloor^5=\Theta(L^5)$ [paper proof]. The replays give $\mu=32$ at $L=11$ and $243$ at $L=16$ [exact computation]. There $\sum_\sigma w_\sigma\nu_\sigma=\Theta(m^{29/24})$ is not $o(m)$.)*
 - **Overlap with large windows.** Unchanged from SIGFOLD3 §4 item 2 (out of scope here; P8h's kind). A non-$o(m)$ sum $\sum_\sigma w_\sigma\nu_\sigma$ still needs overlapping atoms with $\omega(1)$ windows.
 - **(T3)/(T4) and reachability** of DENSITY-type hosts, as in DENSITY.
 
