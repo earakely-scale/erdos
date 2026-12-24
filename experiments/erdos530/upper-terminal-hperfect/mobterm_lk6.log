@@ -1,0 +1,16 @@
+Part A: a rule-4 No at P (P not inside I) adds exactly the edge P, tagged 4no and exempt from (T5); rule 1 is tested first and removes a vertex outside I of degree >= T1
+Part B: L=11, T1=11, T4=1936: 395 candidate pairs, pool 699526 edge-free four-sets; 347 eligible at the start
+  rule-4 replay on X: 187 No queries, all at pairs eligible when queried; then no pair of X is eligible (H = G[X] + S: max H-edge-free four-sets through a pair 1931 < T4)
+  first query (-21286, -19567), last (21673, 23392); 0 repeats
+  4no edges per vertex: max 5, 205 vertices touched; degree in H: max 8 (T1=11); vertices of H-degree >= T1: 0
+  differences of S (top 6): [(1719, 159), (382, 26), (573, 2)]; sums of S (top 3): [(38953, 2), (39335, 2), (-40853, 1)]
+  most 4no edges at [(19190, 5), (19381, 5), (19763, 5)]
+  rule 1 never becomes eligible on X during the replay
+  all U four-sets=138846345: X=132728403, mixed=2249349, pads=3868593; edge-free touching pads=0
+Part C: padded host at L=11: 5161 pad pairs, |C|=12804, 4H=49117759697484 < A=3829144155297680; every four-set touching a pad contains a designated edge; four Yes queries in lexicographic order, each inserting its class of 1936 edges; X is disjoint from I; max four-sets on X through a site 420057 < T5=1362944
+  terminal graph on X is H (|H|=2770); N_U=12796 <= 130L^2=15730: True; J=12L^2=1452; max nonedge sum multiplicity 504; nonedge difference multiplicities 1617 at d=1719, 1536 at d=382, 1460 at d=573
+  differences with nonedge multiplicity + 1 > J, with the MOBTERM_LK3 §2 matching bound in H (d, pairs, matching, seed bound): [(382, 1562, 822, 1151), (573, 1462, 769, 1077), (1719, 1776, 1027, 1262), (3438, 1453, 932, 987)]
+  the other (T0)-(T4) inequalities of MOBTERM_LK3 §2 hold at L=11 (asserted); all-pairs sum multiplicity 505
+  triangles: 0 in G[X], 30 in H
+  (T3) seed bound <= J at every such difference: True
+ALL CHECKS PASSED

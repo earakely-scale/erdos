@@ -30,7 +30,7 @@ Part B is a dynamic check of fact 1 that does not edit the module. On 200 random
 
 ## 3. What remains [open]
 
-- The stored-triple route of MOBTERM_LK4 is closed for this core and this $G[X]$ at every level. The remaining routes to $L\le11$ change the hypotheses: a different final graph on $X$ (more edges inside $X$, which then have to satisfy the (T5) origin check of `refine`), or a different core.
+- The stored-triple route of MOBTERM_LK4 is closed for this core and this $G[X]$ at every level. The remaining routes to $L\le11$ change the hypotheses: a different final graph on $X$ (more edges inside $X$, which then have to satisfy the (T5) origin check of `refine`), or a different core. **Taken up in [MOBTERM_LK6](MOBTERM_LK6.md):** the $L=11$ padded host continues with 187 rule-4 No edges (exempt from (T5)) and terminates with $X\subseteq U$ and $H=G[X]+187$ edges, max degree 8. Whether the core argument holds on $H$ is [open] there.
 - MOBTERM_LK4 §3 item 2 (four-sets leaving $X$) is out of scope here. It is also moot for this $G[X]$, since §1 already fails inside $X$.
 - MOBTERM_LK3's $L=12$ host (no stored triples) is unchanged.
 
