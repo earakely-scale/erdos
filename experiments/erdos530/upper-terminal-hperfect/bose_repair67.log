@@ -1,0 +1,10 @@
+## verify c=124456402471 v=8464905982
+q=388961 N=151290659520 = {2: 6, 3: 4, 5: 1, 7: 4, 11: 1, 13: 1, 17: 1}; t^2=1t+19 primitive; c=124456402471 v=8464905982
+marks in the image c*B+v: 4 -> [17402255677, 34804511099, 87011277249, 104413532642]
+Bfile: exactly the 388961 logs of t+F_q; 2000-sample Sidon mod N, no difference = 0 mod q+1; membership agrees with the file
+## repair c=124456402471 v=8464905982
+q=388961 c=124456402471 v=8464905982: |I|=388961, marks inside [17402255677, 34804511099, 87011277249, 104413532642]; core-site hits 0; ceil(4m/5)=365581; deletion slack for one extra mark = q+1-1-ceil(4m/5)-hits = 23380 (0.0512 m)
+  add y=1: conflicts 97078 (y+s=s1+s2: 97078, 2y=s1+s2: 0); disjoint packing 70601 = 0.1545 m; greedy deletions 73267; slack 23380; greedy |I| = 315695 (0.6908 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=120: conflicts 97045 (y+s=s1+s2: 97045, 2y=s1+s2: 0); disjoint packing 70608 = 0.1545 m; greedy deletions 73240; slack 23380; greedy |I| = 315722 (0.6909 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=17402255676: conflicts 117080 (y+s=s1+s2: 117080, 2y=s1+s2: 0); disjoint packing 75831 = 0.1659 m; greedy deletions 82433; slack 23380; greedy |I| = 306529 (0.6708 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)
+  add y=52206766487: conflicts 141249 (y+s=s1+s2: 141249, 2y=s1+s2: 0); disjoint packing 78650 = 0.1721 m; greedy deletions 93711; slack 23380; greedy |I| = 295251 (0.6461 m) vs 365581: 5 marks by deletion IMPOSSIBLE (packing > slack)

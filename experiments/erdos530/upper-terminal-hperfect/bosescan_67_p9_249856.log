@@ -1,0 +1,14 @@
+q=388961 N=151290659520 t^2=1*t+19 primes: 2^6 3^4 5^1 7^4 11^1 13^1 17^1
+|B|=388961 min=1 max=151290303517 hash=16440698509613666981
+chunk i in [249856,253952): pairs 1593180160, 3 marks 3804, >=4 marks 0, max 3
+chunk i in [253952,258048): pairs 1593180160, 3 marks 3800, >=4 marks 0, max 3
+chunk i in [258048,262144): pairs 1593180160, 3 marks 3756, >=4 marks 0, max 3
+chunk i in [262144,266240): pairs 1593180160, 3 marks 3721, >=4 marks 0, max 3
+chunk i in [266240,270336): pairs 1593180160, 3 marks 3692, >=4 marks 0, max 3
+chunk i in [270336,274432): pairs 1593180160, 3 marks 3799, >=4 marks 0, max 3
+chunk i in [274432,278528): pairs 1593180160, 3 marks 3746, >=4 marks 0, max 3
+chunk i in [278528,282624): pairs 1593180160, 3 marks 3847, >=4 marks 0, max 3
+WITNESS marks=4 s=110223028905 s'=65201680124 u=41735586163 c=64493625787 v=103858618254 marks_in: 2 5 6 7
+chunk i in [282624,286720): pairs 1593180160, 3 marks 3718, >=4 marks 1, max 4
+chunk i in [286720,290816): pairs 1593180160, 3 marks 3761, >=4 marks 0, max 3
+chunk i in [290816,294912): pairs 1593180160, 3 marks 3675, >=4 marks 0, max 3
