@@ -90,6 +90,7 @@ In every run the shallower $\mu=1$ label loses exactly its one shared pair to $c
 - **Proved:** Lemma A characterises $Q(T)$ and its down-closure exactly. Lemma B: (G0) fails throughout the mixed range. Theorem B gives the queried set $Q^*$ and the run's outcome under (NQ\*), (G2\*), (G3\*).
 - **[exact computation]:** on every tested core the mixed range is empty (INDUCED5) or $\{675\}$ (INDUCED_B), and at $T=675$ every exact run is not REACHIND-shaped: edges on recorded sites ((NQ\*) fails) or a rule-4 "No" ((G2\*) fails). Layout thresholds strictly between the two cases are therefore **not** usable for these cores; INDUCED_TERM's layouts should keep $T_4^{\rm lay}\in\{\le\ell^2-\max\mu-1\}\cup\{\ge\ell^2\}$, as REACHIND9's rows do.
 - **[open]:** a core family with a mixed $Q^*$ meeting all of Theorem B's hypotheses (none of the tested cores does; for $\mu\le1$ every unqueried label has $m_c\ge\ell^2-1-x_c$, which makes (G2\*) tight); and a closed form for $s_c$ in place of the bound $3(2K-2)$. Non-down-closed $Q$ in general is P5l's scope ([REACHIND8.md](REACHIND8.md)); β∈|Λ| stray counts are P5p's.
+  - **Taken up in [REACHIND13.md](REACHIND13.md) (P5r):** $s_c$ in closed form ($\le2$, an (N1) pattern count); Theorem C: no mixed $Q^*$ meets (G2\*) on any tested core ($\Gamma<R$); the idle bound above is corrected to $T\le\ell^2-1-\max_c(\mu_c+s^\circ_c)$.
 
 ## Reproduce
 

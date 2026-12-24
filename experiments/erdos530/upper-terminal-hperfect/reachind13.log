@@ -1,0 +1,69 @@
+# REACHIND13 (t-71d0d8ba18): closed-form s_c and Theorem C on the in-scope cores, l = 26 (T4 = 676)
+1. every core (2 rows, 41 sweep cores, reordered row), every T in [l^2 - max mu - 1, l^2]
+  active INDUCED_B F(5,15) T=674: single=[8, 6, 7, 2] mu=[0, 1, 0, 1] r_s=8 r_d=14 R=22 R-strays through rec=[2, 0, 0, 0] |Z_i n (X u P)|=[2, 0, 0, 0] greedy Q*=[1] exact s_c at its turn=[2, 0, 0, 0] (= closed form) live=[676, 675, 674, 675] MIXED: Gamma=9 < R, P**-sigma_P=1362 >= 676
+  active INDUCED_B F(5,15) T=675: single=[8, 6, 7, 2] mu=[0, 1, 0, 1] r_s=8 r_d=14 R=22 R-strays through rec=[2, 0, 0, 0] |Z_i n (X u P)|=[2, 0, 0, 0] greedy Q*=[4, 1] exact s_c at its turn=[2, 0, 0, 0] (= closed form) live=[677, 675, 675, 676] MIXED: Gamma=9 < R, P**-sigma_P=690 >= 676 [matches reachind12.log]
+  active INDUCED_B F(5,15) T=676: single=[8, 6, 7, 2] mu=[0, 1, 0, 1] r_s=8 r_d=14 R=22 R-strays through rec=[2, 0, 0, 0] |Z_i n (X u P)|=[2, 0, 0, 0] greedy Q*=[4, 3, 2, 1] exact s_c at its turn=[0, 0, 0, 0] (= closed form) live=[676, 676, 676, 677] 
+  active INDUCED5 F(5,13) T=675: single=[8, 4, 10] mu=[0, 0, 0] r_s=5 r_d=10 R=15 R-strays through rec=[0, 0, 0] |Z_i n (X u P)|=[0, 0, 0] greedy Q*=[] exact s_c at its turn=[0, 0, 0] (= closed form) live=[675, 675, 675] 
+  active INDUCED5 F(5,13) T=676: single=[8, 4, 10] mu=[0, 0, 0] r_s=5 r_d=10 R=15 R-strays through rec=[0, 0, 0] |Z_i n (X u P)|=[0, 0, 0] greedy Q*=[3, 2, 1] exact s_c at its turn=[0, 0, 0] (= closed form) live=[676, 676, 676] 
+  INDUCED_B F(5,5) T=674: single=[3, 1, 7, 2] mu=[0, 1, 0, 1] r_s=3 r_d=7 R=10 R-strays through rec=[0, 0, 0, 0] |Z_i n (X u P)|=[0, 0, 0, 0] greedy Q*=[] exact s_c at its turn=[0, 0, 0, 0] (= closed form) live=[674, 675, 674, 675] 
+  INDUCED_B F(5,5) T=675: single=[3, 1, 7, 2] mu=[0, 1, 0, 1] r_s=3 r_d=7 R=10 R-strays through rec=[0, 0, 0, 0] |Z_i n (X u P)|=[0, 0, 0, 0] greedy Q*=[4] exact s_c at its turn=[0, 0, 0, 0] (= closed form) live=[675, 675, 675, 676] MIXED: Gamma=8 < R, P**-sigma_P=683 >= 676 [matches reachind12.log]
+  INDUCED_B F(5,5) T=676: single=[3, 1, 7, 2] mu=[0, 1, 0, 1] r_s=3 r_d=7 R=10 R-strays through rec=[0, 0, 0, 0] |Z_i n (X u P)|=[0, 0, 0, 0] greedy Q*=[4, 3, 2, 1] exact s_c at its turn=[0, 0, 0, 0] (= closed form) live=[676, 676, 676, 677] 
+  INDUCED_B F(7,7) T=674: single=[4, 2, 9, 2] mu=[0, 1, 0, 1] r_s=4 r_d=9 R=13 R-strays through rec=[0, 0, 0, 0] |Z_i n (X u P)|=[0, 0, 0, 0] greedy Q*=[] exact s_c at its turn=[0, 0, 0, 0] (= closed form) live=[674, 675, 674, 675] 
+  INDUCED_B F(7,7) T=675: single=[4, 2, 9, 2] mu=[0, 1, 0, 1] r_s=4 r_d=9 R=13 R-strays through rec=[0, 0, 0, 0] |Z_i n (X u P)|=[0, 0, 0, 0] greedy Q*=[4] exact s_c at its turn=[0, 0, 0, 0] (= closed form) live=[675, 675, 675, 676] MIXED: Gamma=10 < R, P**-sigma_P=685 >= 676 [matches reachind12.log]
+  INDUCED_B F(7,7) T=676: single=[4, 2, 9, 2] mu=[0, 1, 0, 1] r_s=4 r_d=9 R=13 R-strays through rec=[0, 0, 0, 0] |Z_i n (X u P)|=[0, 0, 0, 0] greedy Q*=[4, 3, 2, 1] exact s_c at its turn=[0, 0, 0, 0] (= closed form) live=[676, 676, 676, 677] 
+  INDUCED5 F(7,7) T=675: single=[8, 4, 6] mu=[0, 0, 0] r_s=4 r_d=8 R=12 R-strays through rec=[1, 0, 0] |Z_i n (X u P)|=[1, 0, 0] greedy Q*=[1] exact s_c at its turn=[1, 0, 0] (= closed form) live=[676, 675, 675] MIXED: Gamma=8 < R, P**-sigma_P=682 >= 676
+  INDUCED5 F(7,7) T=676: single=[8, 4, 6] mu=[0, 0, 0] r_s=4 r_d=8 R=12 R-strays through rec=[1, 0, 0] |Z_i n (X u P)|=[1, 0, 0] greedy Q*=[3, 2, 1] exact s_c at its turn=[0, 0, 0] (= closed form) live=[676, 676, 676] 
+  reordered INDUCED_B F(5,15) T=674: single=[8, 7, 6, 2] mu=[0, 0, 1, 1] r_s=8 r_d=14 R=22 R-strays through rec=[1, 0, 0, 0] |Z_i n (X u P)|=[1, 0, 0, 0] greedy Q*=[] exact s_c at its turn=[1, 0, 0, 0] (= closed form) live=[675, 674, 675, 675] 
+  reordered INDUCED_B F(5,15) T=675: single=[8, 7, 6, 2] mu=[0, 0, 1, 1] r_s=8 r_d=14 R=22 R-strays through rec=[1, 0, 0, 0] |Z_i n (X u P)|=[1, 0, 0, 0] greedy Q*=[4, 1] exact s_c at its turn=[1, 0, 0, 0] (= closed form) live=[676, 675, 675, 676] MIXED: Gamma=9 < R, P**-sigma_P=690 >= 676 [matches reachind12.log]
+  reordered INDUCED_B F(5,15) T=676: single=[8, 7, 6, 2] mu=[0, 0, 1, 1] r_s=8 r_d=14 R=22 R-strays through rec=[1, 0, 0, 0] |Z_i n (X u P)|=[1, 0, 0, 0] greedy Q*=[4, 3, 2, 1] exact s_c at its turn=[0, 0, 0, 0] (= closed form) live=[676, 676, 676, 677] 
+  (core, T) runs: 103; mixed Q*: 26; R - Gamma on mixed runs: min 2 max 17
+  (R-strays through rec, exact s_c at turn) tally: {((0, 0, 0), (0, 0, 0)): 48, ((0, 0, 0, 0), (0, 0, 0, 0)): 18, ((1, 0, 0), (0, 0, 0)): 5, ((1, 0, 0), (1, 0, 0)): 5, ((1, 0, 0, 0), (0, 0, 0, 0)): 3, ((1, 0, 0, 0), (1, 0, 0, 0)): 6, ((2, 0, 0, 0), (0, 0, 0, 0)): 6, ((2, 0, 0, 0), (2, 0, 0, 0)): 12}
+  all mixed-Q* runs (tag, T, Q(T) = {c : D_c >= l^2}, greedy Q*, R - Gamma):
+    active INDUCED_B F(5,15) T=674: Q(T)=[] Q*=[1] s=[2, 0, 0, 0] R-Gamma=13
+    active INDUCED_B F(5,15) T=675: Q(T)=[2, 4] Q*=[4, 1] s=[2, 0, 0, 0] R-Gamma=13
+    INDUCED_B F(5,5) T=675: Q(T)=[2, 4] Q*=[4] s=[0, 0, 0, 0] R-Gamma=2
+    INDUCED_B F(5,7) T=675: Q(T)=[2, 4] Q*=[4] s=[0, 0, 0, 0] R-Gamma=3
+    INDUCED5 F(5,7) T=675: Q(T)=[] Q*=[1] s=[1, 0, 0] R-Gamma=4
+    INDUCED_B F(5,9) T=675: Q(T)=[2, 4] Q*=[4] s=[0, 0, 0, 0] R-Gamma=5
+    INDUCED5 F(5,9) T=675: Q(T)=[] Q*=[1] s=[1, 0, 0] R-Gamma=4
+    INDUCED_B F(5,11) T=675: Q(T)=[2, 4] Q*=[4] s=[0, 0, 0, 0] R-Gamma=8
+    INDUCED_B F(5,13) T=675: Q(T)=[2, 4] Q*=[4, 1] s=[1, 0, 0, 0] R-Gamma=11
+    INDUCED_B F(5,15) T=674: Q(T)=[] Q*=[1] s=[2, 0, 0, 0] R-Gamma=13
+    INDUCED_B F(5,15) T=675: Q(T)=[2, 4] Q*=[4, 1] s=[2, 0, 0, 0] R-Gamma=13
+    INDUCED_B F(5,17) T=674: Q(T)=[] Q*=[1] s=[2, 0, 0, 0] R-Gamma=15
+    INDUCED_B F(5,17) T=675: Q(T)=[2, 4] Q*=[4, 1] s=[2, 0, 0, 0] R-Gamma=15
+    INDUCED_B F(5,19) T=674: Q(T)=[] Q*=[1] s=[2, 0, 0, 0] R-Gamma=17
+    INDUCED_B F(5,19) T=675: Q(T)=[2, 4] Q*=[4, 1] s=[2, 0, 0, 0] R-Gamma=17
+    INDUCED_B F(7,7) T=675: Q(T)=[2, 4] Q*=[4] s=[0, 0, 0, 0] R-Gamma=3
+    INDUCED5 F(7,7) T=675: Q(T)=[] Q*=[1] s=[1, 0, 0] R-Gamma=4
+    INDUCED_B F(7,9) T=675: Q(T)=[2, 4] Q*=[4, 1] s=[1, 0, 0, 0] R-Gamma=4
+    INDUCED5 F(7,9) T=675: Q(T)=[] Q*=[1] s=[1, 0, 0] R-Gamma=4
+    INDUCED_B F(7,11) T=674: Q(T)=[] Q*=[1] s=[2, 0, 0, 0] R-Gamma=5
+    INDUCED_B F(7,11) T=675: Q(T)=[2, 4] Q*=[4, 1] s=[2, 0, 0, 0] R-Gamma=5
+    INDUCED_B F(7,13) T=674: Q(T)=[] Q*=[1] s=[2, 0, 0, 0] R-Gamma=8
+    INDUCED_B F(7,13) T=675: Q(T)=[2, 4] Q*=[4, 1] s=[2, 0, 0, 0] R-Gamma=8
+    INDUCED_B F(9,9) T=675: Q(T)=[2, 4] Q*=[4] s=[0, 0, 0, 0] R-Gamma=4
+    INDUCED5 F(9,9) T=675: Q(T)=[] Q*=[1] s=[1, 0, 0] R-Gamma=4
+    reordered INDUCED_B F(5,15) T=675: Q(T)=[3, 4] Q*=[4, 1] s=[1, 0, 0, 0] R-Gamma=13
+  mixed Q* with mu = 0 (Q(T) empty, lifted by an R-stray alone): 5
+2. exact run of the first such case with the unchanged refiner (reachind12.exact)
+    refiner: steps=4 queries=684464 |F|=2 removed outside F=0 [] edge tags={'4no': 2, '4yes': 676}
+    edge ['X:32', 'rec(c2)'] tag=4yes
+    edge ['X:15', 'X:19'] tag=4no
+    edge ['X:16', 'X:20'] tag=4no
+    (NQ*) FAILS: Q*=[1]; R=12; P** - sigma_P = 682 >= 676: (G2*) FAILS
+  INDUCED5 F(5,7) T=675: x=[8, 4, 4] mu=[0, 0, 0] m=[667, 671, 671] D=[675, 675, 675] R-strays through rec=[1, 0, 0] initial rec loads=[676, 675, 675]
+    Q(T)=[] -> greedy prediction = refiner queries [1] (steps=4); edges=678 (= completions of the queried labels: False); edges on recorded sites: 1; end loads pair/vertex=675/1352 (< 676/17576: True); live rec loads of unqueried labels={2: 673, 3: 675}
+3. exact run at the bottom endpoint T = l^2 - max mu - 1 = 674 of the active INDUCED_B row (Q(T) empty)
+    refiner: steps=7 queries=911399 |F|=2 removed outside F=0 [] edge tags={'4no': 5, '4yes': 676}
+    edge ['X:77', 'rec(c2)'] tag=4yes
+    edge ['X:20', 'X:97'] tag=4no
+    edge ['X:25', 'X:92'] tag=4no
+    edge ['X:30', 'X:87'] tag=4no
+    edge ['X:35', 'X:72'] tag=4no
+    edge ['X:40', 'X:77'] tag=4no
+    edge ['X:40', 'rec(c2)'] tag=4yes
+    (NQ*) FAILS: Q*=[1]; R=22; P** - sigma_P = 1362 >= 676: (G2*) FAILS
+  active INDUCED_B F(5,15) T=674: x=[8, 7, 7, 3] mu=[0, 1, 0, 1] m=[666, 668, 667, 672] D=[674, 675, 674, 675] R-strays through rec=[2, 0, 0, 0] initial rec loads=[676, 675, 674, 675]
+    Q(T)=[] -> greedy prediction = refiner queries [1] (steps=7); edges=681 (= completions of the queried labels: False); edges on recorded sites: 2; end loads pair/vertex=674/1355 (< 676/17576: True); live rec loads of unqueried labels={2: 671, 3: 674, 4: 673}
+ALL CHECKS PASSED
