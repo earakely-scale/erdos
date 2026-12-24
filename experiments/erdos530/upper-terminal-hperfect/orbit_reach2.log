@@ -1,0 +1,13 @@
+psi formula matches brute force on Erdos-Turan sets p = 5, 7, 13 (reachdense.brute_check)
+L=6 m=1679616 M=2821109907456 ell=36 |host|=1058 P=166 middle sites=332
+ordinary: T5=46656 |F|<=20155392 allowance=302377640
+final:    T5=221184 |F|<=13436928 allowance=201775118
+(R4) bound k0+72m^(7/8) <= 20573003 vs P=166: R4 vacuous at this row
+I_ET: p=1187657 |I_ET|=1187657 |I_ET|/m=0.7071 ceil(4m/5)=1343693
+shift t=0: middle sites in I_ET=0, psi over the other 332: min=102087 max=308154 mean=204919.0; above ordinary T5: 332; above ordinary allowance: 0; above final allowance: 0; min psi/m=0.0608
+shift t=176315206660: middle sites in I_ET=0, psi over the other 332: min=105956 max=319088 mean=213827.1; above ordinary T5: 332; above ordinary allowance: 0; above final allowance: 0; min psi/m=0.0631
+shift t=352630413320: middle sites in I_ET=0, psi over the other 332: min=108792 max=327427 mean=219084.3; above ordinary T5: 332; above ordinary allowance: 0; above final allowance: 0; min psi/m=0.0648
+shift t=528945619980: middle sites in I_ET=0, psi over the other 332: min=110780 max=332498 mean=221202.0; above ordinary T5: 332; above ordinary allowance: 0; above final allowance: 0; min psi/m=0.0660
+shift t=705260826640: middle sites in I_ET=0, psi over the other 332: min=111539 max=334330 mean=221373.6; above ordinary T5: 332; above ordinary allowance: 0; above final allowance: 0; min psi/m=0.0664
+host span=2115849080815 (span/M=0.7500), room for translates=705260826640
+ALL CHECKS PASSED

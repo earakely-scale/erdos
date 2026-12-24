@@ -22,6 +22,8 @@ $w^*\ge m/16$ live sites.
   pair supplies such a matching.
 - **[open]** Whether a full-chain output contains ORBIT_WINDOW's host stays
   open. The counting route of BOUND §4 cannot decide it.
+  [ORBIT_REACH2](ORBIT_REACH2.md) reduces it to a load question (Q) on
+  dense Sidon targets.
 - **[exact computation]** [orbit_reach.py](orbit_reach.py) checks (R1)–(R3)
   in integer arithmetic on BOUND §5's two prime rows and on ORBIT_WINDOW's
   rows $L=6,7,8$. It also replays the $L=6$ host under the preceding
@@ -152,6 +154,8 @@ In the control of §4 this covers all $P$ middle pairs. ORBIT_WINDOW's own host 
 rim edge of length one. So reachability now asks whether a full-chain
 output can contain the host, including a target of size at least $cm$
 and the first reduction from $[M]$. That question is **[open]**.
+[ORBIT_REACH2](ORBIT_REACH2.md) (P8h) reduces it to question (Q) there:
+$\Theta(m)$ middle sites off a dense target with $I$-quad load $O(m^{7/8})$.
 
 ## 4. Exact checks [exact computation]
 
