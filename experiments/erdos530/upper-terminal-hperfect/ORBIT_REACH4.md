@@ -140,6 +140,7 @@ The bound is $4+3/\sqrt q$. In every run, the only residue where the $q$ frequen
 - **[paper proof]** For the Bose–Chowla family (every affine image, lifted to $[1,N]$): $\psi_I(x)\ge q/4-O(q^{3/4}\log q)$ at every $x\in[1,N]\setminus I$, and $\psi_I(x)=f(x/N)\psi^{(N)}(x)+O(q^{3/4}\log q)$. With $q\ge4m/5$, these targets give $\psi_I(x)\ge m/5-O(m^{3/4}\log m)$ at every site. That eventually exceeds (Q)'s allowance $\ell^3+1080m^{7/8}+3\ell$ of ORBIT_REACH2, so **for large $m$ the Bose family provably gives no positive instance of (Q)**. The crossover is astronomically large, though: roughly $m^{1/8}>5400$, i.e. $m\gtrsim10^{30}$, because of the $1080m^{7/8}$ term. At any computable row this remains the measured statement of ORBIT_REACH3.
 - **[open]** Three things stay open:
   - the true error order: the data suggest $O(\sqrt q)$ up to logarithms, while the argument gives $q^{3/4}\log q$ (the $K$-box smoothing loses the square root);
+    → settled up to logs in [ORBIT_REACH7](ORBIT_REACH7.md) (P8t): $O(\sqrt q\log^2 q)$ via the 2-D Fourier transform of the whole region; positive for $q\ge7.62\cdot10^8$.
   - sites $x\in(N,M]$, where the same proof applies with $f$ on $[1,2]$ but was not written out;
   - Singer targets, where the analogous curve lives in $\mathbb F_{q^3}$ and was **not** checked here.
   - **Update (P8r).** [ORBIT_REACH5](ORBIT_REACH5.md) settles the Singer item: Theorem A$_S$ gives $\psi_I(x)\ge q/4-O(q^{3/4}\log q)$ at every $x\in[1,N]\setminus I$ for every lifted affine Singer image, with no degenerate frequency [paper proof].

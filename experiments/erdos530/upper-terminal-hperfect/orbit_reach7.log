@@ -1,0 +1,36 @@
+Lemma F q=  7 N=  48: all 48 sites x; max_x sum_(k!=0)|hat 1_D| = 8.317 <= Lam = 2H^2+3H+pi^2/12 = 40.666 (H = H_24 = 3.7760); ratio 0.205; (log N)^2 = 14.99; pointwise coefficient bounds hold; max_x (q-1) sum_Lemma-D |hat 1_D| = 0.0972 <= 1
+Lemma F q= 11 N= 120: all 120 sites x; max_x sum_(k!=0)|hat 1_D| = 11.998 <= Lam = 2H^2+3H+pi^2/12 = 58.664 (H = H_60 = 4.6799); ratio 0.205; (log N)^2 = 22.92; pointwise coefficient bounds hold; max_x (q-1) sum_Lemma-D |hat 1_D| = 0.0637 <= 1
+Lemma F q= 13 N= 168: all 168 sites x; max_x sum_(k!=0)|hat 1_D| = 13.513 <= Lam = 2H^2+3H+pi^2/12 = 66.144 (H = H_84 = 5.0140); ratio 0.204; (log N)^2 = 26.26; pointwise coefficient bounds hold; max_x (q-1) sum_Lemma-D |hat 1_D| = 0.0549 <= 1
+Lemma F q= 19 N= 360: all 360 sites x; max_x sum_(k!=0)|hat 1_D| = 17.271 <= Lam = 2H^2+3H+pi^2/12 = 84.795 (H = H_180 = 5.7729); ratio 0.204; (log N)^2 = 34.65; pointwise coefficient bounds hold; max_x (q-1) sum_Lemma-D |hat 1_D| = 0.0382 <= 1
+Lemma F q= 23 N= 528: all 528 sites x; max_x sum_(k!=0)|hat 1_D| = 19.330 <= Lam = 2H^2+3H+pi^2/12 = 95.057 (H = H_264 = 6.1551); ratio 0.203; (log N)^2 = 39.30; pointwise coefficient bounds hold; max_x (q-1) sum_Lemma-D |hat 1_D| = 0.0318 <= 1
+Lemma F q= 31 N= 960: all 960 sites x; max_x sum_(k!=0)|hat 1_D| = 22.770 <= Lam = 2H^2+3H+pi^2/12 = 112.259 (H = H_480 = 6.7520); ratio 0.203; (log N)^2 = 47.15; pointwise coefficient bounds hold; max_x (q-1) sum_Lemma-D |hat 1_D| = 0.0238 <= 1
+Theorem A' vs exact deviations (orbit_reach4.loads, every site off I):
+q=  101 c=1 v=0: sites off I 10099, min psi_I = 18 = 0.1782 q (at x/N=0.0052), psi^(N) in [49, 50], max|psi_I - f psi^(N)| = 10.16 = 1.011 sqrt(q) = 0.319 q^(3/4); E(q) = 2825; mean |dev| = 2.33
+  -> q=101 c=1 v=0: dev = 10.16 <= E'(q) = 4197  (E(q) of ORBIT_REACH4 = 2825); dev/E'(q) = 0.00242
+q=  101 c=7639 v=9181: sites off I 10099, min psi_I = 19 = 0.1881 q (at x/N=0.9842), psi^(N) in [49, 50], max|psi_I - f psi^(N)| = 10.53 = 1.048 sqrt(q) = 0.330 q^(3/4); E(q) = 2825; mean |dev| = 2.35
+  -> q=101 c=7639 v=9181: dev = 10.53 <= E'(q) = 4197  (E(q) of ORBIT_REACH4 = 2825); dev/E'(q) = 0.00251
+q=  211 c=1 v=0: sites off I 44309, min psi_I = 43 = 0.2038 q (at x/N=0.9939), psi^(N) in [104, 105], max|psi_I - f psi^(N)| = 14.97 = 1.030 sqrt(q) = 0.270 q^(3/4); E(q) = 5141; mean |dev| = 3.05
+  -> q=211 c=1 v=0: dev = 14.97 <= E'(q) = 7846  (E(q) of ORBIT_REACH4 = 5141); dev/E'(q) = 0.00191
+q=  211 c=19771 v=36333: sites off I 44309, min psi_I = 44 = 0.2085 q (at x/N=0.9932), psi^(N) in [104, 105], max|psi_I - f psi^(N)| = 18.37 = 1.264 sqrt(q) = 0.332 q^(3/4); E(q) = 5141; mean |dev| = 3.69
+  -> q=211 c=19771 v=36333: dev = 18.37 <= E'(q) = 7846  (E(q) of ORBIT_REACH4 = 5141); dev/E'(q) = 0.00234
+q=  503 c=1 v=0: sites off I 252505, min psi_I = 113 = 0.2247 q (at x/N=0.0049), psi^(N) in [250, 251], max|psi_I - f psi^(N)| = 30.47 = 1.359 sqrt(q) = 0.287 q^(3/4); E(q) = 10170; mean |dev| = 5.68
+  -> q=503 c=1 v=0: dev = 30.47 <= E'(q) = 15836  (E(q) of ORBIT_REACH4 = 10170); dev/E'(q) = 0.00192
+q=  503 c=228019 v=29366: sites off I 252505, min psi_I = 109 = 0.2167 q (at x/N=0.9972), psi^(N) in [250, 251], max|psi_I - f psi^(N)| = 26.81 = 1.196 sqrt(q) = 0.252 q^(3/4); E(q) = 10170; mean |dev| = 4.73
+  -> q=503 c=228019 v=29366: dev = 26.81 <= E'(q) = 15836  (E(q) of ORBIT_REACH4 = 10170); dev/E'(q) = 0.00169
+q= 1009 c=1 v=0: sites off I 1017071, min psi_I = 231 = 0.2289 q (at x/N=0.9997), psi^(N) in [503, 504], max|psi_I - f psi^(N)| = 50.77 = 1.598 sqrt(q) = 0.284 q^(3/4); E(q) = 17311; mean |dev| = 7.59
+  -> q=1009 c=1 v=0: dev = 50.77 <= E'(q) = 27203  (E(q) of ORBIT_REACH4 = 17311); dev/E'(q) = 0.00187
+q= 1009 c=540517 v=240197: sites off I 1017071, min psi_I = 234 = 0.2319 q (at x/N=0.9976), psi^(N) in [503, 504], max|psi_I - f psi^(N)| = 37.56 = 1.182 sqrt(q) = 0.210 q^(3/4); E(q) = 17311; mean |dev| = 5.74
+  -> q=1009 c=540517 v=240197: dev = 37.56 <= E'(q) = 27203  (E(q) of ORBIT_REACH4 = 17311); dev/E'(q) = 0.00138
+E'(q) vs E(q) (ORBIT_REACH4) and q/4:
+  q=1e 3: E'(q) <= 2.7017e+04  E(q) = 1.7194e+04  q/4 = 2.5000e+02  E'/E = 1.571  E'/(sqrt(q) ln^2 q) = 17.905
+  q=1e 4: E'(q) <= 1.4626e+05  E(q) = 9.4026e+04  q/4 = 2.5000e+03  E'/E = 1.556  E'/(sqrt(q) ln^2 q) = 17.242
+  q=1e 5: E'(q) <= 7.0957e+05  E(q) = 4.9704e+05  q/4 = 2.5000e+04  E'/E = 1.428  E'/(sqrt(q) ln^2 q) = 16.929
+  q=1e 6: E'(q) <= 3.1975e+06  E(q) = 2.7573e+06  q/4 = 2.5000e+05  E'/E = 1.160  E'/(sqrt(q) ln^2 q) = 16.752
+  q=1e 7: E'(q) <= 1.3668e+07  E(q) = 1.7415e+07  q/4 = 2.5000e+06  E'/E = 0.785  E'/(sqrt(q) ln^2 q) = 16.637
+  q=1e 8: E'(q) <= 5.6174e+07  E(q) = 1.1035e+08  q/4 = 2.5000e+07  E'/E = 0.509  E'/(sqrt(q) ln^2 q) = 16.555
+  q=1e 9: E'(q) <= 2.2397e+08  E(q) = 6.9149e+08  q/4 = 2.5000e+08  E'/E = 0.324  E'/(sqrt(q) ln^2 q) = 16.492
+  q=1e10: E'(q) <= 8.7177e+08  E(q) = 4.3090e+09  q/4 = 2.5000e+09  E'/E = 0.202  E'/(sqrt(q) ln^2 q) = 16.443
+  q=1e11: E'(q) <= 3.3275e+09  E(q) = 2.6529e+10  q/4 = 2.5000e+10  E'/E = 0.125  E'/(sqrt(q) ln^2 q) = 16.402
+  q=1e12: E'(q) <= 1.2497e+10  E(q) = 1.6203e+11  q/4 = 2.5000e+11  E'/E = 0.077  E'/(sqrt(q) ln^2 q) = 16.368
+Theorem A' gives psi_I(x) >= (q-3)/4 - E'(q) > 0 at every x off I for every q >= 761939646 (= 7.6194e+08; least integer with (q-3)/4 > E'(q); E'(q)/q decreasing on [100, 1e14] (4000-point grid)); ORBIT_REACH4's threshold was 1.313e11
+ALL CHECKS PASSED
