@@ -1,0 +1,66 @@
+# SIGFOLD7 (t-016653b28e): blown-up odd antiholes A_{t,k}, mu >= t^(2k), a = 2k+1
+
+## Part 0: C_{2k+1}bar is minimally non-h-perfect; no atom on <= 5 vertices
+
+| k | antihole | cliques | omega | x=1/k feasible | x.1 | alpha | C-v perfect (all v) |
+|---|---|---|---|---|---|---|---|
+| 3 | C_7bar | 28 | 3 | yes | 7/3 | 2 | yes |
+| 4 | C_9bar | 75 | 4 | yes | 9/4 | 2 | yes |
+| 5 | C_11bar | 198 | 5 | yes | 11/5 | 2 | yes |
+
+Labelled graphs on 5 vertices: 1012 perfect, 12 imperfect, every imperfect one is C_5 (so no atom has <= 5 vertices; graphs on < 5 vertices are induced in these).
+
+## Part 1: replays through the refiner (ordinary table, T = L^2 copies)
+
+| row | live | Delta | copies | antiholes at vertex 0 per copy | mu_0 | mu_0/L^(a-1) | signatures N | sum nu_s (subfamily) | steps |
+|---|---|---|---|---|---|---|---|---|---|
+| k=3 (C7bar) t=2 L=9 ordinary, 1 pool | 1053 | 8 | 81 | 64 | **64** | 0.00012 | 64 | 5184 | 49 |
+| k=3 (C7bar) t=3 L=13 ordinary, 1 pool | 3211 | 12 | 169 | 729 | **729** | 0.000151 | 729 | 123201 | 103 |
+| k=4 (C9bar) t=2 L=13 ordinary, 1 pool | 2873 | 12 | 169 | 256 | **256** | 3.14e-07 | 256 | 43264 | 97 |
+
+Control row (k = 3, t = 2 = t_max(8) + 1; rule 1 fails, rule 5 holds):
+
+| k=3 (C7bar) t=2 L=8 ordinary, 1 pool (control) | Delta=8 vs L=8; (3t-1)(T-1)=315 vs V=512 | steps=241 (clean would be 49) | live=640 of 832 copy sites | intact copies=0 of 64 |
+
+## Part 2: arithmetic, both tables
+
+| L | table | k | a=2k+1 | t_max | mu_0 = t^(2k) | mu_0 / L^(a-1) | pools k(L) |
+|---|---|---|---|---|---|---|---|
+| 9 | ordinary | 3 | 7 | 2 | 64 | 0.00012 | 65 |
+| 9 | ordinary | 4 | 9 | 1 | 1 | 2.32e-08 | 105 |
+| 9 | ordinary | 5 | 11 | 1 | 1 | 2.87e-10 | 84 |
+| 9 | final | 3 | 7 | 2 | 64 | 0.00012 | 14 |
+| 9 | final | 4 | 9 | 1 | 1 | 2.32e-08 | 20 |
+| 9 | final | 5 | 11 | 1 | 1 | 2.87e-10 | 17 |
+| 13 | ordinary | 3 | 7 | 3 | 729 | 0.000151 | 169 |
+| 13 | ordinary | 4 | 9 | 2 | 256 | 3.14e-07 | 200 |
+| 13 | ordinary | 5 | 11 | 1 | 1 | 7.25e-12 | 421 |
+| 13 | ordinary | 6 | 13 | 1 | 1 | 4.29e-14 | 314 |
+| 13 | final | 3 | 7 | 3 | 729 | 0.000151 | 35 |
+| 13 | final | 4 | 9 | 2 | 256 | 3.14e-07 | 41 |
+| 13 | final | 5 | 11 | 1 | 1 | 7.25e-12 | 76 |
+| 13 | final | 6 | 13 | 1 | 1 | 4.29e-14 | 60 |
+| 50 | ordinary | 3 | 7 | 12 | 2985984 | 0.000191 | 6009 |
+| 50 | ordinary | 4 | 9 | 8 | 16777216 | 4.29e-07 | 6991 |
+| 50 | ordinary | 5 | 11 | 6 | 60466176 | 6.19e-10 | 7838 |
+| 50 | ordinary | 6 | 13 | 4 | 16777216 | 6.87e-14 | 10764 |
+| 50 | final | 3 | 7 | 12 | 2985984 | 0.000191 | 1261 |
+| 50 | final | 4 | 9 | 8 | 16777216 | 4.29e-07 | 1445 |
+| 50 | final | 5 | 11 | 6 | 60466176 | 6.19e-10 | 1609 |
+| 50 | final | 6 | 13 | 4 | 16777216 | 6.87e-14 | 2058 |
+| 100 | ordinary | 3 | 7 | 24 | 191102976 | 0.000191 | 37783 |
+| 100 | ordinary | 4 | 9 | 16 | 4294967296 | 4.29e-07 | 45275 |
+| 100 | ordinary | 5 | 11 | 12 | 61917364224 | 6.19e-10 | 48613 |
+| 100 | ordinary | 6 | 13 | 9 | 282429536481 | 2.82e-13 | 59735 |
+| 100 | final | 3 | 7 | 24 | 191102976 | 0.000191 | 7899 |
+| 100 | final | 4 | 9 | 16 | 4294967296 | 4.29e-07 | 9327 |
+| 100 | final | 5 | 11 | 12 | 61917364224 | 6.19e-10 | 9939 |
+| 100 | final | 6 | 13 | 9 | 282429536481 | 2.82e-13 | 11853 |
+| 1000 | ordinary | 3 | 7 | 249 | 238339532186001 | 0.000238 | 16800948 |
+| 1000 | ordinary | 4 | 9 | 166 | 576586811427594496 | 5.77e-07 | 19714723 |
+| 1000 | ordinary | 5 | 11 | 124 | 859442550649180389376 | 8.59e-10 | 22091775 |
+| 1000 | ordinary | 6 | 13 | 99 | 886384871716129280658801 | 8.86e-13 | 23584710 |
+| 1000 | final | 3 | 7 | 249 | 238339532186001 | 0.000238 | 3559743 |
+| 1000 | final | 4 | 9 | 166 | 576586811427594496 | 5.77e-07 | 4112614 |
+| 1000 | final | 5 | 11 | 124 | 859442550649180389376 | 8.59e-10 | 4564064 |
+| 1000 | final | 6 | 13 | 99 | 886384871716129280658801 | 8.86e-13 | 4845014 |
