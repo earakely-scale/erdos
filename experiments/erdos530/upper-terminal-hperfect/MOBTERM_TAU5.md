@@ -42,7 +42,7 @@ So **no 9 H-sites meet every witness**, hence $\tau_{\rm nhp}\ge10$. With §1, $
 
 ## 4. [open]
 
-- **All odd $k$ [open].** Unchanged from MOBTERM_TAU4 §4: a paper proof that every $k-2$ H-sites leave an odd-face $K_4$ in $H-T$. **Update (P9ac):** [MOBTERM_TAU6](MOBTERM_TAU6.md) proves it when $T$ misses a mirror row pair or both boundary columns (all of $k=3$ up to Aut). The rest is its Lemma M° [open].
+- **All odd $k$ [open].** Unchanged from MOBTERM_TAU4 §4: a paper proof that every $k-2$ H-sites leave an odd-face $K_4$ in $H-T$. **Update (P9ac):** [MOBTERM_TAU6](MOBTERM_TAU6.md) proves it when $T$ misses a mirror row pair or both boundary columns (all of $k=3$ up to Aut). The rest is its Lemma M° [open]. [MOBTERM_TAU7](MOBTERM_TAU7.md) (P9ag) settles Lemma M° at $k=5,7$ with explicit witnesses and reduces all odd $k$ to Lemma M°° [open].
 - **$k=13$ by this script [open].** Not run. $169>128$ sites need wider masks, and the search grew from about $10^6$ nodes ($k=9$) to $4\cdot10^8$ ($k=11$, all cases).
 
 ## Reproduce

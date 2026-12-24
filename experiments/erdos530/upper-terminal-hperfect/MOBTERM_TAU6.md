@@ -55,6 +55,8 @@ By §§1–2, (M) for all odd $k$ is equivalent to:
 
 Such $T$ spend at least $(k-1)/2$ sites on the mirror pairs in every Aut-image. Their free rows are then the middle row $m$ (an odd cycle by itself, with one closure edge) and rows from pairwise different mirror pairs. A natural next family uses the middle row as $P_1$ against an even $C$ built from two free columns and two non-mirror free rows, joined through a closure edge. Exactly 360 sets ($k=5$) and 217,728 ($k=7$) remain for it. They are counted in `mobterm_tau6.log` but not yet listed or tested. That is the next step: run `find_odd_k4` on $H-T$ (not just on the frame) for the 360 sets at $k=5$, and classify the witnesses.
 
+**Update (P9ag):** [MOBTERM_TAU7](MOBTERM_TAU7.md) does this. It characterises these sets (mirror-pair cover plus a column vertex cover of $C_k$). It settles Lemma M° exactly at $k=5$ (36 orbits) and $k=7$ (15,552 orbits) with replayed witnesses, and proves a middle-row family (Lemma G). What is left for all odd $k$ is its Lemma M°° [open].
+
 **Cost of the rows tried.**
 - The two-row/two-column frame: exhaustive, at most 28,106 nodes per frame at $k=9$. It fails on 952 of 1,296 frames (table above), so it is ruled out as the whole proof.
 - Option (b), $k=13$ by MOBTERM_TAU5's method: **not run**. The case-$r_1$ node count grew from 687,447 ($k=9$) to 234,305,617 ($k=11$), a factor of about 340. The masks would need more than 128 bits (169 sites). The $k=11$ run already took 18:13. A $k=13$ run at the same growth would be about two orders of magnitude longer [estimate, not measured], far above this task's 10-minute rerun budget.
