@@ -1,0 +1,111 @@
+# REACHIND10 (t-cf1dc2a04d): sigma^P of the active pad layout (beta = 149, l = 26)
+1. REACHIND2's two active rows
+  active INDUCED_B F(5,15): hi-lo=117 2(hi-lo)=234 A=[0, 1, 37] S=[112, 117] max|rho|<=74 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+    exact counter anyway: N=2681, index relations e1+e2-e3-e4=+-1: 1598560, P-strays: 0 (= reachind9.log's sigma^P_P = sigma^P_V = 0)
+  active INDUCED5 F(5,13): hi-lo=71 2(hi-lo)=142 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+    exact counter anyway: N=2006, index relations e1+e2-e3-e4=+-1: 900636, P-strays: 0 (= reachind9.log's sigma^P_P = sigma^P_V = 0)
+2. the 89 REACHIND6 sweep cores under the active layout
+  INDUCED_B F(5,5): hi-lo=42 2(hi-lo)=84 A=[0, 1, 12] S=[37, 42] max|rho|<=24 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(5,7): hi-lo=57 2(hi-lo)=114 A=[0, 1, 17] S=[52, 57] max|rho|<=34 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(5,7): hi-lo=32 2(hi-lo)=64 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(5,9): hi-lo=72 2(hi-lo)=144 A=[0, 1, 22] S=[67, 72] max|rho|<=44 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(5,9): hi-lo=45 2(hi-lo)=90 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(5,11): hi-lo=87 2(hi-lo)=174 A=[0, 1, 27] S=[82, 87] max|rho|<=54 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(5,11): hi-lo=58 2(hi-lo)=116 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(5,13): hi-lo=102 2(hi-lo)=204 A=[0, 1, 32] S=[97, 102] max|rho|<=64 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(5,13): hi-lo=71 2(hi-lo)=142 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(5,15): hi-lo=117 2(hi-lo)=234 A=[0, 1, 37] S=[112, 117] max|rho|<=74 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(5,15): hi-lo=84 2(hi-lo)=168 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(5,17): hi-lo=132 2(hi-lo)=264 A=[0, 1, 42] S=[127, 132] max|rho|<=84 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(5,17): hi-lo=97 2(hi-lo)=194 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(5,19): hi-lo=147 2(hi-lo)=294 A=[0, 1, 47] S=[142, 147] max|rho|<=94 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(5,19): hi-lo=110 2(hi-lo)=220 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(5,21): outside the active layout (max label 162 >= beta=149)
+  INDUCED5 F(5,21): hi-lo=123 2(hi-lo)=246 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(7,7): hi-lo=79 2(hi-lo)=158 A=[0, 1, 23] S=[72, 79] max|rho|<=46 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(7,7): hi-lo=45 2(hi-lo)=90 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(7,9): hi-lo=100 2(hi-lo)=200 A=[0, 1, 30] S=[93, 100] max|rho|<=60 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(7,9): hi-lo=58 2(hi-lo)=116 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(7,11): hi-lo=121 2(hi-lo)=242 A=[0, 1, 37] S=[114, 121] max|rho|<=74 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(7,11): hi-lo=71 2(hi-lo)=142 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(7,13): hi-lo=142 2(hi-lo)=284 A=[0, 1, 44] S=[135, 142] max|rho|<=88 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(7,13): hi-lo=84 2(hi-lo)=168 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(7,15): outside the active layout (max label 163 >= beta=149)
+  INDUCED5 F(7,15): hi-lo=97 2(hi-lo)=194 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(7,17): outside the active layout (max label 184 >= beta=149)
+  INDUCED5 F(7,17): hi-lo=110 2(hi-lo)=220 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(7,19): outside the active layout (max label 205 >= beta=149)
+  INDUCED5 F(7,19): hi-lo=123 2(hi-lo)=246 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(7,21): outside the active layout (max label 226 >= beta=149)
+  INDUCED5 F(7,21): hi-lo=136 2(hi-lo)=272 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(9,9): hi-lo=128 2(hi-lo)=256 A=[0, 1, 38] S=[119, 128] max|rho|<=76 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED5 F(9,9): hi-lo=71 2(hi-lo)=142 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(9,11): outside the active layout (max label 155 >= beta=149)
+  INDUCED5 F(9,11): hi-lo=84 2(hi-lo)=168 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(9,13): outside the active layout (max label 182 >= beta=149)
+  INDUCED5 F(9,13): hi-lo=97 2(hi-lo)=194 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(9,15): outside the active layout (max label 209 >= beta=149)
+  INDUCED5 F(9,15): hi-lo=110 2(hi-lo)=220 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(9,17): outside the active layout (max label 236 >= beta=149)
+  INDUCED5 F(9,17): hi-lo=123 2(hi-lo)=246 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(9,19): outside the active layout (max label 263 >= beta=149)
+  INDUCED5 F(9,19): hi-lo=136 2(hi-lo)=272 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(9,21): outside the active layout (max label 290 >= beta=149)
+  INDUCED5 F(9,21): outside (C3-act) (hi-lo=149 >= beta=149)
+  INDUCED_B F(11,11): outside the active layout (max label 189 >= beta=149)
+  INDUCED5 F(11,11): hi-lo=97 2(hi-lo)=194 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(11,13): outside the active layout (max label 222 >= beta=149)
+  INDUCED5 F(11,13): hi-lo=110 2(hi-lo)=220 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(11,15): outside the active layout (max label 255 >= beta=149)
+  INDUCED5 F(11,15): hi-lo=123 2(hi-lo)=246 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(11,17): outside the active layout (max label 288 >= beta=149)
+  INDUCED5 F(11,17): hi-lo=136 2(hi-lo)=272 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(11,19): outside the active layout (max label 321 >= beta=149)
+  INDUCED5 F(11,19): outside (C3-act) (hi-lo=149 >= beta=149)
+  INDUCED_B F(11,21): outside the active layout (max label 354 >= beta=149)
+  INDUCED5 F(11,21): outside (C3-act) (hi-lo=162 >= beta=149)
+  INDUCED_B F(13,13): outside the active layout (max label 262 >= beta=149)
+  INDUCED5 F(13,13): hi-lo=123 2(hi-lo)=246 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(13,15): outside the active layout (max label 301 >= beta=149)
+  INDUCED5 F(13,15): hi-lo=136 2(hi-lo)=272 A=[0, 1, 4, 13] S=[] max|rho|<=26 beta in |Lambda|: False => sigma^P = 0 [Theorem 3]
+  INDUCED_B F(13,17): outside the active layout (max label 340 >= beta=149)
+  INDUCED5 F(13,17): outside (C3-act) (hi-lo=149 >= beta=149)
+  INDUCED_B F(13,19): outside the active layout (max label 379 >= beta=149)
+  INDUCED5 F(13,19): outside (C3-act) (hi-lo=162 >= beta=149)
+  INDUCED_B F(13,21): outside the active layout (max label 418 >= beta=149)
+  INDUCED5 F(13,21): outside (C3-act) (hi-lo=175 >= beta=149)
+  INDUCED_B F(15,15): outside the active layout (max label 347 >= beta=149)
+  INDUCED5 F(15,15): outside (C3-act) (hi-lo=149 >= beta=149)
+  INDUCED_B F(15,17): outside the active layout (max label 392 >= beta=149)
+  INDUCED5 F(15,17): outside (C3-act) (hi-lo=162 >= beta=149)
+  INDUCED_B F(15,19): outside the active layout (max label 437 >= beta=149)
+  INDUCED5 F(15,19): outside (C3-act) (hi-lo=175 >= beta=149)
+  INDUCED_B F(15,21): outside the active layout (max label 482 >= beta=149)
+  INDUCED5 F(15,21): outside (C3-act) (hi-lo=188 >= beta=149)
+  INDUCED_B F(17,17): outside the active layout (max label 444 >= beta=149)
+  INDUCED5 F(17,17): outside (C3-act) (hi-lo=175 >= beta=149)
+  INDUCED_B F(17,19): outside the active layout (max label 495 >= beta=149)
+  INDUCED5 F(17,19): outside (C3-act) (hi-lo=188 >= beta=149)
+  INDUCED_B F(17,21): outside the active layout (max label 546 >= beta=149)
+  INDUCED5 F(17,21): outside (C3-act) (hi-lo=201 >= beta=149)
+  INDUCED_B F(19,19): outside the active layout (max label 553 >= beta=149)
+  INDUCED5 F(19,19): outside (C3-act) (hi-lo=201 >= beta=149)
+  INDUCED_B F(19,21): outside the active layout (max label 610 >= beta=149)
+  INDUCED5 F(19,21): outside (C3-act) (hi-lo=214 >= beta=149)
+  INDUCED_B F(21,21): outside the active layout (max label 674 >= beta=149)
+  INDUCED5 F(21,21): outside (C3-act) (hi-lo=227 >= beta=149)
+   tally: {'out': 48, 'zero': 41}; largest (sigma^P_P, sigma^P_V) = (0, 0)
+3. counter validation against brute force (small T4, spacing chosen inside Lambda)
+  INDUCED5 T4=40 N=98 beta=14: index relations=2008, P-strays fast=281 = brute=281, loads=(1, 14)
+  INDUCED5 T4=40 N=98 beta=15: index relations=2008, P-strays fast=0 = brute=0, loads=(0, 0)
+  INDUCED5 T4=40 N=98 beta=16: index relations=2008, P-strays fast=29 = brute=29, loads=(1, 6)
+  INDUCED5 T4=60 N=158 beta=14: index relations=5520, P-strays fast=804 = brute=804, loads=(1, 22)
+  INDUCED5 T4=60 N=158 beta=15: index relations=5520, P-strays fast=0 = brute=0, loads=(0, 0)
+  INDUCED5 T4=60 N=158 beta=16: index relations=5520, P-strays fast=76 = brute=76, loads=(1, 8)
+   synthetic label sets with sum labels (pads need no core relation), all three residual cases
+  [('R', 10), ('R', 13), ('T', 3), ('T', 7)] T4=40 N=152 beta=14: index relations=5088, P-strays fast=32 = brute=32, loads=(1, 5)
+  [('R', 9), ('T', 2), ('T', 11)] T4=40 N=111 beta=13: index relations=2542, P-strays fast=255 = brute=255, loads=(1, 12)
+  [('R', 9), ('T', 2), ('T', 11)] T4=40 N=111 beta=18: index relations=2542, P-strays fast=0 = brute=0, loads=(0, 0)
+  [('R', 9), ('T', 2), ('T', 11)] T4=40 N=111 beta=20: index relations=2542, P-strays fast=22 = brute=22, loads=(1, 4)
+  [('R', 9), ('T', 2), ('T', 11)] T4=40 N=111 beta=22: index relations=2542, P-strays fast=70 = brute=70, loads=(1, 7)
+ALL CHECKS PASSED

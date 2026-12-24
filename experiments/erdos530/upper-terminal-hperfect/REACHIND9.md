@@ -127,7 +127,7 @@ $$P^*=\max(2,R-2)+\sigma^{\rm P}_P,\qquad V^*=\Bigl\lfloor\tfrac{(n-1)(R-2)}3\Bi
 
 $\sigma^{\rm P}$ counts only Lemma 5's $\pm1$ near-relations. Strictly, "iff" holds for the hypotheses (G2)/(G3), which REACHIND2 uses as sufficient conditions.
 
-- **[open]** A paper bound for the $\pm1$ near-relations, $e_1+e_2\equiv e_3+e_4\pm1$. In the Erdős–Turán set this means $2p(j_1+j_2-j_3-j_4)+(r_1+r_2-r_3-r_4)=\pm1$ with $r_j=j^2\bmod p$, and the residual must match as well. Per pair the count is $O(1)$, by Sidon differences. Per vertex the trivial bound is $O(N)$, roughly $32N\approx86{,}000$ on the rows. That does not beat $\ell^3=17{,}576$. So a proof needs to use the residual condition $\rho=\mp149$, not counting alone.
+- **[open] → answered in [REACHIND10.md](REACHIND10.md) (P5n):** a residual criterion ($\beta\notin|\Lambda|$) gives $\sigma^{\rm P}=0$ on both active rows and all in-scope sweep cores, and $\sigma^{\rm P}_P\le48$ holds in general. Original statement: a paper bound for the $\pm1$ near-relations, $e_1+e_2\equiv e_3+e_4\pm1$. In the Erdős–Turán set this means $2p(j_1+j_2-j_3-j_4)+(r_1+r_2-r_3-r_4)=\pm1$ with $r_j=j^2\bmod p$, and the residual must match as well. Per pair the count is $O(1)$, by Sidon differences. Per vertex the trivial bound is $O(N)$, roughly $32N\approx86{,}000$ on the rows. That does not beat $\ell^3=17{,}576$. So a proof needs to use the residual condition $\rho=\mp149$, not counting alone.
 - **[exact computation]** On both active rows $\sigma^{\rm P}_P=\sigma^{\rm P}_V=0$, and $P^*,V^*$ equal the formula: $20=20+0$, $140=140+0$, $13=13+0$, $82=82+0$.
 
 ## 5. Exact computation [exact computation]
@@ -150,7 +150,7 @@ On the active rows (C3-act) reads $hi-lo=117$ (resp. 71) $<149$, with gaps $g=27
 ## 6. Scope and what stays open
 
 - **Proved:** Theorem 1 covers the build/idle layout on every core meeting (Hb), (C3) and (I1)–(I4). Lemma 1 shows that both INDUCED_TERM layouts give $Q\in\{\varnothing,\text{all}\}$, so they never need a mixed $Q$. Lemma 5 reduces the active layout's (G2)/(G3) exactly to the count of $\pm1$ near-relations among the Erdős–Turán indices.
-- **[open]:** a paper bound for that count (§4). Layouts with $T_4^{\rm lay}$ strictly between the two cases are not covered. Non-down-closed $Q$ (P5l), INDUCED5 level-8 hosts (P5k) and reachability (P8h) are out of scope.
+- **[open]:** a paper bound for that count (§4). See [REACHIND10.md](REACHIND10.md): it is closed when $\beta\notin|\Lambda|$, which covers the rows and all 41 in-scope sweep cores; it stays open only for cores with $\beta\in|\Lambda|$ at small $\ell$. Layouts with $T_4^{\rm lay}$ strictly between the two cases are not covered. Non-down-closed $Q$ (P5l), INDUCED5 level-8 hosts (P5k) and reachability (P8h) are out of scope.
 
 ## Reproduce
 
