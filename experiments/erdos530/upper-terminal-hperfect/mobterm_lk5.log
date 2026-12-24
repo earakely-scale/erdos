@@ -1,0 +1,5 @@
+Part A: refine stores triples at exactly 1 call site, inside the el5 branch, reached only when el1..el4 are empty; el4 never gains members and pair_q never increases
+Part B: 200 random hosts, 6005 add_triple calls traced; at every one el4 was empty and every pair had < T4 active four-sets
+Part C: L=11, T4=1936: 395 pairs of X in >= T4 four-sets on X; 347 of them in >= T4 four-sets on X with no edge of G[X] (|E(G[X])|=2583); fewest 1937, most 2260 at {18808,20527}
+  each such pair is in el4 at every step before the first triple is stored, so no rule-5 query (hence no stored triple) happens while X survives with final graph G[X]
+ALL CHECKS PASSED
