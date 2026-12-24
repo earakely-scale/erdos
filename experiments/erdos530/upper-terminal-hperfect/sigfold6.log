@@ -1,0 +1,44 @@
+# SIGFOLD6 (t-161403c892): blown-up odd wheels B_{t,r}, mu >= t^(2r+1)
+
+## Part 0: W_{2r+1} is not h-perfect (exact, x = 1/3)
+
+| r | wheel | cliques | odd cycles | max clique | x=1/3 feasible | x.w | alpha_w |
+|---|---|---|---|---|---|---|---|
+| 2 | W_5 | 21 | 11 | 3 | yes | 7/3 | 2 |
+| 3 | W_7 | 29 | 22 | 3 | yes | 10/3 | 3 |
+| 4 | W_9 | 37 | 37 | 3 | yes | 13/3 | 4 |
+| 5 | W_11 | 45 | 56 | 3 | yes | 16/3 | 5 |
+
+## Part 1: replays through reach_fastrefine.refine (ordinary table, T = L^2 copies)
+
+| row | live | Delta | copies | hub W per copy | mu_hub | mu_hub/L | signatures N | sum nu_s (W subfamily) | steps |
+|---|---|---|---|---|---|---|---|---|---|
+| r=3 t=2 L=15 ordinary, 1 pool | 3375 | 14 | 225 | 128 | **128** | 8.53 | 128 | 28800 | 43 |
+| r=4 t=2 L=19 ordinary, 1 pool | 6859 | 18 | 361 | 512 | **512** | 26.95 | 512 | 184832 | 55 |
+
+Control row (r = 3, t = 2 = t_max(14) + 1; rule 1 fails, rule 5 holds):
+
+| r=3 t=2 L=14 ordinary, 1 pool (control) | 7t=14 vs L=14; (5t-1)(T-1)=1755 vs V=2744 | steps=239 (clean would be 43) | live=2744 of 2940 copy sites | intact copies=0 of 196 |
+
+## Part 2: arithmetic, both tables (every r with t_max >= 1 checked)
+
+| L | table | mu_hub r=2 | r=3 | r=4 | best r | t | a=2r+2 | best mu_hub | log(mu)/L | k(L,best r) | k t^(2r+1) T / L^8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 15 | ordinary | 32 | 128 | 1 | 3 | 2 | 8 | 128 | 0.323 | 460 | 0.00517 |
+| 15 | final | 32 | 128 | 1 | 3 | 2 | 8 | 128 | 0.323 | 81 | 0.0146 |
+| 21 | ordinary | 1024 | 128 | 512 | 2 | 4 | 6 | 1024 | 0.330 | 1122 | 0.0134 |
+| 21 | final | 1024 | 128 | 512 | 2 | 4 | 6 | 1024 | 0.330 | 201 | 0.0384 |
+| 50 | ordinary | 59049 | 823543 | 1953125 | 7 | 3 | 16 | 14348907 | 0.330 | 14361 | 13.2 |
+| 50 | final | 59049 | 823543 | 1953125 | 7 | 3 | 16 | 14348907 | 0.330 | 2362 | 34.7 |
+| 100 | ordinary | 2476099 | 105413504 | 2357947691 | 16 | 3 | 34 | 5.559e+15 | 0.363 | 83306 | 4.63e+08 |
+| 100 | final | 2476099 | 105413504 | 2357947691 | 16 | 3 | 34 | 5.559e+15 | 0.363 | 13442 | 1.2e+09 |
+| 200 | ordinary | 90224199 | 13492928512 | 1.207e+12 | 32 | 3 | 66 | 1.030e+31 | 0.357 | 550559 | 8.86e+22 |
+| 200 | final | 90224199 | 13492928512 | 1.207e+12 | 32 | 3 | 66 | 1.030e+31 | 0.357 | 87760 | 2.26e+23 |
+| 500 | ordinary | 9509900499 | 9.095e+12 | 4.605e+15 | 82 | 3 | 166 | 5.309e+78 | 0.363 | 6267232 | 2.13e+69 |
+| 500 | final | 9509900499 | 9.095e+12 | 4.605e+15 | 82 | 3 | 166 | 5.309e+78 | 0.363 | 991904 | 5.39e+69 |
+| 1000 | ordinary | 312079600999 | 1.164e+15 | 2.558e+18 | 166 | 3 | 334 | 7.610e+158 | 0.366 | 39368888 | 3e+148 |
+| 1000 | final | 312079600999 | 1.164e+15 | 2.558e+18 | 166 | 3 | 334 | 7.610e+158 | 0.366 | 6215683 | 7.57e+148 |
+
+## Part 3: the sharpened tree count (exact integers, float log-slack)
+
+FC(D,j) = C(Dj,j-1)/j <= e(eD)^(j-1) checked for 2 <= D <= 60, 1 <= j <= 40 (min log-slack 1.0000)

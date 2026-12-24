@@ -64,7 +64,7 @@ The Sidon check of the offsets is skipped for $n>400$ (the formula is the same a
 
 ## 4. What is still [open]
 
-- **The exponent.** With atom size $a=6$ we have $\Theta(L^5)\le\max\mu\le O(L^6)$ (SIGFOLD2). Larger hubbed odd wheels $W_{2r+1}$ would give $\mu\gtrsim(L/(2r+1))^{2r+1}$ with $a=2r+2$, if they are minimally non-h-perfect and lay out the same way. This note does not check that.
+- **The exponent.** With atom size $a=6$ we have $\Theta(L^5)\le\max\mu\le O(L^6)$ (SIGFOLD2). Larger hubbed odd wheels $W_{2r+1}$ would give $\mu\gtrsim(L/(2r+1))^{2r+1}$ with $a=2r+2$, if they are minimally non-h-perfect and lay out the same way. This note does not check that. *(Update, P8m: [SIGFOLD6](SIGFOLD6.md) proves both for $r\ge2$, replays $r=3,4$, and sharpens SIGFOLD2's count to $O_a(L^{a-1})$, so $\max\mu=\Theta_a(L^{a-1})$ for even $a\ge6$, and $\mu=\exp(\Omega(L))$ when $r$ grows.)*
 - **A merged cover bound.** §2 shows the signature-split sum is $\omega(m)$ on terminal outputs, while $\tau_{\rm nhp}=o(m)$ holds there trivially. A bound that charges overlapping classes to shared vertices, e.g. $\tau\le\sum_\sigma w_\sigma\nu_\sigma$ restricted to a vertex-disjoint system of classes, is needed and not given here.
 - **(T3)/(T4) and reachability** of DENSITY-type hosts, unchanged (DENSITY head). Large windows: P8h.
 
