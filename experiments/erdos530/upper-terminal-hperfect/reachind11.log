@@ -1,0 +1,65 @@
+# REACHIND11 (t-2618b2257d): sigma^P of the active pad layout when beta in |Lambda|
+1. in-scope cores with beta = 149 in |Lambda|, T4 = l^2 = 676, l^3 = 17576
+  INDUCED_B core, its sums 112, 117 and lengths 37, 112 (37+112 = 149): labels=[('R', 112), ('R', 117), ('T', 37), ('T', 112)] A=[0, 37, 112] S=[112, 117] blocks=[668, 670, 674, 676] N=2688
+    Theorem 4: C*=32 configurations, W*=10724 (<= T4*C*/2=10816)
+    with the block filter (Theorem 4'): C*=16, W*=5392; per type W=R112/0:1348, R117/0:1348, T37/0:2696, T37/1:5374, T112/0:5392, T112/1:5374
+    exact (fast): index relations=1574706 P-strays=73969 sigma^P_P=1 sigma^P_V=168; every vertex load <= W(type), max load/W = 0.055
+  INDUCED5 core, lengths 74, 75 (74+75 = 149): labels=[('T', 74), ('T', 75)] A=[0, 74, 75] S=[] blocks=[676, 676] N=1352
+    Theorem 4: C*=8 configurations, W*=2704 (<= T4*C*/2=2704)
+    with the block filter (Theorem 4'): C*=8, W*=2704; per type W=T74/0:2704, T74/1:2704, T75/0:2704, T75/1:2704
+    exact (fast): index relations=402198 P-strays=128355 sigma^P_P=1 sigma^P_V=266; every vertex load <= W(type), max load/W = 0.098
+  INDUCED5 core, lengths 51, 100 (2*100-51 = 149): labels=[('T', 51), ('T', 100)] A=[0, 51, 100] S=[] blocks=[673, 676] N=1349
+    Theorem 4: C*=8 configurations, W*=2692 (<= T4*C*/2=2704)
+    with the block filter (Theorem 4'): C*=4, W*=1346; per type W=T51/1:676, T100/0:676, T100/1:1346
+    exact (fast): index relations=399900 P-strays=12064 sigma^P_P=1 sigma^P_V=115; every vertex load <= W(type), max load/W = 0.093
+  INDUCED5 core, length 100, sums 50, 99 (100+99-50 = 149, case A,S|A,S): labels=[('T', 100), ('R', 50), ('R', 99)] A=[0, 100] S=[50, 99] blocks=[676, 675, 674] N=2025
+    Theorem 4: C*=12 configurations, W*=4050 (<= T4*C*/2=4056)
+    with the block filter (Theorem 4'): C*=4, W*=1350; per type W=R50/1:1348, R99/1:1350, T100/0:1350, T100/1:1348
+    exact (fast): index relations=909966 P-strays=15786 sigma^P_P=1 sigma^P_V=86; every vertex load <= W(type), max load/W = 0.064
+  INDUCED5 core, sums [19, 56, 112] (S,S|S,S): labels=[('R', 19), ('R', 56), ('R', 112)] A=[0] S=[19, 56, 112] blocks=[676, 673, 674] N=2023
+    Theorem 4: C*=4 configurations, W*=1346 (<= T4*C*/2=1352)
+    with the block filter (Theorem 4'): C*=0, W*=0; per type W=
+    exact (fast): index relations=907886 P-strays=0 sigma^P_P=0 sigma^P_V=0; every vertex load <= W(type), max load/W = 0.000
+   all 5 cores: sigma^P_V <= W*(4') <= W*(4) < l^3; (W*(4), W*(4'), sigma^P_V) = [(10724, 5392, 168), (2704, 2704, 266), (2692, 1346, 115), (4050, 1350, 86), (1346, 0, 0)]
+2. brute-force validation of the per-type bound (small T4, beta in |Lambda|)
+  INDUCED_B core, its sums 112, 117 and lengths 37, 112 (37+112 = 149) T4=30: labels=[('R', 112), ('R', 117), ('T', 37), ('T', 112)] A=[0, 37, 112] S=[112, 117] blocks=[22, 24, 28, 30] N=104
+    Theorem 4: C*=32 configurations, W*=388 (<= T4*C*/2=480)
+    with the block filter (Theorem 4'): C*=16, W*=224; per type W=R112/0:56, R117/0:56, T37/0:112, T37/1:206, T112/0:224, T112/1:206
+    exact (brute): index relations=2268 P-strays=176 sigma^P_P=1 sigma^P_V=13; every vertex load <= W(type), max load/W = 0.089
+  INDUCED_B core, its sums 112, 117 and lengths 37, 112 (37+112 = 149) T4=50: labels=[('R', 112), ('R', 117), ('T', 37), ('T', 112)] A=[0, 37, 112] S=[112, 117] blocks=[42, 44, 48, 50] N=184
+    Theorem 4: C*=32 configurations, W*=708 (<= T4*C*/2=800)
+    with the block filter (Theorem 4'): C*=16, W*=384; per type W=R112/0:96, R117/0:96, T37/0:192, T37/1:366, T112/0:384, T112/1:366
+    exact (brute): index relations=7178 P-strays=423 sigma^P_P=1 sigma^P_V=16; every vertex load <= W(type), max load/W = 0.073
+  INDUCED5 core, lengths 74, 75 (74+75 = 149) T4=30: labels=[('T', 74), ('T', 75)] A=[0, 74, 75] S=[] blocks=[30, 30] N=60
+    Theorem 4: C*=8 configurations, W*=120 (<= T4*C*/2=120)
+    with the block filter (Theorem 4'): C*=8, W*=120; per type W=T74/0:120, T74/1:120, T75/0:120, T75/1:120
+    exact (brute): index relations=710 P-strays=220 sigma^P_P=1 sigma^P_V=12; every vertex load <= W(type), max load/W = 0.100
+  INDUCED5 core, lengths 74, 75 (74+75 = 149) T4=50: labels=[('T', 74), ('T', 75)] A=[0, 74, 75] S=[] blocks=[50, 50] N=100
+    Theorem 4: C*=8 configurations, W*=200 (<= T4*C*/2=200)
+    with the block filter (Theorem 4'): C*=8, W*=200; per type W=T74/0:200, T74/1:200, T75/0:200, T75/1:200
+    exact (brute): index relations=2114 P-strays=716 sigma^P_P=1 sigma^P_V=21; every vertex load <= W(type), max load/W = 0.105
+  INDUCED5 core, lengths 51, 100 (2*100-51 = 149) T4=30: labels=[('T', 51), ('T', 100)] A=[0, 51, 100] S=[] blocks=[27, 30] N=57
+    Theorem 4: C*=8 configurations, W*=108 (<= T4*C*/2=120)
+    with the block filter (Theorem 4'): C*=4, W*=54; per type W=T51/1:30, T100/0:30, T100/1:54
+    exact (brute): index relations=728 P-strays=28 sigma^P_P=1 sigma^P_V=5; every vertex load <= W(type), max load/W = 0.133
+  INDUCED5 core, lengths 51, 100 (2*100-51 = 149) T4=50: labels=[('T', 51), ('T', 100)] A=[0, 51, 100] S=[] blocks=[47, 50] N=97
+    Theorem 4: C*=8 configurations, W*=188 (<= T4*C*/2=200)
+    with the block filter (Theorem 4'): C*=4, W*=94; per type W=T51/1:50, T100/0:50, T100/1:94
+    exact (brute): index relations=1804 P-strays=65 sigma^P_P=1 sigma^P_V=9; every vertex load <= W(type), max load/W = 0.100
+  INDUCED5 core, length 100, sums 50, 99 (100+99-50 = 149, case A,S|A,S) T4=30: labels=[('T', 100), ('R', 50), ('R', 99)] A=[0, 100] S=[50, 99] blocks=[30, 29, 28] N=87
+    Theorem 4: C*=12 configurations, W*=174 (<= T4*C*/2=180)
+    with the block filter (Theorem 4'): C*=4, W*=58; per type W=R50/1:56, R99/1:58, T100/0:58, T100/1:56
+    exact (brute): index relations=1536 P-strays=29 sigma^P_P=1 sigma^P_V=5; every vertex load <= W(type), max load/W = 0.089
+  INDUCED5 core, length 100, sums 50, 99 (100+99-50 = 149, case A,S|A,S) T4=50: labels=[('T', 100), ('R', 50), ('R', 99)] A=[0, 100] S=[50, 99] blocks=[50, 49, 48] N=147
+    Theorem 4: C*=12 configurations, W*=294 (<= T4*C*/2=300)
+    with the block filter (Theorem 4'): C*=4, W*=98; per type W=R50/1:96, R99/1:98, T100/0:98, T100/1:96
+    exact (brute): index relations=4818 P-strays=131 sigma^P_P=1 sigma^P_V=10; every vertex load <= W(type), max load/W = 0.104
+  INDUCED5 core, sums [19, 56, 112] (S,S|S,S) T4=30: labels=[('R', 19), ('R', 56), ('R', 112)] A=[0] S=[19, 56, 112] blocks=[30, 27, 28] N=85
+    Theorem 4: C*=4 configurations, W*=54 (<= T4*C*/2=60)
+    with the block filter (Theorem 4'): C*=0, W*=0; per type W=
+    exact (brute): index relations=1438 P-strays=0 sigma^P_P=0 sigma^P_V=0; every vertex load <= W(type), max load/W = 0.000
+  INDUCED5 core, sums [19, 56, 112] (S,S|S,S) T4=50: labels=[('R', 19), ('R', 56), ('R', 112)] A=[0] S=[19, 56, 112] blocks=[50, 47, 48] N=145
+    Theorem 4: C*=4 configurations, W*=94 (<= T4*C*/2=100)
+    with the block filter (Theorem 4'): C*=0, W*=0; per type W=
+    exact (brute): index relations=4648 P-strays=0 sigma^P_P=0 sigma^P_V=0; every vertex load <= W(type), max load/W = 0.000
+ALL CHECKS PASSED

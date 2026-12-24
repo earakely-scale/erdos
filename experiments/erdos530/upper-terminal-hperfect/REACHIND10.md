@@ -71,6 +71,7 @@ These are the trivial counts REACHIND9 §4 mentions. $32N=85{,}792>\ell^3=17{,}5
 
 - **Proved:** Theorem 3, Lemma 6, Lemma 7 and the Corollary. Together with REACHIND9 Theorem 2 and REACHIND4/6, REACHIND2's lemma holds for the active layout on every in-scope core with $\beta\notin|\Lambda|$, including both active rows and all 41 in-scope sweep cores, provided the stated base inequalities hold. They do on the rows: $20<676$ and $140<17{,}576$.
 - **[open]:** a paper bound below $\ell^3$ when $\beta\in|\Lambda|$ at small $\ell$, for example when a padded length is $\ge75$. Not in scope: non-down-closed $Q$ (P5l), intermediate $T_4^{\rm lay}$, reachability (P8h).
+  - **→ answered (a) in [REACHIND11.md](REACHIND11.md) (P5p, t-2618b2257d):** $\sigma^{\rm P}_V\le W^*\le\tfrac12\ell^2C^*$ from a label-only configuration count, $<\ell^3$ on five in-scope cores with $\beta\in|\Lambda|$ (exact loads $\le266$).
 
 ## Reproduce
 
