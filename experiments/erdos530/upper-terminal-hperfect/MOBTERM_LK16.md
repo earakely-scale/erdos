@@ -58,7 +58,7 @@ So the leftover core is **not h-perfect**: (C_max) via h-perfection is not avail
 
 ## 4. What this leaves [open]
 
-- $\nu_{\rm nhp}$, $\tau_{\rm nhp}$ and $\tau^*_{\rm nhp}$ of this $L=10$ final graph are not computed. They are the analogues of P9aw–P9ay for $L=11$. The 42 atoms give a certified family for such bounds. **[open]**
+- $\nu_{\rm nhp}$, $\tau_{\rm nhp}$ and $\tau^*_{\rm nhp}$ of this $L=10$ final graph are not computed. They are the analogues of P9aw–P9ay for $L=11$. The 42 atoms give a certified family for such bounds. **[open]** *Update (P9be, [MOBTERM_LK20](MOBTERM_LK20.md)):* $\nu_{\rm nhp}\ge6$, $221/30\le\tau^*_{\rm nhp}$, $8\le\tau_{\rm nhp}\le90$.
 - Whether this terminal graph yields any useful value of $c$ is not studied. Removing 70 sites breaks the core argument of MOBTERM_LK2, which needs all of $X$ in $U$. **[open]**
 - Out of scope, as the task says: host-independent Δ≤9 (P9az), the L=11 ν/τ/τ* (P9aw–P9ay), and L=11 minimality (P9au).
 
