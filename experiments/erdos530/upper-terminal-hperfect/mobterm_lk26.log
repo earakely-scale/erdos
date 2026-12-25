@@ -1,0 +1,17 @@
+G[X]: |X| = 2473, |E(G[X])| = 2583
+== S138: H' = G[X] + S' (mobterm_lk10_S138.txt, SHA-256 ok), |S'| = 138, |E(H')| = 2721
+   0. H' - T is bipartite for MOBTERM_LK21's 21-set (checked): min|T| <= 21 and min|T'| <= 21
+   1. packing 'O' (mobterm_lk26_cert_S138.txt): 149 odd cycles of H', lengths 3..273, 2423 vertices covered, max load 999996/1000000 <= 1 (checked)
+      total weight 17599511/1000000 = 17.599511  =>  lower bound 18
+   2. packing 'T' (mobterm_lk26_cert_S138.txt): 107 odd cycles of H' through an S' edge, lengths 3..495, 2343 vertices covered, max load 999997/1000000 <= 1 (checked)
+      total weight 16615964/1000000 = 16.615964  =>  lower bound 17
+   => S138: 18 <= min OCT |T| <= 21;  17 <= min LK9 |T'| <= 21
+== S138P: H' = G[X] + S' (mobterm_lk10_S138P.txt, SHA-256 ok), |S'| = 138, |E(H')| = 2721
+   0. H' - T is bipartite for MOBTERM_LK21's 21-set (checked): min|T| <= 21 and min|T'| <= 21
+   1. packing 'O' (mobterm_lk26_cert_S138P.txt): 154 odd cycles of H', lengths 3..273, 2439 vertices covered, max load 999997/1000000 <= 1 (checked)
+      total weight 17985170/1000000 = 17.985170  =>  lower bound 18
+   2. packing 'T' (mobterm_lk26_cert_S138P.txt): 123 odd cycles of H' through an S' edge, lengths 3..497, 2385 vertices covered, max load 999997/1000000 <= 1 (checked)
+      total weight 16976693/1000000 = 16.976693  =>  lower bound 17
+   => S138P: 18 <= min OCT |T| <= 21;  17 <= min LK9 |T'| <= 21
+SUMMARY: S138: OCT in [18,21], T' in [17,21]; S138P: OCT in [18,21], T' in [17,21]; the solver-reported 14/16 of LK21 are superseded; exact OCT open
+ALL CHECKS PASSED
