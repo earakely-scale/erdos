@@ -51,6 +51,7 @@ LK6's host has $2\le\nu\le\tau\le22$ and $\tau\ge6$ (MOBTERM_LK11/LK12). The 138
 ## 4. Open [open]
 
 - The exact OCT sizes, or a certified OCT lower bound as in [MOBTERM_LK14](MOBTERM_LK14.md).
+- *Update ([MOBTERM_LK28](MOBTERM_LK28.md), items 1–2):* certified min OCT ≥ 17 and min $T'$ ≥ 17 for both covers. A MILP (not certified) gives min $T'$ ≥ 20, so LK9's lemma cannot beat 21.
 - A structural upper bound on $\nu_{\rm nhp}(H')$ that does not go through a transversal. The local atoms of LK17 §2 pairwise intersect, so $\nu=2$ remains plausible.
 - A larger certified family for $\tau$: balls above 36 vertices were too costly in LK12 §3.
 

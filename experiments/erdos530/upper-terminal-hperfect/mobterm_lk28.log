@@ -1,0 +1,12 @@
+S138: |S'| = 138; fractional packing of odd cycles through an S' edge: 124 columns, lengths 3..313 (10 triangles), weights in (1/10000)Z
+   sum y = 33231/2000 = 16.6155, max vertex load = 1, packing value = 16.6155
+   => min |T'| (LK9 section 1) >= 17 and min OCT >= 17   [paper proof + exact computation]
+   LK21 OCT (21 vertices) meets all 124 columns: True
+   => LK9's lemma (nu <= 1 + |T'|) can give at best nu_nhp(H') <= 18; LK11's (nu <= |T|) at best nu_nhp(H') <= 17
+S138P: |S'| = 138; fractional packing of odd cycles through an S' edge: 126 columns, lengths 3..477 (13 triangles), weights in (1/10000)Z
+   sum y = 21213/1250 = 16.9704, max vertex load = 9999/10000, packing value = 16.9721
+   => min |T'| (LK9 section 1) >= 17 and min OCT >= 17   [paper proof + exact computation]
+   LK21 OCT (21 vertices) meets all 126 columns: True
+   => LK9's lemma (nu <= 1 + |T'|) can give at best nu_nhp(H') <= 18; LK11's (nu <= |T|) at best nu_nhp(H') <= 17
+SUMMARY: S138: min |T'| >= 17, min OCT >= 17; S138P: min |T'| >= 17, min OCT >= 17
+ALL CHECKS PASSED
