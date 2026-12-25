@@ -1,0 +1,47 @@
+Bose-Chowla, M = N = q^2 - 1, sites (N, 2N]:
+  q=101 c=1 v=0: first zero x0 = N+6143 = 1.602255 N (eps0 sqrt q = 3.997; = orbit_reach6.log), X_max = N+10004, zeros off N+I in [x0, X_max]: 1332, subset bound misses from N+6143
+  q=101 c=1619 v=5606: first zero x0 = N+7167 = 1.702647 N (eps0 sqrt q = 2.988; = orbit_reach6.log), X_max = N+9940, zeros off N+I in [x0, X_max]: 1175, subset bound misses from N+7167
+  q=101: 102 images, eps0*sqrt = min 2.850 / median 3.915 / max 5.195
+  q=211 c=1 v=0: first zero x0 = N+29531 = 1.663320 N (eps0 sqrt q = 4.891; = orbit_reach6.log), X_max = N+43236, zeros off N+I in [x0, X_max]: 3771, subset bound misses from N+25423
+  q=211 c=36319 v=3714: first zero x0 = N+26529 = 1.595889 N (eps0 sqrt q = 5.870; = orbit_reach6.log), X_max = N+43748, zeros off N+I in [x0, X_max]: 4348, subset bound misses from N+26529
+  q=211: 102 images, eps0*sqrt = min 3.127 / median 4.366 / max 6.233
+  q=503 c=1 v=0: first zero x0 = N+206663 = 1.816824 N (eps0 sqrt q = 4.108; = orbit_reach6.log), X_max = N+249770, zeros off N+I in [x0, X_max]: 11063, subset bound misses from N+163069
+  q=503 c=51631 v=60727: first zero x0 = N+185993 = 1.735127 N (eps0 sqrt q = 5.940; = orbit_reach6.log), X_max = N+252535, zeros off N+I in [x0, X_max]: 24542, subset bound misses from N+165051
+  q=503: 42 images, eps0*sqrt = min 4.108 / median 5.021 / max 6.995
+  q=1009 c=1 v=0: first zero x0 = N+852892 = 1.837746 N (eps0 sqrt q = 5.154; = orbit_reach6.log), X_max = N+1014169, zeros off N+I in [x0, X_max]: 42102, subset bound misses from N+645853
+  q=1009 c=830549 v=786760: first zero x0 = N+833486 = 1.818684 N (eps0 sqrt q = 5.759; = orbit_reach6.log), X_max = N+1015118, zeros off N+I in [x0, X_max]: 48129, subset bound misses from N+629922
+  q=1009: 22 images, eps0*sqrt = min 4.611 / median 5.628 / max 6.343
+  q=2003 c=1 v=0: first zero x0 = N+3392128 = 1.845494 N (eps0 sqrt q = 6.915; = orbit_reach6.log), X_max = N+4003573, zeros off N+I in [x0, X_max]: 182399, subset bound misses from N+2272641
+  q=2003 c=2647961 v=2814029: first zero x0 = N+3515153 = 1.876158 N (eps0 sqrt q = 5.543; = orbit_reach6.log), X_max = N+4009704, zeros off N+I in [x0, X_max]: 136638, subset bound misses from N+2246147
+  q=2003: 12 images, eps0*sqrt = min 5.543 / median 6.298 / max 7.025
+  q=4001: 4 images, eps0*sqrt = min 5.936 / median 6.438 / max 7.037
+Ruzsa, M = n = p(p-1), sites (n, 2n]:
+  p=5 (all g, u, v): 320 images, eps0*sqrt = min 1.789 / median 2.068 / max 2.124
+  p=7 (all g, u, v): 1008 images, eps0*sqrt = min 1.953 / median 2.425 / max 2.583
+  p=11 (all g, u, v): 17600 images, eps0*sqrt = min 1.719 / median 2.970 / max 3.286
+  p=13 (all g, u, v): 29952 images, eps0*sqrt = min 1.733 / median 2.866 / max 3.582
+  p=17 (all g + 30 random): 38 images, eps0*sqrt = min 2.228 / median 2.903 / max 3.850
+  p=19 (all g + 30 random): 36 images, eps0*sqrt = min 2.192 / median 2.798 / max 4.053
+  p=23 (all g + 30 random): 40 images, eps0*sqrt = min 1.678 / median 3.147 / max 4.019
+  p=29 (all g + 30 random): 42 images, eps0*sqrt = min 2.593 / median 3.084 / max 3.853
+  p=31 (all g + 30 random): 38 images, eps0*sqrt = min 2.257 / median 3.098 / max 3.999
+  p=37 (all g + 30 random): 42 images, eps0*sqrt = min 1.955 / median 3.345 / max 4.416
+  p=41 (all g + 30 random): 46 images, eps0*sqrt = min 2.382 / median 3.319 / max 4.431
+  p=43 (all g + 30 random): 42 images, eps0*sqrt = min 2.215 / median 3.511 / max 4.292
+  p=47 (all g + 30 random): 52 images, eps0*sqrt = min 2.435 / median 3.520 / max 4.760
+  p=101 u=1 v=0: first zero x0 = n+6974 = 1.690495 n (eps0 sqrt p = 3.110; = orbit_reach9.log), X_max = n+9782, zeros off n+I in [x0, X_max]: 872, subset bound misses from n+6974
+  p=101 u=7001 v=9512: first zero x0 = n+5442 = 1.538812 n (eps0 sqrt p = 4.635; = orbit_reach9.log), X_max = n+9403, zeros off n+I in [x0, X_max]: 1256, subset bound misses from n+5442
+  p=101: 102 images, eps0*sqrt = min 2.677 / median 4.024 / max 5.258
+  p=211 u=1 v=0: first zero x0 = n+28740 = 1.648612 n (eps0 sqrt p = 5.104; = orbit_reach9.log), X_max = n+43966, zeros off n+I in [x0, X_max]: 4414, subset bound misses from n+25294
+  p=211 u=41621 v=1285: first zero x0 = n+29465 = 1.664974 n (eps0 sqrt p = 4.867; = orbit_reach9.log), X_max = n+44007, zeros off n+I in [x0, X_max]: 3943, subset bound misses from n+28922
+  p=211: 102 images, eps0*sqrt = min 3.178 / median 4.746 / max 6.058
+  p=503 u=1 v=0: first zero x0 = n+190702 = 1.755237 n (eps0 sqrt p = 5.489; = orbit_reach9.log), X_max = n+251598, zeros off n+I in [x0, X_max]: 17015, subset bound misses from n+135462
+  p=503 u=126795 v=37447: first zero x0 = n+191351 = 1.757808 n (eps0 sqrt p = 5.432; = orbit_reach9.log), X_max = n+250103, zeros off n+I in [x0, X_max]: 18810, subset bound misses from n+166881
+  p=503: 42 images, eps0*sqrt = min 4.107 / median 5.370 / max 6.840
+  p=1009 u=1 v=0: first zero x0 = n+831976 = 1.818011 n (eps0 sqrt p = 5.781; = orbit_reach9.log), X_max = n+1012034, zeros off n+I in [x0, X_max]: 36262, subset bound misses from n+603568
+  p=1009 u=688759 v=461737: first zero x0 = n+823651 = 1.809826 n (eps0 sqrt p = 6.041; = orbit_reach9.log), X_max = n+1012776, zeros off n+I in [x0, X_max]: 53761, subset bound misses from n+514002
+  p=1009: 22 images, eps0*sqrt = min 4.802 / median 5.851 / max 6.617
+  p=2003: 10 images, eps0*sqrt = min 5.254 / median 6.070 / max 6.967
+Bose q>=101, all 284 images: eps0*sqrt(q) in [2.850, 7.037]
+Ruzsa p>=101, all 278 images: eps0*sqrt(p) in [2.677, 6.967]
+ALL CHECKS PASSED

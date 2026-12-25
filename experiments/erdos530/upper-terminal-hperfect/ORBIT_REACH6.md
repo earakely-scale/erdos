@@ -89,6 +89,7 @@ As on $[1,N]$, the proved bound is vacuous at computable $q$; the measured devia
 - **[open]** Two things stay open:
   - the true error order, $\sqrt q$ by the data, as in ORBIT_REACH4;
   - the exact last positive site. Measured, the first zero off $N+I$ is at $\varepsilon\sqrt q\in[3,7]$; $(\ast)$ only reaches $\varepsilon\gtrsim3.41\sqrt{\beta/q}$.
+  - Follow-up: [ORBIT_REACH10](ORBIT_REACH10.md) (P8w) computes the exact first zero for more images and primes, and names the step that blocks a proof.
 - Out of scope, as in the task: Singer targets (P8r), general Sidon $I$.
 
 ## Reproduce

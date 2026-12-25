@@ -90,6 +90,7 @@ As on $[1,n]$, the proved bound is vacuous at computable $p$.
 - **[open]** Two things stay open:
   - whether the $\log^2p$ is real (measured here: at most $1.0\sqrt p$);
   - the exact last positive site. Measured, the first zero off $n+I$ is at $\varepsilon\sqrt p\in[3.1,6.0]$, while $(\ast)$ only reaches $\varepsilon\gtrsim2\sqrt{\Lambda/\sqrt p}$.
+  - Follow-up: [ORBIT_REACH10](ORBIT_REACH10.md) (P8w) computes the exact first zero for more images and primes, and names the step that blocks a proof.
 - Out of scope, as in the task: whether the $\log^2p$ is real (ORBIT_REACH8 §5 item 1), general Sidon $I$, and the exact last positive site for Bose (ORBIT_REACH6 §5).
 
 ## Reproduce
