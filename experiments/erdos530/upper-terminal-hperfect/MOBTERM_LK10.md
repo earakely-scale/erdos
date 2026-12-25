@@ -58,7 +58,7 @@ Whether a cover is realised by an actual host (another order of No queries, or e
 | `S138P` (inside $P_X$) | 138 | 171 | 22 |
 | `S138` (all pairs) | 138 | 164 | 21 |
 
-Two vertex-disjoint odd cycles do not by themselves give $\nu_{\rm nhp}\ge2$, because odd cycles are h-perfect. What fails is the proof of $\nu_{\rm nhp}=1$ (EP2 §2). For LK6's $S$, MOBTERM_LK7 shows $\nu_{\rm nhp}\ge2$ directly. For the 138-edge covers, $\nu_{\rm nhp}$ is not computed. **[open]**
+Two vertex-disjoint odd cycles do not by themselves give $\nu_{\rm nhp}\ge2$, because odd cycles are h-perfect. What fails is the proof of $\nu_{\rm nhp}=1$ (EP2 §2). For LK6's $S$, MOBTERM_LK7 shows $\nu_{\rm nhp}\ge2$ directly. For the 138-edge covers, $\nu_{\rm nhp}$ is not computed. **[open]** Follow-up: [MOBTERM_LK17](MOBTERM_LK17.md) (P9bb) shows $2\le\nu_{\rm nhp}(H')\le44$ for both covers.
 
 ## 4. What remains: class H [open], reduced
 
