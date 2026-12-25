@@ -1,0 +1,45 @@
+(1) every affine image, p = 5, 7, 11, 13 (brute force = hyperbola routine = Lemma 1_R; Theorem bound):
+  p= 5 n= 20: 320 images (g in [2, 3], 8 units, all v), every site: max dev = 0.750 <= E_R = 146.5; dev/sqrt p = 0.335; min psi_I = 0
+  p= 7 n= 42: 1008 images (g in [3, 5], 12 units, all v), every site: max dev = 1.500 <= E_R = 241.2; dev/sqrt p = 0.567; min psi_I = 0
+  p=11 n=110: 17600 images (g in [2, 6, 7, 8], 40 units, all v), every site: max dev = 3.000 <= E_R = 433.6; dev/sqrt p = 0.905; min psi_I = 0
+  p=13 n=156: 29952 images (g in [2, 6, 7, 11], 48 units, all v), every site: max dev = 3.710 <= E_R = 529.3; dev/sqrt p = 1.029; min psi_I = 0
+(2) p = 17..47: every primitive root (u=1, v=0) + 30 random (g, u, v):
+  p=17 n= 272: 38 images, every site: max dev = 4.500 <= E_R = 718.1; dev/sqrt p = 1.091; min psi_I = 0 (min/p = 0.000)
+  p=19 n= 342: 36 images, every site: max dev = 5.000 <= E_R = 811.1; dev/sqrt p = 1.147; min psi_I = 1 (min/p = 0.053)
+  p=23 n= 506: 40 images, every site: max dev = 5.476 <= E_R = 994.4; dev/sqrt p = 1.142; min psi_I = 1 (min/p = 0.043)
+  p=29 n= 812: 42 images, every site: max dev = 6.630 <= E_R = 1262.9; dev/sqrt p = 1.231; min psi_I = 3 (min/p = 0.103)
+  p=31 n= 930: 38 images, every site: max dev = 6.692 <= E_R = 1350.8; dev/sqrt p = 1.202; min psi_I = 3 (min/p = 0.097)
+  p=37 n=1332: 42 images, every site: max dev = 7.831 <= E_R = 1610.1; dev/sqrt p = 1.287; min psi_I = 4 (min/p = 0.108)
+  p=41 n=1640: 46 images, every site: max dev = 8.158 <= E_R = 1779.5; dev/sqrt p = 1.274; min psi_I = 4 (min/p = 0.098)
+  p=43 n=1806: 42 images, every site: max dev = 7.998 <= E_R = 1863.2; dev/sqrt p = 1.220; min psi_I = 5 (min/p = 0.116)
+  p=47 n=2162: 52 images, every site: max dev = 9.499 <= E_R = 2029.0; dev/sqrt p = 1.386; min psi_I = 6 (min/p = 0.128)
+(3) Lemma W_R: max |S_x(k2,k3)| over residues off R and frequencies != 0, bound 4 sqrt p + 2:
+  p= 5: all n^2-1 frequencies; identity (all 2 g): max|S|/sqrt p = 0.894; affine (g=3, u=17, v=1): 0.894; bound 4.894
+  p= 7: all n^2-1 frequencies; identity (all 2 g): max|S|/sqrt p = 1.512; affine (g=3, u=13, v=17): 1.512; bound 4.756
+  p=11: all n^2-1 frequencies; identity (all 4 g): max|S|/sqrt p = 2.310; affine (g=8, u=3, v=31): 2.310; bound 4.603
+  p=13: all n^2-1 frequencies; identity (all 4 g): max|S|/sqrt p = 2.556; affine (g=2, u=5, v=68): 2.556; bound 4.555
+  p=17: all n^2-1 frequencies; identity (all 8 g): max|S|/sqrt p = 2.739; affine (g=11, u=25, v=219): 2.739; bound 4.485
+  p=19: all n^2-1 frequencies; identity (all 6 g): max|S|/sqrt p = 2.914; affine (g=3, u=241, v=100): 2.914; bound 4.459
+  p=23: 288 small + 300 random frequencies; identity (all 10 g): max|S|/sqrt p = 3.364; affine (g=10, u=39, v=152): 3.364; bound 4.417
+  p=29: 288 small + 300 random frequencies; identity (all 12 g): max|S|/sqrt p = 3.281; affine (g=2, u=447, v=25): 3.244; bound 4.371
+  p=31: 288 small + 300 random frequencies; identity (all 8 g): max|S|/sqrt p = 3.301; affine (g=11, u=241, v=585): 3.226; bound 4.359
+  p=37: 288 small + 300 random frequencies; identity (all 12 g): max|S|/sqrt p = 3.555; affine (g=2, u=1303, v=0): 3.555; bound 4.329
+  p=41: 288 small + 300 random frequencies; identity (all 16 g): max|S|/sqrt p = 3.518; affine (g=6, u=1477, v=437): 3.461; bound 4.312
+  p=43: 288 small + 300 random frequencies; identity (all 12 g): max|S|/sqrt p = 3.534; affine (g=3, u=1453, v=1180): 3.520; bound 4.305
+  p=47: 288 small + 300 random frequencies; identity (all 22 g): max|S|/sqrt p = 3.697; affine (g=11, u=1171, v=1925): 3.697; bound 4.292
+(4) Lemma F of ORBIT_REACH7 at modulus n = p(p-1), every x in [1, n]:
+  p= 5 n= 20: max_x sum_(k!=0) |hat 1_D| = 5.402 <= Lam = 26.767
+  p= 7 n= 42: max_x sum_(k!=0) |hat 1_D| = 7.832 <= Lam = 38.336
+  p=11 n=110: max_x sum_(k!=0) |hat 1_D| = 11.620 <= Lam = 56.806
+  p=13 n=156: max_x sum_(k!=0) |hat 1_D| = 13.171 <= Lam = 64.457
+(5) larger p, every site off I (hyperbola routine, Lemma 1_R at every residue):
+  p= 101 n=  10100 g=2 u=1 v=0: dev = 11.70 <= E_R = 4092; dev/sqrt p = 1.164; min psi_I = 18 (min/p = 0.1782)
+  p= 101 n=  10100 g=2 u=6029 v=34: dev = 12.99 <= E_R = 4092; dev/sqrt p = 1.292; min psi_I = 18 (min/p = 0.1782)
+  p= 211 n=  44310 g=2 u=1 v=0: dev = 16.30 <= E_R = 7710; dev/sqrt p = 1.122; min psi_I = 42 (min/p = 0.1991)
+  p= 211 n=  44310 g=2 u=13127 v=40226: dev = 17.85 <= E_R = 7710; dev/sqrt p = 1.229; min psi_I = 45 (min/p = 0.2133)
+  p= 503 n= 252506 g=5 u=1 v=0: dev = 29.37 <= E_R = 15660; dev/sqrt p = 1.310; min psi_I = 110 (min/p = 0.2187)
+  p= 503 n= 252506 g=5 u=165155 v=17566: dev = 32.60 <= E_R = 15660; dev/sqrt p = 1.453; min psi_I = 112 (min/p = 0.2227)
+  p=1009 n=1017072 g=11 u=1 v=0: dev = 46.49 <= E_R = 26990; dev/sqrt p = 1.464; min psi_I = 233 (min/p = 0.2309)
+  p=1009 n=1017072 g=11 u=456823 v=236344: dev = 43.26 <= E_R = 26990; dev/sqrt p = 1.362; min psi_I = 235 (min/p = 0.2329)
+(6) psi_I(x) >= (p-5)/4 - E_R(p) > 0 at every x off I for every prime p >= 761922553 (= 7.6192e+08; least integer with (p-5)/4 > E_R(p), H bounded above; E_R(p)/p decreasing on [100, 1e14], 4000-point grid)
+ALL CHECKS PASSED

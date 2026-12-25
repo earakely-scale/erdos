@@ -123,6 +123,7 @@ The script asserts four things at every site: dev $\le E_S(q)$, $\psi_I\ge(q-1)/
   - the true error order: the data give $\approx1.2\sqrt q$, while the proof gives $q^{3/4}\log q$;
   - sites $x\in(N,M]$, for Singer as for Bose.
 - Out of scope: general Sidon $I$, Ruzsa images, the full chain.
+  → Ruzsa images: [ORBIT_REACH8](ORBIT_REACH8.md) (P8u) proves Theorem A$_R$, $|\psi_I-f\psi^{(n)}|=O(\sqrt p\log^2p)$ at every $x\in[1,n]\setminus I$, with no degenerate frequency.
 
 ## Reproduce
 
