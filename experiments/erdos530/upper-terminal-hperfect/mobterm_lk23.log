@@ -1,0 +1,15 @@
+ATOMS: 42 atoms of MOBTERM_LK20 (imported), sizes 6..23, union 126 vertices
+   LK20 fractional packing total 221/30 < 8, so LP duality alone gives only tau >= 8
+k = 1: no hitting set of size <= 1  (nodes 1, pruned empty 0, pruned packing 1)
+k = 2: no hitting set of size <= 2  (nodes 1, pruned empty 0, pruned packing 1)
+k = 3: no hitting set of size <= 3  (nodes 1, pruned empty 0, pruned packing 1)
+k = 4: no hitting set of size <= 4  (nodes 1, pruned empty 0, pruned packing 1)
+k = 5: no hitting set of size <= 5  (nodes 7, pruned empty 0, pruned packing 6)
+k = 6: no hitting set of size <= 6  (nodes 377, pruned empty 0, pruned packing 329)
+k = 7: no hitting set of size <= 7  (nodes 7020, pruned empty 0, pruned packing 6205)
+k = 8: no hitting set of size <= 8  (nodes 184351, pruned empty 0, pruned packing 165002)
+k = 9: hitting set found (nodes 15276) and checked to meet all 42 atoms: S = [12314, 13642, 13660, 14233, 14624, 15543, 16307, 17489, 20127]
+   => the hitting number of the 42-atom family is exactly 9   [exact computation]
+   => tau_nhp(F) >= 9   [exact computation + paper proof]  (LK20: 8 <= tau_nhp(F) <= 90)
+SUMMARY: 9 <= tau_nhp(F) <= 90; the 42 atoms cannot give more than 9 (S above meets them all)
+ALL CHECKS PASSED
