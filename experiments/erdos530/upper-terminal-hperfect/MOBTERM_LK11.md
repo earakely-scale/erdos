@@ -28,7 +28,7 @@ The script hard-codes $T_H$, 22 vertices, rebuilds $H$ with `mobterm_lk7.build()
 
 ## 4. What remains [open]
 
-- **Smaller OCT.** The solver-reported dual bound (about 17) leaves $\min|T|$ somewhere in $17..22$. This route cannot go below that, because the bound $\nu\le|T|$ ignores that two type-1 witnesses always meet. **[open]**
+- **Smaller OCT.** The solver-reported dual bound (about 17) leaves $\min|T|$ somewhere in $17..22$. *Update (P9ay, [MOBTERM_LK14](MOBTERM_LK14.md)):* certified fractional odd cycle packings give $\min|T|\ge20$ and $\min|T'|\ge20$, so both transversal routes stop at $\nu\le20$ (resp. 21). This route cannot go below that, because the bound $\nu\le|T|$ ignores that two type-1 witnesses always meet. **[open]**
 - **Type split.** A lazy hitting-set MILP for LK9's $T'$, over odd cycles through $S$ edges built from thetas, showed (solver-reported) that its minimum is at least 16 after 255 rounds and about 36k cycles. So LK9's lemma gives at best $\nu\le17$ here. **[open]**
 - **ν small.** The 5 atoms of LK9 pairwise intersect, so $\nu=2$ remains plausible. Proving $\nu\le$ a single-digit number needs a structural lemma about type-2 witnesses, not a transversal. Both transversal-based bounds are $\ge17$ here. **[open]**
 

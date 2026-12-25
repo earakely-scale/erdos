@@ -1,0 +1,10 @@
+H = G[X] + S: |X| = 2473, |E(G[X])| = 2583, |S| = 187
+0. H - T_H is bipartite for the 22-set T_H of MOBTERM_LK11 (checked), so min|T| <= 22 and min|T'| <= 22
+1. packing 'O': 144 odd cycles of H, lengths 3..273, 2372 vertices covered, max load 1000000/1000000 <= 1 (checked)
+   total weight 19743700/1000000 = 19.743700  =>  lower bound 20   [paper proof + exact computation]
+2. packing 'T': 148 odd cycles of H through an S edge, lengths 3..295, 2382 vertices covered, max load 1000000/1000000 <= 1 (checked)
+   total weight 19281419/1000000 = 19.281419  =>  lower bound 20   [paper proof + exact computation]
+   => every odd cycle transversal T of H has 20 <= |T| <= 22
+   => every T' of MOBTERM_LK9 (S-blocks of H - T' bipartite) has 20 <= |T'| <= 22
+SUMMARY: the OCT route gives nu_nhp(H) <= |T| with |T| >= 20, and LK9's route gives at best nu_nhp(H) <= 1 + 20 = 21; neither route reaches 16 or below
+ALL CHECKS PASSED
