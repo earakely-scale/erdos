@@ -1,0 +1,5 @@
+Part K: 2583 pairs of X carry a relation key (sum 0/5, difference 1/D=191); all lie in G[X] (2583 edges)
+Part A: pool 6226269 four-sets; 5490 heavy pairs, 611 of them in G[X], 4879 admissible extra edges; 4639 loaded pairs after G[X], total excess 729150; matrix 4639 x 4879 with 4485689 nonzeros; site capacities 9 - deg_G(v) in [5, 7]
+Part C: certificate mobterm_lk18_cert.txt: 325 row multipliers y_p, 236 site multipliers z_v (scale 1000); sum y·ex = 3417613, sum z·cap = 2816176, sum_e max(0, (A^T y)_e - z_a - z_b) = 463865; margin 137572 > 0, so A x >= ex, deg constraints and 0 <= x <= 1 are infeasible
+Answer (a): no H with G[X] ⊆ H ⊆ G[X] ∪ {heavy pairs} has max degree <= 9 and no loaded pair at L = 10
+ALL CHECKS PASSED
