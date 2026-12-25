@@ -1,0 +1,17 @@
+H = G[X] + S: |X| = 2473, |E(G[X])| = 2583, |S| = 187, S touches 205 vertices
+A. non-bipartite blocks of H containing an S edge: 1; greedy+pruned T' with every S-block of H - T' bipartite: |T'| = 72 (checked); matching number of S: 86
+   => nu_nhp(H) <= 1 + 72 = 73   [paper proof + exact computation]
+   T' = [14797, 14988, 15179, 15370, 15552, 15561, 15570, 15752, 15934, 15943, 15952, 16125, 16143, 16316, 16334, 16507, 16525, 16698, 16716, 16889, 16907, 17080, 17098, 17453, 17489, 17835, 17853, 17871, 18026, 18044, 18062, 18217, 18253, 18408, 18444, 18599, 18617, 18635, 18790, 18808, 18826, 18981, 18990, 19008, 19017, 19181, 19190, 19199, 19363, 19372, 19381, 19390, 19399, 19563, 19581, 19754, 19772, 19945, 19954, 19963, 20136, 20145, 20154, 20327, 20345, 20518, 20536, 20718, 20909, 21291, 21482, 21673]
+B. W_F (Lemma F(ii), rows 0,10, columns 0,10): 544 vertices, ep3.certify w.x = 1084 > 1083
+   Lemma F witnesses: 330 specs; 205 contain an S edge (dropped), 0 not certified, 124 distinct clean certified vertex sets (k4_structure + ep3.certify), W_F among them
+   5 distinct certified S-atoms (census.check_point, w = 1, rational x); sizes [10, 14, 14, 16, 17]
+   atoms pairwise intersect: True; atoms meeting no clean Lemma F witness: 2
+   maximum pairwise disjoint subfamily (MILP): 2 witnesses (disjointness asserted), W_F included: True
+     clean Lemma F witness, 544 vertices
+     S-atom size 14: [15370, 15561, 16898, 17089, 17280, 17471, 17662, 18044, 18426, 18617, 18808, 18999, 20145, 20527]
+   => nu_nhp(H) >= 2   [exact computation]
+C. minimum hitting set of the 124 clean Lemma F witnesses alone: 5
+   minimum hitting set of all 129 certified witnesses (MILP, optimal, mip_gap 0.0): 6 vertices, hitting asserted: [16098, 20527, 21246, 22792, 24765, 26284]
+   => tau_nhp(H) >= 6   [exact computation]
+SUMMARY: 2 <= nu_nhp(H) <= 73;  6 <= tau_nhp(H) <= 97
+ALL CHECKS PASSED

@@ -38,6 +38,7 @@ So $H[A]$ is not h-perfect. Its vertices and $x$ are listed in the log. Its degr
 - **For $c$.** A lower bound $c\ge\tau_{\rm nhp}/\nu_{\rm nhp}$ from $\Gamma_{11}$ needs an upper bound on $\nu_{\rm nhp}(H)$, and none is known now. EP2's argument for $\nu=1$ is gone, as §1 shows. So, as of this note, the $L=11$ host gives no bound on $c$. The bound $c\ge10$ from the $L=13$ host (MOBTERM_LK2 + MOBTERM_TAU6 §4) is unaffected. **[paper proof]**
 - **Smallest open checks.** (i) An upper bound on $\nu_{\rm nhp}(H)$. The greedy packing here, one ball per untouched $S$ vertex, finds only one atom beside $W_F$, but it is not a maximum packing. (ii) A lower bound on $\tau_{\rm nhp}(H)$ from witnesses that stay induced in $H$, for example the TAU5 cutting-plane search restricted to witnesses with no $S$ chord inside, together with S-based atoms like $A$. Only $\tau/\nu$ matters for $c$, and both values are open: $2\le\nu_{\rm nhp}(H)\le\tau_{\rm nhp}(H)\le97$. **[open]**
 - The fractional version ($\tau^*_{\rm nhp}$, $c^*$) is not studied here. **[open]**
+- Follow-up: [MOBTERM_LK9](MOBTERM_LK9.md) (P9at) proves $\nu_{\rm nhp}(H)\le73$ and $\tau_{\rm nhp}(H)\ge6$.
 
 No Lean changes. Imported modules (`ep2`, `ep3`, `census`, `mobterm_lk4`, `mobterm_tau6`) are unchanged.
 
