@@ -1,0 +1,10 @@
+Part A: a rule-4 No at P (P not inside I) adds exactly the edge P, tagged 4no and exempt from (T5); rule 1 is tested first and removes a vertex outside I of degree >= T1
+  all U four-sets=136470825: X=132728403, mixed=1381461, pads=2360961; edge-free touching pads=0
+Part C: padded host at L=10: 3817 pad pairs, |C|=10116, 4H=26861840781708 < A=833333333333333; every four-set touching a pad contains a designated edge; four Yes queries in lexicographic order, each inserting its class of 1600 edges, whose edges on X are exactly G[X]; X is disjoint from I; max four-sets on X through a site 420057 < T5=1024000
+Part R (validation): the vectorised replay at L=11 reproduces mobterm_lk6_S_L11.txt (187 No queries, SHA-256 8c569961...), pool 699526
+Part R: L=10, T1=10, T4=1600: 5490 candidate pairs (pairs in >= T4 four-sets on X), pool 6226269 edge-free four-sets through them; 4639 eligible after the four Yes queries (largest load - T4 = 660; 5942627 pool four-sets through an eligible pair); 41 initial loads recounted with mobterm_lk3.edge_free_pair_load
+  rule-4 replay with rule 1 ignored: 1688 No queries, then no pair eligible (max live load 1598 < T4); max degree in G[X]+S 30 (T1=10); 167 sites of degree >= T1
+  differences of S (top 6, in multiples of D=191): [(9, 472), (2, 259), (3, 169), (18, 157), (4, 151), (5, 107)]
+Answer (b): rule 1 becomes eligible at No query 387 of the replay, P=(13842, 17280) (its live load was 1679 >= T4): site 13842 reaches degree 10 = T1 (G[X]-degree 2, 8 4no edges: [(12123, 13842), (13269, 13842), (13460, 13842), (13842, 14224), (13842, 14415), (13842, 14606), (13842, 15561), (13842, 17280)]).
+  refine tests rule 1 before rule 4 and v is not in I, so v is removed before query 388: X is not inside U for this host at L=10
+ALL CHECKS PASSED
