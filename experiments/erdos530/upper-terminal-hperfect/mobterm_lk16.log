@@ -1,0 +1,95 @@
+Part A: a rule-4 No at P (P not inside I) adds exactly the edge P, tagged 4no and exempt from (T5); rule 1 is tested first and removes a vertex outside I of degree >= T1
+Part A': remove(v) drops v from U and all its edges (neighbour degrees fall, so rule 1 never cascades from a removal) and kills every live four-set through v; add_edge ignores pairs with an end outside U
+  all U four-sets=136470825: X=132728403, mixed=1381461, pads=2360961; edge-free touching pads=0
+Part C: padded host at L=10: 3817 pad pairs, |C|=10116, 4H=26861840781708 < A=833333333333333; every four-set touching a pad contains a designated edge; four Yes queries in lexicographic order, each inserting its class of 1600 edges, whose edges on X are exactly G[X]; X is disjoint from I; max four-sets on X through a site 420057 < T5=1024000
+Part R: L=10, T1=10, T4=1600; 5490 candidate pairs, pool 6226269. Consistency with LK8: first 387 No queries identical to mobterm_lk8.replay, query 387 = (13842, 17280), then rule 1 removes 13842 (degree 10).
+  run terminates after 1194 No queries and 70 rule-1 removals; max live load of a candidate pair inside U at the end: 1597 < T4
+  removal sequence (site, degree at removal, No queries before it):
+    13842 deg 10 after 387 No
+    14406 deg 10 after 430 No
+    14415 deg 10 after 433 No
+    14424 deg 10 after 437 No
+    14797 deg 10 after 469 No
+    14988 deg 10 after 489 No
+    15170 deg 10 after 504 No
+    15188 deg 10 after 515 No
+    15370 deg 10 after 531 No
+    15379 deg 10 after 536 No
+    15552 deg 10 after 546 No
+    15561 deg 10 after 553 No
+    15752 deg 10 after 574 No
+    15943 deg 10 after 595 No
+    16125 deg 10 after 609 No
+    16134 deg 10 after 614 No
+    16143 deg 10 after 618 No
+    16316 deg 10 after 628 No
+    16325 deg 10 after 635 No
+    16334 deg 10 after 639 No
+    16507 deg 10 after 649 No
+    16516 deg 10 after 657 No
+    16525 deg 10 after 662 No
+    16698 deg 10 after 674 No
+    16707 deg 10 after 682 No
+    16716 deg 10 after 688 No
+    16898 deg 10 after 707 No
+    17080 deg 10 after 725 No
+    17089 deg 10 after 733 No
+    17271 deg 10 after 752 No
+    17280 deg 10 after 761 No
+    17289 deg 10 after 766 No
+    17462 deg 10 after 778 No
+    17471 deg 10 after 786 No
+    17480 deg 10 after 791 No
+    17653 deg 10 after 803 No
+    17662 deg 10 after 811 No
+    17671 deg 10 after 816 No
+    17835 deg 10 after 821 No
+    17844 deg 10 after 827 No
+    17853 deg 10 after 834 No
+    17862 deg 10 after 839 No
+    18035 deg 10 after 852 No
+    18044 deg 10 after 860 No
+    18226 deg 10 after 879 No
+    18235 deg 10 after 888 No
+    18417 deg 10 after 908 No
+    18426 deg 10 after 917 No
+    18435 deg 10 after 923 No
+    18608 deg 10 after 937 No
+    18617 deg 10 after 945 No
+    18626 deg 10 after 951 No
+    18799 deg 10 after 964 No
+    18808 deg 10 after 973 No
+    18817 deg 10 after 979 No
+    18999 deg 10 after 999 No
+    19008 deg 10 after 1005 No
+    19181 deg 10 after 1015 No
+    19190 deg 10 after 1024 No
+    19381 deg 10 after 1049 No
+    19563 deg 10 after 1060 No
+    19572 deg 10 after 1067 No
+    19581 deg 10 after 1072 No
+    19763 deg 10 after 1086 No
+    19954 deg 10 after 1104 No
+    20145 deg 10 after 1120 No
+    20327 deg 10 after 1127 No
+    20345 deg 10 after 1137 No
+    21100 deg 10 after 1171 No
+    21291 deg 10 after 1174 No
+  final U∩X: 2403 of 2473 sites; final graph on U∩X: 3077 edges (2464 of G[X], 613 4no edges inside U, 581 4no edges lost with a removed end); max degree 9 < T1; degree histogram [(1, 14), (2, 1720), (3, 275), (4, 258), (5, 52), (6, 33), (7, 27), (8, 20), (9, 4)]
+  SHA-256 of the No-query sequence: 0dc57571fa2a869f357095db51afe177ef66d2cf96d5251508876872f828687f
+  differences of the No pairs (multiples of D=191), top 6: [(9, 472), (2, 242), (3, 137), (4, 112), (18, 85), (5, 73)]
+Part W: Lemma F witnesses (mobterm_lk9.lemma_f_witnesses against all 1194 No edges): 330 specs, 330 contain a No edge, 0 not certified, 0 clean certified; 0 of them avoid every removed site
+  no Lemma F witness survives (each one meets a removed site or holds a No edge)
+Part W2: balls of radius 2 and 3 (at most 40 vertices) in the final graph around the 584 ends of 4no edges inside U: 42 distinct certified atoms (census.check_point, w = 1, rational x, w.x > alpha), each a minimal non-h-perfect induced subgraph found this way
+    size 6: w.x = 7/3 > alpha = 2: [14233, 14615, 14997, 15570, 15761, 15952]
+    size 6: w.x = 7/3 > alpha = 2: [14233, 14806, 14997, 15570, 15761, 15952]
+    size 8: w.x = 10/3 > alpha = 3: [13087, 13278, 13660, 14042, 14806, 14997, 15570, 15761]
+    size 8: w.x = 10/3 > alpha = 3: [13642, 13833, 14215, 14597, 14979, 15361, 15743, 15934]
+    size 8: w.x = 16/5 > alpha = 3: [13642, 14024, 14215, 14597, 14979, 15361, 15743, 15934]
+    size 8: w.x = 10/3 > alpha = 3: [15543, 15734, 16307, 16689, 17071, 17262, 17453, 18026]
+    size 8: w.x = 10/3 > alpha = 3: [16307, 16689, 17071, 17262, 17644, 18026, 18408, 18790]
+    size 10: w.x = 13/3 > alpha = 4: [14242, 14624, 14815, 15197, 15388, 15579, 15770, 15961, 17107, 17298]
+    size 10: w.x = 13/3 > alpha = 4: [16343, 16725, 16916, 17298, 17489, 17680, 17871, 18062, 19399, 19590]
+    size 10: w.x = 13/3 > alpha = 4: [16689, 17262, 17453, 18026, 18217, 18408, 18981, 19172, 19936, 20127]
+  => the final graph on U∩X is not h-perfect   [exact computation]
+ALL CHECKS PASSED
