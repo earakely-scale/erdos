@@ -37,7 +37,7 @@ The replay is MOBTERM_LK6 Part B's argument, unchanged. Only pairs of $X$ that l
 ## 3. What this leaves [open]
 
 - **This host at L = 10 is excluded.** What happens after 13842 is removed (further removals, and whether the run still yields some terminal graph useful for $c$) is not followed. Once a core site is removed, the core argument of MOBTERM_LK2 / MOBTERM_TAU6 no longer applies as stated, because it needs all of $X$ in $U$. **[open]**
-- **Other hosts.** Hosts at $L=10$ with other pads or record sums, or with extra designated edges spreading the degree, are not studied. The counterfactual above, with max degree 30 against $T_1=10$, suggests the rule-4 route at $L=10$ needs a substantially different final graph on $X$. **[open]**
+- **Other hosts.** Hosts at $L=10$ with other pads or record sums, or with extra designated edges spreading the degree, are not studied. The counterfactual above, with max degree 30 against $T_1=10$, suggests the rule-4 route at $L=10$ needs a substantially different final graph on $X$. **[open]** The host-independent necessary condition is settled in [MOBTERM_LK15](MOBTERM_LK15.md): a graph $H\supseteq G[X]$ with $\Delta(H)\le9$ (even $\le6$) and every pair load $<T_4(10)$ exists, so the degree cap alone does not exclude $L=10$. Whether a host can realise such an $H$ is still open.
 - $L\le9$ was not run: $T_4$ and $T_1$ only decrease.
 
 No Lean changes. Imported modules (`ep2`, `mobterm`, `mobterm_lk`, `mobterm_lk2`, `mobterm_lk3`, `mobterm_lk4`, `mobterm_lk6`, `reach_fastrefine`) are unchanged.
