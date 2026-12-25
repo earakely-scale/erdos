@@ -1,0 +1,7 @@
+k=5 Q orbits=12 merged=0 remaining=12
+  inward=2 outward by row=[(1, 10)] verified images=120
+k=7 Q orbits=912 merged=600 remaining=312
+  inward=0 outward by row=[(1, 276), (2, 36)] verified images=4368
+k=9 Q orbits=93280 merged=90208 remaining=3072
+  inward=0 outward by row=[(1, 2816), (2, 248), (3, 8)] verified images=55296
+k=11 middle patterns merged=330 chosen gap counts=[(1, 195), (2, 135)]

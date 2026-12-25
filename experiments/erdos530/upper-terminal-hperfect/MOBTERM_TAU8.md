@@ -79,6 +79,8 @@ The split by the number of $T$-sites on the frame is in the log.
 
 ## 4. What is left [open]
 
+**Update (P9bk) [paper proof].** [MOBTERM_TAU9](MOBTERM_TAU9.md) settles Lemma M°°° and (M) for all odd $k\ge3$. For $k\ge11$ every $T\in Q_k$ admits Lemma R with $j=1$ by merging two nearby middle hits. Detours give the small cases, including all 3,072 remaining orbits at $k=9$ [exact computation as a check].
+
 > **Lemma M°°° [open].** Let $k\ge11$ be odd, and let $T\in Q_k$ (one site on each mirror pair, $m-1$ sites on the middle row, (C)) be such that no $(R_d,C_d)$ of Lemma R has an image with $|T'|\le k-2j-2$. Then $H-T$ contains an odd-face $K_4$ subdivision.
 
 By §2 and induction from $k=9$, Lemma M°°° for all $k\ge11$ implies (M), and hence $\tau_{\rm nhp}\ge k-1$, on the square host for every odd $k$.
