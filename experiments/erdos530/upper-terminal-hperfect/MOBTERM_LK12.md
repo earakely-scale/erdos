@@ -29,7 +29,7 @@ The 27 S-atoms alone need only 2 vertices. Adding them to the Lemma F witnesses,
 
 ## 4. What remains [open]
 
-- **τ ≥ 7** needs witnesses that avoid every 6-set hitting the present family. Atoms near $S$ hit by 2 vertices will not do it. The candidates are large witnesses spread across $X$: the no-$S$-chord TAU5-style odd-$K_4$ search (not run here), or S-atoms from balls with more than 40 vertices, which need a cheaper certifier than `census.check_point` (for example `ep3.certify` on a detected $K_4$ subdivision). **[open]**
+- **τ ≥ 7** needs witnesses that avoid every 6-set hitting the present family. Atoms near $S$ hit by 2 vertices will not do it. The candidates are large witnesses spread across $X$: the no-$S$-chord TAU5-style odd-$K_4$ search (not run here), or S-atoms from balls with more than 40 vertices, which need a cheaper certifier than `census.check_point` (for example `ep3.certify` on a detected $K_4$ subdivision). **[open]** *Answered in [MOBTERM_LK25](MOBTERM_LK25.md) (P9bj): 578 more certified odd-$K_4$ witnesses across $X$ give $\tau_{\rm nhp}(H)\ge7$.*
 - **τ = 6**, route (b), needs a 6-set $T$ with $H-T$ h-perfect. Since $H-T$ still has more than 2,400 vertices, this needs a structural h-perfection proof. **[open]**
 - ν (P9av), minimality (P9au), $L\le10$ (P9as) and fractional τ* are out of scope.
 

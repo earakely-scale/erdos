@@ -1,0 +1,12 @@
+H = G[X] + S: |X| = 2473, |E(G[X])| = 2583, |S| = 187
+A. clean certified Lemma F witnesses (mobterm_lk9, unchanged): 124
+   S-atoms (MOBTERM_LK12 procedure, re-run, each re-certified by census.check_point): 27, sizes [8, 8, 8, 10, 10, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 13, 14, 14, 14, 14, 15, 16, 18, 18, 22, 22]; A has 151 witnesses
+B. rectangle routings: 3448 odd K4 subdivisions of the grid, 1054 with no S edge in the image, 630 distinct certified, 547 not already in A
+C. hard-coded cutting-plane witnesses: 31, each re-certified (no S edge, exact K4 subdivision, ep3.certify w.x > alpha_w), sizes [520, 564, 470, 391, 584, 620, 553, 454, 537, 643, 545, 547, 634, 495, 624, 544, 584, 640, 424, 566, 653, 443, 613, 686, 416, 311, 494, 507, 529, 440, 492]
+   minimum hitting set of A (151 witnesses, HiGHS, mip_gap 0.0): 6
+   minimum hitting set of A+B (698 witnesses, HiGHS, mip_gap 0.0): 6
+   minimum hitting set of A+B+C (729 witnesses, HiGHS, mip_gap 0.0): 7
+D. family 729 witnesses; HiGHS minimum hitting set 7, hitting asserted: [14388, 18617, 19536, 21291, 21336, 23046, 24684]
+   solver-free check: 316 incidence classes, 100 maximal; no 6-set hits the family, a 7-set does
+   => tau_nhp(H) >= 7   [exact computation + paper proof]
+ALL CHECKS PASSED
