@@ -95,6 +95,8 @@ The evidence and the natural next route:
 - **Evidence:** it holds at $k=5,7$ (24 and 9,096 orbits, settled by §3) [exact computation], and on a random sample at $k=9$ [sampled computation].
 - **Next route:** every witness at $k=5,7$ lies in a partial frame of at most 3 rows and 3 columns, and only 14 orbits at $k=7$ need 3+3. So it is natural to prove Lemma M°° by a bounded case analysis on the positions of $T$'s sites on $\le3$ rows and $\le3$ columns, with an explicit rerouting for each occupied line. That case analysis is not done here.
 
+**Update (P9al, [MOBTERM_TAU8.md](MOBTERM_TAU8.md)):** a deletion lemma (Lemma R: delete $j$ mirror pairs and $2j$ columns, reduce to $k-2j$) reduces Lemma M°° to the class $Q_k$: one site on each mirror pair and $m-1$ sites on the middle row. At $k=9$ all 93,280 orbits of $Q_9$ are settled (90,208 by Lemma R, 3,072 by partial frames). So **(M) holds at $k=9$** [paper proof + exact computation]. The part still open is Lemma M°°° for $k\ge11$ (MOBTERM_TAU8 §4).
+
 What this changes for (M): (M), and hence $\tau_{\rm nhp}\ge k-1$ on the square host, is now settled by explicit witnesses at $k=3$ (MOBTERM_TAU6), $k=5$ and $k=7$ [exact computation]. The earlier MILP values at $k\le11$ (MOBTERM_TAU2–5) already covered these cases. For all odd $k$ it remains reduced to Lemma M°°.
 
 ## Reproduce

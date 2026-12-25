@@ -1,0 +1,14 @@
+Lemma R subdivisions checked (paths of H, internally disjoint, closure counts kept): 9263 (k=7,9: j<=2; k=11: j<=3)
+k=7: class Q_k: 12768 sets (of the 57624 with one site per mirror pair and m-1 on the middle row; the rest fail (C)), 912 Aut-orbits of size 2k
+  orbits settled by Lemma G: 0 (G needs the middle row free)
+  Lemma R: settled with j=1 (to k'=5): 600; with j=2 (to k'=3): 0; left: 312
+  every orbit Lemma R leaves has an odd-face K4 in a partial frame of H - T, replayed on all 4368 sets
+  (tier, T-sites on the frame): [(((2, 2), 0), 129), (((2, 2), 1), 93), (((3, 2), 1), 88), (((3, 2), 2), 2)]; max search nodes 13638
+  Lemma R lifted and verified by ep2.verify_k4 in H, avoiding T: 600 reduced orbits (all)
+k=9: class Q_k: 1679040 sets (of the 8817984 with one site per mirror pair and m-1 on the middle row; the rest fail (C)), 93280 Aut-orbits of size 2k
+  orbits settled by Lemma G: 0 (G needs the middle row free)
+  Lemma R: settled with j=1 (to k'=7): 90208; with j=2 (to k'=5): 0; left: 3072
+  every orbit Lemma R leaves has an odd-face K4 in a partial frame of H - T, replayed on all 55296 sets
+  (tier, T-sites on the frame): [(((2, 2), 0), 1176), (((2, 2), 1), 1160), (((2, 2), 2), 56), (((3, 2), 1), 674), (((3, 2), 2), 6)]; max search nodes 162858
+  Lemma R lifted and verified by ep2.verify_k4 in H, avoiding T: 300 reduced orbits (seeded sample of 300)
+k=11: class Q_11 has at most C(11,4)*22^5 = 1700698560 sets (before (C)); not searched here
