@@ -1,0 +1,17 @@
+controls: C5 (11 vertices) and K4 (5) pass; W5 fails with vertex (2/5 x5; hub 1/5)   [exact computation]
+F (mobterm_lk16.replay_full, L = 10): |U∩X| = 2403, |E(F)| = 3077
+3. |T| = 67 = |T_LK24| - 5; put back [20136, 14788, 20709, 20918, 21482]
+   F - T has 361 blocks; clique cutsets used: [(2, 22)] (size: count)
+   certified pieces: [('almost bipartite', 4), ('bipartite', 11), ('clique', 364), ('h-perfect (exact HSTAB)', 4)]
+   exact-class pieces (vertices, edges, HSTAB vertices = stable sets): [(6, 10, 12), (6, 12, 10), (12, 21, 155), (15, 34, 354)]
+   => F - T is h-perfect and tau_nhp(F) <= 67   [exact computation + paper proof]
+   T = [-24513, -24079, -23119, -21988, -21295, -20924, -19704, -19567, -19351, -19338, 12505, 12687, 12705, 13078, 13278, 13442, 13642, 13660, 13669, 13824, 14024, 14042, 14242, 14397, 14606, 14615, 14779, 14806, 14815, 15006, 15161, 15388, 15570, 15734, 15934, 15961, 16307, 16534, 16689, 16725, 16880, 17298, 17453, 17644, 17871, 18217, 18408, 18444, 18635, 18790, 18981, 19208, 19363, 19590, 19772, 19963, 20536, 20909, 21282, 21300, 21864, 22246, 22437, 22819, 23127, 24846, 28087]
+4. the other LK24 section 3 sites, put back one at a time into F - T:
+   v = 12505: uncertified pieces of sizes [12]; the 12-vertex piece has the HSTAB vertex {11932: '2/3', 12123: '1/3', 12314: '1/3', 12505: '1/3', 12696: '1/3', 12887: '1/3', 13269: '2/3', 13651: '1/3'} (others 0) => F - (T - v) not h-perfect
+   v = 12687: uncertified pieces of sizes [11, 1842]; the 11-vertex piece has the HSTAB vertex {12496: '1/3', 12687: '1/3', 12878: '1/3', 13069: '1/3', 13260: '1/3', 14215: '2/3', 14788: '1/3', 14979: '2/3'} (others 0) => F - (T - v) not h-perfect
+   v = 13078: uncertified pieces of sizes [11]; the 11-vertex piece has the HSTAB vertex {11741: '1/3', 11932: '2/3', 12123: '1/3', 12314: '1/3', 12696: '2/3', 13078: '1/3', 13269: '1/3', 13460: '1/3', 13651: '1/3'} (others 0) => F - (T - v) not h-perfect
+   v = 13642: uncertified pieces of sizes [12]; the 12-vertex piece has the HSTAB vertex {12496: '3/4', 12878: '1/4', 13069: '1/2', 13260: '1/4', 13451: '1/4', 13642: '1/2', 14215: '1/4', 14597: '1/2', 14788: '1/4', 14979: '1/4', 15361: '1/2'} (others 0) => F - (T - v) not h-perfect
+   v = 14024: uncertified pieces of sizes [14]; the 14-vertex piece has the HSTAB vertex {12305: '2/3', 12496: '1/3', 12878: '1/3', 13069: '1/3', 13260: '1/3', 13451: '1/3', 13833: '2/3', 14024: '1/3'} (others 0) => F - (T - v) not h-perfect
+   v = 14606: uncertified pieces of sizes [13]; the 13-vertex piece has the HSTAB vertex {11932: '2/3', 12123: '1/3', 12314: '1/3', 12696: '1/3', 12887: '2/3', 13269: '1/3', 13651: '1/3', 14033: '1/3', 14606: '1/3'} (others 0) => F - (T - v) not h-perfect
+SUMMARY: 9 <= tau_nhp(F) <= 67  (MOBTERM_LK24: <= 72; lower bound 9 from MOBTERM_LK23)
+ALL CHECKS PASSED
