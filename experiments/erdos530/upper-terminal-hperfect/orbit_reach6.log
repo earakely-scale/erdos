@@ -1,0 +1,60 @@
+q=  101 c=1 v=0 N=10200: (N,2N] has 10200 sites, 101 in N+I (psi_I=0, psi^(N)=q-1), X_max=20204 = N+10004 (1.980784 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 7.95 = 0.791 sqrt(q), max E'(q,w) = 2750 (E(q) = 2825); zeros off N+I: 1524, first at x/N = 1.602255 (1 - eps with eps*sqrt(q) = 3.997); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.602157; positive sites 8575
+    theta=0.25: min psi_I=12 (0.1188 q, vs (1-theta)^2 (q-3)/4 = 13.8)
+    theta=0.5: min psi_I=3 (0.0297 q, vs (1-theta)^2 (q-3)/4 = 6.1)
+    theta=0.75: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 1.5)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 0.2)
+q=  101 c=1619 v=5606 N=10200: (N,2N] has 10200 sites, 101 in N+I (psi_I=0, psi^(N)=q-1), X_max=20140 = N+9940 (1.974510 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 7.69 = 0.765 sqrt(q), max E'(q,w) = 2750 (E(q) = 2825); zeros off N+I: 1431, first at x/N = 1.702647 (1 - eps with eps*sqrt(q) = 2.988); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.702549; positive sites 8668
+    theta=0.25: min psi_I=11 (0.1089 q, vs (1-theta)^2 (q-3)/4 = 13.8)
+    theta=0.5: min psi_I=4 (0.0396 q, vs (1-theta)^2 (q-3)/4 = 6.1)
+    theta=0.75: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 1.5)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 0.2)
+q=  211 c=1 v=0 N=44520: (N,2N] has 44520 sites, 211 in N+I (psi_I=0, psi^(N)=q-1), X_max=87756 = N+43236 (1.971159 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 11.15 = 0.767 sqrt(q), max E'(q,w) = 4984 (E(q) = 5141); zeros off N+I: 5050, first at x/N = 1.663320 (1 - eps with eps*sqrt(q) = 4.891); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.663297; positive sites 39259
+    theta=0.25: min psi_I=22 (0.1043 q, vs (1-theta)^2 (q-3)/4 = 29.2)
+    theta=0.5: min psi_I=6 (0.0284 q, vs (1-theta)^2 (q-3)/4 = 13.0)
+    theta=0.75: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 3.2)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 0.5)
+q=  211 c=36319 v=3714 N=44520: (N,2N] has 44520 sites, 211 in N+I (psi_I=0, psi^(N)=q-1), X_max=88268 = N+43748 (1.982659 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 11.96 = 0.823 sqrt(q), max E'(q,w) = 4984 (E(q) = 5141); zeros off N+I: 5116, first at x/N = 1.595889 (1 - eps with eps*sqrt(q) = 5.870); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.595867; positive sites 39193
+    theta=0.25: min psi_I=23 (0.1090 q, vs (1-theta)^2 (q-3)/4 = 29.2)
+    theta=0.5: min psi_I=5 (0.0237 q, vs (1-theta)^2 (q-3)/4 = 13.0)
+    theta=0.75: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 3.2)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 0.5)
+q=  503 c=1 v=0 N=253008: (N,2N] has 253008 sites, 503 in N+I (psi_I=0, psi^(N)=q-1), X_max=502778 = N+249770 (1.987202 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 19.19 = 0.856 sqrt(q), max E'(q,w) = 9793 (E(q) = 10170); zeros off N+I: 14299, first at x/N = 1.816824 (1 - eps with eps*sqrt(q) = 4.108); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.816820; positive sites 238206
+    theta=0.25: min psi_I=62 (0.1233 q, vs (1-theta)^2 (q-3)/4 = 70.3)
+    theta=0.5: min psi_I=25 (0.0497 q, vs (1-theta)^2 (q-3)/4 = 31.2)
+    theta=0.75: min psi_I=2 (0.0040 q, vs (1-theta)^2 (q-3)/4 = 7.8)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 1.2)
+q=  503 c=51631 v=60727 N=253008: (N,2N] has 253008 sites, 503 in N+I (psi_I=0, psi^(N)=q-1), X_max=505543 = N+252535 (1.998130 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 18.08 = 0.806 sqrt(q), max E'(q,w) = 9793 (E(q) = 10170); zeros off N+I: 25013, first at x/N = 1.735127 (1 - eps with eps*sqrt(q) = 5.940); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.735123; positive sites 227492
+    theta=0.25: min psi_I=58 (0.1153 q, vs (1-theta)^2 (q-3)/4 = 70.3)
+    theta=0.5: min psi_I=18 (0.0358 q, vs (1-theta)^2 (q-3)/4 = 31.2)
+    theta=0.75: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 7.8)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 1.2)
+q= 1009 c=1 v=0 N=1018080: (N,2N] has 1018080 sites, 1009 in N+I (psi_I=0, psi^(N)=q-1), X_max=2032249 = N+1014169 (1.996158 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 27.59 = 0.869 sqrt(q), max E'(q,w) = 16555 (E(q) = 17311); zeros off N+I: 46010, first at x/N = 1.837746 (1 - eps with eps*sqrt(q) = 5.154); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.837745; positive sites 971061
+    theta=0.25: min psi_I=120 (0.1189 q, vs (1-theta)^2 (q-3)/4 = 141.5)
+    theta=0.5: min psi_I=49 (0.0486 q, vs (1-theta)^2 (q-3)/4 = 62.9)
+    theta=0.75: min psi_I=8 (0.0079 q, vs (1-theta)^2 (q-3)/4 = 15.7)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 2.5)
+q= 1009 c=830549 v=786760 N=1018080: (N,2N] has 1018080 sites, 1009 in N+I (psi_I=0, psi^(N)=q-1), X_max=2033198 = N+1015118 (1.997091 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 35.46 = 1.116 sqrt(q), max E'(q,w) = 16555 (E(q) = 17311); zeros off N+I: 51086, first at x/N = 1.818684 (1 - eps with eps*sqrt(q) = 5.759); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.818683; positive sites 965985
+    theta=0.25: min psi_I=133 (0.1318 q, vs (1-theta)^2 (q-3)/4 = 141.5)
+    theta=0.5: min psi_I=49 (0.0486 q, vs (1-theta)^2 (q-3)/4 = 62.9)
+    theta=0.75: min psi_I=5 (0.0050 q, vs (1-theta)^2 (q-3)/4 = 15.7)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 2.5)
+q= 2003 c=1 v=0 N=4012008: (N,2N] has 4012008 sites, 2003 in N+I (psi_I=0, psi^(N)=q-1), X_max=8015581 = N+4003573 (1.997898 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 35.78 = 0.800 sqrt(q), max E'(q,w) = 27440 (E(q) = 28942); zeros off N+I: 190832, first at x/N = 1.845494 (1 - eps with eps*sqrt(q) = 6.915); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.845494; positive sites 3819173
+    theta=0.25: min psi_I=257 (0.1283 q, vs (1-theta)^2 (q-3)/4 = 281.2)
+    theta=0.5: min psi_I=98 (0.0489 q, vs (1-theta)^2 (q-3)/4 = 125.0)
+    theta=0.75: min psi_I=13 (0.0065 q, vs (1-theta)^2 (q-3)/4 = 31.2)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 5.0)
+q= 2003 c=2647961 v=2814029 N=4012008: (N,2N] has 4012008 sites, 2003 in N+I (psi_I=0, psi^(N)=q-1), X_max=8021712 = N+4009704 (1.999426 N), psi_I=0 beyond; #D = w(w+1)/2 at every site; off N+I: max|psi_I - f psi^(N)| = 46.43 = 1.037 sqrt(q), max E'(q,w) = 27440 (E(q) = 28942); zeros off N+I: 138939, first at x/N = 1.876158 (1 - eps with eps*sqrt(q) = 5.543); psi_I > 0 on (N, N + theta N] off N+I for theta <= 0.876158; positive sites 3871066
+    theta=0.25: min psi_I=264 (0.1318 q, vs (1-theta)^2 (q-3)/4 = 281.2)
+    theta=0.5: min psi_I=108 (0.0539 q, vs (1-theta)^2 (q-3)/4 = 125.0)
+    theta=0.75: min psi_I=17 (0.0085 q, vs (1-theta)^2 (q-3)/4 = 31.2)
+    theta=0.9: min psi_I=0 (0.0000 q, vs (1-theta)^2 (q-3)/4 = 5.0)
+
+Corollary psi_I(x) >= eps^2 (q-3)/4 - eps sqrt((q-1) beta/2) - beta/2 - 1/4, eps = 2 - x/N:
+  q=1e11: eps_0 = 0.639405 = 3.4142 sqrt(beta/q); positive on (N, N + theta N] off N+I for theta < 0.360595
+  q=1e12: eps_0 = 0.39101 = 3.4142 sqrt(beta/q); positive on (N, N + theta N] off N+I for theta < 0.60899
+  q=1e14: eps_0 = 0.143536 = 3.4142 sqrt(beta/q); positive on (N, N + theta N] off N+I for theta < 0.856464
+  q=1e16: eps_0 = 0.0516794 = 3.4142 sqrt(beta/q); positive on (N, N + theta N] off N+I for theta < 0.948321
+  q=1e20: eps_0 = 0.00642578 = 3.4142 sqrt(beta/q); positive on (N, N + theta N] off N+I for theta < 0.993574
+  q=1e30: eps_0 = 3.02642e-05 = 3.4142 sqrt(beta/q); positive on (N, N + theta N] off N+I for theta < 0.99997
+theta_max(q) = 1 - eps_0(q) > 0 (some interval right of N) once q >= 1.194e+10 (to 0.1%)
+ALL CHECKS PASSED
