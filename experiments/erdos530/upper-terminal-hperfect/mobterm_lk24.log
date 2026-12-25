@@ -1,0 +1,9 @@
+F (mobterm_lk16.replay_full, L = 10): |U∩X| = 2403, |E(F)| = 3077
+2. |T| = 72; F - T has 362 blocks; clique cutsets used: [(2, 23), (3, 2)] (size: count)
+   certified pieces: [('almost bipartite', 8), ('bipartite', 11), ('clique', 367), ('series-parallel', 1)]
+   pieces with >= 20 vertices (class, vertices): [(('almost bipartite', 38), 1), (('almost bipartite', 1813), 1), (('bipartite', 27), 1)]
+   => F - T is h-perfect and tau_nhp(F) <= 72   [exact computation + paper proof]
+   T = [-24513, -24079, -23119, -21988, -21295, -20924, -19704, -19567, -19351, -19338, 12505, 12687, 12705, 13078, 13278, 13442, 13642, 13660, 13669, 13824, 14024, 14042, 14242, 14397, 14606, 14615, 14779, 14788, 14806, 14815, 15006, 15161, 15388, 15570, 15734, 15934, 15961, 16307, 16534, 16689, 16725, 16880, 17298, 17453, 17644, 17871, 18217, 18408, 18444, 18635, 18790, 18981, 19208, 19363, 19590, 19772, 19963, 20136, 20536, 20709, 20909, 20918, 21282, 21300, 21482, 21864, 22246, 22437, 22819, 23127, 24846, 28087]
+   |T ∩ T_LK20| = 72
+SUMMARY: 8 <= tau_nhp(F) <= 72  (MOBTERM_LK20: 8 <= tau_nhp(F) <= 90)
+ALL CHECKS PASSED

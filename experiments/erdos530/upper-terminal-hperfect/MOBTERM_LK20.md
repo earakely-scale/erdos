@@ -44,7 +44,8 @@ This gives $\tau^*_{\rm nhp}(F)\ge221/30$, and $\tau_{\rm nhp}(F)\ge\tau^*_{\rm 
   - The certified atoms come only from balls around `4no` ends. A search with radius up to 4 and at most 60 vertices did not finish in 20 min, because `census.holes` grows quickly.
   - Every upper bound here comes from a transversal to simple blocks. $F$'s 613 `4no` edges make the 2-core one large non-bipartite structure, and the OCT is at least about 78 (solver-reported).
   - Shrinking the upper bound needs an h-perfection certificate for larger blocks (for example via clique cutsets of size 2, or exact STAB checks of small blocks). **[open]**
-- **The integral hitting number 9 of the 42-atom family** (solver) would give $\tau\ge9$ once certified, for example by a branch-and-bound proof checked in exact arithmetic. **Answered in [MOBTERM_LK23](MOBTERM_LK23.md):** an exact branch-and-bound with no solver proves the hitting number is exactly 9, so $9\le\tau_{\rm nhp}(F)\le90$.
+  - [MOBTERM_LK24](MOBTERM_LK24.md) (P9bi) lowers the upper bound to $\tau_{\rm nhp}(F)\le72$. It uses clique cutsets (edges, triangles) and series-parallel and almost-bipartite pieces, and lists the remaining small pieces.
+- **The integral hitting number 9 of the 42-atom family** (solver) would give $\tau\ge9$ once certified, for example by a branch-and-bound proof checked in exact arithmetic. **Answered in [MOBTERM_LK23](MOBTERM_LK23.md):** an exact branch-and-bound with no solver proves the hitting number is exactly 9, so $9\le\tau_{\rm nhp}(F)\le90$ (with LK24: $\le72$).
 - Out of scope, as the task says: P9bc/P9bd (Δ, realisability), the $L=11$ host's ν/τ (P9aw–P9bb), and the value of $c$ (LK16 §4 item 2).
 
 No Lean changes. Imported modules (`mobterm_lk16`, `mobterm_lk8`, `mobterm_lk7`, `mobterm_lk9` and their helpers) are unchanged.
