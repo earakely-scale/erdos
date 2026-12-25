@@ -1,0 +1,13 @@
+Part A: a four-set dies only by an edge inside it, a stored triple inside it, or a vertex leaving U; the run stops only with el4 empty.  So any host ending with X inside U and no triple stored inside X has (N): every pair of X in < T4 H'-edge-free additive four-sets on X
+Part B: |X|=2473, |E(G[X])|=2583, D=191, T1=11, T4=1936; 395 pairs with >= T4 four-sets on X, |P_X|=347 with >= T4 G[X]-edge-free ones; pool 699526 four-sets
+  excess x_p: min 2, median 74, max 325, total 32731; differences of P_X [(1719, 306), (382, 36), (573, 3), (3438, 2)]
+Part C: covering LP over all 759030 pairs of X in a pool four-set with a heavy pair: min 89.03, so every S' satisfying (N) has |S'| >= 90
+  mobterm_lk10_S138.txt: |S'|=138 satisfies (N) exactly (worst load 1935 < 1936), max H'-degree 8 < 11; 1 of its pairs lie outside P_X; differences [(1719, 116), (382, 21), (1137, 1)]
+  S' inside P_X: the relaxed MILP (a four-set killed by two chosen edges counted twice, so a lower bound) has optimum 135; mobterm_lk10_S138P.txt is an exact cover inside P_X with |S'|=138 (worst load 1935, max degree 8).  So 135 <= min |S'| <= 138 there, against 187 for LK6's host
+  forced pairs: 52 pairs of P_X lie in every S' with |S'| <= 138 (margin x_p - adj_p > 138), largest margin 277; the forced set alone gives 0 short bad odd cycles
+Part D: all 2473 vertices of X lie in a non-bipartite block of G[X], so no odd cycle of any H' misses every odd cycle of G[X]; the test that matters is two vertex-disjoint odd cycles in H'
+  S' inside P_X: 16 pairs p have x_p > sum over other pairs e of P_X of min(c_pe, x_p), so lie in every such cover; 13 of them, e.g. (18235, 18617), are (a, a+2D) with a, a+D, a+2D a triangle of G[X]+p and G[X] minus it non-bipartite.  So every S' inside P_X satisfying (N) gives H' two vertex-disjoint odd cycles
+  LK6 S (187): 238 triangles/5-cycles C through S' with G[X]-V(C) non-bipartite (26 use one S' edge); first [(15752, 17471), (16134, 17853), (17471, 17853)]
+  S138P (inside P_X): 171 triangles/5-cycles C through S' with G[X]-V(C) non-bipartite (22 use one S' edge); first [(15943, 17662), (16325, 18044), (17662, 18044)]
+  S138: 164 triangles/5-cycles C through S' with G[X]-V(C) non-bipartite (21 use one S' edge); first [(15943, 17662), (16325, 18044), (17662, 18044)]
+ALL CHECKS PASSED
