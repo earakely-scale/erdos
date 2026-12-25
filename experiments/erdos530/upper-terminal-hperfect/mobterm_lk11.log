@@ -1,0 +1,8 @@
+H = G[X] + S: |X| = 2473, |E(G[X])| = 2583, |S| = 187
+1. blocks of H: 1; the only block has 2473 vertices and 2770 edges, contains all 187 S edges, bipartite: False
+2. G[X] - T_G is bipartite for |T_G| = 11 (checked): T_G = [16089, 17817, 17826, 19554, 19572, 21282, 21300, 21327, 23028, 23037, 23055]
+   H - T_H is bipartite for |T_H| = 22 (checked): T_H = [10977, 12687, 14406, 16134, 17662, 17853, 18426, 18617, 19190, 19372, 19390, 19563, 19581, 19763, 19954, 20527, 20718, 21291, 23010, 24729, 26457, 28185]
+   T_H touches 17 S vertices, |T_H & T_G| = 0
+   => nu_nhp(H) <= 22 and tau_nhp(H) <= 22   [paper proof + exact computation]
+SUMMARY: 2 <= nu_nhp(H) <= 22;  6 <= tau_nhp(H) <= 22   (lower bounds from MOBTERM_LK9)
+ALL CHECKS PASSED

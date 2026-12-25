@@ -29,6 +29,7 @@ Any $T$ with $H-T$ h-perfect meets every certified witness, because h-perfection
 ## 4. What remains [open]
 
 - **ν.** The gap between 2 and 73 comes from the one non-bipartite $S$-block. The 5 local atoms pairwise intersect, which suggests that $\nu_{\rm nhp}(H)$ is small, perhaps 2. A proof needs either a much smaller $T'$ or a structural argument, for example that every type-2 witness meets a fixed small set of $S$-regions. **[open]**
+  - Follow-up: [MOBTERM_LK11](MOBTERM_LK11.md) (P9av) lowers both upper bounds to $\nu_{\rm nhp}(H)\le\tau_{\rm nhp}(H)\le22$ with an odd cycle transversal of $H$ (here $H$ is a single block).
 - **τ.** A larger certified family would raise the lower bound: TAU5-style odd-$K_4$ search in $H$ restricted to witnesses with no $S$ chord, plus atoms from balls larger than 40 vertices. Ball enumeration and shrinking took about 1 min here. **[open]**
 - For $c$, the $L=11$ host helps only if $\tau/\nu$ is large. With $\nu\ge2$ and $\tau\le97$, $\tau/\nu\le48.5$ is possible in principle, and $\tau/\nu\ge3$ already needs $\tau\ge3\nu$. **[open]**
 
