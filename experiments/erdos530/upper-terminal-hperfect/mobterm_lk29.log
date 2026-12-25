@@ -1,0 +1,9 @@
+H (mobterm_lk7.build, L = 11): |X| = 2473, |E(G[X])| = 2583, |S| = 187
+1. T = T_H(LK11) - {19390}, |T| = 21
+2. H - T has 169 blocks; clique cutsets used: [] (size: count)
+   certified pieces: [('almost bipartite', 1), ('bipartite', 3), ('clique', 165)]
+   pieces with >= 20 vertices (class, vertices): [(('almost bipartite', 2278), 1)]
+   H - T is not bipartite; H - T - 19390 is bipartite (19390 is an apex)
+   => H - T is h-perfect and tau_nhp(H) <= 21   [exact computation + paper proof]
+SUMMARY: 7 <= tau_nhp(H) <= 21  (MOBTERM_LK25 lower bound; LK11 upper bound was 22)
+ALL CHECKS PASSED
