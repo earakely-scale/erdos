@@ -1,0 +1,36 @@
+(1) every affine image, p = 5, 7, 11, 13, every site x in (n, 2n] (brute force = hyperbola routine; Lemma 1_R; Lemma Z_R; Theorem A'_R; corollary):
+  p= 5 n= 20: 320 images, all checks at all 20 sites each; max dev = 0.989 <= max_w E'_R = 73.3; dev/sqrt p = 0.442; min 2n - X_max = 3; images with X_max <= n: 120
+  p= 7 n= 42: 1008 images, all checks at all 42 sites each; max dev = 1.420 <= max_w E'_R = 120.6; dev/sqrt p = 0.537; min 2n - X_max = 3; images with X_max <= n: 108
+  p=11 n=110: 17600 images, all checks at all 110 sites each; max dev = 2.553 <= max_w E'_R = 216.8; dev/sqrt p = 0.770; min 2n - X_max = 4; images with X_max <= n: 0
+  p=13 n=156: 29952 images, all checks at all 156 sites each; max dev = 2.894 <= max_w E'_R = 264.6; dev/sqrt p = 0.803; min 2n - X_max = 3; images with X_max <= n: 0
+(2) p = 17..47: every primitive root (u=1, v=0) + 30 random (g, u, v), brute force included:
+  p=17 n= 272: 38 images: max dev = 2.978; dev/sqrt p = 0.722; min 2n - X_max = 11
+  p=19 n= 342: 36 images: max dev = 3.502; dev/sqrt p = 0.803; min 2n - X_max = 6
+  p=23 n= 506: 40 images: max dev = 3.389; dev/sqrt p = 0.707; min 2n - X_max = 13
+  p=29 n= 812: 42 images: max dev = 4.575; dev/sqrt p = 0.850; min 2n - X_max = 12
+  p=31 n= 930: 38 images: max dev = 4.201; dev/sqrt p = 0.754; min 2n - X_max = 17
+  p=37 n=1332: 42 images: max dev = 5.618; dev/sqrt p = 0.924; min 2n - X_max = 17
+  p=41 n=1640: 46 images: max dev = 5.411; dev/sqrt p = 0.845; min 2n - X_max = 38
+  p=43 n=1806: 42 images: max dev = 5.963; dev/sqrt p = 0.909; min 2n - X_max = 45
+  p=47 n=2162: 52 images: max dev = 5.492; dev/sqrt p = 0.801; min 2n - X_max = 22
+(3) half Lemma F on (n, 2n]: D_x = [1,n]^2 minus T_x, so sum_(k!=0)|hat 1_D| = sum_(k!=0)|hat 1_T_x| <= Lam/2:
+  p= 5 n= 20: max_x sum_(k!=0)|hat 1_D| = 4.167 <= Lam/2 = 13.384; #D_x = w(w+1)/2
+  p= 7 n= 42: max_x sum_(k!=0)|hat 1_D| = 5.737 <= Lam/2 = 19.168; #D_x = w(w+1)/2
+  p=11 n=110: max_x sum_(k!=0)|hat 1_D| = 8.091 <= Lam/2 = 28.403; #D_x = w(w+1)/2
+  p=13 n=156: max_x sum_(k!=0)|hat 1_D| = 9.035 <= Lam/2 = 32.228; #D_x = w(w+1)/2
+(4) larger p, every site of (n, 2n] (hyperbola routine, Lemma 1_R at every residue):
+  p= 101 g=2 u=1 v=0: X_max/n = 1.9685; dev = 8.89 (dev/sqrt p = 0.884) <= E'_R = 2046; first 0 off n+I at x/n = 1.6905 (eps sqrt p = 3.11); min psi_I on (n, n+theta n] off n+I: 0.25: 13, 0.5: 4, 0.75: 0, 0.9: 0 (vs (p-5)/16 = 6.0 at 0.5)
+  p= 101 g=2 u=7001 v=9512: X_max/n = 1.9310; dev = 5.77 (dev/sqrt p = 0.574) <= E'_R = 2046; first 0 off n+I at x/n = 1.5388 (eps sqrt p = 4.63); min psi_I on (n, n+theta n] off n+I: 0.25: 11, 0.5: 1, 0.75: 0, 0.9: 0 (vs (p-5)/16 = 6.0 at 0.5)
+  p= 211 g=2 u=1 v=0: X_max/n = 1.9922; dev = 11.55 (dev/sqrt p = 0.795) <= E'_R = 3855; first 0 off n+I at x/n = 1.6486 (eps sqrt p = 5.10); min psi_I on (n, n+theta n] off n+I: 0.25: 23, 0.5: 7, 0.75: 0, 0.9: 0 (vs (p-5)/16 = 12.9 at 0.5)
+  p= 211 g=2 u=41621 v=1285: X_max/n = 1.9932; dev = 9.86 (dev/sqrt p = 0.678) <= E'_R = 3855; first 0 off n+I at x/n = 1.6650 (eps sqrt p = 4.87); min psi_I on (n, n+theta n] off n+I: 0.25: 24, 0.5: 7, 0.75: 0, 0.9: 0 (vs (p-5)/16 = 12.9 at 0.5)
+  p= 503 g=5 u=1 v=0: X_max/n = 1.9964; dev = 18.90 (dev/sqrt p = 0.843) <= E'_R = 7830; first 0 off n+I at x/n = 1.7552 (eps sqrt p = 5.49); min psi_I on (n, n+theta n] off n+I: 0.25: 56, 0.5: 16, 0.75: 1, 0.9: 0 (vs (p-5)/16 = 31.1 at 0.5)
+  p= 503 g=5 u=126795 v=37447: X_max/n = 1.9905; dev = 15.81 (dev/sqrt p = 0.705) <= E'_R = 7830; first 0 off n+I at x/n = 1.7578 (eps sqrt p = 5.43); min psi_I on (n, n+theta n] off n+I: 0.25: 55, 0.5: 22, 0.75: 1, 0.9: 0 (vs (p-5)/16 = 31.1 at 0.5)
+  p=1009 g=11 u=1 v=0: X_max/n = 1.9950; dev = 24.63 (dev/sqrt p = 0.775) <= E'_R = 13495; first 0 off n+I at x/n = 1.8180 (eps sqrt p = 5.78); min psi_I on (n, n+theta n] off n+I: 0.25: 122, 0.5: 49, 0.75: 7, 0.9: 0 (vs (p-5)/16 = 62.8 at 0.5)
+  p=1009 g=11 u=688759 v=461737: X_max/n = 1.9958; dev = 31.72 (dev/sqrt p = 0.999) <= E'_R = 13495; first 0 off n+I at x/n = 1.8098 (eps sqrt p = 6.04); min psi_I on (n, n+theta n] off n+I: 0.25: 116, 0.5: 42, 0.75: 5, 0.9: 0 (vs (p-5)/16 = 62.8 at 0.5)
+(5) L_p(1) > 0 for every p >= 134364677 (= 1.3436e+08; least integer, H bounded above; -L_p(1)/p decreasing on [100, 1e20], 4000-point grid); ORBIT_REACH8's [1,n] threshold is 7.6192e+08
+  p = 1e+10: eps_0 = 0.4176, theta_max = 1 - eps_0 = 0.5824; eps_0 / sqrt(Lam sqrt p / p) = 2.0000
+  p = 1e+12: eps_0 = 0.1581, theta_max = 1 - eps_0 = 0.8419; eps_0 / sqrt(Lam sqrt p / p) = 2.0000
+  p = 1e+14: eps_0 = 0.0582, theta_max = 1 - eps_0 = 0.9418; eps_0 / sqrt(Lam sqrt p / p) = 2.0000
+  p = 1e+16: eps_0 = 0.0210, theta_max = 1 - eps_0 = 0.9790; eps_0 / sqrt(Lam sqrt p / p) = 2.0000
+  p = 1e+20: eps_0 = 0.0026, theta_max = 1 - eps_0 = 0.9974; eps_0 / sqrt(Lam sqrt p / p) = 2.0000
+ALL CHECKS PASSED

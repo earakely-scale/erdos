@@ -125,7 +125,7 @@ against the bound $4+2/\sqrt p$ (4.29–4.89). A random affine image gives the s
 - **[paper proof]** Theorem A$_R$ holds for every affine image of every Ruzsa set, with error $O(\sqrt p\log^2p)$ and no exceptional site.
 - **[open]** Three things stay open:
   - whether the $\log^2 p$ is real (measured: $1.1$–$1.5\sqrt p$);
-  - sites $x\in(n,M]$, which P8s handles for Bose;
+  - sites $x\in(n,M]$, which P8s handles for Bose. **Done in [ORBIT_REACH9](ORBIT_REACH9.md) (P8v):** zero set $n+I$ and $x>X_{\max}$, and Theorem A$'_R$ with error $(4\sqrt p+2)\Lambda/4+(p-3)w/(4n^2)$ elsewhere on $(n,2n]$;
   - general Sidon $I$, and the full chain.
 
 ## Reproduce
