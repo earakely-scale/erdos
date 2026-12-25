@@ -1,0 +1,10 @@
+F (mobterm_lk16.replay_full, L = 10): |U∩X| = 2403, |E(F)| = 3077
+2. 56 new vertex sets A in U, each with F[A] certified not h-perfect (mobterm_lk7.certify_exact: census.check_point, w = 1, rational x, w.x > alpha); (size, w.x, alpha): [((6, '7/3', 2), 4), ((8, '10/3', 3), 5), ((9, '10/3', 3), 1), ((10, '13/3', 4), 11), ((11, '17/4', 4), 2), ((12, '16/3', 5), 7), ((12, '26/5', 5), 1), ((13, '16/3', 5), 2), ((13, '21/4', 5), 2), ((13, '31/6', 5), 4), ((14, '19/3', 6), 5), ((14, '31/5', 6), 1), ((15, '19/3', 6), 2), ((15, '25/4', 6), 1), ((15, '37/6', 6), 1), ((16, '22/3', 7), 4), ((17, '36/5', 7), 1), ((18, '29/4', 7), 1), ((19, '41/5', 8), 1)]
+   22 of them avoid LK23's hitting set S = [12314, 13642, 13660, 14233, 14624, 15543, 16307, 17489, 20127]
+3. family: 42 LK20 atoms (imported) + 56 new = 98 atoms, union 129 vertices
+4. mobterm_lk23.BB: no hitting set of size <= 11  (nodes 11057138, pruned empty 0, pruned packing 1426425)
+   k = 12: hitting set found (nodes 79761) and checked to meet all 98 atoms: S = [12887, 14024, 14042, 14051, 14215, 14233, 14779, 15961, 16498, 16916, 18026, 18217]
+   => the hitting number of the 98-atom family is exactly 12   [exact computation]
+   => tau_nhp(F) >= 12   [exact computation + paper proof]  (LK23: 9 <= tau_nhp(F) <= 90)
+SUMMARY: 12 <= tau_nhp(F) <= 90
+ALL CHECKS PASSED

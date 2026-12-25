@@ -28,6 +28,8 @@ As a check outside the check path, SciPy's `milp` also gives 9 for this hitting-
 
 ## 3. What remains [open]
 
+*Answered in part by [MOBTERM_LK27](MOBTERM_LK27.md) (P9bm): new certified atoms avoiding $S$ raise the bound to $\tau_{\rm nhp}(F)\ge12$.*
+
 - **$9\le\tau_{\rm nhp}(F)\le90$.** The 42 atoms cannot give more than 9, because $S$ meets them all. Getting $\tau\ge10$ needs new certified atoms that avoid every size-9 hitting set, $S$ in particular, for example atoms in $F-S$ that the LK16 W2 ball search missed. `certify_exact` would then certify them, and this script would rerun with them. **[open]** (outcome (c), not attempted)
 - Out of scope, as the task says: the upper bound 90 and the OCT (LK20 §4 item 1), the value of $c$ (LK16 §4 item 2), the $L=11$ host (P9aw–P9bf), and P9bg (MOBTERM_LK22).
 
