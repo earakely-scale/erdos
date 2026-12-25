@@ -67,6 +67,7 @@ Cost: 224 s wall time and 9.9 GB peak RSS (GNU time) on the shared machine. The 
 - **Odd atom sizes**: $\Theta(L^{a-2})$ vs $O(L^{a-1})$.
   → Settled in [SIGFOLD7](SIGFOLD7.md): blown-up odd antiholes give $\Theta_a(L^{a-1})$ for every odd $a\ge7$; $a\le5$ has no atom.
 - **A merged cover bound** (SIGFOLD5 §4 item 2). After item 4 above, any $o(m)$ route through signatures must merge classes, e.g. by charging to the hub. Here one hub per copy covers every hub-wheel. Whether $B_{t,r}$ has other atoms avoiding the hub (blown-up odd cycles with twins) is not decided here.
+  - *Settled for this family in [SIGFOLD8](SIGFOLD8.md) (P8p):* $B_{t,r}-$hub is h-perfect (replication lemma), so every atom contains the hub and $\tau_{\rm nhp}=kT$ on these outputs; the general merged-cover question stays [open].
 - **(T3)/(T4) and reachability** of DENSITY-type hosts, unchanged.
 
 ## Reproduce

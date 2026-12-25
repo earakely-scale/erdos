@@ -1,0 +1,18 @@
+SIGFOLD8: is B_{t,r} - hub (C_{2r+1} blown up by independent t-sets) h-perfect?
+
+## Part A: twomap.h_facet_report on R_{t,r} = B_{t,r} - hub (qhull proposals, exact checks)
+  R_(t=1,r=2): n = 5, stable sets 11, every STAB facet is x>=0 / edge / odd hole: h-perfect
+  R_(t=2,r=2): n = 10, stable sets 61, every STAB facet is x>=0 / edge / odd hole: h-perfect
+  R_(t=1,r=3): n = 7, stable sets 29, every STAB facet is x>=0 / edge / odd hole: h-perfect
+  R_(t=1,r=4): n = 9, stable sets 76, every STAB facet is x>=0 / edge / odd hole: h-perfect
+
+## Part B: control, h_facet_report on B_{t,r} (with hub) finds a non-trivial facet
+  B_(t=1,r=2): n = 6, a non-clique/non-hole facet w (hub 1, rim values ['1/2']), max_S w(S) = 1, x = 1/3 obeys all 21 clique and 1 odd-hole rows, w.x = 7/6 > 1
+  B_(t=1,r=3): n = 8, a non-clique/non-hole facet w (hub 1, rim values ['1/3']), max_S w(S) = 1, x = 1/3 obeys all 29 clique and 1 odd-hole rows, w.x = 10/9 > 1
+
+## Part C: the replication step of section 1 in exact arithmetic
+  R_(t=2,r=2): 32 odd holes, all transversals; 40 random points x of the h-polytope x 5 weights: w.x <= sum W_i y_i <= alpha_w
+  R_(t=3,r=2): 243 odd holes, all transversals; 40 random points x of the h-polytope x 5 weights: w.x <= sum W_i y_i <= alpha_w
+  R_(t=2,r=3): 128 odd holes, all transversals; 40 random points x of the h-polytope x 5 weights: w.x <= sum W_i y_i <= alpha_w
+
+all assertions passed
