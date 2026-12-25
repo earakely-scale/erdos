@@ -46,6 +46,7 @@ So this search does not give a third disjoint witness. As with LK6's host (5 ato
 
 - An upper bound on $\nu_{\rm nhp}(H')$ much below 44, for example an odd cycle transversal of $H'$ found by MOBTERM_LK11's MILP (which gives $\nu\le\tau\le|T|$), a smaller $T'$ found by a MILP over odd-$S'$-cycle hitting, or a structural argument.
 - A $\tau_{\rm nhp}(H')$ lower bound from certified witnesses that stay induced in $H'$, as in MOBTERM_LK9 §2 / P9aw.
+- *Update (P9bf, [MOBTERM_LK21](MOBTERM_LK21.md)):* odd cycle transversals of size 21 give $\nu\le\tau\le21$ for both covers, and the LK12 family re-run on $H'$ gives $\tau\ge7$ for both covers.
 
 No Lean changes. Imported modules (`ep2`, `ep3`, `census`, `mobterm_lk4`, `mobterm_lk7`, `mobterm_lk9`, `mobterm_tau6`) are unchanged.
 
