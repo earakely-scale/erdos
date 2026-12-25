@@ -1,0 +1,4 @@
+pool: 6226269 G[X]-edge-free four-sets, 2493113 pairs in them; 4879 heavy non-edges in the pool, 4639 with load >= T4=1600 (max 2260), total excess 729150; A has 25098264 nonzeros
+certificate (cap 4): 532 rows with Y>0, sum Y_p ex_p = 58972889255 > sum_v b_v Z_v = 51597829164 (margin 7375060091); W_e <= Z_u + Z_v on all 2270420 pool pairs with both ends of G-degree < 4
+Answer: no H ⊇ G[X] with max degree <= 4 has every heavy-pair load < T4; with LK15's cap-6 H, the minimum max degree is 5 or 6
+ALL CHECKS PASSED
