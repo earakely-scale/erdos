@@ -22,7 +22,7 @@ So $\sum_pY_pe_p>\sum_vb_vZ_v$ rules out every such $S$.
 
 ## 3. Cap 5 [open]
 
-- **The same relaxation does not rule out Δ ≤ 5.** At cap 5 the covering LP on the top 150,000 columns has slack 0 (HiGHS, 507 s, solver output and not certified). So no certificate of this kind exists for cap 5.
+- **The same relaxation does not rule out Δ ≤ 5.** At cap 5 the covering LP on the top 150,000 columns has slack 0 (HiGHS, 507 s, solver output and not certified). *Correction:* that LP had no bound $x\le1$. With the bound, it is still feasible, now checked exactly in [MOBTERM_LK22](MOBTERM_LK22.md) §2, so no certificate of this kind exists for cap 5.
 - **Every single row is easy** [exact computation, development script]. For each row, the bound $\sum_v b_v\max_{f\ni v}A[p,f]/2$ is at least 15.5 $e_p$ at cap 5 (5.3 $e_p$ at cap 4). The obstruction is global competition for the degree budget, not a single pair.
 - **Heuristics at cap 5 all stall.** LK15's greedy leaves 97 loaded pairs. Degree-penalised greedies leave 87–100. Add/swap local search reaches excess 1,548 with about 85 loaded pairs, and annealing (three runs of 16–25 min) reaches excess ≥ 1,582. In every stalled state, every remaining loaded pair has both ends at degree 5, and about 2,124 vertices are saturated. This is evidence, not proof, that Δ = 6 is the minimum.
 - **Remaining statement:** is there $S$ with $\deg_S\le5-\deg_G$ that kills enough four-sets? Settling it needs the exact four-set-level model ($q_Q\le\sum_{f\subset Q}x_f$, about 8M incidences) or a SAT/MILP proof, which is more than one turn's budget. **[open]**

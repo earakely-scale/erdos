@@ -1,0 +1,5 @@
+LK19 system: 4639 rows, total excess 729150, 2493113 pool pairs, A has 25098264 nonzeros
+union-bound LP (cap 5, 0<=x<=1): x = X/1000000 on 4057 pairs (2531 at x=1), sum x = 3093151990/1000000; every row met (min slack 0/1000000, 1 rows tight); vertex budget used 6186303980/1000000 of 7199000000/1000000, 1882 sites saturated
+four-set model at the same x: 4602 of 4639 rows met; 37 short, total shortfall 24759923/1000000 of total excess 729150
+Answer: the cap-5 union-bound LP is feasible, so no LK19-type Farkas certificate rules out Δ(H) <= 5; cap 5 stays open
+ALL CHECKS PASSED
