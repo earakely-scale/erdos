@@ -22,6 +22,7 @@ Labels: **[paper proof]**, **[exact computation]**, **[open]**.
 
   So (b) fails on these cores: no counterexample at $\ell=26$ comes within a factor of 60 of $\ell^3$.
 - **[open]** The bound is about 10–32× above the exact loads. A sharper count would track the exact residue condition $r_1+r_2-r_3-r_4=\kappa$ inside the blocks, which the measured ≈0.2 N² relation density suggests. Also open: cores with $C^*>2\ell$. The active layout's own assertion $3\max|{\rm site}|<M/12$ already caps $N$ at about $4\ell^2$ at $\ell=26$: a 5-label layout fails it. So $C^*$ is computed per core, and no general a-priori bound below $2\ell$ is claimed.
+  - Residue-aware count: [REACHIND14.md](REACHIND14.md) (P5s) proves $\mathrm{load}(v)=\tfrac14\sum_\tau R_\tau(j_v)$ exactly ($W'^*=\sigma^{\rm P}_V$ on all five cores) and halves Theorem 4 (four tuples per four-set, not two).
 
 ## 1. Configurations [paper proof]
 

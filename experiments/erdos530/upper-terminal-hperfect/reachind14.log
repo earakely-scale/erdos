@@ -1,0 +1,80 @@
+# REACHIND14 (t-2ead8177fd): residue-aware P-stray count for the active pad layout, beta in |Lambda|
+1. REACHIND11's five cores, beta = 149, T4 = l^2 = 676
+  INDUCED_B; R112 R117 T37 T112: N=2688 p=2689 blocks=[668, 670, 674, 676]
+    W*(Thm 4')=5392  W'*(Thm 5)=168  sigma^P_V=168  W*/sigma=32.1  (W*/2)/sigma=16.0
+    per type W'=R117/0:70, T37/0:148, T37/1:156, T112/0:148, T112/1:168
+    gap split at type T112/0, worst index, sums over tau: min-terms (= 2W(t))=10784 -> hyperbola j4 in B4: 2960 -> line j2 in B2: 740 -> exact residue: 592
+    every one of the 5376 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 904; sigma^P_V = W'* = 168; halved W*/2 = 2696
+  INDUCED5; T74 T75: N=1352 p=1361 blocks=[676, 676]
+    W*(Thm 4')=2704  W'*(Thm 5)=266  sigma^P_V=266  W*/sigma=10.2  (W*/2)/sigma=5.1
+    per type W'=T74/0:266, T74/1:246, T75/0:263, T75/1:242
+    gap split at type T75/1, worst index, sums over tau: min-terms (= 2W(t))=5408 -> hyperbola j4 in B4: 2684 -> line j2 in B2: 1258 -> exact residue: 968
+    every one of the 2704 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 1896; sigma^P_V = W'* = 266; halved W*/2 = 1352
+  INDUCED5; T51 T100: N=1349 p=1361 blocks=[673, 676]
+    W*(Thm 4')=1346  W'*(Thm 5)=115  sigma^P_V=115  W*/sigma=11.7  (W*/2)/sigma=5.9
+    per type W'=T51/1:63, T100/0:60, T100/1:115
+    gap split at type T100/1, worst index, sums over tau: min-terms (= 2W(t))=2692 -> hyperbola j4 in B4: 1312 -> line j2 in B2: 636 -> exact residue: 460
+    every one of the 2698 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 1320; sigma^P_V = W'* = 115; halved W*/2 = 673
+  INDUCED5; T100 R50 R99: N=2025 p=2027 blocks=[676, 675, 674]
+    W*(Thm 4')=1350  W'*(Thm 5)=86  sigma^P_V=86  W*/sigma=15.7  (W*/2)/sigma=7.8
+    per type W'=R50/1:80, R99/1:80, T100/0:81, T100/1:86
+    gap split at type T100/0, worst index, sums over tau: min-terms (= 2W(t))=2700 -> hyperbola j4 in B4: 864 -> line j2 in B2: 408 -> exact residue: 324
+    every one of the 4050 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 86; halved W*/2 = 675
+  INDUCED5; R19 R56 R112: N=2023 p=2027 blocks=[676, 673, 674]
+    W*(Thm 4')=0  W'*(Thm 5)=0  sigma^P_V=0  W*/sigma=nan  (W*/2)/sigma=nan
+    per type W'=
+    gap split at type R112/1, worst index, sums over tau: min-terms (= 2W(t))=0 -> hyperbola j4 in B4: 0 -> line j2 in B2: 0 -> exact residue: 0
+    every one of the 4046 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 0; halved W*/2 = 0
+   (W*, W'*, sigma^P_V) = [(5392, 168, 168), (2704, 266, 266), (1346, 115, 115), (1350, 86, 86), (0, 0, 0)]; W'* = sigma^P_V (factor 1 <= 3) on all five cores
+2. brute-force validation (T4 = 30, 50)
+  INDUCED_B; R112 R117 T37 T112 T4=30: N=104 p=107 blocks=[22, 24, 28, 30]
+    W*(Thm 4')=224  W'*(Thm 5)=13  sigma^P_V=13  W*/sigma=17.2  (W*/2)/sigma=8.6
+    per type W'=R117/0:2, T37/0:10, T37/1:9, T112/0:13, T112/1:10
+    gap split at type T112/0, worst index, sums over tau: min-terms (= 2W(t))=448 -> hyperbola j4 in B4: 208 -> line j2 in B2: 52 -> exact residue: 52
+    every one of the 208 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 13; halved W*/2 = 112
+  INDUCED_B; R112 R117 T37 T112 T4=50: N=184 p=191 blocks=[42, 44, 48, 50]
+    W*(Thm 4')=384  W'*(Thm 5)=16  sigma^P_V=16  W*/sigma=24.0  (W*/2)/sigma=12.0
+    per type W'=R117/0:7, T37/0:13, T37/1:15, T112/0:15, T112/1:16
+    gap split at type T112/0, worst index, sums over tau: min-terms (= 2W(t))=768 -> hyperbola j4 in B4: 256 -> line j2 in B2: 64 -> exact residue: 60
+    every one of the 368 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 16; halved W*/2 = 192
+  INDUCED5; T74 T75 T4=30: N=60 p=61 blocks=[30, 30]
+    W*(Thm 4')=120  W'*(Thm 5)=12  sigma^P_V=12  W*/sigma=10.0  (W*/2)/sigma=5.0
+    per type W'=T74/0:11, T74/1:11, T75/0:12, T75/1:11
+    gap split at type T75/1, worst index, sums over tau: min-terms (= 2W(t))=240 -> hyperbola j4 in B4: 116 -> line j2 in B2: 56 -> exact residue: 44
+    every one of the 120 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 12; halved W*/2 = 60
+  INDUCED5; T74 T75 T4=50: N=100 p=101 blocks=[50, 50]
+    W*(Thm 4')=200  W'*(Thm 5)=21  sigma^P_V=21  W*/sigma=9.5  (W*/2)/sigma=4.8
+    per type W'=T74/0:21, T74/1:19, T75/0:21, T75/1:20
+    gap split at type T75/1, worst index, sums over tau: min-terms (= 2W(t))=400 -> hyperbola j4 in B4: 196 -> line j2 in B2: 100 -> exact residue: 80
+    every one of the 200 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 21; halved W*/2 = 100
+  INDUCED5; T51 T100 T4=30: N=57 p=59 blocks=[27, 30]
+    W*(Thm 4')=54  W'*(Thm 5)=5  sigma^P_V=5  W*/sigma=10.8  (W*/2)/sigma=5.4
+    per type W'=T51/1:3, T100/0:4, T100/1:5
+    gap split at type T100/1, worst index, sums over tau: min-terms (= 2W(t))=108 -> hyperbola j4 in B4: 56 -> line j2 in B2: 32 -> exact residue: 20
+    every one of the 114 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 5; halved W*/2 = 27
+  INDUCED5; T51 T100 T4=50: N=97 p=97 blocks=[47, 50]
+    W*(Thm 4')=94  W'*(Thm 5)=9  sigma^P_V=9  W*/sigma=10.4  (W*/2)/sigma=5.2
+    per type W'=T51/1:4, T100/0:5, T100/1:9
+    gap split at type T100/1, worst index, sums over tau: min-terms (= 2W(t))=188 -> hyperbola j4 in B4: 96 -> line j2 in B2: 44 -> exact residue: 36
+    every one of the 194 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 16; sigma^P_V = W'* = 9; halved W*/2 = 47
+  INDUCED5; T100 R50 R99 T4=30: N=87 p=89 blocks=[30, 29, 28]
+    W*(Thm 4')=58  W'*(Thm 5)=5  sigma^P_V=5  W*/sigma=11.6  (W*/2)/sigma=5.8
+    per type W'=R50/1:5, R99/1:3, T100/0:4, T100/1:4
+    gap split at type T100/0, worst index, sums over tau: min-terms (= 2W(t))=116 -> hyperbola j4 in B4: 36 -> line j2 in B2: 16 -> exact residue: 16
+    every one of the 174 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 5; halved W*/2 = 29
+  INDUCED5; T100 R50 R99 T4=50: N=147 p=149 blocks=[50, 49, 48]
+    W*(Thm 4')=98  W'*(Thm 5)=10  sigma^P_V=10  W*/sigma=9.8  (W*/2)/sigma=4.9
+    per type W'=R50/1:8, R99/1:10, T100/0:9, T100/1:10
+    gap split at type T100/0, worst index, sums over tau: min-terms (= 2W(t))=196 -> hyperbola j4 in B4: 76 -> line j2 in B2: 36 -> exact residue: 36
+    every one of the 294 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 10; halved W*/2 = 49
+  INDUCED5; R19 R56 R112 T4=30: N=85 p=89 blocks=[30, 27, 28]
+    W*(Thm 4')=0  W'*(Thm 5)=0  sigma^P_V=0  W*/sigma=nan  (W*/2)/sigma=nan
+    per type W'=
+    gap split at type R112/1, worst index, sums over tau: min-terms (= 2W(t))=0 -> hyperbola j4 in B4: 0 -> line j2 in B2: 0 -> exact residue: 0
+    every one of the 170 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 0; halved W*/2 = 0
+  INDUCED5; R19 R56 R112 T4=50: N=145 p=149 blocks=[50, 47, 48]
+    W*(Thm 4')=0  W'*(Thm 5)=0  sigma^P_V=0  W*/sigma=nan  (W*/2)/sigma=nan
+    per type W'=
+    gap split at type R112/1, worst index, sums over tau: min-terms (= 2W(t))=0 -> hyperbola j4 in B4: 0 -> line j2 in B2: 0 -> exact residue: 0
+    every one of the 290 pad sites: 4*load(v) = sum_tau R_tau(j_v); degenerate tuples dropped: 0; sigma^P_V = W'* = 0; halved W*/2 = 0
+ALL CHECKS PASSED
