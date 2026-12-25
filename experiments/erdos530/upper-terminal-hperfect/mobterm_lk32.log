@@ -1,0 +1,11 @@
+controls: C5 (11 vertices) and K4 (5) pass; W5 fails with vertex (2/5 x5; hub 1/5)   [exact computation]
+F (mobterm_lk16.replay_full, L = 10): |U∩X| = 2403, |E(F)| = 3077
+2. |T| = 66 = |T_LK30| - 2 + 1; put back [12505, 13078], added [11932] (not in T_LK24); |T ∩ T_LK24| = 65
+3. F - T has 362 blocks; clique cutsets used: [(2, 22)] (size: count)
+   certified pieces: [('almost bipartite', 3), ('bipartite', 11), ('clique', 365), ('h-perfect (exact HSTAB)', 5)]
+   exact-class pieces (vertices, edges, HSTAB vertices = stable sets): [(6, 10, 12), (6, 12, 10), (11, 21, 80), (12, 21, 155), (15, 34, 354)]
+   => F - T is h-perfect and tau_nhp(F) <= 66   [exact computation + paper proof]
+   T = [-24513, -24079, -23119, -21988, -21295, -20924, -19704, -19567, -19351, -19338, 11932, 12687, 12705, 13278, 13442, 13642, 13660, 13669, 13824, 14024, 14042, 14242, 14397, 14606, 14615, 14779, 14806, 14815, 15006, 15161, 15388, 15570, 15734, 15934, 15961, 16307, 16534, 16689, 16725, 16880, 17298, 17453, 17644, 17871, 18217, 18408, 18444, 18635, 18790, 18981, 19208, 19363, 19590, 19772, 19963, 20536, 20909, 21282, 21300, 21864, 22246, 22437, 22819, 23127, 24846, 28087]
+4. control: F - (T - [11932]) has uncertified pieces of sizes [13]; the 13-vertex piece has the HSTAB vertex {11741: '2/3', 11932: '1/3', 12123: '1/3', 12314: '1/3', 12505: '1/3', 12696: '1/3', 13078: '2/3', 13460: '1/3'} (others 0) => not h-perfect, so the added site is needed
+SUMMARY: 9 <= tau_nhp(F) <= 66  (MOBTERM_LK30: <= 67; lower bound 9 from MOBTERM_LK23)
+ALL CHECKS PASSED
