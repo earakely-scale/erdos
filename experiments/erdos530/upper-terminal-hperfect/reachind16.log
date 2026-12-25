@@ -1,0 +1,11 @@
+# REACHIND16 (t-ea24ee926d): an a-priori bound on C* for in-scope active layouts
+1. signed-residual form of C(t) agrees with REACHIND11's Theorem 4 count on 305 label sets (REACHIND11's five cores and 300 random sets of 1..5 labels)
+2. N cap: 3 max|site| < M/12 = 17402255381 fails for every N >= 3120 (N = 3120 computed, N >= 3121 by e_last >= 2N(N-1)+1), so N <= 3119; need[c] >= 676 - 148 = 528, so at most 5 labels
+3. labels T148, T147, ..., (k = 2..6): C* = 4k(k-1) = [8, 24, 48, 80, 120]
+4. labels [('T', 1), ('T', 2), ('T', 3), ('T', 4), ('T', 148)], X = [0,148]: blocks [528, 529, 530, 531, 675], N = 2793; active_layout's assertions, (C3-act) and beta in |Lambda| pass
+   Theorem 4: C* = 116, W* = 30819;  Theorem 4': C* = 44, W* = 11641;  ell^3 = 17576
+4. labels [('T', 148), ('T', 2), ('T', 3), ('T', 1), ('T', 4)], X = [0,148]: blocks [675, 529, 530, 528, 531], N = 2793; active_layout's assertions, (C3-act) and beta in |Lambda| pass
+   Theorem 4: C* = 116, W* = 30819;  Theorem 4': C* = 68, W* = 17989;  ell^3 = 17576
+   exact (reachind10.count_fast): P-strays = 217509, sigma^P_P = 3, sigma^P_V = 421 < ell^3
+   => outcome (b): an in-scope layout with C* > 50 (Theorem 4 and 4'); C*(Thm 4) = 116 > 102
+ALL CHECKS PASSED
