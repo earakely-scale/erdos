@@ -51,6 +51,8 @@ Call the image $T'$. If $|T'|\le k'-2$ and (M) holds at $k'$, then $H-T$ has an 
 
 `image` picks a smallest $T'$ exactly, over all endpoint choices. The corollary is also checked by **actually lifting witnesses**. The script finds an odd-face $K_4$ in $M(k',k')-T'$ by the partial-frame search, lifts it, and verifies it in $H$ with `ep2.verify_k4`, avoiding $T$. It does this for all 600 reduced orbits at $k=7$ and for a seeded sample of 300 of the 90,208 at $k=9$ [exact computation]. The lemma itself is the paper proof above.
 
+**Lean (P9cr):** the lifting step and Lemma R, for all odd $k,k'$, are Lean-checked in [`ErdosSwarm/Erdos530MobiusLift.lean`](../../../ErdosSwarm/Erdos530MobiusLift.lean); (M) itself is not.
+
 ## 2. What Lemma F and Lemma R (j = 1) leave: the class Q_k [paper proof]
 
 Let $|T|=k-2=2m-1$.
