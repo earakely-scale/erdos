@@ -1,0 +1,16 @@
+LK7 H: 2473 sites, 2583 base edges, 187 S edges
+T (19 sites) = [12696, 14415, 16134, 17853, 18426, 18617, 19190, 19372, 19390, 19563, 19581, 19763, 19954, 20527, 21291, 23010, 24729, 26448, 28167]
+H-T: 2454 sites, 2666 edges
+Cut at edge [18999, 19381]. Each piece includes both endpoints.
+  2390 sites, 2580 edges, apex 10977, two-colouring checked
+  29 sites, 45 edges, apex 17662, two-colouring checked
+  23 sites, 29 edges, apex 20718, two-colouring checked
+  10 sites, 8 edges, apex None, two-colouring checked
+  10 sites, 8 edges, apex None, two-colouring checked
+Blocks (123 total), grouped by (sites, edges):
+  120 x (2, 1): bipartite
+  1 x (4, 4): bipartite
+  1 x (39, 61): split at K, apices 17662 and 20718
+  1 x (2291, 2481): apex 10977
+tau_nhp(H) <= 19 [exact computation + paper proof]
+ALL CHECKS PASSED

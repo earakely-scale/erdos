@@ -25,6 +25,7 @@ So $H-T$ is h-perfect and $\tau_{\rm nhp}(H)\le 21$. ∎
 Result (log): 169 blocks and no clique cutsets needed. The pieces are 165 cliques (single edges), 3 bipartite blocks and 1 almost bipartite block on 2,278 vertices.
 
 ## 3. Why not lower; what is left [open]
+**Update (P9bt).** [LK33](MOBTERM_LK33.md) moves four sites of LK11’s cut and separates three restored apices at one edge, giving τ_nhp(H) ≤ 19.
 
 The one-apex route cannot go below OCT(H) − 1. LK14 certifies OCT(H) ≥ 20, so this route gives at best |T| ≥ 19, and only if an OCT of size 20 exists (none is known; the best known is 22). Search drafts, not part of the check:
 - **Greedy put-back.** Starting from $T$ and putting back a second vertex of $T_H$ (all 21, in 3 random orders) never left every block bipartite or almost bipartite with a put-back vertex as apex. The large block stays 2-connected, so both odd-cycle sources sit in one block. Going lower needs clique cutsets or series-parallel pieces separating the apexes, or a stronger certificate for large pieces (e.g. no odd-$K_4$ subdivision, Gerards–Shepherd). **[open]**
