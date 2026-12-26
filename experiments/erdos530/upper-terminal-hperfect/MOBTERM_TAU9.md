@@ -45,7 +45,9 @@ $$
 $$
 and the two paths $(10+d,15+d)$ and $(5+e,10+e,15+e)$. They avoid all three hits, have alternating ends and meet the cycle only at those ends. Each triangle uses exactly one of the closures $9$–$15$ and $19$–$5$. This completes the induction. $\square$
 
-**Lean:** [`Erdos530MobiusHits`](../../../ErdosSwarm/Erdos530MobiusHits.lean) checks the column counting of §§1–2 (the short gap for $m\ge5$, the walk of blocked detours for $m\ge3$, and the two cases at $k=5$). The graph steps and (M) itself remain on paper.
+**Lean (P9cs):** the outward detour for every odd $k$ and the two inward $k=5$ subdivisions are Lean-checked in [`ErdosSwarm/Erdos530MobiusDetour.lean`](../../../ErdosSwarm/Erdos530MobiusDetour.lean); (M) itself is not.
+
+**Lean:** [`Erdos530MobiusHits`](../../../ErdosSwarm/Erdos530MobiusHits.lean) checks the column counting of §§1–2 (the short gap for $m\ge5$, the walk of blocked detours for $m\ge3$, and the two cases at $k=5$). The other graph steps and (M) itself remain on paper.
 
 ## 3. Consequence for the full square host [paper proof]
 
