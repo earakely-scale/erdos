@@ -1,0 +1,26 @@
+M(3,5): 917 distinct odd-K4 subdivisions, all lemmas hold: three rows 917, tight 240
+M(5,5): 3753 distinct odd-K4 subdivisions, all lemmas hold: Lemma 3 1250, no outer site 714, rho=1, v1=2 532, rho=2, v1=2 1257, tight 321
+M(3,7): 2431 distinct odd-K4 subdivisions, all lemmas hold: three rows 2431, tight 776
+M(5,7): 5561 distinct odd-K4 subdivisions, all lemmas hold: Lemma 3 1671, no outer site 1412, rho=1, v1=2 802, rho=2, v1=2 1676, tight 693
+M(3,9): 3377 distinct odd-K4 subdivisions, all lemmas hold: three rows 3377, tight 1177
+M(5,9): 6102 distinct odd-K4 subdivisions, all lemmas hold: Lemma 3 2074, no outer site 1599, rho=1, v1=2 895, rho=2, v1=2 1534, tight 811
+M(3,11): 4158 distinct odd-K4 subdivisions, all lemmas hold: three rows 4158, tight 1560
+M(5,11): 6181 distinct odd-K4 subdivisions, all lemmas hold: Lemma 3 2385, no outer site 1444, rho=1, v1=2 993, rho=2, v1=2 1359, tight 673
+M(3,13): 4478 distinct odd-K4 subdivisions, all lemmas hold: three rows 4478, tight 1577
+M(5,13): 6299 distinct odd-K4 subdivisions, all lemmas hold: Lemma 3 2215, no outer site 1668, rho=1, v1=2 905, rho=2, v1=2 1511, tight 779
+one-arc cases, k=5: 17735 parameter tuples, least k*Phi - 2m = 0
+one-arc cases, k=7: 69645 parameter tuples, least k*Phi - 2m = 0
+one-arc cases, k=9: 204016 parameter tuples, least k*Phi - 2m = 0
+one-arc cases, k=11: 494297 parameter tuples, least k*Phi - 2m = 0
+one-arc cases, k=13: 1048537 parameter tuples, least k*Phi - 2m = 0
+L(3,5) exact: cutoff=6, light odd cycles=1, pairs=10, least bound=12 = D
+L(5,5) exact: cutoff=34, light odd cycles=11, pairs=180, least bound=60 = D
+L(3,7) exact: cutoff=8, light odd cycles=1, pairs=14, least bound=16 = D
+L(5,7) exact: cutoff=62, light odd cycles=15, pairs=364, least bound=112 = D
+L(3,9) exact: cutoff=10, light odd cycles=1, pairs=18, least bound=20 = D
+L(5,9) exact: cutoff=98, light odd cycles=19, pairs=612, least bound=180 = D
+L(3,11) exact: cutoff=12, light odd cycles=1, pairs=22, least bound=24 = D
+L(5,11) exact: cutoff=142, light odd cycles=23, pairs=924, least bound=264 = D
+L(3,13) exact: cutoff=14, light odd cycles=1, pairs=26, least bound=28 = D
+L(5,13) exact: cutoff=194, light odd cycles=27, pairs=1300, least bound=364 = D
+ALL CHECKS PASSED

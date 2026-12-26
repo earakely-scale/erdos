@@ -39,6 +39,8 @@ The per-face check is `fraccover5._cover_chunk`, unchanged, run on the orbit rep
 
 The k = 15 enumeration is checkpointed (`--ckpt DIR`: one JSON per prefix task, keyed by sha256 of k, cutoff, depth and task), so it can run over several turns. The checkpoints are not committed. A reviewer reruns it from scratch (measured ≈ 36 min at 4 workers under load 9–12, see the timing paragraph below; ≈ 28 min at load ≈ 8), or replays it from their own checkpoint directory.
 
+**Update (P9bx, t-5fb4e16cbe):** [FRACCOVER8](FRACCOVER8.md) proves the cover inequality on the five-row hosts M(5,k) on paper for every odd k ≥ 5.
+
 ## Reproduce
 
 ```sh
