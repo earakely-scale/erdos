@@ -41,6 +41,7 @@ Each round found a new witness within 20,000 tries. τ rose from 6 to 7 after 4 
 ## 4. What remains [open]
 
 - **τ ≥ 8**: more rounds of §3's cutting-plane search, or witnesses with $S$ chords. 205 of the 330 Lemma F specs have $S$ edges inside and are dropped, since they are not exact $K_4$ subdivisions. **[open]**
+  - Done: witnesses that run through $S$ edges give τ_nhp(H) ≥ 10, checked without a solver: [MOBTERM_LK31](MOBTERM_LK31.md) (P9br).
 - The exact τ; route (b), a $T$ with $H-T$ h-perfect, still needs a structural proof. **[open]**
   - Route (b) gives τ_nhp(H) ≤ 21 (LK11 OCT minus an apex, certified h-perfect without a solver): [MOBTERM_LK29](MOBTERM_LK29.md) (P9bo).
 - ν (P9av), fractional τ* (P9ax), the 138-edge covers (P9bf; LK21's τ ≥ 7 there uses only A-type witnesses, and family B/C would apply there too) and the $L=10$ graph (P9bh/P9bi) are out of scope.

@@ -1,0 +1,11 @@
+H = G[X] + S: |X| = 2473, |E(G[X])| = 2583, |S| = 187
+A. 493 witnesses (mobterm_lk31_witnesses.txt, SHA-256 checked), every one certified non-h-perfect on the full H[U]:
+   ball atom: 27, of which 27 contain S edges and 0 do not
+   odd-K4 subdivision: 466, of which 413 contain S edges and 53 do not
+   odd-K4 subdivisions with <= 30 vertices also certified by mobterm_lk7.certify_exact: 22 of 37
+   sizes: min 8, median 250, max 668
+B. 513 incidence classes, 254 maximal; stored weights: total 7383773 / 1000000, at most 1000000 on every class, so a hitting set needs at least 8 vertices without any search
+   solver-free branch and bound: no 9-set hits the family (842129 search nodes)
+   consistency: MOBTERM_LK29's 21-set T (H - T h-perfect) meets every witness, as it must
+   => tau_nhp(H) >= 10   [exact computation + paper proof]
+ALL CHECKS PASSED
