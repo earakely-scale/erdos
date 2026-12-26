@@ -10,7 +10,7 @@ Notation. $H=M(k,k)=$ `ep2.mobius(k,k)`, sites $(r,c)$ with $0\le r,c<k$. It has
 
 ## 1. Two facts used throughout [paper proof]
 
-- **Parity.** Colour $(r,c)$ by $r+c \bmod 2$. Grid edges change the colour. A closure edge keeps it, since $r+k-1\equiv k-1-r\equiv r$ ($k$ odd). So a path's H-length is congruent mod 2 to the number of closure edges it uses. (`parity_lemma`, asserted for $k=3..9$.)
+- **Parity.** Colour $(r,c)$ by $r+c \bmod 2$. Grid edges change the colour. A closure edge keeps it, since $r+k-1\equiv k-1-r\equiv r$ ($k$ odd). So a closed walk's H-length, or that of a path whose ends have the same colour, is congruent mod 2 to the number of closure edges it uses. (`parity_lemma`, asserted for $k=3..9$.)
 - **Odd-face $K_4$, restated.** Every $K_4$ subdivision is a cycle $C$ through its four branch vertices $x_1,x_2,y_1,y_2$ (in this cyclic order, arcs $a,b,c,d$), plus two crossing $C$-paths $P_1=x_1y_1$ and $P_2=x_2y_2$. Its faces have parities $a+b+P_1$, $b+c+P_2$, $c+d+P_1$ and $d+a+P_2$. So **it is odd-face iff $C$ is even and $P_1\cup(a\cup b)$ and $P_2\cup(b\cup c)$ are odd cycles.** Proof: faces 1 and 3 sum to $C+2P_1$, so $C$ is even. Conversely, if $C$ is even then $c+d\equiv a+b$ and $d+a\equiv b+c$.
 
 By [MOBTERM_TAU4 §4](MOBTERM_TAU4.md) (EP3 §1 certificates plus the domination of path interiors by path ends), $\tau_{\rm nhp}(G[X])\ge k-1$ follows from **(M):** *for every set $T$ of $k-2$ H-sites, $H-T$ contains an odd-face $K_4$ subdivision.* An automorphism of $H$ preserves H-lengths, so it maps odd-face $K_4$s to odd-face $K_4$s. Hence (M) for $T$ follows from (M) for any $g(T)$, $g\in{\rm Aut}(H)$, with $|{\rm Aut}(H)|=2k$ (`mobterm_tau3.automorphisms`, imported).
@@ -37,7 +37,7 @@ So "two free rows and two free columns" alone does not imply (M). (At $k=11$ the
 
 Both families are built explicitly (`family_mirror`, `family_boundary`) and verified by `ep2.verify_k4` inside their frames for every parameter choice at $k=3,5,\dots,25$: 14,196 odd-face $K_4$s [exact computation]. The proofs need only $k\ge3$ odd.
 
-**Lean (P9cl):** the parity fact of §1 and Lemma F (i), (ii) are Lean-checked for every odd $k$ in [`ErdosSwarm/Erdos530MobiusGrid.lean`](../../../ErdosSwarm/Erdos530MobiusGrid.lean); (M) itself is not.
+**Lean (P9cl):** the parity fact of §1 and Lemma F (i), (ii) are Lean-checked for every odd $k$ in [`ErdosSwarm/Erdos530MobiusGrid.lean`](../../../ErdosSwarm/Erdos530MobiusGrid.lean); (M) itself is not. **Lean (P9cm):** the strip shift, the reduction to a free mirror pair or two free adjacent columns, and (M) at $k=3$ are Lean-checked in [`ErdosSwarm/Erdos530MobiusShift.lean`](../../../ErdosSwarm/Erdos530MobiusShift.lean); (M) for $k\ge5$ is not.
 
 **What Lemma F covers [exact computation].** `leftover(k)` enumerates every set $T$ of $k-2$ H-sites. It counts those with no free mirror pair and a site in column 0 or $k-1$ (Lemma F does not apply), and those for which no image $g(T)$, $g\in{\rm Aut}(H)$, is covered:
 

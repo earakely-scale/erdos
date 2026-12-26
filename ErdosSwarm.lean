@@ -944,6 +944,7 @@ import ErdosSwarm.Erdos530Marginal.LimsupQ
 import ErdosSwarm.Erdos530ThreeTypeTorsion
 import ErdosSwarm.Erdos530ThreeTypeWindows
 import ErdosSwarm.Erdos530MobiusGrid
+import ErdosSwarm.Erdos530MobiusShift
 import ErdosSwarm.Erdos538MatchingUpper
 import ErdosSwarm.Erdos539Lower
 import ErdosSwarm.Erdos542Sharp
