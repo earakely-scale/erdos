@@ -97,6 +97,7 @@ In both new exact runs the queried $c_1$ violates (N1), because $c_2\notin Q^*$ 
   - Theorem C, with Corollaries D and E: a mixed $Q^*$ meets (G2\*) only if $\mathrm{single}_c+\mu_q+s_q\ge R$, which fails once $\mu_{\max}+2<R-r^*$. Corollary E also corrects REACHIND12's idle bound to $T\le\ell^2-1-\max_c(\mu_c+s^\circ_c)$.
 - **[exact computation]:** on all 44 cores and all $T$ in range, $\Gamma<R$. So no tested core has a mixed $Q^*$ meeting Theorem B's hypotheses. The closed form for $s_c$ is exact on every run.
 - **[open]:** a core with $\mu_q\ge\min(r_s,r_d)-2$ that also satisfies (H), (Z-free) and (G1), which is the only route left to an (a) witness. Non-down-closed $Q$ in general is P5l's scope, and $\beta\in|\Lambda|$ strays (the P-stray term $\sigma_P$, which only strengthens (C2)) are P5p's.
+  - **Taken up in [REACHIND15.md](REACHIND15.md) (P5t):** such a core exists, with $\Gamma=R$, but below $\ell^2$ no nonempty $Q^*$ ever meets (NQ\*) and (G2\*) together. With (G2\*) sharpened, that core gives a clean mixed run at $T=674$.
 
 ## Reproduce
 

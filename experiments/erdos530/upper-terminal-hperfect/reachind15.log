@@ -1,0 +1,22 @@
+# REACHIND15 (t-2393b64a33): a core with Gamma >= R, Theorems F and B', l = 26 (T4 = 676)
+1. X = [2, 4, 5, 6, 7], labels (c_1..c_4) = len 1, sum 12, sum 6, len 2
+  x=[3, 1, 1, 3] single=[3, 0, 0, 1] mu=[0, 1, 1, 2] r_s=2 r_d=3 R=5
+  G[X]: 6 edges [[2, 4], [4, 5], [4, 6], [5, 6], [5, 7], [6, 7]]
+  T=673: (H) 4B=17225223684 < A=17402255381; (Z-free) ok; (G1) Delta=3 < 26; s^o=[0, 0, 0, 0]; Gamma=5 >= R=5; Q*=[] live=[673, 674, 674, 675]; (NQ*) holds; (G2*) max=1350 >= 676; (G2') max=1350 >= 676; V**<=2695+168
+  T=674: (H) 4B=17276527364 < A=17402255381; (Z-free) ok; (G1) Delta=3 < 26; s^o=[0, 0, 0, 0]; Gamma=5 >= R=5; Q*=[4] live=[674, 674, 674, 676]; (NQ*) holds; (G2*) max=678 >= 676; (G2') max=675 < 676; V**<=2023+168
+  T=675: (H) 4B=17340771396 < A=17402255381; (Z-free) ok; (G1) Delta=3 < 26; s^o=[0, 0, 0, 0]; Gamma=5 >= R=5; Q*=[4] live=[675, 675, 675, 677]; (NQ*) holds; (G2*) max=679 >= 676; (G2') max=676 >= 676; V**<=2026+168
+2. family X = {+-5^i : i <= n}, labels len 5^2 - 5, len 2*5^i (i <= n), sum 0 (deepest)
+  n = 2..8: r_s = n, r_d = 2, mu(sum 0) = n, single(len 20) = 2, Gamma_0 = n + 2 = R; at T = 676 - n with
+  s = 0: Q* = {sum 0}, (G2') max = 675 < 676, (G2*) fails (combinatorial data only, no layout built)
+3. Theorem F, every T in [l^2 - max mu - 2, l^2 - 1], every s in {0,1,2}^K
+  REACHIND13's 44 cores: Gamma_0 >= R on 0; runs: 5211, nonempty Q*: 4350, s_q0 = 0: 15, (G2*) holds: 651, mixed, s = 0 on Q*, (G2') holds: 0; no violation
+  the core of part 1, all 24 label orders: Gamma_0 >= R on 24; runs: 7776, nonempty Q*: 6192, s_q0 = 0: 242, (G2*) holds: 1032, mixed, s = 0 on Q*, (G2') holds: 112; no violation
+  1500 random cores (seed 15): Gamma_0 >= R on 21; runs: 135423, nonempty Q*: 114909, s_q0 = 0: 1042, (G2*) holds: 27768, mixed, s = 0 on Q*, (G2') holds: 45; no violation
+4. REACHIND13's 44 cores, actual strays, T in [l^2 - max mu - 1, l^2 - 1]
+  runs: 59, mixed: 26, (NQ*): 6, (G2'): 0, both: 0
+5. exact runs of the core of part 1 (refiner unchanged) at T = 674, 675
+    refiner: steps=2 queries=912597 |F|=2 removed outside F=0 [] edge tags={'4yes': 676}
+  => T=674: Q*=[4], steps=2, edges=676, on recorded sites=0, rule-4 'No'=0, edges outside the completions of Q*=[], REACHIND-shaped=True, exact's 'No' assertion tripped=True
+    refiner: steps=2 queries=915301 |F|=2 removed outside F=0 [] edge tags={'4yes': 677}
+  => T=675: Q*=[4], steps=2, edges=677, on recorded sites=0, rule-4 'No'=0, edges outside the completions of Q*=[], REACHIND-shaped=True, exact's 'No' assertion tripped=True
+ALL CHECKS PASSED
