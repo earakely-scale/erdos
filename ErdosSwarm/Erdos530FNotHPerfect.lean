@@ -20,10 +20,9 @@ This module checks in Lean the certificate of COVER.md §2(ii) for `a = 3`, `b =
 * **`not_stab`**: for every stable set `S` of `F m` (`m ≥ 2`), `w(S) < Σ w·x`. So `x` is not in the
   stable-set polytope of `F m`.
 
-Lean-checked here: everything above. **[paper proof]** (COVER.md §2(i), checked by `cover.py` for
-`n ≤ 40`, not formalized here): the face rows and edge rows above are all the clique and odd-hole
-rows of `F(a, b)`, so `x` satisfies every row of `H(F)`, and together with `not_stab` this says
-`F(3, 2m+1)` is not h-perfect.
+Lean-checked here: everything above. That `x` satisfies every clique and odd-cycle row, so that
+together with `not_stab` `F(3, 2m+1)` is not h-perfect, is Lean-checked in `Erdos530FRows`
+(`inHStab_x`, `F_not_hPerfect`).
 -/
 
 namespace Erdos530FNotHPerfect

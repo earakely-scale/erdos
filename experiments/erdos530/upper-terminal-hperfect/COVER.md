@@ -34,6 +34,8 @@ Count the tight rows: the 4 faces, plus the $a-1$ and $b-1$ path edges that sum 
 
 So $x$ is a vertex of $H(G)$, and it is fractional, so $H(G)\ne\mathrm{STAB}(G)$. With $w$ the sum of the tight rows, $w\cdot x>\alpha_w$.
 
+**[Lean-checked]** for $a=3$, $b=2m+1$, $m\ge2$ only: `ErdosSwarm/Erdos530FRows.lean` proves that $x$ satisfies every row (`inHStab_x`) and that $F(3,2m+1)$ is not h-perfect (`F_not_hPerfect`); other $F(a,b)$, and the minimality in (iii), are not covered by it.
+
 **(iii) Every $G-v$ is h-perfect.** Every proper subgraph of a $K_4$-subdivision has cycle rank $<3$, unless it is the whole graph. So $G-v$ contains no $K_4$-subdivision and has no $K_4$ minor, which makes it series-parallel. Series-parallel graphs are t-perfect (Boulala–Uhry 1979; see Schrijver, *Combinatorial Optimization*, Ch. 68). $G-v$ is triangle-free, so its clique rows are edge rows. By TWO_LENGTHS.md step 4, its induced odd holes together with its edges imply every odd-circuit row. Hence $H(G-v)=$ the t-perfect relaxation $=\mathrm{STAB}(G-v)$.
 
 **[computed]** `cover.py` checks (ii) and (iii) exactly for **all 81 members with $n\le40$** (every pair $3\le a\le b$, $a+b+2\le40$):
