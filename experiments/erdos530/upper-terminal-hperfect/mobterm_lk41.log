@@ -1,0 +1,74 @@
+controls: W5 rejected as h-perfect (7/3 > 2); C5 row enforced; alpha_w = brute force on 60 small graphs
+F (mobterm_lk16.replay_full, L = 10): |U∩X| = 2403, |E(F)| = 3077; |T| = 66
+1. sites v with an atom F[S], v in S, inside F - (T - v), and w.x > alpha_w for an exact x in HSTAB(F[S])
+   v = -24079: NOT h-perfect; |S| = 186, 189 edges, odd cycle transversal 2, w.x = 277/3 > alpha_w = 92
+   v = -23119: NOT h-perfect; |S| = 176, 179 edges, odd cycle transversal 2, w.x = 262/3 > alpha_w = 87
+   v = -21988: NOT h-perfect; |S| = 106, 109 edges, odd cycle transversal 2, w.x = 157/3 > alpha_w = 52
+   v = -21295: NOT h-perfect; |S| = 689, 691 edges, odd cycle transversal 2, w.x = 1036/3 > alpha_w = 345
+   v = -20924: NOT h-perfect; |S| = 860, 862 edges, odd cycle transversal 2, w.x = 1716 > alpha_w = 1715
+   v = -19704: NOT h-perfect; |S| = 164, 166 edges, odd cycle transversal 2, w.x = 244/3 > alpha_w = 81
+   v = -19567: NOT h-perfect; |S| = 843, 845 edges, odd cycle transversal 2, w.x = 1264/3 > alpha_w = 421
+   v = -19351: NOT h-perfect; |S| = 309, 311 edges, odd cycle transversal 2, w.x = 466/3 > alpha_w = 155
+   v = -19338: NOT h-perfect; |S| = 105, 107 edges, odd cycle transversal 2, w.x = 157/3 > alpha_w = 52
+   v = 12687: NOT h-perfect; |S| = 120, 122 edges, odd cycle transversal 2, w.x = 178/3 > alpha_w = 59
+   v = 12705: NOT h-perfect; |S| = 28, 30 edges, odd cycle transversal 2, w.x = 40/3 > alpha_w = 13
+   v = 13278: NOT h-perfect; |S| = 76, 78 edges, odd cycle transversal 2, w.x = 112/3 > alpha_w = 37
+   v = 13442: NOT h-perfect; |S| = 84, 86 edges, odd cycle transversal 2, w.x = 124/3 > alpha_w = 41
+   v = 13660: NOT h-perfect; |S| = 110, 114 edges, odd cycle transversal 2, w.x = 163/3 > alpha_w = 54
+   v = 13669: NOT h-perfect; |S| = 94, 96 edges, odd cycle transversal 2, w.x = 139/3 > alpha_w = 46
+   v = 13824: NOT h-perfect; |S| = 14, 16 edges, odd cycle transversal 2, w.x = 19/3 > alpha_w = 6
+   v = 14042: NOT h-perfect; |S| = 76, 79 edges, odd cycle transversal 2, w.x = 112/3 > alpha_w = 37
+   v = 14242: NOT h-perfect; |S| = 92, 94 edges, odd cycle transversal 2, w.x = 136/3 > alpha_w = 45
+   v = 14397: NOT h-perfect; |S| = 14, 16 edges, odd cycle transversal 2, w.x = 19/3 > alpha_w = 6
+   v = 14615: NOT h-perfect; |S| = 85, 87 edges, odd cycle transversal 2, w.x = 130/3 > alpha_w = 43
+   v = 14779: NOT h-perfect; |S| = 13, 15 edges, odd cycle transversal 2, w.x = 22/3 > alpha_w = 7
+   v = 14806: NOT h-perfect; |S| = 74, 77 edges, odd cycle transversal 2, w.x = 109/3 > alpha_w = 36
+   v = 14815: NOT h-perfect; |S| = 93, 95 edges, odd cycle transversal 2, w.x = 142/3 > alpha_w = 47
+   v = 15006: NOT h-perfect; |S| = 94, 96 edges, odd cycle transversal 2, w.x = 139/3 > alpha_w = 46
+   v = 15161: NOT h-perfect; |S| = 10, 12 edges, odd cycle transversal 2, w.x = 13/3 > alpha_w = 4
+   v = 15388: NOT h-perfect; |S| = 92, 95 edges, odd cycle transversal 2, w.x = 136/3 > alpha_w = 45
+   v = 15570: NOT h-perfect; |S| = 729, 731 edges, odd cycle transversal 2, w.x = 1096/3 > alpha_w = 365
+   v = 15734: NOT h-perfect; |S| = 12, 14 edges, odd cycle transversal 2, w.x = 16/3 > alpha_w = 5
+   v = 15934: NOT h-perfect; |S| = 6, 9 edges, odd cycle transversal 2, w.x = 7/3 > alpha_w = 2
+   v = 15961: NOT h-perfect; |S| = 106, 109 edges, odd cycle transversal 2, w.x = 157/3 > alpha_w = 52
+   v = 16307: NOT h-perfect; |S| = 12, 15 edges, odd cycle transversal 2, w.x = 16/3 > alpha_w = 5
+   v = 16534: NOT h-perfect; |S| = 99, 102 edges, odd cycle transversal 2, w.x = 151/3 > alpha_w = 50
+   v = 16689: NOT h-perfect; |S| = 11, 13 edges, odd cycle transversal 2, w.x = 19/3 > alpha_w = 6
+   v = 16725: NOT h-perfect; |S| = 112, 114 edges, odd cycle transversal 2, w.x = 166/3 > alpha_w = 55
+   v = 16880: NOT h-perfect; |S| = 12, 15 edges, odd cycle transversal 2, w.x = 16/3 > alpha_w = 5
+   v = 17298: NOT h-perfect; |S| = 270, 272 edges, odd cycle transversal 2, w.x = 403/3 > alpha_w = 134
+   v = 17453: NOT h-perfect; |S| = 10, 12 edges, odd cycle transversal 2, w.x = 13/3 > alpha_w = 4
+   v = 17644: NOT h-perfect; |S| = 10, 13 edges, odd cycle transversal 2, w.x = 13/3 > alpha_w = 4
+   v = 17871: NOT h-perfect; |S| = 665, 667 edges, odd cycle transversal 2, w.x = 997/3 > alpha_w = 332
+   v = 18217: NOT h-perfect; |S| = 8, 11 edges, odd cycle transversal 2, w.x = 10/3 > alpha_w = 3
+   v = 18408: NOT h-perfect; |S| = 16, 18 edges, odd cycle transversal 2, w.x = 22/3 > alpha_w = 7
+   v = 18444: NOT h-perfect; |S| = 776, 778 edges, odd cycle transversal 2, w.x = 1548 > alpha_w = 1547
+   v = 18635: NOT h-perfect; |S| = 95, 97 edges, odd cycle transversal 2, w.x = 145/3 > alpha_w = 48
+   v = 18790: NOT h-perfect; |S| = 10, 12 edges, odd cycle transversal 2, w.x = 13/3 > alpha_w = 4
+   v = 18981: NOT h-perfect; |S| = 6, 9 edges, odd cycle transversal 2, w.x = 7/3 > alpha_w = 2
+   v = 19208: NOT h-perfect; |S| = 103, 108 edges, odd cycle transversal 2, w.x = 154/3 > alpha_w = 51
+   v = 19363: NOT h-perfect; |S| = 6, 8 edges, odd cycle transversal 2, w.x = 44/3 > alpha_w = 14
+   v = 19590: NOT h-perfect; |S| = 93, 95 edges, odd cycle transversal 2, w.x = 142/3 > alpha_w = 47
+   v = 19772: NOT h-perfect; |S| = 76, 79 edges, odd cycle transversal 2, w.x = 112/3 > alpha_w = 37
+   v = 19963: NOT h-perfect; |S| = 78, 80 edges, odd cycle transversal 2, w.x = 115/3 > alpha_w = 38
+   v = 20536: NOT h-perfect; |S| = 92, 94 edges, odd cycle transversal 2, w.x = 136/3 > alpha_w = 45
+   v = 21282: NOT h-perfect; |S| = 6, 10 edges, odd cycle transversal 2, w.x = 11/5 > alpha_w = 2
+   v = 21300: NOT h-perfect; |S| = 8, 11 edges, odd cycle transversal 2, w.x = 19/3 > alpha_w = 6
+   v = 21864: NOT h-perfect; |S| = 9, 13 edges, odd cycle transversal 2, w.x = 19/3 > alpha_w = 6
+   v = 22246: NOT h-perfect; |S| = 8, 11 edges, odd cycle transversal 2, w.x = 10/3 > alpha_w = 3
+   v = 22437: NOT h-perfect; |S| = 104, 108 edges, odd cycle transversal 2, w.x = 256/5 > alpha_w = 51
+   v = 22819: NOT h-perfect; |S| = 152, 154 edges, odd cycle transversal 2, w.x = 226/3 > alpha_w = 75
+   v = 23127: NOT h-perfect; |S| = 196, 227 edges, odd cycle transversal 2, w.x = 292/3 > alpha_w = 97
+   v = 24846: NOT h-perfect; |S| = 180, 199 edges, odd cycle transversal 2, w.x = 268/3 > alpha_w = 89
+   v = 28087: NOT h-perfect; |S| = 253, 255 edges, odd cycle transversal 2, w.x = 379/3 > alpha_w = 126
+   every S lies in LK36's large piece of v: 56 by two non-adjacent vertices shared with
+   LK36's odd K4 and no clique cutset of F[S]; 4 by recomputing the piece: 15934 (1850 vertices), 21282 (1831 vertices), 21864 (1818 vertices), 22246 (1818 vertices)
+2. decided (not h-perfect): 60 of the 61 sites other than -24513; neither here nor in 3: []
+3. v = 20909: h-perfect.  {22628, 23774} (non-adjacent) separates the 7 sites [20336, 20527, 20718, 20909, 21482, 21673, 22055]
+   from the other 2329 sites; A = these 9 sites, 20 edges.  A + P3 (path u-1-2-v): h-perfect,
+   75 stable sets, no odd hole.  A + P2 (path u-1-v): h-perfect, 46 stable sets, odd holes
+   [(1, 20336, 20909, 22628, 23774), (1, 20336, 22055, 22628, 23774)].  With MOBTERM_LK41.md section 2: tau_nhp(F) <= 65
+4. v = -24513: P has 39 vertices, 64 edges; sorted, all edges but two join indices of opposite parity;
+   the two are -24895~-24513 and -23176~-22794, and one end of each hits every odd cycle
+SUMMARY: of the 62 large-piece sites 60 are not h-perfect, 1 is h-perfect (20909), 1 is undecided (-24513)
+ALL CHECKS PASSED

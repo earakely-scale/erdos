@@ -35,6 +35,7 @@ $F-T$ is h-perfect (LK32), yet it already contains an odd $K_4$: the log gives o
 ## 5. What is left [open]
 
 - Whether any of the 62 large pieces is h-perfect. A certificate now has to allow odd $K_4$s, or a fractional HSTAB vertex must be found. The 39-vertex piece of −24513 is the smallest case.
+  **Update:** [MOBTERM_LK41](MOBTERM_LK41.md) decides 61 of the 62 (60 not h-perfect; 20909 h-perfect, so $\tau_{\rm nhp}(F)\le65$); −24513 stays open.
 - Exchanges (return some sites, remove others) that reach 65. This note covers only subsets of this $T$.
 
 No Lean changes. Imported modules are unchanged. No LP, MILP or SAT solver is used in the check.
