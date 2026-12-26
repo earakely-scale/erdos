@@ -618,6 +618,7 @@ import ErdosSwarm.Erdos530FullRows
 import ErdosSwarm.Erdos530CycleCross
 import ErdosSwarm.Erdos530InducedBm
 import ErdosSwarm.Erdos530FNotHPerfect
+import ErdosSwarm.Erdos530OddK4Cert
 import ErdosSwarm.Erdos530IntegerModel
 import ErdosSwarm.Erdos530IntegerKernel
 import ErdosSwarm.Erdos530RealRows
