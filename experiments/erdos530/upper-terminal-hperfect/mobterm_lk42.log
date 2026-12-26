@@ -1,0 +1,12 @@
+controls: a bad K4 on 10 vertices is not h-perfect, and none of the 26400 choices (f, e1, e2, rotation) satisfies the lemma; the prism on both triangles does, and is h-perfect
+F (mobterm_lk16.replay_full, L = 10): |U∩X| = 2403, |E(F)| = 3077; |T| = 66
+1. P: 39 vertices, 64 edges, no K4 clique.  Edge lemma with f = 20-29 (-24704~-22985), e1 = 19-21, e2 = 28-30:
+   P - f is plane with 26 faces of lengths [3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 10, 10, 12], two of them odd.  So P is h-perfect (section 1)
+2. samples: 2000 odd cycles through f (row = shorter odd cycle + matching rows, none using f); 2000 pairs S, S' (never adjacent);
+   12 induced subgraphs of P on 13 vertices containing both triangles: HSTAB = STAB, 341..498 stable sets
+3. other atoms of F - (T - v) through v = -24513, all certified: {'clique': 1}.  So F - (T - v) is h-perfect: tau_nhp(F) <= 65
+4. G2 = F - (T - {-24513, 20909}), 2339 sites: {22628, 23774} (non-adjacent) separates [20336, 20527, 20718, 20909, 21482, 21673, 22055]
+   from the rest; side + path of length 3: h-perfect (75 stable sets), no odd hole;
+   side + path of length 2: h-perfect (46 stable sets), odd holes {x,22628,z,20336,23774}, z = 20909, 22055
+SUMMARY: P is h-perfect; F - T' is h-perfect for T' = T - {-24513, 20909}, |T'| = 64: tau_nhp(F) <= 64
+ALL CHECKS PASSED
