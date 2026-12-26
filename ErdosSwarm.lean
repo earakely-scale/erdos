@@ -948,6 +948,7 @@ import ErdosSwarm.Erdos530Marginal.Main817
 import ErdosSwarm.Erdos530Marginal.LimsupQ
 import ErdosSwarm.Erdos530ThreeTypeTorsion
 import ErdosSwarm.Erdos530ThreeTypeWindows
+import ErdosSwarm.Erdos530MobiusCases
 import ErdosSwarm.Erdos530MobiusDetour
 import ErdosSwarm.Erdos530MobiusDetourCases
 import ErdosSwarm.Erdos530MobiusGrid
