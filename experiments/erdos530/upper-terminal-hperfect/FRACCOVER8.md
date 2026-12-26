@@ -121,6 +121,8 @@ The bound is attained by the column members: the loop $O$ with two full columns 
 - **Does not carry over:** identity (1) uses that there are only two weights, and "$\Phi\ge4$ is enough" uses that only $O$ is cheap. For $h\ge7$ there are $(h-1)/2$ different weights, so (1) has to become a sum over the levels $j$. Each level trades $v_j$ and the horizontal length of $\tilde Q$ in rows $\ge j$ against the number of branch sites in rows $\ge j$.
 - **[open]** $T(h,k)$ for odd $7\le h\le k$, that is, the inequality for $K$ that meets the outer rows. The hard case is again one deep arc ($v_j=2$ with three or four branch sites on it), now possibly at several nested levels at once, where one horizontal arm has to pay at each of them.
 
+**Update (P9by, t-7800476cf1):** [FRACCOVER9](FRACCOVER9.md) proves $L(h,k)$, hence $T(h,k)$, on paper for all odd $h\ge3$ and $k\ge5$.
+
 So, among odd $k\ge5$, this note proves the square case $L(k,k)$ on paper only for $k=5$. For $7\le k\le15$ it rests on the exact rows of FRACCOVER3–6, and for $k\ge17$ it is open.
 
 ## 6. What the script checks [exact computation]

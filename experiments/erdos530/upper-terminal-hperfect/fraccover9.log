@@ -1,0 +1,25 @@
+M(9,11): 1228 sampled: contact 90, f>0 44, f>0 tight 0, lemma 4.1 41, lemma 4.2 3, lemma 4.3 3, move A 27, move A f>0 3, move B 1, move B f>0 10, move C 7, move C f>0 9, no outer site 502, push 602, push f>0 18, tight 139
+M(7,11): 1234 sampled: contact 117, f>0 67, f>0 tight 0, lemma 4.1 63, lemma 4.2 3, lemma 4.3 4, move A 18, move A f>0 7, move B 2, move B f>0 21, move C 13, move C f>0 23, no outer site 383, push 683, push f>0 21, tight 158
+M(9,9): 1281 sampled: contact 57, f>0 49, f>0 tight 0, lemma 4.1 40, lemma 4.2 3, lemma 4.3 9, move A 31, move A f>0 11, move B 3, move B f>0 32, move C 4, move C f>0 16, no outer site 614, push 555, push f>0 10, tight 186
+M(7,9): 1200 sampled: contact 128, f>0 91, f>0 tight 1, lemma 4.1 74, lemma 4.2 6, lemma 4.3 17, move A 42, move A f>0 10, move B f>0 24, move C 14, move C f>0 32, no outer site 394, push 597, push f>0 35, tight 166
+M(11,7): 1147 sampled: contact 51, f>0 76, f>0 tight 0, lemma 4.1 59, lemma 4.2 12, lemma 4.3 17, move A 11, move A f>0 33, move B 3, move B f>0 6, move C 10, move C f>0 29, no outer site 673, push 362, push f>0 26, tight 167
+M(9,7): 1177 sampled: contact 84, f>0 142, f>0 tight 2, lemma 4.1 125, lemma 4.2 13, lemma 4.3 17, move A 15, move A f>0 35, move B f>0 45, move C 27, move C f>0 30, no outer site 579, push 432, push f>0 49, tight 135
+M(7,7): 1177 sampled: contact 61, f>0 87, f>0 tight 0, lemma 4.1 70, lemma 4.2 6, lemma 4.3 17, move A 3, move A f>0 17, move B 26, move B f>0 20, move C 14, move C f>0 23, no outer site 545, push 524, push f>0 53, tight 168
+M(9,5): 1049 sampled: contact 51, f>0 137, f>0 tight 0, lemma 4.1 103, lemma 4.2 11, lemma 4.3 34, move A 9, move A f>0 46, move B 3, move B f>0 60, move C 8, move C f>0 35, no outer site 560, push 338, push f>0 33, tight 159
+M(7,5): 997 sampled: contact 73, f>0 99, f>0 tight 1, lemma 4.1 79, lemma 4.2 8, lemma 4.3 20, move A 13, move A f>0 9, move B 18, move B f>0 23, move C 13, move C f>0 22, no outer site 527, push 331, push f>0 40, tight 210
+M(5,11): 1158 sampled: contact 261, f>0 53, f>0 tight 1, lemma 4.1 48, lemma 4.2 4, lemma 4.3 5, move A 20, move A f>0 2, move B 13, move B f>0 24, move C 16, move C f>0 49, no outer site 117, push 725, push f>0 0, tight 115
+M(5,9): 1219 sampled: contact 314, f>0 19, f>0 tight 0, lemma 4.1 17, lemma 4.2 2, lemma 4.3 2, move B 11, move B f>0 18, move C 23, move C f>0 2, no outer site 240, push 632, push f>0 0, tight 183
+M(5,7): 1159 sampled: contact 235, f>0 92, f>0 tight 3, lemma 4.1 82, lemma 4.2 3, lemma 4.3 10, move A 8, move A f>0 1, move B 15, move B f>0 29, move C 29, move C f>0 47, no outer site 162, push 674, push f>0 0, tight 143
+M(5,5): 1027 sampled: contact 218, f>0 75, f>0 tight 6, lemma 4.1 55, lemma 4.2 4, lemma 4.3 20, move A 10, move A f>0 3, move B 25, move B f>0 23, move C 24, move C f>0 25, no outer site 202, push 524, push f>0 3, tight 170
+M(3,11): 820 sampled: base 820, f>0 11, f>0 tight 0, lemma 4.3 11, tight 366
+M(3,9): 772 sampled: base 772, f>0 8, f>0 tight 0, lemma 4.3 8, tight 342
+M(3,7): 638 sampled: base 638, f>0 12, f>0 tight 0, lemma 4.3 12, tight 260
+M(3,5): 448 sampled: base 448, f>0 26, f>0 tight 0, lemma 4.3 26, tight 193
+L(9,7) exact: light odd cycles=393, pairs=19096, least bound=5488 = D
+L(7,11) exact: light odd cycles=155, pairs=9350, least bound=2904 = D
+L(9,5) exact: light odd cycles=441, pairs=14140, least bound=1500 = D
+L(7,9) exact: light odd cycles=127, pairs=6138, least bound=1620 = D
+L(7,7) exact: light odd cycles=99, pairs=3598, least bound=784 = D
+L(7,5) exact: light odd cycles=71, pairs=1730, least bound=300 = D
+L(5,7) exact: light odd cycles=15, pairs=364, least bound=112 = D
+ALL CHECKS PASSED
