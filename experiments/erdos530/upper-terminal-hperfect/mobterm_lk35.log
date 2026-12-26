@@ -1,0 +1,6 @@
+LK19 system: 4639 rows, total excess 729150, 2493113 pool pairs, 6226269 pool four-sets
+point: x = X/1000000 on 4097 pairs (2546 at x=1), sum x = 3117911913/1000000; differs from LK22's point on 47 pairs (raised by 24759923/1000000 in total); vertex budget used 6235823826/1000000 of 7199000000/1000000, 1910 sites saturated; 0 <= x <= 1 and every site budget hold
+union-bound LP rows: all 4639 met (min slack 3/1000000)
+four-set model: q_Q = min(1, sum x_f) on all 6226269 four-sets; 4639 of 4639 rows met, 0 short; min slack 0/1000000, 7 rows tight; 1164722 four-sets at q = 1
+Answer: the cap-5 four-set LP is FEASIBLE, so no Farkas certificate of the four-set LP rules out Δ(H) <= 5; deciding cap 5 needs integrality or added cuts
+ALL CHECKS PASSED
