@@ -78,6 +78,8 @@ For every pattern, some face of each type has three gaps. Where the light edges 
 
 **The exception.** C4 with both matching paths of length 1. Here neither matching pair can serve as the prescribed $B$: $\{a,d\}$ and $\{b,c\}$ are both edges, so EP3 §1's construction does not apply. Stable sets $Z$ with the right face counts can still exist. Example: path lengths $(2,2,1,1,2,2)$ in the script's order $ab,ac,ad,bc,bd,cd$. The midpoints of $ab$ and $cd$ form a stable $Z$, and each of the four faces has length 5 and contains exactly one of them. But for this $Z$, $w\cdot x=\alpha_w=12$ (checked over all 256 subsets), so it gives no certificate. `ep3c.py` asserts that `ep3.certify` returns `None` on every enumerated exception vector. This note proves nothing about the exception family. One member of it, `G?LTMO`, is h-perfect (COVER §4, `realize.clip`), so for that graph no certificate can exist; whether the other members are h-perfect is not claimed here.
 
+**Lean:** [`Erdos530CycleCross`](../../../ErdosSwarm/Erdos530CycleCross.lean) proves that if the vertex classes of a graph induce a forest and any two classes are joined by at most one edge, then every cycle has at least 3 edges between classes, so its row holds at $x$. Applying it to $G$, with the four trees above as classes, is still a paper step.
+
 ## 3. Exact check [exact computation]
 
 `ep3c.py [LMAX]` enumerates every vector $(\ell_{01},\ell_{02},\ell_{03},\ell_{12},\ell_{13},\ell_{23})\in[1,\mathrm{LMAX}]^6$ whose four faces are odd and of length $\ge5$, building each graph with `ep3.abstract`. Branch labels are not reduced up to symmetry. On each graph it asserts:
