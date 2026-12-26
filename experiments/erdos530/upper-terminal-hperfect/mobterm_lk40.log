@@ -1,0 +1,8 @@
+1. decision routine = brute force on 1500 random graphs (5-8 vertices): 369 with one apex, 103 certified only after splitting, 1028 not certified
+H: 2473 sites, 2770 edges; T' = [10977, 12696, 14415, 16134, 17662, 17853, 18426, 18617, 19190, 19372, 19390, 19563, 19581, 19763, 19954, 20527, 20718, 21291, 23010, 24729, 26448, 28167]
+   control: LK33's 19-site T is split-certified by this routine
+2. 328 vertex sets W (4 to 880 sites): H[W] is not split-certified, complete decision for each
+3. T' - A, |A| = 4: all 7315 sets rejected.  (T' - A) + x, |A| = 5, x outside T': all 26334 x 2451 = 64544634 sets rejected
+4. transversals T'' with |T''| <= 22 and |T'' - T'| <= 1: 57 (by size {22: 57}); sets R with |T'' - R| = 18: 416955, all rejected by 3
+RESULT: no split-certified T with |T| <= 18 has the form T'' - R
+ALL CHECKS PASSED
