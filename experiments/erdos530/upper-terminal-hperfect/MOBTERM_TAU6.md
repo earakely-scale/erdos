@@ -37,6 +37,8 @@ So "two free rows and two free columns" alone does not imply (M). (At $k=11$ the
 
 Both families are built explicitly (`family_mirror`, `family_boundary`) and verified by `ep2.verify_k4` inside their frames for every parameter choice at $k=3,5,\dots,25$: 14,196 odd-face $K_4$s [exact computation]. The proofs need only $k\ge3$ odd.
 
+**Lean (P9cl):** the parity fact of §1 and Lemma F (i), (ii) are Lean-checked for every odd $k$ in [`ErdosSwarm/Erdos530MobiusGrid.lean`](../../../ErdosSwarm/Erdos530MobiusGrid.lean); (M) itself is not.
+
 **What Lemma F covers [exact computation].** `leftover(k)` enumerates every set $T$ of $k-2$ H-sites. It counts those with no free mirror pair and a site in column 0 or $k-1$ (Lemma F does not apply), and those for which no image $g(T)$, $g\in{\rm Aut}(H)$, is covered:
 
 | $k$ | sets $T$ | not covered by F | not covered by F after any automorphism |
