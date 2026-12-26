@@ -1,0 +1,14 @@
+self-test: derive, refute and no_cover agree with brute force on 150 random families (1688 runs)
+== S138: H' = G[X] + S' (mobterm_lk10_S138.txt, SHA-256 ok): 2473 sites, 2721 edges
+A. 611 induced odd-K4 subdivisions, each certified non-h-perfect on the full H'[U]; 575 contain S' edges; sizes: min 11, median 312, max 534
+   LK39's 18-set T (H'-T h-perfect) meets every witness, as it must
+B. 471 incidence classes, 226 maximal; 4968 derived cuts; 146 weighted rows, at most 1000000 on every class, total 8508096: at least 9 sites without any search
+C. complete branch and bound: no 11-set hits the family (88 subproblems with two sites chosen, 9991452 nodes)
+   => 12 <= tau_nhp(H') <= 18 for S138   [exact computation + paper proof; upper bound: LK39]
+== S138P: H' = G[X] + S' (mobterm_lk10_S138P.txt, SHA-256 ok): 2473 sites, 2721 edges
+A. 581 induced odd-K4 subdivisions, each certified non-h-perfect on the full H'[U]; 545 contain S' edges; sizes: min 11, median 320, max 543
+   LK39's 18-set T (H'-T h-perfect) meets every witness, as it must
+B. 470 incidence classes, 227 maximal; 5478 derived cuts; 144 weighted rows, at most 1000000 on every class, total 8467560: at least 9 sites without any search
+C. complete branch and bound: no 11-set hits the family (91 subproblems with two sites chosen, 8118991 nodes)
+   => 12 <= tau_nhp(H') <= 18 for S138P   [exact computation + paper proof; upper bound: LK39]
+ALL CHECKS PASSED
