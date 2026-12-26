@@ -90,6 +90,8 @@ So the whole lemma for all odd $k$ now rests on one statement:
 
 Equality holds in $T(h,k)$ for the column member at level $0$: the outer row-pair loop plus two full columns. The outer layer is the cheapest, since $w_0=w_1\cdot\frac{k-2}{k}$. A proof of $T$ has to pay for the outer vertices and for the crossing into the inner band. Lemma B's gap-crossing count (B1) does this for $h=3$, and it applies to every $M(h,k)$. For $h\ge5$ it gives $x_g\ge2$ but no longer controls the vertical structure.
 
+**Update (P9ch, t-0ac5e1aa2d):** [FRACCOVER10](FRACCOVER10.md) treats all rectangular hosts $M(h,k)$: $\tau_{\rm nhp}=\min(h,k)-1$, the fractional value given $L(h,k)$, and the failure of $L(h,3)$ for $h\ge5$.
+
 ## 4. Exact rows [exact computation]
 
 `fraccover7.py` runs FRACCOVER3's relaxed face plus three-arm bound (`fraccover5._cover_chunk`, unchanged) for every odd $3\le h\le k\le13$. It uses one face per orbit of the order-$4k$ group $\langle s,t\rangle$ of $M(h,k)$, where $t(r,c)=(r,k-1-c)$ and $s^k$ is the row flip. The faces are enumerated with fraccover6's helpers (`_pruning`, `prefixes`, `_reps_compute`, `normalise`, unchanged). FRACCOVER6 §1's orbit argument applies verbatim, because $s^{-c}$ moves a site of layer $d$ to $(d,0)$ or $(h-1-d,0)$, and $s^k$ swaps those two.

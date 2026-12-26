@@ -1,0 +1,25 @@
+packing k=3: loads 1, witness weights D, total c(h,k) for h = 3:9/8, 5:11/8, 7:35/24, 9:107/72, 11:323/216, 13:971/648, 15:2915/1944
+packing k=5: loads 1, witness weights D, total c(h,k) for h = 3:5/4, 5:7/4, 7:41/20, 9:223/100, 11:1169/500, 13:6007/2500, 15:30521/12500
+packing k=7: loads 1, witness weights D, total c(h,k) for h = 3:21/16, 5:31/16, 7:267/112, 9:2119/784, 11:16083/5488, 13:118831/38416, 15:863067/268912
+packing k=9: loads 1, witness weights D, total c(h,k) for h = 3:27/20, 5:41/20, 7:467/180, 9:4889/1620, 11:48803/14580, 13:472841/131220, 15:4490867/1180980
+packing k=11: loads 1, witness weights D, total c(h,k) for h = 3:11/8, 5:17/8, 7:241/88, 9:3137/968, 11:38881/10648, 13:467057/117128, 15:5491921/1288408
+packing k=13: loads 1, witness weights D, total c(h,k) for h = 3:39/28, 5:61/28, 7:1035/364, 9:16117/4732, 11:238803/61516, 13:3426541/799708, 15:48088155/10396204
+integral M(3,5): each of the 15 sets of 1 sites misses a lifted odd-face K4 (pool 9)
+integral M(3,7): each of the 21 sets of 1 sites misses a lifted odd-face K4 (pool 9)
+integral M(3,9): each of the 27 sets of 1 sites misses a lifted odd-face K4 (pool 9)
+integral M(5,7): each of the 6545 sets of 3 sites misses a lifted odd-face K4 (pool 156)
+integral M(5,9): each of the 14190 sets of 3 sites misses a lifted odd-face K4 (pool 156)
+integral M(5,11): each of the 26235 sets of 3 sites misses a lifted odd-face K4 (pool 156)
+integral M(5,3): each of the 15 sets of 1 sites misses a lifted odd-face K4 (pool 9)
+integral M(7,3): each of the 21 sets of 1 sites misses a lifted odd-face K4 (pool 9)
+integral M(9,3): each of the 27 sets of 1 sites misses a lifted odd-face K4 (pool 9)
+integral M(7,5): each of the 6545 sets of 3 sites misses a lifted odd-face K4 (pool 156)
+integral M(9,5): each of the 14190 sets of 3 sites misses a lifted odd-face K4 (pool 156)
+transversals: H minus its h closures and H minus its k middle sites are bipartite, odd 3 <= h,k <= 15
+hosts inside EP4's k=5: induced, routes odd and >= 5, sample witnesses certified: M(3,5) 379 sites, 2 witnesses; M(5,3) 609 sites, 3 witnesses
+hosts inside EP4's k=7: induced, routes odd and >= 5, sample witnesses certified: M(3,7) 533 sites, 2 witnesses; M(7,3) 1187 sites, 4 witnesses; M(5,7) 911 sites, 3 witnesses; M(7,5) 1235 sites, 4 witnesses
+hosts inside EP4's k=9: induced, routes odd and >= 5, sample witnesses certified: M(3,9) 693 sites, 2 witnesses; M(9,3) 1953 sites, 5 witnesses; M(5,9) 1175 sites, 3 witnesses; M(9,5) 2017 sites, 5 witnesses; M(7,9) 1663 sites, 4 witnesses; M(9,7) 2081 sites, 5 witnesses
+enumeration control M(3,5): 1800 odd-K4 subdivisions
+k=3: the light witness has weight (23/24)D for odd 5 <= h <= 15, so L(h,3) fails
+M(5,3): 7284 odd-K4 subdivisions, 28 layer profiles; cover (1,3,4)/26 and packing both have value 18/13 > c(5,3) = 11/8
+ALL CHECKS PASSED
