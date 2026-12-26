@@ -1349,6 +1349,7 @@ import ErdosSwarm.Erdos105Main
 import ErdosSwarm.Erdos105SubFour
 import ErdosSwarm.Erdos977Aurif.Size
 import ErdosSwarm.Erdos530FRows
+import ErdosSwarm.Erdos530OddK4NotHPerfect
 
 /-!
 # The erdos swarm's proofs

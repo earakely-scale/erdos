@@ -9,7 +9,7 @@ Follow-up to [EP3.md](EP3.md) §1 and §3 "Lifting", item 2. [Script](ep3c.py) �
 - **[exact computation]** `ep3c.py` asserts the hypothesis of the lemma, $w\cdot x>\alpha_w$ via `cover.alpha_dp`, and a gap of exactly 1, on every type and every length vector with all six lengths $\le7$. That is 14,310 graphs plus 243 C4 exceptions. A second log does the same for lengths $\le9$: 65,328 graphs plus 768 exceptions.
 - **Consequence for EP3 §4:** EP3 §3's "Lifting" item 2 is now a paper proof. EP2 §5 item 1 (the induced embedding for every odd $k$) is closed on paper by [EP4.md](EP4.md) §2 and §4. Together they give EP3 §4's all-odd-$k$ claim, $\nu_{\rm nhp}=1$ and $\tau_{\rm nhp}\ge(k-1)/2$ at $\Delta=4$, $B=13k$, for the two-pair hosts, as a **[paper proof]** (§4).
 
-Lean: [Erdos530OddK4Cert.lean](../../../ErdosSwarm/Erdos530OddK4Cert.lean) checks the certificate ($w(S)<w\cdot x$ for every stable $S$, with all edge and face rows holding at $x$) for all path lengths $\ge2$; that the faces are the only odd cycles stays a paper proof.
+Lean: [Erdos530OddK4Cert.lean](../../../ErdosSwarm/Erdos530OddK4Cert.lean) checks the certificate ($w(S)<w\cdot x$ for every stable $S$, with all edge and face rows holding at $x$) for all path lengths $\ge2$. [Erdos530OddK4NotHPerfect.lean](../../../ErdosSwarm/Erdos530OddK4NotHPerfect.lean) checks that $x$ satisfies the row of every odd cycle and every clique, without classifying the odd cycles, so these subdivisions, and all graphs containing one as an induced subgraph, are not h-perfect. Paths of length 1, that the faces are the only odd cycles, and the link from `HasOddK4` to an induced subdivision stay on paper.
 
 Labels: **[paper proof]**, **[exact computation]**, **[open]**.
 

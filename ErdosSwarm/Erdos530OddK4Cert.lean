@@ -31,10 +31,12 @@ even, so at most `2`; the four faces give `∑ (l - D) ≤ 4`, which settles `�
 then `l p` counts the ends of `p` at which `S` differs from the heavy set; at most one branch vertex
 can be such an end, so `∑ l ≤ 3`.
 
-**Not Lean-checked:** that the four faces are the only odd cycles of `sub ℓ`, and hence that these
-rows are all the rows of `H(sub ℓ)` and `sub ℓ` is not h-perfect; this is still a **[paper proof]**
-(EP3 §1). Paths of length `1` and the link to `HasOddK4` are not treated. No bound for Sidon subsets
-changes.
+**In `Erdos530OddK4NotHPerfect`:** the point also satisfies the rows of all other odd cycles, so
+`sub ℓ` is not h-perfect; that module does not classify the odd cycles.
+
+**Not Lean-checked:** that the four faces are the only odd cycles of `sub ℓ` (EP3 §1,
+**[paper proof]**). Paths of length `1` and the link to `HasOddK4` are not treated. No bound for
+Sidon subsets changes.
 -/
 
 namespace ErdosSwarm.Erdos530OddK4Cert
@@ -313,6 +315,154 @@ lemma pt_edge (h2 : ∀ p, 2 ≤ ℓ p) (hodd : ∀ t, Odd (faceLen ℓ t)) (p :
   · rw [h', if_neg h]
     cases pat (sg ℓ (src p)) i <;> norm_num
 
+/-- Every edge row holds at `x`. -/
+lemma edge_row (h2 : ∀ p, 2 ≤ ℓ p) (hodd : ∀ t, Odd (faceLen ℓ t)) (u v : V ℓ)
+    (huv : (sub ℓ).Adj u v) : pt ℓ u + pt ℓ v ≤ 1 := by
+  have key : ∀ p, ∀ i < ℓ p, pt ℓ (pv ℓ p i) + pt ℓ (pv ℓ p (i + 1)) ≤ 1 := by
+    intro p i hi
+    rw [pt_edge h2 hodd p i hi]
+    split_ifs <;> norm_num
+  rcases ((SimpleGraph.fromRel_adj _ _ _).1 huv).2 with
+    ⟨p, i, hi, rfl, rfl⟩ | ⟨p, i, hi, rfl, rfl⟩
+  · exact key p i hi
+  · rw [add_comm]; exact key p i hi
+
+/-- **The strict inequality of the certificate**: `w(S) < w·x` for every stable set `S`. -/
+theorem wt_lt (h2 : ∀ p, 2 ≤ ℓ p) (hodd : ∀ t, Odd (faceLen ℓ t)) (S : Finset (V ℓ))
+    (hS : ∀ u ∈ S, ∀ v ∈ S, ¬ (sub ℓ).Adj u v) :
+    ∑ v ∈ S, (wt ℓ v : ℚ) < ∑ v, (wt ℓ v : ℚ) * pt ℓ v := by
+  have h1 : ∀ p, 1 ≤ ℓ p := fun p => by have := h2 p; omega
+  -- the value of the certificate at the point
+  have hx : ∑ v, (wt ℓ v : ℚ) * pt ℓ v = ∑ p, (2 * (ℓ p : ℚ) - 4 / 3) := by
+    rw [wt_sum]
+    refine sum_congr rfl fun p _ => ?_
+    have : ∀ i ∈ range (ℓ p), (if i = lt (sg ℓ (src p)) then (1 : ℚ) else 2) *
+        (pt ℓ (pv ℓ p i) + pt ℓ (pv ℓ p (i + 1))) =
+        2 - if i = lt (sg ℓ (src p)) then 4 / 3 else 0 := by
+      intro i hi
+      rw [pt_edge h2 hodd p i (mem_range.1 hi)]
+      split_ifs <;> norm_num
+    rw [sum_congr rfl this, sum_sub_distrib, sum_ite_eq',
+      if_pos (mem_range.2 (lt_lt _ (h2 p)))]
+    simp [mul_comm]
+  -- the stable set
+  set g : V ℓ → ℤ := fun v => if v ∈ S then 1 else 0 with hg
+  set e : Fin 6 → ℕ → ℤ := fun p i => g (pv ℓ p i) + g (pv ℓ p (i + 1)) with he
+  have g01 : ∀ v, 0 ≤ g v ∧ g v ≤ 1 := fun v => by simp only [hg]; split_ifs <;> simp
+  have ele : ∀ p, ∀ i < ℓ p, e p i ≤ 1 := by
+    intro p i hi
+    by_contra hc
+    have a := hS (pv ℓ p i)
+    have b := adj_pv p (h2 p) i hi
+    simp only [he, hg] at hc
+    split_ifs at hc with q1 q2 <;> first | exact a q1 _ q2 b | simp at hc
+  set l : Fin 6 → ℤ := fun p => e p (lt (sg ℓ (src p))) with hl
+  set D : Fin 6 → ℤ := fun p =>
+    ∑ i ∈ range (ℓ p), if i = lt (sg ℓ (src p)) then 0 else 1 - e p i with hD
+  set z : Fin 4 → ℤ := fun b => dfc (sg ℓ b) (g (.inl b)) with hz
+  have l1 : ∀ p, l p ≤ 1 := fun p => ele p _ (lt_lt _ (h2 p))
+  have Dterm : ∀ p, ∀ i ∈ range (ℓ p),
+      0 ≤ if i = lt (sg ℓ (src p)) then 0 else 1 - e p i := by
+    intro p i hi
+    have := ele p i (mem_range.1 hi)
+    split_ifs <;> omega
+  have D0 : ∀ p, 0 ≤ D p := fun p => sum_nonneg (Dterm p)
+  have z0 : ∀ b, 0 ≤ z b := by
+    intro b
+    have := g01 (.inl b)
+    simp only [hz, dfc]
+    split_ifs <;> omega
+  have Dl : ∀ p, D p = 0 → l p = z (src p) + z (tgt p) := by
+    intro p hp
+    have h := (sum_eq_zero_iff_of_nonneg (Dterm p)).1 hp
+    have := path_state (sg ℓ (src p)) (ℓ p) (h2 p) (fun i => g (pv ℓ p i)) (by
+      intro i hi hne
+      have := h i (mem_range.2 hi)
+      rw [if_neg hne] at this
+      simp only [he] at this
+      linarith)
+    rw [sg_tgt h2 hodd, pv_zero, pv_last _ _ (h1 p)] at this
+    have p0 : pat (sg ℓ (src p)) 0 = sg ℓ (src p) := by
+      cases sg ℓ (src p) <;> simp [pat]
+    rw [p0] at this
+    exact this
+  have se : ∀ p, ∑ i ∈ range (ℓ p), e p i = ℓ p - 1 - D p + l p := by
+    intro p
+    have : ∀ i ∈ range (ℓ p), e p i = 1 - (if i = lt (sg ℓ (src p)) then 0 else 1 - e p i) +
+        (if i = lt (sg ℓ (src p)) then e p i - 1 else 0) := by
+      intro i _; split_ifs <;> ring
+    rw [sum_congr rfl this, sum_add_distrib, sum_sub_distrib, sum_ite_eq',
+      if_pos (mem_range.2 (lt_lt _ (h2 p)))]
+    simp only [sum_const, card_range, nsmul_eq_mul, mul_one, hD, hl]
+    ring
+  have sw : ∑ v ∈ S, (wt ℓ v : ℤ) = ∑ p, (2 * (ℓ p - 1) - 2 * D p + l p) := by
+    have a : ∑ v ∈ S, (wt ℓ v : ℤ) = ∑ v, (wt ℓ v : ℤ) * g v := by simp [hg]
+    rw [a, wt_sum]
+    refine sum_congr rfl fun p _ => ?_
+    have : ∀ i ∈ range (ℓ p), (if i = lt (sg ℓ (src p)) then (1 : ℤ) else 2) *
+        (g (pv ℓ p i) + g (pv ℓ p (i + 1))) =
+        2 * e p i - if i = lt (sg ℓ (src p)) then e p i else 0 := by
+      intro i _; simp only [he]; split_ifs <;> ring
+    rw [sum_congr rfl this, sum_sub_distrib, ← mul_sum, se, sum_ite_eq',
+      if_pos (mem_range.2 (lt_lt _ (h2 p)))]
+    simp only [hl]
+    ring
+  have ev : ∀ t, 2 * ∑ v ∈ face ℓ t, g v = ∑ p with onFace t p, (ℓ p - 1 - D p + l p) :=
+    fun t => (face_sum ℓ h1 g t).trans (sum_congr rfl fun p _ => se p)
+  have main : ∑ v ∈ S, (wt ℓ v : ℤ) < ∑ p, 2 * (ℓ p : ℤ) - 8 := by
+    rw [sw]
+    have o : ∀ t, faceLen ℓ t % 2 = 1 := fun t => Nat.odd_iff.1 (hodd t)
+    clear_value l D z g
+    clear sw se hx hS ele Dterm hl hD hz he hg g01
+    obtain ⟨a0, a1, a2, a3⟩ := sum_onFace ℓ
+    obtain ⟨b0, b1, b2, b3⟩ := sum_onFace fun p => (ℓ p : ℤ) - 1 - D p + l p
+    have q0 := (ev 0).trans b0
+    have q1 := (ev 1).trans b1
+    have q2 := (ev 2).trans b2
+    have q3 := (ev 3).trans b3
+    have o0 := o 0
+    have o1 := o 1
+    have o2 := o 2
+    have o3 := o 3
+    rw [faceLen, a0] at o0
+    rw [faceLen, a1] at o1
+    rw [faceLen, a2] at o2
+    rw [faceLen, a3] at o3
+    generalize ∑ v ∈ face ℓ 0, g v = s0 at q0
+    generalize ∑ v ∈ face ℓ 1, g v = s1 at q1
+    generalize ∑ v ∈ face ℓ 2, g v = s2 at q2
+    generalize ∑ v ∈ face ℓ 3, g v = s3 at q3
+    have d0 : D 0 = 0 → l 0 = z 0 + z 1 := Dl 0
+    have d1 : D 1 = 0 → l 1 = z 0 + z 2 := Dl 1
+    have d2 : D 2 = 0 → l 2 = z 0 + z 3 := Dl 2
+    have d3 : D 3 = 0 → l 3 = z 1 + z 2 := Dl 3
+    have d4 : D 4 = 0 → l 4 = z 1 + z 3 := Dl 4
+    have d5 : D 5 = 0 → l 5 = z 2 + z 3 := Dl 5
+    have := l1 0; have := l1 1; have := l1 2; have := l1 3; have := l1 4; have := l1 5
+    have := D0 0; have := D0 1; have := D0 2; have := D0 3; have := D0 4; have := D0 5
+    have := z0 0; have := z0 1; have := z0 2; have := z0 3
+    simp only [Fin.sum_univ_six]
+    -- each face sum is an even number at most `3`, hence at most `2`
+    have f0 : l 3 + l 4 + l 5 - (D 3 + D 4 + D 5) ≤ 2 := by omega
+    have f1 : l 1 + l 2 + l 5 - (D 1 + D 2 + D 5) ≤ 2 := by omega
+    have f2 : l 0 + l 2 + l 4 - (D 0 + D 2 + D 4) ≤ 2 := by omega
+    have f3 : l 0 + l 1 + l 3 - (D 0 + D 1 + D 3) ≤ 2 := by omega
+    clear q0 q1 q2 q3 o0 o1 o2 o3
+    by_cases hd : D 0 = 0 ∧ D 1 = 0 ∧ D 2 = 0 ∧ D 3 = 0 ∧ D 4 = 0 ∧ D 5 = 0
+    · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hd
+      have := d0 h0; have := d1 h1; have := d2 h2
+      have := d3 h3; have := d4 h4; have := d5 h5
+      clear d0 d1 d2 d3 d4 d5
+      omega
+    · have : 1 ≤ D 0 + D 1 + D 2 + D 3 + D 4 + D 5 := by omega
+      clear d0 d1 d2 d3 d4 d5 hd
+      omega
+  have hc : (∑ v ∈ S, (wt ℓ v : ℚ)) < ∑ p, 2 * (ℓ p : ℚ) - 8 := by exact_mod_cast main
+  rw [hx, sum_sub_distrib]
+  simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+  norm_num at hc ⊢
+  linarith
+
 /-- **The EP3C certificate.** For every subdivision of `K₄` with all paths of length at least `2`
 and four odd faces, some `x ≥ 0` satisfies all edge rows and the four face rows, while some weights
 `w` have `w(S) < w·x` for every stable set `S`. -/
@@ -325,14 +475,7 @@ theorem separating (ℓ : Fin 6 → ℕ) (h2 : ∀ p, 2 ≤ ℓ p) (hodd : ∀ t
   have h1 : ∀ p, 1 ≤ ℓ p := fun p => by have := h2 p; omega
   refine ⟨pt ℓ, wt ℓ, fun v => ?_, fun u v huv => ?_, fun t => ?_, fun S hS => ?_⟩
   · unfold pt; split_ifs <;> norm_num
-  · have key : ∀ p, ∀ i < ℓ p, pt ℓ (pv ℓ p i) + pt ℓ (pv ℓ p (i + 1)) ≤ 1 := by
-      intro p i hi
-      rw [pt_edge h2 hodd p i hi]
-      split_ifs <;> norm_num
-    rcases ((SimpleGraph.fromRel_adj _ _ _).1 huv).2 with
-      ⟨p, i, hi, rfl, rfl⟩ | ⟨p, i, hi, rfl, rfl⟩
-    · exact key p i hi
-    · rw [add_comm]; exact key p i hi
+  · exact edge_row h2 hodd u v huv
   · have e := face_sum ℓ h1 (pt ℓ) t
     have e' : ∀ p, ∑ i ∈ range (ℓ p), (pt ℓ (pv ℓ p i) + pt ℓ (pv ℓ p (i + 1))) =
         (ℓ p : ℚ) - 1 / 3 := by
@@ -347,136 +490,7 @@ theorem separating (ℓ : Fin 6 → ℕ) (h2 : ∀ p, 2 ≤ ℓ p) (hodd : ∀ t
     simp only [nsmul_eq_mul] at e
     push_cast at e
     linarith
-  · -- the value of the certificate at the point
-    have hx : ∑ v, (wt ℓ v : ℚ) * pt ℓ v = ∑ p, (2 * (ℓ p : ℚ) - 4 / 3) := by
-      rw [wt_sum]
-      refine sum_congr rfl fun p _ => ?_
-      have : ∀ i ∈ range (ℓ p), (if i = lt (sg ℓ (src p)) then (1 : ℚ) else 2) *
-          (pt ℓ (pv ℓ p i) + pt ℓ (pv ℓ p (i + 1))) =
-          2 - if i = lt (sg ℓ (src p)) then 4 / 3 else 0 := by
-        intro i hi
-        rw [pt_edge h2 hodd p i (mem_range.1 hi)]
-        split_ifs <;> norm_num
-      rw [sum_congr rfl this, sum_sub_distrib, sum_ite_eq',
-        if_pos (mem_range.2 (lt_lt _ (h2 p)))]
-      simp [mul_comm]
-    -- the stable set
-    set g : V ℓ → ℤ := fun v => if v ∈ S then 1 else 0 with hg
-    set e : Fin 6 → ℕ → ℤ := fun p i => g (pv ℓ p i) + g (pv ℓ p (i + 1)) with he
-    have g01 : ∀ v, 0 ≤ g v ∧ g v ≤ 1 := fun v => by simp only [hg]; split_ifs <;> simp
-    have ele : ∀ p, ∀ i < ℓ p, e p i ≤ 1 := by
-      intro p i hi
-      by_contra hc
-      have a := hS (pv ℓ p i)
-      have b := adj_pv p (h2 p) i hi
-      simp only [he, hg] at hc
-      split_ifs at hc with q1 q2 <;> first | exact a q1 _ q2 b | simp at hc
-    set l : Fin 6 → ℤ := fun p => e p (lt (sg ℓ (src p))) with hl
-    set D : Fin 6 → ℤ := fun p =>
-      ∑ i ∈ range (ℓ p), if i = lt (sg ℓ (src p)) then 0 else 1 - e p i with hD
-    set z : Fin 4 → ℤ := fun b => dfc (sg ℓ b) (g (.inl b)) with hz
-    have l1 : ∀ p, l p ≤ 1 := fun p => ele p _ (lt_lt _ (h2 p))
-    have Dterm : ∀ p, ∀ i ∈ range (ℓ p),
-        0 ≤ if i = lt (sg ℓ (src p)) then 0 else 1 - e p i := by
-      intro p i hi
-      have := ele p i (mem_range.1 hi)
-      split_ifs <;> omega
-    have D0 : ∀ p, 0 ≤ D p := fun p => sum_nonneg (Dterm p)
-    have z0 : ∀ b, 0 ≤ z b := by
-      intro b
-      have := g01 (.inl b)
-      simp only [hz, dfc]
-      split_ifs <;> omega
-    have Dl : ∀ p, D p = 0 → l p = z (src p) + z (tgt p) := by
-      intro p hp
-      have h := (sum_eq_zero_iff_of_nonneg (Dterm p)).1 hp
-      have := path_state (sg ℓ (src p)) (ℓ p) (h2 p) (fun i => g (pv ℓ p i)) (by
-        intro i hi hne
-        have := h i (mem_range.2 hi)
-        rw [if_neg hne] at this
-        simp only [he] at this
-        linarith)
-      rw [sg_tgt h2 hodd, pv_zero, pv_last _ _ (h1 p)] at this
-      have p0 : pat (sg ℓ (src p)) 0 = sg ℓ (src p) := by
-        cases sg ℓ (src p) <;> simp [pat]
-      rw [p0] at this
-      exact this
-    have se : ∀ p, ∑ i ∈ range (ℓ p), e p i = ℓ p - 1 - D p + l p := by
-      intro p
-      have : ∀ i ∈ range (ℓ p), e p i = 1 - (if i = lt (sg ℓ (src p)) then 0 else 1 - e p i) +
-          (if i = lt (sg ℓ (src p)) then e p i - 1 else 0) := by
-        intro i _; split_ifs <;> ring
-      rw [sum_congr rfl this, sum_add_distrib, sum_sub_distrib, sum_ite_eq',
-        if_pos (mem_range.2 (lt_lt _ (h2 p)))]
-      simp only [sum_const, card_range, nsmul_eq_mul, mul_one, hD, hl]
-      ring
-    have sw : ∑ v ∈ S, (wt ℓ v : ℤ) = ∑ p, (2 * (ℓ p - 1) - 2 * D p + l p) := by
-      have a : ∑ v ∈ S, (wt ℓ v : ℤ) = ∑ v, (wt ℓ v : ℤ) * g v := by simp [hg]
-      rw [a, wt_sum]
-      refine sum_congr rfl fun p _ => ?_
-      have : ∀ i ∈ range (ℓ p), (if i = lt (sg ℓ (src p)) then (1 : ℤ) else 2) *
-          (g (pv ℓ p i) + g (pv ℓ p (i + 1))) =
-          2 * e p i - if i = lt (sg ℓ (src p)) then e p i else 0 := by
-        intro i _; simp only [he]; split_ifs <;> ring
-      rw [sum_congr rfl this, sum_sub_distrib, ← mul_sum, se, sum_ite_eq',
-        if_pos (mem_range.2 (lt_lt _ (h2 p)))]
-      simp only [hl]
-      ring
-    have ev : ∀ t, 2 * ∑ v ∈ face ℓ t, g v = ∑ p with onFace t p, (ℓ p - 1 - D p + l p) :=
-      fun t => (face_sum ℓ h1 g t).trans (sum_congr rfl fun p _ => se p)
-    have main : ∑ v ∈ S, (wt ℓ v : ℤ) < ∑ p, 2 * (ℓ p : ℤ) - 8 := by
-      rw [sw]
-      have o : ∀ t, faceLen ℓ t % 2 = 1 := fun t => Nat.odd_iff.1 (hodd t)
-      clear_value l D z g
-      clear sw se hx hS ele Dterm hl hD hz he hg g01
-      obtain ⟨a0, a1, a2, a3⟩ := sum_onFace ℓ
-      obtain ⟨b0, b1, b2, b3⟩ := sum_onFace fun p => (ℓ p : ℤ) - 1 - D p + l p
-      have q0 := (ev 0).trans b0
-      have q1 := (ev 1).trans b1
-      have q2 := (ev 2).trans b2
-      have q3 := (ev 3).trans b3
-      have o0 := o 0
-      have o1 := o 1
-      have o2 := o 2
-      have o3 := o 3
-      rw [faceLen, a0] at o0
-      rw [faceLen, a1] at o1
-      rw [faceLen, a2] at o2
-      rw [faceLen, a3] at o3
-      generalize ∑ v ∈ face ℓ 0, g v = s0 at q0
-      generalize ∑ v ∈ face ℓ 1, g v = s1 at q1
-      generalize ∑ v ∈ face ℓ 2, g v = s2 at q2
-      generalize ∑ v ∈ face ℓ 3, g v = s3 at q3
-      have d0 : D 0 = 0 → l 0 = z 0 + z 1 := Dl 0
-      have d1 : D 1 = 0 → l 1 = z 0 + z 2 := Dl 1
-      have d2 : D 2 = 0 → l 2 = z 0 + z 3 := Dl 2
-      have d3 : D 3 = 0 → l 3 = z 1 + z 2 := Dl 3
-      have d4 : D 4 = 0 → l 4 = z 1 + z 3 := Dl 4
-      have d5 : D 5 = 0 → l 5 = z 2 + z 3 := Dl 5
-      have := l1 0; have := l1 1; have := l1 2; have := l1 3; have := l1 4; have := l1 5
-      have := D0 0; have := D0 1; have := D0 2; have := D0 3; have := D0 4; have := D0 5
-      have := z0 0; have := z0 1; have := z0 2; have := z0 3
-      simp only [Fin.sum_univ_six]
-      -- each face sum is an even number at most `3`, hence at most `2`
-      have f0 : l 3 + l 4 + l 5 - (D 3 + D 4 + D 5) ≤ 2 := by omega
-      have f1 : l 1 + l 2 + l 5 - (D 1 + D 2 + D 5) ≤ 2 := by omega
-      have f2 : l 0 + l 2 + l 4 - (D 0 + D 2 + D 4) ≤ 2 := by omega
-      have f3 : l 0 + l 1 + l 3 - (D 0 + D 1 + D 3) ≤ 2 := by omega
-      clear q0 q1 q2 q3 o0 o1 o2 o3
-      by_cases hd : D 0 = 0 ∧ D 1 = 0 ∧ D 2 = 0 ∧ D 3 = 0 ∧ D 4 = 0 ∧ D 5 = 0
-      · obtain ⟨h0, h1, h2, h3, h4, h5⟩ := hd
-        have := d0 h0; have := d1 h1; have := d2 h2
-        have := d3 h3; have := d4 h4; have := d5 h5
-        clear d0 d1 d2 d3 d4 d5
-        omega
-      · have : 1 ≤ D 0 + D 1 + D 2 + D 3 + D 4 + D 5 := by omega
-        clear d0 d1 d2 d3 d4 d5 hd
-        omega
-    have hc : (∑ v ∈ S, (wt ℓ v : ℚ)) < ∑ p, 2 * (ℓ p : ℚ) - 8 := by exact_mod_cast main
-    rw [hx, sum_sub_distrib]
-    simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
-    norm_num at hc ⊢
-    linarith
+  · exact wt_lt h2 hodd S hS
 
 -- the definitions on one small case
 example : ∀ t, (face ![3,3,3,3,3,3] t).card = 9 ∧ faceLen ![3,3,3,3,3,3] t = 9 := by decide +kernel
