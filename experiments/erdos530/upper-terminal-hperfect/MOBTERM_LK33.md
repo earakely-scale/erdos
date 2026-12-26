@@ -103,6 +103,7 @@ No solver is called. The measured run took 41.89 s with peak RSS 95,484 KiB
 (`/usr/bin/time -v`). Timing goes to stderr. No Lean files change.
 
 **Update.** [MOBTERM_LK40](MOBTERM_LK40.md) shows that this split-and-apex rule gives no set of at most 18 sites with at most one site outside the shifted 22-site transversal of §1. Optimality of 19 stays [open].
+[MOBTERM_LK44](MOBTERM_LK44.md) shows that eight of the 19 sites, among them 18617 and 19763, cannot be put back, alone or together.
 
 **Scope.** This finite graph certificate leaves the asymptotic Sidon
 bounds unchanged. For background see Phal–Gemini (Formal Conjectures

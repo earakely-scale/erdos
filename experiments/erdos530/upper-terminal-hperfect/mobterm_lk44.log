@@ -1,0 +1,18 @@
+LK7 H: 2473 sites, 2583 base edges, 187 S edges; T = LK33's 19 sites
+Witnesses (each meets T only in the site named first):
+  17853: 10 sites, 12 edges, 11 clique and odd-cycle rows, 97 stable sets; alpha_w = 4 < w.x = 13/3
+  18426: 11 sites, 14 edges, 18 clique and odd-cycle rows, 157 stable sets; alpha_w = 5 < w.x = 16/3
+  18617: 11 sites, 13 edges, 17 clique and odd-cycle rows, 170 stable sets; alpha_w = 5 < w.x = 16/3
+  19190: 8 sites, 12 edges, 19 clique and odd-cycle rows, 33 stable sets; alpha_w = 3 < w.x = 10/3
+  19763: 13 sites, 15 edges, 19 clique and odd-cycle rows, 445 stable sets; alpha_w = 6 < w.x = 19/3
+  19954: 10 sites, 12 edges, 16 clique and odd-cycle rows, 103 stable sets; alpha_w = 4 < w.x = 13/3
+  20527: 8 sites, 12 edges, 19 clique and odd-cycle rows, 33 stable sets; alpha_w = 3 < w.x = 10/3
+  21291: 10 sites, 12 edges, 11 clique and odd-cycle rows, 97 stable sets; alpha_w = 4 < w.x = 13/3
+control: raising any one coordinate of x by 1/3 leaves HSTAB (witness 18617)
+The pieces named in the task:
+  put back [18617, 19763]: 43 vertices, 72 edges; contains the witness of 18617 and of 19763: NOT h-perfect
+  put back [18617]: 38 vertices, 63 edges; contains the witness of 18617: NOT h-perfect
+  put back [19763]: 42 vertices, 67 edges; contains the witness of 19763: NOT h-perfect
+no witness given (open): [12696, 14415, 16134, 19372, 19390, 19563, 19581, 23010, 24729, 26448, 28167]
+SUMMARY: if T' is a subset of T and H - T' is h-perfect, then T' contains [17853, 18426, 18617, 19190, 19763, 19954, 20527, 21291]
+ALL CHECKS PASSED
