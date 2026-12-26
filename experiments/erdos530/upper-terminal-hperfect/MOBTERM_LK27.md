@@ -33,6 +33,7 @@ and the script checks that it meets all 98 atoms. So $h=12$ exactly, and $\tau_{
 
 - **$12\le\tau_{\rm nhp}(F)\le90$.** The 98 atoms cannot give more than 12. Five more search rounds of the same type (balls of at most 30 vertices, radius ≤ 6, around every vertex of $F-S'$) found 42 more atoms, but the ILP hitting number stayed at 12. Going further probably needs larger or non-local atoms, for example long odd-K4 subdivisions through the grid part of $F$, which the ≤ 30-vertex balls cannot contain. Balls of at most 45 vertices made `census.holes` too slow for a full sweep. **[open]**
 - The gap to the upper bound (90 in LK23; now ≤ 67 via MOBTERM_LK24 (≤ 72) and MOBTERM_LK30 (≤ 67), both in the tree) is mostly on the upper-bound side. Out of scope here: the upper bound, the value of $c$ (LK16 §4 item 2), and the $L=11$ host.
+- **Update:** [MOBTERM_LK37](MOBTERM_LK37.md) adds long odd-$K_4$ subdivisions found by SAT and proves $\tau_{\rm nhp}(F)\ge19$.
 
 No Lean changes; `scripts/check.sh` is unaffected. `mobterm_lk20`, `mobterm_lk23` and their imports are unchanged.
 

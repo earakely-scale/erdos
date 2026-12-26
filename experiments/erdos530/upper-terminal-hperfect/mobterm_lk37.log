@@ -1,0 +1,54 @@
+1. F (mobterm_lk16.replay_full, L = 10): |U∩X| = 2403, |E(F)| = 3077
+2. near family: 98 atoms (LK20, LK27) certified by mobterm_lk7.certify_exact, 129 vertices
+   controls: refute gives hitting number 12 here, as mobterm_lk23.BB does in LK27, and agrees with brute force on 400 random families (counts by hitting number: {1: 37, 2: 157, 3: 119, 4: 70, 5: 13, 6: 4})
+   new atom 0: |A| = 7, star, path lengths (1, 1, 2, 1, 2, 2), w.x = 10 > alpha_w = 9
+   new atom 1: |A| = 7, star, path lengths (2, 2, 2, 1, 1, 1), w.x = 10 > alpha_w = 9
+   new atom 2: |A| = 7, star, path lengths (2, 2, 2, 1, 1, 1), w.x = 10 > alpha_w = 9
+   new atom 3: |A| = 9, star, path lengths (2, 4, 2, 1, 1, 1), w.x = 14 > alpha_w = 13
+   new atom 4: |A| = 11, star, path lengths (4, 4, 2, 1, 1, 1), w.x = 18 > alpha_w = 17
+   new atom 5: |A| = 18, all-odd, path lengths (5, 3, 5, 1, 5, 1), w.x = 32 > alpha_w = 31
+   new atom 6: |A| = 23, star, path lengths (1, 1, 18, 1, 2, 2), w.x = 42 > alpha_w = 41
+   new atom 7: |A| = 28, all-odd, path lengths (3, 19, 5, 1, 1, 1), w.x = 52 > alpha_w = 51
+   new atom 8: |A| = 29, star, path lengths (19, 1, 2, 1, 2, 6), w.x = 54 > alpha_w = 53
+   new atom 9: |A| = 29, star, path lengths (1, 1, 24, 1, 2, 2), w.x = 54 > alpha_w = 53
+   new atom 10: |A| = 30, all-odd, path lengths (3, 21, 5, 1, 1, 1), w.x = 56 > alpha_w = 55
+   new atom 11: |A| = 32, all-odd, path lengths (1, 1, 3, 1, 3, 25), w.x = 60 > alpha_w = 59
+   new atom 12: |A| = 35, star, path lengths (4, 24, 6, 1, 1, 1), w.x = 66 > alpha_w = 65
+   new atom 13: |A| = 46, all-odd, path lengths (1, 1, 3, 1, 39, 3), w.x = 88 > alpha_w = 87
+   new atom 14: |A| = 80, all-odd, path lengths (1, 1, 3, 1, 3, 73), w.x = 156 > alpha_w = 155
+   new atom 15: |A| = 102, all-odd, path lengths (1, 1, 3, 1, 3, 95), w.x = 200 > alpha_w = 199
+   new atom 16: |A| = 113, star, path lengths (77, 6, 13, 6, 11, 2), w.x = 222 > alpha_w = 221
+   new atom 17: |A| = 126, C4, path lengths (37, 26, 20, 2, 22, 21), w.x = 248 > alpha_w = 247
+   new atom 18: |A| = 128, C4, path lengths (2, 1, 2, 2, 119, 4), w.x = 252 > alpha_w = 251
+   new atom 19: |A| = 129, star, path lengths (119, 2, 1, 2, 1, 6), w.x = 254 > alpha_w = 253
+   new atom 20: |A| = 149, star, path lengths (10, 98, 2, 3, 33, 5), w.x = 294 > alpha_w = 293
+   new atom 21: |A| = 175, star, path lengths (2, 110, 2, 1, 61, 1), w.x = 346 > alpha_w = 345
+   new atom 22: |A| = 189, star, path lengths (4, 53, 5, 2, 122, 5), w.x = 374 > alpha_w = 373
+   new atom 23: |A| = 194, all-odd, path lengths (3, 111, 39, 11, 25, 7), w.x = 384 > alpha_w = 383
+   new atom 24: |A| = 206, C4, path lengths (82, 29, 12, 12, 49, 24), w.x = 408 > alpha_w = 407
+   new atom 25: |A| = 207, star, path lengths (3, 194, 1, 2, 5, 4), w.x = 410 > alpha_w = 409
+   new atom 26: |A| = 217, star, path lengths (3, 2, 205, 6, 1, 2), w.x = 430 > alpha_w = 429
+   new atom 27: |A| = 219, star, path lengths (2, 202, 2, 3, 9, 3), w.x = 434 > alpha_w = 433
+   new atom 28: |A| = 235, star, path lengths (54, 64, 64, 31, 19, 5), w.x = 466 > alpha_w = 465
+   new atom 29: |A| = 238, all-odd, path lengths (3, 1, 221, 5, 5, 5), w.x = 472 > alpha_w = 471
+   new atom 30: |A| = 242, all-odd, path lengths (5, 231, 5, 1, 1, 1), w.x = 480 > alpha_w = 479
+   new atom 31: |A| = 270, C4, path lengths (4, 53, 12, 96, 3, 104), w.x = 536 > alpha_w = 535
+   new atom 32: |A| = 288, all-odd, path lengths (3, 5, 273, 3, 3, 3), w.x = 572 > alpha_w = 571
+   new atom 33: |A| = 301, star, path lengths (6, 121, 3, 2, 166, 5), w.x = 598 > alpha_w = 597
+   new atom 34: |A| = 344, C4, path lengths (140, 6, 45, 23, 68, 64), w.x = 684 > alpha_w = 683
+   new atom 35: |A| = 347, star, path lengths (97, 76, 13, 2, 151, 10), w.x = 690 > alpha_w = 689
+   new atom 36: |A| = 371, star, path lengths (4, 362, 4, 1, 1, 1), w.x = 738 > alpha_w = 737
+   new atom 37: |A| = 373, star, path lengths (1, 1, 368, 1, 2, 2), w.x = 742 > alpha_w = 741
+   new atom 38: |A| = 374, all-odd, path lengths (3, 5, 185, 81, 99, 3), w.x = 744 > alpha_w = 743
+   new atom 39: |A| = 422, all-odd, path lengths (35, 181, 145, 5, 53, 5), w.x = 840 > alpha_w = 839
+   new atom 40: |A| = 461, star, path lengths (3, 7, 2, 1, 446, 4), w.x = 918 > alpha_w = 917
+   new atom 41: |A| = 496, C4, path lengths (141, 6, 8, 20, 232, 91), w.x = 988 > alpha_w = 987
+   new atom 42: |A| = 521, star, path lengths (230, 166, 124, 1, 1, 1), w.x = 1038 > alpha_w = 1037
+   new atom 43: |A| = 572, C4, path lengths (271, 8, 230, 20, 44, 1), w.x = 1140 > alpha_w = 1139
+   new atom 44: |A| = 643, star, path lengths (40, 105, 67, 12, 338, 83), w.x = 1282 > alpha_w = 1281
+3. new family: 45 induced odd-K4 subdivisions, 38 of them disjoint from the near atoms, sizes 7..643, types {'C4': 7, 'all-odd': 13, 'star': 25}, w.x - alpha_w: {'1': 45}
+   7 atoms of <= 24 vertices re-checked by census.check_point
+4. all 143 atoms: no hitting set of size <= 18 (593 incidence classes, 4849 nodes); [-28544, -28167, -24079, -19507, 13460, 13642, 14042, 14779, 15743, 15770, 15952, 15961, 16307, 18217, 18408, 19208, 19399, 22810, 23010] meets them all, so the hitting number is exactly 19
+   => tau_nhp(F) >= 19   [exact computation + paper proof]
+SUMMARY: 19 <= tau_nhp(F) <= 66 (upper bound: MOBTERM_LK32)
+ALL CHECKS PASSED
