@@ -1,0 +1,73 @@
+controls: K4 is accepted, K4 with one edge subdivided once is rejected
+F (mobterm_lk16.replay_full, L = 10): |U∩X| = 2403, |E(F)| = 3077; |T| = 66
+1. F - T (h-perfect by MOBTERM_LK32) contains an odd K4: branch vertices [20918, 20154, 19390, 19199], 8 edges
+2. sites v whose return leaves an uncertified atom P with > 16 vertices: 62; each P contains an odd K4 through v
+   v = -24513: P has 39 vertices, 64 edges; odd K4 with branch vertices [-23749, -24895, -24513, -22794], 17 edges
+   v = -24079: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [11013, -22164, -26373, -24654], 270 edges
+   v = -23119: P has 1817 vertices, 2110 edges; odd K4 with branch vertices [-23883, 19554, 19172, 19745], 212 edges
+   v = -21988: P has 1849 vertices, 2146 edges; odd K4 with branch vertices [-24853, -23134, -24662, -22943], 108 edges
+   v = -21295: P has 1824 vertices, 2120 edges; odd K4 with branch vertices [20700, -24733, -23009, -24728], 72 edges
+   v = -20924: P has 1833 vertices, 2124 edges; odd K4 with branch vertices [18599, -24746, -23023, -21299], 127 edges
+   v = -19704: P has 1817 vertices, 2108 edges; odd K4 with branch vertices [-22991, -19703, -19326, -19708], 166 edges
+   v = -19567: P has 1817 vertices, 2110 edges; odd K4 with branch vertices [20509, -23005, -21286, -19567], 59 edges
+   v = -19351: P has 1943 vertices, 2257 edges; odd K4 with branch vertices [-26614, -21266, -21075, -21457], 185 edges
+   v = -19338: P has 1857 vertices, 2148 edges; odd K4 with branch vertices [28185, 28167, 28176, 28203], 379 edges
+   v = 12687: P has 1843 vertices, 2145 edges; odd K4 with branch vertices [-22996, 12669, 12678, 10968], 125 edges
+   v = 12705: P has 1836 vertices, 2141 edges; odd K4 with branch vertices [-24738, 12705, 12514, 12896], 101 edges
+   v = 13278: P has 1815 vertices, 2108 edges; odd K4 with branch vertices [12514, 15761, 13278, 14233], 79 edges
+   v = 13442: P has 1814 vertices, 2106 edges; odd K4 with branch vertices [13633, 13060, 13251, 13442], 44 edges
+   v = 13660: P has 1814 vertices, 2106 edges; odd K4 with branch vertices [-26439, -23001, -28175, -24720], 221 edges
+   v = 13669: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [18826, 19554, 19745, 19172], 127 edges
+   v = 13824: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [-26425, 13633, 13824, 14015], 47 edges
+   v = 14042: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [14233, 18053, 13851, 19199], 81 edges
+   v = 14242: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [-24711, 13860, 14242, 14051], 117 edges
+   v = 14397: P has 1818 vertices, 2112 edges; odd K4 with branch vertices [19399, 19554, 19172, 19745], 129 edges
+   v = 14615: P has 1815 vertices, 2108 edges; odd K4 with branch vertices [10986, -21277, -21272, 16116], 124 edges
+   v = 14779: P has 1814 vertices, 2106 edges; odd K4 with branch vertices [14051, 19554, 19172, 19745], 125 edges
+   v = 14806: P has 1815 vertices, 2108 edges; odd K4 with branch vertices [18053, 19199, 14806, 18244], 82 edges
+   v = 14815: P has 1814 vertices, 2106 edges; odd K4 with branch vertices [16116, 16343, 14433, 16152], 128 edges
+   v = 15006: P has 1814 vertices, 2105 edges; odd K4 with branch vertices [14370, 16152, 15770, 16343], 194 edges
+   v = 15161: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [-28149, 19554, 19745, 16116], 41 edges
+   v = 15388: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [19545, 15770, 17107, 17489], 147 edges
+   v = 15570: P has 1814 vertices, 2106 edges; odd K4 with branch vertices [15952, 18244, 15570, 15761], 79 edges
+   v = 15734: P has 1814 vertices, 2109 edges; odd K4 with branch vertices [17262, 19554, 19745, 19172], 17 edges
+   v = 15934: P has 1850 vertices, 2173 edges; odd K4 with branch vertices [11004, 19554, 19172, 19745], 175 edges
+   v = 15961: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [-28126, 17107, 15579, 15961], 162 edges
+   v = 16307: P has 1814 vertices, 2109 edges; odd K4 with branch vertices [16498, 19554, 19745, 19172], 11 edges
+   v = 16534: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [-21263, 16152, 16534, 16343], 131 edges
+   v = 16689: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [14451, 19554, 19745, 19172], 168 edges
+   v = 16725: P has 1814 vertices, 2106 edges; odd K4 with branch vertices [22965, 15770, 17107, 16152], 173 edges
+   v = 16880: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [15352, 19936, 16498, 16116], 20 edges
+   v = 17298: P has 1814 vertices, 2109 edges; odd K4 with branch vertices [-22755, 16152, 15770, 18826], 277 edges
+   v = 17453: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [-22755, 19554, 19745, 19172], 230 edges
+   v = 17644: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [-22992, 17644, 17262, 17071], 31 edges
+   v = 17871: P has 1817 vertices, 2113 edges; odd K4 with branch vertices [19781, 19554, 16116, 19936], 115 edges
+   v = 18217: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [-26403, 18026, 18599, 18217], 81 edges
+   v = 18408: P has 1814 vertices, 2106 edges; odd K4 with branch vertices [-23037, 18599, 18026, 18408], 109 edges
+   v = 18444: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [15543, -24747, -23023, -24742], 105 edges
+   v = 18635: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [13633, 21309, 16152, -21304], 125 edges
+   v = 18790: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [-21281, 19554, 19745, 16116], 53 edges
+   v = 18981: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [18599, 19554, 19172, 18981], 8 edges
+   v = 19208: P has 1814 vertices, 2109 edges; odd K4 with branch vertices [22983, 16152, 19208, 15770], 141 edges
+   v = 19363: P has 1814 vertices, 2108 edges; odd K4 with branch vertices [-24710, 19363, 19554, 19172], 32 edges
+   v = 19590: P has 1815 vertices, 2108 edges; odd K4 with branch vertices [10986, 19590, 19399, 19781], 121 edges
+   v = 19772: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [18053, 21682, 19772, 21491], 78 edges
+   v = 19963: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [10986, -21268, 20509, 21273], 128 edges
+   v = 20536: P has 1818 vertices, 2117 edges; odd K4 with branch vertices [14233, 19390, 20154, 20536], 62 edges
+   v = 20909: P has 1818 vertices, 2120 edges; odd K4 with branch vertices [20718, 20909, 20336, 21482], 6 edges
+   v = 21282: P has 1831 vertices, 2147 edges; odd K4 with branch vertices [15543, -24715, -22996, -21277], 50 edges
+   v = 21300: P has 1818 vertices, 2117 edges; odd K4 with branch vertices [21491, 21300, 21109, 20727], 18 edges
+   v = 21864: P has 1818 vertices, 2118 edges; odd K4 with branch vertices [13633, -24724, -23005, 23010], 101 edges
+   v = 22246: P has 1818 vertices, 2120 edges; odd K4 with branch vertices [21482, 22246, 21673, 20527], 6 edges
+   v = 22437: P has 1818 vertices, 2119 edges; odd K4 with branch vertices [12678, -24719, -23000, 23010], 125 edges
+   v = 22819: P has 1814 vertices, 2107 edges; odd K4 with branch vertices [22628, 23774, 22055, 22819], 409 edges
+   v = 23127: P has 1841 vertices, 2139 edges; odd K4 with branch vertices [-24836, 19554, 19172, 19745], 210 edges
+   v = 24846: P has 1841 vertices, 2139 edges; odd K4 with branch vertices [-24824, 19554, 19172, 19745], 204 edges
+   v = 28087: P has 1934 vertices, 2243 edges; odd K4 with branch vertices [11022, 16116, 19936, 19554], 252 edges
+3. the other 4 sites: an atom with an exact fractional HSTAB vertex, F - (T - v) not h-perfect
+   v = 11932: atom with 13 vertices, 25 edges; vertex {11741: '2/3', 11932: '1/3', 12123: '1/3', 12314: '1/3', 12505: '1/3', 12696: '1/3', 13078: '2/3', 13460: '1/3'} (others 0)
+   v = 13642: atom with 12 vertices, 23 edges; vertex {12496: '3/4', 12878: '1/4', 13069: '1/2', 13260: '1/4', 13451: '1/4', 13642: '1/2', 14215: '1/4', 14597: '1/2', 14788: '1/4', 14979: '1/4', 15361: '1/2'} (others 0)
+   v = 14024: atom with 14 vertices, 27 edges; vertex {12305: '2/3', 12496: '1/3', 12878: '1/3', 13069: '1/3', 13260: '1/3', 13451: '1/3', 13833: '2/3', 14024: '1/3'} (others 0)
+   v = 14606: atom with 12 vertices, 24 edges; vertex {12314: '1/3', 12505: '1/3', 12696: '1/3', 12887: '1/3', 14033: '2/3', 14606: '1/3'} (others 0)
+SUMMARY: large-piece sites covered 62, left 0; small-piece sites [11932, 13642, 14024, 14606]
+ALL CHECKS PASSED

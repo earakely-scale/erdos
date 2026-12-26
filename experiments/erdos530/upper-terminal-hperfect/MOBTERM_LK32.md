@@ -34,6 +34,7 @@ The search used no solver. It took every pair $S$ of LK30's five "small piece" s
 
 - 65 or less would need a wider neighbourhood. One option is 3-for-2 exchanges, or candidates $w$ outside the obstruction pieces. Another is exchanges that touch LK24's 55 large-piece sites. §2 is a search filter only, not an exact local-optimality proof (outcome (b) for 65 is not claimed).
 - The 55 large-piece sites of LK24 still need a large-piece certificate, for example no odd-$K_4$ subdivision (Gerards–Shepherd), as in LK30 §3 item 1.
+- Update: [MOBTERM_LK36](MOBTERM_LK36.md) finds an odd $K_4$ in every large piece that a single put-back into this $F-T$ creates (62 sites), so that certificate is not available for them.
 
 No Lean changes. Imported modules (`mobterm_lk30`, `mobterm_lk24`, `mobterm_lk16`, `mobterm_lk8`, `mobterm_lk9` and their helpers) are unchanged. No LP/MILP solver is used.
 
