@@ -14,9 +14,13 @@ Then $G$ is h-perfect. It has at most one induced odd cycle, counting triangles.
 
 For a class fixed by reflection, $t=(s-2r)/d$ is integral. In path coordinates the reflection sends $k$ to $t-k$. If $t$ is odd, index parity gives a bipartition again. If $t$ is even, $c=r+(t/2)d=s/2$ belongs to this class. There is at most one such class. Re-index it by $i=(x-c)/d$. Its possible edges are $i$ to $i+1$ along the path, and $-i$ to $i$ for $i\ge1$. Call a retained edge of the latter form a rung.
 
+**Lean (P9cv).** `colorable_of_no_rung` in [`Erdos530SinglePair.lean`](../../../../ErdosSwarm/Erdos530SinglePair.lean) proves that $G$ is 2-colourable when no rung is present, over all residue classes at once.
+
 **The innermost rung [proved].** With no rung the graph on this class is a subgraph of a path. Otherwise let $j$ be the least positive index whose rung is retained. Split the vertices at that rung into the two induced graphs on $|i|\le j$ and $|i|\ge j$. They meet in the edge $\{-j,j\}$, and no edge joins their private vertices. The outer graph is bipartite. Colour index $i>0$ by $i\bmod 2$ and index $i<0$ by $(|i|+1)\bmod 2$. Both a path step on either side and a rung change colour.
 
 The inner graph is a subgraph of the cycle consisting of the path $-j,-j+1,\ldots,j$ and its end rung. It is that entire odd cycle exactly when all $2j$ consecutive path edges are retained. Otherwise it is a forest. An induced odd cycle using vertices private to both parts would have to pass both ways between the ends of the common edge. That edge would be a chord. A triangle also cannot use both private parts, since they have no edge between them. This proves the asserted description of every induced odd cycle.
+
+**Lean (P9cv).** The same module proves the split at the least rung: `inner_union_outer`, `inner_inter_outer` and `no_cross` (the pieces cover $\mathbb Z$, meet in the ends of the rung, and have no edge between their private parts), `colorable_outer` (the outer piece is 2-colourable) and `inner_cases` (the inner piece is 2-colourable or a cycle of length $2j+1$). H-perfection itself, including the two paragraphs below, is still proved only on paper here.
 
 **Stable-set polytopes of the pieces [proved].** Write $\mathrm{STAB}(G)$ for the convex hull of incidence vectors of stable sets. A graph is h-perfect when nonnegativity, the clique inequalities $z(Q)\le1$ (including singletons), and the induced odd-cycle inequalities $z(C)\le(|C|-1)/2$ describe this polytope. Here $z(S)=\sum_{v\in S}z_v$.
 
