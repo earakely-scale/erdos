@@ -36,6 +36,7 @@ The per-face check is `fraccover5._cover_chunk`, unchanged, run on the orbit rep
 
 - **[exact computation]** k = 15: the cover inequality holds (least cost = D = 364,500,000). This row is new; FRACCOVER3–5 never reached k = 15, so it has no older log to compare with.
 - **[open]** k ≥ 17, and a paper proof for all odd k. Extrapolating the prefix-task times, k = 17 would take several hours here, so the exact row is not attempted.
+- **Update (P9bv, t-b09837c1b0):** [FRACCOVER7](FRACCOVER7.md) reduces the paper proof for all odd k to subdivisions meeting the outer row pair of rectangular M(h,k), 5 ≤ h ≤ k (row induction with k fixed, and h = 3 proved), checked exactly for k ≤ 13.
 
 The k = 15 enumeration is checkpointed (`--ckpt DIR`: one JSON per prefix task, keyed by sha256 of k, cutoff, depth and task), so it can run over several turns. The checkpoints are not committed. A reviewer reruns it from scratch (measured ≈ 36 min at 4 workers under load 9–12, see the timing paragraph below; ≈ 28 min at load ≈ 8), or replays it from their own checkpoint directory.
 

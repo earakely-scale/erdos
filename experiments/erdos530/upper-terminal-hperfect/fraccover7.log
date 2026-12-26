@@ -1,0 +1,27 @@
+Lemma A bookkeeping: rows 1..h-2 of M(h,k) induce M(h-2,k), w^(h) = k*w^(h-2) there and D(h,k) = k*D(h-2,k), for odd 5 <= h <= k <= 25
+Lemma B fact (B1), k=3: all 39 odd cycles of M(3,3) cross every column gap an odd number of times
+Lemma B fact (B1), k=5: all 393 odd cycles of M(3,5) cross every column gap an odd number of times
+Lemma B fact (B1), k=7: all 4287 odd cycles of M(3,7) cross every column gap an odd number of times
+Lemma B fact (B1), k=9: all 46767 odd cycles of M(3,9) cross every column gap an odd number of times
+h=3, k=3: D=8, cutoff=4, light odd cycles=1 in 1 orbits, pairs=6, least bound=8 = D (= fraccover3 enumeration and verify_cover) (= FRACCOVER3-6 log)
+h=3, k=5: D=12, cutoff=6, light odd cycles=1 in 1 orbits, pairs=10, least bound=12 = D (= fraccover3 enumeration and verify_cover)
+h=5, k=5: D=60, cutoff=34, light odd cycles=11 in 2 orbits, pairs=180, least bound=60 = D (= fraccover3 enumeration and verify_cover) (= FRACCOVER3-6 log)
+h=3, k=7: D=16, cutoff=8, light odd cycles=1 in 1 orbits, pairs=14, least bound=16 = D (= fraccover3 enumeration and verify_cover)
+h=5, k=7: D=112, cutoff=62, light odd cycles=15 in 2 orbits, pairs=364, least bound=112 = D (= fraccover3 enumeration and verify_cover)
+h=7, k=7: D=784, cutoff=440, light odd cycles=99 in 6 orbits, pairs=3598, least bound=784 = D (= fraccover3 enumeration and verify_cover) (= FRACCOVER3-6 log)
+h=3, k=9: D=20, cutoff=10, light odd cycles=1 in 1 orbits, pairs=18, least bound=20 = D (= fraccover3 enumeration and verify_cover)
+h=5, k=9: D=180, cutoff=98, light odd cycles=19 in 2 orbits, pairs=612, least bound=180 = D (= fraccover3 enumeration and verify_cover)
+h=7, k=9: D=1620, cutoff=890, light odd cycles=127 in 6 orbits, pairs=6138, least bound=1620 = D (= fraccover3 enumeration and verify_cover)
+h=9, k=9: D=14580, cutoff=8018, light odd cycles=415 in 15 orbits, pairs=26856, least bound=14580 = D (= fraccover3 enumeration and verify_cover) (= FRACCOVER3-6 log)
+h=3, k=11: D=24, cutoff=12, light odd cycles=1 in 1 orbits, pairs=22, least bound=24 = D
+h=5, k=11: D=264, cutoff=142, light odd cycles=23 in 2 orbits, pairs=924, least bound=264 = D
+h=7, k=11: D=2904, cutoff=1572, light odd cycles=155 in 6 orbits, pairs=9350, least bound=2904 = D
+h=9, k=11: D=31944, cutoff=17302, light odd cycles=507 in 15 orbits, pairs=40920, least bound=31944 = D
+h=11, k=11: D=351384, cutoff=190332, light odd cycles=1739 in 45 orbits, pairs=175274, least bound=351384 = D (= FRACCOVER3-6 log)
+h=3, k=13: D=28, cutoff=14, light odd cycles=1 in 1 orbits, pairs=26, least bound=28 = D
+h=5, k=13: D=364, cutoff=194, light odd cycles=27 in 2 orbits, pairs=1300, least bound=364 = D
+h=7, k=13: D=4732, cutoff=2534, light odd cycles=183 in 6 orbits, pairs=13234, least bound=4732 = D
+h=9, k=13: D=61516, cutoff=32954, light odd cycles=599 in 15 orbits, pairs=57928, least bound=61516 = D
+h=11, k=13: D=799708, cutoff=428414, light odd cycles=1899 in 42 orbits, pairs=229502, least bound=799708 = D
+h=13, k=13: D=10396204, cutoff=5569394, light odd cycles=5253 in 110 orbits, pairs=761852, least bound=10396204 = D (= FRACCOVER3-6 log)
+L(h,k) holds with least bound exactly D(h,k) for every odd 3 <= h <= k <= 13
