@@ -75,6 +75,8 @@ The bounds on $\nu_{\rm nhp}(H')$ improve with it: $\nu\le\tau\le18$, so
 $2\le\nu_{\rm nhp}(H')\le18$. No bound on $c$ changes, and neither do the
 asymptotic Sidon bounds.
 
+*Update ([MOBTERM_LK45](MOBTERM_LK45.md), P9cj):* both sets are inclusion-minimal: putting back any one of the 18 sites, on either cover, gives a graph that is not h-perfect. Whether $\tau_{\rm nhp}(H')\le17$ stays open.
+
 ## 4. Reproduction [exact computation]
 
 From this directory, with NumPy and SciPy installed for the unchanged imports:

@@ -1,0 +1,42 @@
+controls passed
+== S138
+  v = 17853: 10 sites, 12 edges, w.x = 13/3 > alpha_w = 4
+  v = 18426: 11 sites, 13 edges, w.x = 16/3 > alpha_w = 5; inside P_18426 (39 sites, 62 edges)
+  v = 18617: 11 sites, 13 edges, w.x = 16/3 > alpha_w = 5; inside P_18617 (39 sites, 62 edges)
+  v = 19190: 8 sites, 12 edges, w.x = 10/3 > alpha_w = 3; inside P_19190 (39 sites, 62 edges)
+  v = 19954: 8 sites, 12 edges, w.x = 10/3 > alpha_w = 3; inside P_19954 (39 sites, 62 edges)
+  v = 20527: 11 sites, 13 edges, w.x = 16/3 > alpha_w = 5; inside P_20527 (39 sites, 62 edges)
+  v = 20718: 11 sites, 13 edges, w.x = 16/3 > alpha_w = 5; inside P_20718 (39 sites, 62 edges)
+  v = 21291: 10 sites, 12 edges, w.x = 13/3 > alpha_w = 4
+  v = 12705: K4 subdivision, 806 sites, 808 edges, w.x = 4824/3 > alpha_w = 1607
+  v = 14424: K4 subdivision, 847 sites, 849 edges, w.x = 5070/3 > alpha_w = 1689
+  v = 16134: K4 subdivision, 1156 sites, 1158 edges, w.x = 6924/3 > alpha_w = 2307
+  v = 19372: K4 subdivision, 756 sites, 758 edges, w.x = 4524/3 > alpha_w = 1507
+  v = 19572: K4 subdivision, 622 sites, 624 edges, w.x = 3720/3 > alpha_w = 1239
+  v = 19772: K4 subdivision, 632 sites, 634 edges, w.x = 3780/3 > alpha_w = 1259
+  v = 23010: K4 subdivision, 857 sites, 859 edges, w.x = 5130/3 > alpha_w = 1709
+  v = 24729: K4 subdivision, 538 sites, 540 edges, w.x = 3216/3 > alpha_w = 1071
+  v = 26448: K4 subdivision, 895 sites, 897 edges, w.x = 5358/3 > alpha_w = 1785
+  v = 28176: K4 subdivision, 1118 sites, 1120 edges, w.x = 6696/3 > alpha_w = 2231
+  all 18 put-backs refuted: 8 small and 10 long witnesses
+== S138P
+  v = 17853: 10 sites, 12 edges, w.x = 13/3 > alpha_w = 4
+  v = 18426: 11 sites, 13 edges, w.x = 16/3 > alpha_w = 5; inside P_18426 (39 sites, 63 edges)
+  v = 18617: 11 sites, 13 edges, w.x = 16/3 > alpha_w = 5; inside P_18617 (39 sites, 63 edges)
+  v = 19190: 8 sites, 12 edges, w.x = 10/3 > alpha_w = 3; inside P_19190 (39 sites, 63 edges)
+  v = 19954: 10 sites, 14 edges, w.x = 13/3 > alpha_w = 4; inside P_19954 (39 sites, 63 edges)
+  v = 20527: 14 sites, 16 edges, w.x = 19/3 > alpha_w = 6; inside P_20527 (39 sites, 63 edges)
+  v = 20718: 13 sites, 15 edges, w.x = 19/3 > alpha_w = 6; inside P_20718 (39 sites, 63 edges)
+  v = 21291: 12 sites, 14 edges, w.x = 16/3 > alpha_w = 5
+  v = 10968: K4 subdivision, 743 sites, 745 edges, w.x = 4446/3 > alpha_w = 1481
+  v = 12687: K4 subdivision, 822 sites, 824 edges, w.x = 4920/3 > alpha_w = 1639
+  v = 14415: K4 subdivision, 354 sites, 356 edges, w.x = 2112/3 > alpha_w = 703
+  v = 16134: K4 subdivision, 816 sites, 818 edges, w.x = 4884/3 > alpha_w = 1627
+  v = 19572: K4 subdivision, 603 sites, 605 edges, w.x = 3606/3 > alpha_w = 1201
+  v = 19754: K4 subdivision, 538 sites, 540 edges, w.x = 3216/3 > alpha_w = 1071
+  v = 19772: K4 subdivision, 746 sites, 748 edges, w.x = 4464/3 > alpha_w = 1487
+  v = 23010: K4 subdivision, 749 sites, 751 edges, w.x = 4482/3 > alpha_w = 1493
+  v = 24720: K4 subdivision, 850 sites, 852 edges, w.x = 5088/3 > alpha_w = 1695
+  v = 26430: K4 subdivision, 792 sites, 794 edges, w.x = 4740/3 > alpha_w = 1579
+  all 18 put-backs refuted: 8 small and 10 long witnesses
+ALL CHECKS PASSED
