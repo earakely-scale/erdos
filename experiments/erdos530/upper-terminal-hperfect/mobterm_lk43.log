@@ -1,0 +1,40 @@
+Control: four paths
+  cut 0, 1: A has 5 sites, 5 edges, O has 5 sites
+  induced paths in A: [(0, 2, 1), (0, 3, 4, 1)]
+  A + P2: 17 stable sets, integral
+  O + P2: 17 stable sets, integral
+  A + P3: 27 stable sets, integral
+  O + P3: 27 stable sets, integral
+Control: subdivided W5
+  cut 0, 4: A has 6 sites, 9 edges, O has 6 sites
+  induced paths in A: [(0, 1, 2, 3, 4), (0, 5, 4)]
+  A + P2: 20 stable sets, integral
+  O + P2: 29 stable sets, integral
+  A + P3: fractional
+  W5 and subdivided W5 rejected
+LK16 F: 2403 sites, 3077 edges
+Base: 362 blocks, clique cuts [(2, 22)], [('almost bipartite', 2), ('bipartite', 11), ('clique', 365), ('h-perfect (exact HSTAB)', 5)]
+  remaining 39-site piece: LK42 edge lemma checked
+LK41: return 20909
+  cut 22628, 23774: A has 9 sites, 20 edges, O has 2331 sites
+  induced paths in A: [(22628, 20909, 20336, 23774), (22628, 22055, 20336, 23774)]
+  A + P2: 46 stable sets, integral
+  A + P3: 75 stable sets, integral
+  O + P3: induced in base via (22628, 22055, 20336, 23774)
+Residue 72: 45 sites, 16 -> 13 deletions
+Residue 99: 33 sites, 11 -> 8 deletions
+Residue 108: 39 sites, 14 -> 11 deletions
+T52 = [-24079, -23119, -21988, -21295, -20924, -19704, -19567, -19351, -19338, 11932, 12687, 12705, 12896, 13642, 14024, 14397, 14433, 14588, 14606, 14624, 14806, 14997, 15352, 15543, 15734, 15925, 15934, 16152, 16498, 16534, 16689, 16725, 16916, 17098, 17871, 18026, 18053, 18062, 18217, 19590, 19972, 20127, 20336, 20509, 20545, 21082, 21282, 21300, 21682, 23127, 24846, 28087]
+F - T52: 2351 sites, 2836 edges
+  sites=9, attachment [12678], leaves [((2, 1, 3), 2), ((3, 3, 4), 5)]
+  sites=22, attachment [16116, 19554], leaves [((3, 3, 4), 4), ((4, 4, 7), 2), ((4, 6, 5), 3), ((10, 23, 39), 1)]
+  sites=1, attachment [21273], leaves []
+  sites=25, attachment [12323], leaves [((2, 1, 3), 3), ((3, 3, 4), 5), ((4, 4, 7), 2), ((6, 9, 13), 1), ((9, 25, 21), 1)]
+  sites=28, attachment [13287], leaves [((2, 1, 3), 1), ((3, 3, 4), 8), ((4, 4, 7), 2), ((4, 6, 5), 2), ((12, 23, 127), 1)]
+  cut 23010, 23392: A has 14 sites, 43 edges, O has 2260 sites
+  induced paths in A: [(23010, 22628, 23392), (23010, 23201, 23392)]
+  A + P2: 173 stable sets, integral
+  O + P2: induced in base via (23010, 22628, 23392)
+  A + P3: 274 stable sets, integral
+tau_nhp(F) <= 52 [exact computation + paper proof]
+ALL CHECKS PASSED

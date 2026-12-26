@@ -63,6 +63,7 @@ $$t^*=\min(x_u,\;x_v,\;1-x_{20336}-x_{20909},\;1-x_{20336}-x_{22055}).$$
 *$\min I_O\le t^*$.* If $t^*$ is $x_u$ or $x_v$, this holds for every $t$. Otherwise $t^*=1-x_{20336}-x_z$ with $z\in\{20909,22055\}$. By (F2), $G[O\cup\{z,20336\}]$ is $G[O]$ plus the path $u$–$z$–20336–$v$, for both choices of $z$. For $z=22055$ this is an induced subgraph of $F-T$, hence h-perfect; for $z=20909$ it is isomorphic to that graph. The restriction of $x$ satisfies its clique and odd-hole rows, so it is the marginal vector of a random stable set. There "$z$ or 20336 chosen" has probability $1-t^*$ and excludes "$u,v$ both chosen", so $t\le t^*$. ∎
 
 **Corollary.** $\tau_{\rm nhp}(F)\le65$, by the transversal $T_{65}=T\setminus\{20909\}$.
+[LK43](MOBTERM_LK43.md) generalizes this nonadjacent cut argument and gives $\tau_{\rm nhp}(F)\le52$.
 
 ## 3. Consequence for subsets of T [paper proof from §1, §2 and LK36]
 
