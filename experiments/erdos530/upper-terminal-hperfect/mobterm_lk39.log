@@ -1,0 +1,26 @@
+G[X]: 2473 sites, 2583 edges
+== S138: H' = G[X] + S' (mobterm_lk10_S138.txt, SHA-256 ok), |S'| = 138, |E(H')| = 2721
+T (18 sites) = [12705, 14424, 16134, 17853, 18426, 18617, 19190, 19372, 19572, 19772, 19954, 20527, 20718, 21291, 23010, 24729, 26448, 28176]
+H'-T: 2455 sites, 2631 edges; bipartite: False
+  cut at [14415]: 2455 sites -> [2393, 43, 9, 9, 5]
+  cut at [19381, 19763]: 43 sites -> [23, 22]
+  piece: 2393 sites, 2551 edges, apex 10986, two-colouring checked
+  piece: 23 sites, 32 edges, apex 17662, two-colouring checked
+  piece: 22 sites, 31 edges, apex 21482, two-colouring checked
+  2 bipartite piece(s): 9 sites, 7 edges, two-colouring checked
+  1 bipartite piece(s): 5 sites, 4 edges, two-colouring checked
+  pieces cover all 2455 sites and all 2631 edges
+  => tau_nhp(H') <= 18   [exact computation + paper proof]
+== S138P: H' = G[X] + S' (mobterm_lk10_S138P.txt, SHA-256 ok), |S'| = 138, |E(H')| = 2721
+T (18 sites) = [10968, 12687, 14415, 16134, 17853, 18426, 18617, 19190, 19572, 19754, 19772, 19954, 20527, 20718, 21291, 23010, 24720, 26430]
+H'-T: 2455 sites, 2632 edges; bipartite: False
+  cut at [24729]: 2455 sites -> [2401, 43, 9, 5]
+  cut at [19381, 19763]: 43 sites -> [23, 22]
+  piece: 2401 sites, 2558 edges, apex 28158, two-colouring checked
+  piece: 23 sites, 33 edges, apex 21482, two-colouring checked
+  piece: 22 sites, 31 edges, apex 17662, two-colouring checked
+  1 bipartite piece(s): 9 sites, 7 edges, two-colouring checked
+  1 bipartite piece(s): 5 sites, 4 edges, two-colouring checked
+  pieces cover all 2455 sites and all 2632 edges
+  => tau_nhp(H') <= 18   [exact computation + paper proof]
+ALL CHECKS PASSED
