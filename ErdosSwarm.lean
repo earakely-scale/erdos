@@ -914,6 +914,7 @@ import ErdosSwarm.Erdos530OneLength
 import ErdosSwarm.Erdos530N2
 import ErdosSwarm.Erdos530OnePair
 import ErdosSwarm.Erdos530SinglePair
+import ErdosSwarm.Erdos530SinglePairHPerfect
 import ErdosSwarm.Erdos530S1
 import ErdosSwarm.Erdos530W5
 import ErdosSwarm.Erdos530S7C5
