@@ -62,7 +62,7 @@ Let $W$ be a closed walk of length $\ell$ in $G_O$. Lift it edge by edge from a 
 
 **Cylinder case.** $\gamma_W$ is a translation, so $\ell$ is even. **$G_O$ is bipartite**, hence h-perfect.
 
-**Lean status.** The cylinder case, for any number of sums, is Lean-checked in `ErdosSwarm/Erdos530SumClasses.lean` (`colorable_two_of_sums`, `hPerfect_iff_induce_sums`); the cone case (the embedding of §3 and the winding numbers below) remains on paper.
+**Lean status.** The cylinder case, for any number of sums, is Lean-checked in `ErdosSwarm/Erdos530SumClasses.lean` (`colorable_two_of_sums`, `hPerfect_iff_induce_sums`); the cone case, and with it the Theorem, is Lean-checked in `ErdosSwarm/Erdos530ThreeSums.lean` (`hPerfect_of_three_sums`), by a route that replaces the plane embedding of §3 and the Jordan curve theorem with an integer face function. The consequences for #530 (last section before the appendix) stay on paper.
 
 **Cone case.** Let $w_{\pm1}(W)$ be the winding numbers of $\Phi\circ(\text{lift})$ about $\pm1$. The computation is that of TWO_SUMS §4. Along the lifted path, $\Phi-1=-2\sin^2(\pi\zeta)$ and $\Phi+1=2\cos^2(\pi\zeta)$, and neither factor vanishes. So $w_1=\Delta\arg\sin(\pi\zeta)/\pi$ and $w_{-1}=\Delta\arg\cos(\pi\zeta)/\pi$. Let $\gamma_W$ act as $\zeta\mapsto\sigma\zeta+n$. By $\sin\pi(\zeta+n)=(-1)^n\sin\pi\zeta$, $\sin\pi(n-\zeta)=(-1)^{n+1}\sin\pi\zeta$ and $\cos\pi(\pm\zeta+n)=(-1)^n\cos\pi\zeta$, we get $w_{-1}\equiv n$, and $w_1\equiv n$ for a translation, $w_1\equiv n+1$ for a half-turn. Here every translation is even and every half-turn is odd, so
 
@@ -134,7 +134,7 @@ Four or more sums need four recorded pairs. Four sums alone already realize 11 o
 
 ## Appendix: Lemma A [paper proof]
 
-Lean: [Erdos530ParityFunctional](../../../../ErdosSwarm/Erdos530ParityFunctional.lean) checks Lemma A only (`hPerfect_of_parity_functional`); the lift, embedding and winding-number steps remain on paper.
+Lean: [Erdos530ParityFunctional](../../../../ErdosSwarm/Erdos530ParityFunctional.lean) checks Lemma A (`hPerfect_of_parity_functional`). For the Theorem itself see the Lean status note in §4.
 
 This is TWO_SUMS.md §6 (t-cffb370bd6, in review), restated so that this note stands alone. Once TWO_SUMS is accepted, cite it instead.
 
