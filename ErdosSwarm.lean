@@ -959,6 +959,7 @@ import ErdosSwarm.Erdos530MobiusNotHPerfect
 import ErdosSwarm.Erdos530MobiusPacking
 import ErdosSwarm.Erdos530MobiusRoute
 import ErdosSwarm.Erdos530MobiusShift
+import ErdosSwarm.Erdos530MobiusReduce
 import ErdosSwarm.Erdos538MatchingUpper
 import ErdosSwarm.Erdos539Lower
 import ErdosSwarm.Erdos542Sharp

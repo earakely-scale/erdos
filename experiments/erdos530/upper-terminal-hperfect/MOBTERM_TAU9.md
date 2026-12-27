@@ -49,6 +49,8 @@ and the two paths $(10+d,15+d)$ and $(5+e,10+e,15+e)$. They avoid all three hits
 
 **Lean:** [`Erdos530MobiusHits`](../../../ErdosSwarm/Erdos530MobiusHits.lean) checks the column counting of §§1–2 (the short gap for $m\ge5$, the walk of blocked detours for $m\ge3$, and the two cases at $k=5$). The other graph steps and (M) itself remain on paper.
 
+**Lean (P9cy):** the two uses of Lemma R in §1 are Lean-checked in [`ErdosSwarm/Erdos530MobiusReduce.lean`](../../../ErdosSwarm/Erdos530MobiusReduce.lean), given (M) for $k-2$: `hasOddK4_of_double` (two hits on one mirror pair) and `hasOddK4_of_middle_gap` (a short gap on the middle row, also across the seam). (M) itself is still on paper.
+
 **Lean (P9cw):** [`Erdos530MobiusCases`](../../../ErdosSwarm/Erdos530MobiusCases.lean) checks the case split of §§1–2, i.e. which construction applies to $T$; (M) itself is not yet formalised.
 
 **Lean (P9da):** [`Erdos530MobiusDetourCases`](../../../ErdosSwarm/Erdos530MobiusDetourCases.lean) checks the detour cases of §2 with the hits in original coordinates, moving them by the strip shift: `hasOddK4_of_far` (the columns of the hits of two successive mirror pairs differ by more than one cyclically) and `hasOddK4_of_five` (the three-hit family left over at $k=5$). (M) itself is still on paper.
