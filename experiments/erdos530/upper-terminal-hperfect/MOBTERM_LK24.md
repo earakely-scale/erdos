@@ -14,6 +14,8 @@ $$9\ \le\ \tau_{\rm nhp}(F)\ \le\ 72\qquad(\text{LK20: }\le 90).$$
 
 *Proof.* Cliques and bipartite graphs are perfect. Series-parallel graphs are t-perfect (Boulala–Uhry 1979). Almost bipartite graphs are t-perfect (Fonlupt–Uhry 1982). A t-perfect graph is h-perfect: its clique rows only cut down TSTAB = STAB further, so HSTAB = STAB. Blocks are induced subgraphs, and so are the pieces. By Chvátal's clique-cutset theorem (1975), STAB of a graph glued along a clique is the intersection of the pieces' STABs. Each piece's STAB is cut out by its clique and odd-cycle rows, which are also rows of $F-T$. Induction over the splits and the block tree gives STAB$(F-T)$ = HSTAB$(F-T)$. ∎
 
+**Lean (P9df):** [`Erdos530HPerfectAlmostBipartite`](../../../ErdosSwarm/Erdos530HPerfectAlmostBipartite.lean) checks that almost bipartite graphs are h-perfect (`hPerfect_of_almost_bipartite`); the series-parallel case is still cited.
+
 LK20 used only the first two classes and no splits.
 
 ## 2. The check [exact computation]

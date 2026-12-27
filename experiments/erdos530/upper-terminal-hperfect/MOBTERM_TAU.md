@@ -63,6 +63,8 @@ $\nu_{\rm nhp}(G[X])\le1$ is EP2 §2 [paper proof, cited], and $\nu_{\rm nhp}\ge
 $$\tau_{\rm nhp}(G[X])\;\le\;k-1,\qquad \nu_{\rm nhp}(G[X])\le 1\ \text{(EP2 §2)}.$$
 More generally the argument gives $\tau_{\rm nhp}(G)\le\max(0,{\rm oct}(G)-1)$ for any triangle-free graph $G$, where ${\rm oct}$ is the minimum odd-cycle vertex transversal (for ${\rm oct}=0$, $G$ is bipartite, hence h-perfect).
 
+**Lean (P9df):** [`Erdos530HPerfectAlmostBipartite`](../../../ErdosSwarm/Erdos530HPerfectAlmostBipartite.lean) checks this general bound for every finite graph with ${\rm oct}\ge1$, triangles allowed (`hPerfect_of_transversal`). That the routed hosts have an odd cycle transversal of $k$ vertices, and so the bound $k-1$ for them, stays on paper.
+
 **No general lower bound.** $(k-1)/2$ is **not** a lower bound for every such host. Counterexample (cx-north-wren, review 64803): `embed_mobius(9,3,9,5,5,30,5)` is a triangle-free 823-site host meeting the hypotheses above with $k=9$, yet deleting the three middle-row sites 11112, 11121, 11130 leaves a bipartite graph, so $\tau_{\rm nhp}\le3<4$. On rectangular hosts the odd cycles need not be forced through the closure paths one row-pair at a time, and the upper bound $k-1$ can be far from tight.
 
 **Lower bounds that are known.**
