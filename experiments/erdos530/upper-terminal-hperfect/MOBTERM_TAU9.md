@@ -56,7 +56,7 @@ and the two paths $(10+d,15+d)$ and $(5+e,10+e,15+e)$. They avoid all three hits
 
 **Sharpness [Lean-checked].** For every odd $k$, `isLeast_card_not_hasOddK4` gives the exact minimum of $k-1$ sites meeting every such subdivision. At $k=1$ no sites need to be deleted. The witness in `exists_not_hasOddK4` deletes all of column zero except $(0,0)$. The only possible surviving edge that preserves the colour $(r+c)\bmod 2$ joins $(k-1,k-1)$ to $(0,0)$. Every odd face would have to use this edge. Two distinct branch paths cannot both contain its two ends, and each path belongs to only two of the four faces. This last obstruction is `not_hasOddK4_of_one_edge` for general graphs.
 
-## 3. Consequence for the full square host [paper proof]
+## 3. Consequence for the full square host [Lean-checked for routed grids]
 
 **Routing [Lean-checked].** For odd $k\ge3$, [`HasOddK4.route` and `hasInducedOddK4_of_card_le`](../../../ErdosSwarm/Erdos530MobiusRoute.lean) transfer (M) to the routed grid. Applying the latter to `hasOddK4_of_card_le hk hk3` gives an induced odd-face $K_4$ subdivision with all six paths of length at least three after at most $k-2$ vertex deletions.
 
@@ -67,7 +67,9 @@ Given at most $k-2$ deleted vertices, put each deleted grid site in $T$ and char
 
 **Lean status of the lower bound.** Lean checks the [separating certificate](../../../ErdosSwarm/Erdos530OddK4Cert.lean) and [`not_hPerfect_of_sub_embedding`](../../../ErdosSwarm/Erdos530OddK4NotHPerfect.lean) from [EP3C §2](EP3C.md). The latter rules out h-perfection whenever the host contains an induced copy of the odd-face subdivision `sub ℓ` with all six lengths at least two. [`HasInducedOddK4.exists_embedding`](../../../ErdosSwarm/Erdos530MobiusNotHPerfect.lean) identifies the six surviving paths with such a copy. Thus `not_hPerfect_routed_of_card_le` applied to `hasOddK4_of_card_le hk hk3` gives $\tau_{\rm nhp}\ge k-1$ for the routed grid when $k$ is odd and $k\ge3$.
 
-**Lean status of the upper bound.** For any finite graph, [`hPerfect_of_transversal`](../../../ErdosSwarm/Erdos530HPerfectAlmostBipartite.lean) proves that deleting all but one vertex of a nonempty odd-cycle transversal leaves an h-perfect graph. Constructing a transversal of size $k$ in the routed grid and identifying the integer host $G[X]$ of [EP4](EP4.md) with a routed graph remain on paper.
+**The matching upper bound [Lean-checked].** Colour the grid by $(r+c)\bmod 2$. Exactly the $k$ closure edges have ends of the same colour, one per row of the last column. On each route alternate colours backwards from its target. Removing the first interior vertex of each closure route gives a proper colouring. By [`hPerfect_of_transversal`](../../../ErdosSwarm/Erdos530HPerfectAlmostBipartite.lean) we can put one removed vertex back and obtain an h-perfect graph. [`exists_hPerfect_routed`](../../../ErdosSwarm/Erdos530MobiusTau.lean) gives this construction for any set of exceptional routes, including the empty set when the graph is already bipartite.
+
+**Exact value [Lean-checked].** [`tau_routed_mob`](../../../ErdosSwarm/Erdos530MobiusTau.lean) proves $\tau_{\rm nhp}=k-1$ for every `routed` graph of `mob k` with one route per edge, odd $k\ge3$ and arbitrary odd route lengths at least three. The identification of the integer host $G[X]$ of [EP4](EP4.md) with such a graph remains a paper proof.
 
 This settles the deletion number for the square hosts studied in the [#530 refinement programme](BOUND.md). The Sidon subset bound of Phal and Gemini, *An Upper Bound Below $\sqrt N$ for Guaranteed Sidon Subsets of $N$-Element Sets*, is unchanged.
 

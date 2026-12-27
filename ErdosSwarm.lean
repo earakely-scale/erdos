@@ -971,6 +971,7 @@ import ErdosSwarm.Erdos530MobiusPackingRouted
 import ErdosSwarm.Erdos530MobiusRoute
 import ErdosSwarm.Erdos530MobiusShift
 import ErdosSwarm.Erdos530MobiusReduce
+import ErdosSwarm.Erdos530MobiusTau
 import ErdosSwarm.Erdos530MobiusThreshold
 import ErdosSwarm.Erdos538MatchingUpper
 import ErdosSwarm.Erdos539Lower
