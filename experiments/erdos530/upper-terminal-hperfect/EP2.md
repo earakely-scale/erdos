@@ -34,6 +34,8 @@ A cycle $C$ of $H$ with $t(C)$ odd changes sheet an odd number of times per turn
 
 So any two odd cycles of $G[X]$ intersect. An odd-$K_4$ atom contains an odd cycle (a face). So does any non-bipartite graph, and in particular any non-h-perfect graph. Therefore **$\nu\le1$** for odd-$K_4$ atoms and for minimal non-h-perfect induced subgraphs, for every $k$ and with no size cap. ∎
 
+**Lean (P9dg):** [`Erdos530MobiusPacking`](../../../ErdosSwarm/Erdos530MobiusPacking.lean) checks (ii) for the grid $M(k,k)$ itself, $k$ odd, by an elementary mod-2 count: two odd closed walks share a vertex, so there are no two disjoint odd-face $K_4$ subdivisions. The step to the hosts $G[X]$ stays on paper.
+
 ## 3. Lower bound on $\tau$ [exact computation]
 
 `ep2.family` builds explicit odd-$K_4$ subdivision **subgraphs** of $H$:
