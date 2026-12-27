@@ -932,6 +932,7 @@ import ErdosSwarm.Erdos530TwoSumsCone
 import ErdosSwarm.Erdos530TwoSums
 import ErdosSwarm.Erdos530M1
 import ErdosSwarm.Erdos530LabelSharp
+import ErdosSwarm.Erdos530LabelClassification
 import ErdosSwarm.Erdos530LemmaCFive
 import ErdosSwarm.Erdos530Marginal.BoundedDifferencesMGF
 import ErdosSwarm.Erdos530Marginal.BoundedDifferences

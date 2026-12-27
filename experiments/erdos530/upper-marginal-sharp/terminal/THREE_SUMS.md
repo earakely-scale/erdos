@@ -122,6 +122,8 @@ Labels are as in SINGLE_PAIR.md (T5). An edge witnessed by a recorded pair $a<b$
 | $\{s_1,s_2,s_3\}$ | this note | paper proof |
 | $\{s_1,s_2,d\}$ | TWO_SUMS (t-cffb370bd6) | in review when written; drop this row if it is not accepted |
 
+**Lean status.** The classification by numbers of sums and differences (h-perfection is forced exactly by at most three sums, two sums and one difference, or two differences) is Lean-checked in `ErdosSwarm/Erdos530LabelClassification.lean` (`forcesHPerfect_iff`); which label sets occur on terminal graphs stays open.
+
 For three recorded pairs, then, a non-h-perfect atom (with clique gluing, atom by atom) needs a labelling in which every choice of labels uses one of the following:
 
 - **two differences and a sum:** $\{s,d_1,d_2\}$ realizes 22 of the 26 minimal graphs (REALIZE.md, family (b) with one sum);
