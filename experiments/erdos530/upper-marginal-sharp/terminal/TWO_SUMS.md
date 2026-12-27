@@ -8,6 +8,8 @@ $$u+v\in\{s_1,s_2\}\qquad\text{or}\qquad |u-v|=d$$
 
 is h-perfect. Any subset of the allowed pairs may be retained.
 
+Lean: [Erdos530TwoSums](../../../../ErdosSwarm/Erdos530TwoSums.lean) checks this Theorem (`hPerfect_of_two_sums`), by a route through the folded strip that replaces the plane embedding and the Jordan curve theorem; the consequences for #530 stay on paper.
+
 H-perfection, $\operatorname{STAB}(G)$ and $H(G)$ are as in TWO_LENGTHS.md. $H(G)$ is the set of $x\ge0$ with $x(Q)\le1$ for every clique and $x(C)\le(|C|-1)/2$ for every induced odd cycle of length at least five.
 
 **Summary of the route.** We lift the graph to the square grid: rows alternate the two reflections and columns take the difference step. When the residue class is closed under the reflections, the deck group contains half-turns. These are rotations, not glide reflections, so the quotient is not a Möbius band. It is the plane with two cone points, and $\cos(2\pi\zeta)$ realizes it explicitly. The parity of a closed walk is a fixed combination of its winding numbers about the two cone points. Jordan's theorem bounds those winding numbers on simple cycles. Steps 4–6 of TWO_LENGTHS then apply unchanged, through the purely combinatorial Lemma A in §6.
@@ -22,7 +24,7 @@ Write $r_1(f)=-f$ and $r_2(f)=2\delta-f$. Let $g=\gcd(d,|\delta|)$, $D=\delta/g$
 
 $G$ is the disjoint union of its induced subgraphs on the orbits. A disjoint union of h-perfect graphs is h-perfect: sample independent stable sets. So fix one orbit $O$ with a representative $f_0$, and write $G_O$ for the induced subgraph on $\{v\in U: f(v)\in O\}$.
 
-Lean: [Erdos530TwoSumsCylinder](../../../../ErdosSwarm/Erdos530TwoSumsCylinder.lean) checks the cylinder case (the orbits that are not self-paired) by a reduction to TWO_LENGTHS (`hPerfect_iff_induce_twoSums`), with no grid lift or Jordan curve theorem; the cone case remains on paper.
+Lean: [Erdos530TwoSumsCylinder](../../../../ErdosSwarm/Erdos530TwoSumsCylinder.lean) checks the cylinder case (the orbits that are not self-paired) by a reduction to TWO_LENGTHS (`hPerfect_iff_induce_twoSums`), with no grid lift or Jordan curve theorem.
 
 ## 2. The grid lift [paper proof]
 
@@ -127,7 +129,7 @@ The arcs make the construction explicit. When $L\equiv0$ it reduces to the bipar
 
 ## 7. Proof of the theorem [paper proof]
 
-Lean: [Erdos530TwoSumsCone](../../../../ErdosSwarm/Erdos530TwoSumsCone.lean) checks the reduction of the cone case to one explicit graph on $\mathbb Z$, `coneModel` (`hPerfect_selfPaired_of_coneModel`); h-perfection of the finite subgraphs of `coneModel` remains on paper.
+Lean: [Erdos530TwoSumsCone](../../../../ErdosSwarm/Erdos530TwoSumsCone.lean) checks the reduction of the cone case to one explicit graph on $\mathbb Z$, `coneModel` (`hPerfect_selfPaired_of_coneModel`); [Erdos530TwoSums](../../../../ErdosSwarm/Erdos530TwoSums.lean) checks h-perfection of its finite subgraphs (`hPerfect_of_le_coneModel`).
 
 By §1 it suffices to treat each $G_O$. By §4 and §5, $L$ satisfies conditions 1 and 2 of Lemma A on $G_O$. Every closed walk and every simple cycle of $G_O$ was covered there, for any retained edge subset. So $G_O$ is h-perfect, and so is $G$. $\square$
 
