@@ -36,6 +36,8 @@ So any two odd cycles of $G[X]$ intersect. An odd-$K_4$ atom contains an odd cyc
 
 **Lean (P9dg):** [`Erdos530MobiusPacking`](../../../ErdosSwarm/Erdos530MobiusPacking.lean) checks (ii) for the grid $M(k,k)$ itself, $k$ odd, by an elementary mod-2 count: two odd closed walks share a vertex, so there are no two disjoint odd-face $K_4$ subdivisions. The step to the hosts $G[X]$ stays on paper.
 
+**Lean (P9di):** [`Erdos530MobiusPackingRouted`](../../../ErdosSwarm/Erdos530MobiusPackingRouted.lean) carries this to the graphs `routed` obtained from $M(k,k)$, $k$ odd, by odd subdivision: of two disjoint vertex sets, one induces an h-perfect subgraph. That $G[X]$ is such a graph stays on paper.
+
 ## 3. Lower bound on $\tau$ [exact computation]
 
 `ep2.family` builds explicit odd-$K_4$ subdivision **subgraphs** of $H$:

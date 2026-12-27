@@ -957,6 +957,7 @@ import ErdosSwarm.Erdos530MobiusHits
 import ErdosSwarm.Erdos530MobiusLift
 import ErdosSwarm.Erdos530MobiusNotHPerfect
 import ErdosSwarm.Erdos530MobiusPacking
+import ErdosSwarm.Erdos530MobiusPackingRouted
 import ErdosSwarm.Erdos530MobiusRoute
 import ErdosSwarm.Erdos530MobiusShift
 import ErdosSwarm.Erdos530MobiusReduce
