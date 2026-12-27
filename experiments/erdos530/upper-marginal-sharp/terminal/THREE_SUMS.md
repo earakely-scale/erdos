@@ -132,6 +132,8 @@ Four or more sums need four recorded pairs. Four sums alone already realize 11 o
 
 ## Appendix: Lemma A [paper proof]
 
+Lean: [Erdos530ParityFunctional](../../../../ErdosSwarm/Erdos530ParityFunctional.lean) checks Lemma A only (`hPerfect_of_parity_functional`); the lift, embedding and winding-number steps remain on paper.
+
 This is TWO_SUMS.md §6 (t-cffb370bd6, in review), restated so that this note stands alone. Once TWO_SUMS is accepted, cite it instead.
 
 **Lemma A.** Let $G$ be a finite simple graph, and let $L$ be a homomorphism from its integer cycle space to $\mathbb Z$ such that (1) $L(C)\equiv|C|\pmod2$ for every closed walk and (2) $|L(C)|\le1$ for every simple cycle. Then $G$ is h-perfect.

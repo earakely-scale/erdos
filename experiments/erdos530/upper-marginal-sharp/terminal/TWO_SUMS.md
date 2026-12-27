@@ -97,6 +97,8 @@ The checker tests the same statement on the grid, for every simple cycle of ever
 
 ## 6. Lemma A: a parity functional gives h-perfection [paper proof]
 
+Lean: [Erdos530ParityFunctional](../../../../ErdosSwarm/Erdos530ParityFunctional.lean) checks Lemma A only (`hPerfect_of_parity_functional`); the lift, embedding and winding-number steps remain on paper.
+
 **Lemma A.** Let $G$ be a finite simple graph, and let $L$ be a homomorphism from its integer cycle space to $\mathbb Z$ satisfying:
 
 1. $L(C)\equiv|C|\pmod2$ for every closed walk $C$, and
