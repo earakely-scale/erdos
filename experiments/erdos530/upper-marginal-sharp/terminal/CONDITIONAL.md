@@ -27,6 +27,7 @@ X may depend on G, and so on the pair, but not on the retained set; §3 discusse
 
 Facts used:
 - **(H) h-perfect graphs.** On an h-perfect graph, every independent-set rule has the clique value at every π. This includes randomized rules: Σ_v w_v p_v²/c ≤ α_w at π ≡ q, for every w ≥ 0. [cited: oddcycle/OMEGA4.md §4 "Consequence"; cmax/NOTES.md Lemma 1d (randomized rules) and the "Perfect graphs" line (cliques)]
+  - **Lean status.** [`HPerfectMarginals.lean`](../../../../ErdosSwarm/Erdos530Marginal/HPerfectMarginals.lean) checks the clique row (`sum_sq_marg_clique`) and (H) for G[Y], for a deterministic rule on U ⊇ Y at q = 1/K, K ≥ 2 (`sum_sq_marg_hPerfect`). The odd-cycle case is assumed there, as the hypothesis `OddCycleValue`; OMEGA4.md's computation for it is not Lean-checked.
 - **(R) Restriction.** If f is a rule on G and Y ⊆ V, then g(Z, ω) = f(Z ∪ ω) ∩ Y is a randomized rule on G[Y] at π|_Y. Here Z = X_q ∩ Y, and ω = X_q ∖ Y is independent extra randomness. Also p_v^g = p_v^f for v ∈ Y. [cited: cmax/NOTES.md Lemma 1a]
 
 ## 1. Where the chain uses Lemma 1, and the loss on X at each use
