@@ -954,6 +954,7 @@ import ErdosSwarm.Erdos530MobiusDetourCases
 import ErdosSwarm.Erdos530MobiusGrid
 import ErdosSwarm.Erdos530MobiusHits
 import ErdosSwarm.Erdos530MobiusLift
+import ErdosSwarm.Erdos530MobiusRoute
 import ErdosSwarm.Erdos530MobiusShift
 import ErdosSwarm.Erdos538MatchingUpper
 import ErdosSwarm.Erdos539Lower

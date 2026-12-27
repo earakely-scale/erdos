@@ -55,6 +55,8 @@ and the two paths $(10+d,15+d)$ and $(5+e,10+e,15+e)$. They avoid all three hits
 
 ## 3. Consequence for the full square host [paper proof]
 
+[`HasOddK4.route` and `hasInducedOddK4_of_card_le`](../../../ErdosSwarm/Erdos530MobiusRoute.lean) formalise the transfer from (M) to a surviving induced subdivision in Lean.
+
 Let $G[X]$ be an induced subdivision of $M(k,k)$ with every edge routed by an odd path of length at least three, as in [EP4](EP4.md). The minimum number of vertex deletions needed to make this graph h-perfect is
 $$\tau_{\rm nhp}(G[X])=k-1.$$
 
