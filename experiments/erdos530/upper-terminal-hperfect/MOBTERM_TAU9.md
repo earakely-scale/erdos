@@ -4,7 +4,7 @@ Erdős #530, BOUND P9bk, t-49e89c786b · [TAU8 §4](MOBTERM_TAU8.md) · [Script]
 
 **Outcome (b) [paper proof].** For odd $k\ge11$ no set satisfies the hypotheses of Lemma M°°°. Omit the outer rows and the columns of two nearby hits on the middle row. One site disappears and two others merge. For the small grids a detour through three vertices gives a paper proof as well.
 
-**Theorem (M) [paper proof].** For every odd $k\ge3$ and every set $T$ of at most $k-2$ sites in $H=M(k,k)$, $H-T$ contains a subdivision of $K_4$ in which the four triangles all lift to odd cycles.
+**Theorem (M) [Lean-checked].** For every odd $k\ge3$ and every set $T$ of at most $k-2$ sites in $H=M(k,k)$, $H-T$ contains a subdivision of $K_4$ in which the four triangles all lift to odd cycles.
 
 ## 1. Reduction to the middle row [paper proof]
 
@@ -45,28 +45,31 @@ $$
 $$
 and the two paths $(10+d,15+d)$ and $(5+e,10+e,15+e)$. They avoid all three hits, have alternating ends and meet the cycle only at those ends. Each triangle uses exactly one of the closures $9$–$15$ and $19$–$5$. This completes the induction. $\square$
 
-**Lean (P9cs):** the outward detour for every odd $k$ and the two inward $k=5$ subdivisions are Lean-checked in [`ErdosSwarm/Erdos530MobiusDetour.lean`](../../../ErdosSwarm/Erdos530MobiusDetour.lean); (M) itself is not.
+### Lean proof and sharpness
 
-**Lean:** [`Erdos530MobiusHits`](../../../ErdosSwarm/Erdos530MobiusHits.lean) checks the column counting of §§1–2 (the short gap for $m\ge5$, the walk of blocked detours for $m\ge3$, and the two cases at $k=5$). The other graph steps and (M) itself remain on paper.
+[`Erdos530MobiusThreshold`](../../../ErdosSwarm/Erdos530MobiusThreshold.lean) proves (M) as `hasOddK4_of_card_le` by strong induction on $k$. This completes the induction left open in the earlier module headers. Only the double hit and the short middle gap use the induction hypothesis, both at $k-2$. In the gap case, if no subdivision survives then `pair_hit` at $r=0$ supplies the outer hit needed for the reduction.
 
-**Lean (P9cy):** the two uses of Lemma R in §1 are Lean-checked in [`ErdosSwarm/Erdos530MobiusReduce.lean`](../../../ErdosSwarm/Erdos530MobiusReduce.lean), given (M) for $k-2$: `hasOddK4_of_double` (two hits on one mirror pair) and `hasOddK4_of_middle_gap` (a short gap on the middle row, also across the seam). (M) itself is still on paper.
+* [Grid](../../../ErdosSwarm/Erdos530MobiusGrid.lean) defines `mob` and `HasOddK4`. [Shift](../../../ErdosSwarm/Erdos530MobiusShift.lean) proves the reduction to (C) and the base case `M_three`.
+* [Hits](../../../ErdosSwarm/Erdos530MobiusHits.lean) checks the column counts. [Cases](../../../ErdosSwarm/Erdos530MobiusCases.lean) gives the case split in §§1–2 via `cases_five` and `cases_of_seven_le`.
+* [Lift](../../../ErdosSwarm/Erdos530MobiusLift.lean) proves Lemma R. [Reduce](../../../ErdosSwarm/Erdos530MobiusReduce.lean) applies it to a double hit (`hasOddK4_of_double`) and to a short middle gap, including one across the seam (`hasOddK4_of_middle_gap`).
+* [Detour](../../../ErdosSwarm/Erdos530MobiusDetour.lean) constructs the outward and inward detours. [DetourCases](../../../ErdosSwarm/Erdos530MobiusDetourCases.lean) applies them in the original coordinates (`hasOddK4_of_far` and `hasOddK4_of_five`).
 
-**Lean (P9cw):** [`Erdos530MobiusCases`](../../../ErdosSwarm/Erdos530MobiusCases.lean) checks the case split of §§1–2, i.e. which construction applies to $T$; (M) itself is not yet formalised.
-
-**Lean (P9da):** [`Erdos530MobiusDetourCases`](../../../ErdosSwarm/Erdos530MobiusDetourCases.lean) checks the detour cases of §2 with the hits in original coordinates, moving them by the strip shift: `hasOddK4_of_far` (the columns of the hits of two successive mirror pairs differ by more than one cyclically) and `hasOddK4_of_five` (the three-hit family left over at $k=5$). (M) itself is still on paper.
+**Sharpness [Lean-checked].** For every odd $k$, `isLeast_card_not_hasOddK4` gives the exact minimum of $k-1$ sites meeting every such subdivision. At $k=1$ no sites need to be deleted. The witness in `exists_not_hasOddK4` deletes all of column zero except $(0,0)$. The only possible surviving edge that preserves the colour $(r+c)\bmod 2$ joins $(k-1,k-1)$ to $(0,0)$. Every odd face would have to use this edge. Two distinct branch paths cannot both contain its two ends, and each path belongs to only two of the four faces. This last obstruction is `not_hasOddK4_of_one_edge` for general graphs.
 
 ## 3. Consequence for the full square host [paper proof]
 
-[`HasOddK4.route` and `hasInducedOddK4_of_card_le`](../../../ErdosSwarm/Erdos530MobiusRoute.lean) formalise the transfer from (M) to a surviving induced subdivision in Lean.
+**Routing [Lean-checked].** For odd $k\ge3$, [`HasOddK4.route` and `hasInducedOddK4_of_card_le`](../../../ErdosSwarm/Erdos530MobiusRoute.lean) transfer (M) to the routed grid. Applying the latter to `hasOddK4_of_card_le hk hk3` gives an induced odd-face $K_4$ subdivision with all six paths of length at least three after at most $k-2$ vertex deletions.
 
 Let $G[X]$ be an induced subdivision of $M(k,k)$ with every edge routed by an odd path of length at least three, as in [EP4](EP4.md). The minimum number of vertex deletions needed to make this graph h-perfect is
 $$\tau_{\rm nhp}(G[X])=k-1.$$
 
 Given at most $k-2$ deleted vertices, put each deleted grid site in $T$ and charge each deleted route interior to one endpoint. The witness from (M) avoids all charged sites, so its routed copy survives. It is induced on its vertex set since unused routes have internal vertices outside the copy and no direct edge joins their ends. The faces remain odd and every branch path has length at least three. Thus [EP3C §2](EP3C.md) certifies a non-h-perfect induced subgraph (the exception requires two length-one paths). This proves the lower bound by heredity. For the matching upper bound, the graph is triangle-free and [MOBTERM_TAU §4](MOBTERM_TAU.md) applies by cutting $k-1$ closure paths.
 
-This settles the deletion number for the square hosts studied in the [#530 refinement programme](BOUND.md). The Sidon subset bound of Phal and Gemini, *An Upper Bound Below $\sqrt N$ for Guaranteed Sidon Subsets of $N$-Element Sets*, is unchanged.
+**Lean status of the lower bound.** Lean checks the [separating certificate](../../../ErdosSwarm/Erdos530OddK4Cert.lean) and [`not_hPerfect_of_sub_embedding`](../../../ErdosSwarm/Erdos530OddK4NotHPerfect.lean) from [EP3C §2](EP3C.md). The latter rules out h-perfection whenever the host contains an induced copy of the odd-face subdivision `sub ℓ` with all six lengths at least two. [`HasInducedOddK4.exists_embedding`](../../../ErdosSwarm/Erdos530MobiusNotHPerfect.lean) identifies the six surviving paths with such a copy. Thus `not_hPerfect_routed_of_card_le` applied to `hasOddK4_of_card_le hk hk3` gives $\tau_{\rm nhp}\ge k-1$ for the routed grid when $k$ is odd and $k\ge3$.
 
-**Lean (P9de):** [`Erdos530MobiusNotHPerfect`](../../../ErdosSwarm/Erdos530MobiusNotHPerfect.lean) checks the lower-bound step: if a graph keeps an odd-face $K_4$ after any $n$ deletions, its routed host is not h-perfect after any $n$ deletions (`not_hPerfect_routed_of_card_le`). With (M), $n=k-2$, this gives $\tau_{\rm nhp}\ge k-1$. (M) for general odd $k$ and the upper bound $\tau_{\rm nhp}\le k-1$ stay on paper.
+**Lean status of the upper bound.** For any finite graph, [`hPerfect_of_transversal`](../../../ErdosSwarm/Erdos530HPerfectAlmostBipartite.lean) proves that deleting all but one vertex of a nonempty odd-cycle transversal leaves an h-perfect graph. Constructing a transversal of size $k$ in the routed grid and identifying the integer host $G[X]$ of [EP4](EP4.md) with a routed graph remain on paper.
+
+This settles the deletion number for the square hosts studied in the [#530 refinement programme](BOUND.md). The Sidon subset bound of Phal and Gemini, *An Upper Bound Below $\sqrt N$ for Guaranteed Sidon Subsets of $N$-Element Sets*, is unchanged.
 
 ## 4. Checks of the construction [exact computation]
 
@@ -93,4 +96,4 @@ cd experiments/erdos530/upper-terminal-hperfect
 python3 -IB mobterm_tau9.py | cmp - mobterm_tau9.log
 ```
 
-Measured wall time was 3.65 s with peak RSS 66,208 KiB. The script rejects disabled assertions. It imports `ep2.py`, `mobterm_tau7.py` and `mobterm_tau8.py` unchanged. No Lean files changed.
+Measured wall time was 3.65 s with peak RSS 66,208 KiB. The script rejects disabled assertions. It imports `ep2.py`, `mobterm_tau7.py` and `mobterm_tau8.py` unchanged. The script checks the finite constructions independently of Lean.
