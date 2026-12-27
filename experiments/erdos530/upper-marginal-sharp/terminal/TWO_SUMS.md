@@ -22,6 +22,8 @@ Write $r_1(f)=-f$ and $r_2(f)=2\delta-f$. Let $g=\gcd(d,|\delta|)$, $D=\delta/g$
 
 $G$ is the disjoint union of its induced subgraphs on the orbits. A disjoint union of h-perfect graphs is h-perfect: sample independent stable sets. So fix one orbit $O$ with a representative $f_0$, and write $G_O$ for the induced subgraph on $\{v\in U: f(v)\in O\}$.
 
+Lean: [Erdos530TwoSumsCylinder](../../../../ErdosSwarm/Erdos530TwoSumsCylinder.lean) checks the cylinder case (the orbits that are not self-paired) by a reduction to TWO_LENGTHS (`hPerfect_iff_induce_twoSums`), with no grid lift or Jordan curve theorem; the cone case remains on paper.
+
 ## 2. The grid lift [paper proof]
 
 Define $\lambda:\mathbb Z^2\to O$ by

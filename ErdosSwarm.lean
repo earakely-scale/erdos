@@ -915,6 +915,7 @@ import ErdosSwarm.Erdos530TwoLengths
 import ErdosSwarm.Erdos530HPerfectAlmostBipartite
 import ErdosSwarm.Erdos530CliqueSum
 import ErdosSwarm.Erdos530SumClasses
+import ErdosSwarm.Erdos530TwoSumsCylinder
 import ErdosSwarm.Erdos530OneLength
 import ErdosSwarm.Erdos530N2
 import ErdosSwarm.Erdos530OnePair
