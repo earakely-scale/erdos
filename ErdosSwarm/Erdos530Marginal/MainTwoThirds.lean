@@ -26,6 +26,7 @@ Inputs (all root-imported):
 * `Main82.trim_survivors'` and `ell_lt_of_host` for the host step.
 
 Exports:
+* `ell_lt_of_large_event`: the host step, from the large event at any density `κ ≤ c/√K`;
 * `eventually_ell_lt : 2 ≤ K → √((2 + 1/K³)/3) < c → ∀ᶠ N, ℓ(N) < c √N`;
 * `limsup_le_sqrt_two_thirds : limsup ℓ(N)/√N ≤ √(2/3)`.
 -/
@@ -42,6 +43,31 @@ noncomputable section
 theorem dq_one_div {K : ℝ} (hK : 0 < K) : dq (1 / K) = ((2 + 1 / K ^ 3) / 3) / K := by
   unfold dq
   field_simp
+
+/-- The host step at retention `1/K`: if a surviving Sidon set of size `⌈κ√M⌉` has probability
+below `1/(M + 1)` eventually and `κ√K ≤ c`, then `ℓ(N) < c √N` eventually. -/
+theorem ell_lt_of_large_event {K : ℕ} (hKpos : 0 < K) {c κ : ℝ} (hc0 : 0 ≤ c) (hκ0 : 0 ≤ κ)
+    (hκc : κ ^ 2 * K ≤ c ^ 2)
+    (hevent : ∀ᶠ M : ℕ in atTop, (deletionLaw (host M) (HostK.deltaK K)).real
+      {ω | containsSidon (survivors M ω) (seedSize M (1 - κ))} < 1 / ((M : ℝ) + 1)) :
+    ∀ᶠ N : ℕ in atTop, (Erdos530FC.ell N : ℝ) < c * Real.sqrt N := by
+  have hKN : Tendsto (fun N : ℕ => K * N) atTop atTop :=
+    tendsto_id.const_mul_atTop' hKpos
+  filter_upwards [hKN.eventually hevent] with N hN
+  have hmass := HostK.exact_size_massK hKpos N
+  have hex : ∃ ω, (survivors (K * N) ω).card = N ∧
+      ¬ containsSidon (survivors (K * N) ω) (seedSize (K * N) (1 - κ)) := by
+    by_contra! h
+    have hsub : {ω | (survivors (K * N) ω).card = N} ⊆
+        {ω | containsSidon (survivors (K * N) ω) (seedSize (K * N) (1 - κ))} :=
+      fun _ hω => h _ hω
+    exact (not_le_of_gt hN) (hmass.trans (measureReal_mono hsub (measure_ne_top _ _)))
+  obtain ⟨ω, hcard, habs⟩ := hex
+  obtain ⟨B, -, hB, hsB⟩ := Main82.trim_survivors' (A := survivors (K * N) ω)
+    (c := c * Real.sqrt N) hcard.ge habs (by
+      rw [sub_sub_cancel]
+      simpa [Nat.cast_mul] using HostK.kappa_sqrt_le K N hκ0 hc0 hκc)
+  exact ell_lt_of_host hB hsB
 
 /-- Eventually `ℓ(N) < c √N` at retention `1/K`, for every `c > √((2 + 1/K³)/3)`. -/
 theorem eventually_ell_lt {K : ℕ} (hK : 2 ≤ K) {c : ℝ}
@@ -91,25 +117,9 @@ theorem eventually_ell_lt {K : ℕ} (hK : 2 ≤ K) {c : ℝ}
     (terminal_budget_eventually hA0 hε0)
     (leaf_count_eventually hA0 (by positivity : 0 < 2 * g ^ 2 / A)
       OuterCoverK.outerCost_div_sqrt_tendsto)
-  have hKN : Tendsto (fun N : ℕ => K * N) atTop atTop :=
-    tendsto_id.const_mul_atTop' hKpos
-  filter_upwards [hKN.eventually hevent] with N hN
-  have hmass := HostK.exact_size_massK hKpos N
-  have hex : ∃ ω, (survivors (K * N) ω).card = N ∧
-      ¬ containsSidon (survivors (K * N) ω) (seedSize (K * N) (1 - κ)) := by
-    by_contra! h
-    have hsub : {ω | (survivors (K * N) ω).card = N} ⊆
-        {ω | containsSidon (survivors (K * N) ω) (seedSize (K * N) (1 - κ))} :=
-      fun _ hω => h _ hω
-    exact (not_le_of_gt hN) (hmass.trans (measureReal_mono hsub (measure_ne_top _ _)))
-  obtain ⟨ω, hcard, habs⟩ := hex
   have hκc : κ ^ 2 * K ≤ c ^ 2 := by
     rw [hκ, div_pow, Real.sq_sqrt hK0.le, div_mul_cancel₀ _ hK0.ne']
-  obtain ⟨B, -, hB, hsB⟩ := Main82.trim_survivors' (A := survivors (K * N) ω)
-    (c := c * Real.sqrt N) hcard.ge habs (by
-      rw [sub_sub_cancel]
-      simpa [Nat.cast_mul] using HostK.kappa_sqrt_le K N hκ0.le hc0.le hκc)
-  exact ell_lt_of_host hB hsB
+  exact ell_lt_of_large_event hKpos hc0.le hκ0.le hκc hevent
 
 /-- **Erdős #530.** `limsup ℓ(N)/√N ≤ √(2/3)`. -/
 theorem limsup_le_sqrt_two_thirds :

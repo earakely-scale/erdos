@@ -76,6 +76,8 @@ The **only loss is outside Lemma 2**: Σ_{v∈X} p_v ≤ q|X|. Hence
 
 If this holds for a sequence q_j ↓ 0 at a fixed ε, then limsup ℓ(N)/√N ≤ inf_j f_{q_j}(ε) = **1/√2**. More generally it suffices to have (DEL_{ε_j}) at q_j with ε_j√q_j → 0.
 
+Lean: [ConditionalDeletion.lean](../../../../ErdosSwarm/Erdos530Marginal/ConditionalDeletion.lean) proves the 1/√2 statement at retentions q = 1/K (`limsup_le_of_deletion`), **conditional** on a deletion hypothesis stated as the clique value outside X, which is what (H) gives when G − X is h-perfect; (H) is not used there. The unconditional constant stays √(2/3).
+
 *Proof.* Take the limits in the order of upper-push.
 1. Fix q and k > √c + qε.
 2. Fix the window b = ηM. Let m → ∞. (|U| + 2V + D)/M → 0 uniformly over terminal graphs with |U| ≤ Am. [cited: upper-push/NOTES.md "From distance packing", with V + D = o(M) from upper-slope §1]

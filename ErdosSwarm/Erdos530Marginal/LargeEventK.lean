@@ -26,6 +26,7 @@ general in `b`) at the integer width `W = ⌈εM⌉` bounds every marginal sum b
 `g√M` once its record is removed; `indep_tail_of_marginals` on at most `A√M` sites gives the
 tail `exp (−(2g²/A)√M)` per leaf; the union bound runs over the leaves of the cover.
 
+* `large_event_of_mean`: the union bound at one `M`, from a bound on every marginal sum;
 * `large_event_at`: the bound at one `M`, with the slack written out;
 * `large_event_eventually`: eventually in `M`, for any retention `b ∈ (0, 1)`;
 * `large_event_K`: the same at retention `1/K` for real `K > 1`.
@@ -92,18 +93,15 @@ theorem tail_exponent {M : ℕ} (hM : 0 < M) {A g : ℝ} (hA : 0 < A) :
   have hm : m M ≠ 0 := (Real.sqrt_pos.mpr (by exact_mod_cast hM)).ne'
   field_simp
 
-/-- S4 at one `M`. Retention `1 − p ∈ (0, 1)`; the record bound `r √M`, the marginal bound
-of `marginal_sum_le` and the gap `g √M` fit under `κ √M` (`hslack`); the cover, terminal
-budget and leaf count are those of the body of `LargeEventK`. -/
-theorem large_event_at {M : ℕ} (hM : 0 < M) (p : unitInterval) (hb0 : 0 < 1 - (p : ℝ))
-    (hb1 : 1 - (p : ℝ) < 1) {κ A ε g r cost : ℝ} (hA : 0 < A) (hε : 0 < ε) (hg : 0 < g)
-    (hslack : r * m M + ((1 + ε) * Real.sqrt (dq (1 - (p : ℝ))) * m M +
-      Real.sqrt (dq (1 - (p : ℝ)) * (1 + ε))) + g * m M ≤ κ * m M)
+/-- The union bound at one `M` from a bound `a` on every marginal sum. -/
+theorem large_event_of_mean {M : ℕ} (hM : 0 < M) (p : unitInterval)
+    {κ A g r a cost : ℝ} (hA : 0 < A) (hg : 0 < g)
+    (hslack : r * m M + a + g * m M ≤ κ * m M)
     (hk : Cover M (seedSize M (1 - κ)) (A * m M) cost)
-    (hbudget : ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
+    (hmean : ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
       ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
-        ∃ V D : ℝ, TerminalPacking M P.graph P.live V D ∧
-          ((P.live.card : ℝ) + 2 * V + D) / M < ε ^ 2 ∧ (P.fixed.card : ℝ) ≤ r * m M)
+        (P.fixed.card : ℝ) ≤ r * m M ∧ ∀ sel, Selection P.graph P.live sel →
+          ∑ v ∈ P.live, marg P.live (1 - (p : ℝ)) sel v ≤ a)
     (hleaf : ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
       Real.exp cost * ((leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊)).card : ℝ) *
         Real.exp (-(2 * g ^ 2 / A) * m M) < 1 / ((M : ℝ) + 1)) :
@@ -113,16 +111,13 @@ theorem large_event_at {M : ℕ} (hM : 0 < M) (p : unitInterval) (hb0 : 0 < 1 - 
   let μ := deletionLaw (host M) p
   let L := ⌈m M ^ (1 / 8 : ℝ)⌉₊
   let leaves (C : Finset ℕ) := leavesT C (Thresholds.final L)
-  let a := (1 + ε) * Real.sqrt (dq (1 - (p : ℝ))) * m M + Real.sqrt (dq (1 - (p : ℝ)) * (1 + ε))
   let t := g * m M
   let bad (P : Leaf) : Set (Mask (host M)) := {ω | a + t ≤
     ((P.graph.induce ((P.live \ deleted (host M) ω : Finset ℕ) : Set ℕ)).indepNum : ℝ)}
   have hm0 : 0 < m M := Real.sqrt_pos.mpr (by exact_mod_cast hM)
-  have hd := dq_nonneg hb0.le
   have hrec {C : Finset ℕ} (hC : C ∈ 𝒞) (P : Leaf) (hP : P ∈ leaves C) :
-      (P.fixed.card : ℝ) ≤ r * m M := by
-    obtain ⟨_, _, _, _, hf⟩ := hbudget C (hsize C hC).1 (hsize C hC).2 P hP
-    exact hf
+      (P.fixed.card : ℝ) ≤ r * m M :=
+    (hmean C (hsize C hC).1 (hsize C hC).2 P hP).1
   have htarget : κ * m M ≤ (seedSize M (1 - κ) : ℝ) := by
     rw [seedSize_one_sub]
     exact Nat.le_ceil _
@@ -148,8 +143,7 @@ theorem large_event_at {M : ℕ} (hM : 0 < M) (p : unitInterval) (hb0 : 0 < 1 - 
       exact_mod_cast card_le_indepNum_induce hsurv hind
     simp only [Set.mem_iUnion]
     refine ⟨C, hC, P, hP, ?_⟩
-    change (1 + ε) * Real.sqrt (dq (1 - (p : ℝ))) * m M +
-      Real.sqrt (dq (1 - (p : ℝ)) * (1 + ε)) + g * m M ≤ _
+    change a + g * m M ≤ _
     linarith only [hrec hC P hP, hsum, hinde, htarget, hslack]
   let tail := Real.exp (-(2 * g ^ 2 / A) * m M)
   have hleafT (C : Finset ℕ) (hC : C ∈ 𝒞) (P : Leaf) (hP : P ∈ leaves C) :
@@ -157,15 +151,10 @@ theorem large_event_at {M : ℕ} (hM : 0 < M) (p : unitInterval) (hb0 : 0 < 1 - 
     obtain ⟨hChost, hCsize⟩ := hsize C hC
     have hPC := live_subset_of_mem_leavesT hP
     have hU := hPC.trans hChost
-    obtain ⟨V, D, hpack, hbud, _⟩ := hbudget C hChost hCsize P hP
-    have ha (sel) (hs : Selection P.graph P.live sel) :
-        ∑ v ∈ P.live, marg P.live (1 - (p : ℝ)) sel v ≤ a :=
-      marginal_sum_le hM hd hε hbud
-        (Main82.marginal_window (W := ⌈ε * M⌉₊) hM hU hpack hs hb0 hb1 (window_pos hM hε))
     have hUsize : (P.live.card : ℝ) ≤ A * m M :=
       (by exact_mod_cast card_le_card hPC : (P.live.card : ℝ) ≤ C.card).trans hCsize
-    exact (indep_tail_of_marginals hU P.graph p (t := t) ha (by positivity)
-      (by positivity) hUsize).trans_eq (congrArg Real.exp (tail_exponent hM hA))
+    exact (indep_tail_of_marginals hU P.graph p (t := t) (hmean C hChost hCsize P hP).2
+      (by positivity) (by positivity) hUsize).trans_eq (congrArg Real.exp (tail_exponent hM hA))
   have hper (C : Finset ℕ) (hC : C ∈ 𝒞) :
       μ.real (⋃ P ∈ leaves C, bad P) ≤ ((leaves C).card : ℝ) * tail := calc
     _ ≤ ∑ P ∈ leaves C, μ.real (bad P) := measureReal_biUnion_finset_le _ _
@@ -190,6 +179,29 @@ theorem large_event_at {M : ℕ} (hM : 0 < M) (p : unitInterval) (hb0 : 0 < 1 - 
       mul_le_mul_of_nonneg_right hcount (by positivity)
     _ = Real.exp cost * ((leaves C).card : ℝ) * tail := (mul_assoc ..).symm
     _ < _ := hleaf C (hsize C hC).1 (hsize C hC).2
+
+/-- S4 at one `M`. Retention `1 − p ∈ (0, 1)`; the record bound `r √M`, the marginal bound
+of `marginal_sum_le` and the gap `g √M` fit under `κ √M` (`hslack`); the cover, terminal
+budget and leaf count are those of the body of `LargeEventK`. -/
+theorem large_event_at {M : ℕ} (hM : 0 < M) (p : unitInterval) (hb0 : 0 < 1 - (p : ℝ))
+    (hb1 : 1 - (p : ℝ) < 1) {κ A ε g r cost : ℝ} (hA : 0 < A) (hε : 0 < ε) (hg : 0 < g)
+    (hslack : r * m M + ((1 + ε) * Real.sqrt (dq (1 - (p : ℝ))) * m M +
+      Real.sqrt (dq (1 - (p : ℝ)) * (1 + ε))) + g * m M ≤ κ * m M)
+    (hk : Cover M (seedSize M (1 - κ)) (A * m M) cost)
+    (hbudget : ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
+      ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
+        ∃ V D : ℝ, TerminalPacking M P.graph P.live V D ∧
+          ((P.live.card : ℝ) + 2 * V + D) / M < ε ^ 2 ∧ (P.fixed.card : ℝ) ≤ r * m M)
+    (hleaf : ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
+      Real.exp cost * ((leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊)).card : ℝ) *
+        Real.exp (-(2 * g ^ 2 / A) * m M) < 1 / ((M : ℝ) + 1)) :
+    (deletionLaw (host M) p).real {ω | containsSidon (survivors M ω) (seedSize M (1 - κ))} <
+      1 / ((M : ℝ) + 1) := by
+  refine large_event_of_mean hM p hA hg hslack hk (fun C hC hcard P hP => ?_) hleaf
+  obtain ⟨V, D, hpack, hbud, hf⟩ := hbudget C hC hcard P hP
+  exact ⟨hf, fun sel hs => marginal_sum_le hM (dq_nonneg hb0.le) hε hbud
+    (Main82.marginal_window (W := ⌈ε * M⌉₊) hM ((live_subset_of_mem_leavesT hP).trans hC)
+      hpack hs hb0 hb1 (window_pos hM hε))⟩
 
 /-- **S4.** For a retention `1 − p ∈ (0, 1)`, a target density `κ`, a cap `A > 0`, a window
 error `ε > 0` and a gap `g > 0` with `(1 + ε)√(d(1 − p)) + g < κ`: given eventually an outer

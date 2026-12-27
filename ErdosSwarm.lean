@@ -941,6 +941,7 @@ import ErdosSwarm.Erdos530LabelClassification
 import ErdosSwarm.Erdos530LemmaCFive
 import ErdosSwarm.Erdos530Marginal.BoundedDifferencesMGF
 import ErdosSwarm.Erdos530Marginal.BoundedDifferences
+import ErdosSwarm.Erdos530Marginal.ConditionalDeletion
 import ErdosSwarm.Erdos530Marginal.Host
 import ErdosSwarm.Erdos530Marginal.HostK
 import ErdosSwarm.Erdos530Marginal.HPerfectMarginals
