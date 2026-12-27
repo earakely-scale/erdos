@@ -10,6 +10,8 @@ chain with m ≥ 3 interior vertices**. The **forward threshold is m ≥ 3**, an
 (K₄ → odd-K₄ subdivision, CHAIN_LEMMA.md). The chain reduction (`chain_reduce.py`, REACH2_CLOSE) may therefore
 shorten every chain with ≥ 3 interior vertices, ending at chains with 1 or 2.
 
+**Lean-checked:** the forward direction for m ≥ 3 (s = t and s ~ t allowed), by a different proof, in `ErdosSwarm/Erdos530ChainForward.lean` (`HPerfect.of_shorten`).
+
 No forward failure at m = 3 among 23,543 exactly checked pairs (11,052 from CHAIN_LEMMA_M3.md, plus 12,491 in
 family C2 here) [exact computation], consistent with the proof.
 

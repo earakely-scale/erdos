@@ -1374,6 +1374,7 @@ import ErdosSwarm.Erdos977Aurif.Size
 import ErdosSwarm.Erdos530FoldedStrip
 import ErdosSwarm.Erdos530FRows
 import ErdosSwarm.Erdos530OddK4NotHPerfect
+import ErdosSwarm.Erdos530ChainForward
 
 /-!
 # The erdos swarm's proofs
