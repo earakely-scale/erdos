@@ -64,6 +64,8 @@ Given at most $k-2$ deleted vertices, put each deleted grid site in $T$ and char
 
 This settles the deletion number for the square hosts studied in the [#530 refinement programme](BOUND.md). The Sidon subset bound of Phal and Gemini, *An Upper Bound Below $\sqrt N$ for Guaranteed Sidon Subsets of $N$-Element Sets*, is unchanged.
 
+**Lean (P9de):** [`Erdos530MobiusNotHPerfect`](../../../ErdosSwarm/Erdos530MobiusNotHPerfect.lean) checks the lower-bound step: if a graph keeps an odd-face $K_4$ after any $n$ deletions, its routed host is not h-perfect after any $n$ deletions (`not_hPerfect_routed_of_card_le`). With (M), $n=k-2$, this gives $\tau_{\rm nhp}\ge k-1$. (M) for general odd $k$ and the upper bound $\tau_{\rm nhp}\le k-1$ stay on paper.
+
 ## 4. Checks of the construction [exact computation]
 
 The script fixes the outer hit at site 0. Each orbit under powers of the strip shift has exactly one such representative and size $2k$. It enumerates the middle sets and all other pair hits, filtering by (C) with TAU7. For a short gap it checks the subdivision with TAU8 and computes the image of each representative.
