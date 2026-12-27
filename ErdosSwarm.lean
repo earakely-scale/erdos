@@ -618,6 +618,7 @@ import ErdosSwarm.Erdos530FullRows
 import ErdosSwarm.Erdos530CycleCross
 import ErdosSwarm.Erdos530FoldBound
 import ErdosSwarm.Erdos530SignatureFold
+import ErdosSwarm.Erdos530TreeCover
 import ErdosSwarm.Erdos530LocalMultiplicity
 import ErdosSwarm.Erdos530LabelClass
 import ErdosSwarm.Erdos530InducedBm
