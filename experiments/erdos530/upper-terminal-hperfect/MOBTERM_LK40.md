@@ -14,6 +14,8 @@ This says nothing about h-perfection of $H-T$ by other means. $\tau_{\rm nhp}(H)
 
 ## 1. Closure and the decision procedure [paper proof]
 
+`ErdosSwarm.Erdos530SplitCertified` Lean-checks soundness for finite graphs and Lemma 1, allowing arbitrary clique cutsets. Lemma 2 and the computations remain outside the Lean proof.
+
 **Lemma 1.** *Induced subgraphs of split-certified graphs are split-certified.*
 
 *Proof.* Induct on the number of splits used for $G$, for all vertex subsets $Z$ at once. If $G$ needs no split, it is bipartite or has an apex, and so does $G[Z]$. Otherwise the first split is at a cutset $K$ (empty, a vertex or an edge), and every piece $G[C\cup K]$ is certified with fewer splits. Put $K'=K\cap Z$, which is again empty, a vertex or an edge. Every component $D$ of $G[Z]-K'$ is connected and avoids $K$, so it lies in one component $C$ of $G-K$. So $G[D\cup K']$ is an induced subgraph of the piece $G[C\cup K]$, and it is split-certified by induction. If there are at least two components $D$, then $K'$ is a cutset of $G[Z]$ and splitting there gives exactly these graphs. If there is at most one, $G[Z]$ is itself such a graph, or is just $K'$. $\square$
