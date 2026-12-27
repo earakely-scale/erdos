@@ -616,6 +616,7 @@ import ErdosSwarm.Erdos530AugmentedDigitLevel
 import ErdosSwarm.Erdos530DigitEnergy
 import ErdosSwarm.Erdos530FullRows
 import ErdosSwarm.Erdos530CycleCross
+import ErdosSwarm.Erdos530FoldBound
 import ErdosSwarm.Erdos530InducedBm
 import ErdosSwarm.Erdos530FNotHPerfect
 import ErdosSwarm.Erdos530OddK4Cert

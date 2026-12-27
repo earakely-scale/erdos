@@ -12,9 +12,11 @@ An *atom* is a vertex set $U$ such that $G[U]$ is a subdivision of $K_4$ (four b
 
 ## 2. The fold bound [paper proof]
 
-**Theorem.** Let $X\subset\mathbb Z$ be any finite set of sites, $S$ a finite set of sums, $D$ a finite set of lengths, and $G$ the graph on $X$ with $uv\in E$ iff $p_u+p_v\in S$ or $|p_u-p_v|\in D$. Fix $s_1\in S$ and put $B=\max(D\cup\{|s-s_1|:s\in S\})$. Then every family $\mathcal F$ of vertex sets $U$ with $G[U]$ connected satisfies
+**Theorem.** Let $X\subset\mathbb Z$ be any finite set of sites, $S$ a finite set of sums, $D$ a finite set of lengths, and $G$ the graph on $X$ with $uv\in E$ iff $p_u+p_v\in S$ or $|p_u-p_v|\in D$. Fix $s_1\in S$, put $B=\max(D\cup\{|s-s_1|:s\in S\})$ and assume $B\ge1$. Then every family $\mathcal F$ of vertex sets $U$ with $G[U]$ connected satisfies
 $$\tau(\mathcal F)\le w\,\nu(\mathcal F)\le 2B\,\nu(\mathcal F),\qquad w=\max_r\bigl|\{x\in X: r-B<f(x)\le r\}\bigr|,$$
-where $f(x)=|p_x-s_1/2|$. For two recorded pairs, $B=\max(d_1,d_2,|s_2-s_1|)$.
+where $f(x)=|p_x-s_1/2|$. For two recorded pairs, $B=\max(d_1,d_2,|s_2-s_1|)$. The assumption $B\ge1$ is needed: with $S=\{s_1\}$ and $D=\emptyset$ this $B$ is $0$ and the window $(r-B,r]$ is empty, but a single $s_1$-edge already needs a cover of size 1. (Any larger integer may be used for $B$, so $B=1$ works there.)
+
+**Lean status.** `ErdosSwarm/Erdos530FoldBound.lean` Lean-checks this theorem, with both the window count $w$ and $2B$, and §5's deletion bound with both constants; the $(\nu,\Delta)$ question of §4 stays open.
 
 *Proof.* (1) **Every edge moves $f$ by at most $B$.** For a length edge, $|f(u)-f(v)|\le|p_u-p_v|\in D$ by the triangle inequality. For a sum edge $p_u+p_v=s$, write $y=p_v-s_1/2$. Then $p_u-s_1/2=(s-s_1)-y$, so $|f(u)-f(v)|=\bigl||s-s_1-y|-|y|\bigr|\le|s-s_1|$. In particular an $s_1$-edge keeps $f$ fixed.
 (2) **Windows are small.** The values of $f$ lie in one coset of $\mathbb Z$ in $\tfrac12\mathbb Z$, so a half-open window $(r-B,r]$ contains at most $B$ of them. Each value is taken by at most two sites, $s_1/2\pm f$. So the window holds at most $2B$ sites.
