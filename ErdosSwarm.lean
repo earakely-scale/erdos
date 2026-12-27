@@ -911,6 +911,7 @@ import ErdosSwarm.Erdos530CycleComponents
 import ErdosSwarm.Erdos530HPerfect
 import ErdosSwarm.Erdos530HPerfectPieces
 import ErdosSwarm.Erdos530ParityFunctional
+import ErdosSwarm.Erdos530TwoLengths
 import ErdosSwarm.Erdos530HPerfectAlmostBipartite
 import ErdosSwarm.Erdos530CliqueSum
 import ErdosSwarm.Erdos530SumClasses

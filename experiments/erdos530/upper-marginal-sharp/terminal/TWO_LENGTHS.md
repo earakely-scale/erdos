@@ -8,6 +8,8 @@ $$
 
 is h-perfect. Any subset of the allowed edges may be retained.
 
+Lean: [Erdos530TwoLengths](../../../../ErdosSwarm/Erdos530TwoLengths.lean) checks this theorem (`hPerfect_of_two_lengths`), by an index function on the integers instead of the Jordan curve theorem; the finite checks and the consequence for #530 below are not Lean-checked.
+
 Write $\operatorname{STAB}(G)$ for the convex hull of the indicators of stable sets. Let $H(G)$ be the set of $x\ge0$ satisfying $x(Q)\le1$ for every clique (including singletons) and $x(C)\le (|C|-1)/2$ for every induced odd cycle of length at least five. Here $x(S)=\sum_{v\in S}x_v$. Each stable set satisfies these inequalities. To prove equality, we construct a random stable set with inclusion probabilities $x$ for each $x\in H(G)$.
 
 **1. Normalize the lengths [paper proof].** Assume $a<b$. An edge stays within one residue class modulo $g=\gcd(a,b)$. On each such class, send the label $z$ to $(z-r)/g$, where $r$ is its residue representative. This gives a subgraph with coprime lengths $a/g,b/g$. Stable sets obtained in the separate classes can be sampled independently and united. For the rest of the proof write $a,b$ for these coprime lengths.
