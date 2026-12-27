@@ -62,6 +62,8 @@ Let $W$ be a closed walk of length $\ell$ in $G_O$. Lift it edge by edge from a 
 
 **Cylinder case.** $\gamma_W$ is a translation, so $\ell$ is even. **$G_O$ is bipartite**, hence h-perfect.
 
+**Lean status.** The cylinder case, for any number of sums, is Lean-checked in `ErdosSwarm/Erdos530SumClasses.lean` (`colorable_two_of_sums`, `hPerfect_iff_induce_sums`); the cone case (the embedding of §3 and the winding numbers below) remains on paper.
+
 **Cone case.** Let $w_{\pm1}(W)$ be the winding numbers of $\Phi\circ(\text{lift})$ about $\pm1$. The computation is that of TWO_SUMS §4. Along the lifted path, $\Phi-1=-2\sin^2(\pi\zeta)$ and $\Phi+1=2\cos^2(\pi\zeta)$, and neither factor vanishes. So $w_1=\Delta\arg\sin(\pi\zeta)/\pi$ and $w_{-1}=\Delta\arg\cos(\pi\zeta)/\pi$. Let $\gamma_W$ act as $\zeta\mapsto\sigma\zeta+n$. By $\sin\pi(\zeta+n)=(-1)^n\sin\pi\zeta$, $\sin\pi(n-\zeta)=(-1)^{n+1}\sin\pi\zeta$ and $\cos\pi(\pm\zeta+n)=(-1)^n\cos\pi\zeta$, we get $w_{-1}\equiv n$, and $w_1\equiv n$ for a translation, $w_1\equiv n+1$ for a half-turn. Here every translation is even and every half-turn is odd, so
 
 $$\ell\ \equiv\ w_1(W)+w_{-1}(W)\pmod 2. \tag{P}$$

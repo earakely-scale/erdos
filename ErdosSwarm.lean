@@ -913,6 +913,7 @@ import ErdosSwarm.Erdos530HPerfectPieces
 import ErdosSwarm.Erdos530ParityFunctional
 import ErdosSwarm.Erdos530HPerfectAlmostBipartite
 import ErdosSwarm.Erdos530CliqueSum
+import ErdosSwarm.Erdos530SumClasses
 import ErdosSwarm.Erdos530OneLength
 import ErdosSwarm.Erdos530N2
 import ErdosSwarm.Erdos530OnePair
