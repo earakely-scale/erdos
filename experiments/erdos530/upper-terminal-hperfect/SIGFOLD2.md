@@ -46,6 +46,8 @@ for example when $\mu=1$ and $w^*\nu_{\rm nhp}=o(m)$, or when $a=O(1)$ and $w^*L
 
 The two terms in the minimum are incomparable. On EP $[1,28]$ (§3), $\mu=2$ and $a=10$, so the local term is $11$ while $N=2$.
 
+**Lean status.** `ErdosSwarm/Erdos530LocalMultiplicity.lean` Lean-checks the Lemma's right-hand bound for packings $P_\sigma$, the Theorem with $4\max_\sigma\lceil B_\sigma/g_\sigma\rceil$ in place of $w^*$, and that at most $\sum_{j<a}\Delta^{2j}$ connected sets of size $\le a$ contain a given vertex (weaker than the count above); the exact window counts $w_\sigma$ and the $(e\Delta)^j$ count are not Lean-checked.
+
 ## 3. Exact computations [exact computation]
 
 `sigfold2.py` imports `sigfold.py` (and through it `ep.py`, `density.py`, `reach_fastrefine.py`, `census.py`), `induced.py` and `ep2.py` unchanged. For each row it builds the terminal output or host as SIGFOLD does. It splits the atoms by signature and computes $N$, $\mu$ and $a$. It computes exact $\nu$, $\tau$ and every $\nu_\sigma$ by MILP (`ep.solve_pack_cover`), and runs SIGFOLD's cover with all its assertions. It then asserts
