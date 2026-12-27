@@ -130,6 +130,8 @@ For three recorded pairs, then, a non-h-perfect atom (with clique gluing, atom b
 
 Four or more sums need four recorded pairs. Four sums alone already realize 11 of the 26 (§6, part 1), so THREE_SUMS is sharp in the number of sums.
 
+Lean: [Erdos530LabelSharp](../../../../ErdosSwarm/Erdos530LabelSharp.lean) checks that the four minimal label sets (four sums; three sums and a difference; one sum and two differences; three differences) do not force h-perfection, by one graph (M1); the counts out of 26 stay exact computation.
+
 **Open.** These are the label sets that can carry an obstruction, as computed here. Which of them actually occur on reachable terminal atoms, and how often, is open. So is everything about atoms with heavy edges, and anything about four or more recorded pairs beyond the realizability counts above.
 
 ## Appendix: Lemma A [paper proof]
