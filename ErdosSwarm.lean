@@ -924,6 +924,7 @@ import ErdosSwarm.Erdos530SinglePairHPerfect
 import ErdosSwarm.Erdos530S1
 import ErdosSwarm.Erdos530W5
 import ErdosSwarm.Erdos530S7C5
+import ErdosSwarm.Erdos530TwoSumsCone
 import ErdosSwarm.Erdos530M1
 import ErdosSwarm.Erdos530LemmaCFive
 import ErdosSwarm.Erdos530Marginal.BoundedDifferencesMGF

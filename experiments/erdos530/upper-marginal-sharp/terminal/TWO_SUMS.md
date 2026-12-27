@@ -127,6 +127,8 @@ The arcs make the construction explicit. When $L\equiv0$ it reduces to the bipar
 
 ## 7. Proof of the theorem [paper proof]
 
+Lean: [Erdos530TwoSumsCone](../../../../ErdosSwarm/Erdos530TwoSumsCone.lean) checks the reduction of the cone case to one explicit graph on $\mathbb Z$, `coneModel` (`hPerfect_selfPaired_of_coneModel`); h-perfection of the finite subgraphs of `coneModel` remains on paper.
+
 By §1 it suffices to treat each $G_O$. By §4 and §5, $L$ satisfies conditions 1 and 2 of Lemma A on $G_O$. Every closed walk and every simple cycle of $G_O$ was covered there, for any retained edge subset. So $G_O$ is h-perfect, and so is $G$. $\square$
 
 **Remarks.**
