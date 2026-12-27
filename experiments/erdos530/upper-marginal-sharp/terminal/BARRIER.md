@@ -31,6 +31,8 @@ These are the refiner's own update rules (`kill`, `add_edge`, `add_triple`, `rem
 
 Entry 50513 gives the same triple term $2(B-1)$. The proof above adds the step that the killing triple is still stored at termination.
 
+Lean: [Erdos530LabelClass](../../../../ErdosSwarm/Erdos530LabelClass.lean) checks Lemma 2 (`card_label_class_le`) and the packing bound $(|S|+2|D|)^2(T_4+2\Delta+2(T_3-1))$ for edges with sum in $S$ or length in $D$ (`card_packing_le_of_isStopped`), both for any graph with the listed fields of the stopped state (`IsStopped`); the refiner itself, that its terminal graphs satisfy these fields, and the count of witnessing pairs $r$ are not Lean-checked.
+
 ## 3. [exact computation] DENSITY's replays meet the cap
 
 [barrier_check.py](barrier_check.py) builds DENSITY's hosts with `density.make_host` and runs the accepted refiner. It asserts that every edge is a rule-4 Yes edge, so no triple was ever stored and $\operatorname{trip}=0$. It takes the first induced three-vertex path in every non-clique component, and composes the two (T5) steps of each path from the recorded pair that `origin` names. For every label class it checks that each $P_0\cup P_i$ is additive, that $\operatorname{cross}(P_0)\le2\Delta$, and that $n-1\le\operatorname{act}(P_0)+\operatorname{cross}(P_0)$. Here act is the exact count of edge-free four-sets inside $U$ through $P_0$. The script also asserts $\operatorname{act}<T_4$ for every pair, $K\le\kappa^2$, and $t\le K(T_4+2\Delta)$.
