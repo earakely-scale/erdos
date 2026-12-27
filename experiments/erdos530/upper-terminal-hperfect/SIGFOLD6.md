@@ -37,6 +37,8 @@ using $(j-1)!\ge((j-1)/e)^{j-1}$ (and $FC=1$ at $j=1$). So
 $$\mu\le\sum_{j=1}^{a}e\,(e\Delta)^{j-1}\le 2e\,(e\Delta)^{a-1}=O_a(L^{a-1})\qquad(\Delta<L).$$
 Part 3 checks the identity in exact integers, and the bound in floats, for $2\le\Delta\le60$ and $j\le40$.
 
+**Lean status.** `ErdosSwarm/Erdos530ConnectedCount.lean` (P9ee) Lean-checks that at most $\frac1j\binom{\Delta j}{j-1}$ connected $j$-vertex sets contain a given vertex of a finite graph of maximum degree $\le\Delta$; the estimate by $e\,(e\Delta)^{j-1}$, the resulting bound on $\mu$ and the terminal outputs are not Lean-checked.
+
 **Fixed $a$.** For even $a=2r+2\ge6$, §1 gives $\mu\ge\lfloor(L-1)/(a-1)\rfloor^{a-1}$, so $\max\mu=\Theta_a(L^{a-1})$. The constants differ by about $(e(a-1))^{a-1}$. SIGFOLD5's "one factor of $L$ open" for $a=6$ is closed: $\max\mu=\Theta(L^5)$ there. For odd $a$, the wheel with $a-1$ vertices gives $\Omega(L^{a-2})$ against $O(L^{a-1})$ ([open]).
 
 **$r$ growing.** $\max_r\lfloor(L-1)/(2r+1)\rfloor^{2r+1}$ is attained at $t=3$ for $L\ge50$ (Part 2, which scans every $r$), giving $\ln\mu/L\to\frac{\ln3}3\approx0.366$ (log: 0.363–0.366 for $L=100$–$1000$). This value is $\exp(\Theta(L))$, superpolynomial in $L$ and in $m=L^8$. All terminal properties asserted in Part 2 hold, because they use only $n\le L$, $e<L^2$ and $\Delta<L$. The consequence for the signature route is that SIGFOLD5 §2's conclusion strengthens from $\sum_\sigma\nu_\sigma=\Theta(m^{29/24})$ to $m^{\omega(1)}$: unless atom size is bounded, the local term $1+a(\mu-1)$ is useless on terminal outputs. Meanwhile $\tau_{\rm nhp}\le|U|=O(m^{17/24})$ trivially.
