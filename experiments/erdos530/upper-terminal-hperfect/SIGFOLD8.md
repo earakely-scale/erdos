@@ -13,6 +13,8 @@ Labels: **[paper proof]**, **[exact computation]**, **[open]**.
 
 ## 1. The replication lemma [paper proof]
 
+**Lean status.** `ErdosSwarm/Erdos530Replication.lean` Lean-checks the Lemma for finite blow-ups, empty parts allowed (`HPerfect.comap`), that every non-h-perfect induced subgraph of a blown-up wheel contains a hub vertex (`exists_hub_of_not_hPerfect`), the deletion of the parts over $X$ in the Remark (`HPerfect.comap_deletion`), and that $W_{2r+1}$, $r\ge2$, is not h-perfect (`not_hPerfect_wheel`); the terminal outputs and $\tau_{\rm nhp}=kT$ are not Lean-checked.
+
 We use the convention of SIGFOLD6 §1. ${\rm HSTAB}(G)$ is cut out by $x\ge0$, the clique inequalities and the odd-cycle inequalities $x(C)\le(|C|-1)/2$, and $G$ is h-perfect when ${\rm HSTAB}(G)={\rm STAB}(G)$. The proof below uses only clique rows and odd-*hole* rows of $G$, so it also holds under the odd-hole convention of `twomap`.
 
 **Lemma.** If $H$ is h-perfect, then $G=H[t_1,\dots,t_n]$ is h-perfect.
