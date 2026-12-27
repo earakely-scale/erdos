@@ -86,6 +86,8 @@ By (c), a cone point is **odd** ($\pi_\pm=1$) exactly when its half-turns fix a 
 
 ## 5. Simple cycles [paper proof]
 
+Lean: [Erdos530FoldedStrip](../../../../ErdosSwarm/Erdos530FoldedStrip.lean) checks that every finite subgraph of the *folded strip* (the square grid on $\mathbb Z\times\{0,\ldots,E-1\}$ with folds of its first and last rows) is h-perfect (`hPerfect_of_le_foldedStrip`), without the Jordan curve theorem; identifying the cone case with the folded strip is not part of that module.
+
 Define an integer $L(W)$ for closed walks:
 
 - in the cylinder case, $L=w_0$ if $D$ is odd and $L=0$ if $D$ is even;

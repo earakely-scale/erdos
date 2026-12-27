@@ -1358,6 +1358,7 @@ import ErdosSwarm.Erdos105
 import ErdosSwarm.Erdos105Main
 import ErdosSwarm.Erdos105SubFour
 import ErdosSwarm.Erdos977Aurif.Size
+import ErdosSwarm.Erdos530FoldedStrip
 import ErdosSwarm.Erdos530FRows
 import ErdosSwarm.Erdos530OddK4NotHPerfect
 
