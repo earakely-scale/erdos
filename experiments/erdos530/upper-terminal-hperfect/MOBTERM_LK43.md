@@ -18,6 +18,8 @@ with no other neighbours for its internal vertices. Define $B_k$ likewise.
 
 **Rule.** If $A_2,A_3,B_2,B_3$ are h-perfect, then $G$ is h-perfect.
 
+**Lean (P9dx):** this four-test rule is Lean-checked in [`ErdosSwarm/Erdos530TwoCut.lean`](../../../ErdosSwarm/Erdos530TwoCut.lean) (`HPerfect.of_two_cut`); the sharper necessary and sufficient form below stays on paper.
+
 In fact the following conditions are necessary and sufficient.
 
 1. Both sides are h-perfect.
