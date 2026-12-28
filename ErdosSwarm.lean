@@ -583,6 +583,7 @@ import ErdosSwarm.Erdos530Parabola
 import ErdosSwarm.Erdos530SidonNeg
 import ErdosSwarm.Erdos530QuadPos
 import ErdosSwarm.Erdos530Projection
+import ErdosSwarm.Erdos530SidonPair
 import ErdosSwarm.Erdos530ConditionalProjection
 import ErdosSwarm.Erdos530KernelDifferences
 import ErdosSwarm.Erdos530KernelVariance
