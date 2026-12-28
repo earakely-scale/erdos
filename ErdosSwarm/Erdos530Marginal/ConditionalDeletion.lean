@@ -14,7 +14,8 @@ coefficient at retention `1/K` is `1/√(2 − 1/K) + ε/√K`. As `K → ∞` i
 
 * `TerminalPacking.mono`: the terminal hypotheses pass to subsets;
 * `mean_le_of_deletion`: the bound on the marginal sum;
-* `eventually_ell_lt_of_deletion`: the bound at one retention;
+* `eventually_ell_lt_of_deletion_const`: the bound at one retention, for any constant;
+* `eventually_ell_lt_of_deletion`: the same at the clique constant;
 * `limsup_le_of_deletion`: the limsup bound.
 -/
 
@@ -68,17 +69,17 @@ theorem mean_le_of_deletion {M : ℕ} (hM : 0 < M) {G : SimpleGraph ℕ} {U X : 
   rw [← sum_sdiff hX]
   linarith
 
-/-- One retention `1/K`: under the deletion hypothesis `ℓ(N) < c √N` eventually, for every
-`c > 1/√(2 − 1/K) + ε/√K`. -/
-theorem eventually_ell_lt_of_deletion {K : ℕ} (hK : 2 ≤ K) {ε c : ℝ} (hε : 0 ≤ ε)
-    (hc : 1 / Real.sqrt (2 - 1 / (K : ℝ)) + ε / Real.sqrt K < c)
+/-- One retention `1/K` and any constant `δ` in the marginal inequality: under the deletion
+hypothesis `ℓ(N) < c √N` eventually, for every `c > √δ √K + ε/√K`. -/
+theorem eventually_ell_lt_of_deletion_const {K : ℕ} (hK : 2 ≤ K) {ε δ c : ℝ} (hε : 0 ≤ ε)
+    (hδ0 : 0 ≤ δ) (hc : Real.sqrt δ * Real.sqrt K + ε / Real.sqrt K < c)
     (hdel : ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
       ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
       ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
         ∃ X ⊆ P.live, (X.card : ℝ) ≤ ε * m M ∧
           ∀ sel : Finset ℕ → Finset ℕ, Selection P.graph P.live sel → ∀ w : ℕ → ℕ,
             ∑ v ∈ P.live \ X, (w v : ℝ) * marg P.live (1 / (K : ℝ)) sel v ^ 2 ≤
-              (1 / (K : ℝ)) / (2 - 1 / (K : ℝ)) * alphaW P.graph w (P.live \ X)) :
+              δ * alphaW P.graph w (P.live \ X)) :
     ∀ᶠ N : ℕ in atTop, (Erdos530FC.ell N : ℝ) < c * Real.sqrt N := by
   have hKpos : 0 < K := by omega
   have hK0 : (0 : ℝ) < K := by exact_mod_cast hKpos
@@ -88,18 +89,13 @@ theorem eventually_ell_lt_of_deletion {K : ℕ} (hK : 2 ≤ K) {ε c : ℝ} (hε
   set b : ℝ := 1 / (K : ℝ) with hb
   have hb0 : 0 < b := by positivity
   have hb1 : b < 1 := by rw [hb, div_lt_one hK0]; exact hK1
-  have h2b : 0 < 2 - b := by linarith
-  set δ := b / (2 - b) with hδ
-  have hδ0 : 0 ≤ δ := by positivity
   have hc0 : 0 < c := lt_of_le_of_lt (by positivity) hc
   set κ := c / Real.sqrt K with hκ
   have hκ0 : 0 < κ := div_pos hc0 hsK
   set e := Real.sqrt δ with he
   have he0 : 0 ≤ e := Real.sqrt_nonneg _
   have hlt : e + b * ε < κ := by
-    have h1 : e = 1 / Real.sqrt (2 - b) / Real.sqrt K := by
-      rw [he, hδ, Real.sqrt_div hb0.le, hb, Real.sqrt_div zero_le_one, Real.sqrt_one]
-      ring
+    have h1 : e = e * Real.sqrt K / Real.sqrt K := (mul_div_cancel_right₀ _ hsK.ne').symm
     have h2 : b * ε = ε / Real.sqrt K / Real.sqrt K := by
       rw [div_div, ← pow_two, hsKsq, hb]; ring
     rw [h1, h2, ← add_div, hκ]
@@ -156,6 +152,28 @@ theorem eventually_ell_lt_of_deletion {K : ℕ} (hK : 2 ≤ K) {ε c : ℝ} (hε
     exact mean_le_of_deletion hM
       ((Erdos530Gap93.live_subset_of_mem_leavesT hP).trans hC) hT hb0 hb1 hδ0 hη0 hB hX hXc
       hsel (hsq sel hsel)
+
+/-- One retention `1/K`: under the deletion hypothesis `ℓ(N) < c √N` eventually, for every
+`c > 1/√(2 − 1/K) + ε/√K`. -/
+theorem eventually_ell_lt_of_deletion {K : ℕ} (hK : 2 ≤ K) {ε c : ℝ} (hε : 0 ≤ ε)
+    (hc : 1 / Real.sqrt (2 - 1 / (K : ℝ)) + ε / Real.sqrt K < c)
+    (hdel : ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
+      ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
+      ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
+        ∃ X ⊆ P.live, (X.card : ℝ) ≤ ε * m M ∧
+          ∀ sel : Finset ℕ → Finset ℕ, Selection P.graph P.live sel → ∀ w : ℕ → ℕ,
+            ∑ v ∈ P.live \ X, (w v : ℝ) * marg P.live (1 / (K : ℝ)) sel v ^ 2 ≤
+              (1 / (K : ℝ)) / (2 - 1 / (K : ℝ)) * alphaW P.graph w (P.live \ X)) :
+    ∀ᶠ N : ℕ in atTop, (Erdos530FC.ell N : ℝ) < c * Real.sqrt N := by
+  have hK0 : (0 : ℝ) < K := by exact_mod_cast (by omega : 0 < K)
+  have hK1 : 1 / (K : ℝ) < 2 := by
+    rw [div_lt_iff₀ hK0]
+    have : (2 : ℝ) ≤ K := by exact_mod_cast hK
+    linarith
+  refine eventually_ell_lt_of_deletion_const hK hε
+    (div_nonneg (by positivity) (by linarith)) (lt_of_eq_of_lt ?_ hc) hdel
+  rw [← Real.sqrt_mul (div_nonneg (by positivity) (by linarith)), div_mul_eq_mul_div,
+    one_div_mul_cancel hK0.ne', Real.sqrt_div zero_le_one, Real.sqrt_one]
 
 /-- **Conditional deletion theorem** (CONDITIONAL.md, Theorem 1). Fix `ε ≥ 0`. If for infinitely
 many `K` every final leaf has a set `X` of at most `ε√M` live sites outside which every rule has

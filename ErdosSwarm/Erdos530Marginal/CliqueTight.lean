@@ -38,6 +38,15 @@ def CliqueTight (δ : ℚ) (G : SimpleGraph V) : Prop :=
   ∀ x : V → ℚ, (∀ v, 0 ≤ x v) → (∀ v, x v ≤ δ) →
     (∀ K : Finset V, G.IsClique (K : Set V) → ∑ v ∈ K, x v ≤ 1) → x ∈ stab G
 
+/-- The clique rows cut out the stable-set polytope inside `[0, δ]^V` up to the factor `a`. -/
+def ApproxCliqueTight (δ a : ℚ) (G : SimpleGraph V) : Prop :=
+  ∀ x : V → ℚ, (∀ v, 0 ≤ x v) → (∀ v, x v ≤ δ) →
+    (∀ K : Finset V, G.IsClique (K : Set V) → ∑ v ∈ K, x v ≤ 1) → (fun v => x v / a) ∈ stab G
+
+lemma approxCliqueTight_one {δ : ℚ} {G : SimpleGraph V} :
+    ApproxCliqueTight δ 1 G ↔ CliqueTight δ G := by
+  simp [ApproxCliqueTight, CliqueTight]
+
 lemma CliqueTight.mono {δ δ' : ℚ} {G : SimpleGraph V} (h : CliqueTight δ G) (hδ : δ' ≤ δ) :
     CliqueTight δ' G := fun x h0 h1 h2 => h x h0 (fun v => (h1 v).trans hδ) h2
 
@@ -143,13 +152,14 @@ theorem oddCycleValue_of_le {b : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hb : b * 
   have h1 : (2 * (k : ℝ) + 1) * (b * (2 - b)) ≤ k := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_left h1 hb0]
 
-/-- **Marginals on clique-tight graphs have the clique value** at small retention. -/
-theorem sum_sq_marg_cliqueTight {G : SimpleGraph ℕ} {U Y : Finset ℕ} (hYU : Y ⊆ U) {δ : ℚ}
-    (hG : CliqueTight δ (G.induce (Y : Set ℕ))) {K : ℕ} (hK : 2 ≤ K)
-    (hδ : (1 / (K : ℚ)) * (2 - 1 / (K : ℚ)) ≤ δ) {sel : Finset ℕ → Finset ℕ}
+/-- **Marginals on approximately clique-tight graphs** have `a` times the clique value at small
+retention. -/
+theorem sum_sq_marg_approxCliqueTight {G : SimpleGraph ℕ} {U Y : Finset ℕ} (hYU : Y ⊆ U)
+    {δ a : ℚ} (ha : 0 < a) (hG : ApproxCliqueTight δ a (G.induce (Y : Set ℕ))) {K : ℕ}
+    (hK : 2 ≤ K) (hδ : (1 / (K : ℚ)) * (2 - 1 / (K : ℚ)) ≤ δ) {sel : Finset ℕ → Finset ℕ}
     (hsel : Selection G U sel) (w : ℕ → ℕ) :
     ∑ v ∈ Y, (w v : ℝ) * marg U (1 / (K : ℝ)) sel v ^ 2 ≤
-      (1 / (K : ℝ)) / (2 - 1 / (K : ℝ)) * alphaW G w Y := by
+      a * ((1 / (K : ℝ)) / (2 - 1 / (K : ℝ))) * alphaW G w Y := by
   have hK' : (2 : ℝ) ≤ K := by exact_mod_cast hK
   set b : ℝ := 1 / (K : ℝ) with hb
   have hb0 : 0 < b := by positivity
@@ -196,18 +206,29 @@ theorem sum_sq_marg_cliqueTight {G : SimpleGraph ℕ} {U Y : Finset ℕ} (hYU : 
           obtain ⟨d, hd', rfl⟩ := mem_map.1 (mem_coe.1 hb)
           exact hA ha' hd' fun e => hab (by rw [e])) hsel hb0 hb1
       rwa [sum_map] at this)
-  have h' : (∑ v : ↥(Y : Set ℕ), (w v : ℝ) * (marg U b sel v ^ 2 / c)) ≤ alphaW G w Y := by
+  have h' : (∑ v : ↥(Y : Set ℕ), (w v : ℝ) * (marg U b sel v ^ 2 / c / a)) ≤
+      alphaW G w Y := by
     have := (Rat.cast_le (K := ℝ)).2 (sum_le_alphaW w hx)
     push_cast at this
     simp only [hp, hcq] at this
     exact this
   rw [sum_subtype Y (p := (· ∈ (Y : Set ℕ))) (fun _ => Iff.rfl)]
+  have ha' : (0 : ℝ) < a := by exact_mod_cast ha
   have e : ∑ v : ↥(Y : Set ℕ), (w v : ℝ) * marg U b sel v ^ 2 =
-      c * ∑ v : ↥(Y : Set ℕ), (w v : ℝ) * (marg U b sel v ^ 2 / c) := by
+      a * c * ∑ v : ↥(Y : Set ℕ), (w v : ℝ) * (marg U b sel v ^ 2 / c / a) := by
     rw [mul_sum]
     refine sum_congr rfl fun v _ => ?_
     field_simp
-  exact e.trans_le (mul_le_mul_of_nonneg_left h' hc0.le)
+  exact e.trans_le (mul_le_mul_of_nonneg_left h' (by positivity))
+
+/-- **Marginals on clique-tight graphs have the clique value** at small retention. -/
+theorem sum_sq_marg_cliqueTight {G : SimpleGraph ℕ} {U Y : Finset ℕ} (hYU : Y ⊆ U) {δ : ℚ}
+    (hG : CliqueTight δ (G.induce (Y : Set ℕ))) {K : ℕ} (hK : 2 ≤ K)
+    (hδ : (1 / (K : ℚ)) * (2 - 1 / (K : ℚ)) ≤ δ) {sel : Finset ℕ → Finset ℕ}
+    (hsel : Selection G U sel) (w : ℕ → ℕ) :
+    ∑ v ∈ Y, (w v : ℝ) * marg U (1 / (K : ℝ)) sel v ^ 2 ≤
+      (1 / (K : ℝ)) / (2 - 1 / (K : ℝ)) * alphaW G w Y := by
+  simpa using sum_sq_marg_approxCliqueTight hYU one_pos (approxCliqueTight_one.2 hG) hK hδ hsel w
 
 /-- **Conditional theorem.** Suppose that, for infinitely many `K`, every final leaf becomes
 clique-tight in the box of side `b (2 - b)`, `b = 1/K`, after deleting `ε_K m` vertices, where
