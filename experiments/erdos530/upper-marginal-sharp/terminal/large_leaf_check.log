@@ -1,0 +1,15 @@
+A. seeded pairs (U, G), every finite inequality of sections 2 to 5 holds:
+   random: 120
+   four-sets: 194452
+   edge-free: 87288
+   interval: 120
+   blocks: 120
+   damaged blocks: 120
+   progressions: 120
+B. the clique host of section 6, L = 2p:
+   v=8 p=24 n=192 largest site 7656: popular differences 1..22 of 23, at least 1 of 24 deletions per block
+   v=12 p=24 n=288 largest site 13944: popular differences 1..22 of 23, at least 1 of 24 deletions per block
+   v=6 p=36 n=216 largest site 5364: popular differences 1..32 of 35, at least 3 of 36 deletions per block
+   J + 1 sites kept = brute force for p <= 11, J >= (p-1)/2
+C. control: on [1,12] with one edge, sum e^2 = 2 is below 2(N4 - Q) = 18 so the nonedge term of Theorem 4 is needed
+all assertions passed

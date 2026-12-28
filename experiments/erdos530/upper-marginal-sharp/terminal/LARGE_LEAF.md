@@ -1,0 +1,142 @@
+# LARGE_LEAF: as K → ∞ only leaves with |U| ≍ √K·m matter, and few labels carry their popular edges
+
+Erdős #530, BOUND P9el, task t-abcf09d96a. It narrows the deletion hypothesis of [CONDITIONAL](CONDITIONAL.md). **No unconditional bound for #530 changes: the constant stays √(2/3).**
+
+Labels: **[paper proof]** is proved here, **[cited: file §]** is proved in the named file, **[exact computation]** is asserted by [large_leaf_check.py](large_leaf_check.py) ([log](large_leaf_check.log)), **[open]** is not proved.
+
+**Results.**
+1. **[paper proof]** At retention q = 1/K, leaves with |U| ≤ δ√K·m cost at most δ in the coefficient. All leaves have |U| < (2√2 + o(1))√K·m. So only the band δ√K < |U|/m < 2√2·√K + o(1) matters, for each fixed δ > 0 (Theorem 1).
+2. **[paper proof]** If every edge lies in at most T′ additive four-sets of U and LT′ = o(m), then |U| ≤ (1 + o(1))m, so the leaf is harmless (Theorem 3).
+3. **[paper proof]** With u = |U|/m > 2, the average degree is at least (u² − 4)/6 − o(1), and at most (16 + o(1))L²/(u² − 4) labels carry half of Σ_λ e_λ² (Theorem 4). Both constants are twice as good as in the task's sketch.
+4. **[paper proof]** After deleting at most (C/(u² − 4)³ + o(1))·m vertices, any two vertices joined by at most three popular edges are adjacent (Theorem 5). On the band, this deletion is harmless as K → ∞.
+5. **[paper proof]** The popular-label edges themselves need **not** become a disjoint union of cliques after o(m) deletions, even when G is one (§6). Whether each popular component becomes a clique **of G** is **[open]** (§7).
+
+## 1. Setting, and item 1: small leaves are harmless
+
+m = √M and L = ⌈m^{1/8}⌉. A *leaf* is a terminal graph G on U ⊆ [1, M] of the final refinement, with n = |U| = um and final thresholds T₃ = 8L², T₄ = 16L². The number K is fixed while m → ∞, and K → ∞ last. Used facts: maximum degree Δ ≤ L − 1 (T1); at most Q₄ = o(m²) additive four-sets of U are edge-free (T2); u is bounded in terms of the target density. [cited: [NOTES](NOTES.md) §1]
+
+An *additive four-set* is a set of four distinct integers with a + b = c + d for some labelling. A *label* λ is a sum s or a difference d > 0. Let r_λ be the number of pairs of U with label λ, e_λ the number of edges among them, and h_λ = r_λ − e_λ. Every pair has exactly one sum and one difference, so Σ_λ e_λ = 2|E|.
+
+**Theorem 1 [paper proof].** Suppose that for every δ > 0 there are arbitrarily large K such that, at q = 1/K and every k > √c + δ√q with c = q/(2 − q), for all large m every leaf with |U| > δ√K·m has a set X with |X| ≤ δ√K·m and G − X h-perfect. Then limsup ℓ(N)/√N ≤ 1/√2.
+
+*Proof.* Put ε = δ√K = δ/√q, so √c + qε = √c + δ√q. If |U| ≤ εm, take X = U, since the empty graph is h-perfect. So (DEL_ε) holds at (q, k) for every k > √c + qε. CONDITIONAL Theorem 1 gives limsup ≤ 1/√(2 − q) + ε√q = 1/√(2 − q) + δ. Let K → ∞, then δ → 0. ∎
+
+- **Fixed C.** If C does not depend on K, leaves with |U| ≤ Cm are harmless, because C ≤ δ√K for large K. The same holds for C_K = o(√K).
+- **Top of the band.** |U| ≤ (2/k + o(1))m [cited: CONDITIONAL §0] and k > √c = 1/√(2K − 1), so u < 2√(2K − 1) + o(1) < 2√2·√K + o(1).
+- "h-perfect" can be weakened as in CONDITIONAL §2.
+
+## 2. Item 2: many additive four-sets
+
+Let N₄ be the number of additive four-sets in U, A₃ the number of 3-term progressions in U, and C = n(n − 1)/2.
+
+**Lemma 2 [paper proof], [exact computation].**
+- (a) N₄ = Σ_s C(r_s, 2), and 2N₄ + A₃ = Σ_d C(r_d, 2).
+- (b) A₃ ≤ (n − 1)²/4 and A₃ ≤ n + N₄.
+- (c) N₄ ≥ C²/(2(2M − 3)) − C/2, and N₄ ≥ C²/(4(M − 1)) − C/4 − (n − 1)²/8.
+
+*Proof.*
+- (a) Two different pairs with one sum are disjoint, and a four-set a < b < c < d splits into two pairs of equal sum only as {a, d}, {b, c}. Two different pairs with one difference either share a point, and form a 3-term progression (each arises once), or form a four-set. The four-set above has exactly two equal-difference pairings, b − a = d − c and c − a = d − b, with different differences since b ≠ c.
+- (b) The middle term is the i-th smallest element of U for some i, and then there are at most min(i − 1, n − i) progressions. These sum to ⌊(n − 1)²/4⌋. Also A₃ = Σ_{a∈U} r_{s=2a} ≤ Σ_{a∈U} (1 + C(r_{2a}, 2)) ≤ n + N₄.
+- (c) Cauchy–Schwarz: there are at most 2M − 3 sums and M − 1 differences, and each family of r's adds up to C. ∎
+
+So N₄ ≥ (u²(u² − 4)/16 − o(1))m², from either form.
+
+**Lemma 2′ (windows) [paper proof], [exact computation].** For 2 ≤ w ≤ M let S_w = Σ_{0<d<w} (w − d)r_d. Then S_w ≥ (wn)²/(2(M + w − 1)) − wn/2, and 3N₄ + n ≥ S_w(2S_w − w(w − 1))/(2w(w − 1)²).
+
+*Proof.* The M + w − 1 windows of w consecutive integers that meet [1, M] contain each point w times and each pair at distance d < w exactly w − d times. Cauchy–Schwarz over windows gives the first bound. The weights w − d add up to w(w − 1)/2, so Σ (w − d)r_d² ≥ 2S_w²/(w(w − 1)), and Σ (w − d)C(r_d, 2) ≥ S_w(2S_w − w(w − 1))/(2w(w − 1)). The left side is at most (w − 1)(2N₄ + A₃) ≤ (w − 1)(3N₄ + n). ∎
+
+**Corollary [paper proof].** If n = O(m) and N₄ = o(m²), then u ≤ 1 + o(1). *Proof.* Fix 0 < η ≤ 1 and w = ⌈ηM⌉. Then S_w ≥ (η²u²/(2(1 + η)) − o(1))M² and w(w − 1) ≤ (η² + o(1))M². If u² ≥ 1 + 2η for arbitrarily large m, Lemma 2′ gives N₄ ≥ c(η)M there, a contradiction. ∎
+
+## 3. Item 3: bounded edge loads
+
+**Theorem 3 [paper proof].** Suppose every edge of a leaf lies in at most T′ additive four-sets of U.
+- If LT′ = o(m), then u ≤ 1 + o(1).
+- If LT′ ≤ κm, then u ≤ 2 + 2κ^{1/3} + o(1).
+
+So the leaf is harmless in the first case, and also in the second when κ = κ_K = o(K^{3/2}).
+
+*Proof.* A four-set of U is edge-free or contains one of at most nL/2 edges. So N₄ ≤ Q₄ + nLT′/2 = o(m²) + uκm²/2. In the first case use the Corollary. In the second, Lemma 2 gives u(u² − 4) ≤ 8κ + o(1) when u > 2, and u(u² − 4) = (u − 2)u(u + 2) ≥ (u − 2)³. Harmlessness is Theorem 1. ∎
+
+T′ counts all four-sets of U through the edge. The refiner bounds loads only for nonedges, so this is a real hypothesis.
+
+## 4. Item 4: a few labels carry the square sum
+
+**Lemma 3 [cited: [BARRIER](BARRIER.md) §2 Lemma 2; paper proof for differences].** h_λ ≤ H := 68L² for every label.
+*Proof.* BARRIER's Lemma 2 bounds a family of pairwise disjoint nonedges of U with one label by B = T₄ + 2Δ + 2(T₃ − 1) ≤ 32L² + 2L − 4 ≤ 34L². Pairs with one sum are disjoint. Pairs with one difference d form paths x, x + d, x + 2d, …, which split into two matchings, so h_d ≤ 2B. ∎
+
+**Theorem 4 [paper proof].** Let u > 2 be bounded away from 2, and put Σ₂ = Σ_λ e_λ².
+- (a) N₄ − Q ≤ Σ_λ (e_λr_λ − e_λ(e_λ + 1)/2) ≤ Σ_λ e_λr_λ, where Q is the number of edge-free four-sets.
+- (b) Σ₂ ≥ 2(N₄ − Q) − 4H|E| ≥ (u²(u² − 4)/8 − o(1))m².
+- (c) The average degree is at least (u² − 4)/6 − o(1).
+- (d) Call λ *popular* if e_λ ≥ θ := Σ₂/(2nL). Popular labels carry at least Σ₂/2, there are at most ρ := 2n²L²/Σ₂ ≤ (16 + o(1))L²/(u² − 4) of them, and θ ≥ (u(u² − 4)/16 − o(1))·m/L.
+
+*Proof.*
+- (a) An edge of a four-set lies in one of its three pairings into two pairs with a common label. For each λ, the pairs of label-λ pairs that contain an edge number C(r_λ, 2) − C(h_λ, 2) = e_λr_λ − e_λ(e_λ + 1)/2.
+- (b) That summand equals e_λh_λ + e_λ(e_λ − 1)/2 ≤ He_λ + e_λ²/2. Sum, using Σ e_λ = 2|E|. Here H|E| ≤ 68L²·nL/2 = O(m^{11/8}), Q ≤ Q₄ = o(m²), and Lemma 2 bounds N₄.
+- (c) A sum label has e_s ≤ n/2 and a difference label has e_d ≤ n, so Σ₂ ≤ |E|·3n/2. Hence 2|E|/n ≥ 4Σ₂/(3n²).
+- (d) Unpopular labels contribute less than θ·Σ e_λ ≤ θnL = Σ₂/2. The number of popular labels is at most nL/θ. ∎
+
+On the band of Theorem 1 the average degree is therefore at least (δ²K − 4)/6 − o(1), of order K.
+
+**What is not claimed.** Popular labels carry half of the square sum, not almost all edges. A leaf may have many edges with unpopular labels, and nothing here controls them. The words "almost all edges" in the task's title are not proved.
+
+## 5. Popular paths close up
+
+**Theorem 5 [paper proof].** Let j ≥ 1. The number of nonadjacent pairs {x, z} ⊆ U, x ≠ z, joined by a walk of j popular edges is at most (2ρ)^jH. So there is X ⊆ U with
+
+  |X| ≤ (2ρ + 4ρ² + 8ρ³)H ≤ (C/(u² − 4)³ + o(1))·m,  C = 8·16³·68 = 2,228,224,
+
+such that in G − X any two distinct vertices joined by at most three popular edges are adjacent in G.
+
+*Proof.* A step along a popular sum s is x ↦ s − x, and along a popular difference d it is x ↦ x ± d. So there are at most 2ρ step maps and at most (2ρ)^j composites, each of the form x ↦ c − x or x ↦ x + c. The endpoints of a walk with a given composite have the label c or |c|, and at most H nonadjacent pairs have a given label by Lemma 3. Delete one endpoint of every such pair for j = 1, 2, 3. A popular walk in G − X is a popular walk in G, so its endpoints were not a deleted pair. The terms j = 1, 2 are O(L⁴) + O(L⁶) = O(m^{3/4}), and L⁸ = (1 + o(1))m. ∎
+
+- For j ≤ 2 alone, O(m^{3/4}) = o(m) deletions suffice. So no induced three-vertex path of G has two popular edges after o(m) deletions.
+- For j = 3 the deletion is a constant times m. On the band the constant is at most C/(δ²K − 4)³ → 0, so it is harmless by Theorem 1.
+- For j = 4 the same count gives O(L¹⁰) = O(m^{5/4}), which says nothing.
+
+## 6. The literal clique statement fails
+
+**Proposition 6 [paper proof], [exact computation for small v, p].** Fix u > 0. For all large m there is a graph G on n = (u + o(1))m sites of [1, M] with Δ < L, no edge-free additive four-set, and at most L nonedges per label, that is a disjoint union of cliques, but whose popular-label edges form a union of cliques only after at least (1/12 − o(1))n deletions.
+
+*Proof.* Let p = ⌊L/2⌋, v = ⌊um/p⌋, and let P be a prime with v ≤ P ≤ 2v. Put R = 2p, a_i = 2Pi + (i² mod P) for 0 ≤ i < v, and let block i be {1 + Ra_i + j : 0 ≤ j < p}. Make every block a clique. The a_i are Sidon including doubles [cited: [DENSITY](DENSITY.md), "The blocks and the Sidon target"].
+- *Range.* The largest site is at most 2p·2P² + p ≤ 16pv² + p ≤ 16u²M/p + p ≤ M for large m.
+- *Four-sets.* Offsets have sums below R, so in x + y = x′ + y′ both sides use the same two blocks. Hence every four-set lies in one block or has two sites in each of two blocks, and it contains an edge.
+- *Nonedges.* A given sum fixes the two blocks and the offset sum, and a given difference fixes the ordered pair of blocks and the offset difference. So at most p ≤ L nonedges share a label.
+- *Popular labels.* The difference d < p has e_d = (p − d)v. A sum label has e_s ≤ p/2, since it fixes the block. So Σ₂ = v²p³/3·(1 + O(1/p)), as the sums add at most vp³/4, and θ = Σ₂/(2nL) = (1/12 + O(1/p))vp. For large m no sum is popular, and the popular differences are exactly 1, …, J with J = (11/12 + O(1/p))p.
+- *Deletions.* In one block, let R′ be the remaining sites, and suppose |x − y| ≤ J defines a union of cliques on R′. Each component has diameter at most J, so at most J + 1 sites. If there are two components, two consecutive elements of R′ differ by more than J, so |R′| ≤ p − J ≤ J + 1. So at least p − 1 − J = (1/12 − o(1))p sites of each block are deleted. ∎
+
+G is h-perfect and needs no deletion. So the right question is about adjacency in G, as in Theorem 5. We do not claim that G is a refiner output.
+
+## 7. The two "Then" questions
+
+**Which host families are irrelevant as K → ∞?**
+
+| Family | Reason | Status |
+|---|---|---|
+| Block layouts with DENSITY3's (H3), T′ = O(L²): DENSITY, DENSITY2, DENSITY2_TIES, and the cross-edge layouts of DENSITY4_CROSS | LT′ = O(L³) = o(m), Theorem 3. Only (H3) is used, not (H1) or (H2) | [paper proof], with T′ ≤ T + O(L) [cited: [DENSITY3](DENSITY3.md), [DENSITY4_CROSS](DENSITY4_CROSS.md)] |
+| [DENSITY](DENSITY.md), [DENSITY2](DENSITY2.md), DENSITY2_TIES, directly | \|U\| = O(m^{3/4}) or O(m^{19/24}) | [cited] for DENSITY2 and TIES, (T0); for DENSITY from its count of bounded blocks |
+| [HEAVYDENSE2](../../upper-terminal-hperfect/HEAVYDENSE2.md) wheel sets | X is Sidon, so \|X\| ≤ (1 + o(1))m; helper sites are not treated there | [cited] for X only |
+| [HEAVYDENSE4](../../upper-terminal-hperfect/HEAVYDENSE4.md) host | p² ≍ m^{4/5}; the wheels have p(p − 1) sites and the helpers at most (T₄ + 4)·6p = O(m^{13/20}) | [paper proof] from its §1 |
+| Padded Möbius hosts, [MOBTERM_LK](../../upper-terminal-hperfect/MOBTERM_LK.md) at L ≥ L₀(k) | \|U\| ≤ (2W_k + 1) + 128L² + 1 with W_k ≤ (L/8)^{3/2}, so \|U\| = O(L²) = O(m^{1/4}). Edges inside the core do not matter | [paper proof] from its §4 |
+
+**[open]** Not settled here: general class-𝓛 layouts of HEAVYDENSE with heavy stray loads, and the DENSITY4_* variants other than DENSITY4_CROSS, which we did not check one by one. A variant is covered as soon as it satisfies (H3) with T′ = o(m/L), or |U| = O(m) with a constant independent of K.
+
+None of the settled families is a counterexample to the deletion hypothesis at large K. A counterexample needs u of order √K, hence average degree of order K.
+
+**Do the popular edges become disjoint cliques?** Literally no (§6). In G, Theorem 5 closes popular paths of length at most 3. What remains:
+
+- **[open] (P1)** Fix δ > 0. For large K, does every leaf in the band have X with |X| ≤ δ√K·m such that any two vertices in one component of the popular graph of G − X are adjacent in G? By Theorem 5 this can fail only through vertices at popular distance at least 4 in G − X. The exact obstacle is the count of composites: (2ρ)⁴H is of order L¹⁰, against the L⁸ ≈ m vertices available. It would suffice that after such a deletion every popular component has popular diameter at most 3.
+- **[open] (P2)** Even given (P1), the edges with unpopular labels can join different popular cliques. Is G − X then h-perfect, or clique-tight in the sense of [CliqueTight.lean](../../../../ErdosSwarm/Erdos530Marginal/CliqueTight.lean), after a further harmless deletion?
+
+## 8. The check
+
+~~~sh
+python3 -IB large_leaf_check.py | cmp - large_leaf_check.log
+~~~
+
+It uses the standard library and integers only, and takes about 1 second and 15 MB.
+- **Part A:** 600 seeded pairs (U, G), 120 each of random sets, full intervals, block cliques V + {0, g, …, (p − 1)g}, damaged block cliques, and generalized progressions. It asserts Lemma 2, Lemma 2′ at up to six window lengths, Theorem 4 (a), (b) with H = max h_λ, (c), (d) with L = Δ + 1, and the count in Theorem 5 for j ≤ 3. For n ≤ 13 it recounts N₄ and Q over all 4-subsets.
+- **Part B:** the host of §6 for three small (v, p) with L = 2p, and the bound J + 1 on the remaining sites against all subsets for p ≤ 11.
+- **Part C:** a control in which Theorem 4(b) without its nonedge term is false.
+
+The asymptotic statements are proved on paper only. Lemma 3 uses the refiner's stopping rules and is not tested here.
