@@ -1,0 +1,136 @@
+# CLIQUE_COVER: few, nearly disjoint cliques per vertex make the clique rows asymptotically tight
+
+Task t-1402a5b93a (P9ek), for the conditional 1/√2 theorem of [CONDITIONAL.md](CONDITIONAL.md) (t-b90d515265).
+
+**Results.**
+1. **(L) is true** (§1). If cliques cover all edges of G, each vertex lies in at most r of them and two of them share at most weight κ, then every x ≥ 0 satisfying their rows is within a factor 1 + η of STAB(G), with an explicit κ(r, η) > 0. The proof is self-contained: it runs a random greedy process and uses no hypergraph edge-colouring theorem.
+2. **Some bound on the overlap is needed** (§2). C₅ with vertices replaced by t-cliques has r = 2 and needs the factor 5/4 at δ = 1/(2t).
+3. **Line graphs of simple graphs: η(δ) = δ** for every δ, with equality on K_{2m+1} at δ = 1/(2m) (§3).
+4. What this leaves for the final leaves of the refinement is stated as an **[open]** question (§4).
+
+**No unconditional #530 bound changes. The constant stays √(2/3).** Nothing here is Lean-checked.
+
+Labels: **[paper proof]** is proved here; **[cited]** is proved in the named file; **[exact computation]** is `clique_cover_check.py` (log `clique_cover_check.log`); **[open]** is not proved.
+
+Notation: x(S) = Σ_{v∈S} x_v. STAB(G) is the convex hull of the indicators of independent sets. It is closed downwards in the nonnegative orthant, so it is enough to find a random independent set I with P(v ∈ I) ≥ x_v/(1+η) for every v.
+
+## 1. The theorem
+
+**Theorem A [paper proof].** Let G be a finite graph, r ≥ 2, 0 < κ < 1 and λ ≥ 0. Let 𝒬 be a family of distinct cliques of G, with every vertex in at most r of them. Let x ∈ [0,1]^V satisfy
+- (i) x(Q) ≤ 1 for every Q ∈ 𝒬;
+- (ii) x(Q ∩ Q′) ≤ κ for all distinct Q, Q′ ∈ 𝒬;
+- (iii) for every v, the neighbours u of v such that no Q ∈ 𝒬 contains both u and v have total weight at most λ.
+
+Then for every T > 0 there is a random independent set I of G with, for every v,
+
+  P(v ∈ I) ≥ x_v · (1 − f(T) − 2r²κT²e^{2(r−1)T} − λT²),  f(t) = (1 + (r−1)t)^{−1/(r−1)}.
+
+**Corollary (L), explicit [paper proof].** Given r ≥ 2 and η > 0, put θ = η/(1+η), T = ((2/θ)^{r−1} − 1)/(r−1) and
+
+  κ(r, η) = θ / (8r²T²e^{2(r−1)T}),  λ(r, η) = θ / (4T²).
+
+If (i)–(iii) hold with these κ and λ, then x/(1+η) ∈ STAB(G).
+In particular, let 𝒬 cover all edges, let two cliques share at most s vertices, let x ∈ [0,δ]^V and let max(1,s)·δ ≤ κ(r, η). Then (ii) holds, and (iii) holds with λ = 0. This is (L). For r = 1 use r = 2.
+
+*Proof of the corollary.* f(T) = θ/2, and the other two losses are at most θ/4 each. So P(v ∈ I) ≥ x_v(1 − θ) = x_v/(1+η). Also κ(r, η) < 1, since T ≥ 2/θ − 1 > 1. If all x = 0 there is nothing to prove. ∎
+
+Remarks.
+- (ii) bounds the weight of the overlaps, not their size, and Theorem A assumes nothing about single weights x_v ≤ δ.
+- (iii) allows edges outside the cliques. In the box [0,δ]^V, up to λ/δ uncovered edges at every vertex are harmless.
+- The rate is poor: κ is exponentially small in η^{−(r−1)}. For line graphs (r = 2) §3 gives η = δ. No attempt was made to optimize.
+- The route suggested in the task, edge-colouring a hypergraph by Pippenger–Spencer (1989), is therefore not used. **No external theorem on hypergraphs is cited, and that 1989 statement was not checked.** The only outside facts are standard ones on Poisson processes (independence, the Mecke formula, compensators).
+
+### Proof of Theorem A
+
+**Step 1, normalization.** Vertices with x_v = 0 may be dropped.
+- If v lies in no clique, add the clique {v}. It meets no other clique.
+- If v lies in exactly one clique Q, replace it by n twins of weight x_v/n ≤ κ, adjacent to each other and to all neighbours of v, all of them in Q. At most one twin is ever chosen, and choosing one means choosing v, so the probabilities add up. (i)–(iii) are unchanged.
+- If v lies in two cliques, x_v ≤ κ by (ii).
+
+So x_v ≤ κ for every v.
+
+**Step 2, padding.** Enlarge the family to a countable one, 𝒬∞ on V∞ ⊇ V, in which every clique has weight exactly 1 and every vertex lies in exactly r cliques. To do so, repeat two operations for ever: give a clique of weight below 1 finitely many new private vertices of weight at most κ; give a vertex in m < r cliques r − m new cliques, each starting as that vertex alone. A new clique meets any other clique in at most one vertex, so x(Q ∩ Q′) ≤ κ still holds for distinct cliques. Each clique is finite. Call two vertices *in conflict* if they share a clique of 𝒬∞. Two vertices of V in conflict share a clique of 𝒬.
+
+**Step 3, the process.** Give each v ∈ V∞ an independent Poisson process of rate x_v on [0,T], and write (v,t) for its points. Almost surely all times are distinct. Accept (v,t) iff every clique of v is *free* at time t, meaning that no point (u,t′) with u in that clique and t′ < t was accepted.
+- *This is well defined.* Whether (v,t) is accepted depends only on the points reached from it by chains decreasing in time, in which consecutive vertices share a clique (or are equal). Each vertex has conflict weight at most r, so the expected number of such chains of length n is at most (rT)ⁿ/n!. The sum is finite, so almost surely the history of every point is finite.
+- A vertex is accepted at most once, and accepted vertices are pairwise not in conflict.
+
+Let I be the set of accepted v ∈ V, minus every v that has a neighbour u ∈ V, not in conflict with v, with a point in [0,T]. Then I is independent in G.
+
+**Step 4, reduction to one probability.** By the Mecke formula, the expected number of accepted points of v is x_v∫₀ᵀ a_v(t) dt, where a_v(t) is the probability that all r cliques of v are free at t. (Adding the point (v,t) does not affect earlier times.) The expected number of points of v is x_vT. The processes of the neighbours in (iii) are independent of that of v, and with probability at most λT one of them has a point. So the deletion in Step 3 costs at most x_vT·λT, and
+
+  P(v ∈ I) ≥ x_v(∫₀ᵀ a_v(t) dt − λT²).
+
+It remains to show a_v(t) ≥ f(t)^r − 2r²κT·e^{2(r−1)T}. Since f′ = −f^r and f(0) = 1, we have ∫₀ᵀ f^r = 1 − f(T), and Theorem A follows.
+
+**Step 5, the ideal tree.** An *item* (Q,τ) asks whether Q is free at time τ. In the ideal tree each item has its own fresh Poisson points (u,t′), u ∈ Q, t′ < τ, with rates x_u, independent of all other items. Each point creates r − 1 child items (Q′,t′), one for each clique Q′ ≠ Q of u. A point is accepted iff its item is free at t′ and its r − 1 children are free. An item is free at τ iff none of its points is accepted.
+- Every clique has weight 1, so P(item free at τ) = g(τ) does not depend on Q. While the item is free, points whose r − 1 children are all free arrive at rate g(t′)^{r−1}, independently of the past. Hence g(τ) = exp(−∫₀^τ g^{r−1}), that is g′ = −g^r and g(0) = 1, so g = f.
+- Starting from the r items (Q,t), Q ∋ v, all are free with probability f(t)^r.
+- Let M be the total number of items for this start. Read backwards in time, the count is a branching process with r initial individuals, in which each individual produces r − 1 new ones at rate 1. With k = r − 1, (E M)′ = kE M and (E M²)′ = 2kE M² + k²E M. So E M² = (r² + kr)e^{2kt} − kre^{kt} ≤ 2r²e^{2(r−1)T}.
+
+**Step 6, coupling.** Explore the ideal tree from the r items of v while reading its points from the real process where possible.
+- Always process a waiting item with the largest τ. Children have smaller times than their parent, so the processed times never increase.
+- In an item (Q,τ), reveal the points in time order. For u ∈ Q, use the real points of u if no earlier processed clique contains u, and an independent copy otherwise. By independence this produces exactly the law of the ideal tree.
+- A clique is *seen* once an item for it exists, processed or not. Seen cliques include those created by earlier points of the current item. Call a revealed point (u,t′) of the item (Q,τ) *bad* if u lies in a seen clique other than Q.
+
+*If no point is bad, the ideal answers are the real ones.*
+- All items have distinct cliques. The r initial ones are distinct, and a child clique Q′ ∋ u, Q′ ≠ Q, was not seen before (u,t′), or that point would be bad.
+- For each item (Q,τ), the ideal points are exactly the real points on Q before τ. This is clear for u ∈ Q read from the real process. Now suppose u lies in an earlier processed clique, and let (Q₁,τ₁) be the first item with u ∈ Q₁. The copy of u gives no point in (Q,τ), since such a point would be bad. Suppose the real u had a point t′ < τ. Since τ ≤ τ₁, it was revealed in (Q₁,τ₁). It was not bad, so Q was not yet seen, and it created the item (Q,t′). Cliques have only one item, so τ = t′, a contradiction. So the real u has no point before τ either.
+- The recursion for "free" in Step 5 is then the definition in Step 3. (The parent point of (Q,τ) has time exactly τ, so it does not count. Points of v itself before t would be bad, because v lies in r ≥ 2 seen cliques.)
+
+*Bad points are unlikely.* When S cliques are seen, bad points of the current item (Q,τ) arrive at rate at most Σ x(Q ∩ Q′) ≤ κ(S − 1) ≤ κM, summed over the other seen cliques Q′. Each item lasts time at most T and there are M items. By the compensator formula, the expected number of bad points is at most κT·E M² ≤ 2r²κT·e^{2(r−1)T}.
+
+So a_v(t) differs from f(t)^r by at most this amount. ∎
+
+**Checks.** Part C verifies f′ = −f^r and the formula for E M² for r = 2,…,6 as power series, deriving the moments a second way, from the recursion of the tree **[exact computation]**. Part D simulates the process for r = 2, 3 with cliques of 150 vertices of weight 1/150 meeting in single vertices. The accepted shares are within 0.02 of 1 − f(T). This is a seeded sanity check and proves nothing.
+
+## 2. The overlap condition is needed
+
+**C₅[K_t] [paper proof].** Replace each vertex of C₅ by a t-clique and join consecutive classes completely. The five unions of consecutive classes are cliques of size 2t covering all edges. Each vertex lies in r = 2 of them, and two of them share s = t vertices or none. At x ≡ δ = 1/(2t) every clique row is tight, x(V) = 5/2 and α = 2. So x/a ∈ STAB forces a ≥ 5/4. The factor 5/4 suffices: a uniform pair from two nonadjacent classes contains each vertex with probability 2/(5t) = x/(5/4).
+
+Here s·δ = 1/2 for every t. So δ → 0 alone is not enough even at r = 2, and any κ(2, η) for which (L) holds is below 1/2 when η < 1/4. Part A checks t = 1, 2, 3 **[exact computation]**. Lean: the lower bound for every t is `not_approxCliqueTight_blowup` in the module prepared for t-6aad83436f (P9ej), which is not accepted yet.
+
+## 3. Line graphs
+
+**Proposition B [paper proof].** Let H be a simple graph and δ > 0. If x ∈ [0,δ]^{E(H)} has x(edges at v) ≤ 1 for every vertex v, then x/(1+δ) ∈ STAB(L(H)). For δ = 1/(2m) the factor 1 + δ is best possible.
+
+*Proof.* STAB(L(H)) is the matching polytope of H. By Edmonds (1965) it is given by nonnegativity, the vertex rows, and x(E(W)) ≤ j for every W ⊆ V(H) with |W| = 2j+1, j ≥ 1. The vertex rows hold for x, hence for x/(1+δ). For the odd-set rows:
+- if 2jδ ≤ 1, then x(E(W)) ≤ δ·C(2j+1, 2) = j(2jδ + δ) ≤ j(1+δ), as H is simple;
+- if 2jδ > 1, then the vertex rows give x(E(W)) ≤ (2j+1)/2 = j(1 + 1/(2j)) < j(1+δ).
+
+For equality take H = K_{2m+1} and x ≡ 1/(2m). The vertex rows are tight and x(E) = (2m+1)/2, while a matching has at most m edges. So the factor is at least 1 + 1/(2m) = 1 + δ. ∎
+
+This improves the η = δ/(1−δ) posted in the task's thread. Part B computes the least factor for K₃, …, K₇, the prism, the 5-wheel and the Petersen graph, at x ≡ 1/Δ and at six random rational x each. It does so in two ways, by Edmonds' rows and by an exact LP over all maximal matchings, with primal and dual certificates. The two agree, no factor exceeds 1 + δ, and K₃, K₅, K₇ attain it **[exact computation]**.
+
+## 4. What is left for final leaves as K → ∞
+
+At retention q = 1/K the marginals, after scaling, lie in the box of side δ_K = q(2−q) = (2K−1)/K², and 1/δ_K > K/2. The limit m → ∞ comes first, at fixed K. The conditional theorem prepared in t-6aad83436f (P9ej, not accepted yet) needs the clique rows only up to a factor a_K → 1, after deleting ε_K·m vertices with ε_K/√K → 0.
+
+**[open] Question C (clique covers of final leaves).** Is the following true? For every η > 0 there are r and K₀ such that for every K ≥ K₀ there is ε_K, with ε_K/√K → 0 as K → ∞, so that for each fixed A and all large m, every final leaf G on at most Am sites has a set X of at most ε_K·m vertices and a family 𝒬 of cliques of G − X with
+1. every vertex in at most r cliques of 𝒬;
+2. |Q ∩ Q′| ≤ κ(r, η)/δ_K for distinct Q, Q′ ∈ 𝒬;
+3. at most λ(r, η)/δ_K edges of G − X at each vertex not covered by 𝒬.
+
+By the corollary in §1, a positive answer gives the factor 1 + η on G − X. With the P9ej theorem, letting η → 0 slowly as K → ∞, this would give limsup ℓ(N)/√N ≤ 1/√2. A negative answer would not refute that bound, since these conditions are only sufficient.
+
+**What (T5) says about a vertex that breaks 1–3.** By (T5), every edge is a heavy pair or a record pair **[cited: [NOTES.md](NOTES.md) §1]**.
+- **(a) Low degree is harmless [paper proof].** If every subgraph of G − X has a vertex of degree at most ⌊1/δ_K⌋ − 1, then G − X has a proper colouring with ⌊1/δ_K⌋ colours. A uniformly random colour class contains each vertex with probability at least δ_K, so the whole box lies in STAB. An obstruction therefore contains a subgraph of minimum degree at least ⌊1/δ_K⌋ ≥ ⌊K/2⌋.
+- **(b) High degree needs many witnesses [paper proof].** A recorded pair f₁ < f₂ can witness only the edges from v to f₁ + f₂ − v and to v ± (f₂ − f₁), so at most 3 edges at v. A vertex of degree D with h heavy edges therefore uses at least (D − h)/3 distinct recorded pairs. In (a) this means at least (⌊K/2⌋ − h)/3 of them at each vertex.
+- **(c) Large overlaps need them too [paper proof].** Let W = Q ∩ Q′ and u ∈ Q ∖ Q′. All |W| edges from u to W are present, so if h of them are heavy, u uses at least (|W| − h)/3 distinct recorded pairs for W alone. The same holds for every u′ ∈ Q′ ∖ Q. Breaking condition 2 thus needs more than κ(r, η)K/6 witnesses at each such vertex, heavy edges included.
+- **(d) A small pool of record pairs is harmless [cited: [DENSITY.md](DENSITY.md), "The fixed-pool bound"].** If all edges are witnessed by o(m^{5/16}) recorded pairs, deleting o(m) vertices leaves a disjoint union of cliques, so r = 1. An obstruction needs heavy pairs, or a number of recorded pairs that is not o(m^{5/16}).
+- **(e) Local structure alone excludes nothing [cited: DENSITY.md, "Packing S1 or any fixed connected graph"].** For a fixed connected graph such as C₅[K_t], record pairs alone give Θ(m^{3/4}) disjoint copies in a terminal graph. That is o(m), so deletion removes them. Failure of Question C needs a positive fraction of m.
+
+So the question about origins is this. **[open] Can heavy pairs, or at least about m^{5/16} different recorded pairs, produce more than ε_K·m vertices that are in none of the covered situations?** Such vertices would be of one of two kinds:
+- *many cliques:* the neighbours of v outside any r cliques number more than λ(r, η)/δ_K, of order K;
+- *large overlap:* v lies in two cliques sharing more than κ(r, η)/δ_K vertices, also of order K, that cannot be merged or dropped within condition 3.
+
+(b) and (c) bound the number of record witnesses from below. They give no bound on how many vertices can have that many, and nothing here limits heavy pairs.
+
+## 5. Reproduce
+
+```
+cd experiments/erdos530/upper-marginal-sharp/terminal
+python3 -IB clique_cover_check.py | diff - clique_cover_check.log
+```
+
+Standard library only, about 2 s. Parts A–C use exact integers and Fractions. Part D is a seeded floating-point simulation.
