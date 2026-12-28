@@ -1,0 +1,16 @@
+2473 sites, G[X] has 2583 edges, T4 = 1600, pool 6226269 four-sets, 4639 rows with total excess 729150 at S = empty, 5490 heavy pairs
+
+State mobterm_lk47_S181.txt, sha256 20eb214bbca19df00469a89daf984aa25e80a3c391b307793eaff03a6320e3fb
+  S has 3474 edges, disjoint from G[X]; deg_S(v) <= 5 - deg_G(v) at every site; H = G[X] + S has 6057 edges, max degree 5, 2296 sites at degree 5
+  count 1: S meets 2212015 pool four-sets; loaded rows 41, excess 181, max row load 1638
+  count 2: all 5490 heavy pairs recounted from scratch; agrees with count 1 on all 4639 rows; 42 recounted with mobterm_lk3.edge_free_pair_load
+  max load over all pairs of X: 1638; least T >= 1600 with every load < T: 1639
+
+State mobterm_lk47_S200.txt, sha256 e7a5df8696ffd2b438c340344cccf78860cfe0ce2bdcc97b29221ab14897de82
+  S has 3486 edges, disjoint from G[X]; deg_S(v) <= 5 - deg_G(v) at every site; H = G[X] + S has 6069 edges, max degree 5, 2315 sites at degree 5
+  count 1: S meets 2209695 pool four-sets; loaded rows 47, excess 200, max row load 1614
+  count 2: all 5490 heavy pairs recounted from scratch; agrees with count 1 on all 4639 rows; 42 recounted with mobterm_lk3.edge_free_pair_load
+  max load over all pairs of X: 1614; least T >= 1600 with every load < T: 1615
+
+Neither state is valid at T4 = 1600; cap 5 at T4 = 1600 stays open
+ALL CHECKS PASSED

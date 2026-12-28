@@ -48,6 +48,8 @@ RSS was not recorded for these development runs (they were not run under `/usr/b
 
 In every stalled state, all remaining loaded pairs have both ends saturated. Rounding the LP point gives *worse* starts than greedy does. The LP spreads mass thinly, while valid integer $S$ must concentrate it. Plausible next steps: a MILP or LNS on the four-set model restricted to the ≈ 85 stalled pairs and their neighbourhoods, or a SAT encoding with cardinality constraints (≈ 8M four-set incidences). Both are beyond one turn.
 
+**Update:** [MOBTERM_LK47](MOBTERM_LK47.md) records cap-5 states with excess 181 and 200; cap 5 stays open.
+
 ## Reproduce
 
 ```
