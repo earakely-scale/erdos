@@ -651,6 +651,7 @@ import ErdosSwarm.Erdos530TripleSpan
 import ErdosSwarm.Erdos530TripleCell
 import ErdosSwarm.Erdos530Window
 import ErdosSwarm.Erdos530Lift
+import ErdosSwarm.Erdos530SidonNatCast
 import ErdosSwarm.Erdos530Fibre
 import ErdosSwarm.Erdos530RowGcd
 import ErdosSwarm.Erdos530Interval
