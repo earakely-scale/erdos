@@ -58,6 +58,7 @@ The gap between the LP value (≈17) and the ILP value (20) is 3. A naive vertex
 
 - Certify $\min|T'|\ge20$ (or $\min$ OCT $\ge20$) without a solver, e.g. with Chvátal–Gomory cuts on the odd-cycle family, each checked by brute force on its support.
 - Decide whether an OCT of size 20 exists. That would give $\nu\le20$.
+- [LK34](MOBTERM_LK34.md) settles both questions above. For both covers the minimum LK9 set and the minimum OCT each have size 21.
 - Find a non-transversal argument that two disjoint non-h-perfect induced subgraphs of $H'$ force the third to meet them. This is what $\nu=2$ would need.
 
 No Lean changes. Imported modules (`mobterm_lk17`, `mobterm_lk21` and what they import) are unchanged.

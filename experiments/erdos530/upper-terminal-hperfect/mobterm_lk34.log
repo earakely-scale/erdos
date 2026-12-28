@@ -1,0 +1,13 @@
+S138: 2473 vertices, 2721 edges, LK21 upper bound 21 checked
+S138P: 2473 vertices, 2721 edges, LK21 upper bound 21 checked
+Common model: 261 vertices, 506 odd paths, 135 marked edges, 2473 sites
+Checked 50 odd closures, middle row, 4 squares and 9 rectangles
+Band of 32 vertices: 27 cycles, 3434 nodes, need >= 8
+Band of 35 vertices: 40 cycles, 9839 nodes, need >= 9
+Centre: 63 cycles, 88395 nodes, 78 masks of size <= 10
+Side k=0: 78 marked cycles, 11498 nodes, 6 five-sets
+Side k=1: 81 marked cycles, 3908 nodes, 26 five-sets
+Side k=2: 52 marked cycles, 689 nodes, 38 five-sets
+Final: 55 marked cycles exclude all 70 x 78 pairs
+Both covers: minimum LK9 set = minimum OCT = 21
+ALL CHECKS PASSED
