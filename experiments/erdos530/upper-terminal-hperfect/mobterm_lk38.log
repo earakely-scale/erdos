@@ -1,0 +1,21 @@
+Part K: 2583 pairs of X carry a relation key (sum 0/5, difference 1/D=191); all lie in G[X] (2583 edges)
+Cap 14, assuming the indicated edge absent
+    y  load  disj   ctr outer   rem
+18044  1745    93    20    23  1609
+18235  1781   133    11    17  1620
+18426  1809   156    10    14  1629
+18617  1850   221    10    12  1607
+19563  1809   179    10    12  1608
+19581  1809   179    10    13  1607
+20527  1853   221    10    12  1610
+20718  1812   156    10    14  1632
+20909  1790   134    11    16  1629
+21100  1750    93    20    23  1614
+With the first ten edges present
+21482  1650    26     0    24  1600
+At 19572, 4 designated + 11 forced > 14
+H: 2583 designated + 4041 heavy = 6624 edges
+Degrees: [(2, 293), (3, 566), (4, 723), (5, 121), (6, 267), (7, 74), (8, 58), (9, 31), (10, 43), (11, 34), (12, 21), (13, 23), (14, 36), (15, 183)]
+Maximum over 5490 heavy pairs: 1599 at (16707, 17853), attained 16 times
+Outcome (a): minimum maximum degree = 15
+ALL CHECKS PASSED

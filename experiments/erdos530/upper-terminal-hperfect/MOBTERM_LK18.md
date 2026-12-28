@@ -60,6 +60,7 @@ A supporting heuristic, not in the log: LK15's lazy greedy restricted to heavy c
 
 - **Other hosts.** The argument needs every four-set of $C$ through a non-keyed $X$-pair to lie inside $X$ (S1–S3). A host with further sites forming four-sets with non-keyed $X$-pairs could make more pairs eligible for rule 4, and could kill $X$-four-sets by removal or by triples. Whether such a host realises LK15's $H$ or any admissible $H$ is **[open]**.
 - **Other levels or cores.** The minimum $\Delta$ (or the minimum max-load) reachable with admissible edges at $L=10$ is not computed here. The LP is infeasible already at $\Delta\le9$. Nothing is claimed for larger caps. **[open]**
+- **Update.** [MOBTERM_LK38](MOBTERM_LK38.md) gives the exact minimum $\Delta^*=15$ over admissible edge sets with no loaded pair at $T_4=1600$. Reachability remains separate.
 - **Out of scope:** ν/τ/τ* of the $L=11$ host (P9aw–P9bb), following the failed run (P9ba), and $L=11$ minimality (P9au).
 
 No Lean changes. Imported modules (`mobterm`, `mobterm_lk15` and its imports) are unchanged.
