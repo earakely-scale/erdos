@@ -923,6 +923,7 @@ import ErdosSwarm.Erdos530ParityFunctional
 import ErdosSwarm.Erdos530TwoLengths
 import ErdosSwarm.Erdos530HPerfectAlmostBipartite
 import ErdosSwarm.Erdos530CliqueSum
+import ErdosSwarm.Erdos530ChainShorten
 import ErdosSwarm.Erdos530ConnectedCount
 import ErdosSwarm.Erdos530DegreeDeletion
 import ErdosSwarm.Erdos530SplitCertified
