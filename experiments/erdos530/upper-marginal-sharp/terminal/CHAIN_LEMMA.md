@@ -28,6 +28,8 @@ P = C₂ − {p, q} has an even number |C₂| − 2 of vertices. Consecutive pai
 
 Lean checks the converse in `ErdosSwarm.Erdos530ChainShorten`. The original paper proof of the forward direction covered m ≥ 4 and left m = 3 open. [CHAIN_LEMMA_M3B.md](CHAIN_LEMMA_M3B.md) settled m = 3, and `ErdosSwarm.Erdos530ChainForward` now proves the forward direction for m ≥ 3 in Lean.
 
+For $s\ne t$ and $m\ge1$ interior vertices, `ErdosSwarm.Erdos530ChainParity` Lean-checks the parity statement: h-perfection of $H$ plus the path depends only on the parity of $m$ (`hPerfect_addPath_parity`).
+
 **Theorem.** Let a, b be adjacent vertices of degree 2 in G, with other neighbours u ~ a and v ~ b, where u ≠ v and
 uv ∉ E(G). Let G' = G − {a, b} + uv. If G is h-perfect, then G' is h-perfect.
 In particular, this holds for every shortening by 2 of a chain with m ≥ 2 interior vertices whose result is simple.
