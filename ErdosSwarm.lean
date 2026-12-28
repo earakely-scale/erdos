@@ -804,6 +804,7 @@ import ErdosSwarm.Erdos530Gap93.FinalReps
 import ErdosSwarm.Erdos530Gap93.FinalCensus
 import ErdosSwarm.Erdos530StoppedLeaves
 import ErdosSwarm.Erdos530HeavyLabel
+import ErdosSwarm.Erdos530HeavyClique
 import ErdosSwarm.Erdos530Gap93.FinalRecord
 import ErdosSwarm.Erdos530Gap93.FinalRules
 import ErdosSwarm.Erdos530Gap93.Rows
