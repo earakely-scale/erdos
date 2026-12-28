@@ -956,6 +956,7 @@ import ErdosSwarm.Erdos530Marginal.Row
 import ErdosSwarm.Erdos530Marginal.SquaredMarginals
 import ErdosSwarm.Erdos530Marginal.TerminalBudget
 import ErdosSwarm.Erdos530Marginal.TerminalBudgetA
+import ErdosSwarm.Erdos530Marginal.CliqueTight
 import ErdosSwarm.Erdos530Marginal.Thin
 import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.GraphMean
