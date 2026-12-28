@@ -8,7 +8,7 @@ Task t-1402a5b93a (P9ek), for the conditional 1/√2 theorem of [CONDITIONAL.md]
 3. **Line graphs of simple graphs: η(δ) = δ** for every δ, with equality on K_{2m+1} at δ = 1/(2m) (§3).
 4. What this leaves for the final leaves of the refinement is stated as an **[open]** question (§4).
 
-**No unconditional #530 bound changes. The constant stays √(2/3).** Nothing here is Lean-checked.
+**No unconditional #530 bound changes. The constant stays √(2/3).** Section 4(a) links to the Lean proof of the dense-core reduction.
 
 Labels: **[paper proof]** is proved here; **[cited]** is proved in the named file; **[exact computation]** is `clique_cover_check.py` (log `clique_cover_check.log`); **[open]** is not proved.
 
@@ -115,6 +115,7 @@ By the corollary in §1, a positive answer gives the factor 1 + η on G − X. W
 
 **What (T5) says about a vertex that breaks 1–3.** By (T5), every edge is a heavy pair or a record pair **[cited: [NOTES.md](NOTES.md) §1]**.
 - **(a) Low degree is harmless [paper proof].** If every subgraph of G − X has a vertex of degree at most ⌊1/δ_K⌋ − 1, then G − X has a proper colouring with ⌊1/δ_K⌋ colours. A uniformly random colour class contains each vertex with probability at least δ_K, so the whole box lies in STAB. An obstruction therefore contains a subgraph of minimum degree at least ⌊1/δ_K⌋ ≥ ⌊K/2⌋.
+  **Lean (P9fb).** [DenseCore.lean](../../../../ErdosSwarm/Erdos530Marginal/DenseCore.lean) proves that if (deg v + 1)·δ ≤ a and G − v is (δ, a)-clique-tight, then G is too (`ApproxCliqueTight.of_erase`). For the conditional 1/√2 bound, it therefore suffices to apply the deletion budget once to the largest set W of live sites with (deg_W v + 1)·δ_K > 1 for every v in W. Each such v has more than K/2 − 1 neighbours in W. The deletion hypothesis remains open for |W| > δ√K·m in leaves with a heavily loaded edge (`limsup_le_of_deletion_dense`).
 - **(b) High degree needs many witnesses [paper proof].** A recorded pair f₁ < f₂ can witness only the edges from v to f₁ + f₂ − v and to v ± (f₂ − f₁), so at most 3 edges at v. A vertex of degree D with h heavy edges therefore uses at least (D − h)/3 distinct recorded pairs. In (a) this means at least (⌊K/2⌋ − h)/3 of them at each vertex.
 - **(c) Large overlaps need them too [paper proof].** Let W = Q ∩ Q′ and u ∈ Q ∖ Q′. All |W| edges from u to W are present, so if h of them are heavy, u uses at least (|W| − h)/3 distinct recorded pairs for W alone. The same holds for every u′ ∈ Q′ ∖ Q. Breaking condition 2 thus needs more than κ(r, η)K/6 witnesses at each such vertex, heavy edges included.
 - **(d) A small pool of record pairs is harmless [cited: [DENSITY.md](DENSITY.md), "The fixed-pool bound"].** If all edges are witnessed by o(m^{5/16}) recorded pairs, deleting o(m) vertices leaves a disjoint union of cliques, so r = 1. An obstruction needs heavy pairs, or a number of recorded pairs that is not o(m^{5/16}).
