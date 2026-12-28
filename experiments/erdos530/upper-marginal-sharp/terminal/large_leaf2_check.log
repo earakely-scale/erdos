@@ -1,0 +1,18 @@
+A. Seed 53002, 100 graphs per row
+kind: additive four-sets, edge-free, missing two-step pairs, light closings
+random 8653 2443 2470 341
+interval 28881 4633 4280 57
+labels 9148 5563 1096 8
+blocks 3553 0 0 261
+damaged 3836 100 849 160
+B. Complete blocks, all pairs enumerated
+L=12 v=24 A=1 k=24 theta=2 middles=238/288 light closings=26
+L=14 v=32 A=2 k=14 theta=32/7 middles=375/448 light closings=41
+L=10 v=40 A=1/2 k=40 theta=2 middles=318/400 light closings=42
+C. Small final-table replay, empty target
+L=4 v=269 sites=1076 four-sets=148405 rule-4 No=39 edge-free=138187 max nonedges per label=256
+D. Full-scale bounds from parameters, rounded outwards per million sites
+L=2048 s=3 A=1 k=4096 middles >= 996093 deletions <= 489
+L=65536 s=8 A=1/2 k=262144 middles >= 999877 deletions <= 16
+L=16777216 s=16 A=1/4 k=134217728 middles >= 999999 deletions <= 1
+All checks passed.
