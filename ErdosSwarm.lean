@@ -621,6 +621,7 @@ import ErdosSwarm.Erdos530SignatureFold
 import ErdosSwarm.Erdos530TreeCover
 import ErdosSwarm.Erdos530LocalMultiplicity
 import ErdosSwarm.Erdos530LabelClass
+import ErdosSwarm.Erdos530FourSetCount
 import ErdosSwarm.Erdos530HeavyPaths
 import ErdosSwarm.Erdos530InducedBm
 import ErdosSwarm.Erdos530FNotHPerfect
