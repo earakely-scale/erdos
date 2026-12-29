@@ -581,6 +581,7 @@ import ErdosSwarm.Erdos530Liminf
 import ErdosSwarm.Erdos530Restriction
 import ErdosSwarm.Erdos530Parabola
 import ErdosSwarm.Erdos530SidonNeg
+import ErdosSwarm.Erdos530SidonInterTranslate
 import ErdosSwarm.Erdos530SidonReflect
 import ErdosSwarm.Erdos530QuadPos
 import ErdosSwarm.Erdos530Projection
