@@ -594,6 +594,7 @@ import ErdosSwarm.Erdos530QuadPos
 import ErdosSwarm.Erdos530Projection
 import ErdosSwarm.Erdos530SidonPair
 import ErdosSwarm.Erdos530SidonProd
+import ErdosSwarm.Erdos530SidonGraph
 import ErdosSwarm.Erdos530SidonTriple
 import ErdosSwarm.Erdos530ConditionalProjection
 import ErdosSwarm.Erdos530KernelDifferences
