@@ -685,6 +685,7 @@ import ErdosSwarm.Erdos530SidonNatCast
 import ErdosSwarm.Erdos530SidonLinearIndep
 import ErdosSwarm.Erdos530SidonQuadruple
 import ErdosSwarm.Erdos530SidonOfImage
+import ErdosSwarm.Erdos530SidonUnits
 import ErdosSwarm.Erdos530Fibre
 import ErdosSwarm.Erdos530RowGcd
 import ErdosSwarm.Erdos530Interval
