@@ -575,6 +575,7 @@ import ErdosSwarm.Erdos530SidonSubSelf
 import ErdosSwarm.Erdos530SidonGroupCount
 import ErdosSwarm.Erdos530SidonTwoSets
 import ErdosSwarm.Erdos530SidonCoset
+import ErdosSwarm.Erdos530SidonIncidence
 import ErdosSwarm.Erdos530SidonSubgroupPairs
 import ErdosSwarm.Erdos530SidonProgression
 import ErdosSwarm.Erdos530Label
