@@ -978,6 +978,7 @@ import ErdosSwarm.Erdos530Marginal.HostK
 import ErdosSwarm.Erdos530Marginal.HPerfectMarginals
 import ErdosSwarm.Erdos530Marginal.LeafCount
 import ErdosSwarm.Erdos530Marginal.LargeLeaf
+import ErdosSwarm.Erdos530Marginal.MinimalCore
 import ErdosSwarm.Erdos530Marginal.HeavyLabelLeaf
 import ErdosSwarm.Erdos530Marginal.DenseCore
 import ErdosSwarm.Erdos530Marginal.DenseTarget
