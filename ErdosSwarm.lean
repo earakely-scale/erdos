@@ -604,6 +604,7 @@ import ErdosSwarm.Erdos530Projection
 import ErdosSwarm.Erdos530SidonPair
 import ErdosSwarm.Erdos530SidonProd
 import ErdosSwarm.Erdos530SidonGraph
+import ErdosSwarm.Erdos530SidonSumGraph
 import ErdosSwarm.Erdos530SidonTriple
 import ErdosSwarm.Erdos530SidonAddChoose
 import ErdosSwarm.Erdos530SidonSubgroup
