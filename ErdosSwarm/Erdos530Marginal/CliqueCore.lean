@@ -53,15 +53,15 @@ lemma CliqueRestorable.mono {δ a : ℚ} {G : SimpleGraph V} {Z W : Finset V} {v
   exact add_le_add (min_le_min_left 1 (mul_le_mul_of_nonneg_right h1 hδ))
     (mul_le_mul_of_nonneg_right h2 hδ)
 
-/-- **A vertex with few neighbours outside a clique costs nothing.** Let `v` lie in a clique `Q` of
-`G[Y]` with `min 1 (#Q δ) + #(N(v) \ Q) δ ≤ a`. If `G[Y]` without `v` is `(δ, a)`-clique-tight, then
-so is `G[Y]`. -/
-theorem ApproxCliqueTight.of_erase_of_clique {G : SimpleGraph V} {δ a : ℚ} (ha : 0 < a)
-    {Y Q : Finset V} {v : V} (hv : v ∈ Y) (hQY : Q ⊆ Y) (hQ : G.IsClique (Q : Set V)) (hvQ : v ∈ Q)
-    (hd : min 1 (Q.card * δ) + ((Y.filter (G.Adj v)) \ Q).card * δ ≤ a)
-    (h : ApproxCliqueTight δ a (G.induce ((Y.erase v : Finset V) : Set V))) :
-    ApproxCliqueTight δ a (G.induce (Y : Set V)) := by
-  refine .of_erase_of_sum_le ha hv (fun x h0 h1 h2 => le_trans ?_ hd) h
+/-- The clique row of `Q ∋ v` and the box bound the total weight of `v` and its neighbours by
+`min 1 (#Q δ) + #(N(v) \ Q) δ`. -/
+lemma sum_neighbor_le_of_clique {G : SimpleGraph V} {δ : ℚ} {Y Q : Finset V} {v : V} (hv : v ∈ Y)
+    (hQY : Q ⊆ Y) (hQ : G.IsClique (Q : Set V)) (hvQ : v ∈ Q) {x : ↥(Y : Set V) → ℚ}
+    (h0 : ∀ u, 0 ≤ x u) (h1 : ∀ u, x u ≤ δ)
+    (h2 : ∀ K : Finset (Y : Set V), (G.induce (Y : Set V)).IsClique (K : Set (Y : Set V)) →
+      ∑ u ∈ K, x u ≤ 1) :
+    x ⟨v, hv⟩ + ∑ u ∈ (G.induce (Y : Set V)).neighborFinset ⟨v, hv⟩, x u ≤
+      min 1 (Q.card * δ) + ((Y.filter (G.Adj v)) \ Q).card * δ := by
   -- Extend `x` by zero, so that all sums run over subsets of `V`.
   let y : V → ℚ := fun u => if hu : u ∈ Y then x ⟨u, hu⟩ else 0
   have hy : ∀ u : (Y : Set V), y u = x u := fun u => dif_pos (mem_coe.1 u.2)
@@ -99,6 +99,17 @@ theorem ApproxCliqueTight.of_erase_of_clique {G : SimpleGraph V} {δ a : ℚ} (h
     _ = ∑ u ∈ Q, y u + ∑ u ∈ (Y.filter (G.Adj v)) \ Q, y u := sum_union disjoint_sdiff
     _ ≤ _ := add_le_add (le_min hK (hsum Q hQY))
         (hsum _ (sdiff_subset.trans (filter_subset _ _)))
+
+/-- **A vertex with few neighbours outside a clique costs nothing.** Let `v` lie in a clique `Q` of
+`G[Y]` with `min 1 (#Q δ) + #(N(v) \ Q) δ ≤ a`. If `G[Y]` without `v` is `(δ, a)`-clique-tight, then
+so is `G[Y]`. -/
+theorem ApproxCliqueTight.of_erase_of_clique {G : SimpleGraph V} {δ a : ℚ} (ha : 0 < a)
+    {Y Q : Finset V} {v : V} (hv : v ∈ Y) (hQY : Q ⊆ Y) (hQ : G.IsClique (Q : Set V)) (hvQ : v ∈ Q)
+    (hd : min 1 (Q.card * δ) + ((Y.filter (G.Adj v)) \ Q).card * δ ≤ a)
+    (h : ApproxCliqueTight δ a (G.induce ((Y.erase v : Finset V) : Set V))) :
+    ApproxCliqueTight δ a (G.induce (Y : Set V)) :=
+  .of_erase_of_sum_le ha hv
+    (fun _ h0 h1 h2 => (sum_neighbor_le_of_clique hv hQY hQ hvQ h0 h1 h2).trans hd) h
 
 /-- **Deletions are needed only in clique-dense sets.** Suppose every clique-dense `W ⊆ U` with more
 than `B` vertices becomes `(δ, a)`-clique-tight after deleting at most `B` vertices. Then so does

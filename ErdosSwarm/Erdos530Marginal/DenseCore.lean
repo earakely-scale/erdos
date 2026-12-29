@@ -150,6 +150,37 @@ theorem ApproxCliqueTight.of_embedding {G : SimpleGraph V} {H : SimpleGraph W} (
     · simpa using ha
     · simpa using hb
 
+/-- If `G[Y]` without `v` is `(δ, a)`-clique-tight, then `x / a` with the coordinate at `v` set to
+`0` lies in the stable-set polytope of `G[Y]` for every `x` in the box that satisfies the clique
+rows. -/
+theorem ApproxCliqueTight.update_zero_mem_stab {G : SimpleGraph V} {δ a : ℚ} {Y : Finset V} {v : V}
+    (hv : v ∈ Y) (h : ApproxCliqueTight δ a (G.induce ((Y.erase v : Finset V) : Set V)))
+    {x : ↥(Y : Set V) → ℚ} (h0 : ∀ u, 0 ≤ x u) (h1 : ∀ u, x u ≤ δ)
+    (h2 : ∀ K : Finset (Y : Set V), (G.induce (Y : Set V)).IsClique (K : Set (Y : Set V)) →
+      ∑ u ∈ K, x u ≤ 1) :
+    Function.update (fun u => x u / a) ⟨v, hv⟩ 0 ∈ stab (G.induce (Y : Set V)) := by
+  let f : G.induce ((Y.erase v : Finset V) : Set V) ↪g G.induce (Y : Set V) :=
+    induceHomOfLE G (by exact_mod_cast erase_subset v Y)
+  have hx := extend_mem_stab f (h (x ∘ f) (fun _ => h0 _) (fun _ => h1 _) fun K hK => by
+    have := h2 (K.map f.toEmbedding) (by
+      intro p hp q hq hpq
+      obtain ⟨p, hp', rfl⟩ := mem_map.1 (mem_coe.1 hp)
+      obtain ⟨q, hq', rfl⟩ := mem_map.1 (mem_coe.1 hq)
+      exact f.map_adj_iff.2 (hK hp' hq' fun e => hpq (by rw [e])))
+    rwa [sum_map] at this)
+  refine (congrArg (· ∈ stab _) (funext fun u => ?_)).mpr hx
+  by_cases hu : u = ⟨v, hv⟩
+  · subst hu
+    rw [Function.update_self, Function.extend_apply', Pi.zero_apply]
+    rintro ⟨w, hw⟩
+    exact (mem_erase.1 (mem_coe.1 w.2)).1 (congrArg Subtype.val hw)
+  · have hu' : u = f ⟨u.1, by
+        exact mem_coe.2 (mem_erase.2 ⟨fun e => hu (Subtype.ext e), u.2⟩)⟩ := rfl
+    rw [Function.update_of_ne hu]
+    conv_rhs => rw [hu']
+    rw [f.injective.extend_apply]
+    rfl
+
 /-- **Restoring a vertex.** If `G` without `v` is `(δ, a)`-clique-tight, then so is `G`, provided
 that `v` and its neighbours have total weight at most `a` for every weighting in the box `[0, δ]`
 that satisfies the clique rows. -/
@@ -162,30 +193,10 @@ theorem ApproxCliqueTight.of_erase_of_sum_le {G : SimpleGraph V} {δ a : ℚ} (h
     (h : ApproxCliqueTight δ a (G.induce ((Y.erase v : Finset V) : Set V))) :
     ApproxCliqueTight δ a (G.induce (Y : Set V)) := by
   intro x h0 h1 h2
-  let f : G.induce ((Y.erase v : Finset V) : Set V) ↪g G.induce (Y : Set V) :=
-    induceHomOfLE G (by exact_mod_cast erase_subset v Y)
-  have hx := extend_mem_stab f (h (x ∘ f) (fun _ => h0 _) (fun _ => h1 _) fun K hK => by
-    have := h2 (K.map f.toEmbedding) (by
-      intro p hp q hq hpq
-      obtain ⟨p, hp', rfl⟩ := mem_map.1 (mem_coe.1 hp)
-      obtain ⟨q, hq', rfl⟩ := mem_map.1 (mem_coe.1 hq)
-      exact f.map_adj_iff.2 (hK hp' hq' fun e => hpq (by rw [e])))
-    rwa [sum_map] at this)
-  refine mem_stab_of_update_zero (v := ⟨v, hv⟩) (fun u => div_nonneg (h0 u) ha.le) ?_ ?_
-  · refine (congrArg (· ∈ stab _) (funext fun u => ?_)).mpr hx
-    by_cases hu : u = ⟨v, hv⟩
-    · subst hu
-      rw [Function.update_self, Function.extend_apply', Pi.zero_apply]
-      rintro ⟨w, hw⟩
-      exact (mem_erase.1 (mem_coe.1 w.2)).1 (congrArg Subtype.val hw)
-    · have hu' : u = f ⟨u.1, by
-          exact mem_coe.2 (mem_erase.2 ⟨fun e => hu (Subtype.ext e), u.2⟩)⟩ := rfl
-      rw [Function.update_of_ne hu]
-      conv_rhs => rw [hu']
-      rw [f.injective.extend_apply]
-      rfl
-  · rw [← sum_div, ← add_div, div_le_one ha]
-    exact hd x h0 h1 h2
+  refine mem_stab_of_update_zero (v := ⟨v, hv⟩) (fun u => div_nonneg (h0 u) ha.le)
+    (h.update_zero_mem_stab hv h0 h1 h2) ?_
+  rw [← sum_div, ← add_div, div_le_one ha]
+  exact hd x h0 h1 h2
 
 /-- **A vertex of small degree costs nothing.** If `(deg v + 1) δ ≤ a` and `G` without `v` is
 `(δ, a)`-clique-tight, then so is `G`. -/
