@@ -961,6 +961,7 @@ import ErdosSwarm.Erdos530Marginal.BlockLeaf
 import ErdosSwarm.Erdos530Marginal.BoundedDifferencesMGF
 import ErdosSwarm.Erdos530Marginal.BoundedDifferences
 import ErdosSwarm.Erdos530Marginal.ConditionalDeletion
+import ErdosSwarm.Erdos530Marginal.DeletionTarget
 import ErdosSwarm.Erdos530Marginal.Host
 import ErdosSwarm.Erdos530Marginal.HostK
 import ErdosSwarm.Erdos530Marginal.HPerfectMarginals

@@ -14,7 +14,9 @@ coefficient at retention `1/K` is `1/√(2 − 1/K) + ε/√K`. As `K → ∞` i
 
 * `TerminalPacking.mono`: the terminal hypotheses pass to subsets;
 * `mean_le_of_deletion`: the bound on the marginal sum;
-* `eventually_ell_lt_of_deletion_const`: the bound at one retention, for any constant;
+* `eventually_ell_lt_of_deletion_target`: the bound at one retention, for any constant, with the
+  hypothesis only for leaves that contain a large independent Sidon set;
+* `eventually_ell_lt_of_deletion_const`: the same with the hypothesis for all leaves;
 * `eventually_ell_lt_of_deletion`: the same at the clique constant;
 * `limsup_le_of_deletion`: the limsup bound.
 -/
@@ -70,12 +72,16 @@ theorem mean_le_of_deletion {M : ℕ} (hM : 0 < M) {G : SimpleGraph ℕ} {U X : 
   linarith
 
 /-- One retention `1/K` and any constant `δ` in the marginal inequality: under the deletion
-hypothesis `ℓ(N) < c √N` eventually, for every `c > √δ √K + ε/√K`. -/
-theorem eventually_ell_lt_of_deletion_const {K : ℕ} (hK : 2 ≤ K) {ε δ c : ℝ} (hε : 0 ≤ ε)
+hypothesis `ℓ(N) < c √N` eventually, for every `c > √δ √K + ε/√K`. The hypothesis is needed only for
+leaves that contain an independent Sidon set of at least `τ √M` sites, for any `τ < c/√K`. -/
+theorem eventually_ell_lt_of_deletion_target {K : ℕ} (hK : 2 ≤ K) {ε δ c τ : ℝ} (hε : 0 ≤ ε)
     (hδ0 : 0 ≤ δ) (hc : Real.sqrt δ * Real.sqrt K + ε / Real.sqrt K < c)
+    (hτ : τ < c / Real.sqrt K)
     (hdel : ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
       ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
       ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
+        (∃ S ⊆ P.live, IsSidon (S : Set ℕ) ∧ P.graph.IsIndepSet (S : Set ℕ) ∧
+          τ * m M ≤ S.card) →
         ∃ X ⊆ P.live, (X.card : ℝ) ≤ ε * m M ∧
           ∀ sel : Finset ℕ → Finset ℕ, Selection P.graph P.live sel → ∀ w : ℕ → ℕ,
             ∑ v ∈ P.live \ X, (w v : ℝ) * marg P.live (1 / (K : ℝ)) sel v ^ 2 ≤
@@ -124,18 +130,19 @@ theorem eventually_ell_lt_of_deletion_const {K : ℕ} (hK : 2 ≤ K) {ε δ c : 
     rw [hκ, div_pow, hsKsq, div_mul_cancel₀ _ hK0.ne']
   refine MainTwoThirds.ell_lt_of_large_event hKpos hc0.le hκ0.le hκc ?_
   have hrsmall := (tendsto_record_rate A).eventually (gt_mem_nhds (by positivity : 0 < s / 6))
+  have hrτ := (tendsto_record_rate A).eventually (gt_mem_nhds (sub_pos.mpr hτ))
   have hmlarge : ∀ᶠ M : ℕ in atTop, 6 * Real.sqrt (δ * (1 + η)) / s ≤ m M :=
     (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop _
   filter_upwards [OuterCoverK.outer_cover_eventually hσ0 hσκ hAm,
     terminal_budget_eventually hA0 hη0,
     leaf_count_eventually hA0 (by positivity : 0 < 2 * g ^ 2 / A)
-      OuterCoverK.outerCost_div_sqrt_tendsto, hdel A hA0, hrsmall, hmlarge,
-    eventually_gt_atTop 0] with M hcov hbud hleaf hD hr hmM hM
+      OuterCoverK.outerCost_div_sqrt_tendsto, hdel A hA0, hrsmall, hrτ, hmlarge,
+    eventually_gt_atTop 0] with M hcov hbud hleaf hD hr hrτ hmM hM
   have hm0 : 0 ≤ m M := Real.sqrt_nonneg _
-  refine LargeEventK.large_event_of_mean hM (HostK.deltaK K) (g := g)
+  refine LargeEventK.large_event_of_mean_target hM (HostK.deltaK K) (g := g)
     (r := 12 * A / m M ^ (1 / 8 : ℝ))
-    (a := (1 + η) * e * m M + Real.sqrt (δ * (1 + η)) + b * ε * m M) hA0 hg0 ?_ hcov ?_
-    (fun _ => hleaf)
+    (a := (1 + η) * e * m M + Real.sqrt (δ * (1 + η)) + b * ε * m M) hA0 hg0 ?_ hcov
+    (fun C hC hcard P hP => ?_) ?_ (fun _ => hleaf)
   · have h1 := mul_le_mul_of_nonneg_right hr.le hm0
     have h2 : Real.sqrt (δ * (1 + η)) ≤ s / 6 * m M := by
       rw [div_le_iff₀ hs0] at hmM
@@ -144,14 +151,33 @@ theorem eventually_ell_lt_of_deletion_const {K : ℕ} (hK : 2 ≤ K) {ε δ c : 
     have h4 : κ * m M = (e + b * ε + s) * m M := by rw [hs]; ring
     rw [h4, hg]
     linarith
-  · intro C hC hcard P hP
+  · obtain ⟨V, D, hT, hB, hf⟩ := hbud hC hcard P hP
+    exact hf
+  · intro C hC hcard P hP ⟨S, hS, hSs, hSi, hSc⟩ sel hsel
     obtain ⟨V, D, hT, hB, hf⟩ := hbud hC hcard P hP
-    obtain ⟨X, hX, hXc, hsq⟩ := hD C hC hcard P hP
-    refine ⟨hf, fun sel hsel => ?_⟩
+    obtain ⟨X, hX, hXc, hsq⟩ := hD C hC hcard P hP ⟨S, hS, hSs, hSi, by
+      have := mul_le_mul_of_nonneg_right hrτ.le hm0
+      linarith⟩
     rw [HostK.one_sub_deltaK K]
     exact mean_le_of_deletion hM
       ((Erdos530Gap93.live_subset_of_mem_leavesT hP).trans hC) hT hb0 hb1 hδ0 hη0 hB hX hXc
       hsel (hsq sel hsel)
+
+/-- One retention `1/K` and any constant `δ` in the marginal inequality: under the deletion
+hypothesis `ℓ(N) < c √N` eventually, for every `c > √δ √K + ε/√K`. -/
+theorem eventually_ell_lt_of_deletion_const {K : ℕ} (hK : 2 ≤ K) {ε δ c : ℝ} (hε : 0 ≤ ε)
+    (hδ0 : 0 ≤ δ) (hc : Real.sqrt δ * Real.sqrt K + ε / Real.sqrt K < c)
+    (hdel : ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
+      ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
+      ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
+        ∃ X ⊆ P.live, (X.card : ℝ) ≤ ε * m M ∧
+          ∀ sel : Finset ℕ → Finset ℕ, Selection P.graph P.live sel → ∀ w : ℕ → ℕ,
+            ∑ v ∈ P.live \ X, (w v : ℝ) * marg P.live (1 / (K : ℝ)) sel v ^ 2 ≤
+              δ * alphaW P.graph w (P.live \ X)) :
+    ∀ᶠ N : ℕ in atTop, (Erdos530FC.ell N : ℝ) < c * Real.sqrt N :=
+  eventually_ell_lt_of_deletion_target hK hε hδ0 hc
+    (div_pos (lt_of_le_of_lt (by positivity) hc) (Real.sqrt_pos.mpr (by positivity)))
+    fun A hA => (hdel A hA).mono fun _ h C hC hcard P hP _ => h C hC hcard P hP
 
 /-- One retention `1/K`: under the deletion hypothesis `ℓ(N) < c √N` eventually, for every
 `c > 1/√(2 − 1/K) + ε/√K`. -/

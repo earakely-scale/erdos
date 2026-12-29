@@ -91,7 +91,7 @@ Lean: [ConditionalDeletion.lean](../../../../ErdosSwarm/Erdos530Marginal/Conditi
 
 **Lean status of Theorem 1.** [CliqueTight.lean](../../../../ErdosSwarm/Erdos530Marginal/CliqueTight.lean) proves the h-perfect case at q = 1/K → 0 (`limsup_le_of_deletion_hPerfect`) with no odd-cycle hypothesis, and more generally when the clique rows suffice inside the box [0, q(2−q)]^V after deleting ε_K·m vertices, ε_K/√K → 0 (`limsup_le_of_deletion_cliqueTight_box`). The deletion hypothesis itself is still **[open]**.
 
-**Which leaves matter.** [LARGE_LEAF](LARGE_LEAF.md) shows that, as q = 1/K → 0, the hypothesis is only needed for leaves with |U| ≥ δ√K·m, for each fixed δ > 0.
+**Which leaves matter.** [LARGE_LEAF](LARGE_LEAF.md) shows that, as q = 1/K → 0, the hypothesis is only needed for leaves with |U| ≥ δ√K·m, for each fixed δ > 0. [DeletionTarget.lean](../../../../ErdosSwarm/Erdos530Marginal/DeletionTarget.lean) proves this in Lean and adds a second restriction: only leaves whose live set contains a Sidon set S, independent in G, with |S| ≥ m/√(2K) are needed.
 
 *Scale check.* In the trivial case X = U, (DEL_ε) holds with ε = |U|/m ≤ 2/k + o(1). With k ≍ √q, ε√q is then a constant, and Theorem 1 gives nothing new, as it should. A fixed ε is a genuine hypothesis because the mean E α(G_q) is of order √q·m, while the retained part of X is only of order qεm.
 
