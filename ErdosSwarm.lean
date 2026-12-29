@@ -490,6 +490,7 @@ import ErdosSwarm.Erdos530SidonFactorial
 import ErdosSwarm.Erdos773Squares
 import ErdosSwarm.Erdos530SidonUnion
 import ErdosSwarm.Erdos530SidonMaximal
+import ErdosSwarm.Erdos530SidonMaximalCard
 import ErdosSwarm.Erdos185Moser
 import ErdosSwarm.Erdos185DimOne
 import ErdosSwarm.Erdos185MoserFour
