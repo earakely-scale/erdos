@@ -573,6 +573,7 @@ import ErdosSwarm.Erdos530SidonDiff
 import ErdosSwarm.Erdos530SidonSubSelf
 import ErdosSwarm.Erdos530SidonGroupCount
 import ErdosSwarm.Erdos530SidonCoset
+import ErdosSwarm.Erdos530SidonSubgroupPairs
 import ErdosSwarm.Erdos530Label
 import ErdosSwarm.Erdos530Extract
 import ErdosSwarm.Erdos530Grid
