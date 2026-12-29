@@ -1016,6 +1016,7 @@ import ErdosSwarm.Erdos530Marginal.LocalReedCore
 import ErdosSwarm.Erdos530Marginal.RandomDeletion
 import ErdosSwarm.Erdos530Marginal.LowRadius
 import ErdosSwarm.Erdos530Marginal.ReducedCore
+import ErdosSwarm.Erdos530Marginal.HoleReducedCore
 import ErdosSwarm.Erdos530Marginal.Thin
 import ErdosSwarm.Erdos530Marginal.WitnessCount
 import ErdosSwarm.Erdos530Marginal.OverlapWitness
