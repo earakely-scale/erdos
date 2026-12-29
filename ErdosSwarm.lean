@@ -984,6 +984,7 @@ import ErdosSwarm.Erdos530Marginal.ApproxCliqueTight
 import ErdosSwarm.Erdos530Marginal.CliqueCore
 import ErdosSwarm.Erdos530Marginal.Thin
 import ErdosSwarm.Erdos530Marginal.WitnessCount
+import ErdosSwarm.Erdos530Marginal.OverlapWitness
 import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.GraphMean
 import ErdosSwarm.Erdos530Marginal.IndepTail
