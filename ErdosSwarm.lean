@@ -667,6 +667,7 @@ import ErdosSwarm.Erdos530RowResidues
 import ErdosSwarm.Erdos530PairFamily
 import ErdosSwarm.Erdos530RowPairs
 import ErdosSwarm.Erdos530PrimeField
+import ErdosSwarm.Erdos530SidonHyperbola
 import ErdosSwarm.Erdos530ParabolaSlice
 import ErdosSwarm.Erdos530SidonTranslate
 import ErdosSwarm.Erdos530SidonAverage
