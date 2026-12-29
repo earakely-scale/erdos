@@ -1003,6 +1003,7 @@ import ErdosSwarm.Erdos530Marginal.CliqueCore
 import ErdosSwarm.Erdos530Marginal.CherryCore
 import ErdosSwarm.Erdos530Marginal.HoleCore
 import ErdosSwarm.Erdos530Marginal.ReedCore
+import ErdosSwarm.Erdos530Marginal.LocalReedCore
 import ErdosSwarm.Erdos530Marginal.Thin
 import ErdosSwarm.Erdos530Marginal.WitnessCount
 import ErdosSwarm.Erdos530Marginal.OverlapWitness

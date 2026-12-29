@@ -3,13 +3,18 @@ import ErdosSwarm.Erdos530Marginal.HoleCore
 /-!
 # Erdős #530 P9fk: only leaves with many sites of large excess matter
 
-Reed's bound for the fractional chromatic number, `χ_f ≤ max_v (ω(v) + deg v + 1) / 2`, is due to
-Molloy and Reed. Here it is proved for weighted graphs and used for the clique rows.
+We prove a weighted local form of the Molloy–Reed bound for the fractional chromatic number
+and use it for the clique rows. In the unweighted inequality
+`χ_f ≤ max_v (ω(v) + deg v + 1) / 2`, `ω(v)` is the largest size of a clique containing `v`.
 
 * `exists_stab_point`: a random independent set of maximum size, chosen with probability
   proportional to the product of the weights of its vertices, meets each closed neighbourhood often.
-* `div_mem_stab_of_sum_le`: let `x ≥ 0` have weight at most `b` on every clique and at most
-  `2 a - b` on every closed neighbourhood. Then `x / a` lies in the stable-set polytope.
+* `div_mem_stab_of_local_sum_le`: let `x ≥ 0`, and let `b v` bound the weight of every clique
+  containing `v`. If every `N[v]` has weight at most `2 a - b v`, then `x / a` lies in the
+  stable-set polytope.
+* `div_mem_stab_of_sum_le`, the case of constant `b`: let `x ≥ 0` have weight at most `b` on every
+  clique and at most `2 a - b` on every closed neighbourhood. Then `x / a` lies in the stable-set
+  polytope.
 * `ApproxCliqueTight.of_cliqueRestorable`: if every vertex of `G[Y]` is restorable at level
   `2 a - 1`, then `G[Y]` is `(δ, a)`-clique-tight. `HoleCore.lean` restores one such vertex at a
   time and needs it to lie on no odd hole. Here all vertices are treated at once, holes or not.
@@ -29,14 +34,14 @@ variable {V : Type*}
 noncomputable def closedNbhd (G : SimpleGraph V) (A : Finset V) (v : V) : Finset V :=
   A.filter fun u => u = v ∨ G.Adj v u
 
-/-- **A random maximum independent set.** Let `x` be positive on `A` and have weight at most `b` on
-every clique in `A`. Some point `p` of the stable-set polytope, zero outside `A`, satisfies
-`p(N[v]) + b p(v) / x(v) ≥ 2` for every `v ∈ A`. -/
-theorem exists_stab_point {G : SimpleGraph V} {A : Finset V} {x : V → ℚ} {b : ℚ}
+/-- **A random maximum independent set.** Let `x` be positive on `A` and have weight at most `b v` on
+every clique in `A` that contains `v`. Some point `p` of the stable-set polytope, zero outside `A`,
+satisfies `p(N[v]) + b(v) p(v) / x(v) ≥ 2` for every `v ∈ A`. -/
+theorem exists_stab_point {G : SimpleGraph V} {A : Finset V} {x : V → ℚ} {b : V → ℚ}
     (hx : ∀ u ∈ A, 0 < x u)
-    (hK : ∀ K ⊆ A, G.IsClique (K : Set V) → ∑ u ∈ K, x u ≤ b) :
+    (hK : ∀ v ∈ A, ∀ K ⊆ A, v ∈ K → G.IsClique (K : Set V) → ∑ u ∈ K, x u ≤ b v) :
     ∃ p ∈ stab G, (∀ u, 0 ≤ p u) ∧ (∀ u ∉ A, p u = 0) ∧
-      ∀ v ∈ A, 2 ≤ ∑ u ∈ closedNbhd G A v, p u + b * (p v / x v) := by
+      ∀ v ∈ A, 2 ≤ ∑ u ∈ closedNbhd G A v, p u + b v * (p v / x v) := by
   let F : Finset (Finset V) := A.powerset.filter fun S => G.IsIndepSet (S : Set V)
   obtain ⟨S₀, hS₀, hmax⟩ := F.exists_max_image card
     ⟨∅, mem_filter.2 ⟨empty_mem_powerset _, by simp [IsIndepSet]⟩⟩
@@ -92,7 +97,7 @@ theorem exists_stab_point {G : SimpleGraph V} {A : Finset V} {x : V → ℚ} {b 
     · rw [card_insert_of_notMem fun h => (mem_sdiff.1 h).2 hvN, ← hSc,
         ← card_sdiff_add_card_inter S N, h1]
   have hfib : ∀ T ∈ M.filter (v ∈ ·),
-      ∑ S ∈ M₁ with insert v (S \ N) = T, w S ≤ b / x v * w T := by
+      ∑ S ∈ M₁ with insert v (S \ N) = T, w S ≤ b v / x v * w T := by
     intro T hT
     obtain ⟨hT, hvT⟩ := mem_filter.1 hT
     obtain ⟨⟨hTA, hTi⟩, hTc⟩ := hM.1 hT
@@ -113,7 +118,9 @@ theorem exists_stab_point {G : SimpleGraph V} {A : Finset V} {x : V → ℚ} {b 
       rw [card_insert_of_notMem (by simp [hne, huR]), card_insert_of_notMem huR',
         card_erase_add_one hvT] at h1
       omega
-    have hUb := hK U ((filter_subset _ _).trans (filter_subset _ _)) hU
+    -- Reinserting v recovers T, so the clique of possible replacements contains v itself.
+    have hvU : v ∈ U := mem_filter.2 ⟨hvN, notMem_erase v T, by rwa [insert_erase hvT]⟩
+    have hUb := hK v hv U ((filter_subset _ _).trans (filter_subset _ _)) hvU hU
     have hwT : w T = x v * w R := (mul_prod_erase T x hvT).symm
     have hwR : 0 < w R := prod_pos fun u hu => hx u (hRA hu)
     calc ∑ S ∈ M₁ with insert v (S \ N) = T, w S
@@ -141,13 +148,13 @@ theorem exists_stab_point {G : SimpleGraph V} {A : Finset V} {x : V → ℚ} {b 
           · exact sum_congr rfl fun u hu => prod_insert (mem_filter.1 hu).2.1
           · have := e ▸ mem_insert_self u R
             exact (mem_insert.1 this).resolve_right (mem_filter.1 (mem_coe.1 hu)).2.1
-      _ ≤ b * w R := by
+      _ ≤ b v * w R := by
           rw [← sum_mul]
           exact mul_le_mul_of_nonneg_right hUb hwR.le
-      _ = b / x v * w T := by
+      _ = b v / x v * w T := by
           rw [hwT]
           field_simp
-  have hM₁ : ∑ S ∈ M₁, w S ≤ b / x v * q v := by
+  have hM₁ : ∑ S ∈ M₁, w S ≤ b v / x v * q v := by
     rw [← sum_fiberwise_of_maps_to hmove]
     refine (sum_le_sum hfib).trans (le_of_eq ?_)
     rw [← mul_sum, sum_filter]
@@ -175,24 +182,24 @@ theorem exists_stab_point {G : SimpleGraph V} {A : Finset V} {x : V → ℚ} {b 
       linarith
     · have : (2 : ℚ) ≤ (S ∩ N).card := by exact_mod_cast (by omega : 2 ≤ (S ∩ N).card)
       nlinarith
-  have h2 : 2 * Z ≤ ∑ u ∈ N, q u + b / x v * q v := by
+  have h2 : 2 * Z ≤ ∑ u ∈ N, q u + b v / x v * q v := by
     have := sum_le_sum hpt
     rw [← mul_sum, sum_add_distrib, ← hNq, ← sum_filter] at this
     linarith
-  change 2 ≤ ∑ u ∈ N, q u / Z + b * (q v / Z / x v)
-  have e : ∑ u ∈ N, q u / Z + b * (q v / Z / x v) = (∑ u ∈ N, q u + b / x v * q v) / Z := by
+  change 2 ≤ ∑ u ∈ N, q u / Z + b v * (q v / Z / x v)
+  have e : ∑ u ∈ N, q u / Z + b v * (q v / Z / x v) = (∑ u ∈ N, q u + b v / x v * q v) / Z := by
     rw [← sum_div]
     field_simp
   rw [e, le_div_iff₀ hZ]
   exact h2
 
-/-- The induction behind `div_mem_stab_of_sum_le`: `r` is the weight still to be covered, on the
-set `A` where it is positive, and `t` is the budget left. The weights `x` stay fixed. -/
-lemma exists_smul_stab {G : SimpleGraph V} {x : V → ℚ} {b : ℚ} (A : Finset V) :
+/-- The induction behind `div_mem_stab_of_local_sum_le`. `r` is the weight still to be covered, on the
+set `A` where it is positive, and `t` is the budget left. The weights `x` and bounds `b` stay fixed. -/
+lemma exists_smul_stab {G : SimpleGraph V} {x : V → ℚ} {b : V → ℚ} (A : Finset V) :
     ∀ (r : V → ℚ) (t : ℚ), 0 ≤ t → (∀ u ∈ A, 0 < x u) →
-      (∀ K ⊆ A, G.IsClique (K : Set V) → ∑ u ∈ K, x u ≤ b) →
+      (∀ v ∈ A, ∀ K ⊆ A, v ∈ K → G.IsClique (K : Set V) → ∑ u ∈ K, x u ≤ b v) →
       (∀ u ∈ A, 0 < r u) → (∀ u ∉ A, r u = 0) →
-      (∀ v ∈ A, ∑ u ∈ closedNbhd G A v, r u + b * (r v / x v) ≤ 2 * t) →
+      (∀ v ∈ A, ∑ u ∈ closedNbhd G A v, r u + b v * (r v / x v) ≤ 2 * t) →
       ∃ y ∈ stab G, r = t • y := by
   induction A using Finset.strongInduction with
   | H A ih =>
@@ -224,13 +231,13 @@ lemma exists_smul_stab {G : SimpleGraph V} {x : V → ℚ} {b : ℚ} (A : Finset
         · exact sub_nonneg.2 ((le_div_iff₀ h).1 (hmin u (mem_filter.2 ⟨hu, h⟩)))
       · simp [r', hr0 u hu, hpA u hu]
     have hr'v : r' v₀ = 0 := by simp only [r', hτ, div_mul_cancel₀ _ hpv₀.ne', sub_self]
-    have hs' : ∀ v ∈ A, ∑ u ∈ closedNbhd G A v, r' u + b * (r' v / x v) ≤ 2 * (t - τ) := by
+    have hs' : ∀ v ∈ A, ∑ u ∈ closedNbhd G A v, r' u + b v * (r' v / x v) ≤ 2 * (t - τ) := by
       intro v hv
       have h1 := hs v hv
       have h2 := mul_le_mul_of_nonneg_left (hp2 v hv) hτ0.le
-      have e : ∑ u ∈ closedNbhd G A v, r' u + b * (r' v / x v) =
-          (∑ u ∈ closedNbhd G A v, r u + b * (r v / x v)) -
-            τ * (∑ u ∈ closedNbhd G A v, p u + b * (p v / x v)) := by
+      have e : ∑ u ∈ closedNbhd G A v, r' u + b v * (r' v / x v) =
+          (∑ u ∈ closedNbhd G A v, r u + b v * (r v / x v)) -
+            τ * (∑ u ∈ closedNbhd G A v, p u + b v * (p v / x v)) := by
         simp only [r', sum_sub_distrib, ← mul_sum]
         ring
       rw [e]
@@ -248,7 +255,7 @@ lemma exists_smul_stab {G : SimpleGraph V} {x : V → ℚ} {b : ℚ} (A : Finset
       · exact le_antisymm (not_lt.1 fun h => hu (mem_filter.2 ⟨huA, h⟩)) (hr'0 u)
       · simp [r', hr0 u huA, hpA u huA]
     obtain ⟨y, hy, hry⟩ := ih A' (filter_ssubset.2 ⟨v₀, hv₀A, by simp [hr'v]⟩) r' (t - τ) ht'
-      (fun u hu => hx u (hA' hu)) (fun K hKA => hK K (hKA.trans hA'))
+      (fun u hu => hx u (hA' hu)) (fun v hv K hKA => hK v (hA' hv) K (hKA.trans hA'))
       (fun u hu => (mem_filter.1 hu).2) hr'A fun v hv =>
         (add_le_add_left (sum_le_sum_of_subset_of_nonneg (filter_subset_filter _ hA')
           fun u _ _ => hr'0 u) _).trans (hs' v (hA' hv))
@@ -261,16 +268,17 @@ lemma exists_smul_stab {G : SimpleGraph V} {x : V → ℚ} {b : ℚ} (A : Finset
     field_simp
     linarith
 
-/-- **Reed's bound for weights.** Let `x ≥ 0` have weight at most `b` on every clique and at most
-`2 a - b` on every closed neighbourhood. Then `x / a` lies in the stable-set polytope. The 5-cycle
-with weights `1/2` shows that the factor is best possible (`b = 1`, `a = 5/4`). -/
-theorem div_mem_stab_of_sum_le [Fintype V] {G : SimpleGraph V} {x : V → ℚ} {a b : ℚ} (ha : 0 < a)
-    (h0 : ∀ u, 0 ≤ x u) (hK : ∀ K : Finset V, G.IsClique (K : Set V) → ∑ u ∈ K, x u ≤ b)
-    (hN : ∀ v, x v + ∑ u ∈ G.neighborFinset v, x u ≤ 2 * a - b) :
+/-- **Reed's local bound for weights.** Let `x ≥ 0`, and for every vertex `v` let `b v` bound the
+weight of every clique containing `v`. If the closed neighbourhood of every `v` has weight at most
+`2 a - b v`, then `x / a` lies in the stable-set polytope. -/
+theorem div_mem_stab_of_local_sum_le [Fintype V] {G : SimpleGraph V} {x b : V → ℚ} {a : ℚ}
+    (ha : 0 < a) (h0 : ∀ u, 0 ≤ x u)
+    (hK : ∀ v, ∀ K : Finset V, v ∈ K → G.IsClique (K : Set V) → ∑ u ∈ K, x u ≤ b v)
+    (hN : ∀ v, x v + ∑ u ∈ G.neighborFinset v, x u ≤ 2 * a - b v) :
     (fun u => x u / a) ∈ stab G := by
   obtain ⟨y, hy, hxy⟩ := exists_smul_stab (G := G) (x := x) (b := b)
     (univ.filter fun u => 0 < x u) x a ha.le
-    (fun u hu => (mem_filter.1 hu).2) (fun K _ => hK K) (fun u hu => (mem_filter.1 hu).2)
+    (fun u hu => (mem_filter.1 hu).2) (fun v _ K _ => hK v K) (fun u hu => (mem_filter.1 hu).2)
     (fun u hu => le_antisymm (not_lt.1 fun h => hu (mem_filter.2 ⟨mem_univ u, h⟩)) (h0 u))
     fun v hv => by
       have h1 : ∑ u ∈ closedNbhd G (univ.filter fun u => 0 < x u) v, x u ≤
@@ -282,6 +290,15 @@ theorem div_mem_stab_of_sum_le [Fintype V] {G : SimpleGraph V} {x : V → ℚ} {
       linarith [hN v]
   refine (congrArg (· ∈ stab G) (funext fun u => ?_)).mpr hy
   rw [hxy, Pi.smul_apply, smul_eq_mul, mul_div_cancel_left₀ _ ha.ne']
+
+/-- **Reed's bound for weights.** Let `x ≥ 0` have weight at most `b` on every clique and at most
+`2 a - b` on every closed neighbourhood. Then `x / a` lies in the stable-set polytope. The 5-cycle
+with weights `1/2` shows that the factor is best possible (`b = 1`, `a = 5/4`). -/
+theorem div_mem_stab_of_sum_le [Fintype V] {G : SimpleGraph V} {x : V → ℚ} {a b : ℚ} (ha : 0 < a)
+    (h0 : ∀ u, 0 ≤ x u) (hK : ∀ K : Finset V, G.IsClique (K : Set V) → ∑ u ∈ K, x u ≤ b)
+    (hN : ∀ v, x v + ∑ u ∈ G.neighborFinset v, x u ≤ 2 * a - b) :
+    (fun u => x u / a) ∈ stab G :=
+  div_mem_stab_of_local_sum_le (b := fun _ => b) ha h0 (fun _ K _ => hK K) hN
 
 variable [DecidableEq V]
 
