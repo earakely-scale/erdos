@@ -7,6 +7,9 @@ Section 4(a) of `experiments/erdos530/upper-marginal-sharp/terminal/CLIQUE_COVER
 colouring when every nonempty subgraph has a vertex of small degree. Here we remove such
 vertices one at a time, even when the remaining subgraph has high minimum degree.
 
+The general steps `ApproxCliqueTight.of_erase_of_sum_le`, `ApproxCliqueTight.of_core` and
+`exists_deletion_of_core` also apply to the clique criterion in `CliqueCore.lean`.
+
 * `mem_stab_of_update_zero` restores a nonnegative coordinate to a point of the stable-set
   polytope when that coordinate and its neighbours have total weight at most `1`.
 * `ApproxCliqueTight.of_erase` uses this to restore a vertex with `(deg + 1) δ ≤ a`.
@@ -147,10 +150,15 @@ theorem ApproxCliqueTight.of_embedding {G : SimpleGraph V} {H : SimpleGraph W} (
     · simpa using ha
     · simpa using hb
 
-/-- **A vertex of small degree costs nothing.** If `(deg v + 1) δ ≤ a` and `G` without `v` is
-`(δ, a)`-clique-tight, then so is `G`. -/
-theorem ApproxCliqueTight.of_erase {G : SimpleGraph V} {δ a : ℚ} (ha : 0 < a) {Y : Finset V}
-    {v : V} (hv : v ∈ Y) (hd : (((Y.filter (G.Adj v)).card : ℚ) + 1) * δ ≤ a)
+/-- **Restoring a vertex.** If `G` without `v` is `(δ, a)`-clique-tight, then so is `G`, provided
+that `v` and its neighbours have total weight at most `a` for every weighting in the box `[0, δ]`
+that satisfies the clique rows. -/
+theorem ApproxCliqueTight.of_erase_of_sum_le {G : SimpleGraph V} {δ a : ℚ} (ha : 0 < a)
+    {Y : Finset V} {v : V} (hv : v ∈ Y)
+    (hd : ∀ x : ↥(Y : Set V) → ℚ, (∀ u, 0 ≤ x u) → (∀ u, x u ≤ δ) →
+      (∀ K : Finset (Y : Set V), (G.induce (Y : Set V)).IsClique (K : Set (Y : Set V)) →
+        ∑ u ∈ K, x u ≤ 1) →
+      x ⟨v, hv⟩ + ∑ u ∈ (G.induce (Y : Set V)).neighborFinset ⟨v, hv⟩, x u ≤ a)
     (h : ApproxCliqueTight δ a (G.induce ((Y.erase v : Finset V) : Set V))) :
     ApproxCliqueTight δ a (G.induce (Y : Set V)) := by
   intro x h0 h1 h2
@@ -177,38 +185,102 @@ theorem ApproxCliqueTight.of_erase {G : SimpleGraph V} {δ a : ℚ} (ha : 0 < a)
       rw [f.injective.extend_apply]
       rfl
   · rw [← sum_div, ← add_div, div_le_one ha]
-    refine le_trans ?_ hd
-    have hc : ((G.induce (Y : Set V)).neighborFinset ⟨v, hv⟩).card =
-        (Y.filter (G.Adj v)).card := by
-      rw [← card_map (Function.Embedding.subtype _)]
-      congr 1
-      ext u
-      simp only [mem_map, mem_neighborFinset, mem_filter, Function.Embedding.subtype_apply]
-      constructor
-      · rintro ⟨w, hw, rfl⟩
-        exact ⟨w.2, hw⟩
-      · rintro ⟨hu, hw⟩
-        exact ⟨⟨u, hu⟩, hw, rfl⟩
-    have := sum_le_card_nsmul ((G.induce (Y : Set V)).neighborFinset ⟨v, hv⟩) x δ fun u _ => h1 u
-    rw [hc, nsmul_eq_mul] at this
-    have hv' := h1 ⟨v, hv⟩
-    rw [add_mul, one_mul, add_comm]
-    exact add_le_add this hv'
+    exact hd x h0 h1 h2
+
+/-- **A vertex of small degree costs nothing.** If `(deg v + 1) δ ≤ a` and `G` without `v` is
+`(δ, a)`-clique-tight, then so is `G`. -/
+theorem ApproxCliqueTight.of_erase {G : SimpleGraph V} {δ a : ℚ} (ha : 0 < a) {Y : Finset V}
+    {v : V} (hv : v ∈ Y) (hd : (((Y.filter (G.Adj v)).card : ℚ) + 1) * δ ≤ a)
+    (h : ApproxCliqueTight δ a (G.induce ((Y.erase v : Finset V) : Set V))) :
+    ApproxCliqueTight δ a (G.induce (Y : Set V)) := by
+  refine .of_erase_of_sum_le ha hv (fun x _ h1 _ => ?_) h
+  refine le_trans ?_ hd
+  have hc : ((G.induce (Y : Set V)).neighborFinset ⟨v, hv⟩).card =
+      (Y.filter (G.Adj v)).card := by
+    rw [← card_map (Function.Embedding.subtype _)]
+    congr 1
+    ext u
+    simp only [mem_map, mem_neighborFinset, mem_filter, Function.Embedding.subtype_apply]
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      exact ⟨w.2, hw⟩
+    · rintro ⟨hu, hw⟩
+      exact ⟨⟨u, hu⟩, hw, rfl⟩
+  have := sum_le_card_nsmul ((G.induce (Y : Set V)).neighborFinset ⟨v, hv⟩) x δ fun u _ => h1 u
+  rw [hc, nsmul_eq_mul] at this
+  have hv' := h1 ⟨v, hv⟩
+  rw [add_mul, one_mul, add_comm]
+  exact add_le_add this hv'
+
+/-- **Only the core matters.** Let `R Z v` say that `v` can be restored in `G[Z]`. If `G[Z]` is
+`(δ, a)`-clique-tight for every `Z ⊆ Y` in which no vertex can be restored, then so is `G[Y]`. -/
+theorem ApproxCliqueTight.of_core {G : SimpleGraph V} {δ a : ℚ} {R : Finset V → V → Prop}
+    (hR : ∀ Z : Finset V, ∀ v ∈ Z, R Z v →
+      ApproxCliqueTight δ a (G.induce ((Z.erase v : Finset V) : Set V)) →
+      ApproxCliqueTight δ a (G.induce (Z : Set V))) (Y : Finset V)
+    (h : ∀ Z ⊆ Y, (∀ v ∈ Z, ¬ R Z v) → ApproxCliqueTight δ a (G.induce (Z : Set V))) :
+    ApproxCliqueTight δ a (G.induce (Y : Set V)) := by
+  induction Y using Finset.strongInduction with
+  | H Y ih =>
+    by_cases hY : ∀ v ∈ Y, ¬ R Y v
+    · exact h Y subset_rfl hY
+    · push Not at hY
+      obtain ⟨v, hv, hd⟩ := hY
+      exact hR Y v hv hd (ih _ (erase_ssubset hv) fun Z hZ => h Z (hZ.trans (erase_subset v Y)))
+
+omit [DecidableEq V] in
+/-- The empty induced graph is clique-tight for every box and factor. -/
+lemma ApproxCliqueTight.induce_empty {G : SimpleGraph V} {δ a : ℚ} :
+    ApproxCliqueTight δ a (G.induce ((∅ : Finset V) : Set V)) := by
+  intro x _ _ _
+  refine subset_convexHull ℚ _ ⟨∅, by simp, funext fun v => ?_⟩
+  exact absurd v.2 (by simp)
+
+/-- **Deletions are needed only in the core.** Let `R Z v` say that `v` can be restored in `G[Z]`,
+and suppose this passes to subsets of `Z` that contain `v`. If every `W ⊆ U` with more than `B`
+vertices, none of which can be restored in `G[W]`, becomes `(δ, a)`-clique-tight after deleting at
+most `B` vertices, then so does `U`. -/
+theorem exists_deletion_of_core {G : SimpleGraph V} {δ a : ℚ} (hδ : 0 ≤ δ) {B : ℝ}
+    {R : Finset V → V → Prop}
+    (hmono : ∀ Z W : Finset V, Z ⊆ W → ∀ v ∈ Z, R W v → R Z v)
+    (hR : ∀ Z : Finset V, ∀ v ∈ Z, R Z v →
+      ApproxCliqueTight δ a (G.induce ((Z.erase v : Finset V) : Set V)) →
+      ApproxCliqueTight δ a (G.induce (Z : Set V))) (U : Finset V)
+    (h : ∀ W ⊆ U, B < W.card → (∀ v ∈ W, ¬ R W v) →
+      ∃ X ⊆ W, (X.card : ℝ) ≤ B ∧ ApproxCliqueTight δ a (G.induce ((W \ X : Finset V) : Set V))) :
+    ∃ X ⊆ U, (X.card : ℝ) ≤ B ∧ ApproxCliqueTight δ a (G.induce ((U \ X : Finset V) : Set V)) := by
+  -- The union of all cores is a core, by `hmono`.
+  let D : Finset V → Prop := fun Z => ∀ v ∈ Z, ¬ R Z v
+  let W : Finset V := (U.powerset.filter D).biUnion id
+  have hWU : W ⊆ U := biUnion_subset.2 fun Z hZ => mem_powerset.1 (mem_filter.1 hZ).1
+  have hsub : ∀ Z ⊆ U, D Z → Z ⊆ W := fun Z hZ hD =>
+    subset_biUnion_of_mem id (mem_filter.2 ⟨mem_powerset.2 hZ, hD⟩)
+  have hW : D W := fun v hv => by
+    obtain ⟨Z, hZ, hvZ⟩ := mem_biUnion.1 hv
+    obtain ⟨hZU, hD⟩ := mem_filter.1 hZ
+    exact fun hr => hD v hvZ (hmono Z W (hsub Z (mem_powerset.1 hZU) hD) v hvZ hr)
+  obtain ⟨X, hX, hXc, ht⟩ : ∃ X ⊆ W, (X.card : ℝ) ≤ B ∧
+      ApproxCliqueTight δ a (G.induce ((W \ X : Finset V) : Set V)) := by
+    rcases lt_or_ge B (W.card : ℝ) with hB | hB
+    · exact h W hWU hB hW
+    · refine ⟨W, subset_rfl, hB, ?_⟩
+      rw [sdiff_self, bot_eq_empty]
+      exact .induce_empty
+  refine ⟨X, hX.trans hWU, hXc, .of_core hR _ fun Z hZ hD => ?_⟩
+  refine ht.of_embedding (induceHomOfLE G ?_) hδ
+  intro v hv
+  have hv' := hZ (mem_coe.1 hv)
+  exact mem_coe.2 (mem_sdiff.2 ⟨hsub Z (hZ.trans sdiff_subset) hD (mem_coe.1 hv),
+    (mem_sdiff.1 hv').2⟩)
 
 /-- **Only dense induced subgraphs matter.** If `G[Z]` is `(δ, a)`-clique-tight for every `Z ⊆ Y`
 all of whose vertices have `(deg + 1) δ > a` in `G[Z]`, then so is `G[Y]`. -/
 theorem ApproxCliqueTight.of_dense {G : SimpleGraph V} {δ a : ℚ} (ha : 0 < a) (Y : Finset V)
     (h : ∀ Z ⊆ Y, (∀ v ∈ Z, a < (((Z.filter (G.Adj v)).card : ℚ) + 1) * δ) →
       ApproxCliqueTight δ a (G.induce (Z : Set V))) :
-    ApproxCliqueTight δ a (G.induce (Y : Set V)) := by
-  induction Y using Finset.strongInduction with
-  | H Y ih =>
-    by_cases hY : ∀ v ∈ Y, a < (((Y.filter (G.Adj v)).card : ℚ) + 1) * δ
-    · exact h Y subset_rfl hY
-    · push Not at hY
-      obtain ⟨v, hv, hd⟩ := hY
-      exact .of_erase ha hv hd (ih _ (erase_ssubset hv) fun Z hZ =>
-        h Z (hZ.trans (erase_subset v Y)))
+    ApproxCliqueTight δ a (G.induce (Y : Set V)) :=
+  .of_core (R := fun Z v => (((Z.filter (G.Adj v)).card : ℚ) + 1) * δ ≤ a)
+    (fun _ _ hv => .of_erase ha hv) Y fun Z hZ hD => h Z hZ fun v hv => not_le.1 (hD v hv)
 
 /-- **Deletions are needed only in the dense core.** Suppose every `W ⊆ U` with more than `B`
 vertices, all with `(deg + 1) δ > a` in `G[W]`, becomes `(δ, a)`-clique-tight after deleting at most
@@ -217,35 +289,13 @@ theorem exists_deletion_of_dense {G : SimpleGraph V} {δ a : ℚ} (hδ : 0 ≤ �
     (U : Finset V)
     (h : ∀ W ⊆ U, B < W.card → (∀ v ∈ W, a < (((W.filter (G.Adj v)).card : ℚ) + 1) * δ) →
       ∃ X ⊆ W, (X.card : ℝ) ≤ B ∧ ApproxCliqueTight δ a (G.induce ((W \ X : Finset V) : Set V))) :
-    ∃ X ⊆ U, (X.card : ℝ) ≤ B ∧ ApproxCliqueTight δ a (G.induce ((U \ X : Finset V) : Set V)) := by
-  -- The union is dense because passing to a larger set can only increase internal degrees.
-  let D : Finset V → Prop := fun Z => ∀ v ∈ Z, a < (((Z.filter (G.Adj v)).card : ℚ) + 1) * δ
-  let W : Finset V := (U.powerset.filter D).biUnion id
-  have hWU : W ⊆ U := biUnion_subset.2 fun Z hZ => mem_powerset.1 (mem_filter.1 hZ).1
-  have hsub : ∀ Z ⊆ U, D Z → Z ⊆ W := fun Z hZ hD =>
-    subset_biUnion_of_mem id (mem_filter.2 ⟨mem_powerset.2 hZ, hD⟩)
-  have hW : D W := fun v hv => by
-    obtain ⟨Z, hZ, hvZ⟩ := mem_biUnion.1 hv
-    obtain ⟨hZU, hD⟩ := mem_filter.1 hZ
-    refine (hD v hvZ).trans_le (mul_le_mul_of_nonneg_right ?_ hδ)
-    have := card_le_card (filter_subset_filter (G.Adj v) (hsub Z (mem_powerset.1 hZU) hD))
-    exact_mod_cast Nat.succ_le_succ this
-  obtain ⟨X, hX, hXc, ht⟩ : ∃ X ⊆ W, (X.card : ℝ) ≤ B ∧
-      ApproxCliqueTight δ a (G.induce ((W \ X : Finset V) : Set V)) := by
-    rcases lt_or_ge B (W.card : ℝ) with hB | hB
-    · exact h W hWU hB hW
-    · refine ⟨W, subset_rfl, hB, .of_dense ha _ fun Z hZ _ => ?_⟩
-      rw [sdiff_self, bot_eq_empty, subset_empty] at hZ
-      subst hZ
-      intro x _ _ _
-      refine subset_convexHull ℚ _ ⟨∅, by simp, funext fun v => ?_⟩
-      exact absurd v.2 (by simp)
-  refine ⟨X, hX.trans hWU, hXc, .of_dense ha _ fun Z hZ hD => ?_⟩
-  refine ht.of_embedding (induceHomOfLE G ?_) hδ
-  intro v hv
-  have hv' := hZ (mem_coe.1 hv)
-  exact mem_coe.2 (mem_sdiff.2 ⟨hsub Z (hZ.trans sdiff_subset) hD (mem_coe.1 hv),
-    (mem_sdiff.1 hv').2⟩)
+    ∃ X ⊆ U, (X.card : ℝ) ≤ B ∧ ApproxCliqueTight δ a (G.induce ((U \ X : Finset V) : Set V)) :=
+  exists_deletion_of_core hδ (R := fun Z v => (((Z.filter (G.Adj v)).card : ℚ) + 1) * δ ≤ a)
+    (fun Z W hZW v _ hr => (mul_le_mul_of_nonneg_right (by
+      have := card_le_card (filter_subset_filter (G.Adj v) hZW)
+      exact_mod_cast Nat.succ_le_succ this) hδ).trans hr)
+    (fun _ _ hv => .of_erase ha hv) U
+    fun W hW hB hD => h W hW hB fun v hv => not_le.1 (hD v hv)
 
 end ErdosSwarm.Erdos530HPerfect
 
