@@ -663,6 +663,7 @@ import ErdosSwarm.Erdos530TripleCell
 import ErdosSwarm.Erdos530Window
 import ErdosSwarm.Erdos530Lift
 import ErdosSwarm.Erdos530SidonNatCast
+import ErdosSwarm.Erdos530SidonQuadruple
 import ErdosSwarm.Erdos530SidonOfImage
 import ErdosSwarm.Erdos530Fibre
 import ErdosSwarm.Erdos530RowGcd
