@@ -574,6 +574,7 @@ import ErdosSwarm.Erdos530
 import ErdosSwarm.Erdos530Real
 import ErdosSwarm.Erdos530Spread
 import ErdosSwarm.Erdos530SidonDilate
+import ErdosSwarm.Erdos530SidonUnionTranslate
 import ErdosSwarm.Erdos530Mono
 import ErdosSwarm.Erdos530Baseline
 import ErdosSwarm.Erdos530Bertrand
