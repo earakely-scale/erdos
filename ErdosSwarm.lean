@@ -665,6 +665,7 @@ import ErdosSwarm.Erdos530RowPairs
 import ErdosSwarm.Erdos530PrimeField
 import ErdosSwarm.Erdos530ParabolaSlice
 import ErdosSwarm.Erdos530SidonTranslate
+import ErdosSwarm.Erdos530SidonAverage
 import ErdosSwarm.Erdos530SidonPreimage
 import ErdosSwarm.Erdos530BinaryProjection
 import ErdosSwarm.Erdos530TemplateConcentration
