@@ -589,6 +589,7 @@ import ErdosSwarm.Erdos530Real
 import ErdosSwarm.Erdos530Spread
 import ErdosSwarm.Erdos530SidonDilate
 import ErdosSwarm.Erdos530SidonFinset
+import ErdosSwarm.Erdos530SidonFour
 import ErdosSwarm.Erdos530SidonSumset
 import ErdosSwarm.Erdos530SidonNoSumset
 import ErdosSwarm.Erdos530SidonUnionTranslate
