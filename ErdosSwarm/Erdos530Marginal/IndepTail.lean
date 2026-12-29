@@ -87,22 +87,16 @@ theorem prob_retained_event_eq_bern {Ω U : Finset ℕ} (hU : U ⊆ Ω) (p : uni
       exact prob_retained_eq hU (mem_powerset.mp (mem_filter.mp hS).1) p
     _ = _ := by simp [F, bern, sum_filter, mul_ite]
 
-/-- If every independent selection has marginal sum at most `a`, then the live independence
-number reaches `a + t` with probability at most `exp (−2t² / n)` for `t ≥ 0` and any positive
-site cap `n ≥ |U|`. The masks are drawn on the ambient host, including sites outside `U`. -/
-theorem indep_tail_of_marginals {Ω U : Finset ℕ} (hU : U ⊆ Ω) (G : SimpleGraph ℕ)
-    (p : unitInterval) {a t n : ℝ}
-    (ha : ∀ sel, Selection G U sel → ∑ v ∈ U, marg U (1 - (p : ℝ)) sel v ≤ a)
-    (ht : 0 ≤ t) (hn : 0 < n) (hcap : (U.card : ℝ) ≤ n) :
-    (deletionLaw Ω p).real
-        {ω | a + t ≤ ((G.induce ((U \ deleted Ω ω : Finset ℕ) : Set ℕ)).indepNum : ℝ)} ≤
-      Real.exp (-2 * t ^ 2 / n) := by
+/-- If a function `f` of the retained sites has mean at most `a` and changes by at most one when a
+site is inserted or deleted, then it reaches `a + t` with probability at most `exp (−2t² / n)` for
+`t ≥ 0` and any positive site cap `n ≥ |U|`. The masks are drawn on the ambient host `Ω`. -/
+theorem tail_of_bern_le {Ω U : Finset ℕ} (hU : U ⊆ Ω) (p : unitInterval) (f : Finset ℕ → ℝ)
+    (hf : ∀ S ⊆ U, ∀ v ∈ U, |f (insert v S) - f (S.erase v)| ≤ 1) {a t n : ℝ}
+    (hmean : bern U (1 - (p : ℝ)) f ≤ a) (ht : 0 ≤ t) (hn : 0 < n) (hcap : (U.card : ℝ) ≤ n) :
+    (deletionLaw Ω p).real {ω | a + t ≤ f (U \ deleted Ω ω)} ≤ Real.exp (-2 * t ^ 2 / n) := by
   let b := 1 - (p : ℝ)
-  let f (S : Finset ℕ) : ℝ := (G.induce (S : Set ℕ)).indepNum
   have hb0 : 0 ≤ b := sub_nonneg.mpr p.2.2
   have hb1 : b ≤ 1 := sub_le_self _ p.2.1
-  obtain ⟨sel, hsel, _, heq⟩ := exists_selection_indep_mean G U b
-  have hmean : bern U b f ≤ a := heq ▸ ha sel hsel
   calc
     _ = bern U b (fun S => if a + t ≤ f S then 1 else 0) :=
       prob_retained_event_eq_bern hU p (fun S => a + t ≤ f S)
@@ -118,10 +112,23 @@ theorem indep_tail_of_marginals {Ω U : Finset ℕ} (hU : U ⊆ Ω) (G : SimpleG
           have hfalse := not_le_of_gt (lt_add_of_pos_right (f ∅) htpos)
           simp [bern, hfalse, Real.exp_nonneg]
       · have hpos : 0 < (U.card : ℝ) := by exact_mod_cast hne.card_pos
-        refine (bounded_differences U f (fun S _ v _ => indepNum_induce_bounded_differences G S v)
-          hb0 hb1 ht).trans (Real.exp_le_exp.mpr ?_)
+        refine (bounded_differences U f hf hb0 hb1 ht).trans (Real.exp_le_exp.mpr ?_)
         rw [div_le_div_iff₀ hpos hn]
         nlinarith [mul_nonneg (sq_nonneg t) (sub_nonneg.mpr hcap)]
+
+/-- If every independent selection has marginal sum at most `a`, then the live independence
+number reaches `a + t` with probability at most `exp (−2t² / n)` for `t ≥ 0` and any positive
+site cap `n ≥ |U|`. The masks are drawn on the ambient host, including sites outside `U`. -/
+theorem indep_tail_of_marginals {Ω U : Finset ℕ} (hU : U ⊆ Ω) (G : SimpleGraph ℕ)
+    (p : unitInterval) {a t n : ℝ}
+    (ha : ∀ sel, Selection G U sel → ∑ v ∈ U, marg U (1 - (p : ℝ)) sel v ≤ a)
+    (ht : 0 ≤ t) (hn : 0 < n) (hcap : (U.card : ℝ) ≤ n) :
+    (deletionLaw Ω p).real
+        {ω | a + t ≤ ((G.induce ((U \ deleted Ω ω : Finset ℕ) : Set ℕ)).indepNum : ℝ)} ≤
+      Real.exp (-2 * t ^ 2 / n) := by
+  obtain ⟨sel, hsel, _, heq⟩ := exists_selection_indep_mean G U (1 - (p : ℝ))
+  exact tail_of_bern_le hU p (fun S => ((G.induce (S : Set ℕ)).indepNum : ℝ))
+    (fun S _ v _ => indepNum_induce_bounded_differences G S v) (heq ▸ ha sel hsel) ht hn hcap
 
 end
 
