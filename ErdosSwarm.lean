@@ -566,6 +566,7 @@ import ErdosSwarm.Erdos39SparsePrefix
 import ErdosSwarm.Erdos39LogLiminf
 import ErdosSwarm.Erdos530ZModCount
 import ErdosSwarm.Erdos530SidonThreeAP
+import ErdosSwarm.Erdos530SidonExponentTwo
 import ErdosSwarm.Erdos530SidonDiff
 import ErdosSwarm.Erdos530Label
 import ErdosSwarm.Erdos530Extract
