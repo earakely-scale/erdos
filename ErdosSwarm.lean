@@ -487,6 +487,7 @@ import ErdosSwarm.Erdos213
 import ErdosSwarm.Erdos198
 import ErdosSwarm.Erdos530SidonPowTwo
 import ErdosSwarm.Erdos530SidonFactorial
+import ErdosSwarm.Erdos530SidonPrimes
 import ErdosSwarm.Erdos773Squares
 import ErdosSwarm.Erdos530SidonUnion
 import ErdosSwarm.Erdos530SidonMaximal
