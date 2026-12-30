@@ -581,6 +581,7 @@ import ErdosSwarm.Erdos39NthLower
 import ErdosSwarm.Erdos530ZModCount
 import ErdosSwarm.Erdos530SidonThreeAP
 import ErdosSwarm.Erdos530SidonExponentTwo
+import ErdosSwarm.Erdos530SidonEnergy
 import ErdosSwarm.Erdos530SidonDiff
 import ErdosSwarm.Erdos530SidonSubSelf
 import ErdosSwarm.Erdos530SidonGroupCount
