@@ -279,6 +279,7 @@ import ErdosSwarm.Erdos28BaseFiveFirstMoment
 import ErdosSwarm.Erdos28BaseFiveLowDigits
 import ErdosSwarm.Erdos28BaseFiveUniqueReps
 import ErdosSwarm.Erdos28BaseFiveTwoReps
+import ErdosSwarm.Erdos28BoundedGaps
 import ErdosSwarm.Erdos28CapFive
 import ErdosSwarm.Erdos28CapFourBases
 import ErdosSwarm.Erdos28Collisions
