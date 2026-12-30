@@ -1048,6 +1048,7 @@ import ErdosSwarm.Erdos530Marginal.WitnessCount
 import ErdosSwarm.Erdos530Marginal.OccupancyCore
 import ErdosSwarm.Erdos530Marginal.OverlapWitness
 import ErdosSwarm.Erdos530Marginal.CliqueOccupancy
+import ErdosSwarm.Erdos530Marginal.TrianglePower
 import ErdosSwarm.Erdos530Marginal.CliqueGrowth
 import ErdosSwarm.Erdos530Marginal.CliquePacking
 import ErdosSwarm.Erdos530Marginal.TriangleCount
