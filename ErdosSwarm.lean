@@ -542,6 +542,7 @@ import ErdosSwarm.Erdos30PrimePowerIntervals
 import ErdosSwarm.Erdos30TwoIntervalBounds
 import ErdosSwarm.Erdos30FactorialPrimeInterval
 import ErdosSwarm.Erdos30Windows
+import ErdosSwarm.Erdos30FourMul
 import ErdosSwarm.Erdos30Energy
 import ErdosSwarm.Erdos30Plateaus
 import ErdosSwarm.Erdos30HZ
