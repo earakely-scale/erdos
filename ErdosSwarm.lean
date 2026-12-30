@@ -571,6 +571,7 @@ import ErdosSwarm.Erdos39FinitePrefix
 import ErdosSwarm.Erdos39GreedyTriples
 import ErdosSwarm.Erdos39SparsePrefix
 import ErdosSwarm.Erdos39Reciprocals
+import ErdosSwarm.Erdos39LogSum
 import ErdosSwarm.Erdos39LogLiminf
 import ErdosSwarm.Erdos530ZModCount
 import ErdosSwarm.Erdos530SidonThreeAP
