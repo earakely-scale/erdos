@@ -566,6 +566,7 @@ import ErdosSwarm.Erdos39Compactness
 import ErdosSwarm.Erdos39GapTendsto
 import ErdosSwarm.Erdos39ZeroDensity
 import ErdosSwarm.Erdos39FamilyPrefixes
+import ErdosSwarm.Erdos39GapSumTuran
 import ErdosSwarm.Erdos39FinitePrefix
 import ErdosSwarm.Erdos39GreedyTriples
 import ErdosSwarm.Erdos39SparsePrefix
