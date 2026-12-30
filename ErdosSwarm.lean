@@ -703,6 +703,7 @@ import ErdosSwarm.Erdos530Fibre
 import ErdosSwarm.Erdos530RowGcd
 import ErdosSwarm.Erdos530Interval
 import ErdosSwarm.Erdos530RowWindows
+import ErdosSwarm.Erdos530SidonSymmetric
 import ErdosSwarm.Erdos530Progression
 import ErdosSwarm.Erdos530BinaryRoth
 import ErdosSwarm.Erdos530BinaryRows
