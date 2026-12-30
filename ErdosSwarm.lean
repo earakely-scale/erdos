@@ -673,6 +673,7 @@ import ErdosSwarm.Erdos530SidonHyperbola
 import ErdosSwarm.Erdos530ParabolaSlice
 import ErdosSwarm.Erdos530SidonTranslate
 import ErdosSwarm.Erdos530SidonAverage
+import ErdosSwarm.Erdos530SidonBose
 import ErdosSwarm.Erdos530SidonPreimage
 import ErdosSwarm.Erdos530SidonImage
 import ErdosSwarm.Erdos530BinaryProjection
