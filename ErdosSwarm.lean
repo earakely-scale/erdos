@@ -554,6 +554,7 @@ import ErdosSwarm.Erdos30Limsup
 import ErdosSwarm.Erdos30Equivalent
 import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30ThreeEntry
+import ErdosSwarm.Erdos30SmallValues
 import ErdosSwarm.Sidon
 import ErdosSwarm.SidonCounting
 import ErdosSwarm.Singer
