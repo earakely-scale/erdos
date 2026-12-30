@@ -1006,6 +1006,7 @@ import ErdosSwarm.Erdos530LabelClassification
 import ErdosSwarm.Erdos530LemmaCFive
 import ErdosSwarm.Erdos530Marginal.BlockExample
 import ErdosSwarm.Erdos530Marginal.BlockLeaf
+import ErdosSwarm.Erdos530Marginal.DenseLeaf
 import ErdosSwarm.Erdos530Marginal.BoundedDifferencesMGF
 import ErdosSwarm.Erdos530Marginal.BoundedDifferences
 import ErdosSwarm.Erdos530Marginal.ConditionalDeletion

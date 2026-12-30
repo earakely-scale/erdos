@@ -15,7 +15,8 @@ deletion hypothesis. If infinitely many `K` avoid both exceptions for all final 
 `limsup_le_of_few_triangles` gives `limsup ℓ(N)/√N ≤ 1/√2`. For fixed `C`,
 `limsup_le_of_few_triangles_log` takes `r_K` of order `log K / log log K`.
 
-The bounds on final leaves remain open. No unconditional bound changes. The upper bound
+The hypothesis of the last two theorems is false: `DenseLeaf.lean` (P9gc) gives final leaves with
+more triangles. The deletion hypothesis remains open. No unconditional bound changes. The upper bound
 on the limsup remains `√(2/3)` (`MainTwoThirds.limsup_le_sqrt_two_thirds`).
 -/
 
@@ -181,7 +182,8 @@ theorem limsup_le_of_deletion_triangles {r C₀ : ℕ → ℕ} (hr : ∀ᶠ K in
 /-- **Few triangles and few high degrees suffice.** Let `r_K`, `C_K`, `ε_K` and `η_K` be as in
 `limsup_le_of_deletion_triangles`. If, for infinitely many `K`, every final leaf has at most
 `η_K ε_K m / 2` live sites of degree above `C_K K` and at most `K r_K η_K ε_K m / 96` triangles of
-live sites, then `limsup ℓ(N)/√N ≤ 1/√2`. The hypothesis is open. -/
+live sites, then `limsup ℓ(N)/√N ≤ 1/√2`. The hypothesis is false for every `K`
+(`not_frequently_few_triangles` in `DenseLeaf.lean`), so this gives no bound. -/
 theorem limsup_le_of_few_triangles {r C₀ : ℕ → ℕ} (hr : ∀ᶠ K in atTop, 0 < r K)
     (hrC : ∀ᶠ K in atTop, GrowthOK (r K) (C₀ K) K) {ε : ℕ → ℝ} {η : ℕ → ℚ} (hε : ∀ K, 0 < ε K)
     (hη : ∀ K, 0 < η K) (hlim : Tendsto (fun K : ℕ => ε K / Real.sqrt K) atTop (𝓝 0))
@@ -200,7 +202,7 @@ theorem limsup_le_of_few_triangles {r C₀ : ℕ → ℕ} (hr : ∀ᶠ K in atTo
   exact absurd hmany (not_or.2 ⟨not_lt.2 h1, not_lt.2 h2⟩)
 
 /-- `limsup_le_of_few_triangles` for a fixed `C` and `r_K = ⌊log K / ((64 C + 4) log log K)⌋`. The
-hypothesis is open. -/
+hypothesis is false here too. -/
 theorem limsup_le_of_few_triangles_log (C₀ : ℕ) {ε : ℕ → ℝ} {η : ℕ → ℚ} (hε : ∀ K, 0 < ε K)
     (hη : ∀ K, 0 < η K) (hlim : Tendsto (fun K : ℕ => ε K / Real.sqrt K) atTop (𝓝 0))
     (hηlim : Tendsto (fun K => (η K : ℝ)) atTop (𝓝 0))
