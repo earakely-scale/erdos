@@ -252,13 +252,16 @@ theorem card_popularDegree_le_const {c : ℝ} (hc : 0 < c) :
 
 /-- All but few sites of a leaf `(G, U)` lie in cliques formed by a subgraph `H`: outside an
 exceptional set `B`, every site has at least `D` neighbours in `H` and forms a clique of `G` with
-them, and for every edge of `H` the neighbours of its two ends in `H` together form a clique of `G`. -/
+them, and for every edge of `H` the neighbours of its two ends in `H` together form a clique of `G`.
+Also, the first and the last site of a path `a, v, w, b` in `H` are equal or adjacent in `G` if `v` is
+not in `B`, even if `w` is. -/
 structure PathClosed (G H : SimpleGraph ℕ) (U B : Finset ℕ) (D : ℝ) : Prop where
   le : H ≤ G
   degree : ∀ v ∈ U \ B, D ≤ #(U.filter (H.Adj v))
   clique : ∀ v ∈ U \ B, G.IsClique (insert v (U.filter (H.Adj v)) : Set ℕ)
   union : ∀ v ∈ U \ B, ∀ w ∈ U \ B, H.Adj v w →
     G.IsClique ((U.filter (H.Adj v) ∪ U.filter (H.Adj w) : Finset ℕ) : Set ℕ)
+  path : ∀ v ∈ U \ B, ∀ a ∈ U, ∀ w ∈ U, ∀ b ∈ U, H.Adj v a → H.Adj v w → H.Adj w b → a ≠ b → G.Adj a b
 
 /-- **Large final leaves are closed along paths of three popular edges.** For every `a, δ > 0` and all
 large `K`, eventually in `M`: every final leaf of every host of at most `a √K m` sites has a subgraph
@@ -324,7 +327,8 @@ theorem exists_pathClosed {a δ : ℝ} (ha : 0 < a) (hδ : 0 < δ) :
       exact ⟨h1, fun h => h2 (mem_union_left _ h),
         fun h => h2 (mem_union_right _ (mem_union_left _ h)),
         fun h => h2 (mem_union_right _ (mem_union_right _ h))⟩
-    refine ⟨fun _ _ h => h.1, fun v hv => ?_, fun v hv => ?_, fun v hv w hw h => ?_⟩
+    refine ⟨fun _ _ h => h.1, fun v hv => ?_, fun v hv => ?_, fun v hv w hw h => ?_,
+      fun v hv a ha w hw b hb h1 h2 h3 hab => ?_⟩
     · obtain ⟨hv, hb, -⟩ := hB v hv
       have h4 : D < #(popularNbrs P.graph P.live θ v) := by
         by_contra h
@@ -338,6 +342,10 @@ theorem exists_pathClosed {a δ : ℝ} (ha : 0 < a) (hδ : 0 < δ) :
       obtain ⟨hw, -, hc, -⟩ := hB w hw
       rw [popularNbrs_eq, popularNbrs_eq]
       exact isClique_popularNbrs_union hv hw hb hc hb' h
+    · obtain ⟨hv, -, -, hc⟩ := hB v hv
+      by_contra hn
+      exact hc (mem_filter.2 ⟨hv, a, mem_filter.2 ⟨ha, h1⟩, w, mem_filter.2 ⟨hw, h2⟩, b,
+        mem_filter.2 ⟨hb, h3⟩, hab, hn⟩)
 
 /-- **Only leaves closed along paths of three popular edges matter.** As
 `limsup_le_of_deletion_band_host`, but the deletion hypothesis is asked only of leaves with a subgraph
