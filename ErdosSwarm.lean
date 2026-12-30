@@ -1047,6 +1047,7 @@ import ErdosSwarm.Erdos530Marginal.OccupancyCore
 import ErdosSwarm.Erdos530Marginal.OverlapWitness
 import ErdosSwarm.Erdos530Marginal.CliqueOccupancy
 import ErdosSwarm.Erdos530Marginal.CliqueGrowth
+import ErdosSwarm.Erdos530Marginal.CliquePacking
 import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.GraphMean
 import ErdosSwarm.Erdos530Marginal.IndepTail
