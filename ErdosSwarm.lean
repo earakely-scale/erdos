@@ -1071,6 +1071,7 @@ import ErdosSwarm.Erdos530Marginal.CliqueGrowth
 import ErdosSwarm.Erdos530Marginal.CliquePacking
 import ErdosSwarm.Erdos530Marginal.TriangleCount
 import ErdosSwarm.Erdos530Marginal.DegreeGrowth
+import ErdosSwarm.Erdos530Marginal.PowerGrowth
 import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.GraphMean
 import ErdosSwarm.Erdos530Marginal.IndepTail
