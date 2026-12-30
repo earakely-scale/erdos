@@ -22,8 +22,9 @@ contains an independent set of size at least `#F / q`, and the occupancy bound o
 * `limsup_le_of_few_triangles_power`: if, for infinitely many `K`, no final leaf is of this kind, then
   `limsup ℓ(N)/√N ≤ 1/√2`.
 
-Whether final leaves have so few triangles and high degrees is open. The unconditional upper bound
-on the limsup stays `√(2/3)` (`MainTwoThirds.limsup_le_sqrt_two_thirds`).
+The hypothesis of the last theorem is false for every `K`: some final leaves have more sites of high
+degree (`not_frequently_few_triangles_power` in `HighDegree.lean`, P9ge). The deletion hypothesis is
+open. The unconditional upper bound on the limsup stays `√(2/3)` (`MainTwoThirds.limsup_le_sqrt_two_thirds`).
 -/
 
 namespace ErdosSwarm.Erdos530HPerfect
@@ -305,7 +306,8 @@ theorem limsup_le_of_deletion_triangles_power (C₀ : ℕ) {ε : ℕ → ℝ} {a
 `q_K`, `ε_K` and `η_K` be as in `limsup_le_of_deletion_triangles_power`. If, for infinitely many `K`,
 every final leaf has at most `η_K ε_K m / 2` live sites of degree above `C K` and at most
 `K q_K η_K ε_K m / 96` triangles of live sites, then `limsup ℓ(N)/√N ≤ 1/√2`. The hypothesis is
-open. -/
+false for every `K` (`not_frequently_few_triangles_power` in `HighDegree.lean`), so this gives no
+bound. -/
 theorem limsup_le_of_few_triangles_power (C₀ : ℕ) {ε : ℕ → ℝ} {η : ℕ → ℚ} (hε : ∀ K, 0 < ε K)
     (hη : ∀ K, 0 < η K) (hlim : Tendsto (fun K : ℕ => ε K / Real.sqrt K) atTop (𝓝 0))
     (hηlim : Tendsto (fun K => (η K : ℝ)) atTop (𝓝 0))
