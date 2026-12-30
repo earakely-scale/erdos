@@ -1063,6 +1063,7 @@ import ErdosSwarm.Erdos530Marginal.Thin
 import ErdosSwarm.Erdos530Marginal.WitnessCount
 import ErdosSwarm.Erdos530Marginal.OccupancyCore
 import ErdosSwarm.Erdos530Marginal.OccMixedCore
+import ErdosSwarm.Erdos530Marginal.OccMixedReducedCore
 import ErdosSwarm.Erdos530Marginal.OverlapWitness
 import ErdosSwarm.Erdos530Marginal.CliqueOccupancy
 import ErdosSwarm.Erdos530Marginal.TrianglePower
