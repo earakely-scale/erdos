@@ -378,6 +378,7 @@ import ErdosSwarm.Erdos28TwoBlockExcess
 import ErdosSwarm.Erdos28WeakSidonColoring
 import ErdosSwarm.Erdos28WeakSidonDeletion
 import ErdosSwarm.Erdos28WeakTail
+import ErdosSwarm.Erdos28Weights
 import ErdosSwarm.Erdos28Windows
 import ErdosSwarm.Erdos5
 import ErdosSwarm.Erdos5Lower
