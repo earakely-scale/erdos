@@ -1070,6 +1070,7 @@ import ErdosSwarm.Erdos530Marginal.TrianglePower
 import ErdosSwarm.Erdos530Marginal.HighDegree
 import ErdosSwarm.Erdos530Marginal.CliqueGrowth
 import ErdosSwarm.Erdos530Marginal.CliquePacking
+import ErdosSwarm.Erdos530Marginal.CliqueRelative
 import ErdosSwarm.Erdos530Marginal.TriangleCount
 import ErdosSwarm.Erdos530Marginal.DegreeGrowth
 import ErdosSwarm.Erdos530Marginal.PowerGrowth
