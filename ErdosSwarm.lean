@@ -584,6 +584,7 @@ import ErdosSwarm.Erdos39GapSumUniform
 import ErdosSwarm.Erdos39FinitePrefix
 import ErdosSwarm.Erdos39PowerSum
 import ErdosSwarm.Erdos39GreedyTriples
+import ErdosSwarm.Erdos39GapSum
 import ErdosSwarm.Erdos39SparsePrefix
 import ErdosSwarm.Erdos39Reciprocals
 import ErdosSwarm.Erdos39LogSum
