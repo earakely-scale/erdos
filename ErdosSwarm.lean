@@ -563,6 +563,7 @@ import ErdosSwarm.WeakSidonTuran
 import ErdosSwarm.Erdos39
 import ErdosSwarm.Erdos39BoundedDifferences
 import ErdosSwarm.Erdos39Compactness
+import ErdosSwarm.Erdos39ZeroDensity
 import ErdosSwarm.Erdos39FamilyPrefixes
 import ErdosSwarm.Erdos39FinitePrefix
 import ErdosSwarm.Erdos39GreedyTriples
