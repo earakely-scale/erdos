@@ -1,0 +1,16 @@
+LK19: 6226269 four-sets, 2493113 pairs, 4639 rows, excess 729150
+length:floor 9:29 18:0 382:138 573:78 764:66 955:41 1146:25 1337:15 1528:5 1701:0 1710:0 1719:279 1728:0 1737:0 1910:0 2101:0 2292:0 2483:0 2674:0 3438:73 5157:0
+2330 rows discharged, 2309 retained, 596 sites in W, 1660 neighbour slots
+outside: 14075 pairs in 21 length classes, 39464 in 973 sum classes, 53539 in total, no overlap
+LK47 S181
+  incident 915, outside 2493, removed 66, active 278, unselected active 214
+  correction terms 63, at most 3 per active row, failures 41, excess 181, maximum 1638
+  radius 6, 48 sums, 14904 subsets, total local price 506324
+  contradiction in units of 1/1000: 3403072 > 3398000
+LK47 S200
+  incident 919, outside 2490, removed 77, active 269, unselected active 209
+  correction terms 39, at most 3 per active row, failures 47, excess 200, maximum 1614
+  radius 2, 41 sums, 17940 subsets, total local price 355984
+  contradiction in units of 1/1000: 3401484 > 3399000
+Both boxes excluded. Cap 5 outside them remains open.
+ALL CHECKS PASSED
