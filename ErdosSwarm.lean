@@ -1085,6 +1085,7 @@ import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.GraphMean
 import ErdosSwarm.Erdos530Marginal.IndepTail
 import ErdosSwarm.Erdos530Marginal.PopularClique
+import ErdosSwarm.Erdos530Marginal.UnpopularCriterion
 import ErdosSwarm.Erdos530Marginal.SidonNumber
 import ErdosSwarm.Erdos530Marginal.LargeEvent
 import ErdosSwarm.Erdos530Marginal.LargeCliques
