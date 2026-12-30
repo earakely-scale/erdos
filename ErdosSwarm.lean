@@ -562,6 +562,7 @@ import ErdosSwarm.Erdos30SixteenSeventeen
 import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30Translate
 import ErdosSwarm.Erdos30SearchEight
+import ErdosSwarm.Erdos30NineMarks
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos30SmallValues
 import ErdosSwarm.Sidon
