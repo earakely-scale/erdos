@@ -573,6 +573,7 @@ import ErdosSwarm.Erdos39FamilyPrefixes
 import ErdosSwarm.Erdos39GapSumTuran
 import ErdosSwarm.Erdos39GapSumUniform
 import ErdosSwarm.Erdos39FinitePrefix
+import ErdosSwarm.Erdos39PowerSum
 import ErdosSwarm.Erdos39GreedyTriples
 import ErdosSwarm.Erdos39SparsePrefix
 import ErdosSwarm.Erdos39Reciprocals
