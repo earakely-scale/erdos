@@ -345,6 +345,7 @@ import ErdosSwarm.Erdos28HighRepDensity
 import ErdosSwarm.Erdos28HighRepLowerDensity
 import ErdosSwarm.Erdos28LaplaceIntervals
 import ErdosSwarm.Erdos28LastDigits
+import ErdosSwarm.Erdos28LinearForms
 import ErdosSwarm.Erdos28LocalMesh
 import ErdosSwarm.Erdos28LocalizedPeaks
 import ErdosSwarm.Erdos28LowFirstMoment
