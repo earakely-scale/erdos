@@ -78,6 +78,8 @@ T′ counts all four-sets of U through the edge. The refiner bounds loads only f
 
 On the band of Theorem 1 the average degree is therefore at least (δ²K − 4)/6 − o(1), of order K.
 
+**Lean (P9gd), for every subset of the leaf.** [SubsetDegree.lean](../../../../ErdosSwarm/Erdos530Marginal/SubsetDegree.lean) proves a form of (c) for every set X of live sites, with 1/12 in place of 1/6. For each ε > 0 and all large M, every such X in every final leaf satisfies |X|³ ≤ m²(12·D(X) + 4|X|) + ε·m³, where D(X) is the degree sum of G[X] (`card_cube_le_of_mem_leavesT`). So a set whose induced graph has average degree at most d has at most √(12d + 5)·m sites (`card_le_of_degree_le`), and a set of at least u·m sites has average degree at least (u² − 5)/12 (`le_degreeSum_of_card_ge`). In the deletion hypothesis of Theorem 1 one may therefore assume that every set of at least δ√K·m live sites has average degree at least (δ²K − 5)/12 inside the set (`limsup_le_of_deletion_spread`). The paper's constant 1/6 is not Lean-checked. These are lower bounds on edges: they do not bound the size of a leaf or its number of edges from above, and the deletion hypothesis remains open.
+
 **What is not claimed.** Popular labels carry half of the square sum, not almost all edges. A leaf may have many edges with unpopular labels, and nothing here controls them. The words "almost all edges" in the task's title are not proved.
 
 ## 5. Popular paths close up

@@ -1019,6 +1019,7 @@ import ErdosSwarm.Erdos530Marginal.HostK
 import ErdosSwarm.Erdos530Marginal.HPerfectMarginals
 import ErdosSwarm.Erdos530Marginal.LeafCount
 import ErdosSwarm.Erdos530Marginal.LargeLeaf
+import ErdosSwarm.Erdos530Marginal.SubsetDegree
 import ErdosSwarm.Erdos530Marginal.MinimalCore
 import ErdosSwarm.Erdos530Marginal.TwinCore
 import ErdosSwarm.Erdos530Marginal.HeavyLabelLeaf
