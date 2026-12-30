@@ -674,6 +674,7 @@ import ErdosSwarm.Erdos530ParabolaSlice
 import ErdosSwarm.Erdos530SidonTranslate
 import ErdosSwarm.Erdos530SidonAverage
 import ErdosSwarm.Erdos530SidonPreimage
+import ErdosSwarm.Erdos530SidonImage
 import ErdosSwarm.Erdos530BinaryProjection
 import ErdosSwarm.Erdos530TemplateConcentration
 import ErdosSwarm.Erdos530TranslateCovering
