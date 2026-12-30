@@ -1077,6 +1077,7 @@ import ErdosSwarm.Erdos530Marginal.LargeEvent
 import ErdosSwarm.Erdos530Marginal.LargeCliques
 import ErdosSwarm.Erdos530Marginal.OuterCover
 import ErdosSwarm.Erdos530Marginal.OuterCoverK
+import ErdosSwarm.Erdos530Marginal.PopularPath
 import ErdosSwarm.Erdos530Marginal.Main82
 import ErdosSwarm.Erdos530Marginal.Main817
 import ErdosSwarm.Erdos530Marginal.LimsupQ

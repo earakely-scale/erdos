@@ -16,6 +16,8 @@ coefficient at retention `1/K` is `1/√(2 − 1/K) + ε/√K`. As `K → ∞` i
 * `mean_le_of_deletion`: the bound on the marginal sum;
 * `eventually_ell_lt_of_deletion_sidon`: the bound at one retention, for any constant, with the
   hypothesis only for leaves that contain `K` disjoint independent Sidon sets of large total size;
+* `eventually_ell_lt_of_deletion_sidon_host`, `eventually_ell_lt_of_deletion_host`: the hypothesis is
+  needed only for hosts of at most `A√M` sites, for one `A` of order `√K`;
 * `eventually_ell_lt_of_deletion_const`: the same with the hypothesis for all leaves;
 * `eventually_ell_lt_of_deletion`: the same at the clique constant;
 * `limsup_le_of_deletion`: the limsup bound.
@@ -75,11 +77,13 @@ theorem mean_le_of_deletion {M : ℕ} (hM : 0 < M) {G : SimpleGraph ℕ} {U X : 
 hypothesis `ℓ(N) < c √N` eventually, for every `c > √δ √K + ε/√K`. The hypothesis is needed only for
 leaves that contain `K` pairwise disjoint independent Sidon sets with at least `K τ √M` sites in
 total, for any `τ < c/√K`: otherwise the mean size of the largest retained independent Sidon set is
-at most `τ √M` (`exists_disjoint_sidon`). -/
-theorem eventually_ell_lt_of_deletion_sidon {K : ℕ} (hK : 2 ≤ K) {ε δ c τ : ℝ} (hε : 0 ≤ ε)
+at most `τ √M` (`exists_disjoint_sidon`). It is also needed only for hosts of at most `A √M` sites,
+for one `A` of order `√K`. -/
+theorem eventually_ell_lt_of_deletion_sidon_host {K : ℕ} (hK : 2 ≤ K) {ε δ c τ A : ℝ} (hε : 0 ≤ ε)
     (hδ0 : 0 ≤ δ) (hc : Real.sqrt δ * Real.sqrt K + ε / Real.sqrt K < c)
     (hτ : τ < c / Real.sqrt K)
-    (hdel : ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
+    (hAle : c / Real.sqrt K / 2 + 1 + 3 / (c / Real.sqrt K / 2) ≤ A)
+    (hdel : ∀ᶠ M : ℕ in atTop,
       ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
       ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
         (∃ S : Fin K → Finset ℕ,
@@ -124,13 +128,12 @@ theorem eventually_ell_lt_of_deletion_sidon {K : ℕ} (hK : 2 ≤ K) {ε δ c τ
   set σ := κ / 2 with hσ
   have hσ0 : 0 < σ := by positivity
   have hσκ : σ < κ := by rw [hσ]; linarith
-  set A := σ + 1 + 3 / σ with hA
-  have hA0 : 0 < A := by positivity
+  have hA0 : 0 < A := lt_of_lt_of_le (by positivity) hAle
   have hAm : 2 < σ * (A - σ - 1) := by
-    have : σ * (A - σ - 1) = 3 := by
-      rw [hA]
-      field_simp
-      ring
+    have h1 : σ * (3 / σ) = 3 := mul_div_cancel₀ _ hσ0.ne'
+    have h2 : σ * (3 / σ) ≤ σ * (A - σ - 1) := by
+      gcongr
+      linarith
     linarith
   have hκc : κ ^ 2 * K ≤ c ^ 2 := by
     rw [hκ, div_pow, hsKsq, div_mul_cancel₀ _ hK0.ne']
@@ -141,7 +144,7 @@ theorem eventually_ell_lt_of_deletion_sidon {K : ℕ} (hK : 2 ≤ K) {ε δ c τ
   filter_upwards [OuterCoverK.outer_cover_eventually hσ0 hσκ hAm,
     terminal_budget_eventually hA0 hη0,
     leaf_count_eventually hA0 (by positivity : 0 < 2 * g ^ 2 / A)
-      OuterCoverK.outerCost_div_sqrt_tendsto, hdel A hA0, hrsmall, hmlarge,
+      OuterCoverK.outerCost_div_sqrt_tendsto, hdel, hrsmall, hmlarge,
     eventually_gt_atTop 0] with M hcov hbud hleaf hD hr hmM hM
   have hm0 : 0 ≤ m M := Real.sqrt_nonneg _
   refine LargeEventK.large_event_of_sidonNum hM (HostK.deltaK K) (g := g)
@@ -169,6 +172,26 @@ theorem eventually_ell_lt_of_deletion_sidon {K : ℕ} (hK : 2 ≤ K) {ε δ c τ
     exact (mean_le_of_deletion hM ((Erdos530Gap93.live_subset_of_mem_leavesT hP).trans hC) hT hb0
       hb1 hδ0 hη0 hB hX hXc hsel (hsq sel hsel)).trans (le_max_left _ _)
 
+/-- The same with the hypothesis for hosts of `O(√M)` sites with any constant. -/
+theorem eventually_ell_lt_of_deletion_sidon {K : ℕ} (hK : 2 ≤ K) {ε δ c τ : ℝ} (hε : 0 ≤ ε)
+    (hδ0 : 0 ≤ δ) (hc : Real.sqrt δ * Real.sqrt K + ε / Real.sqrt K < c)
+    (hτ : τ < c / Real.sqrt K)
+    (hdel : ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
+      ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
+      ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
+        (∃ S : Fin K → Finset ℕ,
+          (∀ i, S i ⊆ P.live ∧ IsSidon (S i : Set ℕ) ∧ P.graph.IsIndepSet (S i : Set ℕ)) ∧
+          Pairwise (fun i j => Disjoint (S i) (S j)) ∧
+          K * (τ * m M) ≤ ∑ i, ((S i).card : ℝ)) →
+        ∃ X ⊆ P.live, (X.card : ℝ) ≤ ε * m M ∧
+          ∀ sel : Finset ℕ → Finset ℕ, Selection P.graph P.live sel → ∀ w : ℕ → ℕ,
+            ∑ v ∈ P.live \ X, (w v : ℝ) * marg P.live (1 / (K : ℝ)) sel v ^ 2 ≤
+              δ * alphaW P.graph w (P.live \ X)) :
+    ∀ᶠ N : ℕ in atTop, (Erdos530FC.ell N : ℝ) < c * Real.sqrt N := by
+  have hc0 : 0 < c := lt_of_le_of_lt (by positivity) hc
+  have hsK : 0 < Real.sqrt K := Real.sqrt_pos.mpr (by exact_mod_cast (by omega : 0 < K))
+  exact eventually_ell_lt_of_deletion_sidon_host hK hε hδ0 hc hτ le_rfl (hdel _ (by positivity))
+
 /-- One retention `1/K` and any constant `δ` in the marginal inequality: under the deletion
 hypothesis `ℓ(N) < c √N` eventually, for every `c > √δ √K + ε/√K`. -/
 theorem eventually_ell_lt_of_deletion_const {K : ℕ} (hK : 2 ≤ K) {ε δ c : ℝ} (hε : 0 ≤ ε)
@@ -185,11 +208,12 @@ theorem eventually_ell_lt_of_deletion_const {K : ℕ} (hK : 2 ≤ K) {ε δ c : 
     (div_pos (lt_of_le_of_lt (by positivity) hc) (Real.sqrt_pos.mpr (by positivity)))
     fun A hA => (hdel A hA).mono fun _ h C hC hcard P hP _ => h C hC hcard P hP
 
-/-- One retention `1/K`: under the deletion hypothesis `ℓ(N) < c √N` eventually, for every
-`c > 1/√(2 − 1/K) + ε/√K`. -/
-theorem eventually_ell_lt_of_deletion {K : ℕ} (hK : 2 ≤ K) {ε c : ℝ} (hε : 0 ≤ ε)
+/-- One retention `1/K`: under the deletion hypothesis for hosts of at most `A √M` sites, for one `A`
+of order `√K`, `ℓ(N) < c √N` eventually, for every `c > 1/√(2 − 1/K) + ε/√K`. -/
+theorem eventually_ell_lt_of_deletion_host {K : ℕ} (hK : 2 ≤ K) {ε c A : ℝ} (hε : 0 ≤ ε)
     (hc : 1 / Real.sqrt (2 - 1 / (K : ℝ)) + ε / Real.sqrt K < c)
-    (hdel : ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
+    (hA : c / Real.sqrt K / 2 + 1 + 3 / (c / Real.sqrt K / 2) ≤ A)
+    (hdel : ∀ᶠ M : ℕ in atTop,
       ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
       ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
         ∃ X ⊆ P.live, (X.card : ℝ) ≤ ε * m M ∧
@@ -202,10 +226,29 @@ theorem eventually_ell_lt_of_deletion {K : ℕ} (hK : 2 ≤ K) {ε c : ℝ} (hε
     rw [div_lt_iff₀ hK0]
     have : (2 : ℝ) ≤ K := by exact_mod_cast hK
     linarith
-  refine eventually_ell_lt_of_deletion_const hK hε
-    (div_nonneg (by positivity) (by linarith)) (lt_of_eq_of_lt ?_ hc) hdel
+  have hc0 : 0 < c := lt_of_le_of_lt (by positivity) hc
+  refine eventually_ell_lt_of_deletion_sidon_host hK hε
+    (div_nonneg (by positivity) (by linarith)) (lt_of_eq_of_lt ?_ hc)
+    (div_pos hc0 (Real.sqrt_pos.mpr hK0)) hA
+    (hdel.mono fun _ h C hC hcard P hP _ => h C hC hcard P hP)
   rw [← Real.sqrt_mul (div_nonneg (by positivity) (by linarith)), div_mul_eq_mul_div,
     one_div_mul_cancel hK0.ne', Real.sqrt_div zero_le_one, Real.sqrt_one]
+
+/-- One retention `1/K`: under the deletion hypothesis `ℓ(N) < c √N` eventually, for every
+`c > 1/√(2 − 1/K) + ε/√K`. -/
+theorem eventually_ell_lt_of_deletion {K : ℕ} (hK : 2 ≤ K) {ε c : ℝ} (hε : 0 ≤ ε)
+    (hc : 1 / Real.sqrt (2 - 1 / (K : ℝ)) + ε / Real.sqrt K < c)
+    (hdel : ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
+      ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
+      ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
+        ∃ X ⊆ P.live, (X.card : ℝ) ≤ ε * m M ∧
+          ∀ sel : Finset ℕ → Finset ℕ, Selection P.graph P.live sel → ∀ w : ℕ → ℕ,
+            ∑ v ∈ P.live \ X, (w v : ℝ) * marg P.live (1 / (K : ℝ)) sel v ^ 2 ≤
+              (1 / (K : ℝ)) / (2 - 1 / (K : ℝ)) * alphaW P.graph w (P.live \ X)) :
+    ∀ᶠ N : ℕ in atTop, (Erdos530FC.ell N : ℝ) < c * Real.sqrt N := by
+  have hc0 : 0 < c := lt_of_le_of_lt (by positivity) hc
+  have hsK : 0 < Real.sqrt K := Real.sqrt_pos.mpr (by exact_mod_cast (by omega : 0 < K))
+  exact eventually_ell_lt_of_deletion_host hK hε hc le_rfl (hdel _ (by positivity))
 
 /-- **Conditional deletion theorem** (CONDITIONAL.md, Theorem 1). Fix `ε ≥ 0`. If for infinitely
 many `K` every final leaf has a set `X` of at most `ε√M` live sites outside which every rule has

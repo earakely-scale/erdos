@@ -9,6 +9,7 @@ second case of Theorem 3, for the refiner's final leaves themselves.
 * `card_live_le_of_loads`: eventually in `M`, if every edge of a final leaf lies in at most
   `κ m / L` additive four-sets of its live set, then the live set has at most `(4 + 3 κ) m` sites.
   The constant differs from the paper's `2 + 2 κ^(1/3)`; only its independence of `K` is used.
+* `limsup_le_of_deletion_band_host`: in the next item, only hosts of at most `10 √K m` sites matter.
 * `limsup_le_of_deletion_band`: the deletion hypothesis is needed only for leaves with more than
   `δ √K m` live sites, for each fixed `δ > 0`.
 * `limsup_le_of_deletion_heavy`: among those, only for leaves with an edge in more than `κ m / L`
@@ -133,13 +134,13 @@ theorem card_live_le_of_loads {κ : ℝ} (hκ : 0 ≤ κ) :
   change n ≤ m M + _ at h5
   linarith
 
-/-- **Only leaves with more than `δ √K m` sites matter.** Suppose that for every `δ > 0` there are
-infinitely many `K` such that every final leaf with more than `δ √K m` live sites becomes
-clique-tight in the box of side `b (2 - b)`, `b = 1/K`, after deleting `δ √K m` vertices. Then
-`limsup ℓ(N)/√N ≤ 1/√2`. -/
-theorem limsup_le_of_deletion_band
-    (h : ∀ δ : ℝ, 0 < δ → ∃ᶠ K : ℕ in atTop, ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
-      ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
+/-- **Only leaves with more than `δ √K m` sites matter, in hosts of at most `10 √K m` sites.** Suppose
+that for every `δ > 0` there are infinitely many `K` such that every final leaf with more than
+`δ √K m` live sites, in a host of at most `10 √K m` sites, becomes clique-tight in the box of side
+`b (2 - b)`, `b = 1/K`, after deleting `δ √K m` vertices. Then `limsup ℓ(N)/√N ≤ 1/√2`. -/
+theorem limsup_le_of_deletion_band_host
+    (h : ∀ δ : ℝ, 0 < δ → ∃ᶠ K : ℕ in atTop, ∀ᶠ M : ℕ in atTop,
+      ∀ C ⊆ host M, (C.card : ℝ) ≤ 10 * Real.sqrt K * m M →
       ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
         δ * Real.sqrt K * m M < P.live.card →
         ∃ X ⊆ P.live, (X.card : ℝ) ≤ δ * Real.sqrt K * m M ∧
@@ -154,12 +155,29 @@ theorem limsup_le_of_deletion_band
     have := (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).const_sub 2 |>.sqrt
     rw [sub_zero] at this
     exact tendsto_const_nhds.div this (by positivity)
-  obtain ⟨K, hK, hK2, hKc⟩ := ((h δ hδ0).and_eventually ((eventually_ge_atTop 2).and
-    (h1.eventually (gt_mem_nhds (by rw [hδ]; linarith : 1 / Real.sqrt 2 < c - δ))))).exists
+  have hs : Tendsto (fun K : ℕ => Real.sqrt K) atTop atTop :=
+    Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
+  obtain ⟨K, hK, hK2, hKc, hKs⟩ := ((h δ hδ0).and_eventually ((eventually_ge_atTop 2).and
+    ((h1.eventually (gt_mem_nhds (by rw [hδ]; linarith : 1 / Real.sqrt 2 < c - δ))).and
+      (hs.eventually_ge_atTop (1 + c))))).exists
   have hsK : 0 < Real.sqrt K := Real.sqrt_pos.mpr (by exact_mod_cast (by omega : 0 < K))
-  refine eventually_atTop.mp (eventually_ell_lt_of_deletion hK2 (ε := δ * Real.sqrt K)
-    (by positivity) (by rw [mul_div_cancel_right₀ _ hsK.ne']; linarith) fun A hA => ?_)
-  filter_upwards [hK A hA] with M hM C hC hcard P hP
+  have hc7 : 7 / 10 < c := by
+    refine lt_trans ?_ hc
+    rw [lt_div_iff₀ (by positivity)]
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Real.sqrt_nonneg 2]
+  have hA : c / Real.sqrt K / 2 + 1 + 3 / (c / Real.sqrt K / 2) ≤ 10 * Real.sqrt K := by
+    have h2 : c / Real.sqrt K / 2 ≤ 1 / 2 := by
+      have : c / Real.sqrt K ≤ 1 := (div_le_one hsK).2 (by linarith)
+      linarith
+    have h3 : 3 / (c / Real.sqrt K / 2) ≤ 60 / 7 * Real.sqrt K := by
+      rw [show 3 / (c / Real.sqrt K / 2) = 6 * Real.sqrt K / c by field_simp; norm_num,
+        div_le_iff₀ (by linarith)]
+      nlinarith
+    have h4 : 17 / 10 ≤ Real.sqrt K := by linarith
+    linarith
+  refine eventually_atTop.mp (eventually_ell_lt_of_deletion_host hK2 (ε := δ * Real.sqrt K)
+    (by positivity) (by rw [mul_div_cancel_right₀ _ hsK.ne']; linarith) hA ?_)
+  filter_upwards [hK] with M hM C hC hcard P hP
   rcases le_or_gt (P.live.card : ℝ) (δ * Real.sqrt K * m M) with hs | hs
   · refine ⟨P.live, subset_rfl, hs, fun sel _ w => ?_⟩
     have hb : (1 / (K : ℝ)) ≤ 1 := by
@@ -170,6 +188,24 @@ theorem limsup_le_of_deletion_band
   · obtain ⟨X, hX, hXc, hp⟩ := hM C hC hcard P hP hs
     exact ⟨X, hX, hXc, fun sel hsel w =>
       sum_sq_marg_cliqueTight sdiff_subset hp hK2 le_rfl hsel w⟩
+
+/-- **Only leaves with more than `δ √K m` sites matter.** Suppose that for every `δ > 0` there are
+infinitely many `K` such that every final leaf with more than `δ √K m` live sites becomes
+clique-tight in the box of side `b (2 - b)`, `b = 1/K`, after deleting `δ √K m` vertices. Then
+`limsup ℓ(N)/√N ≤ 1/√2`. -/
+theorem limsup_le_of_deletion_band
+    (h : ∀ δ : ℝ, 0 < δ → ∃ᶠ K : ℕ in atTop, ∀ A : ℝ, 0 < A → ∀ᶠ M : ℕ in atTop,
+      ∀ C ⊆ host M, (C.card : ℝ) ≤ A * m M →
+      ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
+        δ * Real.sqrt K * m M < P.live.card →
+        ∃ X ⊆ P.live, (X.card : ℝ) ≤ δ * Real.sqrt K * m M ∧
+          CliqueTight ((1 / (K : ℚ)) * (2 - 1 / (K : ℚ)))
+            (P.graph.induce ((P.live \ X : Finset ℕ) : Set ℕ))) :
+    limsup (fun N : ℕ => (Erdos530FC.ell N : ℝ) / Real.sqrt N) atTop ≤ 1 / Real.sqrt 2 := by
+  refine limsup_le_of_deletion_band_host fun δ hδ => ((h δ hδ).and_eventually
+    (eventually_gt_atTop 0)).mono fun K hK => hK.1 _ ?_
+  have : (0 : ℝ) < K := by exact_mod_cast hK.2
+  positivity
 
 /-- **Only large leaves with a heavily loaded edge matter.** The same for any fixed `κ`, with the
 deletion hypothesis only for leaves that also have an edge in more than `κ m / L` additive
