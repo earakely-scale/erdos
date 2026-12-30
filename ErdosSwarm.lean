@@ -556,6 +556,7 @@ import ErdosSwarm.Erdos30Squares
 import ErdosSwarm.Erdos30Limsup
 import ErdosSwarm.Erdos30SearchSeven
 import ErdosSwarm.Erdos30Equivalent
+import ErdosSwarm.Erdos30MinLength
 import ErdosSwarm.Erdos30SixteenSeventeen
 import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30SearchEight
