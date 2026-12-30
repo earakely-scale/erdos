@@ -571,6 +571,7 @@ import ErdosSwarm.Erdos39ZeroDensity
 import ErdosSwarm.Erdos39GapSumTriangular
 import ErdosSwarm.Erdos39FamilyPrefixes
 import ErdosSwarm.Erdos39GapSumTuran
+import ErdosSwarm.Erdos39GapSumUniform
 import ErdosSwarm.Erdos39FinitePrefix
 import ErdosSwarm.Erdos39GreedyTriples
 import ErdosSwarm.Erdos39SparsePrefix
