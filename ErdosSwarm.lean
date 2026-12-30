@@ -555,6 +555,7 @@ import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos30Limsup
 import ErdosSwarm.Erdos30SearchSeven
 import ErdosSwarm.Erdos30Equivalent
+import ErdosSwarm.Erdos30SixteenSeventeen
 import ErdosSwarm.Erdos30Transfer
 import ErdosSwarm.Erdos30SearchEight
 import ErdosSwarm.Erdos30ThreeEntry
