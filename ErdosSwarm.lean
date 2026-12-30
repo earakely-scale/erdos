@@ -1039,6 +1039,7 @@ import ErdosSwarm.Erdos530Marginal.HoleReducedCore
 import ErdosSwarm.Erdos530Marginal.SparseCore
 import ErdosSwarm.Erdos530Marginal.Thin
 import ErdosSwarm.Erdos530Marginal.WitnessCount
+import ErdosSwarm.Erdos530Marginal.OccupancyCore
 import ErdosSwarm.Erdos530Marginal.OverlapWitness
 import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.GraphMean
