@@ -553,6 +553,7 @@ import ErdosSwarm.Erdos30FactorialBounds
 import ErdosSwarm.Erdos30FactorialRows
 import ErdosSwarm.Erdos30FactorialResidues
 import ErdosSwarm.Erdos30Turan
+import ErdosSwarm.Erdos30MinLengthBounds
 import ErdosSwarm.Erdos30Squares
 import ErdosSwarm.Erdos30Limsup
 import ErdosSwarm.Erdos30SearchSeven
