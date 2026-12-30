@@ -573,6 +573,7 @@ import ErdosSwarm.Erdos39SparsePrefix
 import ErdosSwarm.Erdos39Reciprocals
 import ErdosSwarm.Erdos39LogSum
 import ErdosSwarm.Erdos39LogLiminf
+import ErdosSwarm.Erdos39NthLower
 import ErdosSwarm.Erdos530ZModCount
 import ErdosSwarm.Erdos530SidonThreeAP
 import ErdosSwarm.Erdos530SidonExponentTwo
