@@ -1089,6 +1089,7 @@ import ErdosSwarm.Erdos530Marginal.UnpopularCriterion
 import ErdosSwarm.Erdos530Marginal.SidonNumber
 import ErdosSwarm.Erdos530Marginal.LargeEvent
 import ErdosSwarm.Erdos530Marginal.LargeCliques
+import ErdosSwarm.Erdos530Marginal.CliquePartition
 import ErdosSwarm.Erdos530Marginal.OuterCover
 import ErdosSwarm.Erdos530Marginal.OuterCoverK
 import ErdosSwarm.Erdos530Marginal.PopularPath
