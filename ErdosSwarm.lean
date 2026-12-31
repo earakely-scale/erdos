@@ -78,6 +78,8 @@ import ErdosSwarm.Erdos835Bounds
 import ErdosSwarm.Erdos835NotColorable
 import ErdosSwarm.Erdos762
 import ErdosSwarm.Erdos762Gap
+import ErdosSwarm.Erdos763
+import ErdosSwarm.Erdos764
 import ErdosSwarm.Erdos859
 import ErdosSwarm.Erdos849Small
 import ErdosSwarm.Erdos849Pascal3003
