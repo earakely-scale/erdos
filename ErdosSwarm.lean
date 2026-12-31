@@ -355,6 +355,7 @@ import ErdosSwarm.Erdos28ManyPeaks
 import ErdosSwarm.Erdos28ManyReps
 import ErdosSwarm.Erdos28Mesh
 import ErdosSwarm.Erdos28MeshLimit
+import ErdosSwarm.Erdos28MinimalBases
 import ErdosSwarm.Erdos28MixedFourfoldMass
 import ErdosSwarm.Erdos28MomentComparison
 import ErdosSwarm.Erdos28MultiscaleMass
