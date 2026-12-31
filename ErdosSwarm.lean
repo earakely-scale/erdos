@@ -1108,6 +1108,7 @@ import ErdosSwarm.Erdos530Marginal.GraphMean
 import ErdosSwarm.Erdos530Marginal.PopularComponent
 import ErdosSwarm.Erdos530Marginal.PopularBall
 import ErdosSwarm.Erdos530Marginal.PopularJoin
+import ErdosSwarm.Erdos530Marginal.PopularLink
 import ErdosSwarm.Erdos530Marginal.IndepTail
 import ErdosSwarm.Erdos530Marginal.PopularClique
 import ErdosSwarm.Erdos530Marginal.UnpopularCriterion
