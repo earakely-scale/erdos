@@ -558,6 +558,7 @@ import ErdosSwarm.Erdos30Plateaus
 import ErdosSwarm.Erdos30HZ
 import ErdosSwarm.Erdos30SmoothedEnergy
 import ErdosSwarm.Erdos30Stirling
+import ErdosSwarm.Erdos30MinLengthSqrt
 import ErdosSwarm.Erdos30Search
 import ErdosSwarm.Erdos30FactorialBounds
 import ErdosSwarm.Erdos30FactorialRows
