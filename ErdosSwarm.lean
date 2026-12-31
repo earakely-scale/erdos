@@ -335,6 +335,7 @@ import ErdosSwarm.Erdos28FamilyFourfoldDensity
 import ErdosSwarm.Erdos28FamilyFourfoldMass
 import ErdosSwarm.Erdos28FiniteObstruction
 import ErdosSwarm.Erdos28Integers
+import ErdosSwarm.Erdos28IntPrefix
 import ErdosSwarm.Erdos28FirstMean
 import ErdosSwarm.Erdos28FirstMeanGap
 import ErdosSwarm.Erdos28FirstMeanPrefixes
