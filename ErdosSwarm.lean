@@ -587,6 +587,7 @@ import ErdosSwarm.Erdos30UniqueGap
 import ErdosSwarm.Erdos30HoleMoments
 import ErdosSwarm.Erdos30MinLengthBounds
 import ErdosSwarm.Erdos30Squares
+import ErdosSwarm.Erdos30GapWindows
 import ErdosSwarm.Erdos30ShortGaps
 import ErdosSwarm.Erdos30Limsup
 import ErdosSwarm.Erdos30SearchSeven
