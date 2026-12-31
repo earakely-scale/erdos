@@ -572,6 +572,7 @@ import ErdosSwarm.Erdos30PrimeGaps
 import ErdosSwarm.Erdos30FactorialPrimeInterval
 import ErdosSwarm.Erdos30Windows
 import ErdosSwarm.Erdos30FourMul
+import ErdosSwarm.Erdos30ShiftRank
 import ErdosSwarm.Erdos30Energy
 import ErdosSwarm.Erdos30GapResidual
 import ErdosSwarm.Erdos30Plateaus
