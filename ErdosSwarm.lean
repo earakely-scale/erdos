@@ -227,6 +227,7 @@ import ErdosSwarm.Erdos20Amplification
 import ErdosSwarm.Erdos20TwentyTriples
 import ErdosSwarm.Erdos20Growth
 import ErdosSwarm.Erdos20Substitution
+import ErdosSwarm.Erdos20PentagonPowers
 import ErdosSwarm.Erdos20Subdivision
 import ErdosSwarm.Erdos20FourPetal
 import ErdosSwarm.Erdos20OddCliques
