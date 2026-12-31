@@ -576,6 +576,7 @@ import ErdosSwarm.Erdos30ShiftRank
 import ErdosSwarm.Erdos30Energy
 import ErdosSwarm.Erdos30GapResidual
 import ErdosSwarm.Erdos30Plateaus
+import ErdosSwarm.Erdos30FiveGaps
 import ErdosSwarm.Erdos30HZ
 import ErdosSwarm.Erdos30SmoothedEnergy
 import ErdosSwarm.Erdos30Stirling
