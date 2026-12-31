@@ -62,13 +62,14 @@ private theorem arc_total {k : ℕ} [NeZero k] (g : Fin k → ℕ) (J : ℕ) :
   rw [sum_comm]
   simp only [← finCycle_apply, Equiv.sum_comp, sum_const, card_range, smul_eq_mul]
 
-/-- A set of J times as many positive lengths as marks, with controlled
-total length and number of odd lengths. No primality assumption is needed. -/
-theorem exists_gap_arcs (S : Finset (ZMod m)) (hS : IsSidon (S : Set (ZMod m)))
+/-- Enumerate the gaps in cyclic order with no repetitions, with all
+positive arc lengths through J steps distinct across starts and widths. -/
+theorem exists_gap_order (S : Finset (ZMod m)) (hS : IsSidon (S : Set (ZMod m)))
     (hk : 2 ≤ S.card) (J : ℕ) (hJ : J < S.card) :
-    ∃ D : Finset ℕ, (∀ d ∈ D, 0 < d) ∧ D.card = J*S.card ∧
-      (∑ d ∈ D, d) = J*(J+1)/2*m ∧
-      (∑ d ∈ D, d%2) ≤ J*(J+1)/2 * ∑ g ∈ cyclicGaps S, g%2 := by
+    ∃ n : ℕ, S.card = n+1 ∧ ∃ g : Fin (n+1) → ℕ, Function.Injective g ∧
+      univ.image g = cyclicGaps S ∧
+      Set.InjOn (fun x : ℕ × Fin (n+1) => ∑ j ∈ range (x.1+1), g (x.2+Nat.cast j))
+        ↑(range J ×ˢ (univ : Finset (Fin (n+1)))) := by
   obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (show S.card ≠ 0 by omega)
   let : LinearOrder (ZMod m) := LinearOrder.lift' ZMod.val (ZMod.val_injective m)
   let p := S.orderEmbOfFin hn
@@ -89,21 +90,17 @@ theorem exists_gap_arcs (S : Finset (ZMod m)) (hS : IsSidon (S : Set (ZMod m)))
     intro c hc hne
     obtain ⟨j,rfl⟩ := S.range_orderEmbOfFin hn |>.symm ▸ (show c ∈ (S : Set (ZMod m)) from hc)
     exact gap_index (by omega) p hp i j (fun e => hne (congrArg p e))
+  have hi : Function.Injective g := by
+    intro i j hij
+    have h := ZMod.val_injective m hij
+    rcases hS _ (mem (i+1)) _ (mem (j+1)) _ (mem j) _ (mem i)
+      (sub_eq_sub_iff_add_eq_add.mp h) with e | e
+    · exact p.injective e.2.symm
+    · exact absurd e.1 (one i)
   have hcov : univ.image g = cyclicGaps S := by
     apply eq_of_subset_of_card_le (image_subset_iff.mpr fun i _ => hg i)
-    have hi : Function.Injective g := by
-      intro i j hij
-      have h := ZMod.val_injective m hij
-      rcases hS _ (mem (i+1)) _ (mem (j+1)) _ (mem j) _ (mem i)
-        (sub_eq_sub_iff_add_eq_add.mp h) with e | e
-      · exact p.injective e.2.symm
-      · exact absurd e.1 (one i)
     rw [card_image_of_injective _ hi, card_univ, Fintype.card_fin,
       (card_sum_cyclicGaps S hS hk).1, hn]
-  have hsum (f : ℕ → ℕ) : (∑ i, f (g i)) = ∑ d ∈ cyclicGaps S, f d := by
-    have hcard : (univ.image g).card = (univ : Finset (Fin (n+1))).card := by
-      rw [hcov, (card_sum_cyclicGaps S hS hk).1, hn, card_univ, Fintype.card_fin]
-    rw [← hcov, sum_image (card_image_iff.mp hcard)]
   let B := range J ×ˢ (univ : Finset (Fin (n+1)))
   let A (x : ℕ × Fin (n+1)) := ∑ j ∈ range (x.1+1), g (x.2+Nat.cast j)
   have tel (a : ℕ) (i : Fin (n+1)) :
@@ -129,6 +126,22 @@ theorem exists_gap_arcs (S : Finset (ZMod m)) (hS : IsSidon (S : Set (ZMod m)))
         Nat.mod_eq_of_lt (by omega : b+1 < n+1)] at eq
       exact Prod.ext (by dsimp; omega) rfl
     · exact absurd e.1 (diff i (a+1) (by omega) (by omega))
+  exact ⟨n, hn, g, hi, hcov, inj⟩
+
+/-- A set of J times as many positive lengths as marks, with controlled
+total length and number of odd lengths. No primality assumption is needed. -/
+theorem exists_gap_arcs (S : Finset (ZMod m)) (hS : IsSidon (S : Set (ZMod m)))
+    (hk : 2 ≤ S.card) (J : ℕ) (hJ : J < S.card) :
+    ∃ D : Finset ℕ, (∀ d ∈ D, 0 < d) ∧ D.card = J*S.card ∧
+      (∑ d ∈ D, d) = J*(J+1)/2*m ∧
+      (∑ d ∈ D, d%2) ≤ J*(J+1)/2 * ∑ g ∈ cyclicGaps S, g%2 := by
+  obtain ⟨n, hn, g, hi, hcov, inj⟩ := exists_gap_order S hS hk J hJ
+  have hg (i) : g i ∈ cyclicGaps S := hcov ▸ mem_image_of_mem g (mem_univ i)
+  have hsum (f : ℕ → ℕ) : (∑ i, f (g i)) = ∑ d ∈ cyclicGaps S, f d := by
+    rw [← hcov, sum_image hi.injOn]
+  let B := range J ×ˢ (univ : Finset (Fin (n+1)))
+  let A (x : ℕ × Fin (n+1)) := ∑ j ∈ range (x.1+1), g (x.2+Nat.cast j)
+  change Set.InjOn A B at inj
   refine ⟨B.image A, ?_, ?_, ?_, ?_⟩
   · intro d hd
     obtain ⟨⟨a,i⟩,_,rfl⟩ := mem_image.mp hd
