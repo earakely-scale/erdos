@@ -98,11 +98,12 @@ private lemma exists_partner {a b c d v w : ℕ} (hab : a < b) (hbc : b < c) (hc
   · refine key true b a ?_ ?_ ?_ ?_ ?_
     all_goals first | (simp; done) | omega | (simp [pairLabel]; omega) | (ext; simp; tauto)
 
-/-- **Few four-sets have an edge but no popular edge.** -/
-theorem card_edgeFree_popular_le {C : Finset ℕ} {L : ℕ} (hL : 1024 ≤ L) {P : Leaf}
+/-- **Few four-sets have an edge but no popular edge**, in terms of the degree sum of the graph on
+`X`. -/
+theorem card_edgeFree_popular_le_degreeSum {C : Finset ℕ} {L : ℕ} (hL : 1024 ≤ L) {P : Leaf}
     (hP : P ∈ leavesT C (Thresholds.final L)) {X : Finset ℕ} (hX : X ⊆ P.live) (θ : ℕ) :
     #(edgeFreeQuadruples (popularGraph P.graph P.live θ) X) ≤
-      #(edgeFreeQuadruples P.graph X) + 2 * (#X * L) * (θ + 140 * L ^ 2) := by
+      #(edgeFreeQuadruples P.graph X) + 2 * degreeSum P.graph X * (θ + 140 * L ^ 2) := by
   set A := (adjPairs P.graph X).filter fun p => ¬ Popular P.graph P.live θ p.1 p.2 with hA
   let F (e : (ℕ × ℕ) × Bool) := (P.live ×ˢ P.live).filter fun p =>
     p.1 ≠ p.2 ∧ pairLabel e.2 p = pairLabel e.2 e.1
@@ -119,14 +120,10 @@ theorem card_edgeFree_popular_le {C : Finset ℕ} {L : ℕ} (hL : 1024 ≤ L) {P
     by_cases ha : P.graph.Adj p.1 p.2
     · exact mem_union_left _ (mem_filter.2 ⟨mem_filter.2 ⟨hp, ha⟩, hl⟩)
     · exact mem_union_right _ (mem_filter.2 ⟨hp, hne, ha, hl⟩)
-  have hAc : #A ≤ #X * L := by
-    refine (card_filter_le _ _).trans ?_
-    have h4 : #(adjPairs P.graph X) = ∑ v ∈ X, #(X.filter (P.graph.Adj v)) := by
-      simp only [adjPairs, card_eq_sum_ones, sum_filter, sum_product]
-    rw [h4]
-    exact sum_le_card_nsmul _ _ _ fun v hv =>
-      (card_le_card (filter_subset_filter _ hX)).trans (final_degree hL hP v (hX hv))
-  have hT : #((A ×ˢ (univ : Finset Bool)).sigma F) ≤ 2 * (#X * L) * (θ + 140 * L ^ 2) := by
+  have hAc : #A ≤ degreeSum P.graph X := by
+    refine (card_filter_le _ _).trans_eq ?_
+    simp only [degreeSum, adjPairs, card_eq_sum_ones, sum_filter, sum_product]
+  have hT : #((A ×ˢ (univ : Finset Bool)).sigma F) ≤ 2 * degreeSum P.graph X * (θ + 140 * L ^ 2) := by
     rw [card_sigma]
     refine (sum_le_card_nsmul _ _ _ hF).trans ?_
     rw [card_product, card_univ, Fintype.card_bool, smul_eq_mul]
@@ -161,6 +158,17 @@ theorem card_edgeFree_popular_le {C : Finset ℕ} {L : ℕ} (hL : 1024 ≤ L) {P
   have h1 := card_le_card_sdiff_add_card
     (s := edgeFreeQuadruples (popularGraph P.graph P.live θ) X) (t := edgeFreeQuadruples P.graph X)
   omega
+
+/-- **Few four-sets have an edge but no popular edge.** -/
+theorem card_edgeFree_popular_le {C : Finset ℕ} {L : ℕ} (hL : 1024 ≤ L) {P : Leaf}
+    (hP : P ∈ leavesT C (Thresholds.final L)) {X : Finset ℕ} (hX : X ⊆ P.live) (θ : ℕ) :
+    #(edgeFreeQuadruples (popularGraph P.graph P.live θ) X) ≤
+      #(edgeFreeQuadruples P.graph X) + 2 * (#X * L) * (θ + 140 * L ^ 2) := by
+  have hD : degreeSum P.graph X ≤ #X * L := by
+    refine (sum_le_card_nsmul X _ L fun v hv => ?_).trans_eq (smul_eq_mul ..)
+    exact (card_le_card (filter_subset_filter _ hX)).trans (final_degree hL hP v (hX hv))
+  refine (card_edgeFree_popular_le_degreeSum hL hP hX θ).trans ?_
+  gcongr
 
 /-- **Every subset of a final leaf, with popular edges only, explicit form.** -/
 theorem card_mul_pred_sq_le_popular {M L : ℕ} (hL : 1024 ≤ L) {C : Finset ℕ} {P : Leaf}

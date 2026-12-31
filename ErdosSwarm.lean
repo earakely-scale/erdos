@@ -1097,6 +1097,7 @@ import ErdosSwarm.Erdos530Marginal.DegreeGrowth
 import ErdosSwarm.Erdos530Marginal.PowerGrowth
 import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.GraphMean
+import ErdosSwarm.Erdos530Marginal.PopularComponent
 import ErdosSwarm.Erdos530Marginal.IndepTail
 import ErdosSwarm.Erdos530Marginal.PopularClique
 import ErdosSwarm.Erdos530Marginal.UnpopularCriterion
