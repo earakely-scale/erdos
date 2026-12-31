@@ -96,7 +96,7 @@ For the query trace the checker enumerates every completion of every two recorde
 
 **[Cited consequence]** At $k=9$ the full terminal graph consequently has $\nu_{\rm nhp}=1$ and $\tau_{\rm nhp}\ge4$. The core has a family with hitting number 4, each member certified non-h-perfect, and any two odd cycles meet. Every hitting set for all minimal non-h-perfect induced subgraphs meets each family member. The other components are single edges and one vertex. [EP2 §§2–3](EP2.md) · [EP3 §2](EP3.md)
 
-**[open]** An all-$k$ Möbius subdivision still needs the embedding step. The padding theorem applies to any such core in the routing window. Whether the earlier covering stages supply these final-refinement inputs remains open. [EP2 §5](EP2.md) · [MOBTERM §4](MOBTERM.md)
+**[paper proof]** The EP4 square cores with $D=13k$ satisfy the corresponding padding theorem for every odd $k\ge3$, with a uniform $O(k^{4/3})$ level cutoff. Whether the earlier covering stages can supply the all-width family remains **[open]**. [EP4TERM](EP4TERM.md)
 
 For the underlying Sidon problem, Phal–Gemini prove an upper bound below $\sqrt N$ (Formal Conjectures PR 8984). Bailleul–Riblet (arXiv:2605.03181) prove the $1/(3\sqrt3)$ lower coefficient. The earliest proof of $2/(3\sqrt3)$ in the supplied references is the sidon-palomar report of 3 October 2026. Park gives a further proof (Zenodo 10.5281/zenodo.24528338). These are the offline reading copies for #530. This note concerns the final refiner's graphs.
 

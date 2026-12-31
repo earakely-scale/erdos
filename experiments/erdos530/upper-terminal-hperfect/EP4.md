@@ -96,7 +96,7 @@ EP2's searched hosts had $B=119..173$ for $k=3..9$. The explicit ones are smalle
   - every site lies in at most one column (vertical grid edges and branch cells of column $j$; other sites in none).
   So $|Z|\le(k-3)/2$ misses some loop and two columns, and $\tau_{\rm col}\ge(k-1)/2$ in the host.
 - **So EP3 §4's all-odd-$k$ claim** ($\nu_{\rm nhp}=1$, $\tau_{\rm nhp}\ge(k-1)/2$ at $\Delta=4$, $B=13k$) **is now conditional only on P9c** (t-4043da80f3): the paper step $w\cdot x>\alpha_w$ for long C4-type odd-$K_4$s, which makes each column member non-h-perfect. EP3 already checks it exactly for $k\le9$.
-- Whether these hosts arise as terminal graphs stays **[open]**, as in EP2 §6.
+- **[paper proof]** Each of these cores occurs as a component of a final-refinement terminal graph. The all-width construction and its $O(k^{4/3})$ level cutoff are in [EP4TERM](EP4TERM.md).
 
 ## Reproduce
 

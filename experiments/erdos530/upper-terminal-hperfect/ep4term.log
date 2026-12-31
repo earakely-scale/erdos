@@ -1,0 +1,14 @@
+k=3 D=39 L=7 core=219 pads=2911 |U|=6042 core edges=225
+  all U four-sets=1482660: X=266937, mixed=152133, pads=1063590; edge-free touching pads=0
+  rule 4 Yes (length 39, length 1, sum 5, sum 0); terminal loads <= 186 < 784, <= 13516 < 351232; T0-T5 pass
+  accepted refiner: four Yes queries in order, then termination; all vertices and edge origins match
+k=5 D=65 L=7 core=641 pads=2475 |U|=5592 core edges=661
+  all U four-sets=7896188: X=6772395, mixed=309661, pads=814132; edge-free touching pads=0
+  rule 4 Yes (length 65, length 1, sum 5, sum 0); terminal loads <= 561 < 784, <= 119680 < 351232; T0-T5 pass
+  accepted refiner: four Yes queries in order, then termination; all vertices and edge origins match
+k=7 D=91 L=9 core=1283 pads=3859 |U|=9002 core edges=1325
+  all U four-sets=57647184: X=54708043, mixed=880877, pads=2058264; edge-free touching pads=0
+  rule 4 Yes (length 91, length 1, sum 5, sum 0); terminal loads <= 1202 < 1296, <= 513654 < 746496; T0-T5 pass
+k=9 D=117 L=12 core=2145 pads=6999 |U|=16144 core edges=2217
+  all U four-sets=265163991: X=255719952, mixed=2769381, pads=6674658; edge-free touching pads=0
+  rule 4 Yes (length 117, length 1, sum 5, sum 0); terminal loads <= 2062 < 2304, <= 1473642 < 1769472; T0-T5 pass

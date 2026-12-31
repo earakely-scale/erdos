@@ -20,12 +20,13 @@ Labels: **[paper proof]**, **[exact computation]**, **[cited]**, **[open]**.
 | every odd $k\ge3$, EP4 hosts | 1 | $\frac{k(k-1)}{2(2k-1)}\le\tau^*\le k/2$ [paper proof, §§2, 4] | $\ge(k-1)/2$ (EP3 §3 + EP4 §4 + EP3C) |
 
 - Rows $k=3,5,7,9$ are EP2's searched hosts `ep2.embed_mobius(k,k,9,5,5,30,5)` (the hosts MOBTERM uses). The equalities combine exact fractional packings of certified witnesses with covers of every non-h-perfect induced subgraph (§3 for $k=3$, [FRACCOVER2](FRACCOVER2.md) for $k=5,7$, [FRACCOVER3](FRACCOVER3.md) for $k=9$).
-- The last row is EP4's explicit two-pair hosts (sums $\{0,5\}$, lengths $\{1,13k\}$), one for every odd $k$. These are different graphs from EP2's searched placements and from MOBTERM's terminal instances. Whether they arise as terminal graphs is **[open]** (EP2 §6).
+- The last row concerns EP4’s explicit hosts with sums $\{0,5\}$ and lengths $\{1,13k\}$. For every odd $k\ge3$, the core is a component of a final-refinement terminal graph. Its other components are pad edges and one isolated vertex. [EP4TERM §§1–3](EP4TERM.md)
 - $\nu_{\rm nhp}\le1$ is EP2 §2 [paper proof, cited]; it needs only an induced odd subdivision of $M(k,k)$, so it covers both host families (EP4 §4). It is $\ge1$ because certified witnesses exist.
 
 **What this says about route (b).** A fractional or half-integral cover beats the integral one at small $k$: $\tau^*=9/8$ against $\tau=2$ at $k=3$. It also comes with a half-integral cover of size $k/2$ for every odd $k$.
 - It does **not** give $\tau^*=O(\nu)$. On EP4's hosts $\nu_{\rm nhp}=1$ while $\tau^*_{\rm nhp}\ge k(k-1)/(2(2k-1))\sim k/4$ [paper proof, §4]. So $\tau^*_{\rm nhp}=\Theta(k)$ with $\nu_{\rm nhp}=1$, and route (b) fails on these two-pair hosts for unbounded $k$.
-- For **terminal** graphs the data say less. MOBTERM's $k=7$ terminal row forces $c^*\ge267/112$ in a fractional analogue $\tau^*\le c^*\nu$ ([FRACCOVER2 §2](FRACCOVER2.md)). MOBTERM_LK's $k=9$ terminal row raises this to $c^*\ge4889/1620>3$ ([FRACCOVER3 §3](FRACCOVER3.md)).
+- The same linear fractional lower bound holds on the whole EP4 terminal graph. All minimal obstructions lie in the core. [EP4TERM §3](EP4TERM.md)
+- MOBTERM's $k=7$ terminal row forces $c^*\ge267/112$ in a fractional analogue $\tau^*\le c^*\nu$ ([FRACCOVER2 §2](FRACCOVER2.md)). MOBTERM_LK's $k=9$ terminal row raises this to $c^*\ge4889/1620>3$ ([FRACCOVER3 §3](FRACCOVER3.md)).
 
 ## 2. Upper bound $\tau^*_{\rm nhp}\le k/2$, half-integral, every odd $k$ [paper proof]
 
@@ -83,7 +84,8 @@ Runtime: 12.8 s wall for $k=3,5,7$ plus the EP4 incidence check (shared 4-core h
 **Consequences.**
 - **COVER §5 route (b) on these hosts [answered].** The fractional cover avoids the integral gap at $k=3$ ($9/8$ vs $2$) and has a half-integral cover of size $k/2$ for every $k$. That matches the integral lower bound $(k-1)/2$ up to $+1/2$ and halves P9i's integral upper bound $k-1$. But it does **not** give a constant: on EP4's two-pair hosts $\tau^*_{\rm nhp}=\Theta(k)$ while $\nu_{\rm nhp}=1$.
 - **EP2's searched hosts ($k=3,5,7$).** The values in §3 are exact for the witness families. EP2's Part 1 log gives the family's $\tau_f$ in $H$ itself as $1,\ 1.6,\ 2.2245,\ 2.8532,\ 3.4834,\ 4.1143$ for $k=3,\dots,13$. Those are HiGHS values, **numerical** only, not exactly verified here; only $k\le7$ is exact (§3).
-- **Terminal graphs and MOBTERM's $c\ge3$ [unchanged].** MOBTERM's bound is an integral statement from $\tau_{\rm family}=3$ at $k=7$. In a fractional analogue $\tau^*\le c^*\nu$ on terminal graphs, the $k=7$ terminal row forces $c^*\ge267/112$ by the full-host equality. The cover extends by zero on the disjoint pads and dummy, and the packing stays in $G[X]$ ([FRACCOVER2 §2](FRACCOVER2.md)). The linear bound above is for EP4's hosts, which are not known to be terminal graphs, so it says nothing more about $c^*$.
+- **Terminal graphs and MOBTERM's $c\ge3$ [unchanged].** MOBTERM's bound is an integral statement from $\tau_{\rm family}=3$ at $k=7$. In a fractional analogue $\tau^*\le c^*\nu$ on terminal graphs, the $k=7$ terminal row forces $c^*\ge267/112$ by the full-host equality. The cover extends by zero on the disjoint pads and dummy, and the packing stays in $G[X]$ ([FRACCOVER2 §2](FRACCOVER2.md)).
+- **Terminal graphs [paper proof].** Across EP4’s padded family $\tau^*_{\rm nhp}/\nu_{\rm nhp}\ge k(k-1)/(2(2k-1))$. Consequently no constant $c^*$ works uniformly for the final refiner over all its input containers. Reachability from the full interval remains open. [EP4TERM §3](EP4TERM.md)
 - Not claimed: anything about terminal graphs beyond these hosts, or about general $o(m)$ criteria.
 
 ## Reproduce
