@@ -194,23 +194,16 @@ theorem card_mul_pred_sq_le_popular_degreeSum {M L : ℕ} (hL : 1024 ≤ L) {C :
   calc _ ≤ _ := h1
     _ ≤ _ := by linarith
 
-/-- **Few sites have a small popular degree in a leaf of bounded average degree.** Let
-`128 A D c ≤ 1`. Eventually in `M`: in a final leaf with at most `A m` live sites and average degree at
-most `D`, for every `d` at most `√(48 d + 24) m` live sites have at most `d` neighbours along edges
-that are popular for `θ = ⌈c m⌉`. -/
-theorem card_popularDegree_le_of_degreeSum {A D c : ℝ} (hD : 0 < D) (hc : 0 < c)
-    (hc1 : 128 * A * D * c ≤ 1) :
-    ∀ᶠ M : ℕ in atTop, ∀ C ⊆ host M, (#C : ℝ) ≤ A * m M →
-      ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
-        (degreeSum P.graph P.live : ℝ) ≤ D * #P.live → ∀ d : ℕ,
-          (#(P.live.filter fun v => #(popularNbrs P.graph P.live ⌈c * m M⌉₊ v) ≤ d) : ℝ) ≤
-            Real.sqrt (48 * d + 24) * m M := by
-  filter_upwards [TerminalBudgetA.tendsto_mu.eventually_ge_atTop ((2 : ℝ) ^ 64),
-    TerminalBudgetA.tendsto_mu.eventually_ge_atTop (128 * A * D)] with M hμ hμD C hC hcard P hP hdeg d
+/-- **Few sites have a small popular degree if the threshold is small against the degree sum.**
+Eventually in `M`: in every final leaf and for every `θ` with `32 θ D(U) ≤ M`, where `D(U)` is the degree
+sum, for every `d` at most `√(48 d + 24) m` live sites have at most `d` popular neighbours. -/
+theorem card_popularDegree_le_of_mul_le :
+    ∀ᶠ M : ℕ in atTop, ∀ C ⊆ host M, ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
+      ∀ θ : ℕ, 32 * (θ : ℝ) * degreeSum P.graph P.live ≤ m M ^ 2 → ∀ d : ℕ,
+        (#(P.live.filter fun v => #(popularNbrs P.graph P.live θ v) ≤ d) : ℝ) ≤
+          Real.sqrt (48 * d + 24) * m M := by
+  filter_upwards [TerminalBudgetA.tendsto_mu.eventually_ge_atTop ((2 : ℝ) ^ 64)] with M hμ C hC P hP θ hθ d
   have hμ8 := TerminalBudgetA.mu_pow_eight M
-  have hθ : (⌈c * m M⌉₊ : ℝ) ≤ c * m M + 1 :=
-    (Nat.ceil_lt_add_one (mul_nonneg hc.le (Real.sqrt_nonneg _))).le
-  set θ := ⌈c * m M⌉₊
   set X := P.live.filter fun v => #(popularNbrs P.graph P.live θ v) ≤ d with hX
   set x := m M ^ (1 / 8 : ℝ) with hx
   set L := ⌈x⌉₊ with hLdef
@@ -239,18 +232,12 @@ theorem card_popularDegree_le_of_degreeSum {A D c : ℝ} (hD : 0 < D) (hc : 0 < 
     rw [← hμ8]
     linarith
   have hXU : X ⊆ P.live := filter_subset _ _
-  have hlive : (#P.live : ℝ) ≤ A * m M :=
-    le_trans (by exact_mod_cast card_le_card (live_subset_of_mem_leavesT hP)) hcard
   -- the unpopular edges
   have hS : 32 * (θ : ℝ) * degreeSum P.graph X ≤ m M ^ 2 := by
     have h1 : (degreeSum P.graph X : ℝ) ≤ degreeSum P.graph P.live := by
       exact_mod_cast (sum_le_sum fun v _ => card_le_card (filter_subset_filter _ hXU)).trans
         (sum_le_sum_of_subset hXU)
-    have h2 : (degreeSum P.graph X : ℝ) ≤ D * (A * m M) := h1.trans (hdeg.trans (by gcongr))
-    calc _ ≤ 32 * (c * m M + 1) * (D * (A * m M)) := by gcongr
-      _ = 1 / 4 * (128 * A * D * c) * m M ^ 2 + 1 / 4 * (128 * A * D) * m M := by ring
-      _ ≤ 1 / 4 * 1 * m M ^ 2 + 1 / 4 * m M * m M := by gcongr; exact hμD.trans hxm
-      _ ≤ _ := by nlinarith
+    exact (mul_le_mul_of_nonneg_left h1 (by positivity)).trans hθ
   have key := card_mul_pred_sq_le_popular_degreeSum hL hP hXU
     (hXU.trans ((live_subset_of_mem_leavesT hP).trans hC)) θ
   have hd : (degreeSum (popularGraph P.graph P.live θ) X : ℝ) ≤ #X * d := by
@@ -295,6 +282,35 @@ theorem card_popularDegree_le_of_degreeSum {A D c : ℝ} (hD : 0 < D) (hc : 0 < 
       _ ≤ a ^ 2 * (n ^ 2 * (12 * d + 6)) := by gcongr
       _ = _ := by ring
   linarith
+
+/-- **Few sites have a small popular degree in a leaf of bounded average degree.** Let
+`128 A D c ≤ 1`. Eventually in `M`: in a final leaf with at most `A m` live sites and average degree at
+most `D`, for every `d` at most `√(48 d + 24) m` live sites have at most `d` neighbours along edges
+that are popular for `θ = ⌈c m⌉`. -/
+theorem card_popularDegree_le_of_degreeSum {A D c : ℝ} (hD : 0 < D) (hc : 0 < c)
+    (hc1 : 128 * A * D * c ≤ 1) :
+    ∀ᶠ M : ℕ in atTop, ∀ C ⊆ host M, (#C : ℝ) ≤ A * m M →
+      ∀ P ∈ leavesT C (Thresholds.final ⌈m M ^ (1 / 8 : ℝ)⌉₊),
+        (degreeSum P.graph P.live : ℝ) ≤ D * #P.live → ∀ d : ℕ,
+          (#(P.live.filter fun v => #(popularNbrs P.graph P.live ⌈c * m M⌉₊ v) ≤ d) : ℝ) ≤
+            Real.sqrt (48 * d + 24) * m M := by
+  filter_upwards [card_popularDegree_le_of_mul_le,
+    TerminalBudgetA.tendsto_mu.eventually_ge_atTop (max 1 (128 * A * D))]
+    with M h hμ C hC hcard P hP hdeg d
+  refine h C hC P hP _ ?_ d
+  have hμ8 := TerminalBudgetA.mu_pow_eight M
+  have hxm : m M ^ (1 / 8 : ℝ) ≤ m M := by
+    conv_rhs => rw [← hμ8]
+    exact le_self_pow₀ (le_trans (le_max_left _ _) hμ) (by norm_num)
+  have hm : 128 * A * D ≤ m M := (le_max_right _ _).trans (hμ.trans hxm)
+  have hm0 : 0 ≤ m M := Real.sqrt_nonneg _
+  have hθ : (⌈c * m M⌉₊ : ℝ) ≤ c * m M + 1 := (Nat.ceil_lt_add_one (by positivity)).le
+  have hlive : (#P.live : ℝ) ≤ A * m M :=
+    le_trans (by exact_mod_cast card_le_card (live_subset_of_mem_leavesT hP)) hcard
+  calc _ ≤ 32 * (c * m M + 1) * (D * (A * m M)) := by gcongr; exact hdeg.trans (by gcongr)
+    _ = 1 / 4 * (128 * A * D * c) * m M ^ 2 + 1 / 4 * (128 * A * D) * m M := by ring
+    _ ≤ 1 / 4 * 1 * m M ^ 2 + 1 / 4 * m M * m M := by gcongr
+    _ ≤ _ := by nlinarith
 
 /-- Outside `B`, the component of every site of `U` in the graph of popular edges is a clique of `G`
 with at least `D` sites. So these components are disjoint cliques, and an edge of `G` between two of
