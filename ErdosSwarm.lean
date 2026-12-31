@@ -557,6 +557,7 @@ import ErdosSwarm.Erdos311Chebyshev
 import ErdosSwarm.Erdos30FactorialWeights
 import ErdosSwarm.Erdos30PsiBounds
 import ErdosSwarm.Erdos30CyclicGap
+import ErdosSwarm.Erdos30DoubleSinger
 import ErdosSwarm.Erdos30GapLoss
 import ErdosSwarm.Erdos30RuzsaGap
 import ErdosSwarm.Erdos30SingerGap
