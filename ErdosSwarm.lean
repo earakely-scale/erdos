@@ -559,6 +559,7 @@ import ErdosSwarm.Erdos30PsiBounds
 import ErdosSwarm.Erdos30CyclicGap
 import ErdosSwarm.Erdos30DoubleSinger
 import ErdosSwarm.Erdos30GapLoss
+import ErdosSwarm.Erdos30GapLossCount
 import ErdosSwarm.Erdos30RuzsaGap
 import ErdosSwarm.Erdos30SingerGap
 import ErdosSwarm.Erdos30SingerIntervals
