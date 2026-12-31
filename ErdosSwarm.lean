@@ -339,6 +339,7 @@ import ErdosSwarm.Erdos28Integers
 import ErdosSwarm.Erdos28IntForbidden
 import ErdosSwarm.Erdos28IntPrefix
 import ErdosSwarm.Erdos28IntEscape
+import ErdosSwarm.Erdos28IntSmoothed
 import ErdosSwarm.Erdos28FirstMean
 import ErdosSwarm.Erdos28FirstMeanGap
 import ErdosSwarm.Erdos28FirstMeanPrefixes
