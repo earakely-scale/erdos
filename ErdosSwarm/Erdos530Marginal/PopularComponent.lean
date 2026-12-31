@@ -101,15 +101,16 @@ noncomputable def walkBad (G : SimpleGraph ℕ) (U : Finset ℕ) (θ R : ℕ) : 
     (∃ p : (popularOn G U θ).Walk v a, p.length ≤ R) ∧
       ∃ p : (popularOn G U θ).Walk v b, p.length ≤ R
 
-/-- **Few sites see an open popular walk, explicit form.** -/
-theorem card_walkBad_le {C : Finset ℕ} {L : ℕ} (hL : 0 < L) {P : Leaf}
-    (hP : P ∈ leavesT C (Thresholds.final L)) (θ R : ℕ) :
-    #(walkBad P.graph P.live θ R) ≤
-      (1 + #(popularLabels P.graph P.live θ)) ^ (2 * R) * (140 * L ^ 2) := by
-  set T := walkLabels (popularLabels P.graph P.live θ) R with hT
+/-- **Few sites reach an open pair by given labels.** Outside at most `#S · #T · 140 L²` live sites `v`, two
+distinct live sites whose pairs with `v` have labels in `S` and in `T` are adjacent. -/
+theorem card_openPair_le {C : Finset ℕ} {L : ℕ} (hL : 0 < L) {P : Leaf}
+    (hP : P ∈ leavesT C (Thresholds.final L)) (S T : Finset (Bool × ℤ)) :
+    #(P.live.filter fun v => ∃ a ∈ P.live, ∃ b ∈ P.live, a ≠ b ∧ ¬ P.graph.Adj a b ∧
+      (∃ l ∈ S, pairLabel l.1 (v, a) = l.2) ∧ ∃ l ∈ T, pairLabel l.1 (v, b) = l.2) ≤
+      #S * #T * (140 * L ^ 2) := by
   let D (l : (Bool × ℤ) × Bool × ℤ) := P.live.filter fun v => ∃ x ∈ P.live, ∃ y ∈ P.live,
     pairLabel l.1.1 (v, x) = l.1.2 ∧ pairLabel l.2.1 (v, y) = l.2.2 ∧ x ≠ y ∧ ¬ P.graph.Adj x y
-  have hD : ∀ l ∈ T ×ˢ T, #(D l) ≤ 140 * L ^ 2 := by
+  have hD : ∀ l ∈ S ×ˢ T, #(D l) ≤ 140 * L ^ 2 := by
     rintro ⟨⟨b, c⟩, b', c'⟩ -
     refine le_trans ?_ (card_nonedge_label_le hL hP (b == b')
       (if b = b' then c' - c else c + c'))
@@ -122,18 +123,25 @@ theorem card_walkBad_le {C : Finset ℕ} {L : ℕ} (hL : 0 < L) {P : Leaf}
       cases b <;> cases b' <;> simp [pairLabel] <;> ring
     · have h : pairLabel b (v, p.1) = pairLabel b (w, p.1) := hv.2.trans hw.2.symm
       cases b <;> simpa [pairLabel] using h
-  have hsub : walkBad P.graph P.live θ R ⊆ (T ×ˢ T).biUnion D := by
-    intro v hv
-    obtain ⟨hv, a, b, hne, hn, ⟨p, hp⟩, q, hq⟩ := mem_filter.1 hv
-    obtain ⟨l, hl, h1⟩ := exists_mem_walkLabels R p hp
-    obtain ⟨l', hl', h2⟩ := exists_mem_walkLabels R q hq
-    exact mem_biUnion.2 ⟨(l, l'), mem_product.2 ⟨hl, hl'⟩,
-      mem_filter.2 ⟨hv, a, mem_of_walk hv p, b, mem_of_walk hv q, h1, h2, hne, hn⟩⟩
-  refine (card_le_card hsub).trans ((card_biUnion_le_card_mul _ _ _ hD).trans ?_)
-  rw [card_product]
-  refine Nat.mul_le_mul_right _ ?_
-  calc _ ≤ _ := Nat.mul_le_mul (card_walkLabels_le _ R) (card_walkLabels_le _ R)
-    _ = _ := by ring
+  rw [← card_product]
+  refine (card_le_card fun v hv => ?_).trans (card_biUnion_le_card_mul _ _ _ hD)
+  obtain ⟨hv, a, ha, b, hb, hne, hn, ⟨l, hl, h1⟩, l', hl', h2⟩ := mem_filter.1 hv
+  exact mem_biUnion.2 ⟨(l, l'), mem_product.2 ⟨hl, hl'⟩,
+    mem_filter.2 ⟨hv, a, ha, b, hb, h1, h2, hne, hn⟩⟩
+
+/-- **Few sites see an open popular walk, explicit form.** -/
+theorem card_walkBad_le {C : Finset ℕ} {L : ℕ} (hL : 0 < L) {P : Leaf}
+    (hP : P ∈ leavesT C (Thresholds.final L)) (θ R : ℕ) :
+    #(walkBad P.graph P.live θ R) ≤
+      (1 + #(popularLabels P.graph P.live θ)) ^ (2 * R) * (140 * L ^ 2) := by
+  set T := walkLabels (popularLabels P.graph P.live θ) R
+  refine (card_le_card fun v hv => ?_).trans ((card_openPair_le hL hP T T).trans ?_)
+  · obtain ⟨hv, a, b, hne, hn, ⟨p, hp⟩, q, hq⟩ := mem_filter.1 hv
+    exact mem_filter.2 ⟨hv, a, mem_of_walk hv p, b, mem_of_walk hv q, hne, hn,
+      exists_mem_walkLabels R p hp, exists_mem_walkLabels R q hq⟩
+  · refine Nat.mul_le_mul_right _ ?_
+    calc _ ≤ _ := Nat.mul_le_mul (card_walkLabels_le _ R) (card_walkLabels_le _ R)
+      _ = _ := by ring
 
 /-- **A site of small degree reaches its popular component in few steps**, unless it sees an open
 popular walk: otherwise a shortest path would give it `R` neighbours. -/
