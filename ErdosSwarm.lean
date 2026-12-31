@@ -325,6 +325,7 @@ import ErdosSwarm.Erdos28DigitalBasis
 import ErdosSwarm.Erdos28DigitalMomentGrowth
 import ErdosSwarm.Erdos28DigitalMoments
 import ErdosSwarm.Erdos28DigitalRays
+import ErdosSwarm.Erdos28DiracNewman
 import ErdosSwarm.Erdos28Differences
 import ErdosSwarm.Erdos28DisjointCollisions
 import ErdosSwarm.Erdos28ExcessMesh
