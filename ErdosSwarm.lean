@@ -595,6 +595,7 @@ import ErdosSwarm.Erdos30TwoGapMoments
 import ErdosSwarm.Erdos30MinLengthBounds
 import ErdosSwarm.Erdos30Squares
 import ErdosSwarm.Erdos30PerfectUnit
+import ErdosSwarm.Erdos30SingerEndpoint
 import ErdosSwarm.Erdos30GapWindows
 import ErdosSwarm.Erdos30ShortGaps
 import ErdosSwarm.Erdos30Limsup
