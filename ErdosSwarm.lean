@@ -600,6 +600,7 @@ import ErdosSwarm.Erdos30SearchEight
 import ErdosSwarm.Erdos30NineMarks
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos30SmallValues
+import ErdosSwarm.Erdos30AffineCover
 import ErdosSwarm.Sidon
 import ErdosSwarm.SidonCounting
 import ErdosSwarm.Singer
