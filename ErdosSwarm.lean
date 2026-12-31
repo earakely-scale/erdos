@@ -568,6 +568,7 @@ import ErdosSwarm.Erdos30SingerGap
 import ErdosSwarm.Erdos30SingerIntervals
 import ErdosSwarm.Erdos30PrimePowerIntervals
 import ErdosSwarm.Erdos30TwoIntervalBounds
+import ErdosSwarm.Erdos30GapFrequency
 import ErdosSwarm.Erdos30PrimeGaps
 import ErdosSwarm.Erdos30FactorialPrimeInterval
 import ErdosSwarm.Erdos30Windows
