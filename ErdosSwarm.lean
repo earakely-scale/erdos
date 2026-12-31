@@ -365,6 +365,7 @@ import ErdosSwarm.Erdos28ParityFourfoldDensity
 import ErdosSwarm.Erdos28PositiveSumsetDensity
 import ErdosSwarm.Erdos28PowerMoments
 import ErdosSwarm.Erdos28ProgressionWindows
+import ErdosSwarm.Erdos28Progressions
 import ErdosSwarm.Erdos28QuadraticWindow
 import ErdosSwarm.Erdos28Radix
 import ErdosSwarm.Erdos28RadixMoments
