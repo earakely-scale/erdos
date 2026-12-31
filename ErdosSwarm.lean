@@ -595,6 +595,7 @@ import ErdosSwarm.Erdos30WindowWeights
 import ErdosSwarm.Erdos30HoleMoments
 import ErdosSwarm.Erdos30TwoGapMoments
 import ErdosSwarm.Erdos30MinLengthBounds
+import ErdosSwarm.Erdos30MomentBalance
 import ErdosSwarm.Erdos30Squares
 import ErdosSwarm.Erdos30PerfectUnit
 import ErdosSwarm.Erdos30SingerEndpoint
