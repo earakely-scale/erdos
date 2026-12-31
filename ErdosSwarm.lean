@@ -587,6 +587,7 @@ import ErdosSwarm.Erdos30SearchSeven
 import ErdosSwarm.Erdos30Equivalent
 import ErdosSwarm.Erdos30MinLength
 import ErdosSwarm.Erdos30MinLengthGaps
+import ErdosSwarm.Erdos30MinLengthMul
 import ErdosSwarm.Erdos30PlateauCount
 import ErdosSwarm.Erdos30SixteenSeventeen
 import ErdosSwarm.Erdos30Transfer
