@@ -575,6 +575,7 @@ import ErdosSwarm.Erdos252LowTriple
 import ErdosSwarm.Erdos252FiniteIndependence
 import ErdosSwarm.Erdos252PolynomialWeights
 import ErdosSwarm.Erdos30Lower
+import ErdosSwarm.Erdos30BinaryOrders
 import ErdosSwarm.Erdos44Lower
 import ErdosSwarm.Erdos49Small
 import ErdosSwarm.Erdos36Lower
