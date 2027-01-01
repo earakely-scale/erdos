@@ -293,6 +293,7 @@ import ErdosSwarm.Erdos28BoundedGaps
 import ErdosSwarm.Erdos28CapFive
 import ErdosSwarm.Erdos28CapFourBases
 import ErdosSwarm.Erdos28Collisions
+import ErdosSwarm.Erdos28Complement
 import ErdosSwarm.Erdos28CrossDigits
 import ErdosSwarm.Erdos28CrossDigitsAsymptotic
 import ErdosSwarm.Erdos28ThickenDigits
