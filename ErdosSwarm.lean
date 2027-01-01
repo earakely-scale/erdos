@@ -655,6 +655,7 @@ import ErdosSwarm.Erdos39Scales
 import ErdosSwarm.Erdos39PowerSum
 import ErdosSwarm.Erdos39GreedyTriples
 import ErdosSwarm.Erdos39GreedyWindows
+import ErdosSwarm.Erdos39TripleDiscrepancy
 import ErdosSwarm.Erdos39GapSum
 import ErdosSwarm.Erdos39SparsePrefix
 import ErdosSwarm.Erdos39Reciprocals
