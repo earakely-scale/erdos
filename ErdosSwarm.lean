@@ -630,6 +630,7 @@ import ErdosSwarm.Erdos30GapWindows
 import ErdosSwarm.Erdos30ShortGaps
 import ErdosSwarm.Erdos30Limsup
 import ErdosSwarm.Erdos30LinearWeights
+import ErdosSwarm.Erdos30Thickening
 import ErdosSwarm.Erdos30SearchSeven
 import ErdosSwarm.Erdos30Equivalent
 import ErdosSwarm.Erdos30MinLength
