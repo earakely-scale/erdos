@@ -399,6 +399,7 @@ import ErdosSwarm.Erdos28Radix
 import ErdosSwarm.Erdos28RadixMoments
 import ErdosSwarm.Erdos28RadixTwentyEight
 import ErdosSwarm.Erdos28RepresentationExcess
+import ErdosSwarm.Erdos28ThreeWeights
 import ErdosSwarm.Erdos28ExcessBasics
 import ErdosSwarm.Erdos28ResidueIntervals
 import ErdosSwarm.Erdos28Scales
