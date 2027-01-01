@@ -225,6 +225,7 @@ import ErdosSwarm.Erdos20LowerF
 import ErdosSwarm.Erdos20RankTwo
 import ErdosSwarm.Erdos20Product
 import ErdosSwarm.Erdos20Intersecting
+import ErdosSwarm.Erdos20SingleHits
 import ErdosSwarm.Erdos20Amplification
 import ErdosSwarm.Erdos20TwentyTriples
 import ErdosSwarm.Erdos20Growth
