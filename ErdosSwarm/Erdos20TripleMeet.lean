@@ -277,7 +277,7 @@ theorem Free.link_six (h : Free T) (hd : (through T x).card = 6) :
 
 -- Weight each meeting member twice. Incidences already do so for a double
 -- overlap. The singletons supply the missing unit, and A has weight three.
-private theorem incidence (T : Finset (Finset α)) {a b c : α} (ha : ({a, b, c} : Finset α) ∈ T)
+theorem triple_incidence (T : Finset (Finset α)) {a b c : α} (ha : ({a, b, c} : Finset α) ∈ T)
     (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) :
     2 * (touch T {a, b, c}).card + 1 ≤
       (through T a).card + (through T b).card + (through T c).card +
@@ -303,7 +303,7 @@ theorem Free.touch_bound (h : Free T) (ha : A ∈ T) {d s : ℕ}
     (hs : ∀ x ∈ A, (single T A x).card ≤ s) :
     2 * (touch T A).card + 1 ≤ 3 * d + 3 * s := by
   obtain ⟨a, b, c, ab, ac, bc, rfl⟩ := card_eq_three.mp (h.size A ha)
-  have i := incidence T ha ab ac bc
+  have i := triple_incidence T ha ab ac bc
   have da := hd a (by simp)
   have db := hd b (by simp)
   have dc := hd c (by simp)

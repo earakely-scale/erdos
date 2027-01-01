@@ -45,9 +45,9 @@ theorem Free.intersecting (h : Free T) (ha : A ∈ T) : Intersecting (miss T A) 
     (ne pt (disjoint_iff_inter_eq_empty.mpr pa)) (ne qt (disjoint_iff_inter_eq_empty.mpr qa))
     (hd.trans pa.symm) (hd.trans qa.symm)
 
-/-- Even the triangle together with its center cannot cover 21 members.
+/-- Even the triangle together with its center cannot cover 20 members.
 One of its triples meets at most 13 members and the fourth point hits at most six. -/
-theorem Triangle.uncovered (t : Triangle T x U) (h : Free T) (ht : 21 ≤ T.card) :
+theorem Triangle.uncovered_twenty (t : Triangle T x U) (h : Free T) (ht : 20 ≤ T.card) :
     ∃ B ∈ T, x ∉ B ∧ Disjoint U B := by
   obtain ⟨a, b, c, rfl, _, _, _, _, _, _, p, _, _⟩ := t
   have small : (touch T {x, a, b} ∪ through T c).card < T.card := by
@@ -60,6 +60,9 @@ theorem Triangle.uncovered (t : Triangle T x U) (h : Free T) (ht : 21 ≤ T.card
   refine ⟨B, hb, hn.1 (by simp), ?_⟩
   simp only [disjoint_insert_left, disjoint_singleton_left]
   exact ⟨hn.1 (by simp), hn.1 (by simp), hn.2⟩
+
+theorem Triangle.uncovered (t : Triangle T x U) (h : Free T) (ht : 21 ≤ T.card) :
+    ∃ B ∈ T, x ∉ B ∧ Disjoint U B := t.uncovered_twenty h (by omega)
 
 theorem Triangle.restrict (t : Triangle T x U) (hx : x ∉ B) (hu : Disjoint U B) :
     Triangle (miss T B) x U := by
@@ -115,7 +118,7 @@ private theorem Triangle.hit (t : Triangle D x U) (hi : Intersecting D)
   · exact ⟨a, mem_inter.mpr ⟨by simp, e.1⟩, c, mem_inter.mpr ⟨by simp, e.2⟩, ac⟩
   · exact ⟨b, mem_inter.mpr ⟨by simp, e.1⟩, c, mem_inter.mpr ⟨by simp, e.2⟩, bc⟩
 
-private theorem two_triangles_small (h : Free D) (hi : Intersecting D)
+theorem two_triangles_small (h : Free D) (hi : Intersecting D)
     (u : Triangle D x U) (v : Triangle D x V) (hd : Disjoint U V) : D.card ≤ 6 := by
   suffices D ⊆ through D x from (card_le_card this).trans (h.through_le x)
   intro A ha
@@ -129,7 +132,7 @@ private theorem two_triangles_small (h : Free D) (hi : Intersecting D)
   omega
 
 /-- Hitting even one point of the triangle removes two triples through x. -/
-private theorem Triangle.loss (v : Triangle T x V) (hb : ¬ Disjoint V B) :
+theorem Triangle.loss (v : Triangle T x V) (hb : ¬ Disjoint V B) :
     (through (miss T B) x).card + 2 ≤ (through T x).card := by
   obtain ⟨y, hy, hyb⟩ := not_disjoint_iff.mp hb
   obtain ⟨P, hp, Q, hq, pq, xp, xq, yp, yq, -⟩ := v.two hy
