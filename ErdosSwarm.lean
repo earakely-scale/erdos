@@ -584,6 +584,7 @@ import ErdosSwarm.Erdos30CyclicGap
 import ErdosSwarm.Erdos30GapArcs
 import ErdosSwarm.Erdos30Ramp
 import ErdosSwarm.Erdos30RowBound
+import ErdosSwarm.Erdos30ResidueVariance
 import ErdosSwarm.Erdos30RetainedArcs
 import ErdosSwarm.Erdos30AboveMean
 import ErdosSwarm.Erdos30DoubleSinger
