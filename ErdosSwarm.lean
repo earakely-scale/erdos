@@ -596,6 +596,7 @@ import ErdosSwarm.Erdos30Search
 import ErdosSwarm.Erdos30FactorialBounds
 import ErdosSwarm.Erdos30FactorialRows
 import ErdosSwarm.Erdos30FactorialResidues
+import ErdosSwarm.Erdos30UnitSieve
 import ErdosSwarm.Erdos30Turan
 import ErdosSwarm.Erdos30UniqueGap
 import ErdosSwarm.Erdos30WindowWeights
