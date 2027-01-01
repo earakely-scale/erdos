@@ -258,6 +258,7 @@ import ErdosSwarm.Erdos20LinkRecurrence
 import ErdosSwarm.Erdos20TripleMeet
 import ErdosSwarm.Erdos20CrossEdges
 import ErdosSwarm.Erdos20TripleExact
+import ErdosSwarm.Erdos20TripleDegree
 import ErdosSwarm.Erdos20TripleEquality
 import ErdosSwarm.Erdos20TripleSparse
 import ErdosSwarm.Erdos20TripleFour
