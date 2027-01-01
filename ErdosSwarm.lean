@@ -239,6 +239,7 @@ import ErdosSwarm.Erdos20Packing
 import ErdosSwarm.Erdos20Subdivision
 import ErdosSwarm.Erdos20FourPetal
 import ErdosSwarm.Erdos20FaceTags
+import ErdosSwarm.Erdos20FaceRate
 import ErdosSwarm.Erdos20OddCliques
 import ErdosSwarm.Erdos20SmallGround
 import ErdosSwarm.Erdos20Separator
