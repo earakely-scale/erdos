@@ -61,9 +61,10 @@ private abbrev Cell := ℕ × ℕ
 /-- The two kernel indices determine a collision off the diagonal. -/
 private theorem collision_bound {A I : Finset ℕ} (hs : IsSidon (A : Set ℕ))
     (P : Finset Cell) (hP : P = A ×ˢ I) (F : ℕ × ℕ → ℝ)
-    (hF : ∀ z ∈ I ×ˢ I, 0 ≤ F z) :
+    (C : Finset (ℕ × ℕ)) (hF : ∀ z ∈ C, 0 ≤ F z)
+    (hC : ∀ a ∈ A, ∀ b ∈ A, a ≠ b → ∀ i ∈ I, ∀ j ∈ I, a+i = b+j → (i,j) ∈ C) :
     (∑ z ∈ P ×ˢ P, if z.1.1 + z.1.2 = z.2.1 + z.2.2 then F (z.1.2, z.2.2) else 0)
-      ≤ (∑ r ∈ P, F (r.2, r.2)) + ∑ z ∈ I ×ˢ I, F z := by
+      ≤ (∑ r ∈ P, F (r.2, r.2)) + ∑ z ∈ C, F z := by
   let B := P.offDiag.filter fun z => z.1.1 + z.1.2 = z.2.1 + z.2.2
   let π (z : Cell × Cell) := (z.1.2,z.2.2)
   have mem {a b i j : ℕ} (h : ((a,i),(b,j)) ∈ B) :
@@ -79,11 +80,11 @@ private theorem collision_bound {A I : Finset ℕ} (hs : IsSidon (A : Set ℕ))
     rcases hs a ha c hc d hd b hb (by omega) with ⟨rfl,rfl⟩ | he
     · rfl
     · exact (hn he.1).elim
-  have hsub : B.image π ⊆ I ×ˢ I := by
+  have hsub : B.image π ⊆ C := by
     rintro z hz
     obtain ⟨⟨⟨a,i⟩,b,j⟩,h,rfl⟩ := mem_image.mp hz
-    obtain ⟨_,_,hi',hj,_,_⟩ := mem h
-    exact mem_product.mpr ⟨hi',hj⟩
+    obtain ⟨ha,hb,hi',hj,he,hn⟩ := mem h
+    exact hC a ha b hb hn i hi' j hj he
   have hu := sum_le_sum_of_subset_of_nonneg (f := F) hsub (fun z hz _ => hF z hz)
   rw [sum_image hi] at hu
   rw [← diag_union_offDiag, sum_union (disjoint_diag_offDiag P), sum_diag]
@@ -109,16 +110,21 @@ private theorem prefixCount_add (X : Finset ℕ) {a i : ℕ}
   unfold prefixCount
   rw [split, card_union_of_disjoint dis, Nat.card_Ioc, Nat.add_sub_cancel_left]
 
-/-- Use only the positions reached by the windows, or any superset X.
-The rank within X has slope one throughout each window. -/
-theorem linear_weight_bound_on {A X : Finset ℕ} {T : ℕ}
+/-- Charge only the index pairs in C, provided they include every collision
+of two distinct marks. This keeps the charge localized to one row. -/
+private theorem linear_weight_slots {A X : Finset ℕ} {T : ℕ}
     (hX : ∀ a ∈ A, ∀ i ≤ T, a+i ∈ X) (hT : T ≤ X.card)
     (hS : IsSidon (A : Set ℕ)) (p : ℕ → ℝ) (hp : ∀ i ≤ T, 0 ≤ p i)
-    (hm : ∑ i ∈ range (T+1), p i = 1) :
+    (hm : ∑ i ∈ range (T+1), p i = 1)
+    (C : Finset (ℕ × ℕ))
+    (hC : ∀ a ∈ A, ∀ b ∈ A, a ≠ b → ∀ i ∈ range (T+1), ∀ j ∈ range (T+1),
+      a+i = b+j → (i,j) ∈ C)
+    (hc : C ⊆ range (T+1) ×ˢ range (T+1)) :
     let J : ℝ := X.card
     let D := J + T - 2 * ∑ i ∈ range (T+1), (i : ℝ) * p i
     (A.card : ℝ)^2 * D^2 ≤
-      J^2 * (D + A.card * (J+T) * ∑ i ∈ range (T+1), p i ^ 2) := by
+      J^2 * ((∑ z ∈ C, (J+T-z.1-z.2) * (p z.1 * p z.2)) +
+        A.card * (J+T) * ∑ i ∈ range (T+1), p i ^ 2) := by
   intro J D
   let I := range (T+1)
   let P := A ×ˢ I
@@ -166,13 +172,6 @@ theorem linear_weight_bound_on {A X : Finset ℕ} {T : ℕ}
     unfold J
     linarith [show (z.1 : ℝ) ≤ T by exact_mod_cast hi,
       show (z.2 : ℝ) ≤ T by exact_mod_cast hj, show (T : ℝ) ≤ X.card by exact_mod_cast hT]
-  have total : ∑ z ∈ I ×ˢ I, F z = D := by
-    rw [sum_product]
-    have he (i j : ℕ) : F (i,j) =
-        ((J+T)*p i - i*p i)*p j - p i*(j*p j) := by unfold F; ring
-    simp only [he, sum_sub_distrib, ← mul_sum, ← sum_mul, I, hm, mul_one, one_mul]
-    unfold D
-    ring
   have diag : ∑ r ∈ P, F (r.2,r.2) ≤ A.card * (J+T) * ∑ i ∈ I, p i ^ 2 := by
     calc
       _ ≤ ∑ r ∈ P, (J+T)*p r.2^2 := by
@@ -218,9 +217,96 @@ theorem linear_weight_bound_on {A X : Finset ℕ} {T : ℕ}
     · simp
   rw [mass, mul_pow, both] at cs
   refine cs.trans (mul_le_mul_of_nonneg_left ?_ (sq_nonneg _))
-  apply (collision_bound hS P rfl F hF).trans
-  rw [total,add_comm D]
-  exact add_le_add diag le_rfl
+  apply (collision_bound hS P rfl F C (fun z hz => hF z (hc hz)) hC).trans
+  rw [add_comm]
+  exact add_le_add le_rfl diag
+
+/-- Several Sidon rows sharing a difference budget and a support X. Each
+nonzero difference can occur in only one row, so the rows use disjoint sets
+of index pairs, and only the diagonal term pays for all marks. -/
+theorem linear_weight_rows_on {ι : Type*} (s : Finset ι) (A : ι → Finset ℕ)
+    {X : Finset ℕ} {T : ℕ} (hX : ∀ r ∈ s, ∀ a ∈ A r, ∀ i ≤ T, a+i ∈ X)
+    (hT : T ≤ X.card)
+    (hS : ∀ r ∈ s, IsSidon (A r : Set ℕ))
+    (hsep : ∀ r ∈ s, ∀ t ∈ s, ∀ a ∈ A r, ∀ b ∈ A r, ∀ c ∈ A t, ∀ d ∈ A t,
+      a ≠ b → a+d = b+c → r = t)
+    (p : ℕ → ℝ) (hp : ∀ i ≤ T, 0 ≤ p i) (hm : ∑ i ∈ range (T+1), p i = 1) :
+    let J : ℝ := X.card
+    let D := J + T - 2 * ∑ i ∈ range (T+1), (i : ℝ) * p i
+    (∑ r ∈ s, ((A r).card : ℝ)^2) * D^2 ≤
+      J^2 * (D + (∑ r ∈ s, ((A r).card : ℝ)) * (J+T) * ∑ i ∈ range (T+1), p i ^ 2) := by
+  classical
+  intro J D
+  let I := range (T+1)
+  let F (z : ℕ × ℕ) := (J+T-z.1-z.2) * (p z.1 * p z.2)
+  let C (r : ι) := (I ×ˢ I).filter fun z =>
+    ∃ a ∈ A r, ∃ b ∈ A r, a ≠ b ∧ a+z.1 = b+z.2
+  have dis : (s : Set ι).PairwiseDisjoint C := by
+    intro r hr t ht hne
+    apply disjoint_left.mpr
+    intro z hz hz'
+    obtain ⟨a,ha,b,hb,hn,he⟩ := (mem_filter.mp hz).2
+    obtain ⟨c,hc,d,hd,_,he'⟩ := (mem_filter.mp hz').2
+    exact hne (hsep r hr t ht a ha b hb c hc d hd hn (by omega))
+  have hsub : s.biUnion C ⊆ I ×ˢ I :=
+    biUnion_subset.mpr fun _ _ => filter_subset _ _
+  have hF (z) (hz : z ∈ I ×ˢ I) : 0 ≤ F z := by
+    have hi := Nat.le_of_lt_succ (mem_range.mp (mem_product.mp hz).1)
+    have hj := Nat.le_of_lt_succ (mem_range.mp (mem_product.mp hz).2)
+    refine mul_nonneg ?_ (mul_nonneg (hp _ hi) (hp _ hj))
+    unfold J
+    linarith [show (z.1 : ℝ) ≤ T by exact_mod_cast hi,
+      show (z.2 : ℝ) ≤ T by exact_mod_cast hj, show (T : ℝ) ≤ X.card by exact_mod_cast hT]
+  have total : ∑ z ∈ I ×ˢ I, F z = D := by
+    rw [sum_product]
+    have he (i j : ℕ) : F (i,j) =
+        ((J+T)*p i - i*p i)*p j - p i*(j*p j) := by unfold F; ring
+    simp only [he, sum_sub_distrib, ← mul_sum, ← sum_mul, I, hm, mul_one, one_mul]
+    unfold D
+    ring
+  have hc : ∑ r ∈ s, ∑ z ∈ C r, F z ≤ D := by
+    rw [← sum_biUnion dis, ← total]
+    exact sum_le_sum_of_subset_of_nonneg hsub fun z hz _ => hF z hz
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left (add_le_add hc le_rfl) (sq_nonneg _))
+  rw [sum_mul, sum_mul, sum_mul, ← sum_add_distrib, mul_sum]
+  apply sum_le_sum
+  intro r hr
+  refine linear_weight_slots (hX r hr) hT (hS r hr) p hp hm (C r) ?_ (filter_subset _ _)
+  intro a ha b hb hn i hi j hj he
+  exact mem_filter.mpr ⟨mem_product.mpr ⟨hi,hj⟩,a,ha,b,hb,hn,he⟩
+
+/-- Use only the positions reached by the windows, or any superset X.
+The rank within X has slope one throughout each window. -/
+theorem linear_weight_bound_on {A X : Finset ℕ} {T : ℕ}
+    (hX : ∀ a ∈ A, ∀ i ≤ T, a+i ∈ X) (hT : T ≤ X.card)
+    (hS : IsSidon (A : Set ℕ)) (p : ℕ → ℝ) (hp : ∀ i ≤ T, 0 ≤ p i)
+    (hm : ∑ i ∈ range (T+1), p i = 1) :
+    let J : ℝ := X.card
+    let D := J + T - 2 * ∑ i ∈ range (T+1), (i : ℝ) * p i
+    (A.card : ℝ)^2 * D^2 ≤
+      J^2 * (D + A.card * (J+T) * ∑ i ∈ range (T+1), p i ^ 2) := by
+  simpa only [sum_singleton] using
+    linear_weight_rows_on {0} (fun _ : ℕ => A) (fun _ _ => hX) hT
+      (fun _ _ => hS) (by simp) p hp hm
+
+/-- The bound for several rows in one interval. -/
+theorem linear_weight_rows {ι : Type*} (s : Finset ι) (A : ι → Finset ℕ)
+    {N T : ℕ} (hA : ∀ r ∈ s, A r ⊆ Icc 1 N)
+    (hS : ∀ r ∈ s, IsSidon (A r : Set ℕ))
+    (hsep : ∀ r ∈ s, ∀ t ∈ s, ∀ a ∈ A r, ∀ b ∈ A r, ∀ c ∈ A t, ∀ d ∈ A t,
+      a ≠ b → a+d = b+c → r = t)
+    (p : ℕ → ℝ) (hp : ∀ i ≤ T, 0 ≤ p i) (hm : ∑ i ∈ range (T+1), p i = 1) :
+    let J : ℝ := N + (T : ℝ)
+    let D := J + T - 2 * ∑ i ∈ range (T+1), (i : ℝ) * p i
+    (∑ r ∈ s, ((A r).card : ℝ)^2) * D^2 ≤
+      J^2 * (D + (∑ r ∈ s, ((A r).card : ℝ)) * (J+T) * ∑ i ∈ range (T+1), p i ^ 2) := by
+  have hX (r) (hr : r ∈ s) (a) (ha : a ∈ A r) (i) (hi : i ≤ T) :
+      a+i ∈ Icc 1 (N+T) := by
+    have := mem_Icc.mp (hA r hr ha)
+    exact mem_Icc.mpr (by omega)
+  have hc : (Icc 1 (N+T)).card = N+T := by simp [Nat.card_Icc]
+  simpa only [hc, Nat.cast_add] using
+    linear_weight_rows_on s A hX (by rw [hc]; omega) hS hsep p hp hm
 
 /-- Finite bound with an arbitrary nonnegative probability kernel.
 The first moment controls the boundary term. -/
@@ -231,11 +317,8 @@ theorem linear_weight_bound {A : Finset ℕ} {N T : ℕ} (hA : A ⊆ Icc 1 N)
     let D := J + T - 2 * ∑ i ∈ range (T+1), (i : ℝ) * p i
     (A.card : ℝ)^2 * D^2 ≤
       J^2 * (D + A.card * (J+T) * ∑ i ∈ range (T+1), p i ^ 2) := by
-  have hX (a) (ha : a ∈ A) (i) (hi : i ≤ T) : a+i ∈ Icc 1 (N+T) := by
-    have := mem_Icc.mp (hA ha)
-    exact mem_Icc.mpr (by omega)
-  have hc : (Icc 1 (N+T)).card = N+T := by simp [Nat.card_Icc]
-  simpa only [hc, Nat.cast_add] using
-    linear_weight_bound_on hX (by rw [hc]; omega) hS p hp hm
+  simpa only [sum_singleton] using
+    linear_weight_rows {0} (fun _ : ℕ => A) (fun _ _ => hA)
+      (fun _ _ => hS) (by simp) p hp hm
 
 end ErdosSwarm.Erdos30
