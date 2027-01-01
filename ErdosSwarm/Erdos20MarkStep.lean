@@ -34,25 +34,25 @@ def mark (g : α → β) (S : Finset α) (a : β) (x : α) := if x ∈ S then a 
 def Closed (T : Finset (Finset α)) (Ω : Finset (α → β)) :=
   ∀ g ∈ Ω, ∀ A ∈ T, ∀ S ⊆ A, ∀ a, mark g S a ∈ Ω
 
-private theorem decode (T : Finset (Finset α)) (F : Finset β) (a : β) (s : ℕ) (hs : 1 ≤ s)
+private theorem decode (T : Finset (Finset α)) (F : Finset β) (a : β) (b : ℕ) (hb : 1 ≤ b)
     (f : α → β) :
-    ∃ W : Finset α, W.card < 2 * s ∧
-      ((∃ B ∈ T, (rest f F B).card < 2 * s ∧ rest f (insert a F) B = ∅) →
-       ∃ B ∈ T, (rest f F B).card < 2 * s ∧ rest f (insert a F) B = ∅ ∧ W = rest f F B) := by
-  by_cases h : ∃ B ∈ T, (rest f F B).card < 2 * s ∧ rest f (insert a F) B = ∅
+    ∃ W : Finset α, W.card < b ∧
+      ((∃ B ∈ T, (rest f F B).card < b ∧ rest f (insert a F) B = ∅) →
+       ∃ B ∈ T, (rest f F B).card < b ∧ rest f (insert a F) B = ∅ ∧ W = rest f F B) := by
+  by_cases h : ∃ B ∈ T, (rest f F B).card < b ∧ rest f (insert a F) B = ∅
   · obtain ⟨B, hb, hc, he⟩ := h
     exact ⟨_, hc, fun _ => ⟨B, hb, hc, he, rfl⟩⟩
   · exact ⟨∅, by simp; omega, fun he => (h he).elim⟩
 
-private theorem encode (ha : a ∉ F) {A : Finset α} {g : α → β}
-    (old : Good T g F (2 * s) A) (bad : ¬ Good T g (insert a F) s A) :
+private theorem encode {b : ℕ} (ha : a ∉ F) {A : Finset α} {g : α → β}
+    (old : Good T g F b A) (bad : ¬ Good T g (insert a F) s A) :
     ∃ S ⊆ A, s ≤ S.card ∧
-      (∃ B ∈ T, (rest (mark g S a) F B).card < 2 * s ∧
+      (∃ B ∈ T, (rest (mark g S a) F B).card < b ∧
         rest (mark g S a) (insert a F) B = ∅) ∧
-      ∀ B ∈ T, (rest (mark g S a) F B).card < 2 * s →
+      ∀ B ∈ T, (rest (mark g S a) F B).card < b →
         rest (mark g S a) (insert a F) B = ∅ → S ⊆ rest (mark g S a) F B := by
   let R := rest g (insert a F)
-  let U := T.filter fun B => (rest g F B).card < 2 * s ∧ R B ⊆ A
+  let U := T.filter fun B => (rest g F B).card < b ∧ R B ⊆ A
   have hu : U.Nonempty := by
     obtain ⟨B, hb, hc, hs⟩ := old
     exact ⟨B, mem_filter.mpr ⟨hb, hc, fun x hx => hs (mem_filter.mpr
@@ -98,13 +98,13 @@ private noncomputable def undo (f : α → β) (S : Finset α) (T : Finset (Fins
     ((fun x => if h : x ∈ S then p.1 ⟨x, h⟩ else f x), p.2)
 
 omit [DecidableEq β] in
-private theorem undo_le {c : ℕ} (hc : 1 ≤ c) (hT : StrictSpread (c * Fintype.card β) T)
-    (hs : 1 ≤ s) (f : α → β) (S : Finset α) (hd : s ≤ S.card) :
+private theorem undo_le {c : ℕ} (hc : 1 ≤ c) (f : α → β)
+    (S : Finset α) (hd : s ≤ S.card)
+    (sp : (c * Fintype.card β) ^ S.card * #{A ∈ T | S ⊆ A} < T.card) :
     c ^ s * (undo f S T).card ≤ T.card := by
   unfold undo
   apply (Nat.mul_le_mul_left _ card_image_le).trans
   rw [card_product, card_univ, Fintype.card_fun, Fintype.card_coe, ← mul_assoc]
-  have sp := hT S (card_pos.mp (hs.trans hd))
   rw [mul_pow] at sp
   exact (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
     (Nat.pow_le_pow_right hc hd))).trans sp.le
@@ -133,11 +133,13 @@ private theorem large_subsets (W : Finset α) (hw : W.card < 2 * s) :
   omega
 
 /-- A lost pair can be encoded at a coloring which already covers a member. -/
-theorem step_to_hits {c : ℕ} (hc : 1 ≤ c) (hT : StrictSpread (c * Fintype.card β) T)
-    (closed : Closed T Ω) (hs : 1 ≤ s) (ha : a ∉ F) :
-    c ^ s * #{p ∈ Ω ×ˢ T | Good T p.1 F (2 * s) p.2 ∧ ¬ Good T p.1 (insert a F) s p.2} ≤
+theorem step_between_hits {b c : ℕ} (hc : 1 ≤ c) (hb : 1 ≤ b) (hu : b ≤ 2 * s)
+    (hT : ∀ S : Finset α, s ≤ S.card → S.card < b →
+      (c * Fintype.card β) ^ S.card * #{A ∈ T | S ⊆ A} < T.card)
+    (closed : Closed T Ω) (ha : a ∉ F) :
+    c ^ s * #{p ∈ Ω ×ˢ T | Good T p.1 F b p.2 ∧ ¬ Good T p.1 (insert a F) s p.2} ≤
       4 ^ (s - 1) * #{g ∈ Ω | ∃ B ∈ T, ∀ x ∈ B, g x ∈ insert a F} * T.card := by
-  choose W size recover using decode T F a s hs
+  choose W size recover using decode T F a b hb
   let L (f : α → β) := (W f).powerset.filter fun S => s ≤ S.card
   let U f := (L f).biUnion fun S => undo f S T
   let H := Ω.filter fun g => ∃ B ∈ T, ∀ x ∈ B, g x ∈ insert a F
@@ -145,9 +147,11 @@ theorem step_to_hits {c : ℕ} (hc : 1 ≤ c) (hT : StrictSpread (c * Fintype.ca
     apply (Nat.mul_le_mul_left _ card_biUnion_le).trans
     rw [mul_sum]
     refine (sum_le_sum (s := L f) (g := fun _ => T.card)
-      (fun S hS => undo_le hc hT hs f S (mem_filter.mp hS).2)).trans ?_
+      (fun S hS => undo_le hc f S (mem_filter.mp hS).2
+        (hT S (mem_filter.mp hS).2 ((card_le_card
+          (mem_powerset.mp (mem_filter.mp hS).1)).trans_lt (size f))))).trans ?_
     rw [sum_const, smul_eq_mul]
-    exact Nat.mul_le_mul_right _ (large_subsets _ (size f))
+    exact Nat.mul_le_mul_right _ (large_subsets _ ((size f).trans_le hu))
   apply le_trans _ (show c ^ s * (H.biUnion U).card ≤ 4 ^ (s - 1) * H.card * T.card by
     apply (Nat.mul_le_mul_left _ card_biUnion_le).trans
     rw [mul_sum, mul_comm _ H.card, mul_assoc]
@@ -172,23 +176,44 @@ theorem step_to_hits {c : ℕ} (hc : 1 ≤ c) (hT : StrictSpread (c * Fintype.ca
   funext x
   by_cases h : x ∈ S <;> simp [mark, f, h]
 
+
+/-- Full spread gives the dyadic case. -/
+theorem step_to_hits {c : ℕ} (hc : 1 ≤ c) (hT : StrictSpread (c * Fintype.card β) T)
+    (closed : Closed T Ω) (hs : 1 ≤ s) (ha : a ∉ F) :
+    c ^ s * #{p ∈ Ω ×ˢ T | Good T p.1 F (2 * s) p.2 ∧ ¬ Good T p.1 (insert a F) s p.2} ≤
+      4 ^ (s - 1) * #{g ∈ Ω | ∃ B ∈ T, ∀ x ∈ B, g x ∈ insert a F} * T.card :=
+  step_between_hits hc (by omega) le_rfl
+    (fun S lo _ => hT S (card_pos.mp (hs.trans lo))) closed ha
+
 /-- The fraction of pairs lost in halving the residual threshold is at most 1/(4s). -/
-theorem step (hT : StrictSpread (16 * Fintype.card β) T) (hc : Closed T Ω)
+theorem step_between {b : ℕ} (hb : 1 ≤ b) (hu : b ≤ 2 * s)
+    (hT : ∀ S : Finset α, s ≤ S.card → S.card < b →
+      (16 * Fintype.card β) ^ S.card * #{A ∈ T | S ⊆ A} < T.card)
+    (hc : Closed T Ω)
     (hs : 1 ≤ s) (ha : a ∉ F) :
-    4 * s * #{p ∈ Ω ×ˢ T | Good T p.1 F (2 * s) p.2 ∧ ¬ Good T p.1 (insert a F) s p.2}
+    4 * s * #{p ∈ Ω ×ˢ T | Good T p.1 F b p.2 ∧ ¬ Good T p.1 (insert a F) s p.2}
       ≤ Ω.card * T.card := by
   have cost : 4 * s * 4 ^ (s - 1) ≤ 16 ^ s := by
     have h : 4 * s ≤ 4 ^ s := by
+      clear hu hT
       induction s, hs using Nat.le_induction with
       | base => decide
       | succ n hn ih => rw [pow_succ]; omega
     exact (Nat.mul_le_mul h (Nat.pow_le_pow_right (by decide) (Nat.sub_le s 1))).trans
       (by rw [← mul_pow, show (4 : ℕ) * 4 = 16 by decide])
-  have h := step_to_hits (by decide : 1 ≤ 16) hT hc hs ha
+  have h := step_between_hits (by decide : 1 ≤ 16) hb hu hT hc ha
   refine Nat.le_of_mul_le_mul_left ?_ (by positivity : 0 < 4 ^ (s - 1))
   rw [← mul_assoc, mul_comm _ (4 * s)]
   refine (Nat.mul_le_mul_right _ cost).trans (h.trans ?_)
   rw [← mul_assoc]
   exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (card_filter_le _ _))
+
+/-- The fraction of pairs lost in halving the residual threshold is at most 1/(4s). -/
+theorem step (hT : StrictSpread (16 * Fintype.card β) T) (hc : Closed T Ω)
+    (hs : 1 ≤ s) (ha : a ∉ F) :
+    4 * s * #{p ∈ Ω ×ˢ T | Good T p.1 F (2 * s) p.2 ∧ ¬ Good T p.1 (insert a F) s p.2}
+      ≤ Ω.card * T.card := by
+  exact step_between (by omega) le_rfl
+    (fun S lo _ => hT S (card_pos.mp (hs.trans lo))) hc hs ha
 
 end ErdosSwarm.Erdos20.Mark
