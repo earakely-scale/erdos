@@ -1186,6 +1186,7 @@ import ErdosSwarm.Erdos530Marginal.LargeCliques
 import ErdosSwarm.Erdos530Marginal.CliquePartition
 import ErdosSwarm.Erdos530Marginal.OuterCover
 import ErdosSwarm.Erdos530Marginal.OuterCoverK
+import ErdosSwarm.Erdos530Marginal.PopularChain
 import ErdosSwarm.Erdos530Marginal.PopularPair
 import ErdosSwarm.Erdos530Marginal.PopularPath
 import ErdosSwarm.Erdos530Marginal.PopularPower
