@@ -218,6 +218,7 @@ import ErdosSwarm.Erdos1141Mertens
 import ErdosSwarm.Erdos682Dickson
 import ErdosSwarm.Erdos684Lower
 import ErdosSwarm.Erdos20
+import ErdosSwarm.Erdos20Spread
 import ErdosSwarm.Erdos20Lower
 import ErdosSwarm.Erdos20Rado
 import ErdosSwarm.Erdos20LowerF
