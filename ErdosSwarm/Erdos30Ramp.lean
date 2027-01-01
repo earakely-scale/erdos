@@ -16,7 +16,8 @@ namespace ErdosSwarm.Erdos30
 
 open Finset Filter
 
-private theorem ramp (T : ℕ) :
+/-- A probability ramp with explicit mean and a bound on the squared norm. -/
+theorem exists_ramp_kernel (T : ℕ) :
     ∃ p : ℕ → ℝ, (∀ i ≤ T, 0 ≤ p i) ∧
       (∑ i ∈ range (T+1), p i) = 1 ∧
       (∑ i ∈ range (T+1), (i : ℝ) * p i) = T/3 ∧
@@ -129,7 +130,7 @@ theorem h_le_sqrt_add_ramp (N : ℕ) :
   have hJ : 0 < J := by unfold J; positivity
   have hD : 0 < D := by unfold D; positivity
   have ht : 0 < 3*((T : ℝ)+1) := by positivity
-  obtain ⟨p,hp,hm,hmean,hsq⟩ := ramp T
+  obtain ⟨p,hp,hm,hmean,hsq⟩ := exists_ramp_kernel T
   obtain ⟨A,hA,hS,hk⟩ := exists_eq_h N
   have h := linear_weight_bound hA hS p hp hm
   dsimp only at h
