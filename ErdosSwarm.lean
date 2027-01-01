@@ -594,6 +594,7 @@ import ErdosSwarm.Erdos30PsiBounds
 import ErdosSwarm.Erdos30CyclicGap
 import ErdosSwarm.Erdos30GapArcs
 import ErdosSwarm.Erdos30Ramp
+import ErdosSwarm.Erdos30RampTests
 import ErdosSwarm.Erdos30RowBound
 import ErdosSwarm.Erdos30ResidueVariance
 import ErdosSwarm.Erdos30RetainedArcs
