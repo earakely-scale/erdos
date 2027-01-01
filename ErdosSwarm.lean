@@ -250,6 +250,7 @@ import ErdosSwarm.Erdos20ExtremalPairs
 import ErdosSwarm.Erdos20RankTwoExact
 import ErdosSwarm.Erdos20LinkRecurrence
 import ErdosSwarm.Erdos20TripleMeet
+import ErdosSwarm.Erdos20CrossEdges
 import ErdosSwarm.Erdos20TripleExact
 import ErdosSwarm.Erdos20TripleEquality
 import ErdosSwarm.Erdos20Inflation
