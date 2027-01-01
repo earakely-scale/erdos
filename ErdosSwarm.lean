@@ -234,6 +234,7 @@ import ErdosSwarm.Erdos20Growth
 import ErdosSwarm.Erdos20Petals
 import ErdosSwarm.Erdos20Substitution
 import ErdosSwarm.Erdos20PentagonPowers
+import ErdosSwarm.Erdos20Packing
 import ErdosSwarm.Erdos20Subdivision
 import ErdosSwarm.Erdos20FourPetal
 import ErdosSwarm.Erdos20OddCliques
