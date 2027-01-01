@@ -230,6 +230,7 @@ import ErdosSwarm.Erdos20SingleHits
 import ErdosSwarm.Erdos20Amplification
 import ErdosSwarm.Erdos20SpreadReduction
 import ErdosSwarm.Erdos20MarkStep
+import ErdosSwarm.Erdos20MarkMatching
 import ErdosSwarm.Erdos20TraceCover
 import ErdosSwarm.Erdos20TwentyTriples
 import ErdosSwarm.Erdos20Growth
