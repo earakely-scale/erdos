@@ -641,6 +641,7 @@ import ErdosSwarm.Erdos39
 import ErdosSwarm.Erdos39BoundedDifferences
 import ErdosSwarm.Erdos39Compactness
 import ErdosSwarm.Erdos39GapTendsto
+import ErdosSwarm.Erdos39GapWindow
 import ErdosSwarm.Erdos39ZeroDensity
 import ErdosSwarm.Erdos39Extend
 import ErdosSwarm.Erdos39GapSumTriangular
