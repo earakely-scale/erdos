@@ -31,9 +31,11 @@ theorem one : HasBlock 1 1 := by
     by simp, fun _ _ => ⟨(), by simp⟩, ?_⟩
   exact fun _ _ _ _ _ => ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
-/-- An intersecting block gives a strict lower bound on the FC threshold. -/
-theorem lt_f (h : HasBlock n a) (hn : 1 ≤ n) : a < f n 3 := by
-  obtain ⟨α, I, dec, fin, A, rfl, size, -, rigid⟩ := h
+/-- For the threshold bound only rigidity is needed. -/
+theorem lt_f_of_rigid {α I : Type} [DecidableEq α] [Fintype I] (A : I → Finset α)
+    (size : ∀ i, (A i).card = n)
+    (rigid : ∀ i j k, A i ∩ A j = A i ∩ A k → A i ∩ A j = A j ∩ A k → i = j ∧ i = k)
+    (hn : 1 ≤ n) : Fintype.card I < f n 3 := by
   let F : I → Set α := fun i => ↑(A i)
   have inj : Function.Injective F := by
     intro i j e
@@ -62,10 +64,20 @@ theorem lt_f (h : HasBlock n a) (hn : 1 ≤ n) : a < f n 3 := by
       rw [Finset.coe_inter, Finset.coe_inter]
       exact (hk hp hq pq).trans (hk hq hr qr).symm
 
-/-- Substitute an inner block separately at each of the d outer points. -/
-theorem subst (outer : HasBlock d a) (inner : HasBlock n b) :
-    HasBlock (d * n) (a * b ^ d) := by
-  obtain ⟨α, I, decA, finI, A, rfl, sizeA, meetA, rigA⟩ := outer
+/-- An intersecting block gives a strict lower bound on the FC threshold. -/
+theorem lt_f (h : HasBlock n a) (hn : 1 ≤ n) : a < f n 3 := by
+  obtain ⟨α, I, dec, fin, A, rfl, size, -, rigid⟩ := h
+  exact lt_f_of_rigid A size rigid hn
+
+/-- The outer family need not intersect. If it does, the result also intersects. -/
+theorem exists_subst {α I : Type} [DecidableEq α] [Fintype I] (A : I → Finset α)
+    (sizeA : ∀ i, (A i).card = d)
+    (rigA : ∀ i j k, A i ∩ A j = A i ∩ A k → A i ∩ A j = A j ∩ A k → i = j ∧ i = k)
+    (inner : HasBlock n b) :
+    ∃ (γ L : Type) (_ : DecidableEq γ) (_ : Fintype L) (C : L → Finset γ),
+      Fintype.card L = Fintype.card I * b ^ d ∧ (∀ i, (C i).card = d * n) ∧
+      ((∀ i j, (A i ∩ A j).Nonempty) → ∀ i j, (C i ∩ C j).Nonempty) ∧
+      ∀ i j k, C i ∩ C j = C i ∩ C k → C i ∩ C j = C j ∩ C k → i = j ∧ i = k := by
   obtain ⟨β, J, decB, finJ, B, rfl, sizeB, meetB, rigB⟩ := inner
   let D := Σ i : I, (↥(A i) → J)
   let C : D → Finset (α × β) := fun p =>
@@ -104,7 +116,7 @@ theorem subst (outer : HasBlock d a) (inner : HasBlock n b) :
       refine disjoint_left.mpr fun z hx hy => ne (Subtype.ext ?_)
       exact (mem_singleton.mp (mem_product.mp hx).1).symm.trans
         (mem_singleton.mp (mem_product.mp hy).1)
-  · intro p q
+  · intro meetA p q
     have h := meetA p.1 q.1
     rw [← proj p q, image_nonempty] at h
     exact h
@@ -125,6 +137,13 @@ theorem subst (outer : HasBlock d a) (inner : HasBlock n b) :
     rw [show v = u from funext fun x => (eq x).1.symm,
       show w = u from funext fun x => (eq x).2.symm]
     exact ⟨rfl,rfl⟩
+
+/-- Substitute an inner block separately at each of the d outer points. -/
+theorem subst (outer : HasBlock d a) (inner : HasBlock n b) :
+    HasBlock (d * n) (a * b ^ d) := by
+  obtain ⟨α, I, decA, finI, A, rfl, sizeA, meetA, rigA⟩ := outer
+  obtain ⟨γ, L, dec, fin, C, hc, size, meet, rig⟩ := exists_subst A sizeA rigA inner
+  exact ⟨γ, L, dec, fin, C, hc, size, meet meetA, rig⟩
 
 end HasBlock
 
