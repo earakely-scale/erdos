@@ -172,24 +172,102 @@ private theorem small (hn : 0 < n) {b j : ℕ} (hb : b*n ≤ j)
   exact le_trans (le_of_add_le_of_nonneg_left (telescope hn (b*n) d).1.le
     (mul_nonneg (by positivity) (sum_nonneg fun _ _ => sq_nonneg _))) hu
 
+-- Read the head after at most one block, starting at an arbitrary time.
+private theorem read_head {t : ℕ} (j : ℕ) (ht : t ≤ n) :
+    v n (j+t) 0 = v n j t + ∑ k ∈ range t, e n (j+k) := by
+  suffices h : ∀ b i : ℕ, b+i ≤ n →
+      v n (j+b) i = v n j (b+i) + ∑ k ∈ range b, e n (j+k) by
+    simpa using h t 0 ht
+  intro b i hi
+  induction b generalizing i with
+  | zero => simp
+  | succ b ih =>
+    rw [← Nat.add_assoc, step n (j+b) i (mem_range.mpr (by omega)), ih (i+1) (by omega),
+      sum_range_succ, show b+(i+1) = b+1+i by omega, add_assoc]
+
+private theorem sum_bound (hn : 0 < n) (j t : ℕ) (ht : t ≤ n) :
+    |∑ k ∈ range t, e n (j+k)| ≤ (n : ℝ) := by
+  have hs : S n j ≤ n*((n : ℝ)+1)*n := by
+    have h := (telescope hn 0 j).1
+    rw [zero_add,(initial_state n).2.1] at h
+    have h0 : 0 ≤ ∑ k ∈ range j, e n (0+k)^2 := sum_nonneg fun _ _ => sq_nonneg _
+    linarith only [h,mul_nonneg (show (0:ℝ) ≤ n*(n+1) by positivity) h0,
+      Nat.cast_nonneg (α := ℝ) n, sq_nonneg (n:ℝ),show 0 ≤ (n:ℝ)^3 by positivity]
+  have ht' : (t : ℝ) ≤ n := by exact_mod_cast ht
+  have he : (∑ k ∈ range t, e n (j+k)^2) ≤ (n : ℝ) := by
+    apply le_of_mul_le_mul_left _ (show 0 < (n : ℝ)*(n+1) by positivity)
+    have h0 : 0 ≤ S n (j+t) := sum_nonneg fun _ _ => sq_nonneg _
+    linarith only [hs,h0,(telescope hn j t).1]
+  have h := sq_sum_le_card_mul_sum_sq (s := range t) (f := fun k => e n (j+k))
+  rw [card_range] at h
+  apply le_of_sq_le_sq _ (by positivity)
+  rw [sq_abs, pow_two (n : ℝ)]
+  exact h.trans (mul_le_mul ht' he (sum_nonneg fun _ _ => sq_nonneg _) (by positivity))
+
+private theorem error_bound (hn : 0 < n) (j : ℕ) : |e n j| ≤ 2 := by
+  apply le_of_mul_le_mul_left _ (show (0 : ℝ) < n by positivity)
+  rw [← abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n), ← abs_mul, head hn,
+    abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)]
+  by_cases h : j < n
+  · have hj : (j : ℝ)+1 ≤ n := by exact_mod_cast h
+    have hv : |v n 0 j| ≤ (n : ℝ) := by
+      rw [v,if_pos h,abs_le]
+      constructor <;> linarith [Nat.cast_nonneg (α := ℝ) j]
+    have hread := read_head (n := n) 0 h.le
+    rw [zero_add] at hread
+    rw [hread]
+    exact (abs_add_le ..).trans ((add_le_add hv (sum_bound hn 0 j h.le)).trans (by linarith))
+  · obtain ⟨t,rfl⟩ := Nat.exists_eq_add_of_le (le_of_not_gt h)
+    rw [Nat.add_comm n, read_head t le_rfl, end_v, zero_add]
+    exact (sum_bound hn t n le_rfl).trans (by linarith [Nat.cast_nonneg (α := ℝ) n])
+
+-- The initial vector drops by n-1 at its right boundary. Redistributing
+-- the errors changes the comparison by at most two units per step.
+private theorem jump (hn : 0 < n) {h i : ℕ} (hh : h < n) :
+    1 - (4*((h : ℝ)+1)+4*i)/n ≤ (1+e n (n-1-h)) - (1+e n (n+i)) := by
+  let t := n-1-h
+  have ht : t < n := by unfold t; omega
+  have ht' : (t : ℝ)+h+1 = n := by exact_mod_cast (by unfold t; omega : t+h+1 = n)
+  let F (a : ℕ) := ∑ k ∈ range a, e n k
+  have hb (a b : ℕ) : |F (a+b) - F a| ≤ (b : ℝ)*2 := by
+    unfold F
+    rw [sum_range_add,add_sub_cancel_left]
+    exact (abs_sum_le_sum_abs ..).trans (by
+      simpa using sum_le_sum (s := range b) (fun k _ => error_bound hn (a+k)))
+  have ha : v n t 0 = 2*(t : ℝ)+1-n + F t := by
+    simpa [v,ht,F] using read_head 0 ht.le
+  have hc : v n (n+i) 0 = F (n+i) - F i := by
+    rw [Nat.add_comm n i,read_head i le_rfl,end_v,zero_add]
+    simp only [F,sum_range_add,add_sub_cancel_left]
+  have hu := (abs_le.mp (hb t (h+1))).2
+  rw [show t+(h+1) = n by omega,Nat.cast_add,Nat.cast_one] at hu
+  have hl := (abs_le.mp (hb 0 i)).1
+  rw [zero_add,show F 0 = 0 by simp [F]] at hl
+  have hw := (abs_le.mp (hb n i)).2
+  change _ ≤ (1+e n t) - (1+e n (n+i))
+  apply le_of_mul_le_mul_left _ (show (0 : ℝ) < n by positivity)
+  rw [mul_sub,mul_div_cancel₀ _ (by positivity : (n : ℝ) ≠ 0),
+    mul_sub,mul_add (n : ℝ) 1,mul_add (n : ℝ) 1,head hn,head hn]
+  linarith only [ha,hc,hu,hl,hw,ht']
+
 end RampTable
 
 open RampTable in
-/-- A discrete ramp table with exact covering and explicit bounds on its
-total squared mass and individual late entries. -/
-theorem exists_ramp_table {n b m : ℕ} (hn : 0 < n) (hb : b*n ≤ m)
+/-- The ramp table with a lower bound on the drop across index n. -/
+theorem exists_ramp_table_jump {n b m : ℕ} (hn : 0 < n) (hb : b*n ≤ m)
     (hp : (n : ℝ)^3 ≤ 2^b) :
     ∃ q : ℕ → ℝ,
       (∀ j, ∑ i ∈ range n, ((i : ℝ)+1) * q (j+i) = n*((n : ℝ)+1)/2) ∧
       (∑ i ∈ range m, q i ^ 2) ≤ (m : ℝ) - (n-1)/3 + 4 ∧
-      (∀ j ≥ b*n, 1 - 1/(n : ℝ) ≤ q j) := by
+      (∀ j ≥ b*n, 1 - 1/(n : ℝ) ≤ q j) ∧
+      (∀ h < n, ∀ i : ℕ, 1 - (4*((h : ℝ)+1)+4*i)/n ≤ q (n-1-h) - q (n+i)) := by
   have hv (j : ℕ) (hj : b*n ≤ j) (i : ℕ) (hi : i ∈ range n) :
       -1 ≤ v n j i ∧ v n j i ≤ 1 := by
     have hs : v n j i ^ 2 ≤ 1 :=
       (single_le_sum (f := fun k => v n j k ^ 2) (fun _ _ => sq_nonneg _) hi).trans
         (small hn hj hp)
     constructor <;> nlinarith
-  refine ⟨fun i => 1+e n i,cover hn,?_,?_⟩
+  refine ⟨fun i => 1+e n i,cover hn,?_,?_,fun _ hh _ => jump hn hh⟩
   · have hM : M n m ≤ (n : ℝ)*(n+1) := by
       calc
         _ ≤ ∑ i ∈ range n, (i : ℝ)*1 := sum_le_sum fun i hi =>
@@ -208,6 +286,17 @@ theorem exists_ramp_table {n b m : ℕ} (hn : 0 < n) (hb : b*n ≤ m)
     rw [neg_div] at he
     unfold e
     linarith only [he]
+
+/-- A discrete ramp table with exact covering and explicit bounds on its
+total squared mass and individual late entries. -/
+theorem exists_ramp_table {n b m : ℕ} (hn : 0 < n) (hb : b*n ≤ m)
+    (hp : (n : ℝ)^3 ≤ 2^b) :
+    ∃ q : ℕ → ℝ,
+      (∀ j, ∑ i ∈ range n, ((i : ℝ)+1) * q (j+i) = n*((n : ℝ)+1)/2) ∧
+      (∑ i ∈ range m, q i ^ 2) ≤ (m : ℝ) - (n-1)/3 + 4 ∧
+      (∀ j ≥ b*n, 1 - 1/(n : ℝ) ≤ q j) := by
+  obtain ⟨q,hc,hs,ht,_⟩ := exists_ramp_table_jump hn hb hp
+  exact ⟨q,hc,hs,ht⟩
 
 end
 end ErdosSwarm.Erdos30
