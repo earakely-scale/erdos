@@ -591,6 +591,7 @@ import ErdosSwarm.Erdos30GapDebt
 import ErdosSwarm.Erdos30Renewal
 import ErdosSwarm.Erdos30RuzsaGap
 import ErdosSwarm.Erdos30SingerGap
+import ErdosSwarm.Erdos30SingerCover
 import ErdosSwarm.Erdos30SingerIntervals
 import ErdosSwarm.Erdos30PrimePowerIntervals
 import ErdosSwarm.Erdos30TwoIntervalBounds
