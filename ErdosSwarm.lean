@@ -425,6 +425,7 @@ import ErdosSwarm.Erdos28Scales
 import ErdosSwarm.Erdos28SearchCriterion
 import ErdosSwarm.Erdos28StartZero
 import ErdosSwarm.Erdos28SidonPrefixes
+import ErdosSwarm.Erdos28ShiftEnergy
 import ErdosSwarm.Erdos28SidonSumsetDensity
 import ErdosSwarm.Erdos28SparseProgressions
 import ErdosSwarm.Erdos28SquareTail
