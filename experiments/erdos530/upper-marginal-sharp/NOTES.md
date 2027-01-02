@@ -140,7 +140,7 @@ A maximum rule has conflict edges A–B inside K∩R (§1). Two repairs were tri
 
 Suppose Lemma 1 holds for the maximum rule with constant c(q) in place of d(q). The upper-push chain is otherwise unchanged: Lemma 2 uses Lemma 1 for that one rule, with endpoint weights and with unit weights.
 Then E α(G_q)/m ≤ √c(q), and the coefficient is √(c(q)/q).
-- At c = q/(2−q) this is 1/√(2−q), which decreases to **1/√2 ≈ 0.70711** as q → 0. Today's value is √((2+q³)/3) → √(2/3).
+- At c = q/(2−q) this is 1/√(2−q), which decreases to **1/√2 ≈ 0.70711** as q → 0. The bound from Lemma 1 as proved is √((2+q³)/3) → √(2/3).
 - More generally, any c with lim c(q)/q = κ < 2/3 gives √κ.
 
 The factor 2 in Lemma 2 is tight term by term:
@@ -149,6 +149,8 @@ The factor 2 in Lemma 2 is tight term by term:
 - So (6) cannot improve by sharper packing alone. A cross multiplicity of 1 would replace 2|A₀| by |A₀| + |D(S)| ≤ |A₀| + α(G)²/2, which brings back the dependence on x = α(G)/m that the chain avoids.
 
 Whether the whole chain is tight is open. It would be tight for a terminal graph that is clique-like for Lemma 1 and Sidon-like for the window; with the clique constant, that would make 1/√2 the limit of this method.
+
+The graph inequality remains of interest independently of #530. The random-sample theorem gives the stronger upper bound 0.63818 for the limsup by taking the retention probability to zero after the interval limit. See [He, Theorem 1.1 and §3, building on Yang, Theorem 1.3 and Lemma 4.7](../upper-flat-components/NOTES.md#7-context-and-scope).
 
 ## 8. Other negative results
 

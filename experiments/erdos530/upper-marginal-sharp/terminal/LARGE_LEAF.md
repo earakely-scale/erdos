@@ -1,6 +1,6 @@
 # LARGE_LEAF: as K → ∞ only leaves with |U| ≍ √K·m matter, and few labels carry their popular edges
 
-Erdős #530, BOUND P9el, task t-abcf09d96a. It narrows the deletion hypothesis of [CONDITIONAL](CONDITIONAL.md). **No unconditional bound for #530 changes: the constant stays √(2/3).**
+Erdős #530, BOUND P9el, task t-abcf09d96a. It narrows the deletion hypothesis of [CONDITIONAL](CONDITIONAL.md). A separate argument gives the stronger 0.63818 upper bound for #530 without any deletion hypothesis, by taking the density to zero in the random-sample theorem. See [He, Theorem 1.1 and §3, building on Yang, Theorem 1.3 and Lemma 4.7](../../upper-flat-components/NOTES.md#7-context-and-scope).
 
 Labels: **[paper proof]** is proved here, **[cited: file §]** is proved in the named file, **[exact computation]** is asserted by [large_leaf_check.py](large_leaf_check.py) ([log](large_leaf_check.log)), **[open]** is not proved.
 

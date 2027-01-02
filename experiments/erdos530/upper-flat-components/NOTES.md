@@ -10,6 +10,14 @@ $$
 $$
 Here $0<q<1$. The discrete maximum exists since the terms tend to zero.
 
+**Attribution.** The sharp random-sample theorem is due to
+[Jialin He, Theorem 1.1 and §3](https://github.com/jeffreyhe2048/deferred-container-applications)
+using [Tianchi Yang's deferred containers, Theorem 1.3 and Lemma 4.7](https://arxiv.org/pdf/2611.39808v1).
+We obtained the result independently. He's coefficient on the scale $\sqrt M$
+is $\beta(q)=\sqrt q\,F(q)$. The step for Erdős #530 is to choose a sample
+of the required size and then let $q$ decrease to zero. Neither preprint
+states this consequence. See [§7](#7-context-and-scope) for the comparison.
+
 **Theorem (paper proof).** Let $B_M$ be obtained by retaining each point of
 $[M]$ independently with probability $q$. For every fixed $q$ and every
 $\kappa>\sqrt q F(q)$, there is $c>0$ such that, for all sufficiently large $M$,
@@ -29,8 +37,8 @@ $$
 
 The matching lower bound for the **random samples** comes from Singer
 sections [upper-hosts, Proposition 3](../upper-hosts/NOTES.md). The optimal
-constant for arbitrary sets remains open. The new ingredient in the upper
-bound is to fix the refinement level before sending $M$ to infinity. This
+constant for arbitrary sets remains open. In the upper bound we fix the
+refinement level before sending $M$ to infinity. This
 leaves room in the probability estimate to pay for all records. It also
 makes almost all connected components of the popular edges into cliques of
 the original graph. We can then divide each component's hit probability
@@ -318,10 +326,36 @@ sed 's/0.6381726863389515/0.63817268633895145/' check.py | python3 -ISBO -
 
 ## 7. Context and scope
 
+Tianchi Yang, [*Hypergraph containers with deferred constraints*](https://arxiv.org/abs/2611.39808v1)
+(29 November 2026), Theorem 1.3, determines the number of Sidon subsets
+of $[M]$ up to a factor $\exp(o(\sqrt M))$. The weighted Erdős–Turán
+estimate in [Lemma 4.7](https://arxiv.org/pdf/2611.39808v1#page=19)
+assigns weight $|P|^{-1/2}$ to each site of a small part $P$ and bounds
+the sum of $\sqrt{|P|}$ over those parts by $(1+o(1))\sqrt M$.
+Compare the distance and window estimates in §3.
+
+Jialin He, [*Sidon Sets in Random Hosts with Random Weights*](https://github.com/jeffreyhe2048/deferred-container-applications/blob/main/Sidon_Sets_in_Random_Hosts_with_Random_Weights.pdf)
+(paper 5, 1 December 2026), applies Yang's method to random hosts.
+Theorem 1.1 gives the sharp size in $[M]_q$ for fixed $q$, including
+the exponential upper tail in (1). Section 3 treats uniform samples of
+size $\lfloor qM\rfloor$. The two normalizations agree since
+$$
+ \beta(q)=\max_{t\ge1,\ t\in\mathbb N}\frac{1-(1-q)^t}{\sqrt t}
+         =\sqrt q\,F(q).
+$$
+These results predate the independent argument above. Both works are
+preprints, as yet unrefereed.
+
+For #530 it suffices to take $q=1/K$ and $M=KN$ in He's fixed-size result.
+Some $N$-point sample then has $s(B)\le(F(1/K)+o(1))\sqrt N$.
+Taking $N\to\infty$ first and then $K\to\infty$ gives (2), including
+the weaker $1/\sqrt2$ upper bound. This use of the theorem requires no
+estimate for a density varying with $M$. Neither preprint states the
+bound for $\ell(N)$.
+
 Phal and Gemini, *An Upper Bound Below $\sqrt N$ for Guaranteed Sidon
 Subsets of $N$-Element Sets*, §1 (Formal Conjectures PR #8984), give
-the earlier strict upper bound and the real-set convention. The
-refinement and the comparisons used here are the swarm's. For Singer
+the earlier strict upper bound and the real-set convention. For Singer
 covering and the $1/(3\sqrt3)$ lower bound see Bailleul and Riblet,
 [arXiv:2605.03181](https://arxiv.org/abs/2605.03181). The earliest
 $2/(3\sqrt3)$ lower bound found in the supplied references is the

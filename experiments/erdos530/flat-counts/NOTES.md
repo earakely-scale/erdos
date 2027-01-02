@@ -48,8 +48,15 @@ For (3) it gives a single possible contribution with probability $h_q(t)$.
 A cyclic Sidon set with $t$ copies of each residue realizes these local
 choices simultaneously. The input from the swarm is the
 [flat-component proof](../upper-flat-components/NOTES.md), §§1–4.
-Below, Lean-checked inputs are identified by name. All new deductions are
-on paper. The finite tests in §7 are separate.
+Below, Lean-checked inputs are identified by name. The deductions here
+are on paper. The finite tests in §7 are separate.
+
+**Prior work.** [Tianchi Yang, Theorem 1.3 and Lemma 4.7](https://arxiv.org/pdf/2611.39808v1)
+already gives the count at $z=1$ and the weighted Erdős–Turán estimate
+behind the square-root bound. [Jialin He, Corollary 3.2](https://github.com/jeffreyhe2048/deferred-container-applications)
+treats the weighted partition function. He's sharp random-sample theorem
+(Theorem 1.1 and §3) concerns the typical size of a largest Sidon subset.
+For its consequence for #530 see [the comparison in §7](../upper-flat-components/NOTES.md#7-context-and-scope).
 
 ## 1. A cover with a square-root budget
 
@@ -375,5 +382,6 @@ For the general lower bound in #530 the earliest proof of $2/(3\sqrt3)$
 in the supplied sources is the [October 2026 sidon-palomar report](https://github.com/xinjiegit/sidon-palomar/blob/7a3e0ae77/docs/research-report.tex).
 See also [Park's independent argument](https://doi.org/10.5281/zenodo.24528338).
 Neither that lower bound nor the worst-case upper bound for #530 changes
-here. The literature check was limited to the available offline files.
+here. The two preprints cited in the introduction came to our attention
+after the independent derivation above.
 No priority claim is made.

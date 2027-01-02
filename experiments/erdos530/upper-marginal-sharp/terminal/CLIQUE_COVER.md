@@ -8,7 +8,7 @@ Task t-1402a5b93a (P9ek), for the conditional 1/√2 theorem of [CONDITIONAL.md]
 3. **Line graphs of simple graphs: η(δ) = δ** for every δ, with equality on K_{2m+1} at δ = 1/(2m) (§3).
 4. What this leaves for the final leaves of the refinement is stated as an **[open]** question (§4).
 
-**No unconditional #530 bound changes. The constant stays √(2/3).** Section 4(a) links to the Lean proof of the dense-core reduction.
+Section 4(a) links to the Lean proof of the dense-core reduction. For #530 the stronger 0.63818 upper bound follows on paper from the random-sample theorem without this clique-cover hypothesis. See [He, Theorem 1.1 and §3, building on Yang, Theorem 1.3 and Lemma 4.7](../../upper-flat-components/NOTES.md#7-context-and-scope).
 
 Labels: **[paper proof]** is proved here; **[cited]** is proved in the named file; **[exact computation]** is `clique_cover_check.py` (log `clique_cover_check.log`); **[open]** is not proved.
 

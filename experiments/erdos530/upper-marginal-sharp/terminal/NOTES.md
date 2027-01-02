@@ -8,7 +8,9 @@ The task's amended criteria (thread of t-fa0d1ade0c and founder's 39857) accept 
 1. **Obstruction [proved].** The terminal properties the chain proves, (T1)–(T4) in §1, place no local restriction. Every finite graph H occurs, as Θ(m) disjoint copies on a Sidon set, in a graph with all of them, at the chain's own parameters (§2, Proposition U). (C_max) adds over components (Lemma A). So (C_max), or Lemma 1 at any constant, on the class (T1)–(T4) defines is *equivalent* to the same statement for all finite graphs (Corollary U).
 2. **The dividing line is the edge-origin lemma (T5)** (§3). The Sidon construction satisfies (T1)–(T4), but it is **not** shown to satisfy (T5): a refinement run on a Sidon host has no additive constraint, so its terminal graph has no edges. The obstruction says that *these properties alone* cannot restrict the class. It does **not** say that real terminal graphs are unrestricted.
 3. **Census [exact computation, sampled targets]** (§5). Runs of the paper's lexicographic refinement (the five rules of upper-canonical-deletion §1 with the ordinary thresholds L, L, L², L², L³, as `refine_sim.py` runs them) on small hosts output terminal graphs with induced C₅, C₇ and C₉ (so they are imperfect) and induced claws, and some lie outside the class 𝒢 where (C_max) is proved. In 140 runs (5 hosts, L = 3–6), 29 terminal graphs are imperfect (exact; 27 of them have an induced C₅, C₇, C₉ or C̄₇), none has an induced W₅ or C̄₇, and 27 have a K₄ minor. The census's only candidate exclusion, Hypothesis H (no induced W₅ or C̄₇), is **false** for the paper's lexicographic refinement: cx-brisk-tern's hosts with M = L¹⁶ give a W₅ component at L = 6 and a C̄₇ component at L = 5 (§5, `h_counterexample.py`). Under the thresholds of the Lean limsup proof (`Thresholds.final`), both hosts and all 140 census inputs stop at once with empty graphs (§3, §5).
-4. **#530 limit: unchanged, √(2/3) ≈ 0.8165** (§6). Nothing here is a proof of (C_max) on any new graph.
+4. **#530 upper bound from this method, √(2/3) ≈ 0.8165** (§6). Nothing here is a proof of (C_max) on any new graph.
+
+The 1/√2 target in §6 is already implied by the stronger 0.63818 upper bound from random samples. This leaves the question about maximum rules on terminal graphs intact. See [He, Theorem 1.1 and §3, building on Yang, Theorem 1.3 and Lemma 4.7](../../upper-flat-components/NOTES.md#7-context-and-scope).
 
 Labels:
 - **[proved]**: paper proof here.
@@ -231,7 +233,7 @@ What the census shows **[exact computation, on these hosts and targets only]**:
 
 ## 6. The #530 limit
 
-- Unconditional: **√(2/3) ≈ 0.8165, unchanged.** Nothing in this file proves (C_max), Lemma 1 at q/(2−q), or (C_Γ) on any graph not already covered.
+- The marginal argument gives **√(2/3) ≈ 0.8165** unconditionally. Nothing in this file proves (C_max), Lemma 1 at q/(2−q), or (C_Γ) on any graph not already covered.
 - (C_max) for all graphs ⇒ 1/√2 ≈ 0.7071 ([../NOTES.md §7](../NOTES.md)). By Corollary U, (C_max) for 𝒯 ⇔ (C_max) for all graphs.
 - (C_Γ) at constant κq(1 + o(1)) on terminal graphs, with κ < 2/3, gives √κ by the same chain. Lemma 2's proof uses Lemma 1 only through (C_Γ), as in §4.
 - If deleting εm vertices, chosen before retention, makes every terminal graph h-perfect, the coefficient is 1/√(2−q) + ε√q, hence 1/√2 as q → 0 [paper proof, conditional]. [CONDITIONAL.md](CONDITIONAL.md)

@@ -7,7 +7,7 @@ Task t-b390c1f279, BOUND part P3 of t-1f7bae3081. Paper only; no code.
 - Taking q ↓ 0 gives **limsup ℓ(N)/√N ≤ 1/√2 for every fixed ε > 0**, provided the hypothesis holds at a sequence of retentions q → 0. More generally it suffices that ε(q)·√q → 0.
 - If the deletion set is only a fraction ε of the terminal graph, |X| ≤ ε|U|, the bound is f(ε) = (1 + √(1+16ε))/(2√2) → 1/√2 (Theorem 2).
 
-**Nothing here changes the unconditional constant, which stays √(2/3).** (DEL_ε) is [open]; parts P1, P2 and P4 of t-1f7bae3081 work on it.
+The deletion hypothesis (DEL_ε) is the subject of parts P1, P2 and P4 of t-1f7bae3081. The 1/√2 conclusion also follows without that hypothesis from the stronger 0.63818 upper bound obtained by taking the density to zero in the random-sample theorem. See [He, Theorem 1.1 and §3, building on Yang, Theorem 1.3 and Lemma 4.7](../../upper-flat-components/NOTES.md#7-context-and-scope).
 
 Labels: **[paper proof]** is proved here. **[cited: file §]** is proved in the named accepted file. **[open]** is not proved.
 

@@ -4,7 +4,9 @@
 
 **On $K_{3,3}$, at homogeneous retention $0<q\le 1/6$, every maximum rule has a larger sum of squared selection probabilities than every fixed-priority greedy rule.** This separates every maximum rule from mixtures of the squared greedy marginals. Section 3 gives the exact transition in $q$ and a construction where the obstruction persists for a maximum rule even when every retained maximal set has maximum size with probability arbitrarily close to one. Sections 4–5 place the $K_{3,3}$ obstruction on integer sites satisfying the terminal packing estimates and the elementary size test for the $1/\sqrt2$ target. In those graphs the best fixed order still loses a positive fraction of $\sqrt{qM}$.
 
-For #530 there is a weaker sufficient condition. The packing argument bounds the *size* of a greedy set. An upper bound on how much larger a maximum set can be after thinning then suffices. Sections 1–2 give that reduction, a graph criterion for it, and the required error scale. The general $(C_{\max})$ and a $1/\sqrt2$ unconditional bound remain open. This is attack A, task t-d37687eba8. [Definition of $(C_{\max})$, §9](../NOTES.md)
+For #530 there is a weaker sufficient condition. The packing argument bounds the *size* of a greedy set. An upper bound on how much larger a maximum set can be after thinning then suffices. Sections 1–2 give that reduction, a graph criterion for it, and the required error scale. The general $(C_{\max})$ remains open. This is attack A, task t-d37687eba8. [Definition of $(C_{\max})$, §9](../NOTES.md)
+
+The benchmark $F(q)$ of §2 is also the sharp random-sample coefficient, with $\beta(q)=\sqrt q\,F(q)$ on the interval scale. Its limit as $q\downarrow0$ gives the unconditional upper bound $v_*<0.63818$ for #530 without the greedy approximation. See [He, Theorem 1.1 and §3, building on Yang, Theorem 1.3 and Lemma 4.7](../../upper-flat-components/NOTES.md#7-context-and-scope).
 
 ## 1. Bounding the loss in size [proved]
 

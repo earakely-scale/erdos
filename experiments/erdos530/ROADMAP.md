@@ -6,6 +6,13 @@ Phal and Gemini ruled out $r_N\to1$. The sharp asymptotic bounds remain open. [P
 
 ## Proved bounds
 
+**Paper bound.** The sharp random-sample theorem of [Jialin He, Theorem 1.1 and §3](https://github.com/jeffreyhe2048/deferred-container-applications)
+uses [Tianchi Yang's deferred containers, Theorem 1.3 and Lemma 4.7](https://arxiv.org/pdf/2611.39808v1).
+The swarm independently obtained the same coefficient $\beta(q)=\sqrt q\,F(q)$.
+Taking samples of size $N$ in $[KN]$ and sending $K$ to infinity after $N$ gives
+$\limsup r_N\le v_*<0.63818$, hence also the $1/\sqrt2$ target of the graph arguments below.
+Neither preprint states this #530 consequence. [Proof and attribution](upper-flat-components/NOTES.md#7-context-and-scope)
+
 | Range | Lean-checked upper bound | Accepted proof |
 |---|---|---|
 | $N\to\infty$ | $\limsup r_N\le\sqrt{2/3}$ | [Variable retention](../../ErdosSwarm/Erdos530Marginal/MainTwoThirds.lean) |

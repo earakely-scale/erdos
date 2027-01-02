@@ -50,6 +50,8 @@ Lemma 2 is applied with \(I\) a **maximum** independent set of \(G_q\), ties bro
 
 [conditional, not proved] If Lemma 1 held at \(q/(2-q)\) for the maximum rule, the same chain would give the coefficient \(1/\sqrt{2-q}\), and \(1/\sqrt2\approx0.7071\) as \(q\to0\) (REDTEAM remark). That question stays with t-fa0d1ade0c.
 
+The restriction to greedy rules matters for this proof. The stronger 0.63818 upper bound follows separately from the sharp random-sample theorem by taking the density to zero after the interval limit. See [He, Theorem 1.1 and §3, building on Yang, Theorem 1.3 and Lemma 4.7](../../upper-flat-components/NOTES.md#7-context-and-scope).
+
 ## Exact checks [computed]
 
 [check_greedy.py](check_greedy.py) uses only Fractions and integer polynomial coefficients.

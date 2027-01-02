@@ -46,6 +46,8 @@ A second-order expansion at q = 1 − ε points the same way. Any rule that drop
 
 **Remark (not a claim):** if Lemma 1 held with the clique constant q/(2−q), the same chain would give the coefficient 1/√(2−q), and so 1/√2 as q → 0. Nothing tested here exceeds that constant.
 
+**Later context.** The random-sample theorem gives the stronger 0.63818 limsup bound for #530 independently of this conjecture about Lemma 1. See [He, Theorem 1.1 and §3, building on Yang, Theorem 1.3 and Lemma 4.7](../upper-flat-components/NOTES.md#7-context-and-scope).
+
 ## A2: exact maxima on small hosts
 
 Four hosts (seeds 1–4) per row. CaDiCaL had 150 s per call.

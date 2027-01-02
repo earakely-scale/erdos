@@ -62,6 +62,8 @@ For a five-wheel put $x=1/5$ at the hub and $x=2/5$ on the rim. Clique sums are 
 \]
 This disproves the proposed $o(m)$ deletion bound on unrestricted final inputs. The accepted absorption theorem has a weaker sufficient hypothesis on graphs from the full chain. At retention $q$, its bound with a uniform budget $\varepsilon m$ is $1/\sqrt{2-q}+\varepsilon\sqrt q$ under the target-density hypothesis of Theorem 1. A fixed $\varepsilon$, or even $\varepsilon(q)\sqrt q\to0$, suffices along $q\downarrow0$. A positive constant deletion density is compatible with that route to $1/\sqrt2$. [Conditional deletion theorem, §2](../upper-marginal-sharp/terminal/CONDITIONAL.md)
 
+The obstruction concerns deletion. The sharp random-sample theorem gives the stronger 0.63818 upper bound for #530 without deleting vertices to reach h-perfect graphs. See [He, Theorem 1.1 and §3, building on Yang, Theorem 1.3 and Lemma 4.7](../upper-flat-components/NOTES.md#7-context-and-scope).
+
 For every sufficiently large ambient $M$, Bertrand's postulate gives a prime $p$ with $\lfloor m/16\rfloor<p\le2\lfloor m/16\rfloor$. Use $L$ and $T$ from the actual ambient $m=\sqrt M$. Now $8p\le m<16p$, so the same estimates apply, all sites still lie in $[1,M]$, and $t\ge m/320-1$. The ratio $1/160$ above is along the specified prime subsequence. [Mathlib's Bertrand theorem](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Bertrand.html#Nat.exists_prime_lt_and_le_two_mul)
 
 ## 4. A restriction from the preceding reduction
