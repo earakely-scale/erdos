@@ -592,6 +592,7 @@ import ErdosSwarm.Erdos36Upper
 import ErdosSwarm.Erdos30Chebyshev
 import ErdosSwarm.Erdos30CosetBound
 import ErdosSwarm.Erdos30CoverHoles
+import ErdosSwarm.Erdos30CoverShift
 import ErdosSwarm.Erdos311Chebyshev
 import ErdosSwarm.Erdos30FactorialWeights
 import ErdosSwarm.Erdos30PsiBounds
