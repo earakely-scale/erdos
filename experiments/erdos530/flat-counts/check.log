@@ -1,0 +1,16 @@
+t=4 certified, 1.160964 < log_2(5)/2 < 1.160965
+1.061 < log_2(7)/sqrt(7) < 1.062
+q=585787/1000000 t=1 certified for exp(lambda)=3/2,2,4
+q=2/3 t=1 certified for exp(lambda)=3/2,2,4
+q=186757/216000 t=1 certified for exp(lambda)=3/2,2,4
+q=9/10 t=1 certified for exp(lambda)=3/2,2,4
+M=0..16 counts by sums and differences: 1 2 4 7 13 22 36 57 91 140 216 317 463 668 962 1359 1919
+Seven-position nonempty Sidon subsets checked: 56
+M= 4 v= 3 t=1 sections=  4 Sidon=  13 maximal=   3 masks=16
+M= 7 v= 3 t=2 sections=  9 Sidon=  57 maximal=  20 masks=128
+M=10 v= 3 t=3 sections= 16 Sidon= 216 maximal=  64 masks=1024
+M=13 v= 3 t=4 sections= 25 Sidon= 668 maximal= 238 masks=8192
+M=16 v= 3 t=5 sections= 36 Sidon=1919 maximal= 504 masks=65536
+M= 9 v= 7 t=1 sections=  8 Sidon= 140 maximal=  36 masks=512
+M=16 v= 7 t=2 sections= 27 Sidon=1919 maximal= 504 masks=65536
+M=14 v=13 t=1 sections= 16 Sidon= 962 maximal= 294 masks=16384
