@@ -606,6 +606,7 @@ import ErdosSwarm.Erdos30Ramp
 import ErdosSwarm.Erdos30RampTable
 import ErdosSwarm.Erdos30BoxRamp
 import ErdosSwarm.Erdos30ResiduePairs
+import ErdosSwarm.Erdos30ResidueGain
 import ErdosSwarm.Erdos30RampTests
 import ErdosSwarm.Erdos30RowBound
 import ErdosSwarm.Erdos30ResidueVariance
