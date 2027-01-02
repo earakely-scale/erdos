@@ -44,18 +44,6 @@ private theorem square_sum {α : Type*} (P : Finset α) (f : α → ℕ)
   · rename_i he; rw [he]
   · rfl
 
-private theorem weighted_sq {X : Finset ℕ} (L R u v : ℕ → ℝ) (J : ℝ)
-    (hL : ∀ x ∈ X, 0 ≤ L x) (hR : ∀ x ∈ X, 0 ≤ R x)
-    (hm : ∑ x ∈ X, (L x + R x) = J^2) :
-    (∑ x ∈ X, (L x * u x + R x * v x))^2 ≤
-      J^2 * ∑ x ∈ X, (L x * u x ^ 2 + R x * v x ^ 2) := by
-  rw [← hm]
-  refine sum_sq_le_sum_mul_sum_of_sq_le_mul X (fun x hx => add_nonneg (hL x hx) (hR x hx))
-    (fun x hx => add_nonneg (mul_nonneg (hL x hx) (sq_nonneg _))
-      (mul_nonneg (hR x hx) (sq_nonneg _))) ?_
-  intro x hx
-  linarith only [mul_nonneg (mul_nonneg (hL x hx) (hR x hx)) (sq_nonneg (u x - v x))]
-
 private abbrev Cell := ℕ × ℕ
 
 /-- The two kernel indices determine a collision off the diagonal. -/
@@ -112,7 +100,7 @@ private theorem prefixCount_add (X : Finset ℕ) {a i : ℕ}
 
 /-- Charge only the index pairs in C, provided they include every collision
 of two distinct marks. This keeps the charge localized to one row. -/
-private theorem linear_weight_slots {A X : Finset ℕ} {T : ℕ}
+private theorem linear_weight_mass_slots {A X : Finset ℕ} {T : ℕ}
     (hX : ∀ a ∈ A, ∀ i ≤ T, a+i ∈ X) (hT : T ≤ X.card)
     (hS : IsSidon (A : Set ℕ)) (p : ℕ → ℝ) (hp : ∀ i ≤ T, 0 ≤ p i)
     (hm : ∑ i ∈ range (T+1), p i = 1)
@@ -122,8 +110,11 @@ private theorem linear_weight_slots {A X : Finset ℕ} {T : ℕ}
     (hc : C ⊆ range (T+1) ×ˢ range (T+1)) :
     let J : ℝ := X.card
     let D := J + T - 2 * ∑ i ∈ range (T+1), (i : ℝ) * p i
-    (A.card : ℝ)^2 * D^2 ≤
-      J^2 * ((∑ z ∈ C, (J+T-z.1-z.2) * (p z.1 * p z.2)) +
+    ∃ w : ℕ → ℝ, (∀ x ∈ X, 0 ≤ w x) ∧
+      (∑ x ∈ X, w x) = A.card * D ∧
+      (∀ B ⊆ A, ∀ Y ⊆ X, (∀ a ∈ B, ∀ i ≤ T, a+i ∈ Y) →
+        B.card * D ≤ ∑ x ∈ Y, w x) ∧
+      (∑ x ∈ X, w x ^ 2) ≤ J * ((∑ z ∈ C, (J+T-z.1-z.2) * (p z.1 * p z.2)) +
         A.card * (J+T) * ∑ i ∈ range (T+1), p i ^ 2) := by
   intro J D
   let I := range (T+1)
@@ -144,26 +135,67 @@ private theorem linear_weight_slots {A X : Finset ℕ} {T : ℕ}
     rw [prefixCount_add X (fun j hj => hX a ha j (hj.trans hi)), Nat.cast_add]
   let u := smooth P f (p ∘ Prod.snd)
   let v := smooth P g (p ∘ Prod.snd)
-  have hw : ∑ x ∈ X, (L x + R x) = J^2 := by
-    simp [L,R,J,pow_two]
-  have cs := weighted_sq L R u v J (fun x _ => sub_nonneg.mpr
-    (Nat.cast_le.mpr (card_filter_le _ _))) (fun x _ => Nat.cast_nonneg _) hw
-  have mass : (∑ x ∈ X, (L x * u x + R x * v x)) = A.card * D := by
+  have hl (x : ℕ) : 0 ≤ L x := sub_nonneg.mpr (Nat.cast_le.mpr (card_filter_le _ _))
+  have hr (x : ℕ) : 0 ≤ R x := Nat.cast_nonneg _
+  let w (x : ℕ) := L x * u x + R x * v x
+  have pos (x : ℕ) : 0 ≤ w x := by
+    have aux (l : Cell → ℕ) : 0 ≤ smooth P l (p ∘ Prod.snd) x := by
+      apply sum_nonneg
+      intro r hr'
+      exact ite_nonneg (hp _ (bounds r hr').2) le_rfl
+    exact add_nonneg (mul_nonneg (hl x) (aux f)) (mul_nonneg (hr x) (aux g))
+  have step (a : ℕ) (ha : a ∈ A) : ∑ i ∈ I,
+      (L (f (a,i)) * p i + R (g (a,i)) * p i) = D := by
+    calc
+      _ = ∑ i ∈ I, ((J+T)*p i - 2*((i : ℝ)*p i)) := by
+        apply sum_congr rfl
+        intro i hi
+        have ht := Nat.le_of_lt_succ (mem_range.mp hi)
+        simp only [L,R,f,g,rank a ha i ht,rank a ha _ (Nat.sub_le T i),Nat.cast_sub ht]
+        ring
+      _ = D := by rw [sum_sub_distrib, ← mul_sum, ← mul_sum, hm, mul_one]
+  -- Restrict the output before summing by mark, retaining every full window.
+  have restricted (Y : Finset ℕ) (hY : Y ⊆ X) :
+      ∑ x ∈ Y, w x = ∑ a ∈ A, ∑ i ∈ I,
+        ((if f (a,i) ∈ Y then L (f (a,i)) else 0) * p i +
+         (if g (a,i) ∈ Y then R (g (a,i)) else 0) * p i) := by
+    have eq : X.filter (· ∈ Y) = Y := by ext; simp [and_iff_right_of_imp (@hY _)]
+    rw [← eq, sum_filter, eq]
+    have split (x : ℕ) : (if x ∈ Y then w x else 0) =
+        (if x ∈ Y then L x else 0)*u x + (if x ∈ Y then R x else 0)*v x := by
+      by_cases h : x ∈ Y <;> simp [h,w]
+    simp only [split,u,v,sum_add_distrib]
+    rw [linear_sum P f _ (fun x => if x ∈ Y then L x else 0) hf,
+        linear_sum P g _ (fun x => if x ∈ Y then R x else 0) hg,
+        ← sum_add_distrib, sum_product]
+    simp only [Function.comp_apply, sum_add_distrib]
+  have mass : (∑ x ∈ X, w x) = A.card * D := by
+    unfold w u v
     rw [sum_add_distrib, linear_sum P f _ L hf, linear_sum P g _ R hg,
       ← sum_add_distrib, sum_product]
     simp only [Function.comp_apply]
-    have step (a : ℕ) (ha : a ∈ A) : ∑ i ∈ I,
-        (L (f (a,i)) * p i + R (g (a,i)) * p i) = D := by
-      calc
-        _ = ∑ i ∈ I, ((J+T)*p i - 2*((i : ℝ)*p i)) := by
-          apply sum_congr rfl
-          intro i hi
-          have ht := Nat.le_of_lt_succ (mem_range.mp hi)
-          simp only [L,R,f,g,rank a ha i ht,rank a ha _ (Nat.sub_le T i),Nat.cast_sub ht]
-          ring
-        _ = D := by rw [sum_sub_distrib, ← mul_sum, ← mul_sum, hm, mul_one]
-    simpa only [sum_const,nsmul_eq_mul] using
-      sum_congr (s₁ := A) rfl step
+    simpa only [sum_const,nsmul_eq_mul] using sum_congr (s₁ := A) rfl step
+  refine ⟨w,fun x _ => pos x,mass,?_,?_⟩
+  · intro B hB Y hY hy
+    rw [restricted Y hY]
+    let W (a : ℕ) := ∑ i ∈ I,
+      ((if f (a,i) ∈ Y then L (f (a,i)) else 0) * p i +
+       (if g (a,i) ∈ Y then R (g (a,i)) else 0) * p i)
+    have eq (a : ℕ) (ha : a ∈ B) : W a = D := by
+      rw [← step a (hB ha)]
+      apply sum_congr rfl
+      intro i hi
+      rw [if_pos (show f (a,i) ∈ Y from hy _ ha i (Nat.le_of_lt_succ (mem_range.mp hi))),
+        if_pos (show g (a,i) ∈ Y from hy _ ha _ (Nat.sub_le _ _))]
+    have nonneg (a : ℕ) : 0 ≤ W a := by
+      apply sum_nonneg
+      intro i hi
+      have hi' := hp i (Nat.le_of_lt_succ (mem_range.mp hi))
+      exact add_nonneg (mul_nonneg (ite_nonneg (hl _) le_rfl) hi')
+        (mul_nonneg (ite_nonneg (hr _) le_rfl) hi')
+    have hle := sum_le_sum_of_subset_of_nonneg (f := W) hB (fun a _ _ => nonneg a)
+    rw [sum_congr rfl eq,sum_const,nsmul_eq_mul] at hle
+    exact hle
   let F (z : ℕ × ℕ) := (J+T-z.1-z.2) * (p z.1 * p z.2)
   have hF (z) (hz : z ∈ I ×ˢ I) : 0 ≤ F z := by
     have hi := Nat.le_of_lt_succ (mem_range.mp (mem_product.mp hz).1)
@@ -215,11 +247,78 @@ private theorem linear_weight_slots {A X : Finset ℕ} {T : ℕ}
       rw [h, rank _ hb _ hj, rank _ hb _ (Nat.sub_le T _), Nat.cast_sub hi]
       ring
     · simp
-  rw [mass, mul_pow, both] at cs
-  refine cs.trans (mul_le_mul_of_nonneg_left ?_ (sq_nonneg _))
+  -- Combine the two fields pointwise so the mass can be tested on subsets.
+  have cs : ∑ x ∈ X, w x ^ 2 ≤ J * ∑ x ∈ X, (L x * u x ^ 2 + R x * v x ^ 2) := by
+    rw [mul_sum]
+    apply sum_le_sum
+    intro x _
+    unfold w
+    have hsum : J = L x + R x := by simp [L,R]
+    rw [hsum]
+    linarith only [mul_nonneg (mul_nonneg (hl x) (hr x)) (sq_nonneg (u x - v x))]
+  rw [both] at cs
+  refine cs.trans (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
   apply (collision_bound hS P rfl F C (fun z hz => hF z (hc hz)) hC).trans
   rw [add_comm]
   exact add_le_add le_rfl diag
+
+private theorem linear_weight_total (J : ℝ) {T : ℕ} {p : ℕ → ℝ}
+    (hm : ∑ i ∈ range (T+1), p i = 1) :
+    let I := range (T+1)
+    let F (z : ℕ × ℕ) := (J+T-z.1-z.2) * (p z.1 * p z.2)
+    ∑ z ∈ I ×ˢ I, F z = J + T - 2 * ∑ i ∈ I, (i:ℝ) * p i := by
+  intro I F
+  rw [sum_product]
+  have he (i j : ℕ) : F (i,j) =
+      ((J+T)*p i - i*p i)*p j - p i*(j*p j) := by unfold F; ring
+  simp only [he, sum_sub_distrib, ← mul_sum, ← sum_mul, I, hm, mul_one, one_mul]
+  ring
+
+/-- The two reflected smoothings give one nonnegative mass. Marks in B
+send their entire mass to the union of their forward windows, simultaneously
+for all subfamilies B. The square sum still uses only one difference budget. -/
+theorem exists_linear_weight_mass {A X : Finset ℕ} {T : ℕ}
+    (hX : ∀ a ∈ A, ∀ i ≤ T, a+i ∈ X) (hT : T ≤ X.card)
+    (hS : IsSidon (A : Set ℕ)) (p : ℕ → ℝ) (hp : ∀ i ≤ T, 0 ≤ p i)
+    (hm : ∑ i ∈ range (T+1), p i = 1) :
+    let J : ℝ := X.card
+    let D := J + T - 2 * ∑ i ∈ range (T+1), (i : ℝ) * p i
+    ∃ w : ℕ → ℝ, (∀ x ∈ X, 0 ≤ w x) ∧
+      (∑ x ∈ X, w x) = A.card * D ∧
+      (∀ B ⊆ A, ∀ Y ⊆ X, (∀ a ∈ B, ∀ i ≤ T, a+i ∈ Y) →
+        B.card * D ≤ ∑ x ∈ Y, w x) ∧
+      (∑ x ∈ X, w x ^ 2) ≤ J * (D + A.card * (J+T) * ∑ i ∈ range (T+1), p i ^ 2) := by
+  intro J D
+  let I := range (T+1)
+  let F (z : ℕ × ℕ) := (J+T-z.1-z.2) * (p z.1 * p z.2)
+  have total : ∑ z ∈ I ×ˢ I, F z = D := linear_weight_total J hm
+  obtain ⟨w,hp',hw,hsub,he⟩ := linear_weight_mass_slots hX hT hS p hp hm (I ×ˢ I)
+    (fun _ _ _ _ _ _ hi _ hj _ => mem_product.mpr ⟨hi,hj⟩) (Subset.refl _)
+  refine ⟨w,hp',hw,hsub,?_⟩
+  rw [← total]
+  exact he
+
+/-- Charge only the index pairs in C, provided they include every collision
+of two distinct marks. This keeps the charge localized to one row. -/
+private theorem linear_weight_slots {A X : Finset ℕ} {T : ℕ}
+    (hX : ∀ a ∈ A, ∀ i ≤ T, a+i ∈ X) (hT : T ≤ X.card)
+    (hS : IsSidon (A : Set ℕ)) (p : ℕ → ℝ) (hp : ∀ i ≤ T, 0 ≤ p i)
+    (hm : ∑ i ∈ range (T+1), p i = 1)
+    (C : Finset (ℕ × ℕ))
+    (hC : ∀ a ∈ A, ∀ b ∈ A, a ≠ b → ∀ i ∈ range (T+1), ∀ j ∈ range (T+1),
+      a+i = b+j → (i,j) ∈ C)
+    (hc : C ⊆ range (T+1) ×ˢ range (T+1)) :
+    let J : ℝ := X.card
+    let D := J + T - 2 * ∑ i ∈ range (T+1), (i : ℝ) * p i
+    (A.card : ℝ)^2 * D^2 ≤
+      J^2 * ((∑ z ∈ C, (J+T-z.1-z.2) * (p z.1 * p z.2)) +
+        A.card * (J+T) * ∑ i ∈ range (T+1), p i ^ 2) := by
+  intro J D
+  obtain ⟨w,_,hw,_,he⟩ := linear_weight_mass_slots hX hT hS p hp hm C hC hc
+  calc
+    _ = (∑ x ∈ X, w x)^2 := by rw [hw,mul_pow]
+    _ ≤ J * ∑ x ∈ X, w x^2 := sq_sum_le_card_mul_sum_sq
+    _ ≤ _ := by rw [sq J, mul_assoc]; exact mul_le_mul_of_nonneg_left he (Nat.cast_nonneg _)
 
 /-- Several Sidon rows sharing a difference budget and a support X. Each
 nonzero difference can occur in only one row, so the rows use disjoint sets
@@ -257,13 +356,7 @@ theorem linear_weight_rows_on {ι : Type*} (s : Finset ι) (A : ι → Finset �
     unfold J
     linarith [show (z.1 : ℝ) ≤ T by exact_mod_cast hi,
       show (z.2 : ℝ) ≤ T by exact_mod_cast hj, show (T : ℝ) ≤ X.card by exact_mod_cast hT]
-  have total : ∑ z ∈ I ×ˢ I, F z = D := by
-    rw [sum_product]
-    have he (i j : ℕ) : F (i,j) =
-        ((J+T)*p i - i*p i)*p j - p i*(j*p j) := by unfold F; ring
-    simp only [he, sum_sub_distrib, ← mul_sum, ← sum_mul, I, hm, mul_one, one_mul]
-    unfold D
-    ring
+  have total : ∑ z ∈ I ×ˢ I, F z = D := linear_weight_total J hm
   have hc : ∑ r ∈ s, ∑ z ∈ C r, F z ≤ D := by
     rw [← sum_biUnion dis, ← total]
     exact sum_le_sum_of_subset_of_nonneg hsub fun z hz _ => hF z hz
