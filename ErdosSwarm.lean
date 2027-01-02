@@ -1203,6 +1203,7 @@ import ErdosSwarm.Erdos530Marginal.DegreeGrowth
 import ErdosSwarm.Erdos530Marginal.PowerGrowth
 import ErdosSwarm.Erdos530Marginal.ThresholdBound
 import ErdosSwarm.Erdos530Marginal.SliceMean
+import ErdosSwarm.Erdos530Marginal.SliceTransfer
 import ErdosSwarm.Erdos530Marginal.GraphMean
 import ErdosSwarm.Erdos530Marginal.PopularComponent
 import ErdosSwarm.Erdos530Marginal.PopularBall
