@@ -619,6 +619,7 @@ import ErdosSwarm.Erdos30GapLoss
 import ErdosSwarm.Erdos30GapLossCount
 import ErdosSwarm.Erdos30GapDebt
 import ErdosSwarm.Erdos30Renewal
+import ErdosSwarm.Erdos30Polar
 import ErdosSwarm.Erdos30RuzsaGap
 import ErdosSwarm.Erdos30SingerGap
 import ErdosSwarm.Erdos30SingerCover
