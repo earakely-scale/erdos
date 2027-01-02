@@ -264,6 +264,7 @@ import ErdosSwarm.Erdos20TripleEquality
 import ErdosSwarm.Erdos20TripleSparse
 import ErdosSwarm.Erdos20TripleFour
 import ErdosSwarm.Erdos20Inflation
+import ErdosSwarm.Erdos20AllRanks
 import ErdosSwarm.Erdos21Choose
 import ErdosSwarm.Erdos21Small
 import ErdosSwarm.Erdos21FThree
