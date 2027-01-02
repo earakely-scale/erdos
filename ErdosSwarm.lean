@@ -601,6 +601,7 @@ import ErdosSwarm.Erdos30CyclicGap
 import ErdosSwarm.Erdos30GapArcs
 import ErdosSwarm.Erdos30Ramp
 import ErdosSwarm.Erdos30RampTable
+import ErdosSwarm.Erdos30BoxRamp
 import ErdosSwarm.Erdos30RampTests
 import ErdosSwarm.Erdos30RowBound
 import ErdosSwarm.Erdos30ResidueVariance
