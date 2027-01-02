@@ -1211,6 +1211,7 @@ import ErdosSwarm.Erdos530Marginal.PopularBallJoin
 import ErdosSwarm.Erdos530Marginal.PopularJoin
 import ErdosSwarm.Erdos530Marginal.PopularLink
 import ErdosSwarm.Erdos530Marginal.IndepTail
+import ErdosSwarm.Erdos530Marginal.OccupiedClasses
 import ErdosSwarm.Erdos530Marginal.PopularClique
 import ErdosSwarm.Erdos530Marginal.DistanceCover
 import ErdosSwarm.Erdos530Marginal.UnpopularCriterion
