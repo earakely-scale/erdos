@@ -238,6 +238,7 @@ import ErdosSwarm.Erdos20MarkStep
 import ErdosSwarm.Erdos20Capped
 import ErdosSwarm.Erdos20MarkMatching
 import ErdosSwarm.Erdos20LocalMaps
+import ErdosSwarm.Erdos20SharedLabel
 import ErdosSwarm.Erdos20LogBound
 import ErdosSwarm.Erdos20TraceCover
 import ErdosSwarm.Erdos20TwentyTriples
