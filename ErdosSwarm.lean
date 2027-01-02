@@ -679,6 +679,7 @@ import ErdosSwarm.Erdos30GapDensity
 import ErdosSwarm.Erdos30SidonSpan
 import ErdosSwarm.Erdos30UnitMainTerm
 import ErdosSwarm.Erdos30SearchEight
+import ErdosSwarm.Erdos30BlockRemainder
 import ErdosSwarm.Erdos30NineMarks
 import ErdosSwarm.Erdos30ThreeEntry
 import ErdosSwarm.Erdos30SmallValues
