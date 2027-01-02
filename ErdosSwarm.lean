@@ -231,6 +231,7 @@ import ErdosSwarm.Erdos20SingleHits
 import ErdosSwarm.Erdos20Amplification
 import ErdosSwarm.Erdos20Samples
 import ErdosSwarm.Erdos20Sampling
+import ErdosSwarm.Erdos20Density
 import ErdosSwarm.Erdos20SpreadReduction
 import ErdosSwarm.Erdos20MarkJump
 import ErdosSwarm.Erdos20MarkStep
