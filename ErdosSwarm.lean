@@ -1161,6 +1161,7 @@ import ErdosSwarm.Erdos530Marginal.Row
 import ErdosSwarm.Erdos530Marginal.SquaredMarginals
 import ErdosSwarm.Erdos530Marginal.TerminalBudget
 import ErdosSwarm.Erdos530Marginal.TerminalBudgetA
+import ErdosSwarm.Erdos530Marginal.DistanceBudget
 import ErdosSwarm.Erdos530Marginal.CliqueTight
 import ErdosSwarm.Erdos530Marginal.ApproxCliqueTight
 import ErdosSwarm.Erdos530Marginal.CliqueCore
