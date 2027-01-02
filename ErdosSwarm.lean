@@ -1221,6 +1221,7 @@ import ErdosSwarm.Erdos530Marginal.PopularChain
 import ErdosSwarm.Erdos530Marginal.PopularPair
 import ErdosSwarm.Erdos530Marginal.PopularPath
 import ErdosSwarm.Erdos530Marginal.PopularPower
+import ErdosSwarm.Erdos530Marginal.PopularSpread
 import ErdosSwarm.Erdos530Marginal.CoreCover
 import ErdosSwarm.Erdos530Marginal.Main82
 import ErdosSwarm.Erdos530Marginal.Main817
